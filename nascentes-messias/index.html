@@ -1,0 +1,355 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="canonical" href="https://geohorus.com/nascentes-messias/"><meta property="og:title" content="Nascentes potenciais de Messias/AL · GEO HORUS"><meta property="og:description" content="Mapa interativo das 507 cabeceiras candidatas a nascente em Messias, Alagoas: relevo, satélite na seca, umidade e rios nomeados. Estudo preliminar, sem validação de campo."><meta property="og:type" content="website"><meta property="og:url" content="https://geohorus.com/nascentes-messias/"><meta name="description" content="Mapa interativo das cabeceiras candidatas a nascente em Messias, Alagoas, feito pela GEO HORUS com relevo e imagens de satélite. Estudo preliminar.">
+<title>Nascentes potenciais de Messias</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: estudo técnico de portfólio, lido por clientes e professores
+   IDEA folha de levantamento topográfico: terreno, drenagem traçada e pontos marcados como numa carta
+   PICTURE o mapa do município com as 507 cabeceiras, três fundos (relevo, satélite na seca, umidade na seca)
+   COLOUR papel #fbfbf2, tinta #13242e, magenta de marcação #d6127e, castanho de curva #a8551b, azul d'água #1f6f8b
+   TYPE Overpass 800 nos títulos e números, Overpass no texto
+   LAYOUT laptop: título e números no topo, mapa largo com ficha do ponto à direita; celular: título, mapa, ficha */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e6edf0);--soft:light-dark(#5a6b73,#9db0b8);--rule:light-dark(#dcdccb,#24363f);--panel:light-dark(#ffffff,#132630);--acc:light-dark(#d6127e,#ff5aa8);--brown:light-dark(#a8551b,#e0965e);--water:light-dark(#1f6f8b,#6cc3dd);--band:light-dark(#e9f2ef,#10232c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-weight:800;font-size:clamp(22px,2.4vw,28px);line-height:1.15;letter-spacing:-.01em;margin:0 0 12px}
+p{margin:0 0 12px;max-width:70ch}
+.lead{font-size:18px;color:var(--ink)}
+.meta{color:var(--soft);font-size:14px;margin-bottom:18px}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.fg{padding:10px 12px 4px 0;border-bottom:1px solid var(--rule)}
+.fg b{display:block;font-weight:800;font-size:clamp(28px,3vw,38px);line-height:1.1;font-variant-numeric:tabular-nums}
+.fg span{font-size:13px;color:var(--soft)}
+.fg.hi b{color:var(--acc)}
+.mapband{padding-top:0}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:stretch}
+.mapbox{position:relative;height:min(78vh,760px);min-height:440px;border:1px solid var(--rule);background:var(--band);overflow:hidden;touch-action:none;border-radius:4px}
+#map{position:absolute;inset:0;width:100%;height:100%;cursor:grab;user-select:none}
+#map.drag{cursor:grabbing}
+#map .lb{pointer-events:none;paint-order:stroke;stroke-linejoin:round;font-family:inherit}
+#map .rio{font-style:italic;font-weight:700;fill:#123f50;stroke:#fff}
+#map .rch{font-style:italic;font-weight:400;fill:#123f50;stroke:#fff}
+#map .loc{fill:#13242e;stroke:#fff;font-weight:500}
+#map .cid{fill:#13242e;stroke:#fff;font-weight:800;letter-spacing:.06em}
+#map[data-bg=satelite_seca] .rio,#map[data-bg=satelite_seca] .rch{fill:#bfeeff;stroke:#0b2530}
+#map[data-bg=satelite_seca] #lines{stroke:#6fd6ff}
+#map[data-bg=satelite_seca] .loc,#map[data-bg=satelite_seca] .cid{fill:#fff;stroke:#1a1a1a}
+.tools{position:absolute;left:10px;top:10px;right:64px;display:flex;flex-wrap:wrap;gap:6px;z-index:2;pointer-events:none}
+.tools>*{pointer-events:auto}
+.seg{display:flex;background:var(--panel);border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.seg button,.zoom button{font:600 13px Overpass,sans-serif;color:var(--ink);background:none;border:0;padding:9px 11px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--rule);border-radius:4px;z-index:2}
+.zoom button{font-size:18px;width:42px}
+.scale{position:absolute;left:10px;bottom:10px;background:color-mix(in srgb,var(--panel) 88%,transparent);padding:4px 8px;font-size:12px;border-radius:3px;z-index:2}
+.scale i{display:block;height:6px;border:2px solid var(--ink);border-top:0;margin-top:2px}
+.north{position:absolute;right:14px;bottom:12px;z-index:2;width:28px;height:40px;pointer-events:none}
+.side{background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:14px;overflow:auto;max-height:min(78vh,760px)}
+.side h3{margin:0;font-size:13px;font-weight:600;color:var(--soft)}
+.leg label{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:15px;cursor:pointer}
+.leg input{width:18px;height:18px;accent-color:var(--acc)}
+.leg .n{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--soft);font-size:14px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.d3{background:var(--acc)}.d2{border:3px solid var(--acc);background:var(--panel)}.d1{width:8px;height:8px;background:var(--soft);margin:0 3px}
+.ramp{height:10px;border-radius:2px;background:linear-gradient(90deg,#96623a,#d6b478,#eeecd6,#78b6a0,#126e82)}
+.ramp+div{display:flex;justify-content:space-between;font-size:12px;color:var(--soft)}
+.ficha{border-top:2px solid var(--ink);padding-top:10px}
+.ficha .id{font-weight:800;font-size:26px;line-height:1.1}
+.badge{display:inline-block;font-weight:600;font-size:13px;padding:2px 8px;border-radius:3px;margin-left:6px;vertical-align:4px}
+.b-alta{background:var(--acc);color:#fff}.b-média{border:2px solid var(--acc);color:var(--acc)}.b-baixa{background:var(--rule);color:var(--ink)}
+.ev{list-style:none;margin:10px 0;padding:0}
+.ev li{display:flex;gap:8px;align-items:flex-start;padding:4px 0;font-size:14px;line-height:1.35}
+.ev li::before{content:"";flex:none;width:14px;height:14px;margin-top:2px;border-radius:2px;border:2px solid var(--soft)}
+.ev li.y::before{background:var(--water);border-color:var(--water)}
+.kv{display:grid;grid-template-columns:auto auto;gap:2px 12px;font-size:14px}
+.kv dt{color:var(--soft)}.kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.copy{font:600 13px Overpass,sans-serif;background:none;border:1px solid var(--rule);color:var(--ink);border-radius:3px;padding:8px 10px;cursor:pointer;margin-top:8px;min-height:40px}
+.hint{font-size:14px;color:var(--soft)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:0 0 14px 40px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;font-size:14px;display:grid;place-items:center}
+.bars{display:grid;gap:10px;margin:14px 0 6px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:22px;background:var(--rule);border-radius:2px;overflow:hidden}
+.bar .t i{display:block;height:100%}
+.bar b{font-variant-numeric:tabular-nums;text-align:right}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{border-bottom:2px solid var(--ink);font-weight:600}
+.alt{background:var(--band)}
+ul.plain{padding-left:18px;margin:0}
+ul.plain li{margin-bottom:8px}
+footer{font-size:14px;color:var(--soft);border-top:1px solid var(--rule)}
+footer b{color:var(--ink)}
+@media(max-width:980px){.mapgrid{grid-template-columns:minmax(0,1fr)}.side{max-height:none}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.mapbox{height:68vh;min-height:380px}.seg button{padding:8px 8px;font-size:12px}}
+@media(max-width:600px){.lg{display:none}table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+
+<header class="band">
+ <div class="wrap top">
+  <div>
+   <h1>Nascentes potenciais de Messias, Alagoas</h1>
+   <p class="lead">Nenhuma base oficial mapeia as nascentes do município. Este estudo aponta as 507 cabeceiras de drenagem onde elas podem estar e classifica cada uma pela força das evidências de relevo e de umidade na seca.</p>
+   <div class="meta">Versão 1.1 · dezembro de 2026 · GEO HORUS · resultado preliminar, ainda sem validação em campo</div>
+  </div>
+  <div class="figs" id="figs"></div>
+ </div>
+</header>
+
+<section class="band mapband">
+ <div class="wrap mapgrid">
+  <div class="mapbox" id="mapbox">
+   <div class="tools">
+    <div class="seg" role="group" aria-label="Fundo do mapa">
+     <button data-bg="relevo" aria-pressed="true">Relevo</button>
+     <button data-bg="satelite_seca" aria-pressed="false">Satélite<span class="lg"> na seca</span></button>
+     <button data-bg="umidade_seca" aria-pressed="false">Umidade<span class="lg"> na seca</span></button>
+    </div>
+   </div>
+   <div class="zoom"><button id="zin" aria-label="Aproximar">+</button><button id="zout" aria-label="Afastar">−</button><button id="zfit" aria-label="Ver município inteiro" style="font-size:13px">⤢</button></div>
+   <svg id="map" data-bg="relevo" role="img" aria-label="Mapa das cabeceiras candidatas a nascente em Messias"></svg>
+   <div class="scale" id="scale"><span id="scaletxt">1 km</span><i id="scalebar" style="width:80px"></i></div>
+   <svg class="north" viewBox="0 0 28 40" aria-label="Norte"><path d="M14 2 L24 30 L14 24 L4 30 Z" fill="var(--ink)"/><path d="M14 2 L14 24 L4 30 Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="1"/><text x="14" y="39" text-anchor="middle" font-size="10" font-weight="800" fill="var(--ink)">N</text></svg>
+  </div>
+  <aside class="side">
+   <div class="leg">
+    <h3>Confiança da candidata</h3>
+    <label><input type="checkbox" data-c="alta" checked><span class="dot d3"></span>Alta (3 evidências)<span class="n" id="n-alta"></span></label>
+    <label><input type="checkbox" data-c="média" checked><span class="dot d2"></span>Média (2 evidências)<span class="n" id="n-média"></span></label>
+    <label><input type="checkbox" data-c="baixa" checked><span class="dot d1"></span>Baixa (0 ou 1)<span class="n" id="n-baixa"></span></label>
+    <label><input type="checkbox" id="drn" checked><span style="width:14px;height:3px;background:var(--water);flex:none"></span>Drenagem modelada<span class="n" id="n-km"></span></label>
+    <label><input type="checkbox" id="nomes" checked><span style="font-style:italic;font-weight:700;font-size:12px;color:var(--water);flex:none;width:22px">Rio</span>Nomes dos rios (IBGE)</label>
+    <label><input type="checkbox" id="refck" checked><span style="width:14px;height:4px;background:#ffd23f;outline:1px solid #3a2a00;flex:none"></span>Estradas, cidade e localidades (IBGE)</label>
+   </div>
+   <div id="rampbox" hidden><h3>NDMI mediano na seca</h3><div class="ramp"></div><div><span id="rlo"></span><span>mais úmido</span><span id="rhi"></span></div></div>
+   <div class="ficha" id="ficha"><p class="hint">Toque num ponto para ver a ficha da candidata. Arraste para mover e use a roda ou dois dedos para aproximar.</p></div>
+  </aside>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap cols">
+  <div>
+   <h2>Como as candidatas foram achadas</h2>
+   <ol class="steps">
+    <li>O modelo de elevação Copernicus de 30 m foi corrigido para escoar sem poços e gerou a rede de drenagem.</li>
+    <li>Todo canal que drena pelo menos 5,4 ha começa numa cabeceira. Cada cabeceira dentro de Messias virou candidata; 19 em áreas planas foram descartadas como artefato.</li>
+    <li>Três evidências independentes foram somadas em cada candidata: terreno convergente, índice de umidade topográfica alto e vegetação mais úmida e mais verde que o vizinho de mesmo uso na seca.</li>
+    <li>A umidade na seca vem da mediana de <span id="ncenas"></span> imagens Sentinel-2 sem nuvem, de outubro a dezembro, de 2023 a 2026.</li>
+   </ol>
+  </div>
+  <div>
+   <h2>O sinal de umidade existe</h2>
+   <p>Nas cabeceiras, a vegetação na seca é mais úmida e mais verde que no entorno com mais frequência do que em pontos longe da drenagem.</p>
+   <div class="bars" id="bars"></div>
+   <p class="hint" id="testetxt"></p>
+  </div>
+  <div>
+   <h2>O que este mapa não é</h2>
+   <ul class="plain">
+    <li>Não é um cadastro de nascentes. Uma candidata só vira nascente depois da visita na seca e na chuva.</li>
+    <li>Não serve para delimitar APP em licenciamento.</li>
+    <li>O Copernicus mede o topo da vegetação; dentro das grotas com mata a posição pode errar dezenas de metros.</li>
+    <li>Irrigação, fertirrigação e açudes também deixam a vegetação verde na seca.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap cols" style="grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)">
+  <div>
+   <h2>Teste do buffer de 50 m</h2>
+   <p>Em volta de cada candidata foi traçado um círculo de 50 m, o raio da APP de nascente. Ele foi comparado, imagem por imagem, com pixels de controle num anel de 200 a 500 m, do mesmo uso do solo e a mais de 100 m de qualquer drenagem.</p>
+   <p>A candidata tem <b>apoio persistente</b> quando o buffer fica mais úmido que o controle em pelo menos 70% das imagens da seca, pelo NDMI (água na folha) ou pelo STR (umidade do solo pelo infravermelho de onda curta, que funciona também em solo exposto).</p>
+   <p class="hint" id="buftxt"></p>
+  </div>
+  <div>
+   <h2 id="bufh"></h2>
+   <div class="bars" id="bufbars"></div>
+   <p class="hint">Este teste usa as mesmas imagens do índice de confiança. Ele confirma que o sinal se repete ao longo das imagens, mas não substitui a validação independente, que vem do CAR e do campo.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap cols" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
+  <div>
+   <h2>Onde estão as candidatas de confiança alta</h2>
+   <p>Quase todas as candidatas de confiança alta estão em pasto ou cana, onde a água que aflora deixa uma mancha verde na seca. Sob mata o dossel já é verde e o sinal some, por isso a confiança cai ali.</p>
+   <div class="scroll"><table id="tab"></table></div>
+   <p class="hint">Cobertura do solo: ESA WorldCover 2021. Parte da cana aparece como campo/pasto nessa classificação.</p>
+  </div>
+  <div>
+   <h2>Próximo passo: campo</h2>
+   <p>A validação prevê 80 pontos: 20 de cada classe de confiança e 20 trechos de grota sem candidata, para medir também as nascentes que o modelo deixa passar. Cada ponto é visitado no fim da seca e no fim da chuva, para separar nascente perene de olho d'água intermitente.</p>
+   <p>Com o campo, o limiar de 5,4 ha e o peso de cada evidência serão recalibrados. O limiar pesa muito no resultado. Antes do filtro de áreas planas, o modelo dá <span id="sens"></span>.</p>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <p><b><a href="https://geohorus.com" style="color:inherit">GEO HORUS</a></b> · geoprocessamento, topografia e regularização ambiental · Alagoas</p>
+  <p>Dados: Copernicus DEM GLO-30 (ESA e União Europeia); Sentinel-2 L2A (Copernicus, acervo aberto na AWS); ESA WorldCover 2021 (CC BY 4.0); IBGE, Base Cartográfica Contínua de Alagoas 1:100.000 (2022): nomes dos rios, dados ao rio modelado mais próximo, estradas, ferrovia, área urbana, açudes, localidades e escolas; limite municipal do IBGE. Sistema de referência SIRGAS 2000 / UTM 25S.</p>
+ </div>
+</footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = (v, d = 0) => Number(v).toLocaleString('pt-BR', {minimumFractionDigits: d, maximumFractionDigits: d});
+const svg = $('#map'), box = $('#mapbox');
+let D, vb = {x: 0, y: 0, w: 1, h: 1}, sel = null;
+const show = {'alta': true, 'média': true, 'baixa': true};
+const R = {'alta': 7, 'média': 6, 'baixa': 3.2};
+
+function el(t, a, p) { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+
+function build() {
+  const r = D.resumo, pc = r.por_classe;
+  $('#figs').innerHTML = [
+    [fmt(D.pontos.length), 'cabeceiras candidatas', ''], [fmt(pc['alta'] || 0), 'confiança alta', 'hi'],
+    [fmt(pc['média'] || 0), 'confiança média', ''], [fmt(r.km_drenagem) + ' km', 'drenagem modelada', '']
+  ].map(([v, t, c]) => `<div class="fg ${c}"><b>${esc(v)}</b><span>${esc(t)}</span></div>`).join('');
+  ['alta', 'média', 'baixa'].forEach(c => $('#n-' + c).textContent = fmt(pc[c] || 0));
+  $('#n-km').textContent = fmt(r.km_drenagem) + ' km';
+  $('#ncenas').textContent = D.cenas;
+  $('#rlo').textContent = fmt(D.escala.ndmi_min, 2); $('#rhi').textContent = fmt(D.escala.ndmi_max, 2);
+  const f = D.teste.fracao_evidencia_c;
+  $('#bars').innerHTML = [['Cabeceiras candidatas', f.candidatas, 'var(--acc)'], ['Pontos longe da drenagem', f.fundo, 'var(--soft)']]
+    .map(([t, v, c]) => `<div class="bar"><span>${esc(t)}</span><span class="t"><i style="width:${v * 100}%;background:${c}"></i></span><b>${fmt(v * 100)}%</b></div>`).join('');
+  $('#testetxt').textContent = `Fração com NDMI e NDVI acima do vizinho na seca. ${fmt(D.pontos.length)} candidatas contra ${fmt(f.n_fundo)} pontos sorteados a mais de 150 m da drenagem; teste de Mann-Whitney com p < 0,001 e efeito de pequeno a médio (delta de Cliff ${fmt(D.teste.ndmi_anomalia.delta_cliff, 2)} no NDMI). O sinal mostra cabeceiras úmidas, não prova nascente.`;
+  const B = D.buffer, pcl = B.por_confianca, pct = o => { const t = Object.values(o).reduce((a, b) => a + b, 0); return (o['persistente'] || 0) / t; };
+  const rows = [['Pontos longe da drenagem', B.fundo.persistente, 'var(--soft)'], ['Confiança baixa', pct(pcl['baixa']), 'color-mix(in srgb,var(--acc) 35%,var(--rule))'], ['Confiança média', pct(pcl['média']), 'color-mix(in srgb,var(--acc) 65%,var(--rule))'], ['Confiança alta', pct(pcl['alta']), 'var(--acc)']];
+  $('#bufh').textContent = `O buffer fica mais úmido que o entorno em ${fmt(pct(pcl['alta']) * 100)}% das candidatas de confiança alta`;
+  $('#bufbars').innerHTML = rows.map(([t, v, c]) => `<div class="bar"><span>${esc(t)}</span><span class="t"><i style="width:${v * 100}%;background:${c}"></i></span><b>${fmt(v * 100)}%</b></div>`).join('');
+  const pv = B.pouca_vegetacao;
+  $('#buftxt').textContent = `${fmt(B.n_imagens)} imagens da seca. No conjunto, ${fmt(B.candidatas.persistente * 100)}% das candidatas têm apoio persistente, contra ${fmt(B.fundo.persistente * 100)}% de ${fmt(B.n_fundo)} pontos sorteados longe da drenagem (Mann-Whitney p < 0,001; delta de Cliff ${fmt(B.ndmi.delta_cliff, 2)} no NDMI e ${fmt(B.str.delta_cliff, 2)} no STR). Nas ${fmt(pv.n)} candidatas com pouca vegetação no buffer (NDVI < 0,35), o sinal de solo úmido é fraco: ${fmt(pv.apoio['persistente'] || 0)} têm apoio persistente.`;
+  const cx = r.cruzamento_classe_cobertura, covs = Object.keys(r.por_cobertura);
+  $('#tab').innerHTML = '<thead><tr><th>Cobertura</th><th>Alta</th><th>Média</th><th>Baixa</th><th>Total</th></tr></thead><tbody>' +
+    covs.map(k => `<tr><td>${esc(k)}</td>${['alta', 'média', 'baixa'].map(c => `<td>${fmt((cx[c] || {})[k] || 0)}</td>`).join('')}<td><b>${fmt(r.por_cobertura[k])}</b></td></tr>`).join('') + '</tbody>';
+  const se = Object.entries(r.sensibilidade).map(([k, v]) => `${fmt(v)} cabeceiras com ${k}`); $('#sens').textContent = se.slice(0, -1).join(', ') + ' e ' + se.at(-1);
+
+  el('image', {id: 'bg', href: 'relevo.jpg', x: 0, y: 0, width: D.W, height: D.H, preserveAspectRatio: 'none'}, svg);
+  const gl = el('g', {id: 'lines', fill: 'none', stroke: 'var(--water)', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, svg);
+  D.linhas.forEach(l => el('path', {d: 'M' + l.c.map(p => p.join(' ')).join('L'), 'stroke-width': (0.6 + l.w * 0.55).toFixed(2), 'vector-effect': 'non-scaling-stroke', opacity: .85}, gl));
+  const pth = c => 'M' + c.map(p => p.join(' ')).join('L'), F = D.ref, ns = {'vector-effect': 'non-scaling-stroke'};
+  const gr = el('g', {id: 'refs', fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, svg);
+  F.agua.forEach(c => el('path', {d: pth(c) + 'Z', fill: '#2b7bb9', stroke: '#6fd6ff', 'stroke-width': .8, ...ns}, gr));
+  F.urb.forEach(c => el('path', {d: pth(c) + 'Z', fill: 'rgba(255,154,60,.22)', stroke: '#e8861f', 'stroke-width': 1.4, ...ns}, gr));
+  F.ruas.forEach(c => el('path', {d: pth(c), stroke: '#9a9a8c', 'stroke-width': .9, ...ns}, gr));
+  F.terra.forEach(c => { el('path', {d: pth(c), stroke: 'rgba(40,30,10,.5)', 'stroke-width': 2.6, ...ns}, gr); el('path', {d: pth(c), stroke: '#f6e7b4', 'stroke-width': 1.2, 'stroke-dasharray': '5 3', ...ns}, gr); });
+  F.fer.forEach(c => { el('path', {d: pth(c), stroke: '#111', 'stroke-width': 3, ...ns}, gr); el('path', {d: pth(c), stroke: '#fff', 'stroke-width': 1.6, 'stroke-dasharray': '6 6', ...ns}, gr); });
+  F.br.forEach(c => { el('path', {d: pth(c), stroke: '#3a2a00', 'stroke-width': 4.6, ...ns}, gr); el('path', {d: pth(c), stroke: '#ffd23f', 'stroke-width': 2.8, ...ns}, gr); });
+  el('path', {d: 'M' + D.limite.map(p => p.join(' ')).join('L') + 'Z', fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2, 'stroke-dasharray': '8 4 2 4', 'vector-effect': 'non-scaling-stroke'}, svg);
+  const gp = el('g', {id: 'pts'}, svg);
+  ['baixa', 'média', 'alta'].forEach(c => D.pontos.filter(p => p.conf === c).forEach(p => {
+    const k = el('circle', {cx: p.xy[0], cy: p.xy[1], 'vector-effect': 'non-scaling-stroke', 'data-id': p.id, tabindex: c === 'baixa' ? -1 : 0}, gp);
+    if (c === 'alta') { k.setAttribute('fill', 'var(--acc)'); k.setAttribute('stroke', '#fff'); k.setAttribute('stroke-width', 1.5); }
+    else if (c === 'média') { k.setAttribute('fill', '#fff'); k.setAttribute('stroke', 'var(--acc)'); k.setAttribute('stroke-width', 2.5); }
+    else { k.setAttribute('fill', 'var(--soft)'); k.setAttribute('stroke', '#fff'); k.setAttribute('stroke-width', .8); }
+    k.style.cursor = 'pointer'; p.el = k;
+  }));
+  const gm = el('g', {id: 'refpts'}, svg);
+  F.locs.filter(l => l.t !== 'cidade').forEach(l => { const k = el('circle', {cx: l.xy[0], cy: l.xy[1], fill: '#fff', stroke: '#222', 'stroke-width': 1.2, ...ns, 'data-r': 3.5}, gm); el('title', {}, k).textContent = l.n; });
+  F.esc.forEach(l => { const k = el('circle', {cx: l.xy[0], cy: l.xy[1], fill: '#7cf29a', stroke: '#123', 'stroke-width': 1, ...ns, 'data-r': 3}, gm); el('title', {}, k).textContent = l.n; });
+  const gt = el('g', {id: 'lbls'}, svg);
+  D.rotulos.forEach(r => { const t = el('text', {class: 'lb ' + (r.r ? 'rio' : 'rch'), 'text-anchor': 'middle', 'dominant-baseline': 'central', transform: `translate(${r.xy[0]} ${r.xy[1]}) rotate(${r.a})`, 'data-fs': r.r ? 12.5 : 10.5, 'data-min': r.r ? 99 : 16}, gt); t.textContent = r.n; });
+  F.locs.forEach(l => { const c = l.t === 'cidade'; const t = el('text', {class: 'lb ' + (c ? 'cid' : 'loc'), x: l.xy[0], y: l.xy[1], dx: c ? '0' : '.7em', 'text-anchor': c ? 'middle' : 'start', 'dominant-baseline': 'central', 'data-fs': c ? 16 : 10.5, 'data-min': c ? 99 : 14, 'data-ref': 1}, gt); t.textContent = c ? 'MESSIAS' : l.n; });
+  el('circle', {id: 'ring', r: 0, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2.5, 'vector-effect': 'non-scaling-stroke', visibility: 'hidden'}, svg);
+  fit();
+}
+
+function apply() {
+  svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+  const s = vb.w / svg.clientWidth;
+  D.pontos.forEach(p => { p.el.setAttribute('r', R[p.conf] * s); p.el.style.display = show[p.conf] ? '' : 'none'; });
+  document.querySelectorAll('#lbls text').forEach(t => { t.setAttribute('font-size', t.dataset.fs * s); t.setAttribute('stroke-width', 3.2 * s); t.style.display = s > +t.dataset.min ? 'none' : ''; });
+  document.querySelectorAll('#refpts circle').forEach(c => c.setAttribute('r', c.dataset.r * s));
+  if (sel) { const g = $('#ring'); g.setAttribute('r', 12 * s); }
+  const target = 90 * s, steps = [100, 200, 250, 500, 1000, 2000, 2500, 5000];
+  const m = steps.reduce((a, b) => Math.abs(b - target) < Math.abs(a - target) ? b : a);
+  $('#scalebar').style.width = (m / s) + 'px'; $('#scaletxt').textContent = m >= 1000 ? fmt(m / 1000) + ' km' : m + ' m';
+}
+function fit() {
+  const pad = 600, ar = svg.clientWidth / svg.clientHeight, bw = D.W - 2 * pad, bh = D.H - 2 * pad;
+  if (bw / bh > ar) { vb.w = bw; vb.h = bw / ar; } else { vb.h = bh; vb.w = bh * ar; }
+  vb.x = D.W / 2 - vb.w / 2; vb.y = D.H / 2 - vb.h / 2; apply();
+}
+function zoomAt(f, px, py) {
+  const nw = Math.min(Math.max(vb.w * f, 600), D.W * 2.5), k = nw / vb.w;
+  vb.x = px - (px - vb.x) * k; vb.y = py - (py - vb.y) * k; vb.w = nw; vb.h *= k; apply();
+}
+function toMap(cx, cy) { const r = svg.getBoundingClientRect(); return [vb.x + (cx - r.left) / r.width * vb.w, vb.y + (cy - r.top) / r.height * vb.h]; }
+
+function ficha(p) {
+  sel = p; const g = $('#ring'); g.setAttribute('cx', p.xy[0]); g.setAttribute('cy', p.xy[1]); g.setAttribute('visibility', 'visible'); apply();
+  const ev = [[p.a, 'Terreno convergente (terço mais côncavo)'], [p.b, 'Índice de umidade topográfica alto (terço superior)'], [p.c, 'Mais úmido e mais verde que o vizinho na seca']];
+  $('#ficha').innerHTML = `<div class="id">${esc(p.id)}<span class="badge b-${esc(p.conf)}">${esc(p.conf)}</span></div>
+   <ul class="ev">${ev.map(([v, t]) => `<li class="${v ? 'y' : ''}">${esc(t)}</li>`).join('')}</ul>
+   <div style="font-size:14px;margin:-2px 0 10px;padding:8px 10px;background:var(--band);border-radius:3px"><b>Buffer de 50 m: ${esc(p.ap === 'persistente' ? 'apoio persistente' : p.ap === 'parcial' ? 'apoio parcial' : 'sem apoio')}</b><br>Mais úmido que o controle em ${p.pm == null ? '–' : fmt(p.pm * 100) + '%'} das imagens pelo NDMI e ${p.ps == null ? '–' : fmt(p.ps * 100) + '%'} pelo STR (${fmt(p.ni)} imagens).</div>
+   <dl class="kv"><dt>Latitude</dt><dd>${fmt(p.lat, 5)}</dd><dt>Longitude</dt><dd>${fmt(p.lon, 5)}</dd><dt>Cota</dt><dd>${fmt(p.cota)} m</dd>
+   <dt>Área que drena</dt><dd>${fmt(p.ha, 1)} ha</dd><dt>Declividade</dt><dd>${fmt(p.dec, 1)}°</dd><dt>Umidade topográfica</dt><dd>${fmt(p.twi, 1)}</dd>
+   <dt>NDMI em relação ao vizinho</dt><dd>${p.ndmi > 0 ? '+' : ''}${fmt(p.ndmi, 3)}</dd><dt>NDVI em relação ao vizinho</dt><dd>${p.ndvi > 0 ? '+' : ''}${fmt(p.ndvi, 3)}</dd>
+   <dt>Cobertura</dt><dd>${esc(p.cob)}</dd><dt>Imagens limpas</dt><dd>${fmt(p.obs)}</dd></dl>
+   <button class="copy" id="cp">Copiar coordenadas</button><p class="hint" style="margin-top:10px">Toque em outro ponto para ver a ficha dele. Arraste para mover; use a roda ou dois dedos para aproximar.</p>`;
+  $('#cp').onclick = async () => { try { await navigator.clipboard.writeText(`${p.lat}, ${p.lon}`); $('#cp').textContent = 'Coordenadas copiadas'; } catch (e) { $('#cp').textContent = `${p.lat}, ${p.lon}`; } };
+}
+
+// interação: arrastar, roda, pinça, toque nos pontos
+const ptrs = new Map(); let last = null, moved = 0;
+svg.addEventListener('pointerdown', e => { svg.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); last = null; moved = 0; svg.classList.add('drag'); });
+svg.addEventListener('pointermove', e => {
+  if (!ptrs.has(e.pointerId)) return;
+  const prev = ptrs.get(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  const s = vb.w / svg.clientWidth;
+  if (ptrs.size === 1) { const dx = e.clientX - prev[0], dy = e.clientY - prev[1]; moved += Math.abs(dx) + Math.abs(dy); vb.x -= dx * s; vb.y -= dy * s; apply(); }
+  else if (ptrs.size === 2) {
+    const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    if (last) { const [mx, my] = toMap((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); zoomAt(last / d, mx, my); }
+    last = d; moved = 99;
+  }
+});
+const up = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) last = null; if (!ptrs.size) svg.classList.remove('drag'); };
+svg.addEventListener('pointerup', e => {
+  up(e);
+  if (moved < 6) {
+    const [mx, my] = toMap(e.clientX, e.clientY), tol = 14 * vb.w / svg.clientWidth;
+    let best = null, bd = tol;
+    D.pontos.forEach(p => { if (!show[p.conf]) return; const d = Math.hypot(p.xy[0] - mx, p.xy[1] - my); if (d < bd) { bd = d; best = p; } });
+    if (best) ficha(best);
+  }
+});
+svg.addEventListener('pointercancel', up);
+svg.addEventListener('wheel', e => { e.preventDefault(); const [mx, my] = toMap(e.clientX, e.clientY); zoomAt(e.deltaY > 0 ? 1.18 : 1 / 1.18, mx, my); }, {passive: false});
+svg.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.id) ficha(D.pontos.find(p => p.id === e.target.dataset.id)); });
+$('#zin').onclick = () => zoomAt(1 / 1.4, vb.x + vb.w / 2, vb.y + vb.h / 2);
+$('#zout').onclick = () => zoomAt(1.4, vb.x + vb.w / 2, vb.y + vb.h / 2);
+$('#zfit').onclick = () => fit();
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  $('#bg').setAttribute('href', b.dataset.bg + '.jpg'); svg.dataset.bg = b.dataset.bg; $('#rampbox').hidden = b.dataset.bg !== 'umidade_seca';
+});
+document.querySelectorAll('[data-c]').forEach(i => i.onchange = () => { show[i.dataset.c] = i.checked; apply(); });
+$('#nomes').onchange = e => { document.querySelectorAll('#lbls .rio,#lbls .rch').forEach(t => t.style.visibility = e.target.checked ? '' : 'hidden'); };
+$('#refck').onchange = e => { ['#refs', '#refpts'].forEach(q => $(q).style.display = e.target.checked ? '' : 'none'); document.querySelectorAll('#lbls [data-ref]').forEach(t => t.style.visibility = e.target.checked ? '' : 'hidden'); };
+$('#drn').onchange = e => { $('#lines').style.display = e.target.checked ? '' : 'none'; };
+const ro = new ResizeObserver(() => { if (D) apply(); }); ro.observe(box);
+
+fetch('dados.json').then(r => r.json()).then(j => { D = j; build(); const top = D.pontos.find(p => p.conf === 'alta'); if (top) ficha(top); })
+  .catch(() => { $('#ficha').innerHTML = '<p class="hint">Não foi possível carregar os dados do mapa. Recarregue a página.</p>'; });
+}
+</script>
