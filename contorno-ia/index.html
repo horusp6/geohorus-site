@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Contorno com IA · GEO HORUS</title>
+<meta name="description" content="Toque numa mata, palmeira ou talhão na imagem de satélite e a IA desenha o contorno. Depois, veja se a área está recuperando com a série de satélite.">
+<meta property="og:title" content="Contorno com IA · GEO HORUS">
+<meta property="og:description" content="Toque na imagem, a IA contorna. Veja se a área está recuperando.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+/* VOICE trabalho de campo, ferramenta
+   IDEA prancheta de campo: a foto de satélite ocupa tudo, a ficha da área sobe de baixo
+   PICTURE o próprio mapa com o contorno desenhado pela IA; na ficha, a curva da área contra a mata
+   COLOUR tinta #0B3439 (GEO HORUS), papel branco, contorno amarelo-limão, semáforo verde/âmbar/vermelho
+   TYPE Archivo 800 (títulos) + Inter
+   LAYOUT mapa em tela cheia; no celular a ficha é uma gaveta embaixo; no computador, painel à direita */
+:root{--ink:#0B3439;--muted:#56706F;--line:#D5E0DF;--paper:#FFFFFF;--soft:#E3EEEC;--bg:#F3F6F6;--lima:#E6FF3B;--ok:#1F7A4D;--mid:#B87A00;--bad:#D8262E;--f-h:"Archivo","Helvetica Neue",Arial,sans-serif;--f-b:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#E6F0EE;--muted:#9DB4B1;--line:#2A4644;--paper:#0F2427;--soft:#173336;--bg:#0A1A1C;color-scheme:dark}}
+:root[data-theme=dark]{--ink:#E6F0EE;--muted:#9DB4B1;--line:#2A4644;--paper:#0F2427;--soft:#173336;--bg:#0A1A1C;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--f-b);overflow:hidden}
+[hidden]{display:none!important}
+#mapa{position:fixed;inset:0;background:#1d2b2b}
+.topo{position:fixed;z-index:1000;top:calc(10px + env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:10px;background:var(--paper);border-radius:12px;padding:8px 12px;box-shadow:0 2px 10px rgba(0,0,0,.25);max-width:calc(100vw - 24px)}
+.topo b{font:800 17px/1.1 var(--f-h);letter-spacing:-.01em}
+.topo span{font-size:13px;color:var(--muted)}
+.topo .sep{width:1px;height:22px;background:var(--line)}
+.ficha{position:fixed;z-index:1000;left:0;right:0;bottom:0;background:var(--paper);border-radius:18px 18px 0 0;box-shadow:0 -4px 20px rgba(0,0,0,.25);padding:8px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));max-height:52vh;overflow-y:auto}
+.ficha::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 10px}
+@media (min-width:900px){.ficha{left:auto;right:16px;top:16px;bottom:16px;width:400px;border-radius:16px;max-height:none}.ficha::before{display:none}}
+.modos{display:flex;gap:6px;background:var(--soft);padding:4px;border-radius:12px;margin-bottom:10px}
+.modos button{flex:1;border:0;background:transparent;color:var(--ink);font:600 15px var(--f-b);padding:8px 6px;border-radius:9px;min-height:40px;cursor:pointer}
+.modos button[aria-pressed=true]{background:var(--paper);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.dica{font:600 18px/1.3 var(--f-h);margin:2px 0 4px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 10px}
+.barra{height:6px;background:var(--soft);border-radius:3px;overflow:hidden;margin:8px 0}
+.barra i{display:block;height:100%;width:0;background:var(--ink);transition:width .2s}
+.num{display:flex;gap:18px;flex-wrap:wrap;margin:2px 0 6px}
+.num div{display:flex;flex-direction:column}
+.num b{font:800 28px/1.05 var(--f-h);letter-spacing:-.02em;white-space:nowrap}
+.num small{color:var(--muted);font-size:13px}
+.botoes{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.botoes button{flex:1 1 auto;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 14px var(--f-b);border-radius:10px;padding:8px 10px;min-height:42px;cursor:pointer;white-space:nowrap}
+.botoes button.forte{flex:2 1 auto}
+.botoes button.forte{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.botoes button[aria-pressed=true]{background:var(--soft);border-color:var(--ink)}
+.botoes button:disabled{opacity:.45;cursor:default}
+.semaforo{display:flex;gap:12px;align-items:flex-start;border-radius:12px;padding:12px;margin:10px 0;background:var(--soft)}
+.semaforo .luz{flex:0 0 22px;height:22px;border-radius:50%;margin-top:3px;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 25%,transparent);background:currentColor}
+.semaforo b{display:block;font:800 19px/1.2 var(--f-h)}
+.semaforo p{margin:4px 0 0;font-size:14px;color:var(--ink)}
+.tamanho{display:flex;align-items:center;gap:4px;margin:2px 0 6px;font-size:14px;color:var(--muted)}
+.tamanho span{margin-right:6px}
+.tamanho button{flex:1;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 14px var(--f-b);padding:6px 4px;min-height:38px;border-radius:8px;cursor:pointer}
+.tamanho button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.graf{position:relative;height:170px;margin:6px 0 2px}
+.graf svg{position:absolute;inset:0;width:100%;height:100%}
+.legenda{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legenda i{display:inline-block;width:16px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+details{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}
+summary{cursor:pointer;font-weight:600;font-size:15px;min-height:36px;display:flex;align-items:center}
+details p,details li{font-size:14px;color:var(--ink)}
+details ul{padding-left:18px;margin:6px 0}
+.ajuste{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;font-size:14px;margin:8px 0}
+.ajuste input,.ajuste select{font:16px var(--f-b);padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);width:7.5em}
+.sobre p{color:var(--muted)}
+.sobre a{color:inherit}
+.aviso{font-size:14px;background:#FFF4D6;color:#5A4300;border-radius:10px;padding:8px 10px;margin:8px 0}
+.leaflet-container{font:13px var(--f-b)}
+.leaflet-control-attribution{font-size:11px!important;max-width:70vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:900px){.leaflet-control-attribution{max-width:none}}
+@media (max-width:899px){.leaflet-bottom{bottom:var(--ficha-h,0px)}}
+@media (min-width:900px){.leaflet-right{right:432px}}
+.alvo{width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px rgba(0,0,0,.5)}
+.alvo.mais{background:#1F7A4D}.alvo.menos{background:#D8262E}
+@media (prefers-reduced-motion:reduce){.barra i{transition:none}}
+</style>
+</head>
+<body>
+<div id="mapa" aria-label="Mapa de satélite"></div>
+<div class="topo"><b>Contorno com IA</b><div class="sep"></div><span>GEO HORUS</span></div>
+
+<section class="ficha" id="ficha" aria-live="polite">
+  <div class="modos" role="group" aria-label="Modo">
+    <button id="m-um" aria-pressed="true">Contornar</button>
+    <button id="m-todos" aria-pressed="false">Achar parecidos</button>
+  </div>
+
+  <div id="painel-msg">
+    <p class="dica" id="dica">Toque numa mata, palmeira ou talhão.</p>
+    <p class="sub" id="sub">A IA desenha o contorno. Aproxime bem antes de tocar.</p>
+    <div class="barra" id="barra" hidden><i id="barra-i"></i></div>
+  </div>
+
+  <div id="painel-res" hidden>
+    <div class="num">
+      <div><b id="r-area">–</b><small id="r-area-l">área</small></div>
+      <div><b id="r-per">–</b><small id="r-per-l">perímetro</small></div>
+    </div>
+    <div class="tamanho" id="tamanho" role="group" aria-label="Tamanho do contorno"><span>Tamanho</span>
+      <button data-n="0">Menor</button><button data-n="1">Médio</button><button data-n="2">Maior</button>
+    </div>
+    <div class="botoes" id="bt-ajuste">
+      <button id="b-mais" aria-pressed="true">+ Incluir</button>
+      <button id="b-menos" aria-pressed="false">− Tirar</button>
+      <button id="b-desfaz">Desfazer</button>
+      <button id="b-novo">Novo</button>
+    </div>
+    <div class="botoes">
+      <button class="forte" id="b-traj">Está recuperando?</button>
+      <button id="b-kml">KML</button>
+      <button id="b-geo">GeoJSON</button>
+    </div>
+    <p class="sub" id="ajuda-ajuste">Pegou pedaço demais ou de menos? Troque o tamanho, ou toque em “+ Incluir” / “− Tirar” e depois na imagem.</p>
+  </div>
+
+  <div id="painel-traj" hidden>
+    <div class="semaforo" id="sem"><span class="luz"></span><div><b id="sem-t">–</b><p id="sem-p"></p></div></div>
+    <div class="graf" id="graf"></div>
+    <div class="legenda"><span><i style="background:var(--lima);outline:1px solid #8a9a00"></i>sua área (período seco)</span><span><i style="background:var(--muted)"></i>mata vizinha = 100%</span></div>
+    <details id="det">
+      <summary>Detalhes e ajustes</summary>
+      <div class="ajuste"><label for="a-ini">A recuperação começou em</label><select id="a-ini"></select></div>
+      <div class="ajuste"><label for="a-meta">Meta do plano: parecer mata em</label><select id="a-meta"><option value="0">sem meta</option><option>5</option><option>8</option><option>10</option><option>15</option></select></div>
+      <div id="det-num"></div>
+      <p><b>Como é feito.</b> Para cada semestre de 2017 a 2026 tiramos a mediana do NDVI (Sentinel-2, 10 m, sem nuvem) dentro do contorno e numa mata vizinha que ficou verde todos os anos. A conta é <i>área ÷ mata</i>: assim um ano seco não parece desmatamento. O semáforo usa só o período seco (set–fev), quando pasto e mata mais se diferenciam.</p>
+      <ul>
+        <li><b>Verde</b>: já parece mata (≥ 90% da mata vizinha) ou está subindo no ritmo da meta.</li>
+        <li><b>Amarelo</b>: subindo devagar, ou a série não é clara.</li>
+        <li><b>Vermelho</b>: queda forte recente (corte, fogo, colheita) ou anos sem subir.</li>
+      </ul>
+      <p><b>Limites, com franqueza.</b> É triagem para decidir onde ir a campo, não laudo. NDVI vê verde, não espécie: capim alto, cana e eucalipto também ficam “verdes”. Áreas com menos de ~0,3 ha têm poucos pixels de 10 m. Nesta demonstração a série só existe no quadrado tracejado (entorno da ESEC de Murici, AL); em qualquer outro lugar o contorno funciona, a série não.</p>
+    </details>
+  </div>
+
+  <details class="sobre">
+    <summary>Sobre esta ferramenta</summary>
+    <p>A IA é o SlimSAM (versão leve do Segment Anything, da Meta, licença Apache-2.0). Ela roda no seu aparelho: a imagem não sai dele. Na primeira vez baixa uns 15 MB, depois fica guardada.</p>
+    <p>Imagem: Esri World Imagery (só para ver e contornar). Série: Copernicus Sentinel-2 (ESA), dados abertos.</p>
+    <p>Protótipo da <a href="https://geohorus.com">GEO HORUS</a> · Paulo Santos Neto, geógrafo. Contorno e semáforo são triagem: conferir em campo antes de usar em laudo, CAR ou PRA.</p>
+  </details>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-contour@4.0.2/dist/d3-contour.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
