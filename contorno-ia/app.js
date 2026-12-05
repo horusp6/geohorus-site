@@ -282,6 +282,12 @@ function avaliar(res, inicio, meta) {
   const pct = x => Math.round(x * 100) + '%';
   const base = `Hoje a área tem ${pct(atual)} do verde da mata vizinha (em ${uso[0].ano} tinha ${pct(ini)}).`;
   const det = { atual, ini, inc, queda };
+  // Revisão 05/12/2026: cana e lavoura caem e voltam todo ano (colheita). Sem esta regra, o semáforo daria
+  // "Queda forte" ou "Está recuperando" para um talhão. Conta, em todos os anos secos, quedas e subidas de ≥ 15 pontos.
+  let quedas = 0, subidas = 0;
+  for (let i = 1; i < sec.length; i++) { const d = sec[i].rel - sec[i - 1].rel; if (d <= -0.15) quedas++; else if (d >= 0.15) subidas++; }
+  det.quedas = quedas; det.subidas = subidas;
+  if (quedas >= 2 && subidas >= 2) return { cor: 'mid', t: 'Parece lavoura (cai e volta)', p: base + ` O verde caiu e voltou ${Math.min(quedas, subidas)} vezes: padrão de colheita (cana, roça) ou de corte repetido, não de mata se recuperando. Confira em campo ou na imagem.`, det };
   if (queda <= -0.2) return { cor: 'bad', t: 'Queda forte no último ano', p: base + ' Caiu de repente: pode ser corte, fogo ou colheita. Vale ir a campo.', det };
   if (meta > 0) {
     const anos = uso.at(-1).ano - inicio, esperado = Math.min(.9, ini + (.9 - ini) * anos / meta);
@@ -317,7 +323,7 @@ function mostrarAvaliacao() {
   const cor = { ok: 'var(--ok)', mid: 'var(--mid)', bad: 'var(--bad)' }[a.cor];
   $('sem').style.color = cor; $('sem-t').style.color = 'var(--ink)'; $('sem-t').textContent = a.t; $('sem-p').textContent = a.p;
   const d = a.det || {};
-  $('det-num').innerHTML = `<p style="font-size:13px;color:var(--muted)">Pixels na área: ${ultimoRes.pixels} · na mata de referência: ${ultimoRes.refPixels}` + (Number.isFinite(d.inc) ? ` · tendência (Theil–Sen, últimos 6 anos): ${(d.inc * 100).toFixed(1)} pontos/ano` : '') + (Number.isFinite(d.queda) ? ` · maior queda recente: ${(d.queda * 100).toFixed(0)} pontos` : '') + '</p>';
+  $('det-num').innerHTML = `<p style="font-size:13px;color:var(--muted)">Pixels na área: ${ultimoRes.pixels} · na mata de referência: ${ultimoRes.refPixels}` + (Number.isFinite(d.inc) ? ` · tendência (Theil–Sen, últimos 6 anos): ${(d.inc * 100).toFixed(1)} pontos/ano` : '') + (Number.isFinite(d.queda) ? ` · maior queda recente: ${(d.queda * 100).toFixed(0)} pontos` : '') + (d.quedas ? ` · quedas/subidas fortes na série: ${d.quedas}/${d.subidas}` : '') + '</p>';
   grafico(ultimoRes);
 }
 $('a-ini').innerHTML = Array.from({ length: 8 }, (_, i) => `<option>${2017 + i}</option>`).join('');
