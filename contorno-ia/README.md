@@ -31,7 +31,7 @@ Aqui: **a IA desenha o contorno no celular → o satélite diz se a área está 
 
 ## Limites (com franqueza)
 
-- **Triagem, não laudo.** NDVI vê "verde", não espécie: capim alto, cana e eucalipto também ficam verdes. Cana tem queda todo ano (colheita): desde 05/12/2026 o semáforo reconhece o padrão "cai e volta" (2 ou mais quedas e subidas de 15 pontos nos anos secos) e avisa "Parece lavoura" em vez de dar vermelho ou verde.
+- **Triagem, não laudo.** NDVI vê "verde", não espécie: capim alto, cana e eucalipto também ficam verdes. O semáforo é a regra única de `/regeneracao/semaforo.js`, a mesma do Monitor de Regeneração. Cana tem queda todo ano (colheita): desde 05/12/2026 o semáforo reconhece o padrão "cai e volta" (2 ou mais quedas e subidas de 15 pontos nos anos secos) e avisa "Parece lavoura" em vez de dar vermelho ou verde.
 - **A série só existe no quadrado demo.** Fora dele, o contorno funciona e a série não. Para qualquer lugar, falta um serviço (Google Earth Engine ou Sentinel-2 via STAC num servidor).
 - Área < ~0,3 ha tem poucos pixels de 10 m.
 - O SlimSAM é a versão leve do SAM: contorno bom em manchas com borda clara, fraco em borda difusa. Não entende texto ("palmeira"); para isso seria o SAM 3 ou Grounding DINO num servidor com GPU.
