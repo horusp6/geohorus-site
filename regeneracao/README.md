@@ -18,7 +18,7 @@ As duas dependem do que o técnico observa e digita; o satélite entra como imag
    - Satélite: cobertura com verde de mata no seco, distância à mata nativa, solo à mostra no seco.
    - Campo (opcional, na própria tela): regenerantes/ha, nº de espécies, invasoras, solo. A classe final é a mediana das classes dos critérios preenchidos, arredondada para baixo (conservadora).
    - Contexto: APP modelada (30 m de córrego, 50 m de nascente, declive > 45°), declividade, cobertura de árvores em 2000, mata perdida 2001–2024 (e quanto depois de 22/07/2008), mata no entorno de 200 e 600 m, cobertura ESA 2021, fogo MODIS.
-3. **Acompanhamento**: verde da área ÷ mata vizinha por semestre (Sentinel-2, 2017–2026), semáforo com início e meta, radar Sentinel-1 (estrutura, atravessa nuvem), alertas (queda brusca, perda Hansen **cruzada com o Sentinel-2**, APP sem recomposição).
+3. **Acompanhamento**: verde da área ÷ mata vizinha por semestre (Sentinel-2, 2017–2026), semáforo com início e meta (regra única em `semaforo.js`, a mesma do Contorno com IA, que reconhece lavoura que cai e volta), radar Sentinel-1 (estrutura, atravessa nuvem), alertas (queda brusca, perda Hansen **cruzada com o Sentinel-2**, APP sem recomposição).
 4. **Relatório**: PDF de uma página e GeoJSON com os resultados.
 
 ## Dados (`dados/`)

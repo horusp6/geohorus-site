@@ -192,26 +192,8 @@ function mostrarDiag() {
 }
 
 // ---------- acompanhamento ----------
-function avaliar(r, inicio, meta) {
-  const sec = r.serie.filter(s => s.p.endsWith('seca') && Number.isFinite(s.rel)).map(s => ({ ano: +s.p.slice(0, 4), rel: s.rel }));
-  const uso = sec.filter(s => s.ano >= inicio);
-  if (uso.length < 3) return { cor: 'mid', t: 'Série curta demais', p: 'Poucos anos com imagem limpa depois do início escolhido.' };
-  const atualV = (uso.at(-1).rel + (uso.at(-2)?.rel ?? uso.at(-1).rel)) / 2, ini = uso[0].rel;
-  const ult = uso.slice(-6), inc = theilSen(ult.map(s => s.ano), ult.map(s => s.rel));
-  const pico = Math.max(...uso.slice(-4, -1).map(s => s.rel)), queda = uso.at(-1).rel - pico;
-  const base = `Hoje a área tem ${pct(atualV)} do verde da mata vizinha (em ${uso[0].ano} tinha ${pct(ini)}).`;
-  if (queda <= -0.2) return { cor: 'bad', t: 'Queda forte no último ano', p: base + ' Caiu de repente: pode ser corte, fogo ou roçada. Vale vistoriar.' };
-  if (meta > 0) {
-    const anos = uso.at(-1).ano - inicio, esperado = Math.min(.9, ini + (.9 - ini) * anos / meta);
-    if (atualV >= esperado - .05) return { cor: 'ok', t: 'No ritmo da meta', p: base + ` A meta pedia uns ${pct(esperado)} a esta altura.` };
-    if (atualV >= esperado - .15) return { cor: 'mid', t: 'Um pouco atrás da meta', p: base + ` A meta pedia uns ${pct(esperado)}.` };
-    return { cor: 'bad', t: 'Bem atrás da meta', p: base + ` A meta pedia uns ${pct(esperado)}. Vale vistoriar.` };
-  }
-  if (atualV >= .9) return { cor: 'ok', t: 'Já parece mata', p: base };
-  if (inc >= .02 && atualV >= ini + .08) return { cor: 'ok', t: 'Está recuperando', p: base + ` Sobe cerca de ${Math.round(inc * 100)} pontos por ano.` };
-  if (atualV < .75 && inc < .01 && uso.length >= 5) return { cor: 'bad', t: 'Sem sinal de recuperação', p: base + ' Faz anos que não sobe.' };
-  return { cor: 'mid', t: 'Devagar ou inconclusivo', p: base + ' A curva oscila; olhe o gráfico e, se precisar, vá a campo.' };
-}
+// regra única do semáforo (mesma do Contorno com IA): semaforo.js
+const avaliar = (r, inicio, meta) => semaforoRecuperacao(r.serie, inicio, meta);
 function svgSerie(el, linhas, { lo, hi, ticks, fmt, rot }) {
   const draw = () => {
     const W = el.clientWidth || 380, H = el.clientHeight || 170, m = { l: 44, r: 8, t: 10, b: 22 }, n = ND.per.length;
