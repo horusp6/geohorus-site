@@ -33,6 +33,14 @@ Tudo numa grade EPSG:3857 de 512 × 512 (≈ 9,4 m) no quadrado demo de ≈ 23 k
 | `radar_fogo.json` | metadados S1 e anos com fogo | MODIS MCD64A1 v6.1 (nenhuma cicatriz no quadrado em 2017–2026) |
 | `exemplos.geojson`, `ucs.geojson` | 3 áreas de exemplo, todas dentro da ESEC (terra pública); limite da ESEC | gerados pelos scripts; CNUC/MMA |
 
+### Caso real (`dados/prad/`, abre com `?janela=prad`)
+
+PRAD executado por Paulo Santos Neto (APP de riacho e de três nascentes, antiga área de cana, plantio concluído em 2023), publicado com autorização do proprietário. Só o polígono do PRAD, sem o limite do imóvel nem nomes. Polígono digitalizado do mapa do projeto (UTM SIRGAS 2000 24S; área conferida com a do projeto, diferença < 1 %). Mesmas bases e mesma grade (janela z14 x=6500-6501, y=8676-8677), mais uma foto de drone de 10/2023 sem metadados.
+
+O que o caso mostra: o Sentinel-2 de 10 m ainda não separa as mudas de 2023 do capim (curva estável, semáforo "inconclusivo"), e a imagem Esri de alta resolução neste ponto é de 2013 em todas as versões do Wayback. É o caso em que o campo e o drone confirmam o que o satélite ainda não vê; a série fica como linha de base.
+
+Para gerar outra janela: `00_ndvi_01_buscar_cenas.py <lat> <lon>` e depois os demais scripts na mesma pasta (os tiles de WorldCover, Hansen e DEM saem da latitude e longitude).
+
 Scripts em `scripts/` (rodar com `python -I script.py <pasta>`): `00_ndvi_*` (série NDVI, do Contorno com IA), `01_bases_estaticas.py`, `02_radar_e_fogo.py`, `03_exemplos_e_vetores.py`.
 
 **Base testada e descartada:** altura de dossel Meta/WRI 1 m (Tolan et al., 2024). Nesta área marca 0 m em boa parte da mata fechada visível na imagem; ficou fora para não induzir erro.

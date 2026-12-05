@@ -1,9 +1,11 @@
-import math, json
+import math, json, sys
+# Uso: python 00_ndvi_01_buscar_cenas.py [lat lon]  (padrão: entorno da ESEC de Murici/AL)
 from pystac_client import Client
 from pyproj import Transformer
 def t(lat,lon,z):
     x=(lon+180)/360*2**z; y=(1-math.log(math.tan(math.radians(lat))+1/math.cos(math.radians(lat)))/math.pi)/2*2**z; return int(x),int(y)
-z=14; cx,cy=t(-9.255,-35.865,z)
+LAT,LON=(float(sys.argv[1]),float(sys.argv[2])) if len(sys.argv)>2 else (-9.255,-35.865)
+z=14; cx,cy=t(LAT,LON,z)
 x0,y0=cx-1,cy-1; x1,y1=cx+1,cy+1  # tiles x0..x1-1
 R=20037508.342789244; s=2*R/2**z
 minx=-R+x0*s; maxx=-R+x1*s; maxy=R-y0*s; miny=R-y1*s

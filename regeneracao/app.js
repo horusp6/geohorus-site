@@ -5,8 +5,13 @@ const $ = id => document.getElementById(id);
 const R = 6378137, rad = d => d * Math.PI / 180;
 const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
 
+// ---------- janela de dados ----------
+// murici = área pública de demonstração (entorno da ESEC de Murici/AL); prad = caso real de PRAD executado (só o polígono do PRAD)
+const JAN = new URLSearchParams(location.search).get('janela') === 'prad' ? 'prad' : 'murici';
+const DIR = JAN === 'prad' ? 'dados/prad/' : 'dados/';
+
 // ---------- mapa ----------
-const mapa = L.map('mapa', { zoomControl: false, maxZoom: 19 }).setView([-9.254, -35.881], 14);
+const mapa = L.map('mapa', { zoomControl: false, maxZoom: 19 }).setView(JAN === 'prad' ? [-10.596, -37.134] : [-9.254, -35.881], 14);
 L.tileLayer(ESRI, { maxZoom: 19, maxNativeZoom: 18, attribution: 'Imagem © Esri, Maxar, Earthstar Geographics · Dados: Copernicus, Hansen/UMD, ESA WorldCover, NASA, MMA' }).addTo(mapa);
 L.control.zoom({ position: 'topright' }).addTo(mapa);
 L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(mapa);
@@ -88,7 +93,7 @@ function montarCamadas() {
   L.control.layers(null, L1, { position: 'topright', collapsed: true }).addTo(mapa);
   L1['APP modelada e córregos'].addTo(mapa);
   L.rectangle(lim, { color: '#fff', weight: 1.5, dashArray: '6 6', fill: false, interactive: false }).addTo(mapa);
-  fetch('dados/ucs.geojson').then(r => r.json()).then(g => L.geoJSON(g, { interactive: false, style: { color: '#ffffff', weight: 2, fill: false, dashArray: '2 5', opacity: .9 } }).addTo(mapa)
+  if (JAN === 'murici') fetch('dados/ucs.geojson').then(r => r.json()).then(g => L.geoJSON(g, { interactive: false, style: { color: '#ffffff', weight: 2, fill: false, dashArray: '2 5', opacity: .9 } }).addTo(mapa)
     .eachLayer(l => l.bindTooltip('ESEC de Murici (CNUC/MMA)', { permanent: false }))).catch(() => {});
 }
 
@@ -221,7 +226,7 @@ function svgSerie(el, linhas, { lo, hi, ticks, fmt, rot }) {
 const seco = i => ND.per[i].endsWith('seca'), todos = () => true;
 async function carregarRadar() {
   if (S1) return S1;
-  const buf = await (await fetch('dados/s1vh.bin')).arrayBuffer();
+  const buf = await (await fetch(DIR + 's1vh.bin')).arrayBuffer();
   S1 = new Uint8Array(buf); return S1;
 }
 async function mostrarAcomp() {
@@ -262,13 +267,15 @@ async function mostrarAcomp() {
 }
 
 // ---------- escolher área ----------
-function abrirArea(polis, nome, desc) {
+function abrirArea(polis, nome, desc, extra = {}) {
   const r = calcular(polis, nome, desc);
   if (r.fora) { alert('A área precisa estar dentro do quadrado tracejado nesta prévia.'); return; }
   atual = r; gArea.clearLayers(); gDes.clearLayers();
   const lay = L.polygon(polis.map(p => p.map(a => a.map(([x, y]) => [y, x]))), { color: '#E6FF3B', weight: 3, fillColor: '#E6FF3B', fillOpacity: .15 }).addTo(gArea);
   mapa.fitBounds(lay.getBounds(), { paddingTopLeft: [20, 70], paddingBottomRight: innerWidth >= 900 ? [480, 20] : [20, Math.min(innerHeight * .55, 420)], maxZoom: 17 });
   $('r-nome').textContent = nome; $('r-desc').textContent = desc || '';
+  $('r-foto').hidden = !extra.foto; if (extra.foto) { const im = $('r-foto').querySelector('img'); im.src = DIR + extra.foto; im.alt = extra.foto_legenda || ''; im.onclick = () => im.classList.toggle('grande'); $('r-foto').querySelector('figcaption').textContent = extra.foto_legenda || ''; }
+  $('r-nota').hidden = !extra.nota; $('r-nota').textContent = extra.nota || '';
   $('r-area').textContent = fmtHa(r.areaHa); $('r-app').textContent = pct(r.fApp); $('r-verde').textContent = pct(r.verde);
   painel('p-res'); aba('diag'); mostrarDiag();
   r.acompFeito = false;
@@ -345,17 +352,21 @@ $('b-pdf').onclick = async () => {
 // ---------- carga inicial ----------
 (async () => {
   try {
-    [M, RF, EX] = await Promise.all(['dados/base.json', 'dados/radar_fogo.json', 'dados/exemplos.geojson'].map(u => fetch(u).then(r => r.json())));
-    const mN = await fetch('dados/ndvi.json').then(r => r.json());
+    [M, RF, EX] = await Promise.all(['base.json', 'radar_fogo.json', 'exemplos.geojson'].map(u => fetch(DIR + u).then(r => r.json())));
+    const mN = await fetch(DIR + 'ndvi.json').then(r => r.json());
     const tB = M.camadas.length * NN, tN = mN.periodos.length * NN, soma = tB + tN;
-    const bb = await baixarBin('dados/base.bin', tB, 'base', 0, soma);
+    const bb = await baixarBin(DIR + 'base.bin', tB, 'base', 0, soma);
     M.camadas.forEach((c, k) => camada[c] = bb.subarray(k * NN, (k + 1) * NN));
-    ND = { per: mN.periodos, buf: await baixarBin('dados/ndvi.bin', tN, 'ndvi', tB, soma) };
+    ND = { per: mN.periodos, buf: await baixarBin(DIR + 'ndvi.bin', tN, 'ndvi', tB, soma) };
     montarCamadas();
     $('lista-ex').innerHTML = EX.features.map((f, i) => `<button data-i="${i}"><b>${esc(f.properties.nome)}</b><small>${esc(f.properties.descricao)}</small></button>`).join('');
-    $('lista-ex').querySelectorAll('button').forEach(b => b.onclick = () => { const f = EX.features[+b.dataset.i]; $('s-ini').value = f.properties.inicio || 2017; abrirArea([f.geometry.coordinates], f.properties.nome, f.properties.descricao); });
+    const abrirEx = f => { $('s-ini').value = f.properties.inicio || 2017; abrirArea(f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : [f.geometry.coordinates], f.properties.nome, f.properties.descricao, f.properties); };
+    $('lista-ex').querySelectorAll('button').forEach(b => b.onclick = () => abrirEx(EX.features[+b.dataset.i]));
+    document.querySelectorAll('[data-jan]').forEach(el => el.hidden = el.dataset.jan !== JAN);
     painel('p-inicio');
-    const [a, b, c, d] = M.b4326; mapa.fitBounds([[b, a], [d, c]], { paddingTopLeft: [10, 60], paddingBottomRight: innerWidth >= 900 ? [470, 10] : [10, Math.min(innerHeight * .55, 420)] });
+    const caso = EX.features.find(f => f.properties.abrir);
     window.regeneracao = { mapa, abrirArea, estado: () => atual, EX };
+    if (caso) { abrirEx(caso); return; }
+    const [a, b, c, d] = M.b4326; mapa.fitBounds([[b, a], [d, c]], { paddingTopLeft: [10, 60], paddingBottomRight: innerWidth >= 900 ? [470, 10] : [10, Math.min(innerHeight * .55, 420)] });
   } catch (e) { $('carga-t').textContent = 'Não consegui carregar as bases: ' + e.message; }
 })();

@@ -1,0 +1,46 @@
+{
+ "periodos": [
+  "2017-chuva",
+  "2017-seca",
+  "2018-chuva",
+  "2018-seca",
+  "2019-chuva",
+  "2019-seca",
+  "2020-chuva",
+  "2020-seca",
+  "2021-chuva",
+  "2021-seca",
+  "2022-chuva",
+  "2022-seca",
+  "2023-chuva",
+  "2023-seca",
+  "2024-chuva",
+  "2024-seca",
+  "2025-chuva",
+  "2025-seca",
+  "2026-chuva",
+  "2026-seca"
+ ],
+ "largura": 512,
+ "altura": 512,
+ "escala": 200,
+ "semdado": 255,
+ "b3857": [
+  -4136160.474567458,
+  -1188748.6638910621,
+  -4131268.504757207,
+  -1183856.694080811
+ ],
+ "b4326": [
+  -37.15576171875001,
+  -10.61741806795031,
+  -37.11181640625,
+  -10.574222078332816
+ ],
+ "fonte": "Sentinel-2 L2A (Copernicus/ESA) via Earth Search (Element 84), mediana semestral do NDVI com máscara SCL",
+ "cenas": [
+  0
+ ],
+ "nota": "Semestre chuva = mar a ago; seca = set a fev (o ano é o de setembro). Cenas de 01/2017 a 02/12/2026 com nuvem da cena < 70%. Grade EPSG:3857 512x512 (~9,4 m) alinhada aos tiles z14 x=6500-6501, y=8676-8677. Valor = NDVI*200; 255 = sem dado.",
+ "area": "Janela ao redor de um PRAD executado (caso real, sem limite do imóvel)"
+}

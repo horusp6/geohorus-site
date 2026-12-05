@@ -1,0 +1,59 @@
+{
+ "s1": {
+  "periodos": [
+   "2017-chuva",
+   "2017-seca",
+   "2018-chuva",
+   "2018-seca",
+   "2019-chuva",
+   "2019-seca",
+   "2020-chuva",
+   "2020-seca",
+   "2021-chuva",
+   "2021-seca",
+   "2022-chuva",
+   "2022-seca",
+   "2023-chuva",
+   "2023-seca",
+   "2024-chuva",
+   "2024-seca",
+   "2025-chuva",
+   "2025-seca",
+   "2026-chuva",
+   "2026-seca"
+  ],
+  "cenas": [
+   14,
+   15,
+   14,
+   15,
+   15,
+   17,
+   14,
+   15,
+   16,
+   15,
+   15,
+   15,
+   14,
+   14,
+   11,
+   11,
+   15,
+   15,
+   16,
+   7
+  ],
+  "escala": "(dB+30)*8",
+  "semdado": 255,
+  "fonte": "Sentinel-1 RTC (Copernicus/ESA; correção de terreno Catalyst/Microsoft Planetary Computer), VH, mediana semestral"
+ },
+ "fogo": {
+  "camadas": [
+   "anos_com_fogo",
+   "ultimo_ano_menos_2000"
+  ],
+  "anos": [],
+  "fonte": "MODIS MCD64A1 v6.1 (NASA/USGS), área queimada mensal, 500 m"
+ }
+}

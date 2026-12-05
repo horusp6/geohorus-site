@@ -1,4 +1,4 @@
-# 01_bases_estaticas.py — bases estáticas do quadrado demo (entorno da ESEC de Murici/AL)
+# 01_bases_estaticas.py — bases estáticas de uma janela de demonstração (padrão: entorno da ESEC de Murici/AL)
 # Grade: EPSG:3857, 512 x 512 (~9,55 m), a mesma da série NDVI do Contorno com IA (ndvi.json).
 # Saída: base.bin (camadas uint8 de 512x512 empilhadas) + base.json (metadados) + ucs.geojson + drenagem.geojson
 # Uso: python -I 01_bases_estaticas.py <pasta_trabalho>
@@ -17,7 +17,16 @@ J = json.load(open(f'{W}/ndvi.json'))
 B = J['b3857']; N = 512
 TR = from_bounds(*B, N, N)
 PX = (B[2] - B[0]) / N            # tamanho do pixel em metros "Mercator"
-K = np.cos(np.radians(-9.254))    # fator de escala de Mercator nesta latitude -> metros reais
+LATc = (J['b4326'][1] + J['b4326'][3]) / 2; LONc = (J['b4326'][0] + J['b4326'][2]) / 2
+K = np.cos(np.radians(LATc))      # fator de escala de Mercator nesta latitude -> metros reais
+import math
+def ns(v, w): return ('S' if v < 0 else 'N') + f'{abs(v):0{w}d}'
+def ew(v): return ('W' if v < 0 else 'E') + f'{abs(v):03d}'
+# nomes dos tiles de cada base (a janela cabe num tile só de cada uma)
+WC_TILE = ns(math.floor(LATc / 3) * 3, 2) + ew(math.floor(LONc / 3) * 3)
+HA_TILE = f'{abs(math.ceil(LATc / 10) * 10):02d}' + ('S' if math.ceil(LATc / 10) * 10 < 0 else 'N') + '_' + f'{abs(math.floor(LONc / 10) * 10):03d}' + ('W' if LONc < 0 else 'E')
+DEM_TILE = ns(math.floor(LATc), 2) + '_00_' + ew(math.floor(LONc)) + '_00'
+print('tiles', WC_TILE, HA_TILE, DEM_TILE)
 PXm = PX * K
 print('pixel real (m):', round(PXm, 2))
 
@@ -27,11 +36,11 @@ def rd(href, res, crs='EPSG:3857', tr=TR, w=N, h=N):
         return v.read(1)
 
 # 1) ESA WorldCover 2021 v200 (10 m) — classe por pixel
-wc = rd('/vsicurl/https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S12W036_Map.tif', Resampling.mode)
+wc = rd('/vsicurl/https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_' + WC_TILE + '_Map.tif', Resampling.mode)
 print('WorldCover classes', np.unique(wc, return_counts=True))
 
 # 2) Hansen GFC v1.12: cobertura arbórea 2000 (%) e ano de perda (1..24 = 2001..2024)
-HB = 'https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_{}_00N_040W.tif'
+HB = 'https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_{}_' + HA_TILE + '.tif'
 tc = rd('/vsicurl/' + HB.format('treecover2000'), Resampling.bilinear)
 loss = rd('/vsicurl/' + HB.format('lossyear'), Resampling.nearest)
 print('perda Hansen px', (loss > 0).sum())
@@ -41,7 +50,7 @@ buf = 3000 / K
 Bb = [B[0] - buf, B[1] - buf, B[2] + buf, B[3] + buf]
 Nb = int(round((Bb[2] - Bb[0]) / (PX * 3)))     # ~28 m para a drenagem
 TRb = from_bounds(*Bb, Nb, Nb)
-DEMURL = '/vsicurl/https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S10_00_W036_00_DEM/Copernicus_DSM_COG_10_S10_00_W036_00_DEM.tif'
+DEMURL = f'/vsicurl/https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_{DEM_TILE}_DEM/Copernicus_DSM_COG_10_{DEM_TILE}_DEM.tif'
 demb = rd(DEMURL, Resampling.bilinear, tr=TRb, w=Nb, h=Nb).astype('f4')
 dem = rd(DEMURL, Resampling.bilinear).astype('f4')
 gy, gx = np.gradient(dem, PXm)
