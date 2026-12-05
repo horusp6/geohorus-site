@@ -1,0 +1,38 @@
+{
+ "camadas": [
+  "wc",
+  "tc2000",
+  "perda",
+  "declive",
+  "elev",
+  "app",
+  "mata",
+  "dist",
+  "rios"
+ ],
+ "largura": 512,
+ "altura": 512,
+ "b3857": [
+  -3996739.3349752966,
+  -1037097.5997732729,
+  -3991847.3651650455,
+  -1032205.6299630217
+ ],
+ "b4326": [
+  -35.90332031250001,
+  -9.275622176792112,
+  -35.85937500000001,
+  -9.232248799418686
+ ],
+ "pixel_m": 9.43,
+ "escalas": {
+  "elev": 0.5,
+  "dist": 10
+ },
+ "fontes": {
+  "wc": "ESA WorldCover 2021 v200, 10 m (Zanaga et al., 2022), CC BY 4.0",
+  "tc2000/perda": "Hansen/UMD/Google/USGS/NASA Global Forest Change v1.12 (2000–2024), CC BY 4.0",
+  "elev/declive/rios/app": "Copernicus DEM GLO-30 (ESA/UE); drenagem D8 modelada (limiar 0,5 km²); APP simplificada (art. 4º Lei 12.651/2012)",
+  "mata": "árvore no WorldCover 2021 e NDVI do seco ≥ 0,70 em 2023–2025 (Sentinel-2), manchas ≥ 1 ha"
+ }
+}

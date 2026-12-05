@@ -1,0 +1,52 @@
+# Monitor de Regeneração (prévia)
+
+Ferramenta da GEO HORUS para **diagnosticar** e **acompanhar** áreas em recuperação (APP, PRAD, PRA) a partir de satélite e bases abertas. Rota planejada: `geohorus.com/regeneracao/`. **Ainda não está no ar**: vive na branch `regeneracao` até o Paulo dizer "pode publicar".
+
+## Por que existe
+
+A Embrapa tem duas ferramentas de referência para a recomposição da vegetação nativa:
+
+- **WebAmbiente** (Embrapa com MMA, lançado em 2018; ligado ao SICAR pelo Módulo de Regularização Ambiental desde 2021): o usuário informa local e condições da área; o sistema classifica o potencial de regeneração natural e sugere estratégia, espécies e um PRADA simplificado.
+- **AgroTag VEG** (Embrapa Meio Ambiente): aplicativo Android + WebGIS para registrar em campo a recomposição de APP, Reserva Legal e uso restrito (fotos, desenho da gleba, indicadores em parcelas de 100 m²).
+
+As duas dependem do que o técnico observa e digita; o satélite entra como imagem de fundo. Esta prévia testa o caminho complementar: **calcular automaticamente, com bases abertas, os critérios que dá para medir de longe** (mesmos limiares do roteiro da Embrapa, Documentos 373, 2021) e acompanhar a área por série temporal, deixando para o campo só o que só o campo vê.
+
+## O que faz
+
+1. **Escolher a área**: 3 exemplos prontos, desenhar no mapa, ou abrir KML/GeoJSON (o arquivo não sai do navegador).
+2. **Diagnóstico**: pré-classificação do potencial de regeneração (alto/médio/baixo) e estratégia sugerida.
+   - Satélite: cobertura com verde de mata no seco, distância à mata nativa, solo à mostra no seco.
+   - Campo (opcional, na própria tela): regenerantes/ha, nº de espécies, invasoras, solo. A classe final é a mediana das classes dos critérios preenchidos, arredondada para baixo (conservadora).
+   - Contexto: APP modelada (30 m de córrego, 50 m de nascente, declive > 45°), declividade, cobertura de árvores em 2000, mata perdida 2001–2024 (e quanto depois de 22/07/2008), mata no entorno de 200 e 600 m, cobertura ESA 2021, fogo MODIS.
+3. **Acompanhamento**: verde da área ÷ mata vizinha por semestre (Sentinel-2, 2017–2026), semáforo com início e meta, radar Sentinel-1 (estrutura, atravessa nuvem), alertas (queda brusca, perda Hansen **cruzada com o Sentinel-2**, APP sem recomposição).
+4. **Relatório**: PDF de uma página e GeoJSON com os resultados.
+
+## Dados (`dados/`)
+
+Tudo numa grade EPSG:3857 de 512 × 512 (≈ 9,4 m) no quadrado demo de ≈ 23 km² no entorno da ESEC de Murici (AL), área pública. Nenhum imóvel identificado.
+
+| Arquivo | Conteúdo | Fonte |
+|---|---|---|
+| `ndvi.bin` | 20 semestres × NDVI×200 | Sentinel-2 L2A (Earth Search), mediana semestral, máscara SCL (mesma série do Contorno com IA) |
+| `s1vh.bin` | 20 semestres × (VH dB + 30)×8 | Sentinel-1 RTC (Planetary Computer), mediana semestral |
+| `base.bin` | wc, tc2000, perda, declive, elev, app, mata, dist, rios | ESA WorldCover 2021; Hansen GFC v1.12; Copernicus DEM GLO-30 (drenagem D8, limiar 0,5 km²) |
+| `radar_fogo.json` | metadados S1 e anos com fogo | MODIS MCD64A1 v6.1 (nenhuma cicatriz no quadrado em 2017–2026) |
+| `exemplos.geojson`, `ucs.geojson` | 3 áreas de exemplo, todas dentro da ESEC (terra pública); limite da ESEC | gerados pelos scripts; CNUC/MMA |
+
+Scripts em `scripts/` (rodar com `python -I script.py <pasta>`): `00_ndvi_*` (série NDVI, do Contorno com IA), `01_bases_estaticas.py`, `02_radar_e_fogo.py`, `03_exemplos_e_vetores.py`.
+
+**Base testada e descartada:** altura de dossel Meta/WRI 1 m (Tolan et al., 2024). Nesta área marca 0 m em boa parte da mata fechada visível na imagem; ficou fora para não induzir erro.
+
+## Limites (com franqueza)
+
+- Triagem para decidir onde ir a campo, não laudo. NDVI vê "verde", não espécie: capim alto, cana e eucalipto também ficam verdes.
+- 10 m não vê muda pequena nem conta regenerantes; por isso esses critérios ficam para o campo.
+- APP modelada no MDE de 30 m (de superfície), não é a hidrografia oficial. Mata de referência estimada.
+- Os limiares "verde de mata no seco" (≥ 85% da mata vizinha) e "solo à mostra" (NDVI seco < 0,30; ≤ 10% alto, ≤ 50% médio) são aproximação nossa dos critérios do roteiro, **sem validação de campo ainda**.
+- MODIS (500 m) é grosso para áreas pequenas.
+
+## Para escalar
+
+Qualquer polígono do Brasil via Google Earth Engine; MapBiomas (cobertura 1985–2024, Fogo, vegetação secundária) e Alerta; CAR/SICAR e embargos públicos; validação com drone e parcelas (protocolos estaduais do PRA).
+
+Responsável técnico: Paulo Santos Neto, geógrafo · GEO HORUS · geohorus.com

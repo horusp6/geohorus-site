@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Monitor de Regeneração (prévia) · GEO HORUS</title>
+<meta name="description" content="Diagnóstico e acompanhamento de áreas em recuperação (APP, PRAD, PRA) a partir de satélite e bases abertas, com os critérios do roteiro da Embrapa.">
+<meta property="og:title" content="Monitor de Regeneração (prévia) · GEO HORUS">
+<meta property="og:description" content="Escolha uma área: o satélite faz o diagnóstico e acompanha a recuperação desde 2017.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+/* VOICE ferramenta de técnico de órgão ambiental e consultor; direta, sem jargão de TI
+   IDEA prancheta de vistoria: o mapa ocupa tudo, a ficha da área fica ao lado (computador) ou embaixo (celular)
+   COLOUR tinta #0B3439 (GEO HORUS), papel branco, área em amarelo-limão, semáforo verde/âmbar/vermelho
+   TYPE Archivo 800 (títulos) + Inter */
+:root{--ink:#0B3439;--muted:#56706F;--line:#D5E0DF;--paper:#FFFFFF;--soft:#E3EEEC;--bg:#F3F6F6;--lima:#E6FF3B;--ok:#1F7A4D;--mid:#B87A00;--bad:#D8262E;--azul:#1F6FD0;--f-h:"Archivo","Helvetica Neue",Arial,sans-serif;--f-b:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--f-b);overflow:hidden}
+[hidden]{display:none!important}
+#mapa{position:fixed;inset:0;background:#1d2b2b}
+.topo{position:fixed;z-index:1000;top:calc(10px + env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:10px;background:var(--paper);border-radius:12px;padding:8px 12px;box-shadow:0 2px 10px rgba(0,0,0,.25);max-width:calc(100vw - 80px)}
+.topo b{font:800 17px/1.1 var(--f-h);letter-spacing:-.01em}
+.topo b,.topo span{white-space:nowrap}
+.topo span{font-size:13px;color:var(--muted)}
+@media (max-width:420px){.topo .sep,.topo span{display:none}}
+.topo .sep{width:1px;height:22px;background:var(--line)}
+.ficha{position:fixed;z-index:1000;left:0;right:0;bottom:0;background:var(--paper);border-radius:18px 18px 0 0;box-shadow:0 -4px 20px rgba(0,0,0,.25);padding:8px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));max-height:55vh;overflow-y:auto}
+.ficha::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 10px}
+@media (min-width:900px){.ficha{left:auto;right:16px;top:16px;bottom:16px;width:440px;border-radius:16px;max-height:none}.ficha::before{display:none}}
+h1{font:800 21px/1.2 var(--f-h);letter-spacing:-.01em;margin:2px 0 6px}
+h2{font:800 16px/1.25 var(--f-h);margin:16px 0 6px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 10px}
+.barra{height:6px;background:var(--soft);border-radius:3px;overflow:hidden;margin:8px 0}
+.barra i{display:block;height:100%;width:0;background:var(--ink);transition:width .2s}
+.lista-ex{display:grid;gap:8px;margin:10px 0}
+.lista-ex button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit}
+.lista-ex button b{font:600 15px var(--f-b)}
+.lista-ex button small{color:var(--muted);font-size:13px;line-height:1.35}
+.lista-ex button:hover{border-color:var(--ink)}
+.botoes{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.botoes button,.botoes label.bt{flex:1 1 auto;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 14px var(--f-b);border-radius:10px;padding:8px 10px;min-height:42px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+.botoes .forte{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.botoes button:disabled{opacity:.45;cursor:default}
+.abas{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:12px;margin:10px 0}
+.abas button{flex:1;border:0;background:transparent;color:var(--ink);font:600 14px var(--f-b);padding:8px 4px;border-radius:9px;min-height:40px;cursor:pointer}
+.abas button[aria-selected=true]{background:var(--paper);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.num{display:flex;gap:18px;flex-wrap:wrap;margin:2px 0 6px}
+.num div{display:flex;flex-direction:column}
+.num b{font:800 26px/1.05 var(--f-h);letter-spacing:-.02em;white-space:nowrap}
+.num small{color:var(--muted);font-size:13px}
+.cartao{display:flex;gap:12px;align-items:flex-start;border-radius:12px;padding:12px;margin:10px 0;background:var(--soft)}
+.cartao .luz{flex:0 0 22px;height:22px;border-radius:50%;margin-top:3px;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 25%,transparent);background:currentColor}
+.cartao b.t{display:block;font:800 19px/1.2 var(--f-h)}
+.cartao p{margin:4px 0 0;font-size:14px;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0}
+th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12.5px}
+td.c{white-space:nowrap;text-align:right}
+.tag{display:inline-block;font:600 12px var(--f-b);padding:1px 7px;border-radius:9px;color:#fff}
+.tag.A{background:var(--ok)}.tag.M{background:var(--mid)}.tag.B{background:var(--bad)}.tag.N{background:#8a9b9a}
+.fonte{font-size:11.5px;color:var(--muted)}
+.fx{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:6px 0 4px;background:var(--soft)}
+.fx i{display:block;height:100%}
+.leg{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.leg i{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.graf{position:relative;height:170px;margin:6px 0 2px}
+.graf svg{position:absolute;inset:0;width:100%;height:100%}
+.alerta{border-left:4px solid var(--bad);background:#FDECEC;color:#5c0e12;border-radius:6px;padding:8px 10px;margin:6px 0;font-size:14px}
+.alerta.ok{border-color:var(--ok);background:#E7F4EC;color:#103d27}
+.alerta.mid{border-color:var(--mid);background:#FFF4D6;color:#5A4300}
+.campo{display:grid;grid-template-columns:1fr 7.5em;gap:6px 8px;align-items:center;font-size:14px;margin:8px 0}
+.campo input,.campo select{font:16px var(--f-b);padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);width:100%}
+details{border-top:1px solid var(--line);margin-top:12px;padding-top:8px}
+summary{cursor:pointer;font-weight:600;font-size:15px;min-height:36px;display:flex;align-items:center}
+details p,details li{font-size:14px}
+details ul{padding-left:18px;margin:6px 0}
+.aviso{font-size:14px;background:#FFF4D6;color:#5A4300;border-radius:10px;padding:8px 10px;margin:8px 0}
+a{color:inherit}
+.leaflet-container{font:13px var(--f-b)}
+.leaflet-control-attribution{font-size:11px!important;max-width:70vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:899px){.leaflet-bottom{bottom:var(--ficha-h,0px)}}
+@media (min-width:900px){.leaflet-right{right:472px}}
+.vert{width:12px;height:12px;border-radius:50%;background:#E6FF3B;border:2px solid #0B3439}
+#relatorio{display:none}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{overflow:visible;background:#fff}
+  #mapa,.topo,.ficha{display:none!important}
+  #relatorio{display:block;color:#000;font:11pt/1.4 var(--f-b);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #relatorio h1{font-size:18pt}
+  #relatorio .graf{height:150px}
+  #relatorio table{font-size:10pt}
+}
+@media (prefers-reduced-motion:reduce){.barra i{transition:none}}
+</style>
+</head>
+<body>
+<div id="mapa" aria-label="Mapa de satélite"></div>
+<div class="topo"><b>Monitor de Regeneração</b><div class="sep"></div><span>prévia · GEO HORUS</span></div>
+
+<section class="ficha" id="ficha" aria-live="polite">
+
+  <div id="p-carga">
+    <h1>Carregando as bases…</h1>
+    <p class="sub" id="carga-t">Sentinel-2, Hansen, ESA WorldCover, relevo e APP da área de demonstração (≈ 8 MB, só uma vez).</p>
+    <div class="barra"><i id="barra-i"></i></div>
+  </div>
+
+  <div id="p-inicio" hidden>
+    <h1>Diagnóstico e acompanhamento de áreas em recuperação, direto do satélite</h1>
+    <p class="sub">Escolha uma área. A ferramenta cruza 7 bases abertas e devolve, em segundos, o <b>diagnóstico</b> (potencial de regeneração e estratégia, pelos critérios do roteiro da Embrapa) e o <b>acompanhamento</b> (está voltando ou não, desde 2017).</p>
+    <div class="lista-ex" id="lista-ex"></div>
+    <div class="botoes">
+      <button class="forte" id="b-desenhar">Desenhar uma área</button>
+      <label class="bt" for="arq">Abrir KML ou GeoJSON</label>
+      <input type="file" id="arq" accept=".kml,.geojson,.json" hidden>
+    </div>
+    <p class="sub">Nesta prévia os dados cobrem o quadrado tracejado (≈ 23 km² no entorno da Estação Ecológica de Murici, AL). Os exemplos ficam dentro da Estação, que é terra pública.</p>
+  </div>
+
+  <div id="p-desenho" hidden>
+    <h1>Toque no mapa para marcar os cantos da área</h1>
+    <p class="sub" id="desenho-t">Pelo menos 3 pontos, dentro do quadrado tracejado.</p>
+    <div class="botoes">
+      <button id="b-desf">Desfazer ponto</button>
+      <button id="b-canc">Cancelar</button>
+      <button class="forte" id="b-conc" disabled>Concluir</button>
+    </div>
+  </div>
+
+  <div id="p-res" hidden>
+    <h1 id="r-nome">Área</h1>
+    <p class="sub" id="r-desc"></p>
+    <div class="num">
+      <div><b id="r-area">–</b><small>área</small></div>
+      <div><b id="r-app">–</b><small>em APP modelada</small></div>
+      <div><b id="r-verde">–</b><small>do verde da mata vizinha</small></div>
+    </div>
+    <div class="abas" role="tablist">
+      <button role="tab" id="a-diag" aria-selected="true">Diagnóstico</button>
+      <button role="tab" id="a-acomp" aria-selected="false">Acompanhamento</button>
+      <button role="tab" id="a-rel" aria-selected="false">Relatório</button>
+    </div>
+
+    <div id="t-diag" role="tabpanel">
+      <div class="cartao" id="prn"><span class="luz"></span><div><b class="t" id="prn-t">–</b><p id="prn-p"></p></div></div>
+      <table id="tab-crit"></table>
+      <p class="fonte">Critérios e limiares: Embrapa, <i>Roteiro para elaboração de um projeto de recomposição de áreas degradadas ou alteradas</i> (Documentos 373, 2021). Os itens marcados “satélite” são medidos aqui; os de “campo” fecham a classificação.</p>
+      <details id="det-campo">
+        <summary>Completar com a vistoria de campo</summary>
+        <p class="sub">Se você já foi à área, preencha. A classificação junta o satélite com o campo.</p>
+        <div class="campo">
+          <label for="c-reg">Regenerantes nativos por hectare</label><input id="c-reg" type="number" inputmode="numeric" min="0" placeholder="ex.: 1500">
+          <label for="c-esp">Nº de espécies nativas</label><input id="c-esp" type="number" inputmode="numeric" min="0" placeholder="ex.: 12">
+          <label for="c-inv">Cobertura de invasoras (%)</label><input id="c-inv" type="number" inputmode="numeric" min="0" max="100" placeholder="ex.: 50">
+          <label for="c-solo">Solo</label><select id="c-solo"><option value="">não visto</option><option value="A">coberto, não compactado</option><option value="M">exposto em partes</option><option value="B">exposto ou compactado</option></select>
+        </div>
+      </details>
+      <h2>O que o satélite e as bases mostram</h2>
+      <table id="tab-diag"></table>
+      <div id="cob"></div>
+    </div>
+
+    <div id="t-acomp" role="tabpanel" hidden>
+      <div class="cartao" id="sem"><span class="luz"></span><div><b class="t" id="sem-t">–</b><p id="sem-p"></p></div></div>
+      <div class="campo">
+        <label for="s-ini">A recuperação começou em</label><select id="s-ini"></select>
+        <label for="s-meta">Meta: parecer mata em</label><select id="s-meta"><option value="0">sem meta</option><option value="5">5 anos</option><option value="8">8 anos</option><option value="10">10 anos</option><option value="15">15 anos</option></select>
+      </div>
+      <h2>Verde da área ÷ mata vizinha (Sentinel-2)</h2>
+      <div class="graf" id="g-ndvi"></div>
+      <div class="leg"><span><i style="background:#c3d900"></i>período seco (set–fev)</span><span><i style="background:#9fb0ae"></i>todos os semestres</span><span><i style="background:#56706F"></i>mata = 100%</span></div>
+      <h2>Radar (Sentinel-1, enxerga através das nuvens)</h2>
+      <div class="graf" id="g-radar"></div>
+      <div class="leg"><span><i style="background:#c3d900"></i>área (VH, seco)</span><span><i style="background:#56706F"></i>mata vizinha</span></div>
+      <p class="fonte">O radar responde à estrutura (galhos, folhas, umidade), não à cor. Quando a curva da área encosta na da mata, a estrutura está ficando parecida.</p>
+      <h2>Alertas</h2>
+      <div id="alertas"></div>
+    </div>
+
+    <div id="t-rel" role="tabpanel" hidden>
+      <p class="sub">Uma página com o diagnóstico, os gráficos e as fontes, pronta para anexar a um parecer ou laudo de vistoria.</p>
+      <div class="botoes">
+        <button class="forte" id="b-pdf">Gerar PDF</button>
+        <button id="b-geo">Baixar GeoJSON com os resultados</button>
+      </div>
+    </div>
+
+    <div class="botoes"><button id="b-outra">Escolher outra área</button></div>
+  </div>
+
+  <details>
+    <summary>Camadas do mapa</summary>
+    <p class="sub">Use o botão de camadas no canto do mapa. Legendas:</p>
+    <ul>
+      <li><b>Mata de referência</b> (verde): árvore no ESA WorldCover 2021 que ficou verde no período seco de 2023, 2024 e 2025 (Sentinel-2), manchas ≥ 1 ha.</li>
+      <li><b>APP modelada</b> (azul): 30 m dos córregos e 50 m das nascentes, a partir da drenagem modelada no relevo (Copernicus DEM 30 m), e declive &gt; 45°. Simplificada: não substitui a hidrografia oficial nem a vistoria.</li>
+      <li><b>Mata perdida 2001–2024</b> (amarelo → vermelho, do mais antigo ao mais recente): Hansen/UMD Global Forest Change v1.12.</li>
+      <li><b>Mudança do verde</b> (verde = ganhou, marrom = perdeu): NDVI do período seco, média 2024–2025 menos média 2017–2018 (Sentinel-2).</li>
+      <li><b>Cobertura 2021</b>: ESA WorldCover 10 m (verde-escuro árvore, amarelo pasto/campo, laranja arbusto, azul água).</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>Por que esta ferramenta (e o que ela não faz)</summary>
+    <p>O <b>WebAmbiente</b> e o <b>AgroTag VEG</b> da Embrapa organizaram o que precisa ser observado numa área em recomposição. Os dois dependem do que o técnico vê e digita em campo: o satélite aparece como imagem de fundo. Esta prévia testa o caminho complementar: <b>puxar as bases abertas para dentro dos mesmos critérios</b>, para chegar à vistoria já sabendo onde olhar.</p>
+    <table>
+      <tr><th></th><th>WebAmbiente</th><th>AgroTag VEG</th><th>Esta prévia</th></tr>
+      <tr><td>Diagnóstico</td><td>respostas do usuário</td><td>formulário de campo</td><td>satélite + campo opcional</td></tr>
+      <tr><td>Histórico da área</td><td>informado</td><td>informado</td><td>2001–2026 automático</td></tr>
+      <tr><td>Acompanhamento</td><td>–</td><td>parcelas e fotos</td><td>série semestral + alertas</td></tr>
+      <tr><td>Nuvens</td><td>–</td><td>–</td><td>radar Sentinel-1</td></tr>
+      <tr><td>APP e paisagem</td><td>informada</td><td>desenho no mapa</td><td>calculadas</td></tr>
+      <tr><td>Espécies e PRADA</td><td><b>sim (o forte dele)</b></td><td>–</td><td>não</td></tr>
+    </table>
+    <p><b>Limites, com franqueza.</b> É triagem para decidir onde ir a campo, não laudo. NDVI vê “verde”, não espécie: capim alto, cana e eucalipto também ficam verdes. Satélite de 10 m não vê muda pequena nos primeiros anos nem conta regenerantes. A APP é modelada (não é a hidrografia oficial). A mata de referência é estimada. Os limiares de “cobertura” e “solo” por satélite são uma aproximação nossa dos critérios do roteiro, ainda sem validação de campo.</p>
+    <p><b>Para escalar:</b> qualquer polígono do Brasil (Google Earth Engine), MapBiomas (série 1985–2024 e fogo), CAR/SICAR e embargos públicos, e validação com drone e parcelas.</p>
+  </details>
+
+  <details>
+    <summary>Fontes e autoria</summary>
+    <ul class="fonte" style="font-size:13px">
+      <li>Copernicus Sentinel-2 L2A (ESA), via Earth Search/Element 84: NDVI, mediana semestral 2017–2026, máscara de nuvem SCL.</li>
+      <li>Copernicus Sentinel-1 RTC (ESA; Microsoft Planetary Computer): VH, mediana semestral 2017–2026.</li>
+      <li>Hansen, M. C. et al. (2013), <i>Science</i> 342: 850–853; Global Forest Change v1.12 (2000–2024).</li>
+      <li>Zanaga, D. et al. (2022), ESA WorldCover 10 m 2021 v200.</li>
+      <li>Copernicus DEM GLO-30 (ESA/UE): declividade, drenagem e APP modeladas.</li>
+      <li>MODIS MCD64A1 v6.1 (NASA): área queimada mensal, 500 m.</li>
+      <li>CNUC/MMA: limite da ESEC de Murici.</li>
+      <li>Imagem de fundo: Esri World Imagery.</li>
+    </ul>
+    <p>Prévia da <a href="https://geohorus.com">GEO HORUS</a> · Paulo Santos Neto, geógrafo · São Miguel dos Campos/AL. Sem dados de imóveis: os exemplos ficam dentro de uma unidade de conservação pública (ESEC de Murici).</p>
+  </details>
+</section>
+
+<div id="relatorio"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
