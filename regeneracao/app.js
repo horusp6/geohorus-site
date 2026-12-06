@@ -15,8 +15,8 @@ const MUN = JAN === 'murici', DMUN = 'dados/municipio/';
 let IDX = null, BLOCO = null, BXY = null, DISP = null, ovs = [], VISTA = null;
 
 // ---------- mapa ----------
-const mapa = L.map('mapa', { zoomControl: false, maxZoom: 19 }).setView(JAN === 'prad' ? [-10.596, -37.134] : [-9.27, -35.95], JAN === 'prad' ? 14 : 12);
-L.tileLayer(ESRI, { maxZoom: 19, maxNativeZoom: 18, attribution: 'Imagem © Esri, Maxar, Earthstar Geographics · Dados: Copernicus, Hansen/UMD, ESA WorldCover, NASA, MMA' }).addTo(mapa);
+const mapa = L.map('mapa', { zoomControl: false, maxZoom: 19, pmIgnore: false }).setView(JAN === 'prad' ? [-10.596, -37.134] : [-9.27, -35.95], JAN === 'prad' ? 14 : 12);
+mapa.attributionControl.addAttribution('Dados: Copernicus, Hansen/UMD, ESA WorldCover, GLAD/UMD, NASA, IBGE, SFB, MMA');
 L.control.zoom({ position: 'topright' }).addTo(mapa);
 L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(mapa);
 const gArea = L.layerGroup().addTo(mapa), gDes = L.layerGroup().addTo(mapa);
@@ -84,25 +84,12 @@ function pintar(fn) {
 const WC = { 10: [0, 100, 0], 20: [255, 187, 34], 30: [255, 255, 76], 40: [240, 150, 255], 50: [250, 0, 0], 60: [180, 180, 180], 80: [0, 100, 200], 90: [0, 150, 160], 95: [0, 207, 117] };
 function montarCamadas() {
   const [a, b, c, d] = M.b4326, lim = [[b, a], [d, c]];
-  const ov = (url, op = .75) => L.imageOverlay(url, lim, { opacity: op, interactive: false, className: 'pix' });
-  const iS = y => ND.per.indexOf(y + '-seca');
-  const ndv = (k, i) => { const v = ND.buf[k * NN + i]; return v === 255 ? NaN : v / 200; };
-  const mudanca = i => { const a0 = media([ndv(iS(2017), i), ndv(iS(2018), i)].filter(Number.isFinite)), a1 = media([ndv(iS(2024), i), ndv(iS(2025), i)].filter(Number.isFinite)), dd = a1 - a0; if (!Number.isFinite(dd) || Math.abs(dd) < .08) return null; const t = Math.min(1, Math.abs(dd) / .35); return dd > 0 ? [20, 150, 60, 80 + 170 * t] : [150, 85, 20, 80 + 170 * t]; };
-  const L1 = {
-    'Mata de referência': ov(pintar(i => camada.mata[i] ? [30, 160, 80, 150] : null)),
-    'APP modelada e córregos': ov(pintar(i => camada.rios[i] ? [120, 200, 255, 255] : camada.app[i] ? [31, 111, 208, 150] : null), .9),
-    'Mata perdida 2001–2024 (Hansen)': ov(pintar(i => { const y = camada.perda[i]; if (!y) return null; const t = (y - 1) / 23; return [255, Math.round(230 - 200 * t), 0, 230]; }), .9),
-    'Mudança do verde 2017→2025': ov(pintar(mudanca), .9),
-    'Cobertura 2021 (ESA WorldCover)': ov(pintar(i => { const c = WC[camada.wc[i]]; return c ? [...c, 170] : null; }), .7),
-  };
-  ovs.forEach(l => { ctl.removeLayer(l); mapa.removeLayer(l); }); ovs = [];
-  for (const [k, l] of Object.entries(L1)) { ctl.addOverlay(l, k); ovs.push(l); }
-  L1['APP modelada e córregos'].addTo(mapa);
-  ovs.push(L.rectangle(lim, { color: '#fff', weight: 1.5, dashArray: '6 6', fill: false, interactive: false }).addTo(mapa));
+  ovs.forEach(l => mapa.removeLayer(l)); ovs = [];
+  ovs.push(L.rectangle(lim, { color: '#fff', weight: 1.5, dashArray: '6 6', fill: false, interactive: false, pmIgnore: true }).addTo(mapa));
+  aoCarregarBloco();
 }
 function contornos() {
-  if (MUN) fetch(DMUN + 'municipio.geojson').then(r => r.json()).then(g => L.geoJSON(g, { interactive: false, style: { color: '#ffffff', weight: 2.5, fill: false, opacity: .85 } }).addTo(mapa)).catch(() => {});
-  if (MUN) fetch('dados/ucs.geojson').then(r => r.json()).then(g => L.geoJSON(g, { interactive: false, style: { color: '#ffffff', weight: 2, fill: false, dashArray: '2 5', opacity: .9 } }).addTo(mapa)
+    if (MUN) fetch('dados/ucs.geojson').then(r => r.json()).then(g => L.geoJSON(g, { interactive: false, pmIgnore: true, style: { color: '#ffffff', weight: 2, fill: false, dashArray: '2 5', opacity: .9 } }).addTo(mapa)
     .eachLayer(l => l.bindTooltip('ESEC de Murici (CNUC/MMA)', { permanent: false }))).catch(() => {});
 }
 
@@ -355,8 +342,8 @@ async function carregarBases(r) {
   for (const [k, c] of Object.entries(b.camadas)) {
     if (!c.feats.length) continue;
     const lay = c.linhas
-      ? L.geoJSON({ type: 'FeatureCollection', features: c.feats }, { interactive: false, style: { color: '#4fc3ff', weight: 2 } })
-      : L.geoJSON({ type: 'FeatureCollection', features: c.feats }, { style: f => ({ color: '#fff', weight: 1, fillColor: corClasse(c.rotulo(f.properties)), fillOpacity: .45 }), onEachFeature: (f, l) => l.bindTooltip(esc(c.rotulo(f.properties)), { sticky: true }) });
+      ? L.geoJSON({ type: 'FeatureCollection', features: c.feats }, { interactive: false, pmIgnore: true, style: { color: '#4fc3ff', weight: 2 } })
+      : L.geoJSON({ type: 'FeatureCollection', features: c.feats }, { pmIgnore: true, style: f => ({ color: '#fff', weight: 1, fillColor: corClasse(c.rotulo(f.properties)), fillOpacity: .45 }), onEachFeature: (f, l) => l.bindTooltip(esc(c.rotulo(f.properties)), { sticky: true }) });
     ctl.addOverlay(lay, c.titulo); extrasBases.push(lay);
   }
 }
@@ -368,7 +355,7 @@ const AVISO = {
   grande: 'A área passa de uns 4 km de lado. Nesta prévia o estudo por satélite roda em áreas até esse tamanho: divida o polígono em partes. Abaixo, o diagnóstico pelas bases oficiais.',
   erro: 'Não consegui baixar os dados de satélite desta parte agora (conexão). Abaixo, o diagnóstico pelas bases oficiais; tente abrir a área de novo em instantes.',
 };
-async function abrirArea(polis, nome, desc, extra = {}) {
+async function abrirArea(polis, nome, desc, extra = {}, editado = false) {
   let motivo = MUN ? null : 'janela';
   if (MUN) {
     const bl = escolherBloco(polis);
@@ -382,46 +369,45 @@ async function abrirArea(polis, nome, desc, extra = {}) {
   if (fora) r = { nome, desc, polis, fora: true, areaHa: polis.reduce((s, p) => s + areaAnel(p[0]) - p.slice(1).reduce((t, h) => t + areaAnel(h), 0), 0) / 1e4 };
   $('p-res').classList.toggle('so-bases', fora); $('aviso-fora').hidden = !fora;
   atual = r; gArea.clearLayers(); gDes.clearLayers();
-  const lay = L.polygon(polis.map(p => p.map(a => a.map(([x, y]) => [y, x]))), { color: '#E6FF3B', weight: 3, fillColor: '#E6FF3B', fillOpacity: .15 }).addTo(gArea);
-  mapa.fitBounds(lay.getBounds(), { paddingTopLeft: [20, 70], paddingBottomRight: innerWidth >= 900 ? [480, 20] : [20, Math.min(innerHeight * .55, 420)], maxZoom: 17 });
+  const lay = L.polygon(polis.map(p => p.map(a => a.map(([x, y]) => [y, x]))), { color: '#E6FF3B', weight: 3, fillColor: '#E6FF3B', fillOpacity: .15, pmIgnore: false }).addTo(gArea);
+  tornarEditavel(lay);
+  if (!editado) mapa.fitBounds(lay.getBounds(), { paddingTopLeft: [20, 70], paddingBottomRight: innerWidth >= 900 ? [480, 20] : [20, Math.min(innerHeight * .55, 420)], maxZoom: 17 });
   $('r-nome').textContent = nome; $('r-desc').textContent = desc || '';
   $('r-foto').hidden = !extra.foto; if (extra.foto) { const im = $('r-foto').querySelector('img'); im.src = DIR + extra.foto; im.alt = extra.foto_legenda || ''; im.onclick = () => im.classList.toggle('grande'); $('r-foto').querySelector('figcaption').textContent = extra.foto_legenda || ''; }
   $('r-nota').hidden = !extra.nota; $('r-nota').textContent = extra.nota || '';
   $('r-area').textContent = fmtHa(r.areaHa); $('r-app').textContent = fora ? '–' : pct(r.fApp); $('r-verde').textContent = fora ? '–' : pct(r.verde);
-  painel('p-res'); aba('diag'); if (!fora) mostrarDiag();
+  painel('p-res'); if (!editado || fora) aba('diag'); else aba(document.querySelector('.abas [aria-selected=true]').id.slice(2)); if (!fora) mostrarDiag();
   r.acompFeito = false;
+  ['classes', 'indices'].forEach(id => $(id).innerHTML = ''); limparProjeto();
+  if (fora) { ligadas.delete('classes'); refazer('classes'); }
   carregarBases(r);
+  if (!fora) aoAbrirArea(r, editado);
 }
 function aba(q) {
-  for (const t of ['diag', 'acomp', 'rel']) { $('a-' + t).setAttribute('aria-selected', t === q); $('t-' + t).hidden = t !== q; }
-  if (q === 'acomp' && atual && !atual.acompFeito) { atual.acompFeito = true; mostrarAcomp(); }
+  for (const t of ['diag', 'acomp', 'proj', 'rel']) { $('a-' + t).setAttribute('aria-selected', t === q); $('t-' + t).hidden = t !== q; }
+  if (q === 'acomp' && atual && !atual.acompFeito && !atual.fora) { atual.acompFeito = true; mostrarAcomp(); }
   if (q === 'acomp' && atual) { atual.drawN && atual.drawN(); atual.drawR && atual.drawR(); }
 }
-$('a-diag').onclick = () => aba('diag'); $('a-acomp').onclick = () => aba('acomp'); $('a-rel').onclick = () => aba('rel');
+$('a-diag').onclick = () => aba('diag'); $('a-acomp').onclick = () => aba('acomp'); $('a-proj').onclick = () => aba('proj'); $('a-rel').onclick = () => aba('rel');
 ['c-reg', 'c-esp', 'c-inv', 'c-solo'].forEach(id => $(id).addEventListener('input', () => atual && mostrarDiag()));
 $('s-ini').innerHTML = Array.from({ length: 8 }, (_, i) => `<option>${2017 + i}</option>`).join('');
 $('s-ini').onchange = $('s-meta').onchange = () => atual && mostrarAcomp();
-$('b-outra').onclick = () => { atual = null; gArea.clearLayers(); painel('p-inicio'); const [a, b, c, d] = VISTA; mapa.fitBounds([[b, a], [d, c]], { paddingBottomRight: innerWidth >= 900 ? [460, 0] : [0, 200] }); };
+$('b-outra').onclick = () => { atual = null; gArea.clearLayers(); limparProjeto(); painel('p-inicio'); const [a, b, c, d] = VISTA; mapa.fitBounds([[b, a], [d, c]], { paddingBottomRight: innerWidth >= 900 ? [460, 0] : [0, 200] }); };
 
-// desenhar
-let verts = [];
-function redesenhar() {
-  gDes.clearLayers();
-  verts.forEach(v => L.marker(v, { interactive: false, icon: L.divIcon({ className: '', html: '<div class="vert"></div>', iconSize: [12, 12], iconAnchor: [6, 6] }) }).addTo(gDes));
-  if (verts.length > 1) L.polygon(verts, { color: '#E6FF3B', weight: 2.5, fillOpacity: .12, dashArray: verts.length < 3 ? '4 4' : null, interactive: false }).addTo(gDes);
-  $('b-conc').disabled = verts.length < 3;
-  $('desenho-t').textContent = verts.length < 3 ? `Faltam ${3 - verts.length} ponto(s). ${MUN ? 'Dentro de Murici sai o estudo completo; fora, o meio físico e a situação legal.' : 'Fora do quadrado tracejado sai só o meio físico e a situação legal.'}` : `${verts.length} pontos. Toque em Concluir quando fechar a área.`;
-}
-$('b-desenhar').onclick = () => { $('s-ini').value = 2017; verts = []; atual = null; gArea.clearLayers(); painel('p-desenho'); redesenhar(); };
-$('b-desf').onclick = () => { verts.pop(); redesenhar(); };
-$('b-canc').onclick = () => { verts = []; gDes.clearLayers(); painel('p-inicio'); };
-$('b-conc').onclick = () => { const anel = verts.map(v => [v.lng, v.lat]); anel.push(anel[0]); verts = []; abrirArea([[anel]], 'Área desenhada', ''); };
-mapa.on('click', e => { if (!$('p-desenho').hidden) { verts.push(e.latlng); redesenhar(); } });
+// desenhar (Leaflet-Geoman; a barra no mapa tem também retângulo, linha, ponto, editar, mover e apagar)
+let nVerts = 0;
+mapa.on('pm:drawstart', e => { nVerts = 0; if (e.shape === 'Polygon') { $('b-conc').disabled = true; e.workingLayer.on('pm:vertexadded', () => { nVerts++; $('b-conc').disabled = nVerts < 3; $('desenho-t').textContent = nVerts < 3 ? `Faltam ${3 - nVerts} ponto(s).` : `${nVerts} pontos. Clique no primeiro ponto ou em Concluir para fechar.`; }); } });
+mapa.on('pm:drawend', () => { if (!$('p-desenho').hidden) painel(atual ? 'p-res' : 'p-inicio'); });
+$('b-desenhar').onclick = () => { $('s-ini').value = 2017; painel('p-desenho'); mapa.pm.enableDraw('Polygon'); };
+$('b-desf').onclick = () => { const d = mapa.pm.Draw.Polygon; if (d._layer && d._layer.getLatLngs().length) { d._removeLastVertex(); nVerts = Math.max(0, nVerts - 1); $('b-conc').disabled = nVerts < 3; } };
+$('b-canc').onclick = () => { mapa.pm.disableDraw(); painel(atual ? 'p-res' : 'p-inicio'); };
+$('b-conc').onclick = () => mapa.pm.Draw.Polygon._finishShape();
 
 // abrir KML / GeoJSON
 $('arq').onchange = async e => {
-  const f = e.target.files[0]; if (!f) return; const t = await f.text(); e.target.value = '';
-  let polis = [];
+  const f = e.target.files[0]; if (!f) return; e.target.value = '';
+  let polis = [], linha = null, t;
+  try { t = /\.kmz$/i.test(f.name) ? await lerKMZ(await f.arrayBuffer()) : await f.text(); } catch (err) { alert('Não consegui ler o arquivo: ' + err.message); return; }
   try {
     if (/\.kml$/i.test(f.name) || t.trim().startsWith('<')) {
       const xml = new DOMParser().parseFromString(t, 'application/xml');
@@ -430,13 +416,15 @@ $('arq').onchange = async e => {
         const ext = pg.querySelector('outerBoundaryIs coordinates'), ins = [...pg.querySelectorAll('innerBoundaryIs coordinates')];
         if (ext) polis.push([anel(ext.textContent), ...ins.map(i => anel(i.textContent))]);
       });
+      const ls = xml.querySelector('LineString coordinates'); if (ls) linha = ls.textContent.trim().split(/\s+/).map(c => c.split(',').map(Number));
     } else {
       const g = JSON.parse(t), feats = g.type === 'FeatureCollection' ? g.features : g.type === 'Feature' ? [g] : [{ geometry: g }];
-      feats.forEach(ft => { const gm = ft.geometry; if (!gm) return; if (gm.type === 'Polygon') polis.push(gm.coordinates); if (gm.type === 'MultiPolygon') polis.push(...gm.coordinates); });
+      feats.forEach(ft => { const gm = ft.geometry; if (!gm) return; if (gm.type === 'Polygon') polis.push(gm.coordinates); if (gm.type === 'MultiPolygon') polis.push(...gm.coordinates); if (gm.type === 'LineString' && !linha) linha = gm.coordinates; });
     }
   } catch (err) { alert('Não consegui ler o arquivo: ' + err.message); return; }
-  if (!polis.length) { alert('O arquivo não tem polígono.'); return; }
-  abrirArea(polis, f.name.replace(/\.(kml|geojson|json)$/i, ''), 'Arquivo aberto do seu computador (não sai do navegador).');
+  if (!polis.length && linha && linha.length > 1) { pedirFaixa('linha', linha.map(([x, y]) => L.latLng(y, x))); return; }
+  if (!polis.length) { alert('O arquivo não tem polígono nem linha.'); return; }
+  abrirArea(polis, f.name.replace(/\.(kml|kmz|geojson|json)$/i, ''), 'Arquivo aberto do seu computador (não sai do navegador).');
 };
 
 // ---------- relatório ----------
@@ -444,6 +432,7 @@ $('b-geo').onclick = () => {
   const r = atual, k = r.fora ? {} : criterios(r);
   const bases = basesProps(r);
   const props = r.fora ? { nome: r.nome, area_ha: +r.areaHa.toFixed(3), ...bases, gerado_em: new Date().toISOString(), fonte: 'Monitor de Regeneração (prévia) · GEO HORUS' } : { nome: r.nome, area_ha: +r.areaHa.toFixed(3), app_pct: Math.round(r.fApp * 100), verde_vs_mata_pct: Math.round(r.verde * 100), potencial_regeneracao: k.geral ? CL[k.geral] : null, estrategia: k.geral ? ESTRAT[k.geral] : null, distancia_mata_m: Number.isFinite(r.dMin) ? Math.round(r.dMin) : null, mata_600m_pct: Math.round(r.mata600 * 100), perda_hansen_ha: r.perdaAno, semaforo: r.semaforo ? r.semaforo.t : null, mapbiomas_adaptado: r.mapbiomas ? r.mapbiomas.final : null, delta_evi: r.mapbiomas ? +r.mapbiomas.dEVI.toFixed(3) : null, ...bases, gerado_em: new Date().toISOString(), fonte: 'Monitor de Regeneração (prévia) · GEO HORUS' };
+  if (!r.fora) Object.assign(props, extrasExport(r));
   const g = { type: 'FeatureCollection', features: [{ type: 'Feature', properties: props, geometry: r.polis.length === 1 ? { type: 'Polygon', coordinates: r.polis[0] } : { type: 'MultiPolygon', coordinates: r.polis } }] };
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(g, null, 1)], { type: 'application/geo+json' })); a.download = 'regeneracao-geohorus.geojson'; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 500);
 };
@@ -474,6 +463,8 @@ $('b-pdf').onclick = async () => {
     <div class="graf">${$('g-ndvi').innerHTML}</div><p class="fonte">Verde da área ÷ mata vizinha no período seco (Sentinel-2, 2017–2026).</p>
     <h2>Alertas</h2><ul>${(r.alertas || []).map(a => `<li>${esc(a)}</li>`).join('')}</ul>
     <h2>Leitura no padrão do MapBiomas (adaptada)</h2>${$('mb').innerHTML}
+    ${$('classes').innerHTML}${$('indices').innerHTML.replace(/<a href="#" id="est-mudar">mudar<\/a>/, '')}
+    ${r.projeto && r.projeto.resumo ? `<h2>Projeto de restauração (esquemático)</h2>${$('proj-res').innerHTML.replace(/<h2>Projeto desenhado<\/h2>/, '')}` : ''}
     <p class="fonte">Triagem por satélite para orientar a vistoria; não substitui laudo. Critérios: Embrapa, Documentos 373 (2021). Bases: Sentinel-2 e Sentinel-1 (Copernicus/ESA), Hansen/UMD GFC v1.12, ESA WorldCover 2021, Copernicus DEM, MODIS MCD64A1. ${fonteB} Prévia da GEO HORUS · Paulo Santos Neto, geógrafo · geohorus.com</p>`;
   setTimeout(() => print(), 100);
 };
@@ -481,7 +472,7 @@ $('b-pdf').onclick = async () => {
 // ---------- carga inicial ----------
 (async () => {
   try {
-    ctl = L.control.layers(null, {}, { position: 'topright', collapsed: true }).addTo(mapa);
+    ctl = iniciarFerramentas();
     if (MUN) {
       [IDX, EX] = await Promise.all([fetch(DMUN + 'indice.json').then(r => r.json()), fetch(DIR + 'exemplos.geojson').then(r => r.json())]);
       M = { camadas: IDX.camadas, pixel_m: IDX.pixel_m, escalas: IDX.escalas, b4326: IDX.b4326 }; RF = { fogo: { anos: [] } };

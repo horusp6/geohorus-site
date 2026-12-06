@@ -1,0 +1,482 @@
+// Monitor de Regeneração (prévia) · GEO HORUS — ferramentas da tela
+// 1) painel de mapas e camadas sempre visível  2) desenho (Geoman: polígono, retângulo, linha, ponto, editar, apagar)
+// 3) classes dentro do polígono (hectares, cruzadas com APP)  4) pergunta do estágio e índices de vegetação certos
+// 5) correlação dos índices com a altura do dossel  6) questionário de restauração que desenha o projeto no polígono
+// Usa as variáveis globais de app.js (mapa, camada, ND, M, N, NN, atual, BXY, MUN, IDX...). Carregado antes de app.js;
+// app.js chama iniciarFerramentas() na carga inicial.
+'use strict';
+if (L.PM) L.PM.setOptIn(true);   // só a área escolhida fica editável; camadas de dados não
+
+// ---------- utilidades de grade ----------
+const pxParaLatLng = (r, c) => { const [x0, y0, x1, y1] = M.b3857; return L.CRS.EPSG3857.unproject(L.point(x0 + (c + .5) / N * (x1 - x0), y1 - (r + .5) / N * (y1 - y0))); };
+const mercParaPx = (x, y) => { const [x0, y0, x1, y1] = M.b3857; return [Math.floor((x - x0) / (x1 - x0) * N), Math.floor((y1 - y) / (y1 - y0) * N)]; };
+const fatorK = () => Math.cos(rad((M.b4326[1] + M.b4326[3]) / 2));       // metros Mercator -> metros reais
+function imagemMascara(fn) { return pintar(fn); }
+function overlayGrade(url, op = .8) { const [a, b, c, d] = M.b4326; return L.imageOverlay(url, [[b, a], [d, c]], { opacity: op, interactive: false, className: 'pix', pmIgnore: true }); }
+const rampa = (t, cores) => { t = Math.max(0, Math.min(1, t)); const k = t * (cores.length - 1), i = Math.min(cores.length - 2, Math.floor(k)), f = k - i; return cores[i].map((v, j) => Math.round(v + (cores[i + 1][j] - v) * f)); };
+const RAMPA_VERDE = [[140, 81, 10], [216, 179, 101], [246, 232, 195], [199, 234, 229], [90, 180, 172], [1, 102, 94]];
+const RAMPA_NDVI = [[165, 0, 38], [244, 109, 67], [254, 224, 139], [217, 239, 139], [102, 189, 99], [0, 104, 55]];
+const RAMPA_ALT = [[255, 255, 204], [161, 218, 180], [65, 182, 196], [44, 127, 184], [37, 52, 148]];
+
+// ---------- dados extras por bloco (índices do seco e altura do dossel) ----------
+let IND = null, ALT = null;
+const INDICES = {
+  ndvi: { nome: 'NDVI', longo: 'NDVI (verde)', faixa: [0, .9] },
+  evi: { nome: 'EVI', longo: 'EVI (verde que não satura)', faixa: [0, .7] },
+  savi: { nome: 'SAVI', longo: 'SAVI (verde corrigido pelo solo)', faixa: [0, .9] },
+  ndmi: { nome: 'NDMI', longo: 'NDMI (água na folha)', faixa: [-.2, .5] },
+  ndre: { nome: 'NDRE', longo: 'NDRE (borda do vermelho, clorofila)', faixa: [0, .6] },
+  bsi: { nome: 'BSI', longo: 'BSI (solo exposto; quanto maior, mais solo)', faixa: [-.4, .2] },
+};
+const ANOS = [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
+const temExtras = () => MUN && IDX && IDX.partes && IDX.partes.i;
+async function carregarIndices() { if (IND || !temExtras()) return IND; IND = await lerParte('i', ...BXY); return IND; }
+async function carregarAltura() { if (ALT || !temExtras()) return ALT; ALT = await lerParte('a', ...BXY); return ALT; }
+// valor de um índice num pixel e ano (seco). NDVI: semestre seco; EVI: média anual; demais: mediana do seco
+function valorIndice(nome, ano, i) {
+  if (nome === 'ndvi') { const k = ND.per.indexOf(ano + '-seca'); const v = k < 0 ? 255 : ND.buf[k * NN + i]; return v === 255 ? NaN : v / 200; }
+  if (nome === 'evi') { if (!EVI) return NaN; const k = EVI.anos.indexOf(ano); const v = k < 0 ? 255 : EVI.buf[k * NN + i]; return v === 255 ? NaN : v / EVI.esc; }
+  if (!IND) return NaN; const j = ['savi', 'ndmi', 'ndre', 'bsi'].indexOf(nome), k = ANOS.indexOf(ano); if (j < 0 || k < 0) return NaN;
+  const v = IND[(j * ANOS.length + k) * NN + i]; return v === 255 ? NaN : v / 127 - 1;
+}
+
+// ---------- classes (estágio estimado) por pixel ----------
+const CLASSES = {
+  1: { n: 'Água ou área úmida', cor: [58, 123, 213] },
+  2: { n: 'Construído', cor: [150, 150, 150] },
+  3: { n: 'Solo exposto', cor: [200, 135, 58] },
+  4: { n: 'Lavoura ou cana (cai e volta)', cor: [244, 211, 94] },
+  5: { n: 'Pasto ou capim', cor: [230, 226, 154] },
+  6: { n: 'Regeneração inicial', cor: [167, 211, 107] },
+  7: { n: 'Regeneração intermediária', cor: [76, 175, 80] },
+  8: { n: 'Mata (estágio avançado)', cor: [27, 94, 32] },
+};
+let CLS = null;   // Uint8Array(NN) do bloco atual
+function ndSecoPx(i) { const a = [2024, 2025].map(y => valorIndice('ndvi', y, i)).filter(Number.isFinite); return a.length ? a.reduce((s, v) => s + v, 0) / a.length : NaN; }
+function classificarBloco() {
+  const out = new Uint8Array(NN), mataS = [];
+  for (let i = 0; i < NN; i += 7) if (camada.mata[i]) { const v = ndSecoPx(i); if (Number.isFinite(v)) mataS.push(v); }
+  const ref = mataS.length ? mediana(mataS) : .8;
+  const kSec = ANOS.slice(0, 9).map(y => ND.per.indexOf(y + '-seca'));
+  for (let i = 0; i < NN; i++) {
+    if (MUN && DISP && !DISP[i]) continue;
+    const wc = camada.wc[i];
+    if (wc === 80 || wc === 90) { out[i] = 1; continue; }
+    if (wc === 50) { out[i] = 2; continue; }
+    const v = ndSecoPx(i); if (!Number.isFinite(v)) continue;
+    // lavoura: o verde do seco cai e volta (2+ quedas e 2+ subidas de 30% do verde da mata, como no corte da cana)
+    let q = 0, s = 0, ant = NaN;
+    for (const k of kSec) { const b = ND.buf[k * NN + i]; if (b === 255) continue; const x = b / 200; if (Number.isFinite(ant)) { const d = x - ant; if (d <= -.3 * ref) q++; else if (d >= .3 * ref) s++; } ant = x; }
+    const h = ALT ? ALT[i] : 255, rel = v / ref;
+    if (v < .30) out[i] = 3;
+    else if (q >= 2 && s >= 2 && !camada.mata[i]) out[i] = 4;
+    else if (camada.mata[i] || (rel >= .9 && h !== 255 && h >= 12)) out[i] = 8;
+    else if (rel < .65) out[i] = 5;
+    else if (rel < .85 || (h !== 255 && h < 5)) out[i] = 6;
+    else out[i] = 7;
+  }
+  return out;
+}
+function classesNaArea(r) {
+  const pxHa = M.pixel_m ** 2 / 1e4, t = {};
+  for (const i of r.idx) { const c = CLS[i]; if (!c) continue; t[c] = t[c] || { ha: 0, app: 0 }; t[c].ha += pxHa; if (camada.app[i]) t[c].app += pxHa; }
+  return t;
+}
+
+// ---------- painel de mapas ----------
+const FUNDOS = {
+  sat: { n: 'Satélite (Esri)', l: () => L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, maxNativeZoom: 18, attribution: 'Imagem © Esri, Maxar, Earthstar Geographics' }) },
+  satn: { n: 'Satélite com nomes', l: () => L.layerGroup([FUNDOS.sat.l(), L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 }), L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, opacity: .7 })]) },
+  osm: { n: 'Ruas (OpenStreetMap)', l: () => L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }) },
+  topo: { n: 'Relevo (OpenTopoMap)', l: () => L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: '© OpenTopoMap (CC-BY-SA), © OpenStreetMap' }) },
+};
+let fundoAtual = null;
+const GRUPOS = [
+  ['veg', 'Vegetação e satélite'],
+  ['agua', 'Água e APP'],
+  ['legal', 'Limites e situação legal'],
+  ['fis', 'Meio físico desta área (bases oficiais)'],
+];
+// camadas do painel: id -> { g: grupo, n: nome, criar: async () => layer, leg: html, precisaBloco, so: 'mun' }
+const CAMS = {};
+const ligadas = new Set(['app', 'mun']);
+const camLayer = {};
+function registrar(id, def) { CAMS[id] = def; }
+const legBarra = (cores, a, b) => `<div class="leg-barra" style="background:linear-gradient(90deg,${cores.map(c => `rgb(${c.join(',')})`).join(',')})"></div><div class="leg-ext"><span>${a}</span><span>${b}</span></div>`;
+const legItens = it => `<div class="leg">${it.map(([c, t]) => `<span><i style="background:${Array.isArray(c) ? `rgb(${c.join(',')})` : c}"></i>${t}</span>`).join('')}</div>`;
+let anoNDVI = 2025, indiceMapa = 'savi';
+function registrarCamadas() {
+  registrar('ndvi', { g: 'veg', n: 'NDVI no período seco', precisaBloco: true, extra: () => `<select id="pm-ano-ndvi" aria-label="Ano">${ANOS.map(a => `<option ${a === anoNDVI ? 'selected' : ''}>${a}</option>`).join('')}</select>`,
+    criar: () => overlayGrade(pintar(i => { const v = valorIndice('ndvi', anoNDVI, i); return Number.isFinite(v) ? [...rampa(v / .9, RAMPA_NDVI), 210] : null; }), .85),
+    leg: () => legBarra(RAMPA_NDVI, '0 (solo)', '0,9 (mata)') });
+  registrar('indice', { g: 'veg', n: 'Outro índice no seco', precisaBloco: true, so: 'mun', extra: () => `<select id="pm-indice" aria-label="Índice">${['evi', 'savi', 'ndmi', 'ndre', 'bsi'].map(k => `<option value="${k}" ${k === indiceMapa ? 'selected' : ''}>${INDICES[k].nome}</option>`).join('')}</select>`,
+    criar: async () => { await Promise.all([carregarIndices(), carregarEVI()]); const [lo, hi] = INDICES[indiceMapa].faixa; return overlayGrade(pintar(i => { const v = valorIndice(indiceMapa, anoNDVI, i); return Number.isFinite(v) ? [...rampa((v - lo) / (hi - lo), indiceMapa === 'bsi' ? [...RAMPA_NDVI].reverse() : RAMPA_NDVI), 210] : null; }), .85); },
+    leg: () => legBarra(indiceMapa === 'bsi' ? [...RAMPA_NDVI].reverse() : RAMPA_NDVI, INDICES[indiceMapa].faixa[0].toLocaleString('pt-BR'), INDICES[indiceMapa].faixa[1].toLocaleString('pt-BR')) + `<p class="fonte">${INDICES[indiceMapa].longo}. Ano escolhido no NDVI.</p>` });
+  registrar('classes', { g: 'veg', n: 'Estágio estimado (classes)', precisaBloco: true,
+    criar: async () => { await garantirClasses(); const d = atual && !atual.fora && atual.idx ? new Uint8Array(NN) : null; if (d) atual.idx.forEach(i => d[i] = 1);
+      return overlayGrade(pintar(i => CLS[i] && (!d || d[i]) ? [...CLASSES[CLS[i]].cor, 220] : null), .85); },
+    leg: () => legItens(Object.values(CLASSES).map(c => [c.cor, c.n])) + '<p class="fonte">Com uma área aberta, mostra só dentro dela. Estimado pelo verde do seco 2024–2025 em relação à mata, pela série desde 2017 e pela altura do dossel. Confirmar em campo.</p>' });
+  registrar('mudanca', { g: 'veg', n: 'Mudança do verde 2017→2025', precisaBloco: true,
+    criar: () => { const iS = y => ND.per.indexOf(y + '-seca'); const ndv = (k, i) => { const v = ND.buf[k * NN + i]; return v === 255 ? NaN : v / 200; };
+      return overlayGrade(pintar(i => { const a0 = media([ndv(iS(2017), i), ndv(iS(2018), i)].filter(Number.isFinite)), a1 = media([ndv(iS(2024), i), ndv(iS(2025), i)].filter(Number.isFinite)), dd = a1 - a0; if (!Number.isFinite(dd) || Math.abs(dd) < .08) return null; const t = Math.min(1, Math.abs(dd) / .35); return dd > 0 ? [20, 150, 60, 80 + 170 * t] : [150, 85, 20, 80 + 170 * t]; }), .9); },
+    leg: () => legItens([[[20, 150, 60], 'ganhou verde'], [[150, 85, 20], 'perdeu verde']]) });
+  registrar('altura', { g: 'veg', n: 'Altura do dossel 2019', precisaBloco: true, so: 'mun',
+    criar: async () => { await carregarAltura(); return overlayGrade(pintar(i => { const h = ALT[i]; return h && h !== 255 ? [...rampa(h / 25, RAMPA_ALT), 200] : null; }), .85); },
+    leg: () => legBarra(RAMPA_ALT, '1 m', '25 m ou mais') + '<p class="fonte">GLAD/UMD, Potapov et al. (2021): GEDI + Landsat, 30 m.</p>' });
+  registrar('wc', { g: 'veg', n: 'Cobertura 2021 (ESA WorldCover)', precisaBloco: true,
+    criar: () => overlayGrade(pintar(i => { const c = WC[camada.wc[i]]; return c ? [...c, 170] : null; }), .7),
+    leg: () => legItens([[WC[10], 'árvore'], [WC[20], 'arbusto'], [WC[30], 'pasto/campo'], [WC[40], 'lavoura'], [WC[50], 'construído'], [WC[80], 'água']]) });
+  registrar('mata', { g: 'veg', n: 'Mata de referência', precisaBloco: true,
+    criar: () => overlayGrade(pintar(i => camada.mata[i] ? [30, 160, 80, 150] : null), .75), leg: () => legItens([[[30, 160, 80], 'árvore que fica verde no seco, manchas ≥ 1 ha']]) });
+  registrar('perda', { g: 'veg', n: 'Mata perdida 2001–2024 (Hansen)', precisaBloco: true,
+    criar: () => overlayGrade(pintar(i => { const y = camada.perda[i]; if (!y) return null; const t = (y - 1) / 23; return [255, Math.round(230 - 200 * t), 0, 230]; }), .9),
+    leg: () => legBarra([[255, 230, 0], [255, 30, 0]], '2001', '2024') });
+  registrar('app', { g: 'agua', n: 'APP modelada e córregos', precisaBloco: true,
+    criar: () => overlayGrade(pintar(i => camada.rios[i] ? [120, 200, 255, 255] : camada.app[i] ? [31, 111, 208, 150] : null), .9),
+    leg: () => legItens([[[120, 200, 255], 'córrego modelado'], [[31, 111, 208], '30 m do córrego, 50 m da nascente, declive > 45°']]) });
+  registrar('hidro', { g: 'agua', n: 'Hidrografia oficial (IBGE)', vetor: true, so: 'mun',
+    criar: () => wfsVista('https://geoservicos.ibge.gov.br/geoserver/ows', 'CCAR:BC100_AL_2022_Trecho_Drenagem_L', { color: '#4fc3ff', weight: 2 }, 1500, null), leg: () => legItens([['#4fc3ff', 'trecho de drenagem 1:100 mil']]) });
+  registrar('mun', { g: 'legal', n: 'Município (IBGE)', vetor: true, so: 'mun',
+    criar: async () => L.geoJSON(await (await fetch(DMUN + 'municipio.geojson')).json(), { interactive: false, pmIgnore: true, style: { color: '#ffffff', weight: 2.5, fill: false } }), leg: () => legItens([['#ffffff', 'Murici (AL), município-base']]) });
+  registrar('uc', { g: 'legal', n: 'Unidades de conservação', vetor: true, so: 'mun',
+    criar: () => wfsVista('https://geoservicos.ibge.gov.br/geoserver/ows', 'CCAR:BC250_2019_Unidade_Protegida_A', { color: '#ffffff', weight: 2, dashArray: '2 5', fillOpacity: .05 }, 200, 'nome'), leg: () => legItens([['#ffffff', 'UC (IBGE BC250)']]) });
+  registrar('car', { g: 'legal', n: 'Imóveis do CAR (SICAR)', vetor: true, so: 'mun',
+    criar: () => wfsVista('https://geoserver.car.gov.br/geoserver/sicar/wfs', 'sicar:sicar_imoveis_al', { color: '#ff9f1c', weight: 1.2, fillOpacity: .04 }, 3000, null),
+    leg: () => legItens([['#ff9f1c', 'imóvel declarado (contorno)']]) + '<p class="fonte">Camada pública do SICAR, consultada agora. APP e Reserva Legal declaradas não estão abertas nesse serviço.</p>' });
+  registrar('cnfp', { g: 'legal', n: 'Florestas públicas (Serviço Florestal)', vetor: true, so: 'mun',
+    criar: async () => L.geoJSON(await (await fetch(DMUN + 'florestas_publicas.geojson')).json(), { pmIgnore: true, style: { color: '#7bd389', weight: 1.5, fillOpacity: .12 }, onEachFeature: (f, l) => l.bindTooltip(esc([f.properties.nome, f.properties.tipo].filter(Boolean).join(' · ')), { sticky: true }) }),
+    leg: () => legItens([['#7bd389', 'Cadastro Nacional de Florestas Públicas 2025']]) });
+  registrar('mapbiomas', { g: 'legal', n: 'MapBiomas (Coleção 10)', indisponivel: 'Entra quando o roteiro do Earth Engine for rodado (scripts/04).' });
+  registrar('appcar', { g: 'legal', n: 'APP e Reserva Legal declaradas (CAR)', indisponivel: 'Não são públicas no serviço do SICAR; entram com o download do CAR do município.' });
+}
+// WFS do retângulo visível (ou do município) — desenho só de contorno; CAR nunca na janela do caso real
+async function wfsVista(url, tipo, estilo, max, rotuloCampo) {
+  const b = MUN && !BXY ? IDX.b4326 : M.b4326;
+  const q = new URLSearchParams({ service: 'WFS', version: '1.0.0', request: 'GetFeature', typeName: tipo, outputFormat: 'application/json', srsName: 'EPSG:4326', bbox: b.map(v => v.toFixed(5)).join(',') + ',EPSG:4326', maxFeatures: String(max) });
+  const r = await fetch(url + '?' + q); if (!r.ok) throw new Error('o serviço respondeu ' + r.status);
+  const g = await r.json();
+  return L.geoJSON(g, { pmIgnore: true, interactive: !!rotuloCampo, style: estilo, onEachFeature: rotuloCampo ? (f, l) => { const t = f.properties[rotuloCampo] || f.properties.nome || f.properties.nm_uc; if (t) l.bindTooltip(esc(t), { sticky: true }); } : undefined });
+}
+const extrasArea = [];   // camadas das bases oficiais desta área (vêm de app.js via ctl.addOverlay)
+const painelMapas = {
+  addOverlay(layer, nome) { extrasArea.push([layer, nome]); desenharPainel(); },
+  removeLayer(layer) { const k = extrasArea.findIndex(([l]) => l === layer); if (k >= 0) extrasArea.splice(k, 1); desenharPainel(); },
+};
+function desenharPainel() {
+  const el = $('pm-corpo'); if (!el) return;
+  const fundo = `<h3>Mapa de fundo</h3><div class="pm-fundos">${Object.entries(FUNDOS).map(([k, f]) => `<label><input type="radio" name="pm-fundo" value="${k}" ${k === fundoAtual ? 'checked' : ''}> ${f.n}</label>`).join('')}</div>`;
+  const grupos = GRUPOS.map(([g, t]) => {
+    if (g === 'fis') return extrasArea.length ? `<h3>${t}</h3>` + extrasArea.map(([l, n], k) => `<label class="pm-it"><input type="checkbox" data-extra="${k}" ${mapa.hasLayer(l) ? 'checked' : ''}> ${esc(n)}</label>`).join('') : `<h3>${t}</h3><p class="fonte">Solos, geologia, relevo e vegetação original aparecem aqui depois que você abre uma área.</p>`;
+    const its = Object.entries(CAMS).filter(([, c]) => c.g === g && !(c.so === 'mun' && !MUN)).map(([id, c]) => {
+      if (c.indisponivel) return `<div class="pm-it off"><input type="checkbox" disabled> ${c.n}<small>${c.indisponivel}</small></div>`;
+      const on = ligadas.has(id);
+      return `<div class="pm-it"><label><input type="checkbox" data-cam="${id}" ${on ? 'checked' : ''}> ${c.n}</label>${on && c.extra ? c.extra() : ''}${on && c.leg ? `<div class="pm-leg">${c.leg()}</div>` : ''}${c.erro ? `<small class="erro">${esc(c.erro)}</small>` : ''}</div>`;
+    }).join('');
+    return `<h3>${t}</h3>${its}`;
+  }).join('');
+  el.innerHTML = fundo + grupos;
+  el.querySelectorAll('input[name=pm-fundo]').forEach(i => i.onchange = () => trocarFundo(i.value));
+  el.querySelectorAll('input[data-cam]').forEach(i => i.onchange = () => alternar(i.dataset.cam, i.checked));
+  el.querySelectorAll('input[data-extra]').forEach(i => i.onchange = () => { const l = extrasArea[+i.dataset.extra][0]; i.checked ? l.addTo(mapa) : mapa.removeLayer(l); });
+  const sa = $('pm-ano-ndvi'); if (sa) sa.onchange = () => { anoNDVI = +sa.value; refazer('ndvi'); if (ligadas.has('indice')) refazer('indice'); };
+  const si = $('pm-indice'); if (si) si.onchange = () => { indiceMapa = si.value; refazer('indice'); };
+}
+function trocarFundo(k) { if (fundoAtual && FUNDOS[fundoAtual].obj) mapa.removeLayer(FUNDOS[fundoAtual].obj); fundoAtual = k; FUNDOS[k].obj = FUNDOS[k].obj || FUNDOS[k].l(); FUNDOS[k].obj.addTo(mapa); FUNDOS[k].obj.bringToBack && FUNDOS[k].obj.bringToBack(); }
+async function alternar(id, on) {
+  const c = CAMS[id];
+  if (!on) { ligadas.delete(id); if (camLayer[id]) mapa.removeLayer(camLayer[id]); desenharPainel(); return; }
+  ligadas.add(id); c.erro = null;
+  if (c.precisaBloco && MUN && !BXY) { const cen = mapa.getCenter(), bl = escolherBloco([[[[cen.lng, cen.lat]]]]); try { await carregarBloco(...bl); painel(atual ? 'p-res' : 'p-inicio'); } catch (e) { c.erro = 'Aproxime o mapa de Murici para ver esta camada.'; ligadas.delete(id); desenharPainel(); return; } return; }
+  await refazer(id);
+}
+async function refazer(id) {
+  const c = CAMS[id]; if (camLayer[id]) { mapa.removeLayer(camLayer[id]); delete camLayer[id]; }
+  if (!ligadas.has(id)) return;
+  if (c.precisaBloco && !M.b3857) { desenharPainel(); return; }
+  try { camLayer[id] = await c.criar(); if (ligadas.has(id)) { camLayer[id].addTo(mapa); if (!c.vetor && atual && gArea) gArea.eachLayer(l => l.bringToFront && l.bringToFront()); } }
+  catch (e) { c.erro = id === 'car' ? 'O SICAR não respondeu agora (o serviço às vezes recusa); tente de novo em instantes.' : 'Não carregou agora; tente de novo em instantes.'; ligadas.delete(id); }
+  desenharPainel();
+}
+// chamado por app.js quando um bloco novo de dados entra (ou a janela fixa carrega)
+async function aoCarregarBloco() {
+  IND = null; ALT = null; CLS = null;
+  for (const id of Object.keys(CAMS)) if (CAMS[id].precisaBloco || (CAMS[id].vetor && id !== 'mun' && id !== 'cnfp' && ligadas.has(id))) await refazer(id);
+  desenharPainel();
+}
+async function garantirClasses() { if (CLS) return CLS; if (temExtras()) await carregarAltura(); CLS = classificarBloco(); return CLS; }
+
+// ---------- desenho (Leaflet-Geoman) ----------
+let modoBuffer = null;
+function iniciarDesenho() {
+  if (!mapa.pm) return;
+  mapa.pm.setLang('pt_br');
+  mapa.pm.addControls({ position: 'topright', drawCircle: false, drawCircleMarker: false, drawText: false, cutPolygon: false, rotateMode: false, drawMarker: true, drawPolyline: true, drawRectangle: true, drawPolygon: true, editMode: true, dragMode: true, removalMode: true });
+  mapa.pm.setGlobalOptions({ pathOptions: { color: '#E6FF3B', weight: 3, fillOpacity: .15 }, snappable: false, allowSelfIntersection: false });
+  mapa.on('pm:create', e => {
+    const l = e.layer, sh = e.shape; mapa.removeLayer(l);
+    if (sh === 'Polygon' || sh === 'Rectangle') { const ll = l.getLatLngs(); abrirArea([ll.map(a => a.map(p => [p.lng, p.lat]).concat([[a[0].lng, a[0].lat]]))], 'Área desenhada', ''); }
+    else if (sh === 'Line') pedirFaixa('linha', l.getLatLngs());
+    else if (sh === 'Marker') pedirFaixa('ponto', [l.getLatLng()]);
+  });
+}
+// faixa ao longo de uma linha (ex.: APP de 30 m de cada lado) ou raio em volta de um ponto (ex.: 50 m da nascente)
+function pedirFaixa(tipo, pts) {
+  modoBuffer = { tipo, pts };
+  $('fx-t').textContent = tipo === 'linha' ? 'Faixa ao longo da linha' : 'Círculo em volta do ponto';
+  $('fx-l').textContent = tipo === 'linha' ? 'Largura de cada lado (m)' : 'Raio (m)';
+  $('fx-v').value = tipo === 'linha' ? 30 : 50;
+  $('fx-p').textContent = tipo === 'linha' ? 'Ex.: 30 m para APP de rio com menos de 10 m de largura (Lei 12.651/2012, art. 4º).' : 'Ex.: 50 m para APP de nascente (Lei 12.651/2012, art. 4º).';
+  $('dlg-faixa').showModal();
+}
+function faixaPoligono(tipo, pts, m) {
+  const P = pts.map(p => L.CRS.EPSG3857.project(p)), K = Math.cos(rad(pts[0].lat)), d = m / K, anel = [];
+  if (tipo === 'ponto') { for (let k = 0; k < 64; k++) { const a = k / 64 * 2 * Math.PI; anel.push([P[0].x + d * Math.cos(a), P[0].y + d * Math.sin(a)]); } }
+  else {
+    // contorno da faixa: lado esquerdo ida + semicírculo + lado direito volta (juntas arredondadas)
+    const lado = (A, B, s) => { const dx = B.x - A.x, dy = B.y - A.y, l = Math.hypot(dx, dy) || 1; return [-dy / l * d * s, dx / l * d * s]; };
+    const esq = [], dir = [];
+    for (let k = 0; k < P.length - 1; k++) { const [ox, oy] = lado(P[k], P[k + 1], 1); esq.push([P[k].x + ox, P[k].y + oy], [P[k + 1].x + ox, P[k + 1].y + oy]); dir.push([P[k].x - ox, P[k].y - oy], [P[k + 1].x - ox, P[k + 1].y - oy]); }
+    const arco = (C, a0) => { const o = []; for (let k = 0; k <= 16; k++) { const a = a0 + k / 16 * Math.PI; o.push([C.x + d * Math.cos(a), C.y + d * Math.sin(a)]); } return o; };
+    const ang = (A, B) => Math.atan2(B.y - A.y, B.x - A.x);
+    anel.push(...esq, ...arco(P.at(-1), ang(P.at(-2), P.at(-1)) + Math.PI / 2), ...dir.reverse(), ...arco(P[0], ang(P[0], P[1]) - Math.PI / 2));
+  }
+  const ll = anel.map(([x, y]) => L.CRS.EPSG3857.unproject(L.point(x, y))).map(p => [p.lng, p.lat]); ll.push(ll[0]);
+  return [[ll]];
+}
+// área aberta fica editável: ao terminar de mexer, recalcula
+function tornarEditavel(lay) {
+  lay.options.pmIgnore = false; if (L.PM && L.PM.reInitLayer) L.PM.reInitLayer(lay);
+  lay.on('pm:edit pm:dragend', () => { const ll = lay.getLatLngs(); const polis = (Array.isArray(ll[0][0]) ? ll : [ll]).map(p => p.map(a => a.map(q => [q.lng, q.lat]).concat([[a[0].lng, a[0].lat]]))); abrirArea(polis, atual ? atual.nome : 'Área desenhada', atual ? atual.desc : '', {}, true); });
+  lay.on('pm:remove', () => { atual = null; gArea.clearLayers(); limparProjeto(); painel('p-inicio'); });
+}
+
+// ---------- KMZ (zip) ----------
+async function lerKMZ(buf) {
+  const v = new DataView(buf), u8 = new Uint8Array(buf);
+  for (let p = 0; p < u8.length - 30;) {
+    if (v.getUint32(p, true) !== 0x04034b50) break;
+    const met = v.getUint16(p + 8, true), tam = v.getUint32(p + 18, true), nl = v.getUint16(p + 26, true), xl = v.getUint16(p + 28, true);
+    const nome = new TextDecoder().decode(u8.subarray(p + 30, p + 30 + nl)), ini = p + 30 + nl + xl, dados = u8.subarray(ini, ini + tam);
+    if (/\.kml$/i.test(nome)) return met === 0 ? new TextDecoder().decode(dados) : await new Response(new Blob([dados]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+    p = ini + tam;
+  }
+  throw new Error('não achei o .kml dentro do .kmz');
+}
+
+// ---------- estágio, índices e correlação ----------
+const ESTAGIOS = {
+  solo: { n: 'Solo exposto ou degradado', ind: ['bsi', 'savi', 'ndvi'], por: 'Com pouca planta, o NDVI fica baixo e oscila com a umidade do solo. O BSI mede o solo à mostra e o SAVI corrige o efeito do solo de fundo.' },
+  pasto: { n: 'Pasto ou capim', ind: ['savi', 'ndmi', 'ndvi'], por: 'Capim seca na estiagem e lenhosa não: o NDMI (água na folha) separa os dois; o SAVI corrige o solo entre as touceiras.' },
+  inicial: { n: 'Regeneração inicial', ind: ['savi', 'ndre', 'ndvi'], por: 'Cobertura ainda rala: o SAVI corrige o solo e o NDRE (borda do vermelho) começa a responder à clorofila das copas.' },
+  intermediaria: { n: 'Regeneração intermediária', ind: ['evi', 'ndre', 'ndmi'], por: 'O NDVI começa a saturar. EVI e NDRE continuam diferenciando o dossel, e o NDMI acompanha a água das copas no seco.' },
+  avancada: { n: 'Mata em estágio avançado', ind: ['evi', 'ndre', 'ndmi'], por: 'Em mata fechada o NDVI satura perto do máximo. EVI, NDRE e NDMI, com a altura do dossel, mostram melhor a estrutura.' },
+};
+const CLASSE_PARA_ESTAGIO = { 3: 'solo', 4: 'pasto', 5: 'pasto', 6: 'inicial', 7: 'intermediaria', 8: 'avancada' };
+async function aoAbrirArea(r, editado) {
+  await garantirClasses();
+  if (atual !== r) return;
+  r.classes = classesNaArea(r);
+  mostrarClasses(r);
+  ligadas.add('classes'); await refazer('classes');
+  prepararProjeto(r);
+  if (!editado) { $('dlg-estagio').dataset.auto = estagioEstimado(r); $('est-auto').textContent = ESTAGIOS[estagioEstimado(r)].n.toLowerCase(); $('dlg-estagio').showModal(); }
+  else escolherEstagio(r.estagio || estagioEstimado(r), r.estagioFonte || 'satélite');
+}
+function estagioEstimado(r) {
+  let best = null, ha = 0;
+  for (const [c, v] of Object.entries(r.classes)) if (CLASSE_PARA_ESTAGIO[c] && v.ha > ha) { ha = v.ha; best = CLASSE_PARA_ESTAGIO[c]; }
+  return best || 'pasto';
+}
+function mostrarClasses(r) {
+  const t = Object.entries(r.classes).sort((a, b) => b[1].ha - a[1].ha), tot = t.reduce((s, [, v]) => s + v.ha, 0), totApp = t.reduce((s, [, v]) => s + v.app, 0);
+  $('classes').innerHTML = `<h2>O que tem dentro da área (estimado por satélite)</h2>
+    <div class="fx">${t.map(([c, v]) => `<i style="width:${v.ha / tot * 100}%;background:rgb(${CLASSES[c].cor.join(',')})"></i>`).join('')}</div>
+    <table><tr><th>Classe</th><th class="c">Hectares</th><th class="c">%</th><th class="c">Em APP</th></tr>
+    ${t.map(([c, v]) => `<tr><td><i class="sw" style="background:rgb(${CLASSES[c].cor.join(',')})"></i>${CLASSES[c].n}</td><td class="c">${fmtHa(v.ha)}</td><td class="c">${pct(v.ha / tot)}</td><td class="c">${v.app ? fmtHa(v.app) : '–'}</td></tr>`).join('')}
+    <tr><td><b>Total</b></td><td class="c"><b>${fmtHa(tot)}</b></td><td></td><td class="c"><b>${totApp ? fmtHa(totApp) : '–'}</b></td></tr></table>
+    <p class="fonte">Classes estimadas pelo verde do período seco (2024–2025) em relação à mata vizinha, pela série desde 2017 (lavoura cai e volta) e pela altura do dossel (GLAD 2019). APP = APP modelada. Estágios sucessionais legais se confirmam em campo pelos parâmetros da resolução CONAMA do estado.</p>`;
+}
+function escolherEstagio(est, fonte) {
+  const r = atual; if (!r) return;
+  r.estagio = est; r.estagioFonte = fonte;
+  const E = ESTAGIOS[est];
+  $('indices').innerHTML = `<h2>Índices indicados: ${E.n.toLowerCase()}</h2>
+    <p class="sub">${fonte === 'satélite' ? 'Estágio estimado pelo satélite.' : 'Estágio informado por você.'} <a href="#" id="est-mudar">mudar</a></p>
+    <p class="nota">${esc(E.por)}</p><div id="g-ind"></div><div id="corr"></div>`;
+  $('est-mudar').onclick = e => { e.preventDefault(); $('dlg-estagio').showModal(); };
+  graficosIndices(r, E.ind);
+}
+async function graficosIndices(r, lista) {
+  if (!temExtras()) { $('g-ind').innerHTML = '<p class="fonte">Os índices extras e a altura do dossel foram processados só para o município-base (Murici).</p>'; return; }
+  $('g-ind').innerHTML = '<p class="fonte">Calculando os índices…</p>';
+  await Promise.all([carregarIndices(), carregarEVI(), carregarAltura()]); if (atual !== r) return;
+  const med = (nome, ano, ids) => { const a = []; for (const i of ids) { const v = valorIndice(nome, ano, i); if (Number.isFinite(v)) a.push(v); } return a.length >= 3 ? mediana(a) : NaN; };
+  $('g-ind').innerHTML = lista.map(k => `<div class="mini"><b>${INDICES[k].longo}</b><div class="graf p" id="gi-${k}"></div></div>`).join('') + '<div class="leg"><span><i style="background:#c3d900"></i>área</span><span><i style="background:#56706F"></i>mata vizinha</span></div>';
+  for (const k of lista) {
+    const A = ANOS.map(y => med(k, y, r.idx)), B = ANOS.map(y => med(k, y, r.ref));
+    graficoAnos($('gi-' + k), [{ v: B, cor: '#56706F' }, { v: A, cor: '#c3d900', pts: true }], k);
+  }
+  r.indices = Object.fromEntries(lista.map(k => [k, Object.fromEntries(ANOS.map(y => [y, +med(k, y, r.idx).toFixed(3)]))]));
+  correlacao(r);
+}
+function graficoAnos(el, linhas, k) {
+  const W = el.clientWidth || 380, H = 120, m = { l: 40, r: 8, t: 8, b: 20 }, todos = linhas.flatMap(l => l.v).filter(Number.isFinite);
+  if (!todos.length) { el.innerHTML = '<p class="fonte">sem dado</p>'; return; }
+  let lo = Math.min(...todos), hi = Math.max(...todos); const pad = (hi - lo) * .15 || .05; lo -= pad; hi += pad;
+  const X = i => m.l + i * (W - m.l - m.r) / (ANOS.length - 1), Y = v => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
+  const tk = [lo + pad, (lo + hi) / 2, hi - pad].map(v => `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#D5E0DF"/><text x="${m.l - 5}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="#56706F">${v.toFixed(2).replace('.', ',')}</text>`).join('');
+  const anos = ANOS.map((a, i) => a % 2 ? '' : `<text x="${X(i)}" y="${H - 4}" text-anchor="middle" font-size="11" fill="#56706F">${a}</text>`).join('');
+  const ps = linhas.map(l => { let d = '', pen = false; l.v.forEach((v, i) => { if (!Number.isFinite(v)) return; d += (pen ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(v).toFixed(1); pen = true; }); return `<path d="${d}" fill="none" stroke="${l.cor}" stroke-width="2.2"/>` + (l.pts ? l.v.map((v, i) => Number.isFinite(v) ? `<circle cx="${X(i)}" cy="${Y(v)}" r="3" fill="${l.cor}" stroke="#4d5600"/>` : '').join('') : ''); }).join('');
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${INDICES[k].nome} por ano">${tk}${anos}${ps}</svg>`;
+}
+// correlação de Pearson entre a altura do dossel (2019) e cada índice do seco de 2019, nos pixels com vegetação do bloco
+function correlacao(r) {
+  const ids = []; for (let i = 0; i < NN; i += 3) { const h = ALT[i], w = camada.wc[i]; if (h !== 255 && (w === 10 || w === 20 || w === 30)) ids.push(i); }
+  const lin = Object.keys(INDICES).map(k => {
+    let n = 0, sx = 0, sy = 0, sxx = 0, syy = 0, sxy = 0;
+    for (const i of ids) { const x = ALT[i], y = valorIndice(k, 2019, i); if (!Number.isFinite(y)) continue; n++; sx += x; sy += y; sxx += x * x; syy += y * y; sxy += x * y; }
+    const rr = (n * sxy - sx * sy) / Math.sqrt((n * sxx - sx * sx) * (n * syy - sy * sy));
+    return [k, rr, n];
+  }).filter(([, rr]) => Number.isFinite(rr)).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+  r.correlacao = Object.fromEntries(lin.map(([k, rr]) => [k, +rr.toFixed(2)]));
+  const hA = mediana(r.idx.map(i => ALT[i]).filter(v => v !== 255));
+  $('corr').innerHTML = `<h2>Qual índice acompanha a altura do dossel aqui</h2>
+    <p class="sub">Altura mediana do dossel na área em 2019: <b>${Number.isFinite(hA) ? Math.round(hA) + ' m' : '–'}</b>. Correlação entre a altura (GLAD 2019) e cada índice do seco de 2019, em ${lin[0] ? lin[0][2].toLocaleString('pt-BR') : 0} pixels com vegetação em volta da área:</p>
+    <table><tr><th>Índice</th><th class="c">r</th><th></th></tr>${lin.map(([k, rr], j) => `<tr><td>${INDICES[k].longo}</td><td class="c">${rr.toFixed(2).replace('.', ',')}</td><td><div class="corbar"><i style="width:${Math.abs(rr) * 100}%;background:${rr >= 0 ? 'var(--ok)' : 'var(--bad)'}"></i></div>${j === 0 ? ' <b>melhor</b>' : ''}</td></tr>`).join('')}</table>
+    <p class="fonte">r perto de 1 (ou −1, no caso do BSI): o índice sobe (ou desce) junto com a altura. Serve para escolher o índice que melhor representa a estrutura da vegetação nesta paisagem.</p>`;
+}
+
+// ---------- projeto de restauração ----------
+const METODOS = {
+  conservar: { n: 'Conservar e proteger', cor: [27, 94, 32], mudas: 0 },
+  conducao: { n: 'Condução da regeneração', cor: [76, 175, 80], mudas: 0 },
+  enriquecimento: { n: 'Condução + enriquecimento (6 × 6 m)', cor: [139, 195, 74], mudas: 278, grade: [6, 6] },
+  adensamento: { n: 'Adensamento (3 × 6 m)', cor: [205, 220, 57], mudas: 556, grade: [3, 6] },
+  nucleacao: { n: 'Nucleação (núcleos de 5 mudas a cada 20 m)', cor: [255, 193, 7], mudas: 125, nucleo: 20 },
+  plantio32: { n: 'Plantio total 3 × 2 m', cor: [255, 112, 67], mudas: 1667, linhas: [3, 2] },
+  plantio33: { n: 'Plantio total 3 × 3 m', cor: [255, 138, 101], mudas: 1111, linhas: [3, 3] },
+  semeadura: { n: 'Semeadura direta (muvuca) em linhas', cor: [186, 104, 200], mudas: 0, linhas: [1.5, 0] },
+  saf: { n: 'Sistema agroflorestal (SAF)', cor: [121, 85, 72], mudas: 1667, linhas: [3, 2] },
+  nada: { n: 'Não intervir', cor: [158, 158, 158], mudas: 0 },
+};
+const gProj = L.layerGroup();
+let projRender = null;
+function prepararProjeto(r) {
+  limparProjeto();
+  $('t-proj-corpo').innerHTML = `<p class="sub">Responda e a ferramenta sugere o método para cada parte da área. Você pode trocar. Depois, desenhe o projeto no mapa.</p>
+    <div class="campo q">
+      <label for="q-obj">Objetivo</label><select id="q-obj"><option value="app">Recompor APP</option><option value="rl">Recompor Reserva Legal</option><option value="prad">Recuperar área degradada (PRAD)</option><option value="saf">Recuperar com renda (SAF)</option></select>
+      <label for="q-gado">Gado ou animais entram na área?</label><select id="q-gado"><option value="s">sim</option><option value="n">não</option></select>
+      <label for="q-fogo">Já pegou fogo ou tem risco (cana, pasto vizinho)?</label><select id="q-fogo"><option value="s">sim</option><option value="n">não</option></select>
+      <label for="q-capim">Tem capim agressivo (braquiária, colonião)?</label><select id="q-capim"><option value="s">sim</option><option value="n">não</option></select>
+      <label for="q-maq">Dá para entrar com trator?</label><select id="q-maq"><option value="n">não</option><option value="s">sim</option></select>
+      <label for="q-rec">Recurso para mudas e manutenção</label><select id="q-rec"><option value="m">médio</option><option value="p">pouco</option><option value="b">bom</option></select>
+    </div>
+    <div id="proj-zonas"></div>
+    <div class="botoes"><button class="forte" id="b-proj">Desenhar o projeto no mapa</button><button id="b-proj-limpar">Limpar desenho</button></div>
+    <div id="proj-res"></div>`;
+  ['q-obj', 'q-gado', 'q-fogo', 'q-capim', 'q-maq', 'q-rec'].forEach(id => $(id).onchange = () => sugerir(r));
+  $('b-proj').onclick = () => desenharProjeto(r);
+  $('b-proj-limpar').onclick = limparProjeto;
+  sugerir(r);
+}
+function respostas() { const g = id => $(id).value; return { obj: g('q-obj'), gado: g('q-gado') === 's', fogo: g('q-fogo') === 's', capim: g('q-capim') === 's', maq: g('q-maq') === 's', rec: g('q-rec') }; }
+function sugestao(c, q) {
+  if (c == 1 || c == 2) return 'nada';
+  if (c == 8) return 'conservar';
+  if (c == 7) return q.capim ? 'enriquecimento' : 'conducao';
+  if (c == 6) return q.rec === 'p' ? 'conducao' : 'enriquecimento';
+  if (q.obj === 'saf') return 'saf';
+  if (c == 5) return q.rec === 'p' ? 'nucleacao' : q.maq ? 'semeadura' : 'plantio32';
+  return q.maq && q.rec !== 'b' ? 'semeadura' : 'plantio32';   // lavoura e solo exposto
+}
+function sugerir(r) {
+  const q = respostas(), z = Object.entries(r.classes).sort((a, b) => b[1].ha - a[1].ha);
+  r.projeto = { q, zonas: {} };
+  $('proj-zonas').innerHTML = `<h2>Método sugerido por parte da área</h2><table><tr><th>Parte</th><th class="c">ha</th><th>Método</th></tr>${z.map(([c, v]) => { const s = sugestao(+c, q); r.projeto.zonas[c] = s;
+    return `<tr><td><i class="sw" style="background:rgb(${CLASSES[c].cor.join(',')})"></i>${CLASSES[c].n}</td><td class="c">${fmtHa(v.ha)}</td><td><select data-z="${c}">${Object.entries(METODOS).map(([k, m]) => `<option value="${k}" ${k === s ? 'selected' : ''}>${m.n}</option>`).join('')}</select></td></tr>`; }).join('')}</table>
+    <ul class="fonte">${[q.gado && 'Cercar o perímetro (gado ou animais entram).', q.fogo && 'Aceiro de 3 m capinado no perímetro (risco de fogo).', q.capim && 'Controlar o capim agressivo antes e depois do plantio (coroamento e roçada nas entrelinhas).', 'Combater formigas cortadeiras antes do plantio e nos primeiros anos.', (z.find(([c]) => c == 3)) && 'Solo exposto: descompactar (subsolagem) e adubação verde antes do plantio.'].filter(Boolean).map(t => `<li>${t}</li>`).join('')}</ul>
+    <p class="fonte">Lógica de escolha inspirada nos roteiros da Embrapa (WebAmbiente e Documentos 373): quanto mais regeneração e mata por perto, menos plantio. Espaçamentos e densidades são os usuais em restauração; ajuste ao projeto e às normas do estado.</p>`;
+  $('proj-zonas').querySelectorAll('select[data-z]').forEach(s => s.onchange = () => { r.projeto.zonas[s.dataset.z] = s.value; });
+}
+function limparProjeto() { gProj.clearLayers(); if (mapa.hasLayer(gProj)) mapa.removeLayer(gProj); if ($('proj-res')) $('proj-res').innerHTML = ''; }
+function desenharProjeto(r) {
+  limparProjeto(); gProj.addTo(mapa);
+  const dentro = new Uint8Array(NN); r.idx.forEach(i => dentro[i] = 1);
+  const met = new Uint8Array(NN), chaves = Object.keys(METODOS);   // método por pixel (índice + 1)
+  for (const i of r.idx) { const c = CLS[i]; const m = r.projeto.zonas[c] || 'nada'; met[i] = chaves.indexOf(m) + 1; }
+  gProj.addLayer(overlayGrade(pintar(i => met[i] ? [...METODOS[chaves[met[i] - 1]].cor, 150] : null), .85));
+  const K = fatorK(), [x0, y0, x1, y1] = M.b3857, pxM = (x1 - x0) / N;
+  const naZona = (x, y, m) => { const [c, rr] = mercParaPx(x, y); if (c < 0 || rr < 0 || c >= N || rr >= N) return false; const i = rr * N + c; return dentro[i] && met[i] === m; };
+  // direção das linhas: em nível (perpendicular à descida média do terreno na área)
+  let gx = 0, gy = 0; for (const i of r.idx) { const c = i % N, rr = (i / N) | 0; if (c < 1 || rr < 1 || c >= N - 1 || rr >= N - 1) continue; gx += camada.elev[i + 1] - camada.elev[i - 1]; gy += camada.elev[i - N] - camada.elev[i + N]; }
+  const ang = (Math.hypot(gx, gy) > 1 ? Math.atan2(gy, gx) : 0) + Math.PI / 2, ux = Math.cos(ang), uy = Math.sin(ang), vx = -uy, vy = ux;
+  let bx0 = Infinity, bx1 = -Infinity, by0 = Infinity, by1 = -Infinity; for (const i of r.idx) { const c = i % N, rr = (i / N) | 0; bx0 = Math.min(bx0, c); bx1 = Math.max(bx1, c); by0 = Math.min(by0, rr); by1 = Math.max(by1, rr); }
+  const cx = x0 + ((bx0 + bx1) / 2 + .5) * pxM, cy = y1 - ((by0 + by1) / 2 + .5) * pxM, R = Math.hypot(bx1 - bx0 + 2, by1 - by0 + 2) * pxM / 2;
+  const ll = (x, y) => L.CRS.EPSG3857.unproject(L.point(x, y));
+  const resumo = {}; let nPts = 0; const pontos = [];
+  for (const [k, m] of Object.entries(METODOS)) {
+    const mi = chaves.indexOf(k) + 1; let px = 0; for (const i of r.idx) if (met[i] === mi) px++;
+    if (!px) continue;
+    const ha = px * M.pixel_m ** 2 / 1e4; resumo[k] = { ha, mudas: Math.round(ha * m.mudas) };
+    if (m.linhas) {   // linhas de plantio em nível
+      const esp = m.linhas[0] / K, passo = 1 / K;
+      for (let o = -R; o <= R; o += esp) { let seg = null; const segs = [];
+        for (let t = -R; t <= R; t += passo) { const x = cx + vx * o + ux * t, y = cy + vy * o + uy * t; if (naZona(x, y, mi)) { if (!seg) seg = [ll(x, y)]; seg[1] = ll(x, y); } else if (seg) { segs.push(seg); seg = null; } }
+        if (seg) segs.push(seg);
+        segs.forEach(s => s[1] && gProj.addLayer(L.polyline(s, { color: `rgb(${m.cor.join(',')})`, weight: 1.2, opacity: .95, interactive: false, pmIgnore: true })));
+      }
+    }
+    if (m.grade || m.nucleo) {   // mudas de enriquecimento/adensamento ou núcleos
+      const ex = (m.grade ? m.grade[0] : m.nucleo) / K, ey = (m.grade ? m.grade[1] : m.nucleo) / K;
+      for (let o = -R; o <= R; o += ey) for (let t = -R; t <= R; t += ex) { const x = cx + vx * o + ux * t, y = cy + vy * o + uy * t; if (naZona(x, y, mi)) { pontos.push([ll(x, y), m, !!m.nucleo]); nPts++; } }
+    }
+  }
+  const rend = L.canvas({ padding: .3 });
+  if (nPts <= 30000) pontos.forEach(([p, m, nuc]) => gProj.addLayer(nuc ? L.rectangle(L.latLng(p).toBounds(4 / fatorK() * fatorK()), { renderer: rend, color: '#5d4037', weight: 1, fillColor: `rgb(${m.cor.join(',')})`, fillOpacity: .9, interactive: false, pmIgnore: true }) : L.circleMarker(p, { renderer: rend, radius: 2.2, color: '#33691e', weight: 1, fillColor: `rgb(${m.cor.join(',')})`, fillOpacity: 1, interactive: false, pmIgnore: true })));
+  // cerca e aceiro no perímetro
+  const q = r.projeto.q, perim = r.polis.reduce((s, p) => s + p[0].slice(1).reduce((t, b, j) => t + mapa.distance(L.latLng(p[0][j][1], p[0][j][0]), L.latLng(b[1], b[0])), 0), 0);
+  r.polis.forEach(p => { const lls = p[0].map(([x, y]) => [y, x]);
+    if (q.fogo) gProj.addLayer(L.polyline(lls, { color: '#ff6d00', weight: 7, opacity: .55, interactive: false, pmIgnore: true }));
+    if (q.gado) gProj.addLayer(L.polyline(lls, { color: '#4e342e', weight: 2.5, dashArray: '2 6', interactive: false, pmIgnore: true })); });
+  gArea.eachLayer(l => l.bringToFront && l.bringToFront());
+  r.projeto.resumo = resumo; r.projeto.cerca_m = q.gado ? Math.round(perim) : 0; r.projeto.aceiro_m = q.fogo ? Math.round(perim) : 0;
+  const tot = Object.values(resumo).reduce((s, v) => s + v.mudas, 0);
+  $('proj-res').innerHTML = `<h2>Projeto desenhado</h2><table><tr><th>Método</th><th class="c">ha</th><th class="c">Mudas</th></tr>${Object.entries(resumo).map(([k, v]) => `<tr><td><i class="sw" style="background:rgb(${METODOS[k].cor.join(',')})"></i>${METODOS[k].n}</td><td class="c">${fmtHa(v.ha)}</td><td class="c">${v.mudas ? v.mudas.toLocaleString('pt-BR') : '–'}</td></tr>`).join('')}
+    <tr><td><b>Total de mudas</b></td><td></td><td class="c"><b>${tot.toLocaleString('pt-BR')}</b></td></tr></table>
+    <p class="sub">${q.gado ? `Cerca: <b>${Math.round(perim).toLocaleString('pt-BR')} m</b>. ` : ''}${q.fogo ? `Aceiro: <b>${Math.round(perim).toLocaleString('pt-BR')} m</b> (3 m de largura). ` : ''}Linhas de plantio em nível (cortando a descida do terreno).${nPts > 30000 ? ' Pontos de muda escondidos: são muitos para mostrar.' : ''}</p>
+    <div class="leg">${Object.keys(resumo).map(k => `<span><i style="background:rgb(${METODOS[k].cor.join(',')})"></i>${METODOS[k].n}</span>`).join('')}${q.gado ? '<span><i style="background:#4e342e"></i>cerca</span>' : ''}${q.fogo ? '<span><i style="background:#ff6d00"></i>aceiro</span>' : ''}</div>
+    <p class="fonte">Desenho esquemático para discutir o projeto; a locação final é feita em campo.</p>`;
+}
+
+// ---------- exportar (GeoJSON) ----------
+function extrasExport(r) {
+  const o = {};
+  if (r.classes) o.classes_ha = Object.fromEntries(Object.entries(r.classes).map(([c, v]) => [CLASSES[c].n, { ha: +v.ha.toFixed(2), em_app_ha: +v.app.toFixed(2) }]));
+  if (r.estagio) { o.estagio = ESTAGIOS[r.estagio].n; o.estagio_fonte = r.estagioFonte; o.indices_indicados = ESTAGIOS[r.estagio].ind.map(k => INDICES[k].nome); }
+  if (r.indices) o.indices_seco_mediana = r.indices;
+  if (r.correlacao) o.correlacao_altura_dossel_2019 = r.correlacao;
+  if (r.projeto && r.projeto.resumo) o.projeto = { respostas: r.projeto.q, metodo_por_classe: Object.fromEntries(Object.entries(r.projeto.zonas).map(([c, m]) => [CLASSES[c].n, METODOS[m].n])), resumo: Object.fromEntries(Object.entries(r.projeto.resumo).map(([k, v]) => [METODOS[k].n, { ha: +v.ha.toFixed(2), mudas: v.mudas }])), cerca_m: r.projeto.cerca_m, aceiro_m: r.projeto.aceiro_m };
+  return o;
+}
+
+// ---------- início ----------
+function iniciarFerramentas() {
+  registrarCamadas();
+  trocarFundo('sat');
+  if (MUN) refazer('mun');
+  // painel de mapas
+  const pm = document.createElement('aside'); pm.className = 'pm'; pm.id = 'pm';
+  pm.innerHTML = `<button class="pm-bt" id="pm-bt" aria-expanded="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Zm-8.2 9L2 13l10 5 10-5-1.8-1L12 16l-8.2-4Zm0 4L2 17l10 5 10-5-1.8-1L12 20l-8.2-4Z" fill="currentColor"/></svg> Mapas e camadas</button><div class="pm-corpo" id="pm-corpo"></div>`;
+  document.body.appendChild(pm);
+  const fechar = innerWidth < 900; if (fechar) { pm.classList.add('fechado'); $('pm-bt').setAttribute('aria-expanded', 'false'); }
+  $('pm-bt').onclick = () => { const f = pm.classList.toggle('fechado'); $('pm-bt').setAttribute('aria-expanded', String(!f)); };
+  L.DomEvent.disableClickPropagation(pm); L.DomEvent.disableScrollPropagation(pm);
+  desenharPainel();
+  iniciarDesenho();
+  // diálogos
+  $('fx-ok').onclick = e => { e.preventDefault(); const m = Math.max(1, +$('fx-v').value || 30); $('dlg-faixa').close(); if (modoBuffer) abrirArea(faixaPoligono(modoBuffer.tipo, modoBuffer.pts, m), modoBuffer.tipo === 'linha' ? `Faixa de ${m} m ao longo da linha` : `Círculo de ${m} m`, ''); modoBuffer = null; };
+  $('fx-canc').onclick = e => { e.preventDefault(); $('dlg-faixa').close(); modoBuffer = null; };
+  document.querySelectorAll('#dlg-estagio button[data-est]').forEach(b => b.onclick = e => { e.preventDefault(); $('dlg-estagio').close(); const v = b.dataset.est; escolherEstagio(v === 'auto' ? $('dlg-estagio').dataset.auto : v, v === 'auto' ? 'satélite' : 'usuário'); });
+  return painelMapas;
+}

@@ -6,6 +6,8 @@
 // clicar Run e depois Tasks > Run em cada exportação. Os GeoTIFFs vão para a pasta
 // "regeneracao_mapbiomas" do Google Drive. Uma banda por ano (b1985 ... b2024).
 // Ativo: projects/mapbiomas-public/assets/brazil/lulc/v1 (catálogo do Earth Engine).
+// Inclui o retângulo do município-base inteiro (Murici/AL, mesmo recorte dos tiles z14).
+// Quando a Coleção 11 estiver nesse ativo, trocar collection_id para 11.0 e o fim da série.
 
 var col = ee.ImageCollection('projects/mapbiomas-public/assets/brazil/lulc/v1')
   .filter(ee.Filter.eq('collection_id', 10.0))
@@ -21,6 +23,7 @@ pilha = pilha.rename(anos.map(function (a) { return ee.String('b').cat(ee.Number
 
 var janelas = {
   murici: ee.Geometry.Rectangle([-35.90332, -9.27562, -35.85938, -9.23225]),
+  municipio_murici: ee.Geometry.Rectangle([-36.07910, -9.42739, -35.81543, -9.12379]),
   prad:   ee.Geometry.Rectangle([-37.15576, -10.61742, -37.11182, -10.57422])
 };
 

@@ -47,9 +47,18 @@ Scripts em `scripts/` (rodar com `python -I script.py <pasta>`): `00_ndvi_*` (s�
 
 ## Município-base: Murici (AL) inteiro (`dados/municipio/`)
 
-O estudo completo roda em qualquer ponto do município de Murici (418 km², malha IBGE 2025). Os dados ficam em 103 tiles z14 (256 × 256 px, ~9,4 m) em `dados/municipio/t/`, um arquivo gzip por tile e por tipo: `_b` bases (9 camadas), `_n` NDVI semestral (20), `_s` radar VH (20, a ~19 m), `_e` EVI anual (10, a ~19 m). O navegador escolhe o bloco de 2 × 2 tiles (~4,8 km) em volta do polígono e baixa só ele (~4 MB). Área maior que isso, ou fora do município, cai no diagnóstico só pelas bases oficiais. Índice: `dados/municipio/indice.json`.
+O estudo completo roda em qualquer ponto do município de Murici (418 km², malha IBGE 2025). Os dados ficam em 103 tiles z14 (256 × 256 px, ~9,4 m) em `dados/municipio/t/`, um arquivo gzip por tile e por tipo: `_b` bases (9 camadas), `_n` NDVI semestral (20), `_s` radar VH (20, a ~19 m), `_e` EVI anual (10, a ~19 m), `_i` SAVI, NDMI, NDRE e BSI do período seco de cada ano (4 × 10, a ~19 m) e `_a` altura do dossel 2019 (GLAD/UMD, a ~19 m). O navegador escolhe o bloco de 2 × 2 tiles (~4,8 km) em volta do polígono e baixa só ele (~4 MB). Área maior que isso, ou fora do município, cai no diagnóstico só pelas bases oficiais. Índice: `dados/municipio/indice.json`.
 
-Para gerar outro município: `scripts/05a` (grade e cenas, a partir de `municipio.geojson`), `05b` (NDVI e EVI de cada data Sentinel-2), `05c` (radar Sentinel-1 e fogo MODIS), `05e` (semestres e anos), `05d` (WorldCover, Hansen, DEM, drenagem, APP, mata de referência) e `05f` (corta os tiles). Em Murici: 534 datas Sentinel-2 e 378 passagens Sentinel-1, cerca de 40 minutos numa máquina de 4 núcleos.
+Para gerar outro município: `scripts/05a` (grade e cenas, a partir de `municipio.geojson`), `05b` (NDVI e EVI de cada data Sentinel-2), `05c` (radar Sentinel-1 e fogo MODIS), `05e` (semestres e anos), `05d` (WorldCover, Hansen, DEM, drenagem, APP, mata de referência), `05g` (índices extras do seco), `05h` (altura do dossel) e `05f` (corta os tiles). Em Murici: 534 datas Sentinel-2 e 378 passagens Sentinel-1, cerca de 55 minutos numa máquina de 4 núcleos, ~190 MB de tiles. `florestas_publicas.geojson` é o Cadastro Nacional de Florestas Públicas 2025 (Serviço Florestal Brasileiro) recortado no retângulo do município.
+
+## Ferramentas da tela (`ferramentas.js`)
+
+- **Mapas e camadas**: painel fixo com 4 mapas de fundo e as camadas por grupo (vegetação e satélite, água e APP, limites e situação legal, meio físico da área), cada uma com legenda. NDVI e os outros índices têm seletor de ano. CAR (contorno dos imóveis, consulta ao vivo ao SICAR), hidrografia e UCs do IBGE só no município-base; nunca na janela do caso real.
+- **Desenho** (Leaflet-Geoman): polígono, retângulo, linha (vira faixa de largura escolhida, ex.: 30 m de APP) e ponto (vira círculo, ex.: 50 m de nascente); editar cantos, mover e apagar. Editar refaz o estudo. Abre KML, KMZ e GeoJSON.
+- **Classes dentro da área**: água, construído, solo exposto, lavoura (verde que cai e volta), pasto, regeneração inicial, intermediária e mata, em hectares e em hectares dentro da APP modelada. Regra: NDVI do seco 2024–2025 em relação à mata de referência do bloco, série do seco desde 2017 e altura do dossel.
+- **Estágio e índices**: pergunta o estágio (ou estima) e mostra os índices indicados para ele, área contra mata vizinha por ano: solo exposto → BSI, SAVI, NDVI; pasto → SAVI, NDMI, NDVI; inicial → SAVI, NDRE, NDVI; intermediária e avançada → EVI, NDRE, NDMI.
+- **Correlação**: r de Pearson entre a altura do dossel (2019) e cada índice do seco de 2019, nos pixels com vegetação do bloco.
+- **Projeto**: questionário curto (objetivo, gado, fogo, capim, trator, recurso), método sugerido por classe (editável) e desenho esquemático no polígono: linhas de plantio em nível, mudas de enriquecimento, núcleos, cerca e aceiro, com hectares e número de mudas. Entra no PDF e no GeoJSON.
 
 ## Bases oficiais no diagnóstico (`bases.js`)
 
