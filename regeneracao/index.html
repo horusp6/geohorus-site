@@ -48,6 +48,9 @@ h2{font:800 16px/1.25 var(--f-h);margin:16px 0 6px}
 .caso{display:flex;flex-direction:column;gap:2px;margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:#eef6c8;border:1px solid #c3d900;color:var(--ink);text-decoration:none}
 .caso b{font:600 15px var(--f-b)}.caso small{color:var(--muted);font-size:13px;line-height:1.35}.caso:hover{border-color:var(--ink)}
 [hidden]{display:none!important}
+.so-bases .sat{display:none!important}
+.selo{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;white-space:nowrap}.selo.f{background:#dff3e4;color:#1d6b35}.selo.a{background:#fff1cc;color:#8a5a00}.selo.r{background:#fde0dc;color:#9b2c1f}
+.bases-t td{vertical-align:top}.bases-t ul{margin:4px 0 0 16px;padding:0;font-size:12.5px;color:var(--muted)}
 .botoes{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .botoes button,.botoes label.bt{flex:1 1 auto;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 14px var(--f-b);border-radius:10px;padding:8px 10px;min-height:42px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
 .botoes .forte{background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -126,14 +129,14 @@ a{color:inherit}
       <label class="bt" for="arq">Abrir KML ou GeoJSON</label>
       <input type="file" id="arq" accept=".kml,.geojson,.json" hidden>
     </div>
-    <p class="sub" data-jan="murici">Nesta prévia os dados cobrem o quadrado tracejado (≈ 23 km² no entorno da Estação Ecológica de Murici, AL). Os exemplos ficam dentro da Estação, que é terra pública.</p>
+    <p class="sub" data-jan="murici">Nesta prévia os dados cobrem o quadrado tracejado (≈ 23 km² no entorno da Estação Ecológica de Murici, AL). Os exemplos ficam dentro da Estação, que é terra pública. Fora do quadrado, em qualquer lugar do Brasil, a ferramenta ainda faz o diagnóstico do meio físico e da situação legal com bases oficiais.</p>
     <a class="caso" data-jan="murici" href="?janela=prad"><b>Ver um caso real: PRAD executado</b><small>APP de riacho e de três nascentes em antiga área de cana, plantio concluído em 2023. Veja o que o satélite enxerga antes e depois.</small></a>
     <p class="sub" data-jan="prad" hidden>Caso real: polígono do PRAD (APP de riacho e de três nascentes), sem o limite do imóvel. Os dados cobrem o quadrado tracejado ao redor. <a href="./">Voltar à área de demonstração</a></p>
   </div>
 
   <div id="p-desenho" hidden>
     <h1>Toque no mapa para marcar os cantos da área</h1>
-    <p class="sub" id="desenho-t">Pelo menos 3 pontos, dentro do quadrado tracejado.</p>
+    <p class="sub" id="desenho-t">Pelo menos 3 pontos. Dentro do quadrado tracejado sai o diagnóstico completo; fora dele, só as bases oficiais.</p>
     <div class="botoes">
       <button id="b-desf">Desfazer ponto</button>
       <button id="b-canc">Cancelar</button>
@@ -152,12 +155,13 @@ a{color:inherit}
     </div>
     <div class="abas" role="tablist">
       <button role="tab" id="a-diag" aria-selected="true">Diagnóstico</button>
-      <button role="tab" id="a-acomp" aria-selected="false">Acompanhamento</button>
+      <button role="tab" class="sat" id="a-acomp" aria-selected="false">Acompanhamento</button>
       <button role="tab" id="a-rel" aria-selected="false">Relatório</button>
     </div>
 
     <div id="t-diag" role="tabpanel">
-      <div class="cartao" id="prn"><span class="luz"></span><div><b class="t" id="prn-t">–</b><p id="prn-p"></p></div></div>
+      <p class="nota" id="aviso-fora" hidden>Esta área fica fora das janelas de satélite desta prévia. Abaixo, o diagnóstico pelas bases oficiais, que funciona em qualquer lugar do Brasil. A série de satélite e o acompanhamento entram na versão completa.</p>
+      <div class="sat"><div class="cartao" id="prn"><span class="luz"></span><div><b class="t" id="prn-t">–</b><p id="prn-p"></p></div></div>
       <table id="tab-crit"></table>
       <p class="fonte">Critérios e limiares: Embrapa, <i>Roteiro para elaboração de um projeto de recomposição de áreas degradadas ou alteradas</i> (Documentos 373, 2021). Os itens marcados “satélite” são medidos aqui; os de “campo” fecham a classificação.</p>
       <details id="det-campo">
@@ -173,6 +177,10 @@ a{color:inherit}
       <h2>O que o satélite e as bases mostram</h2>
       <table id="tab-diag"></table>
       <div id="cob"></div>
+      </div>
+      <h2>Meio físico e situação legal (bases oficiais)</h2>
+      <p class="fonte">Consultadas agora, direto nos serviços do IBGE, do Serviço Geológico do Brasil e do SICAR. Funciona para qualquer área no Brasil. Escala regional: confirme em campo.</p>
+      <div id="bases"><p class="fonte">Consultando…</p></div>
     </div>
 
     <div id="t-acomp" role="tabpanel" hidden>
@@ -191,6 +199,9 @@ a{color:inherit}
       <p class="fonte">O radar responde à estrutura (galhos, folhas, umidade), não à cor. Quando a curva da área encosta na da mata, a estrutura está ficando parecida.</p>
       <h2>Alertas</h2>
       <div id="alertas"></div>
+      <h2>Leitura no padrão do MapBiomas</h2>
+      <div id="mb"><p class="fonte">Calculando…</p></div>
+      <p class="fonte">Adaptação dos 3 critérios do Monitor da Recuperação do MapBiomas (2025): classe atual, transição de uso e ΔEVI (±0,1). Aqui o EVI vem do Sentinel-2 (10 m) em vez do Landsat (30 m), a classe vem do ESA WorldCover 2021, e a transição entra quando a Coleção MapBiomas for carregada. A mais: o ΔEVI da mata vizinha no mesmo período, para separar o efeito da chuva.</p>
     </div>
 
     <div id="t-rel" role="tabpanel" hidden>
@@ -252,6 +263,7 @@ a{color:inherit}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="semaforo.js"></script>
+<script src="bases.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

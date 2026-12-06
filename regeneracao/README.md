@@ -45,6 +45,20 @@ Scripts em `scripts/` (rodar com `python -I script.py <pasta>`): `00_ndvi_*` (s�
 
 **Base testada e descartada:** altura de dossel Meta/WRI 1 m (Tolan et al., 2024). Nesta área marca 0 m em boa parte da mata fechada visível na imagem; ficou fora para não induzir erro.
 
+## Bases oficiais no diagnóstico (`bases.js`)
+
+Funciona em qualquer lugar do Brasil, também fora do quadrado da prévia (aí sai só esta parte). O navegador consulta na hora, por WFS, só o recorte do polígono:
+
+- IBGE (geoservicos.ibge.gov.br): biomas 2025, solos, geomorfologia e vegetação (BDiA 1:250 mil), hidrografia (BC100 do estado, senão BC250 2025), unidades protegidas (BC250 2019), terras indígenas e territórios quilombolas (2022).
+- Serviço Geológico do Brasil (geoservicos.sgb.gov.br): litoestratigrafia e geodiversidade 1:1 milhão, domínios hidrogeológicos, cartas de suscetibilidade a deslizamento e inundação.
+- SICAR (geoserver.car.gov.br): só a camada pública de imóveis. A ferramenta conta imóveis, situação e sobreposição, sem mostrar código nem contorno. APP e Reserva Legal declaradas não são públicas no WFS: vêm do download do imóvel no SICAR.
+
+Cada tema ganha um selo (favorável, atenção, restritivo) por regras simples, escritas em `bases.js` (por exemplo: solo distrófico pede adubação; Neossolo Litólico é raso; rio oficial a menos de 30 m indica APP, Lei 12.651/2012, art. 4º; UC a até 3 km, Res. CONAMA 428/2010). As escalas são regionais: orientam a vistoria, não substituem levantamento.
+
+## Leitura no padrão do MapBiomas
+
+Adapta os 3 critérios do Monitor da Recuperação do MapBiomas (factsheet de 23/10/2025, doi:10.58053/MapBiomas/JT6U7G): classe atual, transição de uso desde o ano do compromisso e ΔEVI (abaixo de −0,1 negativo, de −0,1 a 0,1 estável, acima de 0,1 positivo). Diferenças: o EVI vem do Sentinel-2 (10 m, média anual, `scripts/00_evi_anual.py`, `dados/evi_anual.*`) em vez do Landsat; a classe atual vem do ESA WorldCover 2021 até carregarmos a Coleção 10 do MapBiomas, que o `scripts/04_GEE_mapbiomas_janelas.js` exporta pelo Earth Engine. A mais: o ΔEVI da mata vizinha no mesmo período, para separar o efeito de um ano mais chuvoso.
+
 ## Limites (com franqueza)
 
 - Triagem para decidir onde ir a campo, não laudo. NDVI vê "verde", não espécie: capim alto, cana e eucalipto também ficam verdes.

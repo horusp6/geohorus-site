@@ -24,6 +24,7 @@ let M, B, ND, S1 = null, RF, EX;      // metadados, camadas base, cubo NDVI, cub
 const N = 512, NN = N * N;
 let camada = {};                        // nome -> Uint8Array(NN)
 let atual = null;                       // resultado da área escolhida
+let ctl = null, extrasBases = [];       // controle de camadas e camadas das bases oficiais
 
 function painel(id) { for (const p of ['p-carga', 'p-inicio', 'p-desenho', 'p-res']) $(p).hidden = p !== id; }
 async function baixarBin(url, total, rotulo, base, soma) {
@@ -90,7 +91,7 @@ function montarCamadas() {
     'Mudança do verde 2017→2025': ov(pintar(mudanca), .9),
     'Cobertura 2021 (ESA WorldCover)': ov(pintar(i => { const c = WC[camada.wc[i]]; return c ? [...c, 170] : null; }), .7),
   };
-  L.control.layers(null, L1, { position: 'topright', collapsed: true }).addTo(mapa);
+  ctl = L.control.layers(null, L1, { position: 'topright', collapsed: true }).addTo(mapa);
   L1['APP modelada e córregos'].addTo(mapa);
   L.rectangle(lim, { color: '#fff', weight: 1.5, dashArray: '6 6', fill: false, interactive: false }).addTo(mapa);
   if (JAN === 'murici') fetch('dados/ucs.geojson').then(r => r.json()).then(g => L.geoJSON(g, { interactive: false, style: { color: '#ffffff', weight: 2, fill: false, dashArray: '2 5', opacity: .9 } }).addTo(mapa)
@@ -211,6 +212,33 @@ async function carregarRadar() {
   const buf = await (await fetch(DIR + 's1vh.bin')).arrayBuffer();
   S1 = new Uint8Array(buf); return S1;
 }
+// ---------- padrão MapBiomas (classe atual + transição + ΔEVI) ----------
+let EVI = null;
+async function carregarEVI() {
+  if (EVI) return EVI;
+  const [m, buf] = await Promise.all([fetch(DIR + 'evi_anual.json').then(r => r.json()), fetch(DIR + 'evi_anual.bin').then(r => r.arrayBuffer())]);
+  EVI = { anos: m.anos, esc: m.escala, buf: new Uint8Array(buf) }; return EVI;
+}
+async function mostrarMapBiomas(r, inicio) {
+  try {
+    const E = await carregarEVI(), k0 = E.anos.indexOf(inicio), k1 = E.anos.length - 1;
+    const med = (k, ids) => { let s = 0, n = 0; for (const i of ids) { const v = E.buf[k * NN + i]; if (v !== 255) { s += v / E.esc; n++; } } return n >= 3 ? s / n : NaN; };
+    if (k0 < 0 || k0 >= k1) { $('mb').innerHTML = '<p class="fonte">Escolha um ano de início anterior ao último ano da série.</p>'; return; }
+    const dA = med(k1, r.idx) - med(k0, r.idx), dM = med(k1, r.ref) - med(k0, r.ref), dRel = dA - dM;
+    const moda = +Object.entries(r.cob).sort((a, b) => b[1] - a[1])[0][0];
+    const cls = [10, 20].includes(moda) ? ['compatível', 'vegetação nativa (árvore/arbusto)'] : [40, 50, 60].includes(moda) ? ['não compatível', 'uso antrópico (lavoura, construído ou solo exposto)'] : ['inconclusivo', moda === 30 ? 'campo ou pasto (o WorldCover não separa)' : 'água ou área úmida'];
+    const cE = dA > .1 ? 'compatível' : dA < -.1 ? 'não compatível' : 'inconclusivo';
+    const final = (cE === 'não compatível' || cls[0] === 'não compatível') ? 'Não compatível' : (cE === 'compatível') ? 'Compatível' : 'Inconclusivo';
+    const tag = { 'compatível': 'A', 'inconclusivo': 'N', 'não compatível': 'B' };
+    const f2 = v => (v >= 0 ? '+' : '') + v.toFixed(2).replace('.', ',');
+    r.mapbiomas = { final, dEVI: dA, dEVImata: dM, classe: cls[1], de: inicio, ate: E.anos[k1] };
+    $('mb').innerHTML = `<div class="cartao"><span class="luz" style="color:${final === 'Compatível' ? 'var(--ok)' : final === 'Não compatível' ? 'var(--bad)' : 'var(--mid)'}"></span><div><b class="t">${final === 'Inconclusivo' ? 'Inconclusivo' : final + ' com recuperação'}</b><p>No critério do MapBiomas, que não comprova a recuperação: diz se ela é compatível com o que o satélite vê.${cE === 'compatível' && dRel <= .1 ? ' Atenção: a mata vizinha também subiu, então boa parte do ganho pode ser do ano mais chuvoso.' : ''}</p></div></div>
+      <table><tr><th>Critério</th><th>Na área</th><th>Leitura</th></tr>
+      <tr><td>1. Classe atual</td><td>${esc(cls[1])}<br><span class="fonte">ESA WorldCover 2021 (moda)</span></td><td><span class="tag ${tag[cls[0]]}">${cls[0]}</span></td></tr>
+      <tr><td>2. Transição de uso desde ${inicio}</td><td>entra com a Coleção 10 do MapBiomas (roteiro do Earth Engine em scripts/04)</td><td><span class="tag N">pendente</span></td></tr>
+      <tr><td>3. ΔEVI ${inicio}→${E.anos[k1]}</td><td>${f2(dA)} na área · ${f2(dM)} na mata vizinha<br><span class="fonte">descontando a mata (efeito do ano): ${f2(dRel)}</span></td><td><span class="tag ${tag[cE]}">${cE}</span></td></tr></table>`;
+  } catch (e) { $('mb').innerHTML = '<p class="fonte">Não consegui carregar o EVI: ' + esc(e.message) + '</p>'; }
+}
 async function mostrarAcomp() {
   const r = atual, a = avaliar(r, +$('s-ini').value, +$('s-meta').value);
   $('sem').style.color = { ok: 'var(--ok)', mid: 'var(--mid)', bad: 'var(--bad)' }[a.cor]; $('sem-t').style.color = 'var(--ink)';
@@ -236,6 +264,7 @@ async function mostrarAcomp() {
   if (!al.length) al.push(['ok', 'Nenhuma queda brusca, perda de mata ou fogo detectados desde 2017.']);
   $('alertas').innerHTML = al.map(([c, t]) => `<div class="alerta ${c}">${esc(t)}</div>`).join('');
   r.alertas = al.map(a => a[1]);
+  mostrarMapBiomas(r, +$('s-ini').value);
   // radar (carrega só agora)
   $('g-radar').innerHTML = '<p class="fonte" style="padding-top:60px;text-align:center">Baixando o radar (5 MB)…</p>';
   const s1 = await carregarRadar();
@@ -248,19 +277,50 @@ async function mostrarAcomp() {
   ], { lo, hi, ticks: [lo + .5, (lo + hi) / 2, hi - .5].map(v => Math.round(v)), fmt: v => v + ' dB', rot: 'Retroespalhamento VH do radar, área e mata' });
 }
 
+// ---------- bases oficiais (IBGE, SGB, SICAR), ao vivo ----------
+const SELO = { 'favorável': 'f', 'atenção': 'a', 'restritivo': 'r' };
+const corClasse = t => { let h = 0; for (const ch of t) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return `hsl(${h % 360} 55% 55%)`; };
+function tabelaBases(b) {
+  const linhaT = t => `<tr><td><b>${esc(t.tema)}</b><br><span class="selo ${SELO[basesOficiais.resumo(t)]}">${basesOficiais.resumo(t)}</span></td><td>${t.itens.map(i => `${esc(i.rotulo)}${i.frac != null ? ` <b>${pct(i.frac)}</b>` : ''}${i.det ? `<br><span class="fonte">${esc(i.det)}</span>` : ''}${i.notas && i.notas.length ? `<ul>${i.notas.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}`).join('<br>')}</td><td class="fonte">${esc(t.fonte)}</td></tr>`;
+  const linhaL = l => `<tr><td><b>${esc(l.item)}</b><br><span class="selo ${l.nivel ? 'a' : 'f'}">${l.nivel ? 'atenção' : 'ok'}</span></td><td>${esc(l.valor)}${l.det ? `<br><span class="fonte">${esc(l.det)}</span>` : ''}${l.nota ? `<ul><li>${esc(l.nota)}</li></ul>` : ''}</td><td class="fonte">${esc(l.fonte)}</td></tr>`;
+  const ordem = ['bioma', 'vege', 'solo', 'geom', 'geod', 'geol', 'hidg', 'susc'], ordL = ['hidro', 'uc', 'car', 'tiq'];
+  const T = [...b.temas].sort((x, y) => ordem.indexOf(x.id) - ordem.indexOf(y.id)), Lg = [...b.legal].sort((x, y) => ordL.indexOf(x.id) - ordL.indexOf(y.id));
+  return `<table class="bases-t"><tr><th>Meio físico</th><th>Na área</th><th>Base</th></tr>${T.map(linhaT).join('')}</table>
+    <table class="bases-t"><tr><th>Situação legal e entorno</th><th>Na área</th><th>Base</th></tr>${Lg.map(linhaL).join('')}</table>` +
+    (b.erros.length ? `<p class="fonte">Não responderam agora: ${esc(b.erros.join(' · '))}. Tente de novo em instantes.</p>` : '');
+}
+async function carregarBases(r) {
+  extrasBases.forEach(l => { ctl.removeLayer(l); mapa.removeLayer(l); }); extrasBases = [];
+  $('bases').innerHTML = '<p class="fonte">Consultando as bases oficiais…</p>';
+  const b = await basesOficiais.consultar(r.polis, n => { if (atual === r) $('bases').innerHTML = `<p class="fonte">Consultando: ${esc(n)}…</p>`; });
+  if (atual !== r) return;
+  r.bases = b; $('bases').innerHTML = tabelaBases(b);
+  // mapas temáticos no seletor de camadas (CAR nunca entra como desenho)
+  for (const [k, c] of Object.entries(b.camadas)) {
+    if (!c.feats.length) continue;
+    const lay = c.linhas
+      ? L.geoJSON({ type: 'FeatureCollection', features: c.feats }, { interactive: false, style: { color: '#4fc3ff', weight: 2 } })
+      : L.geoJSON({ type: 'FeatureCollection', features: c.feats }, { style: f => ({ color: '#fff', weight: 1, fillColor: corClasse(c.rotulo(f.properties)), fillOpacity: .45 }), onEachFeature: (f, l) => l.bindTooltip(esc(c.rotulo(f.properties)), { sticky: true }) });
+    ctl.addOverlay(lay, c.titulo); extrasBases.push(lay);
+  }
+}
+
 // ---------- escolher área ----------
 function abrirArea(polis, nome, desc, extra = {}) {
-  const r = calcular(polis, nome, desc);
-  if (r.fora) { alert('A área precisa estar dentro do quadrado tracejado nesta prévia.'); return; }
+  let r = calcular(polis, nome, desc);
+  const fora = !!r.fora;
+  if (fora) r = { nome, desc, polis, fora: true, areaHa: polis.reduce((s, p) => s + areaAnel(p[0]) - p.slice(1).reduce((t, h) => t + areaAnel(h), 0), 0) / 1e4 };
+  $('p-res').classList.toggle('so-bases', fora); $('aviso-fora').hidden = !fora;
   atual = r; gArea.clearLayers(); gDes.clearLayers();
   const lay = L.polygon(polis.map(p => p.map(a => a.map(([x, y]) => [y, x]))), { color: '#E6FF3B', weight: 3, fillColor: '#E6FF3B', fillOpacity: .15 }).addTo(gArea);
   mapa.fitBounds(lay.getBounds(), { paddingTopLeft: [20, 70], paddingBottomRight: innerWidth >= 900 ? [480, 20] : [20, Math.min(innerHeight * .55, 420)], maxZoom: 17 });
   $('r-nome').textContent = nome; $('r-desc').textContent = desc || '';
   $('r-foto').hidden = !extra.foto; if (extra.foto) { const im = $('r-foto').querySelector('img'); im.src = DIR + extra.foto; im.alt = extra.foto_legenda || ''; im.onclick = () => im.classList.toggle('grande'); $('r-foto').querySelector('figcaption').textContent = extra.foto_legenda || ''; }
   $('r-nota').hidden = !extra.nota; $('r-nota').textContent = extra.nota || '';
-  $('r-area').textContent = fmtHa(r.areaHa); $('r-app').textContent = pct(r.fApp); $('r-verde').textContent = pct(r.verde);
-  painel('p-res'); aba('diag'); mostrarDiag();
+  $('r-area').textContent = fmtHa(r.areaHa); $('r-app').textContent = fora ? '–' : pct(r.fApp); $('r-verde').textContent = fora ? '–' : pct(r.verde);
+  painel('p-res'); aba('diag'); if (!fora) mostrarDiag();
   r.acompFeito = false;
+  carregarBases(r);
 }
 function aba(q) {
   for (const t of ['diag', 'acomp', 'rel']) { $('a-' + t).setAttribute('aria-selected', t === q); $('t-' + t).hidden = t !== q; }
@@ -280,7 +340,7 @@ function redesenhar() {
   verts.forEach(v => L.marker(v, { interactive: false, icon: L.divIcon({ className: '', html: '<div class="vert"></div>', iconSize: [12, 12], iconAnchor: [6, 6] }) }).addTo(gDes));
   if (verts.length > 1) L.polygon(verts, { color: '#E6FF3B', weight: 2.5, fillOpacity: .12, dashArray: verts.length < 3 ? '4 4' : null, interactive: false }).addTo(gDes);
   $('b-conc').disabled = verts.length < 3;
-  $('desenho-t').textContent = verts.length < 3 ? `Faltam ${3 - verts.length} ponto(s). Dentro do quadrado tracejado.` : `${verts.length} pontos. Toque em Concluir quando fechar a área.`;
+  $('desenho-t').textContent = verts.length < 3 ? `Faltam ${3 - verts.length} ponto(s). Fora do quadrado tracejado sai só o meio físico e a situação legal.` : `${verts.length} pontos. Toque em Concluir quando fechar a área.`;
 }
 $('b-desenhar').onclick = () => { $('s-ini').value = 2017; verts = []; atual = null; gArea.clearLayers(); painel('p-desenho'); redesenhar(); };
 $('b-desf').onclick = () => { verts.pop(); redesenhar(); };
@@ -311,23 +371,40 @@ $('arq').onchange = async e => {
 
 // ---------- relatório ----------
 $('b-geo').onclick = () => {
-  const r = atual, k = criterios(r);
-  const props = { nome: r.nome, area_ha: +r.areaHa.toFixed(3), app_pct: Math.round(r.fApp * 100), verde_vs_mata_pct: Math.round(r.verde * 100), potencial_regeneracao: k.geral ? CL[k.geral] : null, estrategia: k.geral ? ESTRAT[k.geral] : null, distancia_mata_m: Number.isFinite(r.dMin) ? Math.round(r.dMin) : null, mata_600m_pct: Math.round(r.mata600 * 100), perda_hansen_ha: r.perdaAno, semaforo: r.semaforo ? r.semaforo.t : null, gerado_em: new Date().toISOString(), fonte: 'Monitor de Regeneração (prévia) · GEO HORUS' };
+  const r = atual, k = r.fora ? {} : criterios(r);
+  const bases = basesProps(r);
+  const props = r.fora ? { nome: r.nome, area_ha: +r.areaHa.toFixed(3), ...bases, gerado_em: new Date().toISOString(), fonte: 'Monitor de Regeneração (prévia) · GEO HORUS' } : { nome: r.nome, area_ha: +r.areaHa.toFixed(3), app_pct: Math.round(r.fApp * 100), verde_vs_mata_pct: Math.round(r.verde * 100), potencial_regeneracao: k.geral ? CL[k.geral] : null, estrategia: k.geral ? ESTRAT[k.geral] : null, distancia_mata_m: Number.isFinite(r.dMin) ? Math.round(r.dMin) : null, mata_600m_pct: Math.round(r.mata600 * 100), perda_hansen_ha: r.perdaAno, semaforo: r.semaforo ? r.semaforo.t : null, mapbiomas_adaptado: r.mapbiomas ? r.mapbiomas.final : null, delta_evi: r.mapbiomas ? +r.mapbiomas.dEVI.toFixed(3) : null, ...bases, gerado_em: new Date().toISOString(), fonte: 'Monitor de Regeneração (prévia) · GEO HORUS' };
   const g = { type: 'FeatureCollection', features: [{ type: 'Feature', properties: props, geometry: r.polis.length === 1 ? { type: 'Polygon', coordinates: r.polis[0] } : { type: 'MultiPolygon', coordinates: r.polis } }] };
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(g, null, 1)], { type: 'application/geo+json' })); a.download = 'regeneracao-geohorus.geojson'; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 500);
 };
+function basesProps(r) {
+  const o = {}; if (!r.bases) return o;
+  for (const t of r.bases.temas || []) o['base_' + t.id] = (t.itens || []).slice(0, 3).map(c => c.rotulo + (c.frac != null ? ' (' + Math.round(c.frac * 100) + '%)' : '')).join('; ') || null;
+  for (const t of r.bases.legal || []) o['legal_' + t.id] = t.valor;
+  return o;
+}
 $('b-pdf').onclick = async () => {
-  const r = atual; if (!r.acompFeito) { r.acompFeito = true; await mostrarAcomp(); }
+  const r = atual;
+  const basesH = $('bases').innerHTML, fonteB = 'Bases oficiais consultadas na hora: IBGE (BDIA, BC250/BC100, biomas, TIs e quilombolas), Serviço Geológico do Brasil (geologia, geodiversidade, hidrogeologia, suscetibilidade) e SICAR (imóveis). Escalas regionais (1:250 mil a 1:5 milhões): servem para orientar, não substituem levantamento de campo.';
+  if (r.fora) {
+    $('relatorio').innerHTML = `<h1>Diagnóstico da área: meio físico e situação legal</h1>
+      <p><b>${esc(r.nome)}</b> · ${fmtHa(r.areaHa)} · gerado em ${new Date().toLocaleDateString('pt-BR')}</p>${basesH}
+      <p class="fonte">${fonteB} Prévia da GEO HORUS · Paulo Santos Neto, geógrafo · geohorus.com</p>`;
+    setTimeout(() => print(), 100); return;
+  }
+  if (!r.acompFeito) { r.acompFeito = true; await mostrarAcomp(); }
   const k = criterios(r), data = new Date().toLocaleDateString('pt-BR');
   const rel = $('relatorio');
   rel.innerHTML = `<h1>Diagnóstico e acompanhamento da regeneração</h1>
     <p><b>${esc(r.nome)}</b> · ${fmtHa(r.areaHa)} · ${pct(r.fApp)} em APP modelada · gerado em ${data}</p>
     <h2>Diagnóstico: potencial de regeneração ${k.geral ? CL[k.geral].toLowerCase() : '–'}</h2><p>${k.geral ? esc(ESTRAT[k.geral]) : ''}</p>
     ${$('tab-crit').outerHTML}${$('tab-diag').outerHTML}
+    <h2>Meio físico e situação legal</h2>${basesH}
     <h2>Acompanhamento: ${esc(r.semaforo ? r.semaforo.t : '')}</h2><p>${esc(r.semaforo ? r.semaforo.p : '')}</p>
     <div class="graf">${$('g-ndvi').innerHTML}</div><p class="fonte">Verde da área ÷ mata vizinha no período seco (Sentinel-2, 2017–2026).</p>
     <h2>Alertas</h2><ul>${(r.alertas || []).map(a => `<li>${esc(a)}</li>`).join('')}</ul>
-    <p class="fonte">Triagem por satélite para orientar a vistoria; não substitui laudo. Critérios: Embrapa, Documentos 373 (2021). Bases: Sentinel-2 e Sentinel-1 (Copernicus/ESA), Hansen/UMD GFC v1.12, ESA WorldCover 2021, Copernicus DEM, MODIS MCD64A1. Prévia da GEO HORUS · Paulo Santos Neto, geógrafo · geohorus.com</p>`;
+    <h2>Leitura no padrão do MapBiomas (adaptada)</h2>${$('mb').innerHTML}
+    <p class="fonte">Triagem por satélite para orientar a vistoria; não substitui laudo. Critérios: Embrapa, Documentos 373 (2021). Bases: Sentinel-2 e Sentinel-1 (Copernicus/ESA), Hansen/UMD GFC v1.12, ESA WorldCover 2021, Copernicus DEM, MODIS MCD64A1. ${fonteB} Prévia da GEO HORUS · Paulo Santos Neto, geógrafo · geohorus.com</p>`;
   setTimeout(() => print(), 100);
 };
 
