@@ -289,6 +289,7 @@ async function aoAbrirArea(r, editado) {
   mostrarClasses(r);
   ligadas.add('classes'); await refazer('classes');
   prepararProjeto(r);
+  if (!$('t-campo').hidden) abrirCampo(r);
   if (!editado) { $('dlg-estagio').dataset.auto = estagioEstimado(r); $('est-auto').textContent = ESTAGIOS[estagioEstimado(r)].n.toLowerCase(); $('dlg-estagio').showModal(); }
   else escolherEstagio(r.estagio || estagioEstimado(r), r.estagioFonte || 'satélite');
 }
@@ -462,10 +463,10 @@ function desenharProjeto(r) {
 // ---------- mapas automáticos do relatório ----------
 const RAMPA_ELEV = [[46, 125, 50], [139, 195, 74], [255, 235, 59], [255, 152, 0], [141, 85, 36], [240, 240, 240]];
 const DECL_CL = [[3, 'plano (0–3%)', [230, 245, 208]], [8, 'suave ondulado (3–8%)', [184, 225, 134]], [20, 'ondulado (8–20%)', [255, 224, 102]], [45, 'forte ondulado (20–45%)', [253, 141, 60]], [75, 'montanhoso (45–75%)', [215, 48, 31]], [1e9, 'escarpado (> 75%)', [127, 0, 0]]];
-function quadroRel(polis, W, H) {
+function quadroRel(polis, W, H, minM = 700) {
   let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
   polis.forEach(p => p[0].forEach(([lng, lat]) => { const q = L.CRS.EPSG3857.project(L.latLng(lat, lng)); x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y); }));
-  const K = Math.cos(rad(polis[0][0][0][1])), min = 700 / K;
+  const K = Math.cos(rad(polis[0][0][0][1])), min = minM / K;
   let w = Math.max(x1 - x0, min) * 1.35, h = Math.max(y1 - y0, min) * 1.35;
   if (w / h > W / H) h = w * H / W; else w = h * W / H;
   const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
@@ -547,6 +548,140 @@ async function mapasRelatorio(r) {
   return `<h2>Mapas da área</h2><div class="mapas-rel">${out.join('')}</div>`;
 }
 
+// ---------- campo: parcelas de vistoria ----------
+// parcela principal com subparcelas aninhadas no canto (quanto menor a planta, menor a área medida)
+const NIVEIS = [
+  { k: 'P', n: 'Parcela', w: 10, l: 50, cor: '#ffffff', o: 'Árvores com DAP ≥ 5 cm: espécie, DAP e altura. Cobertura de copa.' },
+  { k: 'R3', n: 'R3', w: 5, l: 5, cor: '#c3d900', o: 'Regenerantes lenhosos com altura ≥ 1 m e DAP < 5 cm: contar e identificar.' },
+  { k: 'R2', n: 'R2', w: 2, l: 2, cor: '#ffb300', o: 'Plântulas lenhosas de 30 cm a 1 m: contar.' },
+  { k: 'R1', n: 'R1', w: 1, l: 1, cor: '#ff5252', o: 'Cobertura (%) de capim ou invasoras e de solo exposto.' },
+];
+const gCampo = L.layerGroup();
+let semente = 1;
+function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function retMerc(cx, cy, w, l, K, ax = 0, ay = 0) {   // retângulo w (leste) × l (norte) em metros, com canto sudoeste em (cx + ax, cy + ay) da parcela
+  const x0 = cx - NIVEIS[0].w / 2 / K + ax / K, y0 = cy - NIVEIS[0].l / 2 / K + ay / K;
+  return [[x0, y0], [x0 + w / K, y0], [x0 + w / K, y0 + l / K], [x0, y0 + l / K]];
+}
+const mercLL = ([x, y]) => L.CRS.EPSG3857.unproject(L.point(x, y));
+function sortearParcelas(r, n) {
+  const dentro = new Uint8Array(NN); r.idx.forEach(i => dentro[i] = 1);
+  const K = fatorK(), [x0, , , y1] = M.b3857, pxM = (M.b3857[2] - x0) / N, R = rng(semente);
+  const cabe = (cx, cy) => { const [P] = [retMerc(cx, cy, NIVEIS[0].w, NIVEIS[0].l, K)]; for (let a = 0; a <= 1; a += .25) for (let b = 0; b <= 1; b += .1) { const x = P[0][0] + a * (P[1][0] - P[0][0]), y = P[0][1] + b * (P[3][1] - P[0][1]), [c, rr] = mercParaPx(x, y); if (c < 0 || rr < 0 || c >= N || rr >= N || !dentro[rr * N + c]) return false; } return true; };
+  // parcelas por classe, proporcionais à área (pelo menos 1 em classe com 5% ou mais), sem água e construído
+  const cls = Object.entries(r.classes || {}).filter(([c]) => c > 2).sort((a, b) => b[1].ha - a[1].ha), tot = cls.reduce((s, [, v]) => s + v.ha, 0);
+  let cotas = cls.map(([c, v]) => [+c, v.ha / tot >= .05 ? Math.max(1, Math.round(n * v.ha / tot)) : 0]).filter(([, q]) => q);
+  if (!cotas.length) cotas = [[0, n]];
+  const out = [], dmin = Math.max(30, Math.sqrt(r.areaHa * 1e4 / n) * .5);
+  for (const [c, q] of cotas) {
+    const pix = r.idx.filter(i => !c || CLS[i] === c);
+    for (let t = 0, feitos = 0; t < 400 && feitos < q && pix.length; t++) {
+      const i = pix[Math.floor(R() * pix.length)], cx = x0 + ((i % N) + R()) * pxM, cy = y1 - (((i / N) | 0) + R()) * pxM;
+      if (!cabe(cx, cy)) continue;
+      if (out.some(p => Math.hypot((p.cx - cx) * K, (p.cy - cy) * K) < dmin || (Math.abs(p.cx - cx) * K < NIVEIS[0].w + 10 && Math.abs(p.cy - cy) * K < NIVEIS[0].l + 10))) continue;
+      out.push({ cx, cy, classe: c }); feitos++;
+    }
+  }
+  // ordem de caminhada: do oeste para o leste, em faixas
+  out.sort((a, b) => a.cx - b.cx); out.forEach((p, j) => { p.id = 'P' + (j + 1); const ll = mercLL([p.cx, p.cy]); p.lat = ll.lat; p.lng = ll.lng; const [gc, gr] = mercParaPx(p.cx, p.cy); p.elev = camada.elev[gr * N + gc] * 2; });
+  return out;
+}
+function desenharParcelas(r) {
+  gCampo.clearLayers(); gCampo.addTo(mapa); const K = fatorK();
+  for (const p of r.campo.parcelas) {
+    NIVEIS.forEach((nv, j) => gCampo.addLayer(L.polygon(retMerc(p.cx, p.cy, nv.w, nv.l, K).map(mercLL), { color: nv.cor, weight: j ? 1.5 : 2.5, fillColor: nv.cor, fillOpacity: j ? .55 : .08, interactive: !j, pmIgnore: true })
+      .bindTooltip(j ? '' : `<b>${p.id}</b> · ${p.classe ? CLASSES[p.classe].n : ''}`, { permanent: false })));
+    gCampo.addLayer(L.marker(mercLL([p.cx, p.cy]), { interactive: false, pmIgnore: true, icon: L.divIcon({ className: 'rot-parc', html: p.id, iconSize: [30, 16], iconAnchor: [-6, 8] }) }));
+  }
+  gArea.eachLayer(l => l.bringToFront && l.bringToFront());
+}
+function limparCampo() { gCampo.clearLayers(); if (mapa.hasLayer(gCampo)) mapa.removeLayer(gCampo); }
+function animacaoCampo() {
+  // parcela em escala (deitada: 50 m na horizontal) e lupa no canto com as subparcelas
+  const P = NIVEIS[0], s1 = 280 / Math.max(P.l, P.w), pw = P.l * s1, ph = P.w * s1, ox = 18, oy = 16;
+  const lado = Math.max(...NIVEIS.slice(1).map(n => Math.max(n.w, n.l))), s2 = 96 / lado, lx = ox + pw - 96 - 4, ly = oy + ph + 30;
+  const sub = NIVEIS.slice(1).map(nv => `<rect data-k="${nv.k}" x="${lx}" y="${ly + 96 - nv.w * s2}" width="${nv.l * s2}" height="${nv.w * s2}" fill="${nv.cor}" fill-opacity=".5" stroke="${nv.cor}" stroke-width="1.5"/><text x="${lx + nv.l * s2 - 3}" y="${ly + 96 - nv.w * s2 + 12}" text-anchor="end" font-size="10" font-weight="700" fill="#0B3439">${nv.k}</text>`).join('');
+  const mini = NIVEIS.slice(1).map(nv => `<rect x="${ox}" y="${oy + ph - nv.w * s1}" width="${nv.l * s1}" height="${nv.w * s1}" fill="${nv.cor}"/>`).join('');
+  return `<div class="anim-campo"><svg viewBox="0 0 ${ox * 2 + pw} ${ly + 96 + 22}" role="img" aria-label="Parcela de ${P.w} por ${P.l} metros com subparcelas aninhadas no canto">
+    <rect data-k="P" x="${ox}" y="${oy}" width="${pw}" height="${ph}" fill="#2f5d3a" fill-opacity=".25" stroke="#0B3439" stroke-width="2"/>${mini}
+    <text x="${ox + pw / 2}" y="${oy - 4}" text-anchor="middle" font-size="11" fill="#56706F">${P.l} m</text>
+    <text x="${ox + pw + 4}" y="${oy + ph / 2 + 4}" font-size="11" fill="#56706F">${P.w} m</text>
+    <path d="M${ox} ${oy + ph}L${lx} ${ly + 96}M${ox + lado * s1} ${oy + ph - lado * s1}L${lx + 96} ${ly}" stroke="#56706F" stroke-dasharray="3 3" fill="none"/>
+    <rect x="${lx}" y="${ly}" width="96" height="96" fill="#fff" stroke="#56706F"/>${sub}
+    <text x="${lx - 8}" y="${ly + 96 + 16}" text-anchor="end" font-size="11" fill="#56706F">canto ampliado</text>
+    <text x="${lx + 48}" y="${ly + 96 + 16}" text-anchor="middle" font-size="11" fill="#56706F">${lado} m</text></svg>
+    <div class="anim-txt"><b id="an-t"></b><span id="an-d"></span><small>Quanto menor a planta, menor a área onde ela é medida.</small></div></div>`;
+}
+let animTimer = null;
+function rodarAnimacao() {
+  clearInterval(animTimer); let k = 0;
+  const passo = () => { const nv = NIVEIS[k % NIVEIS.length]; document.querySelectorAll('.anim-campo rect[data-k]').forEach(el => el.classList.toggle('on', el.dataset.k === nv.k)); if ($('an-t')) { $('an-t').textContent = `${nv.n} · ${nv.w} × ${nv.l} m`; $('an-d').textContent = nv.o; } k++; };
+  passo(); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) animTimer = setInterval(() => { if (!$('an-t')) return clearInterval(animTimer); passo(); }, 2600);
+}
+function abrirCampo(r) {
+  if (!r || r.fora) { $('t-campo-corpo').innerHTML = '<p class="sub">O sorteio de parcelas usa as classes do satélite, que existem só dentro do município-base. Abra ou desenhe uma área ali.</p>'; return; }
+  if (!r.classes) { $('t-campo-corpo').innerHTML = '<p class="sub">Calculando as classes da área…</p>'; return; }
+  const nSug = Math.max(3, Math.min(20, Math.round(Math.sqrt(r.areaHa) * 3)));
+  r.campo = r.campo || { n: nSug, parcelas: null, dados: {} };
+  $('t-campo-corpo').innerHTML = `<p class="sub">O satélite diz onde olhar; o campo confirma. A ferramenta sorteia parcelas dentro da área, distribuídas pelas classes, e diz o que medir em cada subparcela. Os dados de campo completam o diagnóstico.</p>
+    ${animacaoCampo()}
+    <div class="campo q"><label for="cp-n">Número de parcelas</label><input id="cp-n" type="number" min="1" max="60" value="${r.campo.n}">
+    <label for="cp-w">Parcela: largura × comprimento (m)</label><span class="dupla"><input id="cp-w" type="number" min="2" max="50" value="${NIVEIS[0].w}"> × <input id="cp-l" type="number" min="2" max="200" value="${NIVEIS[0].l}"></span></div>
+    <div class="botoes"><button class="forte" id="cp-sortear">Sortear parcelas no mapa</button><button id="cp-kml" disabled>Baixar KML</button><button id="cp-ficha" disabled>Ficha de campo (PDF)</button></div>
+    <div id="cp-res"></div>
+    <p class="fonte">Tamanhos de exemplo: a norma não fixa o tamanho da parcela, que deve ser justificado e adaptado à vegetação (ajuste acima). Indicadores de campo do roteiro da Embrapa (Documentos 373, 2021): regenerantes por hectare, número de espécies nativas e cobertura de invasoras.</p>`;
+  rodarAnimacao();
+  $('cp-sortear').onclick = () => { r.campo.n = Math.max(1, Math.min(60, +$('cp-n').value || nSug)); NIVEIS[0].w = Math.max(2, +$('cp-w').value || 10); NIVEIS[0].l = Math.max(2, +$('cp-l').value || 50); if (r.campo.parcelas) semente++; r.campo.parcelas = sortearParcelas(r, r.campo.n); r.campo.dados = {}; mostrarParcelas(r); };
+  $('cp-kml').onclick = () => baixarKML(r);
+  $('cp-ficha').onclick = () => fichaCampo(r);
+  if (r.campo.parcelas) mostrarParcelas(r);
+}
+function mostrarParcelas(r) {
+  const P = r.campo.parcelas; desenharParcelas(r);
+  $('cp-kml').disabled = $('cp-ficha').disabled = !P.length; $('cp-sortear').textContent = 'Sortear de novo';
+  const falta = r.campo.n - P.length;
+  $('cp-res').innerHTML = `<h2>${P.length} parcelas sorteadas</h2>${falta > 0 ? `<p class="fonte">${falta} não couberam: a área é estreita para parcelas de ${NIVEIS[0].w} × ${NIVEIS[0].l} m. Diminua o tamanho ou o número.</p>` : ''}
+    <p class="sub">Depois do campo, preencha e o diagnóstico se completa.</p>
+    <table class="cp-t"><tr><th>Parcela</th><th>Classe</th><th class="c">R3 (nº)</th><th class="c">R2 (nº)</th><th class="c">Espécies</th><th class="c">Invasoras %</th></tr>
+    ${P.map(p => `<tr><td><b>${p.id}</b><br><span class="fonte">${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}</span></td><td><i class="sw" style="background:rgb(${(CLASSES[p.classe] || CLASSES[5]).cor.join(',')})"></i>${p.classe ? CLASSES[p.classe].n : ''}</td>${['r3', 'r2', 'esp', 'inv'].map(c => `<td class="c"><input data-p="${p.id}" data-c="${c}" type="number" inputmode="numeric" min="0" value="${(r.campo.dados[p.id] || {})[c] ?? ''}" aria-label="${p.id} ${c}"></td>`).join('')}</tr>`).join('')}</table>
+    <div id="cp-sint"></div>`;
+  $('cp-res').querySelectorAll('input[data-p]').forEach(inp => inp.oninput = () => { const d = r.campo.dados[inp.dataset.p] = r.campo.dados[inp.dataset.p] || {}; d[inp.dataset.c] = inp.value === '' ? undefined : +inp.value; sintetizarCampo(r); });
+  sintetizarCampo(r);
+}
+function sintetizarCampo(r) {
+  const A3 = NIVEIS[1].w * NIVEIS[1].l, A2 = NIVEIS[2].w * NIVEIS[2].l, ds = Object.values(r.campo.dados);
+  const reg = ds.filter(d => Number.isFinite(d.r3) || Number.isFinite(d.r2)).map(d => ((d.r3 || 0) / A3 + (d.r2 || 0) / A2) * 1e4);
+  const esp = ds.map(d => d.esp).filter(Number.isFinite), inv = ds.map(d => d.inv).filter(Number.isFinite);
+  if (!reg.length && !esp.length && !inv.length) { $('cp-sint').innerHTML = ''; return; }
+  const v = { reg: reg.length ? Math.round(media(reg)) : null, esp: esp.length ? Math.max(...esp) : null, inv: inv.length ? Math.round(media(inv)) : null };
+  r.campo.sintese = v;
+  [['c-reg', v.reg], ['c-esp', v.esp], ['c-inv', v.inv]].forEach(([id, x]) => { if (x != null) $(id).value = x; });
+  $('det-campo').open = true; mostrarDiag();
+  $('cp-sint').innerHTML = `<p class="nota">Campo até agora: <b>${v.reg != null ? v.reg.toLocaleString('pt-BR') + ' regenerantes/ha' : '–'}</b> (média de ${reg.length} parcelas), <b>${v.esp ?? '–'} espécies</b> (maior número numa parcela) e <b>${v.inv ?? '–'}%</b> de invasoras. Os critérios de campo do Diagnóstico já foram preenchidos.</p>`;
+}
+function kmlRet(nome, pts, cor) { const c = pts.concat([pts[0]]).map(mercLL).map(p => `${p.lng.toFixed(7)},${p.lat.toFixed(7)},0`).join(' '); return `<Placemark><name>${nome}</name><Style><LineStyle><color>ff${cor.slice(5, 7)}${cor.slice(3, 5)}${cor.slice(1, 3)}</color><width>2</width></LineStyle><PolyStyle><fill>0</fill></PolyStyle></Style><Polygon><outerBoundaryIs><LinearRing><coordinates>${c}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>`; }
+function baixarKML(r) {
+  const K = fatorK(), area = r.polis.map((p, j) => `<Placemark><name>Área</name><Style><LineStyle><color>ff3bffe6</color><width>3</width></LineStyle><PolyStyle><fill>0</fill></PolyStyle></Style><Polygon><outerBoundaryIs><LinearRing><coordinates>${p[0].map(([x, y]) => `${x},${y},0`).join(' ')}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>`).join('');
+  const ps = r.campo.parcelas.map(p => `<Folder><name>${p.id}</name><Placemark><name>${p.id} (centro)</name><description>${p.classe ? CLASSES[p.classe].n : ''}</description><Point><coordinates>${p.lng.toFixed(7)},${p.lat.toFixed(7)},0</coordinates></Point></Placemark>${NIVEIS.map(nv => kmlRet(`${p.id} ${nv.n} ${nv.w}x${nv.l} m`, retMerc(p.cx, p.cy, nv.w, nv.l, K), nv.cor)).join('')}</Folder>`).join('');
+  const kml = `<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Parcelas de campo · ${esc(r.nome)}</name>${area}${ps}</Document></kml>`;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([kml], { type: 'application/vnd.google-earth.kml+xml' })); a.download = 'parcelas-campo-geohorus.kml'; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 500);
+}
+async function fichaCampo(r) {
+  const bt = $('cp-ficha'), txt = bt.textContent; bt.disabled = true; bt.textContent = 'Preparando…';
+  const Q = quadroRel(r.polis, 720, 480, 250), [cv, c] = novoCanvas(Q); await satRel(c, Q);
+  const K = fatorK();
+  molduraRel(c, Q, r.polis, c2 => { for (const p of r.campo.parcelas) { const P = retMerc(p.cx, p.cy, NIVEIS[0].w, NIVEIS[0].l, K); c2.beginPath(); P.forEach(([x, y], j) => { const [a, b] = qPx(Q, x, y); j ? c2.lineTo(a, b) : c2.moveTo(a, b); }); c2.closePath(); c2.fillStyle = 'rgba(195,217,0,.6)'; c2.fill(); c2.strokeStyle = '#fff'; c2.lineWidth = 1.5; c2.stroke(); const [a, b] = qPx(Q, p.cx, p.cy); c2.font = '700 13px Inter, Arial'; c2.lineWidth = 3; c2.strokeStyle = '#000'; c2.strokeText(p.id, a + 7, b + 4); c2.fillStyle = '#fff'; c2.fillText(p.id, a + 7, b + 4); } });
+  bt.disabled = false; bt.textContent = txt;
+  const linhas = r.campo.parcelas.map(p => `<tr><td><b>${p.id}</b></td><td>${p.lat.toFixed(6)}<br>${p.lng.toFixed(6)}</td><td>${Math.round(p.elev)} m</td><td>${p.classe ? CLASSES[p.classe].n : ''}</td><td></td><td></td><td></td><td></td><td></td></tr>`).join('');
+  $('relatorio').innerHTML = `<h1>Ficha de campo: parcelas de vistoria</h1><p><b>${esc(r.nome)}</b> · ${fmtHa(r.areaHa)} · ${r.campo.parcelas.length} parcelas · gerada em ${new Date().toLocaleDateString('pt-BR')}</p>
+    <figure class="mapa-rel"><img src="${cv.toDataURL('image/jpeg', .9)}" alt="Mapa das parcelas"><figcaption class="fonte">Parcelas sorteadas por classe (verde-limão) dentro da área (contorno). Imagem Esri World Imagery. Coordenadas em graus decimais, SIRGAS 2000 / WGS 84.</figcaption></figure>
+    <h2>O que medir</h2><table><tr><th>Nível</th><th>Tamanho</th><th>O que anotar</th></tr>${NIVEIS.map(nv => `<tr><td><b>${nv.n}</b></td><td>${nv.w} × ${nv.l} m</td><td>${nv.o}</td></tr>`).join('')}</table>
+    <p class="fonte">Subparcelas aninhadas no canto sudoeste da parcela; o lado maior da parcela no sentido norte–sul.</p>
+    <h2>Anotações</h2><table class="ficha-t"><tr><th>Parcela</th><th>Lat / Lon</th><th>Altitude</th><th>Classe (satélite)</th><th>R3 (nº)</th><th>R2 (nº)</th><th>Espécies</th><th>Invasoras %</th><th>Obs.</th></tr>${linhas}</table>
+    <p class="fonte">Regenerantes/ha = (nº em R3 ÷ ${NIVEIS[1].w * NIVEIS[1].l} m² + nº em R2 ÷ ${NIVEIS[2].w * NIVEIS[2].l} m²) × 10.000. Indicadores do roteiro da Embrapa (Documentos 373, 2021). Prévia da GEO HORUS · Paulo Santos Neto, geógrafo · geohorus.com</p>`;
+  setTimeout(() => print(), 100);
+}
+
 // ---------- exportar (GeoJSON) ----------
 function extrasExport(r) {
   const o = {};
@@ -555,6 +690,7 @@ function extrasExport(r) {
   if (r.indices) o.indices_seco_mediana = r.indices;
   if (r.correlacao) o.correlacao_altura_dossel_2019 = r.correlacao;
   if (r.projeto && r.projeto.resumo) o.projeto = { respostas: r.projeto.q, metodo_por_classe: Object.fromEntries(Object.entries(r.projeto.zonas).map(([c, m]) => [CLASSES[c].n, METODOS[m].n])), resumo: Object.fromEntries(Object.entries(r.projeto.resumo).map(([k, v]) => [METODOS[k].n, { ha: +v.ha.toFixed(2), mudas: v.mudas }])), cerca_m: r.projeto.cerca_m, aceiro_m: r.projeto.aceiro_m };
+  if (r.campo && r.campo.parcelas) o.campo = { parcelas: r.campo.parcelas.map(p => ({ id: p.id, lat: +p.lat.toFixed(6), lon: +p.lng.toFixed(6), classe: p.classe ? CLASSES[p.classe].n : null, ...(r.campo.dados[p.id] || {}) })), sintese: r.campo.sintese || null, parcela_m: [NIVEIS[0].w, NIVEIS[0].l] };
   return o;
 }
 

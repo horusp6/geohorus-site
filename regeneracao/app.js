@@ -378,21 +378,23 @@ async function abrirArea(polis, nome, desc, extra = {}, editado = false) {
   $('r-area').textContent = fmtHa(r.areaHa); $('r-app').textContent = fora ? '–' : pct(r.fApp); $('r-verde').textContent = fora ? '–' : pct(r.verde);
   painel('p-res'); if (!editado || fora) aba('diag'); else aba(document.querySelector('.abas [aria-selected=true]').id.slice(2)); if (!fora) mostrarDiag();
   r.acompFeito = false;
-  ['classes', 'indices'].forEach(id => $(id).innerHTML = ''); limparProjeto();
+  ['classes', 'indices'].forEach(id => $(id).innerHTML = ''); limparProjeto(); limparCampo(); if (!$('t-campo').hidden) abrirCampo(r);
   if (fora) { ligadas.delete('classes'); refazer('classes'); }
   carregarBases(r);
   if (!fora) aoAbrirArea(r, editado);
 }
 function aba(q) {
-  for (const t of ['diag', 'acomp', 'proj', 'rel']) { $('a-' + t).setAttribute('aria-selected', t === q); $('t-' + t).hidden = t !== q; }
+  for (const t of ['diag', 'acomp', 'proj', 'campo', 'rel']) { $('a-' + t).setAttribute('aria-selected', t === q); $('t-' + t).hidden = t !== q; }
+  { const b = $('a-' + q), A = b.parentElement; if (A.scrollWidth > A.clientWidth) A.scrollTo({ left: b.offsetLeft - A.clientWidth / 2 + b.offsetWidth / 2, behavior: 'smooth' }); }
+  if (q === 'campo') abrirCampo(atual);
   if (q === 'acomp' && atual && !atual.acompFeito && !atual.fora) { atual.acompFeito = true; mostrarAcomp(); }
   if (q === 'acomp' && atual) { atual.drawN && atual.drawN(); atual.drawR && atual.drawR(); }
 }
-$('a-diag').onclick = () => aba('diag'); $('a-acomp').onclick = () => aba('acomp'); $('a-proj').onclick = () => aba('proj'); $('a-rel').onclick = () => aba('rel');
+$('a-diag').onclick = () => aba('diag'); $('a-acomp').onclick = () => aba('acomp'); $('a-proj').onclick = () => aba('proj'); $('a-campo').onclick = () => aba('campo'); $('a-rel').onclick = () => aba('rel');
 ['c-reg', 'c-esp', 'c-inv', 'c-solo'].forEach(id => $(id).addEventListener('input', () => atual && mostrarDiag()));
 $('s-ini').innerHTML = Array.from({ length: 8 }, (_, i) => `<option>${2017 + i}</option>`).join('');
 $('s-ini').onchange = $('s-meta').onchange = () => atual && mostrarAcomp();
-$('b-outra').onclick = () => { atual = null; gArea.clearLayers(); limparProjeto(); painel('p-inicio'); const [a, b, c, d] = VISTA; mapa.fitBounds([[b, a], [d, c]], { paddingBottomRight: innerWidth >= 900 ? [460, 0] : [0, 200] }); };
+$('b-outra').onclick = () => { atual = null; gArea.clearLayers(); limparProjeto(); limparCampo(); painel('p-inicio'); const [a, b, c, d] = VISTA; mapa.fitBounds([[b, a], [d, c]], { paddingBottomRight: innerWidth >= 900 ? [460, 0] : [0, 200] }); };
 
 // desenhar (Leaflet-Geoman; a barra no mapa tem também retângulo, linha, ponto, editar, mover e apagar)
 let nVerts = 0;

@@ -61,6 +61,7 @@ Para gerar outro município: `scripts/05a` (grade e cenas, a partir de `municipi
 - **Desmatamento e alertas**: MapBiomas Alerta (WMS público), PRODES Mata Atlântica por ano e acumulado até 2000 (INPE/TerraBrasilis, WMS) e Hansen. DETER não cobre a Mata Atlântica.
 - **Mapas no relatório**: o PDF monta sozinho os mapas da área (satélite, elevação com relevo sombreado, declividade em classes da Embrapa, uso do solo, estágio, APP e drenagem, NDVI, altura do dossel, Hansen, PRODES + Alerta, solos, geologia, geomorfologia, vegetação original), com escala e norte.
 - **Projeto**: questionário curto (objetivo, gado, fogo, capim, trator, recurso), método sugerido por classe (editável) e desenho esquemático no polígono: linhas de plantio em nível, mudas de enriquecimento, núcleos, cerca e aceiro, com hectares e número de mudas. Entra no PDF e no GeoJSON.
+- **Campo**: sorteia parcelas de vistoria dentro da área, distribuídas pelas classes (proporcional aos hectares, sem sobreposição), com subparcelas aninhadas no canto sudoeste (exemplo: parcela 10 × 50 m para árvores com DAP ≥ 5 cm; R3 5 × 5 m regenerantes ≥ 1 m; R2 2 × 2 m plântulas de 30 cm a 1 m; R1 1 × 1 m cobertura de capim e solo). Tamanho da parcela ajustável: a norma não fixa o tamanho, que deve ser justificado. Baixa KML (Google Earth, Avenza, QField) e ficha de campo em PDF com mapa e coordenadas. As contagens digitadas viram regenerantes/ha, número de espécies e % de invasoras e preenchem os critérios de campo do Diagnóstico.
 
 ## Bases oficiais no diagnóstico (`bases.js`)
 
