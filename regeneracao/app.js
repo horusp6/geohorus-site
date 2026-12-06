@@ -9,9 +9,13 @@ const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery
 // murici = área pública de demonstração (entorno da ESEC de Murici/AL); prad = caso real de PRAD executado (só o polígono do PRAD)
 const JAN = new URLSearchParams(location.search).get('janela') === 'prad' ? 'prad' : 'murici';
 const DIR = JAN === 'prad' ? 'dados/prad/' : 'dados/';
+// município-base (Murici/AL): o estudo completo roda em qualquer ponto dele; os dados ficam em tiles z14 e o navegador
+// carrega só os 2 x 2 tiles (~4,8 km) em volta da área escolhida
+const MUN = JAN === 'murici', DMUN = 'dados/municipio/';
+let IDX = null, BLOCO = null, BXY = null, DISP = null, ovs = [], VISTA = null;
 
 // ---------- mapa ----------
-const mapa = L.map('mapa', { zoomControl: false, maxZoom: 19 }).setView(JAN === 'prad' ? [-10.596, -37.134] : [-9.254, -35.881], 14);
+const mapa = L.map('mapa', { zoomControl: false, maxZoom: 19 }).setView(JAN === 'prad' ? [-10.596, -37.134] : [-9.27, -35.95], JAN === 'prad' ? 14 : 12);
 L.tileLayer(ESRI, { maxZoom: 19, maxNativeZoom: 18, attribution: 'Imagem © Esri, Maxar, Earthstar Geographics · Dados: Copernicus, Hansen/UMD, ESA WorldCover, NASA, MMA' }).addTo(mapa);
 L.control.zoom({ position: 'topright' }).addTo(mapa);
 L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(mapa);
@@ -91,11 +95,61 @@ function montarCamadas() {
     'Mudança do verde 2017→2025': ov(pintar(mudanca), .9),
     'Cobertura 2021 (ESA WorldCover)': ov(pintar(i => { const c = WC[camada.wc[i]]; return c ? [...c, 170] : null; }), .7),
   };
-  ctl = L.control.layers(null, L1, { position: 'topright', collapsed: true }).addTo(mapa);
+  ovs.forEach(l => { ctl.removeLayer(l); mapa.removeLayer(l); }); ovs = [];
+  for (const [k, l] of Object.entries(L1)) { ctl.addOverlay(l, k); ovs.push(l); }
   L1['APP modelada e córregos'].addTo(mapa);
-  L.rectangle(lim, { color: '#fff', weight: 1.5, dashArray: '6 6', fill: false, interactive: false }).addTo(mapa);
-  if (JAN === 'murici') fetch('dados/ucs.geojson').then(r => r.json()).then(g => L.geoJSON(g, { interactive: false, style: { color: '#ffffff', weight: 2, fill: false, dashArray: '2 5', opacity: .9 } }).addTo(mapa)
+  ovs.push(L.rectangle(lim, { color: '#fff', weight: 1.5, dashArray: '6 6', fill: false, interactive: false }).addTo(mapa));
+}
+function contornos() {
+  if (MUN) fetch(DMUN + 'municipio.geojson').then(r => r.json()).then(g => L.geoJSON(g, { interactive: false, style: { color: '#ffffff', weight: 2.5, fill: false, opacity: .85 } }).addTo(mapa)).catch(() => {});
+  if (MUN) fetch('dados/ucs.geojson').then(r => r.json()).then(g => L.geoJSON(g, { interactive: false, style: { color: '#ffffff', weight: 2, fill: false, dashArray: '2 5', opacity: .9 } }).addTo(mapa)
     .eachLayer(l => l.bindTooltip('ESEC de Murici (CNUC/MMA)', { permanent: false }))).catch(() => {});
+}
+
+// ---------- município-base: tiles ----------
+const ZT = 2 ** 14, R0 = 20037508.342789244;
+const tileXY = (lng, lat) => [(lng + 180) / 360 * ZT, (1 - Math.log(Math.tan(rad(lat)) + 1 / Math.cos(rad(lat))) / Math.PI) / 2 * ZT];
+const lonT = x => x / ZT * 360 - 180, latT = y => Math.atan(Math.sinh(Math.PI * (1 - 2 * y / ZT))) * 180 / Math.PI;
+function escolherBloco(polis) {
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  polis.forEach(p => p[0].forEach(([lng, lat]) => { const [x, y] = tileXY(lng, lat); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }));
+  const cabe = (a, b) => { for (const c of [Math.round((a + b) / 2) - 1, Math.floor(a), Math.ceil(b) - 2]) if (a >= c && b <= c + 2) return c; return null; };
+  const bx = cabe(x0, x1), by = cabe(y0, y1);
+  return bx === null || by === null ? null : [bx, by];
+}
+const VIZ = [[0, 0], [1, 0], [0, 1], [1, 1]];
+async function lerParte(k, bx, by) {
+  const [nl, t] = IDX.partes[k], W2 = 2 * t, out = new Uint8Array(nl * W2 * W2).fill(k === 'b' ? 0 : 255);
+  await Promise.all(VIZ.map(async ([dx, dy]) => {
+    const id = `${bx + dx}_${by + dy}`; if (!IDX.tiles.includes(id)) return;
+    const r = await fetch(DMUN + 't/' + id + '_' + k + '.bin.gz'); if (!r.ok) throw new Error('tile ' + id + ' ' + r.status);
+    const a = new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+    for (let l = 0; l < nl; l++) for (let row = 0; row < t; row++) out.set(a.subarray(l * t * t + row * t, l * t * t + (row + 1) * t), l * W2 * W2 + (dy * t + row) * W2 + dx * t);
+  }));
+  if (W2 === N) return out;
+  const up = new Uint8Array(nl * NN), h = N / 2;   // radar e EVI vêm a ~19 m: dobra para a grade de ~9,4 m
+  for (let l = 0; l < nl; l++) for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) up[l * NN + r * N + c] = out[l * h * h + (r >> 1) * h + (c >> 1)];
+  return up;
+}
+let filaBloco = Promise.resolve();
+function carregarBloco(bx, by) { return (filaBloco = filaBloco.catch(() => {}).then(() => _carregarBloco(bx, by))); }
+async function _carregarBloco(bx, by) {
+  const id = bx + '_' + by; if (BLOCO === id) return;
+  const ids = VIZ.map(([dx, dy]) => `${bx + dx}_${by + dy}`).filter(t => IDX.tiles.includes(t));
+  if (!ids.length) throw new Error('fora do município');
+  $('carga-h').textContent = 'Carregando esta parte do município…'; $('carga-t').textContent = 'Bases e série de satélite de ~4,8 km × 4,8 km em volta da área (cerca de 4 MB).'; $('barra-i').style.width = '30%'; painel('p-carga');
+  const [b, n] = await Promise.all([lerParte('b', bx, by), lerParte('n', bx, by)]);
+  $('barra-i').style.width = '100%';
+  M.camadas.forEach((c, k) => camada[c] = b.subarray(k * NN, (k + 1) * NN));
+  ND = { per: IDX.periodos, buf: n };
+  DISP = new Uint8Array(NN);
+  VIZ.forEach(([dx, dy]) => { if (!IDX.tiles.includes(`${bx + dx}_${by + dy}`)) return; for (let r = 0; r < 256; r++) DISP.fill(1, (dy * 256 + r) * N + dx * 256, (dy * 256 + r) * N + dx * 256 + 256); });
+  const s = 2 * R0 / ZT;
+  M.b3857 = [-R0 + bx * s, R0 - (by + 2) * s, -R0 + (bx + 2) * s, R0 - by * s];
+  M.b4326 = [lonT(bx), latT(by + 2), lonT(bx + 2), latT(by)];
+  RF = { fogo: { anos: [...new Set(ids.flatMap(t => IDX.fogo[t] || []))].sort() } };
+  S1 = null; EVI = null; BLOCO = id; BXY = [bx, by];
+  montarCamadas();
 }
 
 // ---------- diagnóstico ----------
@@ -209,6 +263,7 @@ function svgSerie(el, linhas, { lo, hi, ticks, fmt, rot }) {
 const seco = i => ND.per[i].endsWith('seca'), todos = () => true;
 async function carregarRadar() {
   if (S1) return S1;
+  if (MUN) { S1 = await lerParte('s', ...BXY); return S1; }
   const buf = await (await fetch(DIR + 's1vh.bin')).arrayBuffer();
   S1 = new Uint8Array(buf); return S1;
 }
@@ -216,6 +271,7 @@ async function carregarRadar() {
 let EVI = null;
 async function carregarEVI() {
   if (EVI) return EVI;
+  if (MUN) { EVI = { anos: IDX.evi_anos, esc: 250, buf: await lerParte('e', ...BXY) }; return EVI; }
   const [m, buf] = await Promise.all([fetch(DIR + 'evi_anual.json').then(r => r.json()), fetch(DIR + 'evi_anual.bin').then(r => r.arrayBuffer())]);
   EVI = { anos: m.anos, esc: m.escala, buf: new Uint8Array(buf) }; return EVI;
 }
@@ -306,9 +362,23 @@ async function carregarBases(r) {
 }
 
 // ---------- escolher área ----------
-function abrirArea(polis, nome, desc, extra = {}) {
-  let r = calcular(polis, nome, desc);
+const AVISO = {
+  janela: 'Esta área fica fora das janelas de satélite desta prévia. Abaixo, o diagnóstico pelas bases oficiais, que funciona em qualquer lugar do Brasil. A série de satélite e o acompanhamento entram na versão completa.',
+  fora: 'Esta área fica fora de Murici (AL), o município-base desta prévia. Abaixo, o diagnóstico pelas bases oficiais, que funciona em qualquer lugar do Brasil. O estudo por satélite foi validado só em Murici; levar para outros municípios é processar os mesmos dados para eles.',
+  grande: 'A área passa de uns 4 km de lado. Nesta prévia o estudo por satélite roda em áreas até esse tamanho: divida o polígono em partes. Abaixo, o diagnóstico pelas bases oficiais.',
+  erro: 'Não consegui baixar os dados de satélite desta parte agora (conexão). Abaixo, o diagnóstico pelas bases oficiais; tente abrir a área de novo em instantes.',
+};
+async function abrirArea(polis, nome, desc, extra = {}) {
+  let motivo = MUN ? null : 'janela';
+  if (MUN) {
+    const bl = escolherBloco(polis);
+    if (!bl) motivo = 'grande';
+    else { try { await carregarBloco(...bl); } catch (e) { motivo = /fora/.test(e.message) ? 'fora' : 'erro'; } }
+  }
+  let r = MUN && motivo ? { fora: true } : calcular(polis, nome, desc);
+  if (MUN && !r.fora && r.idx.filter(i => DISP[i]).length < .8 * r.idx.length) { r = { fora: true }; motivo = 'fora'; }
   const fora = !!r.fora;
+  $('aviso-fora').textContent = AVISO[motivo] || AVISO.janela;
   if (fora) r = { nome, desc, polis, fora: true, areaHa: polis.reduce((s, p) => s + areaAnel(p[0]) - p.slice(1).reduce((t, h) => t + areaAnel(h), 0), 0) / 1e4 };
   $('p-res').classList.toggle('so-bases', fora); $('aviso-fora').hidden = !fora;
   atual = r; gArea.clearLayers(); gDes.clearLayers();
@@ -331,7 +401,7 @@ $('a-diag').onclick = () => aba('diag'); $('a-acomp').onclick = () => aba('acomp
 ['c-reg', 'c-esp', 'c-inv', 'c-solo'].forEach(id => $(id).addEventListener('input', () => atual && mostrarDiag()));
 $('s-ini').innerHTML = Array.from({ length: 8 }, (_, i) => `<option>${2017 + i}</option>`).join('');
 $('s-ini').onchange = $('s-meta').onchange = () => atual && mostrarAcomp();
-$('b-outra').onclick = () => { atual = null; gArea.clearLayers(); painel('p-inicio'); const [a, b, c, d] = M.b4326; mapa.fitBounds([[b, a], [d, c]], { paddingBottomRight: innerWidth >= 900 ? [460, 0] : [0, 200] }); };
+$('b-outra').onclick = () => { atual = null; gArea.clearLayers(); painel('p-inicio'); const [a, b, c, d] = VISTA; mapa.fitBounds([[b, a], [d, c]], { paddingBottomRight: innerWidth >= 900 ? [460, 0] : [0, 200] }); };
 
 // desenhar
 let verts = [];
@@ -340,7 +410,7 @@ function redesenhar() {
   verts.forEach(v => L.marker(v, { interactive: false, icon: L.divIcon({ className: '', html: '<div class="vert"></div>', iconSize: [12, 12], iconAnchor: [6, 6] }) }).addTo(gDes));
   if (verts.length > 1) L.polygon(verts, { color: '#E6FF3B', weight: 2.5, fillOpacity: .12, dashArray: verts.length < 3 ? '4 4' : null, interactive: false }).addTo(gDes);
   $('b-conc').disabled = verts.length < 3;
-  $('desenho-t').textContent = verts.length < 3 ? `Faltam ${3 - verts.length} ponto(s). Fora do quadrado tracejado sai só o meio físico e a situação legal.` : `${verts.length} pontos. Toque em Concluir quando fechar a área.`;
+  $('desenho-t').textContent = verts.length < 3 ? `Faltam ${3 - verts.length} ponto(s). ${MUN ? 'Dentro de Murici sai o estudo completo; fora, o meio físico e a situação legal.' : 'Fora do quadrado tracejado sai só o meio físico e a situação legal.'}` : `${verts.length} pontos. Toque em Concluir quando fechar a área.`;
 }
 $('b-desenhar').onclick = () => { $('s-ini').value = 2017; verts = []; atual = null; gArea.clearLayers(); painel('p-desenho'); redesenhar(); };
 $('b-desf').onclick = () => { verts.pop(); redesenhar(); };
@@ -411,13 +481,22 @@ $('b-pdf').onclick = async () => {
 // ---------- carga inicial ----------
 (async () => {
   try {
-    [M, RF, EX] = await Promise.all(['base.json', 'radar_fogo.json', 'exemplos.geojson'].map(u => fetch(DIR + u).then(r => r.json())));
-    const mN = await fetch(DIR + 'ndvi.json').then(r => r.json());
-    const tB = M.camadas.length * NN, tN = mN.periodos.length * NN, soma = tB + tN;
-    const bb = await baixarBin(DIR + 'base.bin', tB, 'base', 0, soma);
-    M.camadas.forEach((c, k) => camada[c] = bb.subarray(k * NN, (k + 1) * NN));
-    ND = { per: mN.periodos, buf: await baixarBin(DIR + 'ndvi.bin', tN, 'ndvi', tB, soma) };
-    montarCamadas();
+    ctl = L.control.layers(null, {}, { position: 'topright', collapsed: true }).addTo(mapa);
+    if (MUN) {
+      [IDX, EX] = await Promise.all([fetch(DMUN + 'indice.json').then(r => r.json()), fetch(DIR + 'exemplos.geojson').then(r => r.json())]);
+      M = { camadas: IDX.camadas, pixel_m: IDX.pixel_m, escalas: IDX.escalas, b4326: IDX.b4326 }; RF = { fogo: { anos: [] } };
+      VISTA = IDX.b4326;
+    } else {
+      [M, RF, EX] = await Promise.all(['base.json', 'radar_fogo.json', 'exemplos.geojson'].map(u => fetch(DIR + u).then(r => r.json())));
+      const mN = await fetch(DIR + 'ndvi.json').then(r => r.json());
+      const tB = M.camadas.length * NN, tN = mN.periodos.length * NN, soma = tB + tN;
+      const bb = await baixarBin(DIR + 'base.bin', tB, 'base', 0, soma);
+      M.camadas.forEach((c, k) => camada[c] = bb.subarray(k * NN, (k + 1) * NN));
+      ND = { per: mN.periodos, buf: await baixarBin(DIR + 'ndvi.bin', tN, 'ndvi', tB, soma) };
+      VISTA = M.b4326;
+      montarCamadas();
+    }
+    contornos();
     $('lista-ex').innerHTML = EX.features.map((f, i) => `<button data-i="${i}"><b>${esc(f.properties.nome)}</b><small>${esc(f.properties.descricao)}</small></button>`).join('');
     const abrirEx = f => { $('s-ini').value = f.properties.inicio || 2017; abrirArea(f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : [f.geometry.coordinates], f.properties.nome, f.properties.descricao, f.properties); };
     $('lista-ex').querySelectorAll('button').forEach(b => b.onclick = () => abrirEx(EX.features[+b.dataset.i]));
@@ -426,6 +505,6 @@ $('b-pdf').onclick = async () => {
     const caso = EX.features.find(f => f.properties.abrir);
     window.regeneracao = { mapa, abrirArea, estado: () => atual, EX };
     if (caso) { abrirEx(caso); return; }
-    const [a, b, c, d] = M.b4326; mapa.fitBounds([[b, a], [d, c]], { paddingTopLeft: [10, 60], paddingBottomRight: innerWidth >= 900 ? [470, 10] : [10, Math.min(innerHeight * .55, 420)] });
+    const [a, b, c, d] = VISTA; mapa.fitBounds([[b, a], [d, c]], { paddingTopLeft: [10, 60], paddingBottomRight: innerWidth >= 900 ? [470, 10] : [10, Math.min(innerHeight * .55, 420)] });
   } catch (e) { $('carga-t').textContent = 'Não consegui carregar as bases: ' + e.message; }
 })();

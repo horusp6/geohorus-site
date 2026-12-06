@@ -115,7 +115,7 @@ a{color:inherit}
 <section class="ficha" id="ficha" aria-live="polite">
 
   <div id="p-carga">
-    <h1>Carregando as bases…</h1>
+    <h1 id="carga-h">Carregando as bases…</h1>
     <p class="sub" id="carga-t">Sentinel-2, Hansen, ESA WorldCover, relevo e APP da área de demonstração (≈ 8 MB, só uma vez).</p>
     <div class="barra"><i id="barra-i"></i></div>
   </div>
@@ -129,14 +129,14 @@ a{color:inherit}
       <label class="bt" for="arq">Abrir KML ou GeoJSON</label>
       <input type="file" id="arq" accept=".kml,.geojson,.json" hidden>
     </div>
-    <p class="sub" data-jan="murici">Nesta prévia os dados cobrem o quadrado tracejado (≈ 23 km² no entorno da Estação Ecológica de Murici, AL). Os exemplos ficam dentro da Estação, que é terra pública. Fora do quadrado, em qualquer lugar do Brasil, a ferramenta ainda faz o diagnóstico do meio físico e da situação legal com bases oficiais.</p>
+    <p class="sub" data-jan="murici">O estudo completo roda em qualquer ponto do município de Murici (AL), 418 km², o município-base desta prévia (linha branca). Desenhe a área ou abra um KML. Fora de Murici, em qualquer lugar do Brasil, sai o meio físico e a situação legal com bases oficiais. Os exemplos ficam dentro da Estação Ecológica de Murici, que é terra pública.</p>
     <a class="caso" data-jan="murici" href="?janela=prad"><b>Ver um caso real: PRAD executado</b><small>APP de riacho e de três nascentes em antiga área de cana, plantio concluído em 2023. Veja o que o satélite enxerga antes e depois.</small></a>
     <p class="sub" data-jan="prad" hidden>Caso real: polígono do PRAD (APP de riacho e de três nascentes), sem o limite do imóvel. Os dados cobrem o quadrado tracejado ao redor. <a href="./">Voltar à área de demonstração</a></p>
   </div>
 
   <div id="p-desenho" hidden>
     <h1>Toque no mapa para marcar os cantos da área</h1>
-    <p class="sub" id="desenho-t">Pelo menos 3 pontos. Dentro do quadrado tracejado sai o diagnóstico completo; fora dele, só as bases oficiais.</p>
+    <p class="sub" id="desenho-t">Pelo menos 3 pontos. Em Murici sai o estudo completo (áreas de até uns 4 km de lado); fora, as bases oficiais.</p>
     <div class="botoes">
       <button id="b-desf">Desfazer ponto</button>
       <button id="b-canc">Cancelar</button>

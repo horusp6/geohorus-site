@@ -45,6 +45,12 @@ Scripts em `scripts/` (rodar com `python -I script.py <pasta>`): `00_ndvi_*` (s�
 
 **Base testada e descartada:** altura de dossel Meta/WRI 1 m (Tolan et al., 2024). Nesta área marca 0 m em boa parte da mata fechada visível na imagem; ficou fora para não induzir erro.
 
+## Município-base: Murici (AL) inteiro (`dados/municipio/`)
+
+O estudo completo roda em qualquer ponto do município de Murici (418 km², malha IBGE 2025). Os dados ficam em 103 tiles z14 (256 × 256 px, ~9,4 m) em `dados/municipio/t/`, um arquivo gzip por tile e por tipo: `_b` bases (9 camadas), `_n` NDVI semestral (20), `_s` radar VH (20, a ~19 m), `_e` EVI anual (10, a ~19 m). O navegador escolhe o bloco de 2 × 2 tiles (~4,8 km) em volta do polígono e baixa só ele (~4 MB). Área maior que isso, ou fora do município, cai no diagnóstico só pelas bases oficiais. Índice: `dados/municipio/indice.json`.
+
+Para gerar outro município: `scripts/05a` (grade e cenas, a partir de `municipio.geojson`), `05b` (NDVI e EVI de cada data Sentinel-2), `05c` (radar Sentinel-1 e fogo MODIS), `05e` (semestres e anos), `05d` (WorldCover, Hansen, DEM, drenagem, APP, mata de referência) e `05f` (corta os tiles). Em Murici: 534 datas Sentinel-2 e 378 passagens Sentinel-1, cerca de 40 minutos numa máquina de 4 núcleos.
+
 ## Bases oficiais no diagnóstico (`bases.js`)
 
 Funciona em qualquer lugar do Brasil, também fora do quadrado da prévia (aí sai só esta parte). O navegador consulta na hora, por WFS, só o recorte do polígono:
