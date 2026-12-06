@@ -93,6 +93,7 @@ const FUNDOS = {
 let fundoAtual = null;
 const GRUPOS = [
   ['veg', 'Vegetação e satélite'],
+  ['alertas', 'Desmatamento e alertas'],
   ['agua', 'Água e APP'],
   ['legal', 'Limites e situação legal'],
   ['fis', 'Meio físico desta área (bases oficiais)'],
@@ -128,9 +129,16 @@ function registrarCamadas() {
     leg: () => legItens([[WC[10], 'árvore'], [WC[20], 'arbusto'], [WC[30], 'pasto/campo'], [WC[40], 'lavoura'], [WC[50], 'construído'], [WC[80], 'água']]) });
   registrar('mata', { g: 'veg', n: 'Mata de referência', precisaBloco: true,
     criar: () => overlayGrade(pintar(i => camada.mata[i] ? [30, 160, 80, 150] : null), .75), leg: () => legItens([[[30, 160, 80], 'árvore que fica verde no seco, manchas ≥ 1 ha']]) });
-  registrar('perda', { g: 'veg', n: 'Mata perdida 2001–2024 (Hansen)', precisaBloco: true,
+  registrar('perda', { g: 'alertas', n: 'Mata perdida 2001–2024 (Hansen)', precisaBloco: true,
     criar: () => overlayGrade(pintar(i => { const y = camada.perda[i]; if (!y) return null; const t = (y - 1) / 23; return [255, Math.round(230 - 200 * t), 0, 230]; }), .9),
     leg: () => legBarra([[255, 230, 0], [255, 30, 0]], '2001', '2024') });
+  registrar('alerta', { g: 'alertas', n: 'MapBiomas Alerta (alertas validados)', vetor: true, so: 'mun',
+    criar: () => wmsCam(WMS_ALERTA, 'mapbiomas-alertas:dashboard-alerts'), leg: () => `<div class="leg"><span><img src="${WMS_ALERTA}?service=WMS&request=GetLegendGraphic&format=image/png&layer=mapbiomas-alertas:dashboard-alerts" alt="" width="14" height="14" style="vertical-align:-2px;margin-right:4px">desmatamento detectado e validado (2019 em diante)</span></div><p class="fonte">MapBiomas Alerta, consultado agora.</p>` });
+  registrar('prodes', { g: 'alertas', n: 'PRODES: desmatamento por ano (INPE)', vetor: true, so: 'mun',
+    criar: () => wmsCam(WMS_INPE, 'prodes-mata-atlantica-nb:yearly_deforestation'), leg: () => `<img class="leg-img" src="${WMS_INPE}?service=WMS&request=GetLegendGraphic&format=image/png&layer=prodes-mata-atlantica-nb:yearly_deforestation" alt="Legenda PRODES por ano"><p class="fonte">INPE, PRODES Mata Atlântica (TerraBrasilis), consultado agora.</p>` });
+  registrar('prodes0', { g: 'alertas', n: 'PRODES: desmatado até 2000', vetor: true, so: 'mun',
+    criar: () => wmsCam(WMS_INPE, 'prodes-mata-atlantica-nb:accumulated_deforestation_2000', .6), leg: () => '<p class="fonte">INPE, PRODES Mata Atlântica: vegetação nativa já suprimida até 2000.</p>' });
+  registrar('deter', { g: 'alertas', n: 'DETER (alertas diários do INPE)', so: 'mun', indisponivel: 'O DETER cobre só a Amazônia e o Cerrado; Murici fica na Mata Atlântica.' });
   registrar('app', { g: 'agua', n: 'APP modelada e córregos', precisaBloco: true,
     criar: () => overlayGrade(pintar(i => camada.rios[i] ? [120, 200, 255, 255] : camada.app[i] ? [31, 111, 208, 150] : null), .9),
     leg: () => legItens([[[120, 200, 255], 'córrego modelado'], [[31, 111, 208], '30 m do córrego, 50 m da nascente, declive > 45°']]) });
@@ -149,6 +157,8 @@ function registrarCamadas() {
   registrar('mapbiomas', { g: 'legal', n: 'MapBiomas (Coleção 10)', indisponivel: 'Entra quando o roteiro do Earth Engine for rodado (scripts/04).' });
   registrar('appcar', { g: 'legal', n: 'APP e Reserva Legal declaradas (CAR)', indisponivel: 'Não são públicas no serviço do SICAR; entram com o download do CAR do município.' });
 }
+const WMS_ALERTA = 'https://geoserver.alerta.mapbiomas.org/geoserver/ows', WMS_INPE = 'https://terrabrasilis.dpi.inpe.br/geoserver/ows';
+const wmsCam = (url, camada, op = .9) => L.tileLayer.wms(url, { layers: camada, format: 'image/png', transparent: true, version: '1.1.1', opacity: op, maxZoom: 19, pmIgnore: true, attribution: url === WMS_INPE ? 'INPE/PRODES' : 'MapBiomas Alerta' });
 // WFS do retângulo visível (ou do município) — desenho só de contorno; CAR nunca na janela do caso real
 async function wfsVista(url, tipo, estilo, max, rotuloCampo) {
   const b = MUN && !BXY ? IDX.b4326 : M.b4326;
@@ -447,6 +457,94 @@ function desenharProjeto(r) {
     <p class="sub">${q.gado ? `Cerca: <b>${Math.round(perim).toLocaleString('pt-BR')} m</b>. ` : ''}${q.fogo ? `Aceiro: <b>${Math.round(perim).toLocaleString('pt-BR')} m</b> (3 m de largura). ` : ''}Linhas de plantio em nível (cortando a descida do terreno).${nPts > 30000 ? ' Pontos de muda escondidos: são muitos para mostrar.' : ''}</p>
     <div class="leg">${Object.keys(resumo).map(k => `<span><i style="background:rgb(${METODOS[k].cor.join(',')})"></i>${METODOS[k].n}</span>`).join('')}${q.gado ? '<span><i style="background:#4e342e"></i>cerca</span>' : ''}${q.fogo ? '<span><i style="background:#ff6d00"></i>aceiro</span>' : ''}</div>
     <p class="fonte">Desenho esquemático para discutir o projeto; a locação final é feita em campo.</p>`;
+}
+
+// ---------- mapas automáticos do relatório ----------
+const RAMPA_ELEV = [[46, 125, 50], [139, 195, 74], [255, 235, 59], [255, 152, 0], [141, 85, 36], [240, 240, 240]];
+const DECL_CL = [[3, 'plano (0–3%)', [230, 245, 208]], [8, 'suave ondulado (3–8%)', [184, 225, 134]], [20, 'ondulado (8–20%)', [255, 224, 102]], [45, 'forte ondulado (20–45%)', [253, 141, 60]], [75, 'montanhoso (45–75%)', [215, 48, 31]], [1e9, 'escarpado (> 75%)', [127, 0, 0]]];
+function quadroRel(polis, W, H) {
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  polis.forEach(p => p[0].forEach(([lng, lat]) => { const q = L.CRS.EPSG3857.project(L.latLng(lat, lng)); x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y); }));
+  const K = Math.cos(rad(polis[0][0][0][1])), min = 700 / K;
+  let w = Math.max(x1 - x0, min) * 1.35, h = Math.max(y1 - y0, min) * 1.35;
+  if (w / h > W / H) h = w * H / W; else w = h * W / H;
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  return { x0: cx - w / 2, x1: cx + w / 2, y0: cy - h / 2, y1: cy + h / 2, W, H, K };
+}
+const qPx = (Q, x, y) => [(x - Q.x0) / (Q.x1 - Q.x0) * Q.W, (Q.y1 - y) / (Q.y1 - Q.y0) * Q.H];
+const qMerc = (Q, px, py) => [Q.x0 + (px + .5) / Q.W * (Q.x1 - Q.x0), Q.y1 - (py + .5) / Q.H * (Q.y1 - Q.y0)];
+function novoCanvas(Q) { const cv = document.createElement('canvas'); cv.width = Q.W; cv.height = Q.H; const c = cv.getContext('2d'); c.fillStyle = '#eef1f1'; c.fillRect(0, 0, Q.W, Q.H); return [cv, c]; }
+function rasterRel(c, Q, fn) {
+  const im = c.getImageData(0, 0, Q.W, Q.H), d = im.data;
+  for (let py = 0; py < Q.H; py++) for (let px = 0; px < Q.W; px++) {
+    const [x, y] = qMerc(Q, px, py), [gc, gr] = mercParaPx(x, y); if (gc < 0 || gr < 0 || gc >= N || gr >= N) continue;
+    const i = gr * N + gc; if (MUN && DISP && !DISP[i]) continue; const cor = fn(i); if (!cor) continue;
+    const k = (py * Q.W + px) * 4, a = (cor[3] ?? 255) / 255; for (let j = 0; j < 3; j++) d[k + j] = Math.round(d[k + j] * (1 - a) + cor[j] * a); d[k + 3] = 255;
+  }
+  c.putImageData(im, 0, 0);
+}
+function caminho(c, Q, anel) { anel.forEach(([lng, lat], j) => { const q = L.CRS.EPSG3857.project(L.latLng(lat, lng)), [px, py] = qPx(Q, q.x, q.y); j ? c.lineTo(px, py) : c.moveTo(px, py); }); }
+function vetorRel(c, Q, feats, estilo) {
+  for (const f of feats) { const g = f.geometry; if (!g) continue; const st = estilo(f.properties);
+    const polys = g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : null, linhas = g.type === 'LineString' ? [g.coordinates] : g.type === 'MultiLineString' ? g.coordinates : null;
+    c.beginPath(); if (polys) polys.forEach(p => p.forEach(a => { caminho(c, Q, a); c.closePath(); })); if (linhas) linhas.forEach(a => caminho(c, Q, a));
+    if (polys) { c.fillStyle = st.fill; c.fill('evenodd'); } c.strokeStyle = st.stroke || 'rgba(255,255,255,.8)'; c.lineWidth = st.w || .8; c.stroke(); }
+}
+function molduraRel(c, Q, polis, extra) {
+  if (extra) extra(c);
+  c.lineJoin = 'round';
+  for (const [cor, w] of [['#ffffff', 5], ['#111111', 2.2]]) { c.beginPath(); polis.forEach(p => p.forEach(a => { caminho(c, Q, a); c.closePath(); })); c.strokeStyle = cor; c.lineWidth = w; c.stroke(); }
+  // escala e norte
+  const mPx = (Q.x1 - Q.x0) * Q.K / Q.W, alvo = mPx * Q.W / 4, pot = 10 ** Math.floor(Math.log10(alvo)), m = [1, 2, 5].map(v => v * pot).filter(v => v <= alvo).pop() || pot, len = m / mPx;
+  c.fillStyle = 'rgba(255,255,255,.85)'; c.fillRect(8, Q.H - 30, len + 70, 22); c.fillStyle = '#111'; c.fillRect(14, Q.H - 16, len, 4);
+  c.font = '600 12px Inter, Arial, sans-serif'; c.fillText(m >= 1000 ? m / 1000 + ' km' : m + ' m', 20 + len, Q.H - 12);
+  c.fillStyle = 'rgba(255,255,255,.85)'; c.fillRect(Q.W - 30, 8, 22, 30); c.fillStyle = '#111'; c.beginPath(); c.moveTo(Q.W - 19, 12); c.lineTo(Q.W - 25, 26); c.lineTo(Q.W - 13, 26); c.closePath(); c.fill(); c.fillText('N', Q.W - 23, 37);
+}
+async function satRel(c, Q) {
+  const span = Q.x1 - Q.x0, z = Math.min(18, Math.ceil(Math.log2(Q.W * 2 * 20037508.342789244 / (256 * span))));
+  const n = 2 ** z, ts = 2 * 20037508.342789244 / n, tx0 = Math.floor((Q.x0 + 20037508.342789244) / ts), tx1 = Math.floor((Q.x1 + 20037508.342789244) / ts), ty0 = Math.floor((20037508.342789244 - Q.y1) / ts), ty1 = Math.floor((20037508.342789244 - Q.y0) / ts);
+  const tarefas = [];
+  for (let tx = tx0; tx <= tx1; tx++) for (let ty = ty0; ty <= ty1; ty++) tarefas.push(new Promise(ok => { const im = new Image(); im.crossOrigin = 'anonymous';
+    im.onload = () => { const X = -20037508.342789244 + tx * ts, Y = 20037508.342789244 - ty * ts, [a, b] = qPx(Q, X, Y), [e, f] = qPx(Q, X + ts, Y - ts); c.drawImage(im, a, b, e - a, f - b); ok(); };
+    im.onerror = ok; setTimeout(ok, 8000); im.src = `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${ty}/${tx}`; }));
+  await Promise.all(tarefas);
+}
+const figRel = (cv, titulo, leg, fonte) => `<figure class="mapa-rel"><img src="${cv.toDataURL('image/jpeg', .88)}" alt="${esc(titulo)}"><figcaption><b>${esc(titulo)}</b>${leg || ''}<span class="fonte">${esc(fonte)}</span></figcaption></figure>`;
+function sombra(i) { const c = i % N, r = (i / N) | 0; if (c < 1 || r < 1 || c >= N - 1 || r >= N - 1) return 1; const e = camada.elev, s = M.pixel_m / 2; const dx = (e[i + 1] - e[i - 1]) * 2 / (2 * s), dy = (e[i - N] - e[i + N]) * 2 / (2 * s); const nz = 1 / Math.hypot(dx, dy, 1); return Math.max(.35, Math.min(1.1, (-dx * -.5 + -dy * .5 + 1 * .7) * nz + .25)); }
+async function mapasRelatorio(r) {
+  const Q = quadroRel(r.polis, 640, 440), out = [], polis = r.polis;
+  const fazer = async (titulo, desenha, leg, fonte, extra) => { const [cv, c] = novoCanvas(Q); await desenha(c); molduraRel(c, Q, polis, extra); out.push(figRel(cv, titulo, leg, fonte)); };
+  await fazer('Imagem de satélite', c => satRel(c, Q), '', 'Esri World Imagery (data da imagem varia por local)');
+  const dentroBloco = !r.fora && M.b3857;
+  if (dentroBloco) {
+    const ev = []; for (const i of r.idx) ev.push(camada.elev[i] * 2); const lo = Math.min(...ev) - 10, hi = Math.max(...ev) + 10;
+    await fazer('Elevação e relevo sombreado', c => rasterRel(c, Q, i => { const t = (camada.elev[i] * 2 - lo) / (hi - lo), s = sombra(i); return rampa(t, RAMPA_ELEV).map(v => Math.min(255, v * s)); }), legBarra(RAMPA_ELEV, Math.round(lo + 10) + ' m', Math.round(hi - 10) + ' m'), 'Copernicus DEM GLO-30');
+    await fazer('Declividade (classes de relevo)', c => rasterRel(c, Q, i => DECL_CL.find(([lim]) => Math.tan(rad(camada.declive[i])) * 100 < lim)[2]), legItens(DECL_CL.map(([, n, cor]) => [cor, n])), 'Copernicus DEM GLO-30; classes de relevo da Embrapa (% de declive)');
+    await fazer('Uso e cobertura do solo 2021', c => rasterRel(c, Q, i => WC[camada.wc[i]] || null), legItens([[WC[10], 'árvore'], [WC[20], 'arbusto'], [WC[30], 'pasto/campo'], [WC[40], 'lavoura'], [WC[50], 'construído'], [WC[60], 'solo nu'], [WC[80], 'água'], [WC[90], 'área úmida']]), 'ESA WorldCover 10 m 2021');
+    await garantirClasses();
+    await fazer('Estágio estimado (classes)', c => satRel(c, Q).then(() => rasterRel(c, Q, i => CLS[i] ? [...CLASSES[CLS[i]].cor, 215] : null)), legItens(Object.values(CLASSES).map(x => [x.cor, x.n])), 'Sentinel-2 (seco 2024–2025 e série desde 2017), altura do dossel GLAD 2019');
+    const hid = r.bases && r.bases.camadas.hidro ? r.bases.camadas.hidro.feats : [];
+    await fazer('APP modelada e drenagem', c => satRel(c, Q).then(() => rasterRel(c, Q, i => camada.rios[i] ? [120, 200, 255, 255] : camada.app[i] ? [31, 111, 208, 160] : null)), legItens([[[120, 200, 255], 'córrego modelado'], [[31, 111, 208], 'APP modelada (30 m do córrego, 50 m da nascente, declive > 45°)']].concat(hid.length ? [['#00e5ff', 'rio oficial (IBGE)']] : [])), 'Copernicus DEM; IBGE BC100', c => vetorRel(c, Q, hid, () => ({ stroke: '#00e5ff', w: 2 })));
+    const iS = ND.per.indexOf('2025-seca');
+    await fazer('Verde no período seco 2025 (NDVI)', c => rasterRel(c, Q, i => { const v = ND.buf[iS * NN + i]; return v === 255 ? null : rampa(v / 200 / .9, RAMPA_NDVI); }), legBarra(RAMPA_NDVI, '0 (solo)', '0,9 (mata)'), 'Sentinel-2 L2A, mediana set/2025–fev/2026');
+    if (temExtras()) { await carregarAltura(); await fazer('Altura do dossel 2019', c => rasterRel(c, Q, i => { const h = ALT[i]; return h === 255 ? null : h ? rampa(h / 25, RAMPA_ALT) : [245, 245, 235]; }), legBarra(RAMPA_ALT, '1 m', '25 m ou mais') + legItens([[[245, 245, 235], 'sem dossel (< 3 m)']]), 'GLAD/UMD, Potapov et al. (2021)'); }
+    await fazer('Mata perdida 2001–2024', c => satRel(c, Q).then(() => rasterRel(c, Q, i => { const y = camada.perda[i]; if (!y) return null; const t = (y - 1) / 23; return [255, Math.round(230 - 200 * t), 0, 235]; })), legBarra([[255, 230, 0], [255, 30, 0]], '2001', '2024'), 'Hansen/UMD Global Forest Change v1.12');
+  }
+  if (MUN) {
+    const wmsImg = (url, camada) => new Promise(ok => { const [a, b] = [L.CRS.EPSG3857.unproject(L.point(Q.x0, Q.y0)), L.CRS.EPSG3857.unproject(L.point(Q.x1, Q.y1))];
+      const q = new URLSearchParams({ service: 'WMS', version: '1.1.1', request: 'GetMap', layers: camada, styles: '', srs: 'EPSG:3857', bbox: [Q.x0, Q.y0, Q.x1, Q.y1].join(','), width: Q.W, height: Q.H, format: 'image/png', transparent: 'true' });
+      const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => ok(im); im.onerror = () => ok(null); setTimeout(() => ok(null), 15000); im.src = url + '?' + q; });
+    const [iP, iA] = await Promise.all([wmsImg(WMS_INPE, 'prodes-mata-atlantica-nb:yearly_deforestation'), wmsImg(WMS_ALERTA, 'mapbiomas-alertas:dashboard-alerts')]);
+    if (iP || iA) await fazer('Desmatamento: PRODES e MapBiomas Alerta', async c => { await satRel(c, Q); if (iP) c.drawImage(iP, 0, 0); if (iA) { c.globalAlpha = .95; c.drawImage(iA, 0, 0); c.globalAlpha = 1; } },
+      `<img class="leg-img" src="${WMS_INPE}?service=WMS&request=GetLegendGraphic&format=image/png&layer=prodes-mata-atlantica-nb:yearly_deforestation" alt="">` + legItens([['#f30707', 'MapBiomas Alerta (contorno do alerta, quando houver)']]), 'INPE, PRODES Mata Atlântica (TerraBrasilis); MapBiomas Alerta. Consultados na hora de gerar.');
+  }
+  const vet = r.bases ? r.bases.camadas : {};
+  for (const [k, titulo] of [['solos', 'Solos'], ['geologia', 'Geologia'], ['geomorf', 'Geomorfologia'], ['vegetacao', 'Vegetação original']]) {
+    const cm = vet[k]; if (!cm || !cm.feats.length) continue;
+    const rot = [...new Set(cm.feats.map(f => cm.rotulo(f.properties)).filter(Boolean))].slice(0, 10);
+    await fazer(titulo, c => vetorRel(c, Q, cm.feats, p => ({ fill: corClasse(cm.rotulo(p)), stroke: '#ffffff', w: 1 })), `<div class="leg">${rot.map(t => `<span><i style="background:${corClasse(t)}"></i>${esc(t)}</span>`).join('')}</div>`, cm.titulo.replace(/\)$/, ', em escala regional)'));
+  }
+  return `<h2>Mapas da área</h2><div class="mapas-rel">${out.join('')}</div>`;
 }
 
 // ---------- exportar (GeoJSON) ----------

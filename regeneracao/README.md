@@ -58,6 +58,8 @@ Para gerar outro município: `scripts/05a` (grade e cenas, a partir de `municipi
 - **Classes dentro da área**: água, construído, solo exposto, lavoura (verde que cai e volta), pasto, regeneração inicial, intermediária e mata, em hectares e em hectares dentro da APP modelada. Regra: NDVI do seco 2024–2025 em relação à mata de referência do bloco, série do seco desde 2017 e altura do dossel.
 - **Estágio e índices**: pergunta o estágio (ou estima) e mostra os índices indicados para ele, área contra mata vizinha por ano: solo exposto → BSI, SAVI, NDVI; pasto → SAVI, NDMI, NDVI; inicial → SAVI, NDRE, NDVI; intermediária e avançada → EVI, NDRE, NDMI.
 - **Correlação**: r de Pearson entre a altura do dossel (2019) e cada índice do seco de 2019, nos pixels com vegetação do bloco.
+- **Desmatamento e alertas**: MapBiomas Alerta (WMS público), PRODES Mata Atlântica por ano e acumulado até 2000 (INPE/TerraBrasilis, WMS) e Hansen. DETER não cobre a Mata Atlântica.
+- **Mapas no relatório**: o PDF monta sozinho os mapas da área (satélite, elevação com relevo sombreado, declividade em classes da Embrapa, uso do solo, estágio, APP e drenagem, NDVI, altura do dossel, Hansen, PRODES + Alerta, solos, geologia, geomorfologia, vegetação original), com escala e norte.
 - **Projeto**: questionário curto (objetivo, gado, fogo, capim, trator, recurso), método sugerido por classe (editável) e desenho esquemático no polígono: linhas de plantio em nível, mudas de enriquecimento, núcleos, cerca e aceiro, com hectares e número de mudas. Entra no PDF e no GeoJSON.
 
 ## Bases oficiais no diagnóstico (`bases.js`)

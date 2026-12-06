@@ -109,7 +109,7 @@ a{color:inherit}
 .pm-it small{display:block;color:var(--muted);font-size:11.5px;margin-left:24px;line-height:1.3}.pm-it small.erro{color:var(--bad)}
 .pm-it.off{color:var(--muted);display:block;min-height:30px;padding-top:5px}
 .pm-leg{margin:2px 0 6px 24px}.pm-leg .leg{font-size:11.5px;gap:4px 10px}.pm-leg .fonte{margin:3px 0 0}
-.leg-barra{height:9px;border-radius:5px}.leg-ext{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.leg-barra{height:9px;border-radius:5px}.leg-img{width:105px;height:auto;display:block;margin:2px 0}.leg-ext{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
 @media (max-width:899px){.pm{max-height:calc(100vh - var(--ficha-h,0px) - 80px);width:min(300px,calc(100vw - 80px))}}
 .leaflet-pm-toolbar .button-container .leaflet-buttons-control-button{width:34px;height:34px}
 /* resultados novos */
@@ -129,7 +129,12 @@ dialog h1{font-size:19px}
 @media print{
   @page{size:A4;margin:14mm}
   body{overflow:visible;background:#fff}
-  #mapa,.topo,.ficha{display:none!important}
+  #mapa,.topo,.ficha,.pm,dialog{display:none!important}
+  .mapas-rel{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .mapa-rel{margin:0;break-inside:avoid}.mapa-rel img{width:100%;display:block;border:1px solid #ccc}.mapa-rel img.leg-img{width:auto;height:90px;border:0}
+  .mapa-rel figcaption{font-size:8.5pt;line-height:1.3}.mapa-rel figcaption b{display:block;font-size:10pt;margin:3px 0}
+  .mapa-rel .leg{font-size:8pt;gap:2px 8px;color:#333}.mapa-rel .leg-barra{height:7px}
+  #relatorio h2{break-after:avoid}
   #relatorio{display:block;color:#000;font:11pt/1.4 var(--f-b);-webkit-print-color-adjust:exact;print-color-adjust:exact}
   #relatorio h1{font-size:18pt}
   #relatorio .graf{height:150px}

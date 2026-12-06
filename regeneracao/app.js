@@ -443,11 +443,13 @@ function basesProps(r) {
   return o;
 }
 $('b-pdf').onclick = async () => {
-  const r = atual;
+  const r = atual, bt = $('b-pdf'), txt = bt.textContent; bt.disabled = true; bt.textContent = 'Preparando os mapas…';
+  let mapasH = ''; try { mapasH = await mapasRelatorio(r); } catch (e) { mapasH = '<p class="fonte">Não consegui montar os mapas agora: ' + esc(e.message) + '</p>'; }
+  bt.disabled = false; bt.textContent = txt;
   const basesH = $('bases').innerHTML, fonteB = 'Bases oficiais consultadas na hora: IBGE (BDIA, BC250/BC100, biomas, TIs e quilombolas), Serviço Geológico do Brasil (geologia, geodiversidade, hidrogeologia, suscetibilidade) e SICAR (imóveis). Escalas regionais (1:250 mil a 1:5 milhões): servem para orientar, não substituem levantamento de campo.';
   if (r.fora) {
     $('relatorio').innerHTML = `<h1>Diagnóstico da área: meio físico e situação legal</h1>
-      <p><b>${esc(r.nome)}</b> · ${fmtHa(r.areaHa)} · gerado em ${new Date().toLocaleDateString('pt-BR')}</p>${basesH}
+      <p><b>${esc(r.nome)}</b> · ${fmtHa(r.areaHa)} · gerado em ${new Date().toLocaleDateString('pt-BR')}</p>${basesH}${mapasH}
       <p class="fonte">${fonteB} Prévia da GEO HORUS · Paulo Santos Neto, geógrafo · geohorus.com</p>`;
     setTimeout(() => print(), 100); return;
   }
@@ -464,6 +466,7 @@ $('b-pdf').onclick = async () => {
     <h2>Alertas</h2><ul>${(r.alertas || []).map(a => `<li>${esc(a)}</li>`).join('')}</ul>
     <h2>Leitura no padrão do MapBiomas (adaptada)</h2>${$('mb').innerHTML}
     ${$('classes').innerHTML}${$('indices').innerHTML.replace(/<a href="#" id="est-mudar">mudar<\/a>/, '')}
+    ${mapasH}
     ${r.projeto && r.projeto.resumo ? `<h2>Projeto de restauração (esquemático)</h2>${$('proj-res').innerHTML.replace(/<h2>Projeto desenhado<\/h2>/, '')}` : ''}
     <p class="fonte">Triagem por satélite para orientar a vistoria; não substitui laudo. Critérios: Embrapa, Documentos 373 (2021). Bases: Sentinel-2 e Sentinel-1 (Copernicus/ESA), Hansen/UMD GFC v1.12, ESA WorldCover 2021, Copernicus DEM, MODIS MCD64A1. ${fonteB} Prévia da GEO HORUS · Paulo Santos Neto, geógrafo · geohorus.com</p>`;
   setTimeout(() => print(), 100);
