@@ -139,6 +139,14 @@ dialog h1{font-size:19px}
 .est button{text-align:left;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:9px 12px;font:inherit;cursor:pointer}
 .est button:hover{border-color:var(--ink)}.est button b{display:block;font-weight:600}.est button small{color:var(--muted);font-size:12.5px}
 .est button.auto{background:#eef6c8;border-color:#c3d900}
+#dlg-prad{max-width:min(720px,calc(100vw - 24px));max-height:calc(100vh - 24px)}
+.prf fieldset{border:1px solid var(--line);border-radius:10px;margin:0 0 10px;padding:6px 10px 10px;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+.prf legend{font:800 12px var(--f-h);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding:0 4px}
+.prf label{display:flex;flex-direction:column;font-size:12.5px;color:var(--muted);gap:2px}
+.prf input,.prf select,.prf textarea{font:15px var(--f-b);padding:5px 8px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--paper)}
+.prf .l2{grid-column:1/-1}.prf label.chk{flex-direction:row;align-items:center;gap:6px;color:var(--ink);font-size:14px}
+.prf .chks{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:12.5px;color:var(--muted)}.prf .chks>span{width:100%}
+@media (max-width:560px){.prf fieldset{grid-template-columns:1fr}}
 #relatorio{display:none}
 @media print{
   @page{size:A4;margin:14mm}
@@ -154,6 +162,39 @@ dialog h1{font-size:19px}
   #relatorio h1{font-size:18pt}
   #relatorio .graf{height:150px}
   #relatorio table{font-size:10pt}
+  /* PRAD: corpo em retrato, pranchas em paisagem */
+  @page prancha{size:A4 landscape;margin:8mm}
+  #relatorio.prad{font:10.5pt/1.45 var(--f-b)}
+  .prad .capa{height:265mm;display:flex;flex-direction:column;justify-content:center;text-align:center;border:3px solid #0B3439;padding:20mm;break-after:page}
+  .prad .capa-topo{font:800 13pt var(--f-h);letter-spacing:.08em;color:#0B3439;margin-bottom:40mm}
+  .prad .capa h1{font:800 34pt var(--f-h);color:#0B3439;margin:0}.prad .capa-sub{font-size:13pt;margin:4mm 0 30mm}
+  .prad .capa-im{font:800 16pt var(--f-h)}.prad .capa-proc{margin-top:10mm}.prad .capa-nota{margin-top:30mm;font-size:9.5pt;color:#444}.prad .capa-data{font-weight:600}
+  .prad h2{font:800 13pt var(--f-h);color:#0B3439;border-bottom:2px solid #0B3439;padding-bottom:2px;margin:16pt 0 6pt}
+  .prad h3{font:600 11pt var(--f-b);margin:10pt 0 4pt}
+  .prad table{width:100%;border-collapse:collapse;margin:4pt 0 8pt;font-size:9pt;break-inside:auto}
+  .prad th,.prad td{border:1px solid #9aa;padding:3px 5px;vertical-align:top;text-align:left}.prad th{background:#E3EEEC}
+  .prad tr{break-inside:avoid}.prad td.n{text-align:right;white-space:nowrap}.prad .c{text-align:center}
+  .prad tr.grupo td{background:#f1f5f4;font-weight:600}
+  .prad .pr-ficha td:first-child{width:38%;background:#f6f9f8}
+  .prad .cap{font-weight:600;font-size:9.5pt;margin:10pt 0 2pt;break-after:avoid}
+  .prad .branco{color:#999}
+  .prad .nota-ed{font-size:9pt;background:#fff8d6;border-left:3px solid #d4a800;padding:4px 8px}
+  .prad .fonte{font-size:8.5pt;color:#444}
+  .prad .vert{font-size:8pt}.prad .cron{font-size:8pt}.prad .cron td.c{width:5%}.prad .esp{font-size:8.5pt}.prad .fin{font-size:8pt}
+  .prad .fig{margin:6pt 0;break-inside:avoid}.prad .climo{width:100%;max-width:150mm;display:block;margin:auto}.prad figcaption{font-size:8.5pt;color:#333}
+  .prad .assin{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8mm;margin:18mm 0 6mm;font-size:9pt;text-align:center}.prad .assin span{display:block;border-top:1px solid #000;margin-bottom:2mm}
+  .prad .anexo{break-before:page}
+  .prad .pr-indice{page:prancha;break-before:page}
+  .prad .prancha{page:prancha;break-before:page;break-inside:avoid;border:1.5px solid #000;display:flex;flex-direction:column;height:190mm;overflow:hidden}
+  .prad .prancha img{width:100%;height:auto;display:block;max-height:146mm;object-fit:contain}
+  .prad .pr-rodape{display:grid;grid-template-columns:1.25fr 1fr 1.15fr;border-top:1.5px solid #000;flex:1;font-size:7.5pt;line-height:1.3}
+  .prad .pr-rodape>div{padding:4px 6px;border-left:1px solid #000;overflow:hidden}.prad .pr-rodape>div:first-child{border-left:0}
+  .prad .pr-rodape b{display:block;font-size:8pt;text-transform:uppercase;margin-bottom:2px}
+  .prad .pr-rodape p{margin:1px 0}.prad .pr-rodape .leg{display:flex;flex-wrap:wrap;gap:1px 8px;font-size:7.5pt}.prad .pr-rodape .leg i{display:inline-block;width:9px;height:9px;margin-right:3px;vertical-align:-1px;border:1px solid #555}
+  .prad .pr-rodape .leg-barra{height:7px}.prad .pr-rodape .leg-ext{display:flex;justify-content:space-between;font-size:7pt}
+  .prad .pr-carimbo{padding:0!important}.prad .pr-logo{background:#0B3439;color:#fff;font:800 10pt var(--f-h);letter-spacing:.08em;padding:2px 6px}
+  .prad .pr-tit{font:800 8.5pt var(--f-h);padding:2px 6px;border-bottom:1px solid #000}
+  .prad .pr-carimbo table{margin:0;font-size:7pt}.prad .pr-carimbo td{border:0;border-bottom:1px solid #ccc;padding:1px 6px}.prad .pr-carimbo td:first-child{width:32%;color:#444}
 }
 @media (prefers-reduced-motion:reduce){.barra i{transition:none}}
 </style>
@@ -271,6 +312,9 @@ dialog h1{font-size:19px}
         <button class="forte" id="b-pdf">Gerar PDF</button>
         <button id="b-geo">Baixar GeoJSON com os resultados</button>
       </div>
+      <h2>PRAD completo</h2>
+      <p class="sub">Projeto de Recuperação de Área Degradada no modelo do Termo de Referência do Ibama (IN nº 14/2024, Anexo II), montado com tudo o que a plataforma mediu nesta área e o que você preencher: memorial descritivo, cenário ambiental, unidades de projeto, espécies, metas e indicadores, cronogramas e de 6 a 12 mapas em prancha A4.</p>
+      <div class="botoes"><button class="forte" id="b-prad">Gerar PRAD completo (IN Ibama 14/2024)</button></div>
     </div>
 
     <div class="botoes"><button id="b-outra">Escolher outra área</button></div>
@@ -343,6 +387,49 @@ dialog h1{font-size:19px}
   <div class="botoes"><button id="fx-canc">Cancelar</button><button class="forte" id="fx-ok">Usar esta área</button></div>
 </dialog>
 
+<dialog id="dlg-prad" aria-labelledby="pr-h">
+  <h1 id="pr-h">PRAD completo</h1>
+  <p class="sub">Área do PRAD: <b id="pr-area">–</b>. O que ficar em branco sai no PDF com linha para preencher à mão. Nada é enviado: os dados ficam só neste navegador.</p>
+  <form class="prf" method="dialog">
+    <fieldset><legend>Administrado e imóvel</legend>
+      <label>Nome ou razão social<input id="pr-adm" autocomplete="off"></label>
+      <label>CPF ou CNPJ<input id="pr-adm_doc" autocomplete="off"></label>
+      <label class="l2">Endereço<input id="pr-adm_end" autocomplete="off"></label>
+      <label>Imóvel<input id="pr-imovel" autocomplete="off"></label>
+      <label>Município/UF<input id="pr-municipio" autocomplete="off"></label>
+      <label>Área do imóvel (ha)<input id="pr-imovel_ha" inputmode="decimal" autocomplete="off"></label>
+      <label>Porte do imóvel<select id="pr-porte"><option value="pequeno">pequeno (até 4 módulos fiscais)</option><option value="medio">médio ou grande</option></select></label>
+      <label class="l2 chk"><input type="checkbox" id="pr-ate1mf"> área a recuperar de até 1 módulo fiscal</label>
+      <label>CAR<input id="pr-car" autocomplete="off"></label>
+      <label>Matrícula, CCIR ou ITR<input id="pr-matricula" autocomplete="off"></label>
+      <label>Processo SEI-Ibama<input id="pr-processo" autocomplete="off"></label>
+      <label>Auto de infração<input id="pr-auto" autocomplete="off"></label>
+      <label>Termo de embargo<input id="pr-embargo" autocomplete="off"></label>
+    </fieldset>
+    <fieldset><legend>Responsáveis técnicos</legend>
+      <label>Elaboração<input id="pr-rt1" autocomplete="off"></label>
+      <label>Formação<input id="pr-rt1_form" autocomplete="off"></label>
+      <label>Registro no conselho<input id="pr-rt1_reg" autocomplete="off"></label>
+      <label>CTF/Ibama<input id="pr-rt1_ctf" autocomplete="off"></label>
+      <label>ART<input id="pr-rt1_art" autocomplete="off"></label>
+      <label>Execução<input id="pr-rt2" autocomplete="off"></label>
+      <label>Formação<input id="pr-rt2_form" autocomplete="off"></label>
+      <label>Registro no conselho<input id="pr-rt2_reg" autocomplete="off"></label>
+    </fieldset>
+    <fieldset><legend>Degradação e projeto</legend>
+      <label>Causa da degradação<select id="pr-causa"><option value="supressao">supressão de vegetação nativa</option><option value="pecuaria">pecuária</option><option value="agricultura">cultivo agrícola</option><option value="fogo">incêndio ou queimada</option><option value="mineracao">extração mineral</option><option value="obra">obra ou terraplenagem</option><option value="outro">outra</option></select></label>
+      <label>Uso futuro<select id="pr-uso"><option value="conservacao">conservação</option><option value="app">APP</option><option value="rl">Reserva Legal</option><option value="saf">sistema agroflorestal</option></select></label>
+      <label class="l2">Descrição da degradação (opcional)<textarea id="pr-descricao" rows="2"></textarea></label>
+      <div class="l2 chks"><span>Ameaças à recuperação</span>
+        <label class="chk"><input type="checkbox" id="pr-amea_gado"> gado</label><label class="chk"><input type="checkbox" id="pr-amea_fogo"> fogo</label><label class="chk"><input type="checkbox" id="pr-amea_capim"> capim invasor</label><label class="chk"><input type="checkbox" id="pr-amea_formiga"> formigas</label><label class="chk"><input type="checkbox" id="pr-amea_maq"> máquinas</label><label class="chk"><input type="checkbox" id="pr-amea_erosao"> erosão</label></div>
+      <label>Início do plantio<input id="pr-inicio" type="month"></label>
+      <label>Duração<select id="pr-anos"><option value="3">3 anos</option><option value="4">4 anos</option></select></label>
+    </fieldset>
+  </form>
+  <p class="fonte" id="pr-msg" role="status"></p>
+  <div class="botoes"><button id="pr-canc">Cancelar</button><button id="pr-kml">Arquivos vetoriais (KML)</button><button class="forte" id="pr-gerar">Gerar PRAD (PDF)</button></div>
+</dialog>
+
 <div id="relatorio"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -351,5 +438,6 @@ dialog h1{font-size:19px}
 <script src="bases.js"></script>
 <script src="ferramentas.js"></script>
 <script src="app.js"></script>
+<script src="prad.js"></script>
 </body>
 </html>
