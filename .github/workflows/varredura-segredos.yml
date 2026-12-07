@@ -1,0 +1,26 @@
+# Varredura de segredos (senhas, chaves de API, tokens) em todo o histórico do repositório.
+# Regra do Paulo (07/12/2026): não desligar. Usa o gitleaks, gratuito para contas pessoais.
+name: Varredura de segredos
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 10 * * 1" # toda segunda, 7h de Brasília
+
+permissions:
+  contents: read
+
+jobs:
+  gitleaks:
+    name: gitleaks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # histórico inteiro: um segredo apagado depois continua no histórico
+      - uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: false
