@@ -1,0 +1,50 @@
+{
+ "_como_editar": "Dicas escritas pela GEO HORUS (texto próprio, curto). 'revisado': false aparece com o selo RASCUNHO até o Paulo conferir. Link só para fonte oficial.",
+ "dicas": [
+  {
+   "id": "car-consulta",
+   "titulo": "Antes de comprar ou arrendar terra, olhe o CAR",
+   "texto": "O demonstrativo do Cadastro Ambiental Rural é público. Com o número do recibo você vê a situação do cadastro, a área de Reserva Legal e se há pendências. Peça o número ao vendedor antes de fechar negócio.",
+   "tema": "car",
+   "link": "https://www.car.gov.br/#/consultar",
+   "link_txt": "Consultar demonstrativo no SICAR",
+   "revisado": false
+  },
+  {
+   "id": "reserva-legal",
+   "titulo": "Reserva Legal na Mata Atlântica e na Caatinga: 20%",
+   "texto": "Fora da Amazônia Legal, o Código Florestal pede que 20% do imóvel rural fique como Reserva Legal (art. 12 da Lei 12.651/2012). APP de rio e nascente é outra coisa e tem regra própria.",
+   "tema": "car",
+   "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm",
+   "link_txt": "Lei 12.651/2012 (Código Florestal)",
+   "revisado": false
+  },
+  {
+   "id": "sigef",
+   "titulo": "Vai dividir ou vender terra? Veja se já tem georreferenciamento",
+   "texto": "Para desmembrar, dividir ou transferir imóvel rural, o cartório pede o georreferenciamento certificado pelo Incra no SIGEF (Lei 10.267/2001). Dá para conferir no próprio SIGEF se o imóvel já tem parcela certificada.",
+   "tema": "terra",
+   "link": "https://sigef.incra.gov.br/consultar/parcelas/",
+   "link_txt": "Consultar parcelas no SIGEF",
+   "revisado": false
+  },
+  {
+   "id": "alerta",
+   "titulo": "Veja de graça se houve desmatamento na sua área",
+   "texto": "O MapBiomas Alerta mostra alertas de desmatamento conferidos com imagem de satélite de antes e depois. Dá para buscar por município ou pelo número do CAR. Banco e comprador usam essa consulta.",
+   "tema": "desmatamento",
+   "link": "https://plataforma.alerta.mapbiomas.org/",
+   "link_txt": "MapBiomas Alerta",
+   "revisado": false
+  },
+  {
+   "id": "sentinel",
+   "titulo": "Imagem de satélite nova da sua área, de graça",
+   "texto": "O satélite europeu Sentinel-2 passa a cada 5 dias, com pixel de 10 metros. No Copernicus Browser você escolhe a data, tira as nuvens e compara antes e depois de um plantio ou de uma queimada.",
+   "tema": "geo",
+   "link": "https://browser.dataspace.copernicus.eu/",
+   "link_txt": "Copernicus Browser",
+   "revisado": false
+  }
+ ]
+}

@@ -1,0 +1,542 @@
+{
+ "atualizado": "2026-12-07T23:19Z",
+ "_aviso": "Gerado pelo robô radar/scripts/atualizar_radar.py. Não editar à mão: para tirar um item, use 'ocultar' em fontes.json.",
+ "temas": {
+  "restauracao": "Restauração",
+  "car": "CAR e Código Florestal",
+  "terra": "Terra e licenças",
+  "geo": "Satélite e mapas",
+  "editais": "Editais e chamadas",
+  "desmatamento": "Desmatamento e fogo"
+ },
+ "noticias": [
+  {
+   "titulo": "Monitorar a restauração fortalece organizações na Amazônia",
+   "link": "https://www.wribrasil.org.br/atividades/monitorar-restauracao-fortalece-organizacoes-na-amazonia",
+   "data": "2026-12-07",
+   "fonte": "wri",
+   "fonte_nome": "WRI Brasil",
+   "temas": [
+    "restauracao"
+   ],
+   "regiao": false,
+   "chamada": false
+  },
+  {
+   "titulo": "Proposta de orçamento do MMA é de R$ 4,9 bilhões",
+   "link": "https://oeco.org.br/salada-verde/proposta-de-orcamento-do-mma-e-de-r-49-bilhoes/",
+   "data": "2026-12-04",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false
+  },
+  {
+   "titulo": "Programa País para o Fundo de Adaptação: um roteiro para o Brasil ampliar o financiamento da resiliência climática",
+   "link": "https://www.wribrasil.org.br/noticias/programa-pais-para-o-fundo-de-adaptacao-um-roteiro-para-o-brasil-ampliar-o-financiamento-0",
+   "data": "2026-12-04",
+   "fonte": "wri",
+   "fonte_nome": "WRI Brasil",
+   "temas": [
+    "geo",
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": false
+  },
+  {
+   "titulo": "IIS lança programa para levar a restauração ecológica à larga escala no Brasil",
+   "link": "https://oeco.org.br/reportagens/iis-lanca-programa-para-levar-a-restauracao-ecologica-a-larga-escala-no-brasil/",
+   "data": "2026-12-04",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "restauracao"
+   ],
+   "regiao": false,
+   "chamada": false
+  },
+  {
+   "titulo": "Garantir os direitos territoriais dos povos afrodescendentes pode proteger as florestas da América Latina",
+   "link": "https://www.wribrasil.org.br/noticias/garantir-os-direitos-territoriais-dos-povos-afrodescendentes-pode-proteger-florestas-da",
+   "data": "2026-12-04",
+   "fonte": "wri",
+   "fonte_nome": "WRI Brasil",
+   "temas": [
+    "terra",
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false
+  },
+  {
+   "titulo": "Com 35% da flora sob ameaça de extinção, Cerrado precisa de novas estratégias de conservação",
+   "link": "https://oeco.org.br/reportagens/com-35-da-flora-sob-ameaca-de-extincao-cerrado-precisa-de-novas-estrategias-de-conservacao/",
+   "data": "2026-12-04",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false
+  },
+  {
+   "titulo": "Coleção 4 do MapBiomas Solo traz dados atualizados sobre os solos brasileiros",
+   "link": "https://brasil.mapbiomas.org/colecao-4-do-mapbiomas-solo-traz-dados-atualizados-sobre-os-solos-brasileiros/",
+   "data": "2026-12-04",
+   "fonte": "mapbiomas",
+   "fonte_nome": "MapBiomas",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false
+  },
+  {
+   "titulo": "Brigadistas do ICMBio viajam do Rio de Janeiro ao Pará para reforçar combate ao fogo",
+   "link": "https://oeco.org.br/salada-verde/brigadistas-do-icmbio-viajam-do-rio-de-janeiro-ao-para-para-reforcar-combate-ao-fogo/",
+   "data": "2026-12-04",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false
+  },
+  {
+   "titulo": "Garimpo ocupa quase o dobro da área de mineração industrial no país",
+   "link": "https://brasil.mapbiomas.org/garimpo-ocupa-quase-o-dobro-da-area-de-mineracao-industrial-no-pais/",
+   "data": "2026-12-02",
+   "fonte": "mapbiomas",
+   "fonte_nome": "MapBiomas",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false
+  },
+  {
+   "titulo": "Planejamento Estratégico 2026-2029: Pacto se reúne para construir os próximos passos do movimento",
+   "link": "https://pactomataatlantica.org.br/planejamento-estrategico-2026-2029-pacto-se-reune-para-construir-os-proximos-passos-do-movimento/",
+   "data": "2026-11-25",
+   "fonte": "pacto",
+   "fonte_nome": "Pacto pela Restauração da Mata Atlântica",
+   "temas": [
+    "restauracao"
+   ],
+   "regiao": false,
+   "chamada": false
+  },
+  {
+   "titulo": "Pacto realiza capacitação de Regeneração Natural Assistida na região Nordeste",
+   "link": "https://pactomataatlantica.org.br/pacto-realiza-capacitacao-de-regeneracao-natural-assistida-na-regiao-nordeste/",
+   "data": "2026-11-25",
+   "fonte": "pacto",
+   "fonte_nome": "Pacto pela Restauração da Mata Atlântica",
+   "temas": [
+    "restauracao"
+   ],
+   "regiao": true,
+   "chamada": false
+  },
+  {
+   "titulo": "O que ficou da COP31 e o que segue para a COP32",
+   "link": "https://www.wribrasil.org.br/noticias/o-que-ficou-da-cop31-e-o-que-segue-para-cop32",
+   "data": "2026-11-24",
+   "fonte": "wri",
+   "fonte_nome": "WRI Brasil",
+   "temas": [
+    "restauracao",
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false
+  },
+  {
+   "titulo": "Florestas que geram valor: painel debate CRA, certificação e serviços ecossistêmicos no III Seminário de Incentivos Econômicos para a Conservação da Natureza",
+   "link": "https://observatorioflorestal.org.br/florestas-que-geram-valor-painel-debate-cra-certificacao-e-servicos-ecossistemicos-no-iii-seminario-de-incentivos-economicos-para-a-conservacao-da-natureza/",
+   "data": "2026-11-19",
+   "fonte": "ocf",
+   "fonte_nome": "Observatório do Código Florestal",
+   "temas": [
+    "restauracao",
+    "car"
+   ],
+   "regiao": false,
+   "chamada": false
+  },
+  {
+   "titulo": "De cada 10 hectares de vegetação nativa substituídos por usinas solares e eólicas no Brasil, oito estão na Caatinga",
+   "link": "https://brasil.mapbiomas.org/de-cada-10-hectares-de-vegetacao-nativa-substituidos-por-usinas-solares-e-eolicas-no-brasil-oito-estao-na-caatinga/",
+   "data": "2026-11-18",
+   "fonte": "mapbiomas",
+   "fonte_nome": "MapBiomas",
+   "temas": [],
+   "regiao": true,
+   "chamada": false
+  },
+  {
+   "titulo": "Edital Nº 06/2026 – PNAGEI Centelha 3 Alagoas – Fapeal/Secti-AL/Sebrae-AL",
+   "link": "https://www.fapeal.br/2026/11/edital-centelha-3-al/",
+   "data": "2026-11-12",
+   "fonte": "fapeal",
+   "fonte_nome": "FAPEAL",
+   "temas": [
+    "editais"
+   ],
+   "regiao": true,
+   "chamada": true
+  },
+  {
+   "titulo": "Área de pastagens de alto vigor cresce 47% no Brasil em 25 anos",
+   "link": "https://brasil.mapbiomas.org/area-de-pastagens-de-alto-vigor-cresce-47-no-brasil-em-25-anos/",
+   "data": "2026-11-11",
+   "fonte": "mapbiomas",
+   "fonte_nome": "MapBiomas",
+   "temas": [],
+   "regiao": false,
+   "chamada": false
+  },
+  {
+   "titulo": "Mobility Confap Italy 2026",
+   "link": "https://www.fapeal.br/2026/11/mobility-confap-italy-2026/",
+   "data": "2026-11-11",
+   "fonte": "fapeal",
+   "fonte_nome": "FAPEAL",
+   "temas": [
+    "editais"
+   ],
+   "regiao": true,
+   "chamada": false
+  },
+  {
+   "titulo": "Evento na USP apresenta novos dados do MapBiomas sobre urbanização, favelas e risco climático",
+   "link": "https://brasil.mapbiomas.org/evento-na-usp-apresenta-novos-dados-do-mapbiomas-sobre-urbanizacao-favelas-e-risco-climatico/",
+   "data": "2026-11-04",
+   "fonte": "mapbiomas",
+   "fonte_nome": "MapBiomas",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false
+  },
+  {
+   "titulo": "Cinco estados concentram quase metade dos fragmentos de vegetação nativa do Brasil",
+   "link": "https://brasil.mapbiomas.org/cinco-estados-concentram-quase-metade-dos-fragmentos-de-vegetacao-nativa-do-brasil/",
+   "data": "2026-10-29",
+   "fonte": "mapbiomas",
+   "fonte_nome": "MapBiomas",
+   "temas": [],
+   "regiao": false,
+   "chamada": false
+  },
+  {
+   "titulo": "[O Globo] Do discurso à realidade: Lula terá de alinhar ‘bondades’ às contas públicas e superar críticas na segurança",
+   "link": "https://observatorioflorestal.org.br/o-globo-do-discurso-a-realidade-lula-tera-de-alinhar-bondades-as-contas-publicas-e-superar-criticas-na-seguranca/",
+   "data": "2026-10-27",
+   "fonte": "ocf",
+   "fonte_nome": "Observatório do Código Florestal",
+   "temas": [
+    "car",
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false
+  },
+  {
+   "titulo": "Observatório do Código Florestal debate conservação do Cerrado em evento do MPMG",
+   "link": "https://observatorioflorestal.org.br/observatorio-do-codigo-florestal-debate-conservacao-do-cerrado-em-evento-do-mpmg/",
+   "data": "2026-10-27",
+   "fonte": "ocf",
+   "fonte_nome": "Observatório do Código Florestal",
+   "temas": [
+    "car"
+   ],
+   "regiao": false,
+   "chamada": false
+  },
+  {
+   "titulo": "Como se posicionam os partidos dos candidatos à Presidência em relação ao Código Florestal",
+   "link": "https://observatorioflorestal.org.br/como-se-posicionam-os-partidos-dos-candidatos-a-presidencia-em-relacao-ao-codigo-florestal/",
+   "data": "2026-10-16",
+   "fonte": "ocf",
+   "fonte_nome": "Observatório do Código Florestal",
+   "temas": [
+    "car"
+   ],
+   "regiao": false,
+   "chamada": false
+  },
+  {
+   "titulo": "Observatório do Código Florestal participa de evento do GEDA/UFMG e fala sobre desafios da implementação da lei",
+   "link": "https://observatorioflorestal.org.br/observatorio-do-codigo-florestal-participa-de-evento-do-geda-ufmg-e-fala-sobre-desafios-da-implementacao-da-lei/",
+   "data": "2026-10-15",
+   "fonte": "ocf",
+   "fonte_nome": "Observatório do Código Florestal",
+   "temas": [
+    "car"
+   ],
+   "regiao": false,
+   "chamada": false
+  },
+  {
+   "titulo": "Agropecuária cresce 561% no entorno de áreas protegidas da Amazônia nos últimos 41 anos",
+   "link": "https://brasil.mapbiomas.org/agropecuaria-cresce-561-no-entorno-de-areas-protegidas-nos-ultimos-41-anos/",
+   "data": "2026-10-14",
+   "fonte": "mapbiomas",
+   "fonte_nome": "MapBiomas",
+   "temas": [],
+   "regiao": false,
+   "chamada": false
+  }
+ ],
+ "videos": [
+  {
+   "titulo": "Uso de imagens na composição das estatísticas",
+   "link": "https://www.youtube.com/watch?v=YsKeXxkOsgE",
+   "data": "2026-12-04",
+   "fonte": "yt-ibge",
+   "fonte_nome": "IBGE",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "video_id": "YsKeXxkOsgE"
+  },
+  {
+   "titulo": "Mineração no Brasil: dos dados históricos aos alertas em tempo real",
+   "link": "https://www.youtube.com/watch?v=lo2v7lOj9gE",
+   "data": "2026-12-03",
+   "fonte": "yt-mapbiomas",
+   "fonte_nome": "MapBiomas Brasil",
+   "temas": [
+    "geo",
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "video_id": "lo2v7lOj9gE"
+  },
+  {
+   "titulo": "La huella del fuego en Paraguay: 41 años de historia",
+   "link": "https://www.youtube.com/watch?v=CG8WGSdu5KA",
+   "data": "2026-12-02",
+   "fonte": "yt-mapbiomas",
+   "fonte_nome": "MapBiomas Brasil",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "video_id": "CG8WGSdu5KA"
+  },
+  {
+   "titulo": "8ª edição Prêmio MapBiomas | Categoria povos e comunidades tradicionais",
+   "link": "https://www.youtube.com/watch?v=VjW_D60adOY",
+   "data": "2026-11-30",
+   "fonte": "yt-mapbiomas",
+   "fonte_nome": "MapBiomas Brasil",
+   "temas": [
+    "geo",
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
+   "video_id": "VjW_D60adOY"
+  },
+  {
+   "titulo": "Lançamento do Monitor da Água | Plataforma de monitoramento mensal da superfície de água no Brasil",
+   "link": "https://www.youtube.com/watch?v=DLutEB-jGIw",
+   "data": "2026-11-24",
+   "fonte": "yt-mapbiomas",
+   "fonte_nome": "MapBiomas Brasil",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "video_id": "DLutEB-jGIw"
+  },
+  {
+   "titulo": "8ª edição Prêmio MapBiomas | Categoria especial Desmatamento",
+   "link": "https://www.youtube.com/watch?v=Gf8DWJJW_R8",
+   "data": "2026-11-24",
+   "fonte": "yt-mapbiomas",
+   "fonte_nome": "MapBiomas Brasil",
+   "temas": [
+    "geo",
+    "editais",
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": true,
+   "video_id": "Gf8DWJJW_R8"
+  },
+  {
+   "titulo": "COP31 e a sociobioeconomia da Amazônia",
+   "link": "https://www.youtube.com/watch?v=PScd3TyxVdo",
+   "data": "2026-11-17",
+   "fonte": "yt-wri",
+   "fonte_nome": "WRI Brasil",
+   "temas": [
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "video_id": "PScd3TyxVdo"
+  },
+  {
+   "titulo": "COP31 Controlar desmatamento melhora a produtividade do agronegócio",
+   "link": "https://www.youtube.com/watch?v=JP_h0mkbIFQ",
+   "data": "2026-11-17",
+   "fonte": "yt-wri",
+   "fonte_nome": "WRI Brasil",
+   "temas": [
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "video_id": "JP_h0mkbIFQ"
+  },
+  {
+   "titulo": "8ª edição do Prêmio MapBiomas | Categoria Escola",
+   "link": "https://www.youtube.com/watch?v=oHcGB9IJNS8",
+   "data": "2026-11-13",
+   "fonte": "yt-mapbiomas",
+   "fonte_nome": "MapBiomas Brasil",
+   "temas": [
+    "geo",
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
+   "video_id": "oHcGB9IJNS8"
+  },
+  {
+   "titulo": "Tutorial | Plugin de MapBiomas Alerta en QGIS",
+   "link": "https://www.youtube.com/watch?v=opkHvhio6lQ",
+   "data": "2026-11-11",
+   "fonte": "yt-mapbiomas",
+   "fonte_nome": "MapBiomas Brasil",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "video_id": "opkHvhio6lQ"
+  },
+  {
+   "titulo": "Da pastagem para a agricultura: a história da conversão em áreas agrícolas",
+   "link": "https://www.youtube.com/watch?v=p0BnAx3fJ0Q",
+   "data": "2026-11-11",
+   "fonte": "yt-mapbiomas",
+   "fonte_nome": "MapBiomas Brasil",
+   "temas": [],
+   "regiao": false,
+   "chamada": false,
+   "video_id": "p0BnAx3fJ0Q"
+  },
+  {
+   "titulo": "Restauração em escala se faz com política pública e com gente: conheça o Restaura Biomas",
+   "link": "https://www.youtube.com/watch?v=hIqBPZvbkIo",
+   "data": "2026-11-10",
+   "fonte": "yt-wri",
+   "fonte_nome": "WRI Brasil",
+   "temas": [
+    "restauracao"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "video_id": "hIqBPZvbkIo"
+  },
+  {
+   "titulo": "Webinar Territórios da Restauração | Como se candidatar ao Edital Conaveg nº 002/2026",
+   "link": "https://www.youtube.com/watch?v=FB06AluirhY",
+   "data": "2026-10-16",
+   "fonte": "yt-wri",
+   "fonte_nome": "WRI Brasil",
+   "temas": [
+    "restauracao",
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
+   "video_id": "FB06AluirhY"
+  },
+  {
+   "titulo": "Capacitação em monitoramento ecológico da restauração | Raízes da Caatinga",
+   "link": "https://www.youtube.com/watch?v=5qvLFoeFTew",
+   "data": "2026-09-29",
+   "fonte": "yt-wri",
+   "fonte_nome": "WRI Brasil",
+   "temas": [
+    "restauracao"
+   ],
+   "regiao": true,
+   "chamada": false,
+   "video_id": "5qvLFoeFTew"
+  }
+ ],
+ "fontes_ok": [
+  {
+   "fonte": "mapbiomas",
+   "itens": 7
+  },
+  {
+   "fonte": "ibama",
+   "itens": 0
+  },
+  {
+   "fonte": "fapeal",
+   "itens": 2
+  },
+  {
+   "fonte": "funbio",
+   "itens": 0
+  },
+  {
+   "fonte": "ocf",
+   "itens": 5
+  },
+  {
+   "fonte": "pacto",
+   "itens": 2
+  },
+  {
+   "fonte": "wri",
+   "itens": 4
+  },
+  {
+   "fonte": "oeco",
+   "itens": 4
+  },
+  {
+   "fonte": "yt-mapbiomas",
+   "itens": 8
+  },
+  {
+   "fonte": "yt-qgisbrasil",
+   "itens": 0
+  },
+  {
+   "fonte": "yt-embrapa",
+   "itens": 0
+  },
+  {
+   "fonte": "yt-ibge",
+   "itens": 1
+  },
+  {
+   "fonte": "yt-wri",
+   "itens": 5
+  }
+ ],
+ "fontes_erro": []
+}

@@ -1,0 +1,41 @@
+# Radar GEO HORUS: lê as fontes oficiais todo dia e atualiza radar/novidades.json.
+# Só roda depois que este arquivo estiver na main (o GitHub só agenda workflows da branch principal).
+# Não usa nenhum segredo além do token automático do próprio GitHub, que só pode gravar neste repositório.
+name: Radar - atualizar novidades
+
+on:
+  schedule:
+    - cron: "17 9 * * *" # todo dia, 6h17 de Brasília (minuto quebrado para não cair no pico do GitHub)
+  workflow_dispatch:      # botão "Run workflow" para rodar na hora
+
+permissions:
+  contents: write # gravar só o radar/novidades.json
+
+concurrency:
+  group: radar-atualizar
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Ler as fontes (sem instalar nada)
+        run: python3 -I radar/scripts/atualizar_radar.py
+      - name: Gravar se mudou
+        run: |
+          git add radar/novidades.json
+          if git diff --cached --quiet; then
+            echo "Nada novo."
+            exit 0
+          fi
+          git config user.name "radar-geohorus[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # só este arquivo pode entrar no commit do robô
+          test "$(git diff --cached --name-only)" = "radar/novidades.json"
+          git commit -m "Radar: novidades de $(date -u +%Y-%m-%d)"
+          git push

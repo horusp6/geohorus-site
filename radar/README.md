@@ -1,0 +1,32 @@
+# Radar GEO HORUS
+
+Página pública (rota planejada: geohorus.com/radar/) com quatro abas: **Editais**, **Notícias**, **Videoaulas** e **Dicas**.
+
+| Arquivo | O que é | Quem mexe |
+|---|---|---|
+| `index.html` + `app.js` | a página (sem biblioteca externa) | código |
+| `../mapa-editais/editais.json` | editais conferidos. **É o mesmo arquivo do mapa**: o Radar só lê, não copia | conferência de 15 em 15 dias |
+| `fontes.json` | lista FECHADA de feeds oficiais e canais do YouTube, temas e palavras, e a lista `ocultar` | à mão, raramente |
+| `novidades.json` | notícias e vídeos encontrados | **só o robô** |
+| `dicas.json` | dicas curtas escritas pela GEO HORUS (`revisado: false` mostra o selo RASCUNHO) | à mão |
+| `scripts/atualizar_radar.py` | o robô: lê as fontes, filtra por tema e grava `novidades.json` | código |
+
+## Como o robô funciona
+- `.github/workflows/radar-atualizar.yml` roda todo dia às 6h17 (Brasília) e grava só `radar/novidades.json` na main, se algo mudou. Também dá para rodar na hora pelo botão *Run workflow* na aba Actions.
+- Só Python padrão, nada para instalar, nenhuma chave ou senha.
+- Guarda só **título, data, fonte e link** (e a capa do vídeo no YouTube). O resumo do feed é usado só para achar o tema e é descartado: não copiamos texto nem vídeo de ninguém.
+- Notícia fica 60 dias; vídeo, 180 dias. No máximo 8 itens novos por fonte por rodada.
+- Fonte fora do ar não derruba as outras; se nenhuma responder, o arquivo não muda.
+
+## Tirar um item do ar
+Cole o link dele na lista `ocultar` de `fontes.json`. Na próxima rodada ele some (ou rode o robô na hora).
+
+## Testar no computador
+```
+python3 -I radar/scripts/atualizar_radar.py
+python3 -m http.server 8000     # na raiz do repositório
+```
+Abrir http://localhost:8000/radar/
+
+## Publicar
+Precisa do OK do Paulo. Depois do merge na main, falta a rota `/radar/*` no Worker da Cloudflare (igual à de `/passeio-3d/*`).

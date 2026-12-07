@@ -1,0 +1,30 @@
+{
+  "_como_editar": "Lista FECHADA de fontes do Radar. O robô (radar/scripts/atualizar_radar.py) só lê o que está aqui. Para tirar uma notícia do ar, cole o link dela em 'ocultar'. 'filtrar': false = todos os itens da fonte entram (fonte 100% do tema); true = só entram itens que batem com algum tema.",
+  "noticias": [
+    {"id": "mapbiomas", "nome": "MapBiomas", "url": "https://brasil.mapbiomas.org/feed/", "filtrar": false},
+    {"id": "ibama", "nome": "Ibama", "url": "https://www.gov.br/ibama/pt-br/assuntos/noticias/RSS", "filtrar": true},
+    {"id": "fapeal", "nome": "FAPEAL", "url": "https://www.fapeal.br/feed/", "filtrar": true},
+    {"id": "funbio", "nome": "Funbio", "url": "https://www.funbio.org.br/feed/", "filtrar": true},
+    {"id": "ocf", "nome": "Observatório do Código Florestal", "url": "https://observatorioflorestal.org.br/feed/", "filtrar": false},
+    {"id": "pacto", "nome": "Pacto pela Restauração da Mata Atlântica", "url": "https://pactomataatlantica.org.br/feed/", "filtrar": false},
+    {"id": "wri", "nome": "WRI Brasil", "url": "https://www.wribrasil.org.br/rss.xml", "filtrar": true},
+    {"id": "oeco", "nome": "((o))eco", "url": "https://oeco.org.br/feed/", "filtrar": true}
+  ],
+  "videos": [
+    {"id": "yt-mapbiomas", "nome": "MapBiomas Brasil", "canal": "UCYXyUt65II43fvpeEJTmXZQ", "filtrar": false},
+    {"id": "yt-qgisbrasil", "nome": "QGIS Brasil", "canal": "UCsvAnywzNWZnorEjFLmjkbQ", "filtrar": false},
+    {"id": "yt-embrapa", "nome": "Embrapa", "canal": "UCW0ZdZjp_1NjVi7FQeuvOZw", "filtrar": true},
+    {"id": "yt-ibge", "nome": "IBGE", "canal": "UCvvMwDTf_LG68j83N-esY-A", "filtrar": true},
+    {"id": "yt-wri", "nome": "WRI Brasil", "canal": "UCe3NQMOYieE0ngP5hIlnRcg", "filtrar": true}
+  ],
+  "temas": {
+    "restauracao": {"rotulo": "Restauração", "termos": ["restauracao", "restaurar", "reflorestamento", "recomposicao", "regeneracao", "recuperacao de areas degradadas", "areas degradadas", "prad", "mudas", "sementes nativas", "viveiro", "viveiros", "agrofloresta", "agroflorestais", "agroflorestal", "plantio de arvores", "nascentes"]},
+    "car": {"rotulo": "CAR e Código Florestal", "termos": ["cadastro ambiental rural", "sicar", "codigo florestal", "reserva legal", "area de preservacao permanente", "areas de preservacao permanente", "programa de regularizacao ambiental", "regularizacao ambiental"]},
+    "terra": {"rotulo": "Terra e licenças", "termos": ["licenciamento", "licenca ambiental", "licencas ambientais", "outorga", "estudo de impacto", "condicionantes", "georreferenciamento", "sigef", "incra", "regularizacao fundiaria", "titulacao"]},
+    "geo": {"rotulo": "Satélite e mapas", "termos": ["geoprocessamento", "sensoriamento remoto", "satelite", "satelites", "imagens de satelite", "mapbiomas", "sentinel", "landsat", "qgis", "earth engine", "lidar", "drone", "drones", "mapeamento", "deter", "prodes", "alertas de desmatamento"]},
+    "editais": {"rotulo": "Editais e chamadas", "termos": ["edital", "editais", "chamada publica", "chamamento", "inscricoes abertas", "inscricoes ate", "premio", "selecao de projetos", "submissao de propostas"]},
+    "desmatamento": {"rotulo": "Desmatamento e fogo", "termos": ["desmatamento", "desmate", "queimada", "queimadas", "incendio", "incendios", "fogo"]}
+  },
+  "regiao": ["alagoas", "maceio", "caatinga", "mata atlantica", "nordeste", "semiarido", "sergipe", "pernambuco"],
+  "ocultar": []
+}

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Segurança: a página só roda o próprio app.js; imagens só daqui e das capas do YouTube. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Radar GEO HORUS · editais, notícias e videoaulas de restauração, CAR e geoprocessamento</title>
+<meta name="description" content="Editais abertos de restauração, notícias de fontes oficiais, videoaulas e dicas sobre CAR, georreferenciamento e satélite. Atualizado todo dia pela GEO HORUS.">
+<link rel="canonical" href="https://geohorus.com/radar/">
+<meta property="og:title" content="Radar GEO HORUS">
+<meta property="og:description" content="Editais abertos, notícias, videoaulas e dicas de restauração, CAR e geoprocessamento.">
+<meta property="og:image" content="https://geohorus.com/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Mesmas cores do mapa de editais, para as páginas parecerem da mesma casa. */
+:root{
+  --bg:#F3F6F6; --panel:#FFFFFF; --ink:#0B3439; --muted:#56706F; --line:#D5E0DF;
+  --soft:#E3EEEC; --agua:#2E8C80; --red:#D8262E;
+  --st-open:#1F7A4D; --st-cont:#2E6FA8; --st-watch:#8A6A1F;
+  --f-head:"Archivo","Helvetica Neue",Arial,sans-serif; --f-body:"Inter",system-ui,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--f-body)}
+a{color:var(--agua)}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+
+header.top{background:var(--ink);color:#fff;padding:14px 0}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.marca{font:800 18px var(--f-head);letter-spacing:.06em;color:#fff;text-decoration:none}
+.marca span{color:#7fd3c3}
+header.top nav a{color:#cfe6e1;text-decoration:none;font-size:14px;margin-left:16px}
+header.top nav a:hover{color:#fff}
+
+.hero{padding:34px 0 18px}
+.hero h1{font:800 clamp(26px,4.4vw,40px)/1.1 var(--f-head);margin:0 0 8px}
+.hero p{margin:0;color:var(--muted);max-width:720px}
+.atual{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.atual i{width:8px;height:8px;border-radius:50%;background:var(--st-open);display:inline-block}
+
+.abas{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-top:22px;overflow-x:auto;scrollbar-width:none}
+.abas button{font:600 15px var(--f-body);color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;cursor:pointer;white-space:nowrap}
+.abas button[aria-selected="true"]{color:var(--ink);border-color:var(--red)}
+.abas button .n{font-size:12px;background:var(--soft);color:var(--ink);border-radius:999px;padding:1px 7px;margin-left:6px}
+
+section.painel{padding:18px 0 40px}
+.nota{font-size:13px;color:var(--muted);margin:0 0 14px}
+.filtros{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+.filtros button{font:500 13px var(--f-body);border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}
+.filtros button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card h3{font:600 16px/1.3 var(--f-head);margin:0}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{text-decoration:underline}
+.meta{font-size:12.5px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag{font-size:11.5px;font-weight:600;border-radius:6px;padding:2px 7px;background:var(--soft);color:var(--ink)}
+.tag.ne{background:#FCE9E9;color:#9B1B21}
+.tag.open{background:#E1F2E8;color:var(--st-open)}
+.tag.cont{background:#E3EDF7;color:var(--st-cont)}
+.tag.watch{background:#F4EEDC;color:var(--st-watch)}
+.tag.urg{background:var(--red);color:#fff}
+.tag.rasc{background:#FFF4CC;color:#7A5B00}
+dl{margin:0;display:grid;grid-template-columns:86px 1fr;gap:3px 10px;font-size:13.5px}
+dt{color:var(--muted)} dd{margin:0}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.btn{font:600 13.5px var(--f-body);text-decoration:none;border-radius:8px;padding:8px 12px;border:1px solid var(--ink);color:var(--ink);background:#fff}
+.btn.cheio{background:var(--ink);color:#fff}
+.lista{display:flex;flex-direction:column;gap:10px}
+.lista .card{flex-direction:row;gap:14px;align-items:flex-start}
+.lista .card .corpo{display:flex;flex-direction:column;gap:6px;min-width:0}
+.video img{aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--soft)}
+.sub{font:600 15px var(--f-head);margin:26px 0 10px}
+.vazio{color:var(--muted);font-size:14px;padding:18px;border:1px dashed var(--line);border-radius:12px;background:var(--panel)}
+
+.chamada{margin:8px 0 34px;background:var(--ink);color:#fff;border-radius:14px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.chamada p{margin:0;max-width:640px}
+.chamada .btn{background:#fff;color:var(--ink);border-color:#fff}
+footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:12.5px;color:var(--muted)}
+footer p{margin:0 0 6px}
+@media (max-width:560px){header.top nav{display:none}.lista .card{flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="marca" href="/">GEO <span>HORUS</span></a>
+  <nav><a href="/">Início</a><a href="/mapa-editais/">Mapa de editais</a><a href="#editais">Radar</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>Radar GEO HORUS</h1>
+    <p>Editais abertos de restauração, notícias de fontes oficiais, videoaulas e dicas sobre CAR, regularização da terra e satélite. Tudo num lugar, com link para a fonte.</p>
+    <span class="atual" id="atual"><i></i>carregando…</span>
+  </div>
+
+  <div class="abas" role="tablist" aria-label="Seções do Radar">
+    <button role="tab" id="t-editais" aria-controls="p-editais" data-aba="editais">Editais<span class="n" id="n-editais"></span></button>
+    <button role="tab" id="t-noticias" aria-controls="p-noticias" data-aba="noticias">Notícias<span class="n" id="n-noticias"></span></button>
+    <button role="tab" id="t-videos" aria-controls="p-videos" data-aba="videos">Videoaulas<span class="n" id="n-videos"></span></button>
+    <button role="tab" id="t-dicas" aria-controls="p-dicas" data-aba="dicas">Dicas<span class="n" id="n-dicas"></span></button>
+  </div>
+
+  <section class="painel" role="tabpanel" id="p-editais" aria-labelledby="t-editais">
+    <p class="nota" id="ed-nota">Editais conferidos pela GEO HORUS na fonte oficial. Edital com prazo vencido sai da lista sozinho. Leia sempre o edital oficial antes de montar uma proposta.</p>
+    <div class="grade" id="ed-lista"></div>
+    <h2 class="sub">Chamadas que apareceram nas fontes</h2>
+    <p class="nota">Encontradas pelo robô nas notícias das fontes oficiais. <strong>Ainda não conferidas</strong> pela GEO HORUS.</p>
+    <div class="lista" id="ed-novas"></div>
+  </section>
+
+  <section class="painel" role="tabpanel" id="p-noticias" aria-labelledby="t-noticias" hidden>
+    <div class="filtros" id="filtros" aria-label="Filtrar por tema"></div>
+    <div class="lista" id="not-lista"></div>
+  </section>
+
+  <section class="painel" role="tabpanel" id="p-videos" aria-labelledby="t-videos" hidden>
+    <p class="nota">Vídeos novos de canais oficiais. O vídeo abre no YouTube, no canal de quem fez.</p>
+    <div class="grade" id="vid-lista"></div>
+  </section>
+
+  <section class="painel" role="tabpanel" id="p-dicas" aria-labelledby="t-dicas" hidden>
+    <p class="nota">Dicas curtas da GEO HORUS, com o link oficial para conferir.</p>
+    <div class="grade" id="dic-lista"></div>
+  </section>
+
+  <div class="chamada">
+    <p><strong>Achou um edital ou tem um problema com CAR, georreferenciamento ou licença?</strong> A GEO HORUS ajuda a montar o mapa, a proposta e a documentação.</p>
+    <a class="btn" href="https://wa.me/5582988537763?text=Ol%C3%A1!%20Vim%20pelo%20Radar%20da%20GEO%20HORUS." rel="noopener" target="_blank">Falar no WhatsApp</a>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <p>Notícias e vídeos vêm de uma lista fechada de fontes oficiais e são lidos todo dia por um robô. Mostramos só o título, a data e o link: o conteúdo é de cada fonte.</p>
+  <p id="fontes"></p>
+  <p>GEO HORUS · Paulo Santos Neto, geógrafo · <a href="/">geohorus.com</a></p>
+</div></footer>
+<script src="app.js" defer></script>
+</body>
+</html>
