@@ -147,6 +147,9 @@ dialog h1{font-size:19px}
 .prf .l2{grid-column:1/-1}.prf label.chk{flex-direction:row;align-items:center;gap:6px;color:var(--ink);font-size:14px}
 .prf .chks{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:12.5px;color:var(--muted)}.prf .chks>span{width:100%}
 @media (max-width:560px){.prf fieldset{grid-template-columns:1fr}}
+.prq{border:1px solid #c3d900;background:#f8fbe6;border-radius:10px;padding:6px 10px;margin:0 0 10px}.prq summary{font:800 13px var(--f-h);cursor:pointer;padding:4px 0}
+.prq fieldset{background:var(--paper)}.prq select{font-size:14px}
+#pr-esp-res{max-height:320px;overflow:auto}.esp-pv{font-size:13px;width:100%;border-collapse:collapse}.esp-pv td,.esp-pv th{border-bottom:1px solid var(--line);padding:3px 4px;text-align:left;vertical-align:top}
 #relatorio{display:none}
 @media print{
   @page{size:A4;margin:14mm}
@@ -425,6 +428,12 @@ dialog h1{font-size:19px}
       <label>Início do plantio<input id="pr-inicio" type="month"></label>
       <label>Duração<select id="pr-anos"><option value="3">3 anos</option><option value="4">4 anos</option></select></label>
     </fieldset>
+    <details class="prq" open><summary>Perguntas da área: responda o que souber</summary>
+      <p class="sub">Cada resposta ajusta o método de cada parte da área (regras do roteiro da Embrapa, Documentos 373) e a lista de espécies (Flora e Funga do Brasil + registros do GBIF no entorno). O que você já mediu na aba Campo entra sozinho.</p>
+      <div id="pr-perguntas"></div>
+      <div class="botoes"><button id="pr-esp">Ver espécies sugeridas</button></div>
+      <div id="pr-esp-res"></div>
+    </details>
   </form>
   <p class="fonte" id="pr-msg" role="status"></p>
   <div class="botoes"><button id="pr-canc">Cancelar</button><button id="pr-kml">Arquivos vetoriais (KML)</button><button class="forte" id="pr-gerar">Gerar PRAD (PDF)</button></div>
@@ -439,5 +448,6 @@ dialog h1{font-size:19px}
 <script src="ferramentas.js"></script>
 <script src="app.js"></script>
 <script src="prad.js"></script>
+<script src="especies.js"></script>
 </body>
 </html>

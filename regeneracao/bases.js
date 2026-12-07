@@ -156,6 +156,7 @@
       }),
     ]);
     out.pontos = { n: A.pts.length };
+    out.uf = uf;
     return out;
   }
 
