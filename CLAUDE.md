@@ -15,4 +15,4 @@ Conferir antes de cada commit ou PR:
 9. **Supabase/Firebase:** RLS (regras por linha) ligado em toda tabela; chave `service_role`/secret nunca no front.
 10. **localStorage:** só para preferências, nunca para permissão, plano ou preço.
 
-**Varredura automática:** `.github/workflows/varredura-segredos.yml` (gitleaks) procura senhas e chaves em todo o histórico a cada push, PR e toda segunda. Se acusar algo, corrigir antes de seguir e anotar no `STATUS.md`. Não desligar nem pular essa verificação.
+**Varredura automática:** `.github/workflows/varredura-segredos.yml` (gitleaks) procura senhas e chaves nos commits novos a cada push e PR, e em todo o histórico toda segunda (ou quando rodado à mão). Se acusar algo, corrigir antes de seguir e anotar no `STATUS.md`. Não desligar nem pular essa verificação.

@@ -1,4 +1,4 @@
-# Varredura de segredos (senhas, chaves de API, tokens) em todo o histórico do repositório.
+# Varredura de segredos (senhas, chaves de API, tokens): commits novos a cada push/PR; histórico inteiro toda segunda.
 # Regra do Paulo (07/12/2026): não desligar. Usa o gitleaks, gratuito para contas pessoais.
 name: Varredura de segredos
 
