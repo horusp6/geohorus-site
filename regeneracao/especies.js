@@ -12,6 +12,7 @@ const REFS_ESP = {
   reis: 'REIS, A.; BECHARA, F. C.; TRES, D. R. Nucleation in tropical ecological restoration. <i>Scientia Agricola</i>, v. 67, n. 2, 2010.',
   durigan: 'DURIGAN, G.; MELO, A. C. G.; MAX, J. C. M.; VILAS BOAS, O.; CONTIERI, W. A.; RAMOS, V. S. <i>Manual para recuperação da vegetação de cerrado</i>. 3. ed. rev. e atual. São Paulo: SMA, 2011.',
   flora: 'FLORA E FUNGA DO BRASIL. Jardim Botânico do Rio de Janeiro. Lista oficial, Darwin Core Archive de 01/12/2026. Disponível em: https://floradobrasil.jbrj.gov.br. DOI: 10.15468/1mtkaw. Licença CC BY 4.0.',
+  viani: 'VIANI, R. A. G. <i>Métodos de restauração</i>: aula 1 (28 nov. 2026). MBA em Restauração Ecológica, Universidade Federal de São Carlos. Notas de aula.',
   gbif: 'GBIF.org. GBIF Occurrence Search API, consulta de registros de Plantae no entorno da área. Disponível em: https://www.gbif.org.',
 };
 
@@ -20,6 +21,7 @@ const PERGUNTAS = [
   ['Histórico', [
     ['p_uso', 'O que tinha na área antes?', [['pasto', 'pasto'], ['cana', 'cana ou lavoura'], ['euca', 'eucalipto ou pinus'], ['mina', 'mineração, aterro ou terraplenagem'], ['mata', 'mata queimada ou raleada']]],
     ['p_tempo', 'Há quanto tempo a área está sem uso?', [['0', 'menos de 1 ano'], ['1', '1 a 3 anos'], ['3', '3 a 10 anos'], ['10', 'mais de 10 anos']]],
+    ['p_desmate', 'Há quanto tempo a mata foi derrubada?', [['10', 'menos de 10 anos'], ['30', '10 a 30 anos'], ['99', 'mais de 30 anos']]],
   ]],
   ['Vegetação hoje', [
     ['p_reg', 'Regenerantes nativos (mudinhas e arvoretas nascendo sozinhas)', [['B', 'nenhum ou poucos (menos de 1.000/ha)'], ['M', 'alguns (1.000 a 2.000/ha)'], ['A', 'muitos (2.000/ha ou mais)']], 'doc373'],
@@ -41,6 +43,7 @@ const PERGUNTAS = [
     ['p_irriga', 'Tem água para irrigar as mudas?', [['s', 'sim'], ['n', 'não']]],
     ['p_rec', 'Recurso para mudas e manutenção', [['p', 'pouco'], ['m', 'médio'], ['b', 'bom']]],
     ['p_mudas', 'Viveiro ou rede de sementes perto?', [['s', 'sim'], ['n', 'não']]],
+    ['p_saf', 'O dono quer produção na área (sistema agroflorestal com nativas)?', [['s', 'sim'], ['n', 'não']]],
   ]],
   ['Lista de espécies', [
     ['p_arbustos', 'Incluir arbustos (sub-bosque e núcleos)?', [['s', 'sim'], ['n', 'não']]],
@@ -76,7 +79,7 @@ function regraMetodo(r, c, a, f = {}) {
   c = +c; const D = classeDist(r), R = a.p_reg, I = a.p_inv, rebrota = a.p_rebrota === 's';
   if (c === 1 || c === 2) return { m: 'nada', por: 'água ou construção: sem intervenção', ref: [] };
   if (c === 8) return { m: 'conservar', por: 'trecho já com mata: proteger e monitorar', ref: ['doc373'] };
-  if (f.uso === 'saf' && c >= 3 && c <= 5) return { m: 'saf', por: 'uso futuro em sistema agroflorestal, onde a lei permitir', ref: ['doc373'] };
+  if ((f.uso === 'saf' || a.p_saf === 's') && c >= 3 && c <= 5) return { m: 'saf', por: 'uso futuro em sistema agroflorestal com nativas, onde a lei permitir (em APP, só em pequena propriedade ou posse rural familiar, com exóticas em até 50% da área: Lei 12.651/2012, art. 61-A, § 13, IV; em Reserva Legal, exóticas em até 50%: art. 66, § 3º)', ref: ['doc373'] };
   if (c === 7 || c === 6) {
     if (I === 'B') return { m: 'adensamento', por: 'regeneração presente, mas invasoras acima de 70%: manejo da regeneração com controle das invasoras e adensamento com pioneiras', ref: ['doc373'] };
     if (R === 'A' || (c === 7 && R !== 'B')) return { m: 'conducao', por: 'regeneração densa: isolar a área, controlar as ameaças e conduzir os regenerantes', ref: ['doc373', 'chazdon', 'crouzeilles'] };
@@ -85,6 +88,8 @@ function regraMetodo(r, c, a, f = {}) {
   }
   // pasto, lavoura e solo exposto (classes 3 a 5)
   if (R === 'A' && I !== 'B' && D === 'A') return { m: 'conducao', por: 'alto potencial (regenerantes ≥ 2.000/ha, mata a até 200 m, invasoras controláveis): isolar e conduzir; plantar só onde a densidade não subir em dois anos', ref: ['doc373', 'holl', 'crouzeilles'] };
+  // preditores de regeneração (aula de Métodos, Prof. Viani): pouco tempo desde o desmate, pouco capim e uso recém-parado → esperar e medir
+  if (R !== 'A' && a.p_tempo === '0' && a.p_desmate === '10' && I === 'A' && D !== 'B') return { m: 'conducao', por: 'área parada há menos de 1 ano, desmatada há menos de 10 anos e com pouco capim: sinais de boa regeneração. Cercar, tirar o fator de degradação e esperar 1 a 3 anos medindo os regenerantes antes de decidir pelo plantio (limiar prático: 3.000/ha com mais de 50 cm)', ref: ['viani', 'doc373'] };
   if ((R === 'M' || rebrota) && D !== 'B') return { m: 'adensamento', por: 'potencial médio (regeneração parcial ou rebrota, mata a até 600 m): adensamento com pioneiras nas falhas', ref: ['doc373', 'holl'] };
   if (a.p_rec === 'p' && D !== 'B') return { m: 'nucleacao', por: 'pouco recurso e fonte de sementes próxima: nucleação em cerca de 10% da área (grupos de mudas, poleiros, galharia e transposição de solo)', ref: ['reis', 'doc373'] };
   if (a.p_trator === 's' && a.p_pedra !== 's' && a.p_agua !== 'perm' && a.p_mudas !== 'n') return { m: 'semeadura', por: 'baixo potencial em área mecanizável: semeadura direta em área total (muvuca), com preparo do solo e controle de invasoras', ref: ['durigan', 'doc373'] };
@@ -165,5 +170,13 @@ async function sugerirEspecies(r, a, metodosUsados) {
   for (const c of cand) { const g = c.sp.split(' ')[0]; if ((porGen[g] || 0) >= 3 || (porFam[c.fam] || 0) >= Math.max(6, Math.ceil(N / 7))) continue; porGen[g] = (porGen[g] || 0) + 1; porFam[c.fam] = (porFam[c.fam] || 0) + 1; lista.push(c); if (lista.length >= N) break; }
   lista.sort((x, y) => x.fam.localeCompare(y.fam) || x.sp.localeCompare(y.sp));
   return { lista, uf, biomas, fito, alvo: [...alvo], total15: g15.total, total50: g50.total, erroGbif: g15.erro || g50.erro, candidatos: cand.length, nUF: db.esp.length };
+}
+// ---------- função de cada espécie na restauração (aula de Métodos, Prof. Viani: escolher por função, não só por grupo) ----------
+// Recobrimento: grupo pioneira. Leguminosa: Fabaceae (pode fixar nitrogênio; nem toda nodula, conferir).
+// Atrai fauna: famílias de fruto carnoso ou arilado (estimativa pela família; conferir por espécie).
+const FAM_ZOO = new Set(['Myrtaceae', 'Lauraceae', 'Sapotaceae', 'Annonaceae', 'Moraceae', 'Urticaceae', 'Arecaceae', 'Chrysobalanaceae', 'Burseraceae', 'Myristicaceae', 'Salicaceae', 'Anacardiaceae', 'Erythroxylaceae', 'Boraginaceae']);
+function funcaoEsp(e) {
+  const g = e.grupo || (e.g && GRUPO[e.g]) || '';
+  return [/pioneira/i.test(g) && 'recobrimento rápido', e.fam === 'Fabaceae' && 'leguminosa (pode fixar N)', FAM_ZOO.has(e.fam) && 'atrai fauna (fruto)'].filter(Boolean).join(' · ') || '—';
 }
 const FORMA_TXT = f => [f.includes('A') && 'árvore', f.includes('B') && 'arbusto', f.includes('P') && 'palmeira'].filter(Boolean).join(', ');

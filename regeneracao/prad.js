@@ -167,7 +167,8 @@ function metodoPRAD(r, c, q, a = {}, f = {}) { const z = r.projeto && r.projeto.
 
 // ---------- formulário ----------
 const CAMPOS_PRAD = ['adm', 'adm_doc', 'adm_end', 'imovel', 'municipio', 'imovel_ha', 'porte', 'ate1mf', 'car', 'matricula', 'processo', 'auto', 'embargo',
-  'rt1', 'rt1_form', 'rt1_reg', 'rt1_ctf', 'rt1_art', 'rt2', 'rt2_form', 'rt2_reg', 'causa', 'descricao', 'uso', 'inicio', 'anos', 'amea_gado', 'amea_fogo', 'amea_capim', 'amea_formiga', 'amea_maq', 'amea_erosao'];
+  'rt1', 'rt1_form', 'rt1_reg', 'rt1_ctf', 'rt1_art', 'rt2', 'rt2_form', 'rt2_reg', 'causa', 'descricao', 'uso', 'inicio', 'anos', 'amea_gado', 'amea_fogo', 'amea_capim', 'amea_formiga', 'amea_maq', 'amea_erosao',
+  'amea_cana', 'amea_montante', 'protocolo', 'veg_ref', 'rastreio', 'carbono'];
 function lerForm() {
   const f = {}; for (const k of CAMPOS_PRAD) { const el = $('pr-' + k); if (!el) continue; f[k] = el.type === 'checkbox' ? el.checked : el.value.trim(); }
   try { localStorage.setItem('geohorus-prad', JSON.stringify(f)); } catch (e) { /* navegador sem armazenamento */ }
@@ -179,6 +180,7 @@ function preencherForm() {
   const pad = { rt1: 'Paulo Santos Neto', rt1_form: 'Geógrafo', anos: '4', porte: 'medio', uso: 'conservacao', causa: 'supressao', amea_formiga: true, amea_gado: !!q.gado, amea_fogo: !!q.fogo, amea_capim: !!q.capim, amea_maq: !!q.maq };
   if (!f.inicio) { const d = new Date(); f.inicio = `${d.getFullYear() + (d.getMonth() >= 2 ? 1 : 0)}-03`; }
   for (const k of CAMPOS_PRAD) { const el = $('pr-' + k); if (!el) continue; const v = k in f ? f[k] : pad[k]; if (el.type === 'checkbox') el.checked = !!v; else if (v != null) el.value = v; }
+  if (typeof cfPreencher === 'function') cfPreencher();   // CAR público do imóvel (car.js), só onde estiver vazio
 }
 const CAUSAS = { supressao: 'supressão (corte raso) de vegetação nativa', pecuaria: 'pecuária (pastoreio e pisoteio)', agricultura: 'cultivo agrícola', fogo: 'incêndio ou queimada', mineracao: 'extração mineral', obra: 'obra civil ou terraplenagem', outro: 'outra causa (descrever)' };
 const USOS = {
@@ -344,7 +346,7 @@ function textoPRAD(D, pr) {
   const bioma = (prim('bioma') || {}).rotulo || '', ma = /atl[aâ]ntica/i.test(bioma);
   const bl = v => v ? esc(v) : '<span class="branco">______________________</span>';
   const s = r.campo && r.campo.sintese || {}, k = r.idx ? criterios(r) : null;
-  const ameacas = [f.amea_gado && 'presença ou proximidade de animais de criação', f.amea_fogo && 'risco de incêndio (vizinhança de canavial, pasto ou estradas)', f.amea_capim && 'gramíneas exóticas agressivas (capins)', f.amea_formiga && 'formigas cortadeiras (Atta spp. e Acromyrmex spp.)', f.amea_maq && 'trânsito de máquinas e carreadores no entorno', f.amea_erosao && 'processos erosivos'].filter(Boolean);
+  const ameacas = [f.amea_gado && 'presença ou proximidade de animais de criação', f.amea_fogo && 'risco de incêndio (vizinhança de canavial, pasto ou estradas)', f.amea_capim && 'gramíneas exóticas agressivas (capins)', f.amea_formiga && 'formigas cortadeiras (Atta spp. e Acromyrmex spp.)', f.amea_maq && 'trânsito de máquinas e carreadores no entorno', f.amea_erosao && 'processos erosivos', f.amea_cana && 'canavial ou estrada na divisa (fogo que entra pela borda)', f.amea_montante && 'enxurrada e sedimento vindos de cana ou solo exposto morro acima'].filter(Boolean);
   const chuva = cl && !cl.erro ? estacaoChuvosa(cl) : null, mesesChuva = chuva ? Array.from({ length: chuva[1] }, (_, i) => MESES[(chuva[0] + i) % 12]) : [];
   // calendário: semestres civis a partir do ano do plantio
   const [anoI, mesI] = (f.inicio || '').split('-').map(Number), anos = Math.max(3, Math.min(4, +f.anos || 4)), A0 = anoI || new Date().getFullYear() + 1;
@@ -366,8 +368,8 @@ function textoPRAD(D, pr) {
     ['2. Implantação'], ['2.1', 'Placas de sinalização', 'un.', 100, [Math.max(2, Math.ceil(ha / 5))]], ['2.2', 'Ferramentas e EPI da equipe (3 pessoas)', 'vb.', 1300, [1]],
     ['2.3', 'Isca formicida (combate prévio)', 'kg', 3.5, [Math.max(1, Math.ceil(ha * 1.6))]], ...(mudas ? [['2.4', 'Calcário e adubo de plantio', 't', 800, [Math.max(.1, +(mudas * .2 / 1000).toFixed(2))]],
     ['2.5', 'Abertura de covas, plantio e coroamento', 'pessoa·mês', 1000, [pes(mudas, 680)]]] : []), ['2.6', 'Reserva para controle erosivo contingencial', 'vb.', Math.max(1000, Math.round(ha * 360)), [1, .3, .15]],
-    ...(f.amea_gado ? [['2.7', 'Cercamento do perímetro (arame liso, 4 fios)', 'm', null, [Math.round(mem.perT)]]] : []),
-    ...(f.amea_fogo ? [['2.8', 'Aceiro de 3 m no perímetro (abertura e manutenção)', 'pessoa·mês', 1000, [pes(mem.perT, 1500), pes(mem.perT, 3000), pes(mem.perT, 3000), pes(mem.perT, 3000)]]] : []),
+    ...(f.amea_gado ? [(c => ['2.7', c ? c.desc + (c.ref ? ' (preço de referência da aula de Métodos, a cotar)' : '') : 'Cercamento do perímetro (arame liso, 4 fios)', 'm', c ? +c.rm.toFixed(2) : null, [Math.round(mem.perT)]])(typeof cercaPRAD === 'function' ? cercaPRAD() : null)] : []),
+    ...(f.amea_fogo || f.amea_cana ? [['2.8', 'Aceiro de 3 m no perímetro (abertura e manutenção)', 'pessoa·mês', 1000, [pes(mem.perT, 1500), pes(mem.perT, 3000), pes(mem.perT, 3000), pes(mem.perT, 3000)]]] : []),
     ['3. Manutenção e monitoramento'], ...(mudas ? [['3.1', `Replantio de ${Math.ceil(mudas * .1).toLocaleString('pt-BR')} mudas (10%, já produzidas no viveiro)`, 'pessoa·mês', 1000, [0, pes(mudas * .1, 680)]]] : []), ['3.2', 'Isca formicida (manutenção)', 'kg', 3.5, [0, ...Array(anos - 1).fill(Math.max(2, Math.ceil(ha * 1.1)))]],
     ['3.3', 'Tratos culturais (coroamento, roçada, adubação de cobertura)', 'pessoa·mês', 1000, [0, ...Array(anos - 1).fill(Math.max(2, Math.ceil(ha * .85)))]],
     ['3.4', 'Responsável técnico (implantação, manutenção e monitoramento)', 'pessoa·mês', 3000, Array(anos).fill(1).map((v, i) => i ? 1 : 2)],
@@ -475,6 +477,7 @@ function textoPRAD(D, pr) {
     <tr><td>Área total da degradação ou alteração</td><td><b>${nf(ha, 4)} ha</b> (perímetro ${nf(mem.perT, 2)} m)</td></tr><tr><td>Coordenada central da área</td><td>${gms(lat0, 'lat')} · ${gms(lon0, 'lon')} · E ${nf(E0, 0)} m, N ${nf(N0, 0)} m</td></tr>
     <tr><td>Sistema de referência</td><td>SIRGAS 2000, projeção UTM, fuso ${mem.fuso} Sul (EPSG:${31960 + mem.fuso})</td></tr><tr><td>Restrição legal da área</td><td>${r.idx ? `${pct(r.fApp)} em APP modelada (${fmtHa(r.fApp * ha)})` : 'conferir APP e RL no CAR'}${uc ? ' · ' + esc(uc.valor) : ''}</td></tr></table>
   <p>O acesso e a situação da área estão no ${mapaRef('Situação')}; o perímetro e os vértices, no ${mapaRef('Planta')} e no memorial descritivo (Anexo A). Os vértices do imóvel, a APP e a Reserva Legal declaradas no CAR devem ser anexados em arquivo vetorial (art. 17, I).</p>
+  ${typeof cfPRAD === 'function' ? cfPRAD(r) : ''}
 
   ${sec('Origem e caracterização da degradação ou alteração')}
   ${Qd('Caracterização da degradação (TR-PRAD Completo, item 6)')}
@@ -549,10 +552,10 @@ function textoPRAD(D, pr) {
   <p>Plantio em linhas de preenchimento (pioneiras de crescimento rápido, que sombreiam o solo) alternadas com linhas de diversidade (secundárias e tardias), em covas de 0,5 × 0,5 × 0,5 m com composto orgânico e adubo fosfatado. Nas entrelinhas das áreas abertas, no primeiro ano, semeadura de adubos verdes herbáceos e arbustivos não invasores para cobrir o solo e competir com o capim, como pede o TR (gramíneas, herbáceas, arbustivas e arbóreas). Plantio no início da estação chuvosa${mesesChuva.length ? ' (' + mesesChuva.slice(0, 2).join(' e ') + ')' : ''}.</p>
   ${LISTA ? `${Qd(`Espécies nativas indicadas para a área (${LISTA.length} espécies de ${new Set(LISTA.map(e => e.fam)).size} famílias)`)}
   <p>A lista foi montada para este local: parte das ${esp.nUF.toLocaleString('pt-BR')} árvores, arbustos e palmeiras nativas registradas na Flora e Funga do Brasil para ${esc(esp.uf)}, filtradas pelo bioma (${esc(esp.biomas.join(', ') || 'não identificado')}) e pela vegetação de referência (${esc(esp.alvo.join('; ') || 'não identificada')}), e pontua cada espécie pelos registros de herbário e de observação no GBIF a até ~15 km (${esp.total15.toLocaleString('pt-BR')} registros de plantas) e a até ~50 km (${esp.total50.toLocaleString('pt-BR')}), dando preferência às já usadas em PRADs da GEO HORUS. Máximo de 3 espécies por gênero, para manter a diversidade.</p>
-  <table class="esp"><tr><th>Família</th><th>Nome científico</th><th>Nome popular</th><th>Forma</th><th>Grupo ecológico</th><th>Por que entrou</th></tr>${LISTA.map(e => `<tr><td>${esc(e.fam)}</td><td><i>${esc(e.sp)}</i> ${esc(e.aut)}</td><td>${esc(e.pop || '—')}</td><td>${FORMA_TXT(e.forma)}</td><td>${esc(e.grupo || 'conferir')}</td><td>${esc(e.motivo.join('; '))}${e.end ? '; endêmica do Brasil' : ''}</td></tr>`).join('')}</table>
-  <p class="nota-ed">Sugestão automática para o técnico conferir: grupo ecológico (pioneira, secundária inicial ou tardia) das espécies marcadas "conferir", situação nas listas de espécies ameaçadas, disponibilidade de mudas e sementes na região e proporção de pioneiras nas linhas de preenchimento. Os registros do GBIF não distinguem sempre plantas cultivadas.</p>`
+  <table class="esp"><tr><th>Família</th><th>Nome científico</th><th>Nome popular</th><th>Forma</th><th>Grupo ecológico</th><th>Função</th><th>Por que entrou</th></tr>${LISTA.map(e => `<tr><td>${esc(e.fam)}</td><td><i>${esc(e.sp)}</i> ${esc(e.aut)}</td><td>${esc(e.pop || '—')}</td><td>${FORMA_TXT(e.forma)}</td><td>${esc(e.grupo || 'conferir')}</td><td>${esc(funcaoEsp(e))}</td><td>${esc(e.motivo.join('; '))}${e.end ? '; endêmica do Brasil' : ''}</td></tr>`).join('')}</table>
+  <p class="nota-ed">Sugestão automática para o técnico conferir: função na restauração (recobrimento pelo grupo ecológico; leguminosa e fruto que atrai fauna estimados pela família), grupo ecológico (pioneira, secundária inicial ou tardia) das espécies marcadas "conferir", situação nas listas de espécies ameaçadas, disponibilidade de mudas e sementes na região e proporção de pioneiras nas linhas de preenchimento. Os registros do GBIF não distinguem sempre plantas cultivadas.</p>`
   : ma ? `${Qd(`Lista-base de espécies nativas (${ESPECIES_MA_NE.length} espécies de ${new Set(ESPECIES_MA_NE.map(e => e.fam)).size} famílias)`)}
-  <table class="esp"><tr><th>Família</th><th>Nome científico</th><th>Nome popular</th><th>Grupo ecológico</th></tr>${ESPECIES_MA_NE.map(e => `<tr><td>${e.fam}</td><td><i>${e.sp}</i></td><td>${e.pop || '—'}</td><td>${GRUPO[e.g]}</td></tr>`).join('')}</table>
+  <table class="esp"><tr><th>Família</th><th>Nome científico</th><th>Nome popular</th><th>Grupo ecológico</th><th>Função</th></tr>${ESPECIES_MA_NE.map(e => `<tr><td>${e.fam}</td><td><i>${e.sp}</i></td><td>${e.pop || '—'}</td><td>${GRUPO[e.g]}</td><td>${funcaoEsp(e)}</td></tr>`).join('')}</table>
   <p class="nota-ed">A sugestão por local não respondeu${esp.erro ? ' (' + esc(esp.erro) + ')' : ''}; entrou a lista-base da GEO HORUS para Mata Atlântica do Nordeste, adaptada de Dantas et al. (2017). Conferir nomenclatura, ocorrência na região, listas de ameaçadas e disponibilidade de mudas.</p>`
     : `<p class="nota-ed">A sugestão por local não respondeu${esp.erro ? ' (' + esc(esp.erro) + ')' : ''}. Inserir a lista de espécies nativas da fitofisionomia regional (família, nome científico, nome popular e grupo ecológico), conforme o TR, item 12.</p>`}
   ${viv && viv.lista.length ? `${Qd('Viveiros com inscrição válida no RENASEM mais próximos da área')}
@@ -560,6 +563,7 @@ function textoPRAD(D, pr) {
   ${viv.privados && viv.privados.length ? `<p>Possíveis viveiros privados na região (usinas com produção de mudas para uso próprio, sem venda ao público): ${viv.privados.map(v => `${esc(v.nome)} (${esc(v.mun)}/${v.uf})`).join('; ')}.</p>` : ''}
   <p>As mudas serão adquiridas de produtores inscritos no Registro Nacional de Sementes e Mudas (Lei nº 10.711/2003, arts. 8º e 19). Há ${viv.noUF ? viv.noUF.toLocaleString('pt-BR') + ' produtores de mudas com inscrição válida no estado, ' : ''}${viv.ate50} a até 50 km e ${viv.ate100} a até 100 km da área${viv.noUF ? '' : ' com inscrição válida'}.</p>
   <p class="nota-ed">Fonte: MAPA, RENASEM, consulta pública (atividade Produtor de Mudas, consultada em ${fmtData(viv.consulta)}); distância em linha reta até a sede do município; telefone das empresas fora do MEI pelos dados públicos do CNPJ. O RENASEM inclui produtores de mudas de qualquer espécie: confirmar com cada viveiro a oferta das espécies nativas da lista e pedir a nota com o nº RENASEM do produtor.</p>` : ''}
+  ${typeof rastreioPRAD === 'function' ? rastreioPRAD(f) : ''}
   <p>Prazo de implantação: início em até 180 dias da assinatura do Termo de Compromisso, observada a estação chuvosa (art. 46, § 1º). O relatório de implantação será entregue em até 30 dias após o plantio (art. 48).</p>
 
   ${sec('Manutenção')}
@@ -578,6 +582,7 @@ function textoPRAD(D, pr) {
     <tr><td>Concentração de enxurrada dentro da área</td><td>bacias de infiltração (caixas secas) nos pontos de concentração</td></tr>
     <tr><td>Sulco com mais de 10 cm de profundidade ou 2 m de extensão</td><td>paliçadas de contenção e reforço da cobertura morta</td></tr>
     <tr><td>Enxurrada vinda de estradas ou carreadores</td><td>saídas laterais de água (bigodes) nos carreadores</td></tr>
+    ${f.amea_montante ? '<tr><td>Enxurrada ou sedimento vindo de canavial ou solo exposto morro acima (comum na reforma do canavial)</td><td>combinar com o vizinho terraços ou bacias de contenção na divisa, faixa de capim ou cordão vegetado acima da área e vistoria logo após a reforma</td></tr>' : ''}${f.amea_cana ? '<tr><td>Fogo vindo do canavial, do pasto ou da estrada vizinha</td><td>aceiro de 3 m na divisa antes da seca e da colheita, combinado com o vizinho, e brigada avisada</td></tr>' : ''}
     <tr><td>Incêndio na área ou no entorno</td><td>comunicar o Ibama, avaliar a perda, replantar e reforçar o aceiro (art. 65)</td></tr>
     <tr><td>Estiagem prolongada ou evento climático extremo</td><td>irrigação de salvamento e replantio na estação chuvosa seguinte</td></tr>
     <tr><td>Entrada de gado ou máquinas</td><td>reparo imediato do isolamento e avaliação do dano</td></tr>
@@ -586,9 +591,10 @@ function textoPRAD(D, pr) {
 
   ${sec('Monitoramento')}
   <p>O monitoramento começa em até um ano do início da implantação (art. 57) e dura ${anos} anos (art. 58), com Relatórios de Monitoramento da Execução semestrais no modelo do Anexo IV, acompanhados de ART (art. 59, I). Os dados são amostrais e repetidos nos mesmos lugares:</p>
-  <ul><li><b>${parc.length || 'Ao menos 3'} parcelas permanentes</b> de ${NIVEIS[0].w} × ${NIVEIS[0].l} m com subparcelas aninhadas (R3 ${NIVEIS[1].w} × ${NIVEIS[1].l} m, R2 ${NIVEIS[2].w} × ${NIVEIS[2].l} m, R1 ${NIVEIS[3].w} × ${NIVEIS[3].l} m), sorteadas por classe dentro da área (${mapaRef('Monitoramento')}).</li>
+  <ul>${(typeof parcelasPRAD === 'function' && parcelasPRAD(r, parc)) || `<li><b>${parc.length || 'Ao menos 3'} parcelas permanentes</b> de ${NIVEIS[0].w} × ${NIVEIS[0].l} m com subparcelas aninhadas (R3 ${NIVEIS[1].w} × ${NIVEIS[1].l} m, R2 ${NIVEIS[2].w} × ${NIVEIS[2].l} m, R1 ${NIVEIS[3].w} × ${NIVEIS[3].l} m), sorteadas por classe dentro da área (${mapaRef('Monitoramento')}).</li>`}
     <li>Fotografias datadas e georreferenciadas nos pontos fixos, com a mesma visada.</li>
     <li>Série anual de imagens Sentinel-2 do período seco, comparando o verde da área com o da mata vizinha, e imagens de drone quando disponíveis (TR, item 14; art. 67, § 1º).</li></ul>
+  ${typeof protPRAD === 'function' ? protPRAD(r, f, ha, anos) : ''}
   ${Qd('Indicadores, linha de base e metas')}
   <table><tr><th>Tipo</th><th>Indicador</th><th>Linha de base (hoje)</th><th>Meta</th><th>Como medir</th></tr>${IND.map(l => `<tr>${l.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table>
   <p>O projeto será concluído quando todos os indicadores atingirem as metas, atestado no Relatório de Conclusão (art. 68, § 3º). Se algum não for atingido, a manutenção e o monitoramento continuam, com novos relatórios, até o atendimento.</p>
@@ -617,6 +623,10 @@ function textoPRAD(D, pr) {
     <li>BRASIL. Lei nº 12.651, de 25 de maio de 2012. Dispõe sobre a proteção da vegetação nativa. <i>Diário Oficial da União</i>, 28 maio 2012.</li>
     ${ma ? '<li>BRASIL. Lei nº 11.428, de 22 de dezembro de 2006. Dispõe sobre a utilização e proteção da vegetação nativa do Bioma Mata Atlântica. <i>Diário Oficial da União</i>, 26 dez. 2006.</li>' : ''}
     ${[...refsUsadas].map(k => `<li>${REFS_ESP[k]}</li>`).join('')}
+    <li>PACTO PELA RESTAURAÇÃO DA MATA ATLÂNTICA. <i>Boas práticas para o monitoramento da restauração na Mata Atlântica</i>. 2026. Disponível em: https://pactomataatlantica.org.br.</li>
+    ${r.bases && r.bases.uf === 'SP' || f.protocolo === 'sp' || r.campoModo === 'cbrn' ? '<li>SÃO PAULO (Estado). Secretaria do Meio Ambiente. Resolução SMA nº 32, de 3 de abril de 2014. <i>Diário Oficial do Estado de São Paulo</i>, 2014.</li><li>SÃO PAULO (Estado). Coordenadoria de Biodiversidade e Recursos Naturais. Portaria CBRN nº 01/2015: Protocolo de Monitoramento de Projetos de Restauração Ecológica. <i>Diário Oficial do Estado de São Paulo</i>, 17 jan. 2015.</li>' : ''}
+    ${f.rastreio ? '<li>BRASIL. Ministério da Agricultura, Pecuária e Abastecimento. Instrução Normativa nº 17, de 26 de abril de 2017. Produção, comercialização e utilização de sementes e mudas de espécies florestais.</li>' : ''}
+    ${f.amea_gado && typeof CERCA !== 'undefined' && CERCA ? '<li>BELGO BEKAERT ARAMES. <i>Manual de cercas e instalações</i>. Contagem: Belgo, 2023. Disponível em: https://www.belgo.com.br.</li>' : ''}
     <li>HANSEN, M. C. et al. High-resolution global maps of 21st-century forest cover change. <i>Science</i>, v. 342, p. 850-853, 2013.</li>
     <li>IBGE. <i>Manual técnico da vegetação brasileira</i>. 2. ed. Rio de Janeiro: IBGE, 2012.</li>
     ${soloA ? `<li>MAPBIOMAS. <i>Coleção ${soloA.colecao || ''} do MapBiomas Solo</i>: estoque de carbono orgânico, granulometria, textura e pedregosidade do solo do Brasil. São Paulo: MapBiomas, ${soloA.colecao === 4 ? 2026 : 2025}. Disponível em: https://brasil.mapbiomas.org/. Licença CC BY 4.0.</li>` : ''}
@@ -655,7 +665,7 @@ function iniciarPRAD() {
     if (!r.fora && M && M.b3857) { await garantirClasses(); if (!r.classes) r.classes = classesNaArea(r); }
     const ms = r.classes && !r.fora ? Object.keys(r.classes).map(c => metodoPRAD(r, c, q, a, f).m) : [regraMetodo(r, 5, a, f).m];
     try { const x = await sugerirEspecies(r, a, ms);
-      el.innerHTML = `<p class="sub">${x.lista.length} espécies de ${x.candidatos.toLocaleString('pt-BR')} candidatas (${esc(x.uf)}, ${esc(x.biomas.join(', ') || 'bioma não identificado')}).</p><table class="esp-pv"><tr><th>Espécie</th><th>Nome popular</th><th>Por que</th></tr>${x.lista.map(e => `<tr><td><i>${esc(e.sp)}</i><br><span class="fonte">${esc(e.fam)}</span></td><td>${esc(e.pop || '—')}</td><td class="fonte">${esc(e.motivo.join('; '))}</td></tr>`).join('')}</table>`;
+      el.innerHTML = `<p class="sub">${x.lista.length} espécies de ${x.candidatos.toLocaleString('pt-BR')} candidatas (${esc(x.uf)}, ${esc(x.biomas.join(', ') || 'bioma não identificado')}).</p><table class="esp-pv"><tr><th>Espécie</th><th>Nome popular</th><th>Função</th><th>Por que</th></tr>${x.lista.map(e => `<tr><td><i>${esc(e.sp)}</i><br><span class="fonte">${esc(e.fam)}</span></td><td>${esc(e.pop || '—')}</td><td class="fonte">${esc(funcaoEsp(e))}</td><td class="fonte">${esc(e.motivo.join('; '))}</td></tr>`).join('')}</table><p class="fonte">Função: recobrimento pelo grupo ecológico; leguminosa e fruto que atrai fauna estimados pela família (conferir por espécie). Uma boa lista mistura as três.</p>`;
     } catch (er) { el.innerHTML = `<p class="fonte">Não consegui sugerir agora: ${esc(er.message)}</p>`; } };
 }
 

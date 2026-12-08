@@ -245,6 +245,7 @@ function mostrarDiag() {
   const tot = Object.values(r.cob).reduce((s, v) => s + v, 0), ord = Object.entries(r.cob).sort((a, b) => b[1] - a[1]);
   $('cob').innerHTML = `<h2>Cobertura em 2021 (ESA WorldCover)</h2><div class="fx">${ord.map(([c, v]) => `<i style="width:${v / tot * 100}%;background:rgb(${(WC[c] || [150, 150, 150]).join(',')})"></i>`).join('')}</div><div class="leg">${ord.map(([c, v]) => `<span><i style="background:rgb(${(WC[c] || [150, 150, 150]).join(',')})"></i>${nomes[c] || c} ${Math.round(v / tot * 100)}%</span>`).join('')}</div>`;
   if (typeof mostrarSolo === 'function') mostrarSolo(r);
+  if (typeof protDiag === 'function') protDiag(r);
 }
 
 // ---------- acompanhamento ----------
@@ -352,6 +353,7 @@ async function carregarBases(r) {
   const b = await basesOficiais.consultar(r.polis, n => { if (atual === r) $('bases').innerHTML = `<p class="fonte">Consultando: ${esc(n)}…</p>`; });
   if (atual !== r) return;
   r.bases = b; $('bases').innerHTML = tabelaBases(b);
+  if (typeof mostrarLegal === 'function') mostrarLegal(r);
   // mapas temáticos no seletor de camadas (CAR nunca entra como desenho)
   for (const [k, c] of Object.entries(b.camadas)) {
     if (!c.feats.length) continue;
@@ -395,6 +397,7 @@ async function abrirArea(polis, nome, desc, extra = {}, editado = false) {
   r.acompFeito = false;
   ['classes', 'indices'].forEach(id => $(id).innerHTML = ''); limparProjeto(); limparCampo(); if (!$('t-campo').hidden) abrirCampo(r);
   if (fora) { ligadas.delete('classes'); refazer('classes'); }
+  if (typeof cfNovaArea === 'function') cfNovaArea(r);
   carregarBases(r);
   if (!fora) aoAbrirArea(r, editado);
 }
@@ -406,10 +409,11 @@ function aba(q) {
   if (q === 'acomp' && atual) { atual.drawN && atual.drawN(); atual.drawR && atual.drawR(); }
 }
 $('a-diag').onclick = () => aba('diag'); $('a-acomp').onclick = () => aba('acomp'); $('a-proj').onclick = () => aba('proj'); $('a-campo').onclick = () => aba('campo'); $('a-rel').onclick = () => aba('rel');
-['c-reg', 'c-esp', 'c-inv', 'c-solo'].forEach(id => $(id).addEventListener('input', () => atual && mostrarDiag()));
+['c-reg', 'c-esp', 'c-inv', 'c-solo', 'c-cob', 'c-idade', 'c-veg'].forEach(id => $(id) && $(id).addEventListener('input', () => atual && (atual.fora ? typeof protDiag === 'function' && protDiag(atual) : mostrarDiag())));
 $('s-ini').innerHTML = Array.from({ length: 8 }, (_, i) => `<option>${2017 + i}</option>`).join('');
 $('s-ini').onchange = $('s-meta').onchange = () => atual && mostrarAcomp();
-$('b-outra').onclick = () => { atual = null; gArea.clearLayers(); limparProjeto(); limparCampo(); painel('p-inicio'); const [a, b, c, d] = VISTA; mapa.fitBounds([[b, a], [d, c]], { paddingBottomRight: innerWidth >= 900 ? [460, 0] : [0, 200] }); };
+if ($('det-cerca')) $('det-cerca').addEventListener('toggle', () => { if ($('det-cerca').open && typeof abrirCerca === 'function') abrirCerca(atual); });
+$('b-outra').onclick = () => { if (typeof limparLegal === 'function') limparLegal(); atual = null; gArea.clearLayers(); limparProjeto(); limparCampo(); painel('p-inicio'); const [a, b, c, d] = VISTA; mapa.fitBounds([[b, a], [d, c]], { paddingBottomRight: innerWidth >= 900 ? [460, 0] : [0, 200] }); };
 
 // desenhar (Leaflet-Geoman; a barra no mapa tem também retângulo, linha, ponto, editar, mover e apagar)
 let nVerts = 0;

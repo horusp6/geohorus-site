@@ -128,6 +128,9 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){.anim-campo rect[data-k]{transition:none}}
 /* resultados novos */
 .sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.cf-lista{padding-left:18px;margin:6px 0}.cf-lista li{margin:0 0 6px;font-size:13.5px;line-height:1.45}.cf-lista li.n1::marker{color:#c98a00}.cf-lista li.n2::marker{color:#c0392b}
+details.op{border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:8px 0}details.op>summary,details.cf-op>summary{cursor:pointer;font-weight:600}
+.cerca-t td.n,.cerca-t th.n{text-align:right}.cerca-t{width:100%;border-collapse:collapse;font-size:13px}.cerca-t td,.cerca-t th{border-bottom:1px solid var(--line);padding:4px}
 .corbar{display:inline-block;width:70px;height:8px;background:var(--soft);border-radius:4px;overflow:hidden;vertical-align:middle}.corbar i{display:block;height:100%}
 .mini{margin:8px 0}.mini b{font-size:13.5px}.graf.p{height:120px}
 .campo.q{grid-template-columns:1fr 10em}
@@ -146,7 +149,8 @@ dialog h1{font-size:19px}
 .prf input,.prf select,.prf textarea{font:15px var(--f-b);padding:5px 8px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--paper)}
 .prf .l2{grid-column:1/-1}.prf label.chk{flex-direction:row;align-items:center;gap:6px;color:var(--ink);font-size:14px}
 .prf .chks{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:12.5px;color:var(--muted)}.prf .chks>span{width:100%}
-@media (max-width:560px){.prf fieldset{grid-template-columns:1fr}}
+.prf .prf-op{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;padding:6px 0}
+@media (max-width:560px){.prf fieldset,.prf .prf-op{grid-template-columns:1fr}}
 .prq{border:1px solid #c3d900;background:#f8fbe6;border-radius:10px;padding:6px 10px;margin:0 0 10px}.prq summary{font:800 13px var(--f-h);cursor:pointer;padding:4px 0}
 .prq fieldset{background:var(--paper)}.prq select{font-size:14px}
 #pr-esp-res{max-height:320px;overflow:auto}table.viv{width:100%;border-collapse:collapse;font-size:.82rem;margin:.4rem 0}table.viv th,table.viv td{border-bottom:1px solid #ddd;padding:.3rem .25rem;text-align:left;vertical-align:top}table.viv small{color:#666}.tag-n{display:inline-block;background:#e3f1e4;color:#1b5e20;border-radius:3px;padding:0 .3rem;font-size:.72rem}label.chk{display:flex;gap:.4rem;align-items:center;font-size:.85rem;margin:.3rem 0}
@@ -294,7 +298,11 @@ dialog h1{font-size:19px}
           <label for="c-esp">Nº de espécies nativas</label><input id="c-esp" type="number" inputmode="numeric" min="0" placeholder="ex.: 12">
           <label for="c-inv">Cobertura de invasoras (%)</label><input id="c-inv" type="number" inputmode="numeric" min="0" max="100" placeholder="ex.: 50">
           <label for="c-solo">Solo</label><select id="c-solo"><option value="">não visto</option><option value="A">coberto, não compactado</option><option value="M">exposto em partes</option><option value="B">exposto ou compactado</option></select>
+          <label for="c-cob">Cobertura do solo por nativas (%)</label><input id="c-cob" type="number" inputmode="numeric" min="0" max="100" placeholder="ex.: 60">
+          <label for="c-idade">Anos desde o início da recuperação</label><input id="c-idade" type="number" inputmode="numeric" min="0" max="40" placeholder="ex.: 3">
+          <label for="c-veg">Tipo de vegetação</label><select id="c-veg"><option value="floresta">floresta</option><option value="cerrado">cerrado</option><option value="aberta">formação aberta ou mangue</option></select>
         </div>
+        <div id="prot-diag"></div>
       </details>
       <h2>O que o satélite e as bases mostram</h2>
       <table id="tab-diag"></table>
@@ -306,6 +314,8 @@ dialog h1{font-size:19px}
       <h2>Meio físico e situação legal (bases oficiais)</h2>
       <p class="fonte">Consultadas agora, direto nos serviços do IBGE, do Serviço Geológico do Brasil e do SICAR. Funciona para qualquer área no Brasil. Escala regional: confirme em campo.</p>
       <div id="bases"><p class="fonte">Consultando…</p></div>
+      <h2>CAR e Código Florestal</h2>
+      <div id="legal-cf"><p class="fonte">Consultando o SICAR…</p></div>
     </div>
 
     <div id="t-acomp" role="tabpanel" hidden>
@@ -315,6 +325,12 @@ dialog h1{font-size:19px}
         <label for="s-ini">A recuperação começou em</label><select id="s-ini"></select>
         <label for="s-meta">Meta: parecer mata em</label><select id="s-meta"><option value="0">sem meta</option><option value="5">5 anos</option><option value="8">8 anos</option><option value="10">10 anos</option><option value="15">15 anos</option></select>
       </div>
+      <details class="op"><summary>Acompanhamento, monitoramento e manutenção: qual é qual</summary>
+        <ul class="fonte"><li><b>Manutenção</b> (capina, formiga, replantio, aceiro): faz parte da execução, até a área se sustentar sozinha (IN Ibama 14/2024, arts. 52 e 53).</li>
+        <li><b>Acompanhamento da técnica</b> (0 a 2 anos): sobrevivência das mudas, % de capim invasor, % de sementes que viraram plantas.</li>
+        <li><b>Monitoramento</b> (a partir de 2 a 3 anos): cobertura nativa, cobertura de copa, densidade e riqueza da regeneração (art. 33). Relatórios semestrais no PRAD Completo e anuais no Simplificado, por pelo menos 3 anos (arts. 58 e 59).</li>
+        <li>O satélite abaixo mostra só se há copa, não a qualidade da floresta: o campo continua necessário.</li></ul>
+        <p class="fonte">Divisão do Pacto pela Restauração da Mata Atlântica, <i>Boas práticas para o monitoramento da restauração</i> (2026).</p></details>
       <h2>Verde da área ÷ mata vizinha (Sentinel-2)</h2>
       <div class="graf" id="g-ndvi"></div>
       <div class="leg"><span><i style="background:#c3d900"></i>período seco (set–fev)</span><span><i style="background:#9fb0ae"></i>todos os semestres</span><span><i style="background:#56706F"></i>mata = 100%</span></div>
@@ -344,6 +360,8 @@ dialog h1{font-size:19px}
       <label class="chk"><input type="checkbox" id="viv-nat"> só nomes de viveiro florestal, ambiental ou de instituição</label>
       <div class="botoes"><button id="b-viv">Procurar viveiros perto da área</button></div>
       <div id="viv-res"></div>
+      <p class="fonte">O RENASEM não diz quais espécies cada viveiro tem: ligue e confira a lista do PRAD. Para sementes nativas e coletores, veja também o <a href="https://www.sementesflorestais.org/mapa-das-sementes.html" target="_blank" rel="noopener">Mapa das Sementes</a> e a lista de <a href="https://www.sementesflorestais.org/coletores-e-produtores.html" target="_blank" rel="noopener">coletores e produtores</a> do Comitê Técnico de Sementes Florestais (Abrates).</p>
+      <details class="op" id="det-cerca"><summary>Calculadora de cerca (opcional)</summary><div id="cerca-corpo"></div></details>
       <h2>PRAD completo</h2>
       <p class="sub">Projeto de Recuperação de Área Degradada no modelo do Termo de Referência do Ibama (IN nº 14/2024, Anexo II), montado com tudo o que a plataforma mediu nesta área e o que você preencher: memorial descritivo, cenário ambiental, unidades de projeto, espécies, metas e indicadores, cronogramas e de 6 a 12 mapas em prancha A4.</p>
       <div class="botoes"><button class="forte" id="b-prad">Gerar PRAD completo (IN Ibama 14/2024)</button></div>
@@ -453,10 +471,18 @@ dialog h1{font-size:19px}
       <label>Uso futuro<select id="pr-uso"><option value="conservacao">conservação</option><option value="app">APP</option><option value="rl">Reserva Legal</option><option value="saf">sistema agroflorestal</option></select></label>
       <label class="l2">Descrição da degradação (opcional)<textarea id="pr-descricao" rows="2"></textarea></label>
       <div class="l2 chks"><span>Ameaças à recuperação</span>
-        <label class="chk"><input type="checkbox" id="pr-amea_gado"> gado</label><label class="chk"><input type="checkbox" id="pr-amea_fogo"> fogo</label><label class="chk"><input type="checkbox" id="pr-amea_capim"> capim invasor</label><label class="chk"><input type="checkbox" id="pr-amea_formiga"> formigas</label><label class="chk"><input type="checkbox" id="pr-amea_maq"> máquinas</label><label class="chk"><input type="checkbox" id="pr-amea_erosao"> erosão</label></div>
+        <label class="chk"><input type="checkbox" id="pr-amea_gado"> gado</label><label class="chk"><input type="checkbox" id="pr-amea_fogo"> fogo</label><label class="chk"><input type="checkbox" id="pr-amea_capim"> capim invasor</label><label class="chk"><input type="checkbox" id="pr-amea_formiga"> formigas</label><label class="chk"><input type="checkbox" id="pr-amea_maq"> máquinas</label><label class="chk"><input type="checkbox" id="pr-amea_erosao"> erosão</label><label class="chk"><input type="checkbox" id="pr-amea_cana"> canavial ou estrada na divisa</label><label class="chk"><input type="checkbox" id="pr-amea_montante"> cana ou solo exposto morro acima</label></div>
       <label>Início do plantio<input id="pr-inicio" type="month"></label>
       <label>Duração<select id="pr-anos"><option value="3">3 anos</option><option value="4">4 anos</option></select></label>
     </fieldset>
+    <details class="prq"><summary>Opcionais: monitoramento, mudas e carbono</summary>
+      <div class="prf-op">
+      <label>Valores de referência dos indicadores<select id="pr-protocolo"><option value="">os do protocolo do estado, se houver</option><option value="sp">usar os de São Paulo (SMA 32/2014) como referência</option></select></label>
+      <label>Vegetação de referência<select id="pr-veg_ref"><option value="floresta">floresta</option><option value="cerrado">cerrado</option><option value="aberta">formação aberta ou mangue</option></select></label>
+      <label class="l2 chk"><input type="checkbox" id="pr-rastreio"> exigir rastreabilidade das mudas e sementes (RENASEM, lote, matrizes)</label>
+      <label class="l2 chk"><input type="checkbox" id="pr-carbono"> estimar o carbono acumulado (estimativa grosseira)</label>
+      </div>
+    </details>
     <details class="prq" open><summary>Perguntas da área: responda o que souber</summary>
       <p class="sub">Cada resposta ajusta o método de cada parte da área (regras do roteiro da Embrapa, Documentos 373) e a lista de espécies (Flora e Funga do Brasil + registros do GBIF no entorno). O que você já mediu na aba Campo entra sozinho.</p>
       <div id="pr-perguntas"></div>
@@ -477,6 +503,9 @@ dialog h1{font-size:19px}
 <script src="ferramentas.js"></script>
 <script src="solo.js"></script>
 <script src="app.js"></script>
+<script src="car.js"></script>
+<script src="cerca.js"></script>
+<script src="protocolo.js"></script>
 <script src="prad.js"></script>
 <script src="especies.js"></script>
 <script src="viveiros.js"></script>

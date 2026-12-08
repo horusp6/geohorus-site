@@ -623,16 +623,17 @@ function rodarAnimacao() {
 function abrirCampo(r) {
   if (!r || r.fora) { $('t-campo-corpo').innerHTML = '<p class="sub">O sorteio de parcelas usa as classes do satélite, que existem só dentro do município-base. Abra ou desenhe uma área ali.</p>'; return; }
   if (!r.classes) { $('t-campo-corpo').innerHTML = '<p class="sub">Calculando as classes da área…</p>'; return; }
+  if (r.campoModo === 'cbrn' && typeof abrirCampoCBRN === 'function') return abrirCampoCBRN(r);   // protocolo 25 × 4 m (protocolo.js)
   const nSug = Math.max(3, Math.min(20, Math.round(Math.sqrt(r.areaHa) * 3)));
   r.campo = r.campo || { n: nSug, parcelas: null, dados: {} };
   $('t-campo-corpo').innerHTML = `<p class="sub">O satélite diz onde olhar; o campo confirma. A ferramenta sorteia parcelas dentro da área, distribuídas pelas classes, e diz o que medir em cada subparcela. Os dados de campo completam o diagnóstico.</p>
     ${animacaoCampo()}
-    <div class="campo q"><label for="cp-n">Número de parcelas</label><input id="cp-n" type="number" min="1" max="60" value="${r.campo.n}">
+    <div class="campo q">${typeof seletorCampo === 'function' ? seletorCampo(r) : ''}<label for="cp-n">Número de parcelas</label><input id="cp-n" type="number" min="1" max="60" value="${r.campo.n}">
     <label for="cp-w">Parcela: largura × comprimento (m)</label><span class="dupla"><input id="cp-w" type="number" min="2" max="50" value="${NIVEIS[0].w}"> × <input id="cp-l" type="number" min="2" max="200" value="${NIVEIS[0].l}"></span></div>
     <div class="botoes"><button class="forte" id="cp-sortear">Sortear parcelas no mapa</button><button id="cp-kml" disabled>Baixar KML</button><button id="cp-ficha" disabled>Ficha de campo (PDF)</button></div>
     <div id="cp-res"></div>
     <p class="fonte">Tamanhos de exemplo: a norma não fixa o tamanho da parcela, que deve ser justificado e adaptado à vegetação (ajuste acima). Indicadores de campo do roteiro da Embrapa (Documentos 373, 2021): regenerantes por hectare, número de espécies nativas e cobertura de invasoras.</p>`;
-  rodarAnimacao();
+  rodarAnimacao(); if (typeof ligarSeletorCampo === 'function') ligarSeletorCampo(r);
   $('cp-sortear').onclick = () => { r.campo.n = Math.max(1, Math.min(60, +$('cp-n').value || nSug)); NIVEIS[0].w = Math.max(2, +$('cp-w').value || 10); NIVEIS[0].l = Math.max(2, +$('cp-l').value || 50); if (r.campo.parcelas) semente++; r.campo.parcelas = sortearParcelas(r, r.campo.n); r.campo.dados = {}; mostrarParcelas(r); };
   $('cp-kml').onclick = () => baixarKML(r);
   $('cp-ficha').onclick = () => fichaCampo(r);

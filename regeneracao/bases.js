@@ -1,7 +1,8 @@
 // bases.js · Diagnóstico por bases oficiais (IBGE, SGB, SICAR), consultadas ao vivo pelo navegador.
 // Funciona para qualquer polígono no Brasil: os serviços WFS liberam acesso direto (CORS).
-// Nada é guardado: a consulta sai do navegador de quem usa. Imóveis do CAR entram só como números
-// (quantos tocam a área, situação, sobreposição), nunca com código nem contorno.
+// Nada é guardado: a consulta sai do navegador de quem usa. Na tabela, imóveis do CAR entram só como números
+// (quantos tocam a área, situação, sobreposição). O imóvel principal (código, área, módulos fiscais e contorno,
+// dados públicos do SICAR) vai para o painel do Código Florestal (car.js), só na tela, nunca no repositório.
 'use strict';
 (function () {
   const IBGE = 'https://geoservicos.ibge.gov.br/geoserver/ows', SGB = 'https://geoservicos.sgb.gov.br/geoserver/ows',
@@ -130,6 +131,7 @@
         out.camadas.hidro = { feats: f, linhas: true, titulo: `Rios oficiais (IBGE ${esc})` };
         const d = L.length ? distArea(A, L) : Infinity;
         let em30 = 0; if (L.length) for (const p of A.pts) { let m = Infinity; for (const l of L) for (let i = 0; i < l.length - 1 && m > 30; i++) m = Math.min(m, dSeg(p, l[i], l[i + 1], A.kx)); if (m <= 30) em30++; }
+        out.app30 = L.length ? em30 / A.pts.length : 0; out.hidroDist = d;   // usados pelo painel do Código Florestal (car.js)
         out.legal.push({ id: 'hidro', item: 'Curso d’água oficial', valor: !L.length ? 'nenhum até 1,5 km' : d < 1 ? `atravessa a área · ${Math.round(em30 / A.pts.length * 100)}% da área a até 30 m` : `a ${Math.round(d)} m`, nivel: L.length && d <= 30 ? 1 : 0, nota: L.length && d <= 30 ? 'APP de 30 m no mínimo (Lei 12.651/2012, art. 4º), conforme a largura do rio' : '', fonte: `IBGE, Base Cartográfica ${esc}` });
       }),
       tarefa('Unidades de conservação', async () => {
@@ -152,6 +154,10 @@
         for (const [x, y] of A.pts) { let k = 0; P.forEach((o, i) => { if (dentroPolis(x, y, o.p)) { k++; toca.add(i); } }); if (k) cob++; if (k > 1) sob++; }
         const st = {}; [...toca].forEach(i => { const s = { AT: 'ativo', PE: 'pendente', SU: 'suspenso', CA: 'cancelado' }[P[i].s] || P[i].s; st[s] = (st[s] || 0) + 1; });
         const cond = {}; [...toca].forEach(i => { if (P[i].c) cond[P[i].c] = (cond[P[i].c] || 0) + 1; });
+        // imóvel principal (o que cobre mais pontos da área): área, módulos fiscais e condição, para as regras do Código Florestal.
+        // Fica só na memória do navegador (consulta pública ao vivo); não entra no repositório.
+        const conta = new Map(); for (const [x, y] of A.pts) P.forEach((o, i) => { if (dentroPolis(x, y, o.p)) conta.set(i, (conta.get(i) || 0) + 1); });
+        out.carImoveis = [...conta.entries()].sort((u, v) => v[1] - u[1]).map(([i, k]) => { const pr = f[i].properties; return { cod: pr.cod_imovel, ha: +pr.area, mf: +pr.m_fiscal, cond: limpa(pr.condicao), status: pr.status_imovel, tipo: pr.tipo_imovel, frac: k / A.pts.length, geom: f[i].geometry }; });
         out.legal.push({ id: 'car', item: 'Imóveis no CAR', valor: toca.size ? `${toca.size} imóvel(is) tocam a área (${Object.entries(st).map(([k, v]) => v + ' ' + k).join(', ')}) · ${Math.round(cob / A.pts.length * 100)}% da área coberta por CAR` + (sob ? ` · ${Math.round(sob / A.pts.length * 100)}% com CARs sobrepostos` : '') : 'nenhum imóvel do CAR sobre a área', det: Object.entries(cond).map(([k, v]) => `${v}× ${k}`).join(' · '), nivel: sob ? 1 : 0, nota: sob ? 'sobreposição entre CARs: resolver antes do PRA/PRAD' : toca.size ? 'APP e Reserva Legal declaradas: baixar os shapes do imóvel no SICAR para cruzar' : '', fonte: 'SICAR/SFB, imóveis (sem código nem contorno)' });
       }),
     ]);
