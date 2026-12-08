@@ -9,6 +9,9 @@ Itens combinados que ainda não entraram, com o motivo e o que falta para entrar
 | Espécie × viveiro | O RENASEM não diz quais espécies cada viveiro produz | Lista de viveiros com espécies (parceiros acadêmicos e redes de sementes) ou pesquisa por telefone |
 | APP e Reserva Legal do CAR sem baixar arquivo | O WFS público do SICAR só traz o contorno do imóvel. A API "SICAR Tema" do Conecta gov.br traz os temas, mas só para órgãos públicos | Parceria com um órgão (IMA, Embrapa, SFB) que dê acesso à API; até lá, o usuário abre o arquivo do imóvel ou as bases do município baixadas na consulta pública do SICAR |
 | Camadas do IMAGIS (IMA/AL) | O portal imagis.com.br não abriu em 08/12/2026 | Tentar de novo e ver se há WMS/WFS público de CAR, UCs estaduais e áreas embargadas |
+| Valores do sistema nacional de indicadores (Ibama, ICMBio, Embrapa, SFB, 2026) | Os 4 indicadores (cobertura, regenerantes, riqueza, invasoras; mínimo de 4 anos) saíram em notícia, mas os valores por formação não foram achados publicados | Documento final; base preliminar: Ibama, Anexo 1 "estado da arte" |
+| Modo órgão: fila de vistoria | Ideia nova (08/12) | Subir vários polígonos de PRADA e ordenar por risco (verde caindo, perda, fogo, estrada) |
+| Dossiê de quitação aos 4 anos | Ideia nova (08/12) | Juntar campo, satélite, fotos e Código Florestal num PDF para encerrar o Termo de Compromisso |
 | Protocolos de outros estados | Só AL e SP estão cadastrados | Conferir as normas estaduais uma a uma (MG, PR, RJ, ES, BA, PE…) |
 
 
