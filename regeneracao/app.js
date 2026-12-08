@@ -22,6 +22,19 @@ L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(mapa);
 const gArea = L.layerGroup().addTo(mapa), gDes = L.layerGroup().addTo(mapa);
 function alturaFicha() { document.documentElement.style.setProperty('--ficha-h', (innerWidth < 900 ? $('ficha').offsetHeight : 0) + 'px'); }
 new ResizeObserver(alturaFicha).observe($('ficha'));
+// celular: o puxador alterna o painel entre baixo (vê o mapa), meio e alto (lê tudo); arrastar para cima ou para baixo também
+(() => {
+  const f = $('ficha'), pu = $('puxador'), ordem = ['min', 'meio', 'max'];
+  const por = alt => { f.dataset.alt = alt; if (alt === 'min') f.scrollTop = 0; };
+  let y0 = null;
+  pu.addEventListener('pointerdown', e => { y0 = e.clientY; pu.setPointerCapture(e.pointerId); });
+  pu.addEventListener('pointerup', e => {
+    if (y0 === null) return; const dy = e.clientY - y0; y0 = null; const k = ordem.indexOf(f.dataset.alt || 'meio');
+    if (Math.abs(dy) < 12) por(k === 2 ? 'min' : ordem[k + 1]); else por(ordem[Math.max(0, Math.min(2, k + (dy < 0 ? 1 : -1)))]);
+  });
+  pu.addEventListener('keydown', e => { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); const k = ordem.indexOf(f.dataset.alt || 'meio'); por(ordem[Math.max(0, Math.min(2, k + (e.key === 'ArrowUp' ? 1 : -1)))]); } });
+  window.painelCelular = por;
+})();
 
 // ---------- estado ----------
 let M, B, ND, S1 = null, RF, EX;      // metadados, camadas base, cubo NDVI, cubo radar, radar/fogo meta, exemplos

@@ -202,6 +202,26 @@ dialog h1{font-size:19px}
   .prad .pr-carimbo table{margin:0;font-size:7pt}.prad .pr-carimbo td{border:0;border-bottom:1px solid #ccc;padding:1px 6px}.prad .pr-carimbo td:first-child{width:32%;color:#444}
 }
 @media (prefers-reduced-motion:reduce){.barra i{transition:none}}
+/* celular: painel de baixo com 3 alturas, ferramentas de desenho recolhidas, foto e localização sempre à mão */
+.puxador{display:none}
+.cel-bt{width:34px;height:34px;border:2px solid rgba(0,0,0,.2);border-radius:4px;background:#fff;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.cel-bt[aria-pressed=true]{background:var(--ink);color:#fff}
+.voce{width:16px;height:16px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 2px rgba(26,115,232,.35)}
+@media (max-width:899px){
+  .ficha::before{display:none}
+  .puxador{display:block;width:100%;height:22px;margin:-6px 0 6px;border:0;background:none;cursor:pointer;touch-action:none;position:sticky;top:-8px;z-index:2}
+  .puxador::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--line);margin:8px auto}
+  .ficha{transition:max-height .2s ease}
+  .ficha[data-alt=min]{max-height:22vh}
+  .ficha[data-alt=max]{max-height:88vh}
+  .leaflet-control-zoom{display:none}
+  .leaflet-top.leaflet-right{display:flex;flex-direction:column;align-items:flex-end}
+  .leaflet-top.leaflet-right .ft-bt,.leaflet-top.leaflet-right .cel-bt{width:44px;height:44px;order:-1}
+  .leaflet-pm-toolbar{display:none}
+  body.desenhando .leaflet-pm-toolbar{display:block}
+}
+@media (min-width:900px){.cel-so{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -209,6 +229,7 @@ dialog h1{font-size:19px}
 <div class="topo"><b>Monitor de Regeneração</b><div class="sep"></div><span>prévia · GEO HORUS</span></div>
 
 <section class="ficha" id="ficha" aria-live="polite">
+  <button class="puxador" id="puxador" type="button" aria-label="Aumentar ou diminuir o painel"></button>
 
   <div id="p-carga">
     <h1 id="carga-h">Carregando as bases…</h1>
@@ -225,7 +246,7 @@ dialog h1{font-size:19px}
       <label class="bt" for="arq">Abrir KML, KMZ ou GeoJSON</label>
       <input type="file" id="arq" accept=".kml,.kmz,.geojson,.json" hidden>
     </div>
-    <p class="sub">Na barra à direita do mapa: polígono, retângulo, linha (vira faixa, ex.: APP de rio) e ponto (vira círculo, ex.: nascente). Depois dá para <b>editar os cantos, mover ou apagar</b> a área, e o estudo refaz sozinho.</p>
+    <p class="sub">Na barra à direita do mapa<span class="cel-so"> (no celular, toque no lápis para abrir)</span>: polígono, retângulo, linha (vira faixa, ex.: APP de rio) e ponto (vira círculo, ex.: nascente). Depois dá para <b>editar os cantos, mover ou apagar</b> a área, e o estudo refaz sozinho.</p>
     <div hidden>
     </div>
     <p class="sub" data-jan="murici">O estudo completo roda em qualquer ponto do município de Murici (AL), 418 km², o município-base desta prévia (linha branca). Desenhe a área ou abra um KML. Fora de Murici, em qualquer lugar do Brasil, sai o meio físico e a situação legal com bases oficiais. Os exemplos ficam dentro da Estação Ecológica de Murici, que é terra pública.</p>
@@ -460,5 +481,6 @@ dialog h1{font-size:19px}
 <script src="especies.js"></script>
 <script src="viveiros.js"></script>
 <script src="fotos.js"></script>
+<script src="celular.js"></script>
 </body>
 </html>
