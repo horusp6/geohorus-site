@@ -1,0 +1,15 @@
+# Monitor de Regeneração: ideias na retaguarda
+
+Itens combinados que ainda não entraram, com o motivo e o que falta para entrar. Atualizado em 08/12/2026.
+
+| Item | Por que ainda não entrou | O que falta para entrar |
+|---|---|---|
+| Perda de solo (USLE) por área | Os fatores C (cobertura) e P (práticas) usados na aula não foram conferidos na fonte | Fonte primária de C e P para cana, pasto e mata no Nordeste; K pode vir do MapBiomas Solo e LS do relevo (Copernicus DEM) |
+| Carbono acumulado | A taxa de 4,1 t C/ha/ano da aula não foi conferida. Hoje entra só como opção, com aviso ⚠️ | Artigo de origem da taxa ou taxa por bioma de fonte conferida |
+| Espécie × viveiro | O RENASEM não diz quais espécies cada viveiro produz | Lista de viveiros com espécies (parceiros acadêmicos e redes de sementes) ou pesquisa por telefone |
+| APP e Reserva Legal do CAR sem baixar arquivo | O WFS público do SICAR só traz o contorno do imóvel. A API "SICAR Tema" do Conecta gov.br traz os temas, mas só para órgãos públicos | Parceria com um órgão (IMA, Embrapa, SFB) que dê acesso à API; até lá, o usuário abre o arquivo do imóvel ou as bases do município baixadas na consulta pública do SICAR |
+| Camadas do IMAGIS (IMA/AL) | O portal imagis.com.br não abriu em 08/12/2026 | Tentar de novo e ver se há WMS/WFS público de CAR, UCs estaduais e áreas embargadas |
+| Protocolos de outros estados | Só AL e SP estão cadastrados | Conferir as normas estaduais uma a uma (MG, PR, RJ, ES, BA, PE…) |
+
+
+Já resolvido: estradas no entorno pelo OpenStreetMap (osm.js, consulta ao vivo no navegador; o mapa pode estar incompleto no campo).

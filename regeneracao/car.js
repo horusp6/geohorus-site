@@ -66,6 +66,17 @@ async function cfLerArquivo(file, polis) {
   return { arquivo: file.name, temas, frac };
 }
 
+// vários arquivos (as bases do município vêm um tema por arquivo): junta os temas e recalcula
+async function cfLerVarios(files, polis) {
+  if (files.length === 1) return cfLerArquivo(files[0], polis);
+  const temas = {}, lidos = [], falhas = [];
+  for (const f of files) { try { const d = await cfLerArquivo(f, polis); lidos.push(f.name); for (const [t, fs] of Object.entries(d.temas)) (temas[t] = temas[t] || []).push(...fs); } catch (e) { falhas.push(f.name); } }
+  if (!Object.keys(temas).length) throw new Error('nenhum dos arquivos tem temas do CAR sobre esta área');
+  const A = cfPontos(polis), frac = {};
+  for (const [t, fs] of Object.entries(temas)) { const P = fs.flatMap(f => cfPolis(f.geometry)); frac[t] = A.pts.filter(([x, y]) => cfDentro(x, y, P)).length / A.pts.length; }
+  return { arquivo: lidos.length > 2 ? lidos.length + ' arquivos' : lidos.join(' + '), temas, frac };
+}
+
 // ---------- dados do caso ----------
 function cfContexto(r) {
   const B = r.bases || {}, uf = B.uf || null, imv = (B.carImoveis || [])[0] || null;
@@ -133,8 +144,8 @@ function mostrarLegal(r) {
   const D = c.D, decl = D ? `<table class="bases-t"><tr><th>Declarado no CAR (${esc(D.arquivo)})</th><th>% da área</th></tr>${Object.entries(D.frac).filter(([t]) => t !== 'imovel').map(([t, f]) => `<tr><td><i class="sw" style="background:${COR_TEMA[t]}"></i>${NOME_TEMA[t]}</td><td>${Math.round(f * 100)}%</td></tr>`).join('')}</table>` : '';
   el.innerHTML = `${imovelH}
     <details class="cf-op"><summary>Abrir o CAR do imóvel (APP, Reserva Legal, área consolidada) · opcional</summary>
-      <p class="sub">Baixe no SICAR o arquivo do imóvel (ou a base do município) e abra aqui. O arquivo é lido só neste navegador.</p>
-      <div class="botoes"><label class="bt">Escolher arquivo .zip<input id="cf-arq" type="file" accept=".zip,.geojson,.json" hidden></label></div>
+      <p class="sub">Baixe no SICAR o arquivo do imóvel, ou, na consulta pública do SICAR, as bases do município (APP, Reserva Legal, área consolidada…), e abra aqui. Dá para escolher vários arquivos de uma vez. Eles são lidos só neste navegador e não vão para nenhum servidor.</p>
+      <div class="botoes"><label class="bt">Escolher arquivo .zip<input id="cf-arq" type="file" accept=".zip,.geojson,.json" multiple hidden></label></div>
       <div class="campo"><label for="cf-mf">Módulos fiscais (se o SICAR não trouxe ou for outro imóvel)</label><input id="cf-mf" type="number" inputmode="decimal" min="0" step="0.1" value="${Number.isFinite(CF.mfManual) ? CF.mfManual : ''}" placeholder="ex.: 3,5"></div>
       <p class="fonte" id="cf-msg" role="status"></p>
     </details>
@@ -149,9 +160,9 @@ function mostrarLegal(r) {
   if ($('cf-ver')) $('cf-ver').onclick = () => { if (CF.camada) { mapa.removeLayer(CF.camada); CF.camada = null; } else if (imv && imv.geom) { CF.camada = L.geoJSON(imv.geom, { pmIgnore: true, interactive: false, style: { color: '#ffd54f', weight: 2.5, dashArray: '6 4', fillOpacity: 0 } }).addTo(mapa); } mostrarLegal(r); };
   $('cf-mf').onchange = () => { const v = parseFloat(String($('cf-mf').value).replace(',', '.')); CF.mfManual = Number.isFinite(v) && v > 0 ? v : null; mostrarLegal(r); };
   $('cf-arq').onchange = async e => {
-    const f = e.target.files[0]; if (!f) return; $('cf-msg').textContent = 'Lendo o arquivo…';
+    const fs = [...e.target.files]; if (!fs.length) return; $('cf-msg').textContent = fs.length > 1 ? `Lendo ${fs.length} arquivos…` : 'Lendo o arquivo…';
     try {
-      const d = await cfLerArquivo(f, r.polis); CF.declarado = { ...d, r };
+      const d = await cfLerVarios(fs, r.polis); CF.declarado = { ...d, r };
       if (CF.decl) mapa.removeLayer(CF.decl);
       CF.decl = L.layerGroup(Object.entries(d.temas).filter(([t]) => t !== 'imovel').map(([t, fs]) => L.geoJSON({ type: 'FeatureCollection', features: fs }, { pmIgnore: true, style: { color: COR_TEMA[t], weight: 1.5, fillColor: COR_TEMA[t], fillOpacity: .25 } }).bindTooltip(NOME_TEMA[t] + ' (CAR)', { sticky: true }))).addTo(mapa);
       gArea.eachLayer(l => l.bringToFront && l.bringToFront());
@@ -165,8 +176,9 @@ function cfNovaArea(r) {
   if (CF.camada) { mapa.removeLayer(CF.camada); CF.camada = null; }
   if ($('legal-cf')) $('legal-cf').innerHTML = '<p class="fonte">Consultando o SICAR…</p>';
   if ($('det-cerca') && $('det-cerca').open && typeof abrirCerca === 'function') abrirCerca(r);
+  if (typeof osmEntorno === 'function') osmEntorno(r);
 }
-function limparLegal() { if (CF.camada) { mapa.removeLayer(CF.camada); CF.camada = null; } if (CF.decl) { mapa.removeLayer(CF.decl); CF.decl = null; } CF.declarado = null; }
+function limparLegal() { if ($('osm-risco')) $('osm-risco').innerHTML = ''; if (CF.camada) { mapa.removeLayer(CF.camada); CF.camada = null; } if (CF.decl) { mapa.removeLayer(CF.decl); CF.decl = null; } CF.declarado = null; }
 
 // ---------- PRAD: preencher o formulário e o item do Código Florestal ----------
 function cfPreencher() {

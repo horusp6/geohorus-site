@@ -5,7 +5,10 @@
 //  - SP: Resolução SMA nº 32/2014, Anexo I (valores intermediários de referência aos 3, 5, 10, 15 e 20 anos; níveis crítico,
 //    mínimo e adequado, art. 17) e Portaria CBRN nº 01/2015 (parcelas de 25 × 4 m, nº = ha + 4, máx. 50; ≤ 1 ha = 5;
 //    cobertura pela linha central; regenerantes nativos lenhosos com altura ≥ 50 cm e CAP < 15 cm).
-//  - AL: sem protocolo estadual próprio de monitoramento achado; o IMA divulga e aplica a norma do Ibama.
+//  - AL (busca no site do IMA, 08/12/2026): Termo de Referência de PRAD do IMA (arquivo publicado em 06/2025; texto baseado na
+//    IN Ibama 4/2011; licenciamento pela Res. CEPRAM 10/2018), item 12 Monitoramento (amostragem, vistoria, fotos, SR) e item 13
+//    cronograma semestral; IN IMA 02/2023 (CAR/PRA) arts. 29 (PRADA; simplificado até 4 MF), 34 (RL em 20 anos), 38 (relatório
+//    final), 47 e 48 (vistoria por amostragem, relatórios, imagens de satélite). Sem valores numéricos de indicadores.
 //  - Sugestão (não é norma): regra prática do Prof. Ricardo Viani (aula de Métodos de Restauração, 28/11/2026): esperar 1 a 3 anos
 //    sem uso e medir; com 3.000 ou mais regenerantes nativos/ha acima de 50 cm, conduzir a regeneração.
 'use strict';
@@ -19,7 +22,7 @@ const SMA32 = {
 };
 const PROTOCOLOS = {
   SP: { nome: 'São Paulo', norma: 'Resolução SMA nº 32/2014 e Portaria CBRN nº 01/2015', valores: true, txt: 'Protocolo oficial: 3 indicadores (cobertura do solo com vegetação nativa, densidade e número de espécies de regenerantes nativos), medidos aos 3, 5, 10, 15 e 20 anos, em parcelas de 25 × 4 m.' },
-  AL: { nome: 'Alagoas', norma: 'IN Ibama nº 14/2024 (aplicada pelo IMA/AL)', valores: false, txt: 'Alagoas não tem protocolo estadual próprio de monitoramento da restauração: o IMA aplica a norma do Ibama, que exige indicadores claros e mensuráveis, sem valores fixos. O Programa de Regularização Ambiental (PRA) do estado está em revisão. Como referência técnica, dá para usar os valores da norma de São Paulo.' },
+  AL: { nome: 'Alagoas', norma: 'Termo de Referência de PRAD do IMA/AL e IN IMA nº 02/2023 (CAR e PRA), com a IN Ibama nº 14/2024', valores: false, txt: 'Alagoas tem regras próprias de forma, mas não tem valores de referência. O Termo de Referência de PRAD do IMA pede métodos de monitoramento capazes de mostrar sucesso ou insucesso: amostragem, vistoria no local, fotografias e, se preciso, sensoriamento remoto. Pede também cronograma físico-financeiro por semestre (1º ao 3º ano e anos seguintes), com a entrega dos relatórios. No PRA, a IN IMA nº 02/2023 prevê PRADA (simplificado até 4 módulos fiscais), relatório final e acompanhamento por relatórios, imagens de satélite e vistorias por amostragem (arts. 29, 38, 47 e 48). A IN do PRA está em revisão. Como não há números oficiais, dá para usar os valores de São Paulo como referência técnica.' },
 };
 const PROT_OUTRO = { nome: '', norma: 'IN Ibama nº 14/2024', valores: false, txt: 'Protocolo deste estado ainda não cadastrado na plataforma (os estados entram aos poucos). Vale a IN Ibama nº 14/2024, que manda seguir o protocolo do órgão estadual quando houver (art. 35). Como referência técnica, dá para usar os valores da norma de São Paulo.' };
 const protUF = uf => PROTOCOLOS[uf] || { ...PROT_OUTRO, nome: uf || 'estado não identificado' };
