@@ -357,6 +357,7 @@ const AVISO = {
 };
 async function abrirArea(polis, nome, desc, extra = {}, editado = false) {
   let motivo = MUN ? null : 'janela';
+  if ($('viv-res')) $('viv-res').innerHTML = '';
   if (MUN) {
     const bl = escolherBloco(polis);
     if (!bl) motivo = 'grande';
@@ -499,7 +500,7 @@ $('b-pdf').onclick = async () => {
     document.querySelectorAll('[data-jan]').forEach(el => el.hidden = el.dataset.jan !== JAN);
     painel('p-inicio');
     const caso = EX.features.find(f => f.properties.abrir);
-    window.regeneracao = { mapa, abrirArea, estado: () => atual, EX };
+    window.regeneracao = { mapa, abrirArea, estado: () => atual, EX, ctl: () => ctl };
     if (caso) { abrirEx(caso); return; }
     const [a, b, c, d] = VISTA; mapa.fitBounds([[b, a], [d, c]], { paddingTopLeft: [10, 60], paddingBottomRight: innerWidth >= 900 ? [470, 10] : [10, Math.min(innerHeight * .55, 420)] });
   } catch (e) { $('carga-t').textContent = 'Não consegui carregar as bases: ' + e.message; }

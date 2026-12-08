@@ -264,9 +264,12 @@ async function gerarPRAD() {
     if (dentro && (!parc || !parc.length)) { const n = Math.max(3, Math.min(30, Math.ceil(r.areaHa))); parc = sortearParcelas(r, n); }
     passo('Escolhendo as espécies (Flora e Funga do Brasil + GBIF)…');
     const esp = await sugerirEspecies(r, a, UNI.map(u => u.m)).catch(e => ({ erro: e.message }));
+    passo('Procurando viveiros credenciados (RENASEM)…');
+    const viv = typeof viveirosPRAD === 'function' ? await viveirosPRAD(r).catch(() => null) : null;
+    const fotosA = typeof fotosDaArea === 'function' ? await fotosDaArea(r).catch(() => []) : [];
     passo('Desenhando as pranchas…');
     const pr = await pranchasPRAD(r, f, mem, UNI, parc || [], dentro, a);
-    PRAD_DADOS = { r, f, mem, cl, bac, cen, tr, UNI, mudas, parc: parc || [], a, esp };
+    PRAD_DADOS = { r, f, mem, cl, bac, cen, tr, UNI, mudas, parc: parc || [], a, esp, viv, fotosA };
     passo('Escrevendo o PRAD…');
     $('relatorio').className = 'prad';
     $('relatorio').innerHTML = textoPRAD(PRAD_DADOS, pr);
@@ -333,7 +336,7 @@ async function pranchasPRAD(r, f, mem, UNI, parc, dentro, a = {}) {
 
 // ---------- texto do PRAD ----------
 function textoPRAD(D, pr) {
-  const { r, f, mem, cl, bac, cen, tr, UNI, mudas, parc, a = {}, esp = {} } = D, B = r.bases || { temas: [], legal: [] };
+  const { r, f, mem, cl, bac, cen, tr, UNI, mudas, parc, a = {}, esp = {}, viv = null, fotosA = [] } = D, B = r.bases || { temas: [], legal: [] };
   const ha = mem.areaT / 1e4, haS = fmtHa(ha), [lon0, lat0] = centroide(r.polis), [E0, N0] = paraUTM(lat0, lon0, mem.fuso);
   const tema = id => (B.temas.find(t => t.id === id) || { itens: [] }).itens, prim = id => tema(id)[0], legal = id => B.legal.find(l => l.id === id);
   const lista = id => tema(id).filter(i => i.frac >= .05).map(i => `${esc(i.rotulo)} (${pct(i.frac)})`).join('; ') || 'não consultado';
@@ -500,6 +503,8 @@ function textoPRAD(D, pr) {
   <p>O registro fotográfico, com data e coordenadas em graus, minutos e segundos, deve ser feito antes da implantação nos pontos fixos do Quadro ${quadro.n + 1}, com a mesma visada em todas as campanhas (TR, item 8; Anexo IV, item 11).</p>
   ${Qd('Pontos fotográficos fixos')}
   <table><tr><th>Ponto</th><th>Parcela</th><th>Latitude</th><th>Longitude</th><th>Visadas</th></tr>${fotos}</table>
+  ${fotosA.length ? `<h3>Registro fotográfico da área</h3><p>Fotos tiradas na área e no seu entorno de 100 m, com data, coordenadas e azimute da visada.</p>
+  <div class="pr-fotos">${fotosA.map((x, i) => `<figure><img src="${x.url}" alt=""><figcaption><b>Foto ${i + 1}.</b> ${fmtDataHora(x.data)} · ${gms(x.lat, 'lat')}, ${gms(x.lon, 'lon')}${x.az != null ? ` · azimute ${Math.round(x.az)}° (${rumoTxt(x.az)})` : ''}</figcaption></figure>`).join('')}</div>` : ''}
 
   ${sec('Diagnóstico e cenário ambiental')}
   <p>O cenário ambiental orienta o Termo de Referência e a escolha dos métodos (arts. 6º a 8º). Pelos dados da área:</p>
@@ -548,6 +553,10 @@ function textoPRAD(D, pr) {
   <table class="esp"><tr><th>Família</th><th>Nome científico</th><th>Nome popular</th><th>Grupo ecológico</th></tr>${ESPECIES_MA_NE.map(e => `<tr><td>${e.fam}</td><td><i>${e.sp}</i></td><td>${e.pop || '—'}</td><td>${GRUPO[e.g]}</td></tr>`).join('')}</table>
   <p class="nota-ed">A sugestão por local não respondeu${esp.erro ? ' (' + esc(esp.erro) + ')' : ''}; entrou a lista-base da GEO HORUS para Mata Atlântica do Nordeste, adaptada de Dantas et al. (2017). Conferir nomenclatura, ocorrência na região, listas de ameaçadas e disponibilidade de mudas.</p>`
     : `<p class="nota-ed">A sugestão por local não respondeu${esp.erro ? ' (' + esc(esp.erro) + ')' : ''}. Inserir a lista de espécies nativas da fitofisionomia regional (família, nome científico, nome popular e grupo ecológico), conforme o TR, item 12.</p>`}
+  ${viv && viv.lista.length ? `${Qd('Viveiros com inscrição válida no RENASEM mais próximos da área')}
+  <table class="esp"><tr><th>Distância</th><th>Município</th><th>Produtor</th><th>RENASEM</th><th>Validade</th><th>Telefone</th></tr>${viv.lista.map(v => `<tr><td>${fmtKm(v.km)}</td><td>${esc(v.mun)}/${v.uf}</td><td>${esc(vivNome(v))}${v.cnpj ? '<br><small>CNPJ ' + fmtCNPJ(v.cnpj) + '</small>' : ''}</td><td>${esc(v.ren)}</td><td>${fmtData(v.val)}</td><td>${v.tel && v.tel.tel ? esc(v.tel.tel) : '—'}</td></tr>`).join('')}</table>
+  <p>As mudas serão adquiridas de produtores inscritos no Registro Nacional de Sementes e Mudas (Lei nº 10.711/2003, arts. 8º e 19). Há ${viv.noUF ? viv.noUF.toLocaleString('pt-BR') + ' produtores de mudas com inscrição válida no estado, ' : ''}${viv.ate50} a até 50 km e ${viv.ate100} a até 100 km da área${viv.noUF ? '' : ' com inscrição válida'}.</p>
+  <p class="nota-ed">Fonte: MAPA, RENASEM, consulta pública (atividade Produtor de Mudas, consultada em ${fmtData(viv.consulta)}); distância em linha reta até a sede do município; telefone das empresas fora do MEI pelos dados públicos do CNPJ. O RENASEM inclui produtores de mudas de qualquer espécie: confirmar com cada viveiro a oferta das espécies nativas da lista e pedir a nota com o nº RENASEM do produtor.</p>` : ''}
   <p>Prazo de implantação: início em até 180 dias da assinatura do Termo de Compromisso, observada a estação chuvosa (art. 46, § 1º). O relatório de implantação será entregue em até 30 dias após o plantio (art. 48).</p>
 
   ${sec('Manutenção')}
