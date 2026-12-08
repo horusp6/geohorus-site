@@ -5,10 +5,6 @@ Página pública da GEO HORUS (rota planejada: geohorus.com/mapa-editais/). O Wo
 - `index.html` + `app.js`: a página (Leaflet 1.9.4 pelo cdnjs).
 - `base.json`: contorno dos estados, biomas, semiárido, terras indígenas e as comunidades.
 - `editais.json`: editais e listas oficiais de municípios. **É o único arquivo da conferência de 15 em 15 dias.** Edital com prazo vencido some da página sozinho no dia seguinte ao prazo.
-- Ao abrir, um pop-up pergunta o que a pessoa quer ver (terras indígenas, quilombos, assentamentos, reservas/territórios tradicionais ou tudo), o estado, se quer só lugares com edital aberto e se quer as camadas ambientais. Nada de pontos é desenhado antes dessa escolha. A escolha fica salva no navegador.
-- Busca: ignora acento, maiúscula, hífen e letra dobrada; aceita as palavras em qualquer ordem; acha também pelo povo (TIs), pelo estado e por palavras do tipo (aldeia, tribo, quilombo, assentamento, resex). Sugere "Ir para <município>" e leva o mapa até o resultado.
-- Botão "Editais cadastrados" no mapa abre a lista completa (e os encerrados há pouco). O selo "Última atualização" mostra a data mais recente entre `editais.json` (atualizado) e `base.json` (atualizado_base).
-- Link direto (o pop-up não aparece): `?edital=<id>` (id de editais.json), `?edital=abertos`, `?uf=AL`, `?tipos=I,Q` (A, Q, T, I), `?q=nome`, `?editais=1` (abre a lista).
 - `uf/<UF>.json`: vegetação, rios, nascentes, municípios com indicadores, UCs e áreas prioritárias de cada estado, baixados só quando o mapa chega no estado.
 
 Dados públicos (Brasil, 27 estados): Incra (SIPRA 03/2026 e Acervo Fundiário, cópia de 08/2026 no Internet Archive), Fundação Cultural Palmares (04/2025), IBGE Censo 2022 (territórios quilombolas), MMA/CNUC 08/2025, FUNAI 06/2025 via IPEA, MapBiomas Coleção 11 (2025), IBGE (malha, biomas, vegetação 1:250.000 e BC250 nos estados com camada detalhada), MMA (áreas prioritárias), SUDENE (semiárido) e FBDS (municípios do Recaatingar). Sempre leia o edital oficial antes de montar uma proposta.
