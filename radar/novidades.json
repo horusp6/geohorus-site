@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-07T23:19Z",
+ "atualizado": "2026-12-08T22:26Z",
  "_aviso": "Gerado pelo robô radar/scripts/atualizar_radar.py. Não editar à mão: para tirar um item, use 'ocultar' em fontes.json.",
  "temas": {
   "restauracao": "Restauração",
@@ -10,6 +10,16 @@
   "desmatamento": "Desmatamento e fogo"
  },
  "noticias": [
+  {
+   "titulo": "Amazônia registra superfície de água abaixo da média de janeiro a outubro de 2026",
+   "link": "https://brasil.mapbiomas.org/amazonia-registra-superficie-de-agua-abaixo-da-media-de-janeiro-a-outubro-de-2026/",
+   "data": "2026-12-08",
+   "fonte": "mapbiomas",
+   "fonte_nome": "MapBiomas",
+   "temas": [],
+   "regiao": false,
+   "chamada": false
+  },
   {
    "titulo": "Monitorar a restauração fortalece organizações na Amazônia",
    "link": "https://www.wribrasil.org.br/atividades/monitorar-restauracao-fortalece-organizacoes-na-amazonia",
@@ -181,6 +191,19 @@
    "chamada": false
   },
   {
+   "titulo": "Planalto da Bacia do Alto Paraguai perdeu 6,7 milhões de hectares de vegetação nativa em quatro décadas",
+   "link": "https://brasil.mapbiomas.org/planalto-da-bacia-do-alto-paraguai-perdeu-67-milhoes-de-hectares-de-vegetacao-nativa-em-quatro-decadas/",
+   "data": "2026-11-12",
+   "fonte": "mapbiomas",
+   "fonte_nome": "MapBiomas",
+   "temas": [
+    "geo",
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false
+  },
+  {
    "titulo": "Edital Nº 06/2026 – PNAGEI Centelha 3 Alagoas – Fapeal/Secti-AL/Sebrae-AL",
    "link": "https://www.fapeal.br/2026/11/edital-centelha-3-al/",
    "data": "2026-11-12",
@@ -297,6 +320,19 @@
   }
  ],
  "videos": [
+  {
+   "titulo": "Chamada pública - Embrapa Agrossilvipastoril Sinop-MT - Lançamento da Nova Vitrine",
+   "link": "https://www.youtube.com/watch?v=To8nfyNM-bY",
+   "data": "2026-12-08",
+   "fonte": "yt-embrapa",
+   "fonte_nome": "Embrapa",
+   "temas": [
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
+   "video_id": "To8nfyNM-bY"
+  },
   {
    "titulo": "Uso de imagens na composição das estatísticas",
    "link": "https://www.youtube.com/watch?v=YsKeXxkOsgE",
@@ -487,7 +523,7 @@
  "fontes_ok": [
   {
    "fonte": "mapbiomas",
-   "itens": 7
+   "itens": 8
   },
   {
    "fonte": "ibama",
@@ -515,7 +551,7 @@
   },
   {
    "fonte": "oeco",
-   "itens": 4
+   "itens": 0
   },
   {
    "fonte": "yt-mapbiomas",
@@ -527,7 +563,7 @@
   },
   {
    "fonte": "yt-embrapa",
-   "itens": 0
+   "itens": 1
   },
   {
    "fonte": "yt-ibge",
@@ -535,7 +571,7 @@
   },
   {
    "fonte": "yt-wri",
-   "itens": 5
+   "itens": 3
   }
  ],
  "fontes_erro": []

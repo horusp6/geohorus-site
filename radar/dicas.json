@@ -1,5 +1,5 @@
 {
- "_como_editar": "Dicas escritas pela GEO HORUS (texto próprio, curto). 'revisado': false aparece com o selo RASCUNHO até o Paulo conferir. Link só para fonte oficial.",
+ "_como_editar": "Dicas escritas pela GEO HORUS (texto próprio, curto). 'revisado': false mostra o selo RASCUNHO (dica nova ainda não conferida pelo Paulo). Link só para fonte oficial.",
  "dicas": [
   {
    "id": "car-consulta",
@@ -8,7 +8,7 @@
    "tema": "car",
    "link": "https://www.car.gov.br/#/consultar",
    "link_txt": "Consultar demonstrativo no SICAR",
-   "revisado": false
+   "revisado": true
   },
   {
    "id": "reserva-legal",
@@ -17,7 +17,7 @@
    "tema": "car",
    "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm",
    "link_txt": "Lei 12.651/2012 (Código Florestal)",
-   "revisado": false
+   "revisado": true
   },
   {
    "id": "sigef",
@@ -26,7 +26,7 @@
    "tema": "terra",
    "link": "https://sigef.incra.gov.br/consultar/parcelas/",
    "link_txt": "Consultar parcelas no SIGEF",
-   "revisado": false
+   "revisado": true
   },
   {
    "id": "alerta",
@@ -35,7 +35,7 @@
    "tema": "desmatamento",
    "link": "https://plataforma.alerta.mapbiomas.org/",
    "link_txt": "MapBiomas Alerta",
-   "revisado": false
+   "revisado": true
   },
   {
    "id": "sentinel",
@@ -44,7 +44,7 @@
    "tema": "geo",
    "link": "https://browser.dataspace.copernicus.eu/",
    "link_txt": "Copernicus Browser",
-   "revisado": false
+   "revisado": true
   }
  ]
 }
