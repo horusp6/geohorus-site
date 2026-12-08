@@ -267,9 +267,10 @@ async function gerarPRAD() {
     passo('Procurando viveiros credenciados (RENASEM)…');
     const viv = typeof viveirosPRAD === 'function' ? await viveirosPRAD(r).catch(() => null) : null;
     const fotosA = typeof fotosDaArea === 'function' ? await fotosDaArea(r).catch(() => []) : [];
+    const soloA = dentro && typeof soloDaArea === 'function' ? (r.soloMB !== undefined ? r.soloMB : await soloDaArea(r).catch(() => null)) : null;
     passo('Desenhando as pranchas…');
     const pr = await pranchasPRAD(r, f, mem, UNI, parc || [], dentro, a);
-    PRAD_DADOS = { r, f, mem, cl, bac, cen, tr, UNI, mudas, parc: parc || [], a, esp, viv, fotosA };
+    PRAD_DADOS = { r, f, mem, cl, bac, cen, tr, UNI, mudas, parc: parc || [], a, esp, viv, fotosA, soloA };
     passo('Escrevendo o PRAD…');
     $('relatorio').className = 'prad';
     $('relatorio').innerHTML = textoPRAD(PRAD_DADOS, pr);
@@ -336,7 +337,7 @@ async function pranchasPRAD(r, f, mem, UNI, parc, dentro, a = {}) {
 
 // ---------- texto do PRAD ----------
 function textoPRAD(D, pr) {
-  const { r, f, mem, cl, bac, cen, tr, UNI, mudas, parc, a = {}, esp = {}, viv = null, fotosA = [] } = D, B = r.bases || { temas: [], legal: [] };
+  const { r, f, mem, cl, bac, cen, tr, UNI, mudas, parc, a = {}, esp = {}, viv = null, fotosA = [], soloA = null } = D, B = r.bases || { temas: [], legal: [] };
   const ha = mem.areaT / 1e4, haS = fmtHa(ha), [lon0, lat0] = centroide(r.polis), [E0, N0] = paraUTM(lat0, lon0, mem.fuso);
   const tema = id => (B.temas.find(t => t.id === id) || { itens: [] }).itens, prim = id => tema(id)[0], legal = id => B.legal.find(l => l.id === id);
   const lista = id => tema(id).filter(i => i.frac >= .05).map(i => `${esc(i.rotulo)} (${pct(i.frac)})`).join('; ') || 'não consultado';
@@ -392,6 +393,7 @@ function textoPRAD(D, pr) {
     ['Efetividade', 'Densidade de regenerantes nativos', Number.isFinite(s.reg) ? s.reg.toLocaleString('pt-BR') + ' ind./ha (campo)' : 'medir', '≥ 400 ind./ha a partir do Ano 2', 'subparcelas R2 e R3, semestral'],
     ['Efetividade', 'Densidade de indivíduos arbóreos vivos', '—', '≥ 1.000 ind./ha no fim do projeto (plantio total)', 'parcelas, anual'],
     ['Efetividade', 'Verde do período seco em relação à mata vizinha (NDVI relativo)', Number.isFinite(r.verde) ? pct(r.verde) + ' (Sentinel-2)' : 'medir', 'tendência de alta a cada ano; ≥ 85% na conclusão', 'Sentinel-2, série anual do período seco (aba Acompanhar)'],
+    ...(soloA ? [['Efetividade', 'Carbono orgânico do solo, 0–30 cm', `${fmtT(soloA.carbono)} t/ha (MapBiomas Solo${soloA.ano ? ', ' + soloA.ano : ''})`, Number.isFinite(soloA.carbMata) && soloA.carbono < soloA.carbMata * .95 ? `tendência de alta, rumo aos ${fmtT(soloA.carbMata)} t/ha da mata vizinha` : 'manter ou aumentar', 'análise de solo no início e no fim do projeto; novas coleções do MapBiomas Solo']] : []),
     ['Efetividade', 'Solo exposto e erosão', r.idx ? pct(r.solo) + ' com solo à mostra no seco' : 'medir', 'serapilheira contínua; sem sulcos, ravinas ou voçorocas ativas', 'vistoria semestral e pontos fotográficos'],
     ['Efetividade', 'Ausência de fatores de degradação', ameacas.length ? ameacas.length + ' fator(es) identificado(s)' : '—', 'sem fogo, gado, máquinas ou supressão na área', 'vistoria semestral'],
   ];
@@ -497,7 +499,7 @@ function textoPRAD(D, pr) {
   ${Qd('Situação original (antes da degradação ou ecossistema de referência) e situação atual (TR-PRAD Completo, item 8)')}
   <table><tr><th>Aspecto</th><th>Situação original</th><th>Situação atual</th></tr>
     <tr><td>Relevo e topografia</td><td colspan="2">${r.idx ? `Altitude de ${r.elev[0]} a ${r.elev[1]} m; declividade média de ${nf(declMed, 1)}% (classes de relevo da Embrapa: ${decl.filter(([, v]) => v >= .01).map(([nm, v]) => `${nm}, ${pct(v)}`).join('; ')}; ${mapaRef('Hipsometria')} e ${mapaRef('Declividade')}).` : 'conferir em campo e no MDE.'}</td></tr>
-    <tr><td>Solo e subsolo</td><td>${solosTxt}</td><td>${r.idx ? `${pct(r.solo)} de solo à mostra no período seco. ` : ''}Estado físico (compactação, erosão, horizontes O e A) e fertilidade: descrever na vistoria e por análise de solo.</td></tr>
+    <tr><td>Solo e subsolo</td><td>${solosTxt}</td><td>${r.idx ? `${pct(r.solo)} de solo à mostra no período seco. ` : ''}${soloA ? `MapBiomas Solo (0–30 cm): carbono orgânico de ${fmtT(soloA.carbono)} t/ha${Number.isFinite(soloA.carbMata) ? ` (mata vizinha: ${fmtT(soloA.carbMata)} t/ha)` : ''}; argila ${fmtT(soloA.argila)}%, areia ${fmtT(soloA.areia)}%, silte ${fmtT(soloA.silte)}%; textura ${soloA.textura.slice(0, 2).map(([t, fr]) => `${SOLO_TEX[t]} (${pct(fr)})`).join(' e ')}${Number.isFinite(soloA.pedraMed) ? `; pedras a cerca de ${fmtT(soloA.pedraMed)} cm` : ''}. ${soloA.notas.length ? esc(soloA.notas.join('; ')) + '. ' : ''}Estimativas por modelo, a confirmar pela análise de solo. ` : ''}Estado físico (compactação, erosão, horizontes O e A) e fertilidade: descrever na vistoria e por análise de solo.</td></tr>
     <tr><td>Hidrografia</td><td colspan="2">${hidro ? 'Curso d’água oficial (IBGE): ' + esc(hidro.valor) + '. ' : ''}${r.idx ? `Drenagem modelada: ${r.appHa.rio ? 'há córrego na área ou na faixa de 30 m' : 'sem córrego modelado na área'}${r.appHa.nas ? ' e nascente a até 50 m' : ''} (${mapaRef('APP')}).` : ''}</td></tr>
     <tr><td>Cobertura vegetal</td><td>${r.idx ? `Cobertura arbórea média de ${pct(r.tc2000 / 100)} em 2000 (Hansen/UMD). Vegetação de referência: ${vegeTxt}.` : vegeTxt}</td><td>${r.idx ? Object.entries(cls).filter(([, v]) => v.ha > .005).sort((a, b) => b[1].ha - a[1].ha).map(([c, v]) => `${CLASSES[c].n}: ${fmtHa(v.ha)}`).join('; ') + `. Mata remanescente ${Number.isFinite(r.dMin) ? 'a ' + Math.round(r.dMin) + ' m' : 'além de 650 m'}; ${pct(r.mata600)} do entorno de 600 m é mata (${mapaRef('Uso e cobertura')}).` : 'descrever na vistoria.'}</td></tr></table>
   <p>O registro fotográfico, com data e coordenadas em graus, minutos e segundos, deve ser feito antes da implantação nos pontos fixos do Quadro ${quadro.n + 1}, com a mesma visada em todas as campanhas (TR, item 8; Anexo IV, item 11).</p>
@@ -617,6 +619,7 @@ function textoPRAD(D, pr) {
     ${[...refsUsadas].map(k => `<li>${REFS_ESP[k]}</li>`).join('')}
     <li>HANSEN, M. C. et al. High-resolution global maps of 21st-century forest cover change. <i>Science</i>, v. 342, p. 850-853, 2013.</li>
     <li>IBGE. <i>Manual técnico da vegetação brasileira</i>. 2. ed. Rio de Janeiro: IBGE, 2012.</li>
+    ${soloA ? `<li>MAPBIOMAS. <i>Coleção ${soloA.colecao || ''} do MapBiomas Solo</i>: estoque de carbono orgânico, granulometria, textura e pedregosidade do solo do Brasil. São Paulo: MapBiomas, ${soloA.colecao === 4 ? 2026 : 2025}. Disponível em: https://brasil.mapbiomas.org/. Licença CC BY 4.0.</li>` : ''}
     <li>POTAPOV, P. et al. Mapping global forest canopy height through integration of GEDI and Landsat data. <i>Remote Sensing of Environment</i>, v. 253, 112165, 2021.</li>
     <li>SANTOS, H. G. et al. <i>Sistema Brasileiro de Classificação de Solos</i>. 5. ed. Brasília: Embrapa, 2018.</li>
     ${!LISTA && ma ? '<li>DANTAS, E. X. et al. Levantamento florístico e fitossociológico de um fragmento de Mata Atlântica no Projeto de Assentamento Vale do Lírio, RN. In: Semana de Aperfeiçoamento em Engenharia Florestal da UFPR, 1., 2017, Curitiba. <i>Anais</i>. Curitiba: UFPR, 2017.</li>' : ''}

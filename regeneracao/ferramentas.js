@@ -95,6 +95,7 @@ const GRUPOS = [
   ['veg', 'Vegetação e satélite'],
   ['alertas', 'Desmatamento e alertas'],
   ['agua', 'Água e APP'],
+  ['solo', 'Solo (MapBiomas Solo)'],
   ['legal', 'Limites e situação legal'],
   ['fis', 'Meio físico desta área (bases oficiais)'],
 ];
@@ -155,6 +156,7 @@ function registrarCamadas() {
     criar: async () => L.geoJSON(await (await fetch(DMUN + 'florestas_publicas.geojson')).json(), { pmIgnore: true, style: { color: '#7bd389', weight: 1.5, fillOpacity: .12 }, onEachFeature: (f, l) => l.bindTooltip(esc([f.properties.nome, f.properties.tipo].filter(Boolean).join(' · ')), { sticky: true }) }),
     leg: () => legItens([['#7bd389', 'Cadastro Nacional de Florestas Públicas 2025']]) });
   registrar('mapbiomas', { g: 'legal', n: 'MapBiomas (Coleção 10)', indisponivel: 'Entra quando o roteiro do Earth Engine for rodado (scripts/04).' });
+  if (typeof registrarSolo === 'function') registrarSolo();
   registrar('appcar', { g: 'legal', n: 'APP e Reserva Legal declaradas (CAR)', indisponivel: 'Não são públicas no serviço do SICAR; entram com o download do CAR do município.' });
 }
 const WMS_ALERTA = 'https://geoserver.alerta.mapbiomas.org/geoserver/ows', WMS_INPE = 'https://terrabrasilis.dpi.inpe.br/geoserver/ows';
@@ -689,6 +691,7 @@ function extrasExport(r) {
   if (r.estagio) { o.estagio = ESTAGIOS[r.estagio].n; o.estagio_fonte = r.estagioFonte; o.indices_indicados = ESTAGIOS[r.estagio].ind.map(k => INDICES[k].nome); }
   if (r.indices) o.indices_seco_mediana = r.indices;
   if (r.correlacao) o.correlacao_altura_dossel_2019 = r.correlacao;
+  if (r.soloMB) o.solo_mapbiomas = { colecao: r.soloMB.colecao, carbono_0_30cm_t_ha: Math.round(r.soloMB.carbono), carbono_mata_vizinha_t_ha: Number.isFinite(r.soloMB.carbMata) ? Math.round(r.soloMB.carbMata) : null, argila_pct: Math.round(r.soloMB.argila), areia_pct: Math.round(r.soloMB.areia), silte_pct: Math.round(r.soloMB.silte), textura: r.soloMB.textura.slice(0, 3).map(([t, f]) => ({ classe: SOLO_TEX[t], fracao: +f.toFixed(2) })) };
   if (r.projeto && r.projeto.resumo) o.projeto = { respostas: r.projeto.q, metodo_por_classe: Object.fromEntries(Object.entries(r.projeto.zonas).map(([c, m]) => [CLASSES[c].n, METODOS[m].n])), resumo: Object.fromEntries(Object.entries(r.projeto.resumo).map(([k, v]) => [METODOS[k].n, { ha: +v.ha.toFixed(2), mudas: v.mudas }])), cerca_m: r.projeto.cerca_m, aceiro_m: r.projeto.aceiro_m };
   if (r.campo && r.campo.parcelas) o.campo = { parcelas: r.campo.parcelas.map(p => ({ id: p.id, lat: +p.lat.toFixed(6), lon: +p.lng.toFixed(6), classe: p.classe ? CLASSES[p.classe].n : null, ...(r.campo.dados[p.id] || {}) })), sintese: r.campo.sintese || null, parcela_m: [NIVEIS[0].w, NIVEIS[0].l] };
   return o;

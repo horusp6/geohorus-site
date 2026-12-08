@@ -231,6 +231,7 @@ function mostrarDiag() {
   const nomes = { 10: 'árvore', 20: 'arbusto', 30: 'pasto/campo', 40: 'lavoura', 50: 'construído', 60: 'solo exposto', 80: 'água', 90: 'área úmida' };
   const tot = Object.values(r.cob).reduce((s, v) => s + v, 0), ord = Object.entries(r.cob).sort((a, b) => b[1] - a[1]);
   $('cob').innerHTML = `<h2>Cobertura em 2021 (ESA WorldCover)</h2><div class="fx">${ord.map(([c, v]) => `<i style="width:${v / tot * 100}%;background:rgb(${(WC[c] || [150, 150, 150]).join(',')})"></i>`).join('')}</div><div class="leg">${ord.map(([c, v]) => `<span><i style="background:rgb(${(WC[c] || [150, 150, 150]).join(',')})"></i>${nomes[c] || c} ${Math.round(v / tot * 100)}%</span>`).join('')}</div>`;
+  if (typeof mostrarSolo === 'function') mostrarSolo(r);
 }
 
 // ---------- acompanhamento ----------
