@@ -3,6 +3,7 @@
 // Telefone: só de empresa não MEI, buscado na hora nos dados públicos do CNPJ (Receita Federal, via BrasilAPI); não fica guardado.
 let VIV_DADOS = null, VIV_CAMADA = null;
 const VIV_NATIVA = /NATIV|FLOREST|AMBIENT|ECOL[OÓ]G|RESTAURA|BOT[AÂ]NI|\bMATA\b|BIOMA|ARB[OÓ]RE|CAATINGA|CERRADO|AMAZ[OÔ]N|SEMENTES? (DO|DA|DE) |REFLOREST/i;
+const VIV_PRIV = /\bUSINA\b|A[CÇ][UÚ]CAR|[ÁA]LCOOL|DESTILARIA|SUCROALCOOL|SUCROENERG/i;   // usinas: produzem para uso próprio, não vendem
 const VIV_INST = /PREFEITURA|MUNIC[IÍ]PIO D|SECRETARIA|UNIVERSIDADE|INSTITUTO|FUNDA[CÇ][AÃ]O|EMBRAPA|EMPRESA BRASILEIRA|ESTADO D[OE]|COMPANHIA|ASSOCIA[CÇ][AÃ]O|COOPERATIVA|CENTRO DE/i;
 
 async function carregarViveiros() {
@@ -17,11 +18,12 @@ async function viveirosPerto(lat, lon, uf, { n = 15, soNativas = false, vencidos
   const D = await carregarViveiros(), hoje = new Date().toISOString().slice(0, 10);
   const todos = D.v.map(([u, m, ren, val, tipo, nome, cnpj]) => { const mu = D.mun[m]; return { uf: u, mun: mu[0], lat: mu[1], lon: mu[2], ren, val, tipo, nome: nome || '', cnpj: cnpj || '', km: distKm(lat, lon, mu[1], mu[2]) }; })
     .filter(v => vencidos || !v.val || v.val >= hoje);
-  todos.forEach(v => { v.nativa = v.tipo === 'J' && VIV_NATIVA.test(v.nome); v.inst = v.tipo === 'J' && VIV_INST.test(v.nome); });
-  const base = soNativas ? todos.filter(v => v.nativa || v.inst) : todos;
+  todos.forEach(v => { v.priv = v.tipo === 'J' && VIV_PRIV.test(v.nome); v.nativa = !v.priv && v.tipo === 'J' && VIV_NATIVA.test(v.nome); v.inst = !v.priv && v.tipo === 'J' && VIV_INST.test(v.nome); });
+  const base = (soNativas ? todos.filter(v => v.nativa || v.inst) : todos).filter(v => !v.priv);
   base.sort((a, b) => a.km - b.km);
-  const noUF = todos.filter(v => v.uf === uf), perto = base[0];
-  return { lista: base.slice(0, n), ufs: D.ufs || [], total: todos.length, noUF: noUF.length, noUFnativas: noUF.filter(v => v.nativa || v.inst).length, ate50: base.filter(v => v.km <= 50).length, ate100: base.filter(v => v.km <= 100).length, maisPerto: perto, consulta: D.consulta, fonte: D.fonte, todos };
+  const privados = todos.filter(v => v.priv && v.km <= 150).sort((a, b) => a.km - b.km);
+  const noUF = todos.filter(v => v.uf === uf && !v.priv), perto = base[0];
+  return { lista: base.slice(0, n), privados, ufs: D.ufs || [], total: todos.length, noUF: noUF.length, noUFnativas: noUF.filter(v => v.nativa || v.inst).length, ate50: base.filter(v => v.km <= 50).length, ate100: base.filter(v => v.km <= 100).length, maisPerto: perto, consulta: D.consulta, fonte: D.fonte, todos };
 }
 
 // telefone público do CNPJ (empresas fora do MEI e ativas). Retorna null se não houver.
@@ -57,6 +59,7 @@ async function mostrarViveiros() {
     const x = await viveirosPerto(lat, lon, uf, { n: 15, soNativas: soN });
     out.innerHTML = `<p>${uf ? `<b>${x.noUF.toLocaleString('pt-BR')}</b> produtores de mudas com inscrição válida no RENASEM em ${esc(uf)} (${x.noUFnativas} com nome de viveiro florestal, ambiental ou de instituição).` : 'Estado ainda não identificado (as bases oficiais estão chegando).'}${uf && x.ufs.length && !x.ufs.includes(uf) ? ` <b>A lista desta prévia ainda cobre só ${x.ufs.join(', ')}; ${esc(uf)} entra na próxima atualização.</b>` : ''} ${x.ate50} a até 50 km e ${x.ate100} a até 100 km da área${soN ? ', contando só os de nome florestal, ambiental ou de instituição' : ''}.</p>
       <table class="viv"><tr><th>Distância</th><th>Município</th><th>Produtor</th><th>RENASEM · validade</th><th>Contato</th></tr>${x.lista.map((v, i) => `<tr><td>${fmtKm(v.km)}</td><td>${esc(v.mun)}/${v.uf}</td><td>${esc(vivNome(v))}${v.nativa ? ' <span class="tag-n">florestal/nativas</span>' : v.inst ? ' <span class="tag-n">instituição</span>' : ''}${v.cnpj ? `<br><small>CNPJ ${fmtCNPJ(v.cnpj)}</small>` : ''}</td><td>${esc(v.ren)}<br><small>até ${fmtData(v.val)}</small></td><td id="viv-t${i}">${v.cnpj ? '<small>buscando…</small>' : '<small>pela consulta do RENASEM</small>'}</td></tr>`).join('')}</table>
+      ${x.privados.length ? `<p class="sub"><b>Possíveis viveiros privados</b> (usinas com produção de mudas para uso próprio; em geral não vendem, por isso sem contato): ${x.privados.map(v => `${esc(v.nome)} (${esc(v.mun)}/${v.uf}, ${fmtKm(v.km)})`).join('; ')}.</p>` : ''}
       <p class="fonte">Fonte: MAPA, RENASEM, consulta pública de inscritos, atividade “Produtor de Mudas” (consultado em ${fmtData(x.consulta)}${x.ufs.length < 27 ? '; estados nesta versão: ' + x.ufs.join(', ') : ''}). Distância em linha reta até a sede do município do produtor. O RENASEM traz produtores de mudas de qualquer espécie (frutíferas, café, cana, eucalipto): ligue e pergunte por mudas nativas e pela lista de espécies. Telefone: só de empresas fora do MEI, como está nos dados públicos do CNPJ (Receita Federal, via BrasilAPI). Produtor pessoa física aparece sem nome nem CPF (LGPD); o contato sai na <a href="https://sistemasweb.agricultura.gov.br/renasem/" target="_blank" rel="noopener">consulta do RENASEM</a> pelo número. A Lei nº 10.711/2003 (arts. 8º e 19) exige que quem produz e vende mudas esteja inscrito no RENASEM.</p>`;
     x.lista.forEach(async (v, i) => { if (!v.cnpj) return; const t = await telefoneCNPJ(v.cnpj), el = $('viv-t' + i); if (!el) return; el.innerHTML = t && t.tel ? esc(t.tel) + (t.fantasia ? `<br><small>${esc(t.fantasia)}</small>` : '') : t && t.mei ? '<small>MEI: pela consulta do RENASEM</small>' : '<small>sem telefone público</small>'; });
     camadaViveiros(x.todos);
