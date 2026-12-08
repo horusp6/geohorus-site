@@ -4,12 +4,20 @@ const fmt=(n,d=0)=>n==null||isNaN(n)?'—':Number(n).toLocaleString('pt-BR',{max
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const dbr=iso=>iso?iso.split('-').reverse().join('/'):'';
 const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z ]/g,'').replace(/(.)\1/g,'$1');
+/* busca: acento, maiúscula, hífen e letra dobrada não importam; cada palavra precisa aparecer, em qualquer ordem */
+const sNorm=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').replace(/([a-z])\1+/g,'$1').trim();
+const STOP=new Set(['de','da','do','das','dos','e','em','na','no','nas','nos','a','o','as','os']);
+const toks=q=>sNorm(q).split(' ').filter(w=>w&&!STOP.has(w));
+const SYN={I:'terra indigena ti indio indios indigenas aldeia aldeias tribo tribos povo povos etnia comunidade',
+  Q:'quilombo quilombos quilombola quilombolas comunidade remanescente',
+  A:'assentamento assentamentos reforma agraria pa incra comunidade',
+  T:'territorio tradicional tradicionais reserva extrativista resex rds pescadores ribeirinhos comunidade'};
 const hint=document.getElementById('zhint');
 function say(t){hint.textContent=t;hint.hidden=!t;}
 
 Promise.all([fetch('base.json').then(r=>{if(!r.ok)throw r.status;return r.json()}),fetch('editais.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()})])
   .then(([B,E])=>start(B,E))
-  .catch(e=>{say('Não consegui carregar os dados do mapa. Recarregue a página.');console.error(e);});
+  .catch(e=>{say('Não consegui carregar os dados do mapa. Recarregue a página.');const g=document.getElementById('w-go');if(g)g.textContent='Erro ao carregar. Recarregue a página.';console.error(e);});
 
 function start(B,E){
 /* ---------- editais ---------- */
@@ -25,18 +33,29 @@ function serve(e,uf,m,b){const o=e.onde||{};
   if(o.municipios_csv&&!inList(o.municipios_csv,uf,m)) return false; return true;}
 const atual=E.atualizado;
 document.getElementById('upd').textContent='Editais conferidos em '+dbr(atual);
+const ultima=[atual,B.atualizado_base].filter(Boolean).sort().pop();
+['upd2','w-upd'].forEach(id=>document.getElementById(id).textContent=dbr(ultima));
+document.getElementById('updbadge').title='Editais conferidos em '+dbr(atual)+(B.atualizado_base?' · comunidades e camadas de '+dbr(B.atualizado_base):'');
 
 /* ---------- comunidades ---------- */
 const TYPES=[{k:'A',label:'Assentamentos (Incra)',cls:'a'},{k:'Q',label:'Quilombos certificados',cls:'q'},{k:'T',label:'Territórios tradicionais',cls:'t'},{k:'I',label:'Terras indígenas',cls:'i'}];
 const TNAME={A:'Assentamento da reforma agrária',Q:'Comunidade quilombola certificada',T:'Território tradicional reconhecido',I:'Terra indígena'};
 const UFI=B.ufs, UFL=Object.keys(UFI).sort((a,b)=>UFI[a].nome.localeCompare(UFI[b].nome,'pt'));
-const R=B.rows.map((r,i)=>({i,t:r[0],uf:r[1],n:r[2],m:r[3],s:r[4],fam:r[5],area:r[6],b:r[7],sa:r[8],lon:r[9],lat:r[10],ap:r[11],
-  key:norm(r[2]+' '+r[3])}));
+const ETN={}; (B.ti.features||[]).forEach(f=>{const p=f.properties; if(p.e) ETN[sNorm(p.n)]=p.e;});
+const R=B.rows.map((r,i)=>({i,t:r[0],uf:r[1],n:r[2],m:r[3],s:r[4],fam:r[5],area:r[6],b:r[7],sa:r[8],lon:r[9],lat:r[10],ap:r[11]}));
+R.forEach(r=>{ r.e=r.t==='I'?ETN[sNorm(r.n.replace(/^TI /,''))]||null:null;
+  r.kn=sNorm(r.n); r.knc=r.kn.replace(/ /g,'');
+  r.key=[r.kn,sNorm(r.m),r.uf.toLowerCase(),sNorm(UFI[r.uf]?UFI[r.uf].nome:''),sNorm(r.e||''),sNorm(r.s),SYN[r.t]].join(' ');
+  r.keyc=r.key.replace(/ /g,''); });
+const hit=(r,T)=>T.every(w=>r.key.includes(w)||r.keyc.includes(w));
+/* municípios, para "ir até o município" pela busca */
+const MUNS={}; R.forEach(r=>{const k=r.uf+'|'+r.m; (MUNS[k]=MUNS[k]||{m:r.m,uf:r.uf,k:sNorm(r.m),rows:[]}).rows.push(r);});
+const MUNL=Object.values(MUNS);
 R.forEach(r=>{r.ed=ED.filter(e=>serve(e,r.uf,r.m,r.b)).map(e=>e.id);r.open=r.ed.filter(id=>isOpen(EDB[id]));});
 document.getElementById('eyebrow').textContent=UFL.length+' estados · editais conferidos em '+dbr(atual);
-const st={uf:'ALL',types:new Set(['A','Q','T','I']),q:'',ed:'',ind:'none',lyr:{veg:true,rios:true,nasc:true,apcb:false,uc:true,ti:true,semi:true,rec:false}};
-try{const s=JSON.parse(localStorage.getItem('gh-mapa-editais2')||'null'); if(s){st.ind=s.ind||'none'; if(s.types) st.types=new Set(s.types); if(s.lyr) Object.assign(st.lyr,s.lyr);}}catch(e){}
-const save=()=>{try{localStorage.setItem('gh-mapa-editais2',JSON.stringify({types:[...st.types],ind:st.ind,lyr:st.lyr}))}catch(e){}};
+const st={uf:'ALL',types:new Set(['I']),q:'',ed:'',ind:'none',chosen:false,lyr:{veg:false,rios:false,nasc:false,apcb:false,uc:false,ti:true,semi:true,rec:false}};
+try{const s=JSON.parse(localStorage.getItem('gh-mapa-editais3')||'null'); if(s){st.ind=s.ind||'none'; if(s.types&&s.types.length) st.types=new Set(s.types); if(s.lyr) Object.assign(st.lyr,s.lyr); if(s.uf&&(s.uf==='ALL'||UFI[s.uf])) st.uf=s.uf; if(s.ed==='*') st.ed='*';}}catch(e){}
+const save=()=>{try{localStorage.setItem('gh-mapa-editais3',JSON.stringify({types:[...st.types],ind:st.ind,lyr:st.lyr,uf:st.uf,ed:st.ed==='*'?'*':''}))}catch(e){}};
 
 /* ---------- mapa ---------- */
 const map=L.map('map',{zoomControl:false,attributionControl:false,minZoom:3,maxZoom:14});
@@ -144,6 +163,7 @@ function popup(r){
   const watch=r.ed.filter(id=>!isOpen(EDB[id])).map(id=>`<span class="tag">${esc(EDB[id].curto)}</span>`).join('');
   const size=r.t==='I'?(r.area?fmt(r.area)+' ha':''):(r.fam!=null?fmt(r.fam)+' famílias':'');
   return `<div class="pp"><h3>${esc(r.n)}</h3><div class="v">${TNAME[r.t]} · ${esc(r.m)}/${r.uf}</div>
+  ${r.e?`<div class="k">Povo</div><div class="v">${esc(r.e)}</div>`:''}
   <div class="k">Situação oficial</div><div class="v">${esc(r.s)}${size?' · '+size:''}</div>
   <div class="k">Bioma</div><div class="v">${r.b||'—'}${r.sa?' · semiárido':''}</div>
   <div class="k">Editais abertos que podem servir</div><div class="v">${open||'Nenhum aberto agora para este lugar.'}</div>
@@ -156,20 +176,25 @@ function order(){
   G.mun.addTo(map);
   if(st.lyr.apcb) G.apcb.addTo(map);
   if(st.lyr.uc) G.uc.addTo(map);
-  if(st.lyr.ti) I_ti.addTo(map);
+  if(st.lyr.ti&&st.types.has('I')) I_ti.addTo(map);
   if(st.lyr.nasc&&map.getZoom()>=9) G.nasc.addTo(map);
   if(I_pts) I_pts.addTo(map);
   if(op) op.openPopup();
   legend(); updHint();
 }
+const edOk=r=>!st.ed||(st.ed==='*'?r.open.length>0:r.ed.includes(st.ed));
 function filtered(){
-  const q=norm(st.q).trim();
-  return R.filter(r=>(st.uf==='ALL'||r.uf===st.uf)&&st.types.has(r.t)&&(!st.ed||r.ed.includes(st.ed))&&(!q||r.key.includes(q)));
+  const T=toks(st.q);
+  return R.filter(r=>(st.uf==='ALL'||r.uf===st.uf)&&st.types.has(r.t)&&edOk(r)&&(!T.length||hit(r,T)));
 }
+/* nota de relevância: nome que começa com a busca > nome que contém > resto */
+const SYNW=new Set(Object.values(SYN).join(' ').split(' '));
+function rank(r,T0){ const T=T0.filter(w=>!SYNW.has(w)); const qc=T.join(''); if(!T.length) return 0; if(r.knc.startsWith(qc)||r.knc.replace(/^(ti|pa)/,'').startsWith(qc)) return 3; if(T.every(w=>r.kn.includes(w))) return 2; return 1; }
 function render(fit){
   const C={A:css('--c-a'),Q:css('--c-q'),T:css('--c-t'),I:css('--c-i')};
   if(I_pts) map.removeLayer(I_pts); markers.clear();
-  const F=filtered(); I_pts=L.layerGroup();
+  const F=st.chosen?filtered():[]; I_pts=L.layerGroup();
+  const T=toks(st.q), qc=T.join('');
   const z=map.getZoom(), sm=z<5?.55:z<6?.75:1;
   F.forEach(r=>{ if(r.lat==null) return;
     const m=L.circleMarker([r.lat,r.lon],{renderer:MAIN,radius:(r.t==='A'?3.4:r.t==='I'?4.2:4.6)*sm,color:css('--panel'),weight:.8,fillColor:C[r.t],fillOpacity:.95});
@@ -178,7 +203,16 @@ function render(fit){
   order();
   document.getElementById('count').textContent=fmt(F.length)+' de '+fmt(R.length);
   const list=document.getElementById('list'); list.innerHTML='';
-  const sorted=[...F].sort((a,b)=>b.open.length-a.open.length||a.uf.localeCompare(b.uf)||a.m.localeCompare(b.m,'pt')||a.n.localeCompare(b.n,'pt'));
+  /* sugestões de município: "ir até" */
+  if(T.length&&qc.length>=3){
+    const ms=MUNL.filter(x=>(st.uf==='ALL'||x.uf===st.uf)&&(x.k.replace(/ /g,'').includes(qc)||T.every(w=>x.k.includes(w)))).sort((a,b)=>(b.k.replace(/ /g,'').startsWith(qc))-(a.k.replace(/ /g,'').startsWith(qc))||b.rows.length-a.rows.length).slice(0,4);
+    if(ms.length){const box=document.createElement('div');box.className='sugg';
+      ms.forEach(x=>{const b=document.createElement('button');b.className='item';b.type='button';
+        b.innerHTML=`<div class="t1">Ir para ${esc(x.m)}/${x.uf}</div><div class="t2">Município · ${fmt(x.rows.length)} comunidades e territórios no mapa</div>`;
+        b.onclick=()=>goMun(x); box.appendChild(b);});
+      list.appendChild(box);}
+  }
+  const sorted=[...F].sort((a,b)=>rank(b,T)-rank(a,T)||b.open.length-a.open.length||a.uf.localeCompare(b.uf)||a.m.localeCompare(b.m,'pt')||a.n.localeCompare(b.n,'pt'));
   sorted.slice(0,200).forEach(r=>{const b=document.createElement('button');b.className='item';b.type='button';
     const tags=r.open.map(id=>`<span class="mini ${EDB[id].status==='aberto'?'open':'cont'}">${esc(EDB[id].curto)}</span>`).join('');
     b.innerHTML=`<div class="t1">${esc(r.n)}</div><div class="t2">${TNAME[r.t]} · ${esc(r.m)}/${r.uf}</div>${tags?`<div class="t3">${tags}</div>`:''}`;
@@ -186,11 +220,23 @@ function render(fit){
       if(matchMedia('(max-width:760px)').matches) document.getElementById('map').scrollIntoView({behavior:'smooth'});};
     list.appendChild(b);});
   if(sorted.length>200){const d=document.createElement('div');d.className='more';d.textContent=`Mostrando 200 de ${fmt(sorted.length)}. Filtre por estado, tipo ou busca para ver o restante.`;list.appendChild(d);}
-  if(!sorted.length){const d=document.createElement('div');d.className='more';d.textContent='Nenhuma comunidade com esses filtros. Limpe a busca ou marque mais tipos.';list.appendChild(d);}
-  if(fit){ if(st.uf!=='ALL'){const [w,s,e,n]=UFI[st.uf].bbox;map.fitBounds([[s,w],[n,e]],{padding:[20,20]});}
+  if(!sorted.length&&st.chosen){const d=document.createElement('div');d.className='more';
+    const wide=T.length?R.filter(r=>hit(r,T)):[];
+    if(wide.length){ d.innerHTML=`Nada com os filtros de agora, mas achei <b>${fmt(wide.length)}</b> em outros tipos ou estados. <button class="linkbtn" type="button">Procurar em tudo</button>`;
+      d.querySelector('button').onclick=()=>{st.types=new Set(['A','Q','T','I']);st.uf='ALL';st.ed='';syncUI();segNow();render(true);}; }
+    else d.textContent=T.length?'Não achei esse nome. Tente só uma parte (ex.: "Wassu" em vez do nome inteiro) ou o nome do município.':'Nenhuma comunidade com esses filtros. Marque mais tipos ou mude o estado.';
+    list.appendChild(d);}
+  if(!st.chosen){const d=document.createElement('div');d.className='more';d.textContent='Escolha o que quer ver no pop-up para começar.';list.appendChild(d);}
+  if(fit===undefined) fit=false;
+  if(fit==='q'){ const ll=F.filter(r=>r.lat!=null).map(r=>[r.lat,r.lon]); if(ll.length&&ll.length<=3000) map.fitBounds(ll,{padding:[40,40],maxZoom:11}); }
+  else if(fit){ if(st.uf!=='ALL'){const [w,s,e,n]=UFI[st.uf].bbox;map.fitBounds([[s,w],[n,e]],{padding:[20,20]});}
     else {const ll=F.filter(r=>r.lat!=null).map(r=>[r.lat,r.lon]); if(ll.length) map.fitBounds(ll,{padding:[30,30],maxZoom:11});}}
 }
 let lastZ=null; const zc=z=>z<5?0:z<6?1:2; map.on('zoomend',()=>{const z=map.getZoom(); if(zc(z)!==zc(lastZ)) render(false); lastZ=z;});
+function goMun(x){ if(st.uf!=='ALL'&&st.uf!==x.uf){st.uf=x.uf;syncUI();}
+  ensureUF(x.uf); const ll=x.rows.filter(r=>r.lat!=null).map(r=>[r.lat,r.lon]);
+  if(ll.length) map.fitBounds(ll,{padding:[60,60],maxZoom:11});
+  if(matchMedia('(max-width:760px)').matches) document.getElementById('map').scrollIntoView({behavior:'smooth'}); }
 document.getElementById('stat').innerHTML=`<b>${fmt(R.length)}</b> comunidades e territórios · <b>${UFL.length}</b> estados · <b>${ED.filter(isOpen).length}</b> editais abertos`;
 
 /* ---------- aba editais ---------- */
@@ -242,7 +288,7 @@ function legend(){
   if(st.lyr.veg&&Object.values(UFD).some(d=>d.veg)) ex.push(it(box('--v-flo'),'Mata'),it(box('--v-sec'),'Regeneração'),it(box('--v-agr'),'Agropecuária'));
   if(st.lyr.nasc&&map.getZoom()>=9&&Object.values(UFD).some(d=>d.nasc)) ex.push(it(dot('--spring-ag'),'Nascente em área agrícola'));
   if(st.lyr.uc&&any) ex.push(it(box('--uc-pi'),'UC integral'),it(box('--uc-us'),'UC sustentável'));
-  if(st.lyr.ti) ex.push(it(box('--ti-fill'),'Limite de TI'));
+  if(st.lyr.ti&&st.types.has('I')) ex.push(it(box('--ti-fill'),'Limite de TI'));
   if(ex.length) rows.push(`<div class="row x">${ex.join('')}</div>`);
   document.getElementById('legend').innerHTML=rows.join('');
 }
@@ -250,14 +296,14 @@ function legend(){
 /* ---------- controles ---------- */
 const ufSel=document.getElementById('uf');
 [['ALL','Brasil (todos os estados)'],...UFL.map(u=>[u,UFI[u].nome+' ('+u+')'])].forEach(([k,l])=>{const o=document.createElement('option');o.value=k;o.textContent=l;ufSel.appendChild(o);});
-ufSel.onchange=()=>{st.uf=ufSel.value; if(st.uf!=='ALL') ensureUF(st.uf); render(true);};
+ufSel.onchange=()=>{st.uf=ufSel.value; save(); segNow(); if(st.uf!=='ALL') ensureUF(st.uf); render(true);};
 const tBox=document.getElementById('types');
 TYPES.forEach(t=>{const lab=document.createElement('label');lab.className='type';const n=R.filter(r=>r.t===t.k).length;
   lab.innerHTML=`<input type="checkbox" id="t-${t.k}"><span class="sw" style="background:var(--c-${t.cls})"></span><span>${t.label}</span><span class="n">${fmt(n)}</span>`;
-  lab.querySelector('input').onchange=e=>{e.target.checked?st.types.add(t.k):st.types.delete(t.k);save();render(false)};tBox.appendChild(lab);});
+  lab.querySelector('input').onchange=e=>{e.target.checked?st.types.add(t.k):st.types.delete(t.k);save();segNow();render(false)};tBox.appendChild(lab);});
 const eBox=document.getElementById('edchips');
-[['','Qualquer'],...ED.filter(isOpen).filter(e=>R.some(r=>r.ed.includes(e.id))).map(e=>[e.id,e.curto])].forEach(([k,l])=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=l;b.dataset.k=k;b.onclick=()=>{st.ed=k;syncUI();render(false)};eBox.appendChild(b);});
-let tmr;document.getElementById('q').oninput=e=>{clearTimeout(tmr);tmr=setTimeout(()=>{st.q=e.target.value;render(false)},180)};
+[['','Qualquer'],['*','Algum aberto agora'],...ED.filter(isOpen).filter(e=>R.some(r=>r.ed.includes(e.id))).map(e=>[e.id,e.curto])].forEach(([k,l])=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=l;b.dataset.k=k;b.onclick=()=>{st.ed=k;save();syncUI();segNow();render(false)};eBox.appendChild(b);});
+let tmr;document.getElementById('q').oninput=e=>{clearTimeout(tmr);tmr=setTimeout(()=>{st.q=e.target.value;render(st.q.trim()?'q':false)},250)};
 function syncUI(){
   ufSel.value=st.uf;
   eBox.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===st.ed));
@@ -275,6 +321,90 @@ function rebuildAll(){drawBase();Object.values(G).forEach(g=>g.clearLayers());Ob
 map.fitBounds(B.inicio?[[B.inicio[1],B.inicio[0]],[B.inicio[3],B.inicio[2]]]:[[-33.8,-74],[5.3,-34.8]]);
 lastZ=map.getZoom();
 syncUI(); drawRamp(); drawBase(); syncStatic(); render(false); autoLoad();
+initWelcome(); initEdModal(); segNow(); fromURL();
+
+/* link direto: ?edital=rec · ?uf=AL · ?tipos=I,Q · ?q=wassu · ?editais=1 (abre a lista). Com qualquer um deles o pop-up não aparece. */
+function fromURL(){
+  let P; try{P=new URLSearchParams(location.search);}catch(e){return;}
+  const ed=P.get('edital'), uf=(P.get('uf')||'').toUpperCase(), tp=(P.get('tipos')||'').toUpperCase().split(',').filter(k=>['A','Q','T','I'].includes(k)), q=P.get('q'), lst=P.get('editais');
+  if(!(ed||uf||tp.length||q||lst)) return;
+  if(ed&&EDB[ed]){st.ed=ed;st.types=new Set(['A','Q','T','I']);}
+  if(ed==='abertos') st.ed='*';
+  if(tp.length) st.types=new Set(tp); else if(q) st.types=new Set(['A','Q','T','I']);
+  if(uf&&UFI[uf]) st.uf=uf; else if(ed||q) st.uf='ALL';
+  if(q){st.q=q.slice(0,80);document.getElementById('q').value=st.q;}
+  st.chosen=true; document.getElementById('welcome').hidden=true;
+  syncUI(); segNow(); syncStatic(); if(st.uf!=='ALL') ensureUF(st.uf);
+  render(st.q?'q':true);
+  if(lst) openEd();
+}
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',rebuildAll);}catch(e){}
 new MutationObserver(rebuildAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+/* ---------- resumo do que está na tela ---------- */
+function segNow(){
+  const SH={I:'terras indígenas',Q:'quilombos',A:'assentamentos',T:'territórios tradicionais'};
+  const ts=['I','Q','A','T'].filter(k=>st.types.has(k)).map(k=>SH[k]);
+  const ed=st.ed==='*'?' · só com edital aberto':st.ed&&EDB[st.ed]?' · edital '+EDB[st.ed].curto:'';
+  document.getElementById('segnow').textContent='Mostrando: '+(ts.length===4?'tudo':ts.join(', ')||'nada')+' · '+(st.uf==='ALL'?'Brasil':UFI[st.uf].nome)+ed;
+}
+
+/* ---------- pop-up inicial: o que você quer ver ---------- */
+function initWelcome(){
+  const W=document.getElementById('welcome'), go=document.getElementById('w-go'), wuf=document.getElementById('w-uf');
+  const OPT=[{k:'I',nm:'Terras indígenas',ds:'aldeias e povos, com limites da FUNAI'},{k:'Q',nm:'Quilombos',ds:'comunidades certificadas pela Palmares'},
+    {k:'A',nm:'Assentamentos',ds:'reforma agrária (Incra) · são muitos pontos'},{k:'T',nm:'Reservas e territórios tradicionais',ds:'RESEX, RDS e territórios quilombolas'}];
+  const sel=new Set(st.types); const box=document.getElementById('w-types'); box.innerHTML='';
+  OPT.forEach(o=>{const n=R.filter(r=>r.t===o.k).length; const b=document.createElement('button');b.type='button';b.className='opt';b.dataset.k=o.k;
+    b.innerHTML=`<span class="sw" style="background:var(--c-${o.k==='A'?'a':o.k==='Q'?'q':o.k==='T'?'t':'i'})"></span><span class="on">${o.nm} <span class="n" style="font-family:var(--f-mono);font-weight:400;color:var(--muted);font-size:12px">${fmt(n)}</span></span><span class="ds">${o.ds}</span>`;
+    b.onclick=()=>{sel.has(o.k)?sel.delete(o.k):sel.add(o.k);paint();}; box.appendChild(b);});
+  const all=document.createElement('button');all.type='button';all.className='opt wide';all.dataset.k='ALL';
+  all.innerHTML=`<span class="sw" style="background:var(--muted)"></span><span class="on">Tudo</span><span class="ds">os quatro grupos juntos, ${fmt(R.length)} pontos (mais pesado)</span>`;
+  all.onclick=()=>{if(sel.size===4){sel.clear();sel.add('I');}else ['A','Q','T','I'].forEach(k=>sel.add(k));paint();}; box.appendChild(all);
+  function paint(){box.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==='ALL'?sel.size===4:sel.has(b.dataset.k)));
+    go.disabled=!sel.size; go.textContent=sel.size?'Mostrar no mapa':'Escolha pelo menos um grupo';}
+  wuf.innerHTML=''; [['ALL','Brasil (todos os estados)'],...UFL.map(u=>[u,UFI[u].nome+' ('+u+')'])].forEach(([k,l])=>{const o=document.createElement('option');o.value=k;o.textContent=l;wuf.appendChild(o);});
+  const wopen=document.getElementById('w-open'), wamb=document.getElementById('w-amb');
+  function load(){ sel.clear(); st.types.forEach(k=>sel.add(k)); wuf.value=st.uf; wopen.checked=st.ed==='*'; wamb.checked=!!(st.lyr.veg||st.lyr.rios||st.lyr.uc); paint(); }
+  function apply(q){
+    st.types=new Set(sel); st.uf=wuf.value; st.ed=wopen.checked?'*':(st.ed==='*'?'':st.ed);
+    ['veg','rios','nasc','uc'].forEach(k=>st.lyr[k]=wamb.checked);
+    st.q=q||''; document.getElementById('q').value=st.q; st.chosen=true;
+    save(); syncUI(); segNow(); syncStatic(); if(st.uf!=='ALL') ensureUF(st.uf);
+    close(); render(st.q?'q':true); }
+  function open(){ load(); W.hidden=false; setTimeout(()=>go.focus(),30); }
+  function close(){ W.hidden=true; }
+  go.onclick=()=>apply('');
+  document.getElementById('w-form').onsubmit=e=>{e.preventDefault(); const q=document.getElementById('w-q').value.trim(); if(!q) return;
+    sel.clear(); ['A','Q','T','I'].forEach(k=>sel.add(k)); wuf.value='ALL'; wopen.checked=false; apply(q);
+    setTab('c'); if(matchMedia('(max-width:760px)').matches) document.getElementById('list').scrollIntoView({behavior:'smooth'}); };
+  document.getElementById('w-eds').onclick=()=>{ if(!st.chosen) apply(''); else close(); openEd(); };
+  W.addEventListener('click',e=>{if(e.target===W&&sel.size) apply('');});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!W.hidden&&sel.size) apply('');});
+  ['btn-ver','btn-ver2'].forEach(id=>document.getElementById(id).onclick=open);
+  load(); go.focus();
+}
+
+/* ---------- lista de editais cadastrados ---------- */
+var openEd=()=>{};
+function initEdModal(){
+  const M=document.getElementById('edmodal'), lst=document.getElementById('edm-list');
+  const old=E.editais.filter(e=>!ED.includes(e));
+  const c=s=>ED.filter(e=>e.status===s).length;
+  document.getElementById('ned').textContent=ED.length;
+  document.getElementById('edm-sum').innerHTML=`<span><b>${ED.length}</b> cadastrados</span><span><b>${c('aberto')}</b> abertos com prazo</span><span><b>${c('continuo')}</b> em fluxo contínuo</span><span><b>${c('acompanhar')}</b> para acompanhar</span><span>Conferidos em <b>${dbr(atual)}</b></span>`;
+  const row=(e,isOld)=>{const n=R.filter(r=>r.ed.includes(e.id)).length; const d=document.createElement('article');d.className='er'+(isOld?' old':'');
+    d.innerHTML=`<h3>${esc(e.nome)}</h3><span class="st ${e.status}">${isOld?'Encerrado':STL[e.status]}</span>
+    <div class="meta"><b>Prazo:</b> ${esc(e.prazo_txt)}<br><b>Valor:</b> ${esc(e.valor)}<br><b>Quem pode:</b> ${esc(e.quem)}<br><b>Onde:</b> ${esc(e.onde_txt)}</div>
+    <div class="acts">${!isOld&&isOpen(e)&&n?`<button class="btn" type="button">Ver ${fmt(n)} lugares no mapa</button>`:''}<a class="btn" href="${esc(e.link)}" target="_blank" rel="noopener">Fonte oficial</a></div>`;
+    const bt=d.querySelector('button'); if(bt) bt.onclick=()=>{st.ed=e.id;st.uf='ALL';st.types=new Set(['A','Q','T','I']);st.chosen=true;save();syncUI();segNow();setTab('c');M.hidden=true;render(true);};
+    return d;};
+  lst.innerHTML=''; [...ED].sort((a,b)=>ORD[a.status]-ORD[b.status]||(a.prazo||'9').localeCompare(b.prazo||'9')).forEach(e=>lst.appendChild(row(e,false)));
+  if(old.length){const dt=document.createElement('details');dt.className='old';dt.innerHTML=`<summary>Encerrados recentemente (${old.length})</summary>`;old.forEach(e=>dt.appendChild(row(e,true)));lst.appendChild(dt);}
+  openEd=()=>{M.hidden=false; setTimeout(()=>document.getElementById('edm-x').focus(),30);};
+  document.getElementById('btn-eds').onclick=openEd;
+  document.getElementById('edm-x').onclick=()=>M.hidden=true;
+  M.addEventListener('click',e=>{if(e.target===M) M.hidden=true;});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!M.hidden) M.hidden=true;});
+}
 }
