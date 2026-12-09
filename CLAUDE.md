@@ -16,3 +16,18 @@ Conferir antes de cada commit ou PR:
 10. **localStorage:** só para preferências, nunca para permissão, plano ou preço.
 
 **Varredura automática:** `.github/workflows/varredura-segredos.yml` (gitleaks) procura senhas e chaves nos commits novos a cada push e PR, e em todo o histórico toda segunda (ou quando rodado à mão). Se acusar algo, corrigir antes de seguir e anotar no `STATUS.md`. Não desligar nem pular essa verificação.
+
+## Publicar sem quebrar (regra fixa do Paulo, 09/12/2026)
+Vale para todo código deste repositório, escrito por qualquer sessão. **Regra única: nada chega ao público sem passar por teste e sem ter caminho de volta.**
+
+1. **Branch e PR:** todo trabalho em branch própria (`claude/...`). Nunca commit direto na `main`; só entra na `main` por PR aprovado pelo Paulo.
+2. **Homologação antes:** se o projeto tem ambiente de teste (homologação/staging, ex.: `hml`, prévia do GitHub Pages, link de prévia), a mudança roda lá primeiro e o Paulo vê. Se não tiver, gerar prévia (link ou captura de tela) antes de pedir o merge.
+3. **Deploy:** publicar só a partir da `main`, depois do merge. Anotar no `STATUS.md` a versão publicada e a data.
+4. **Migration (banco de dados):** toda mudança de estrutura do banco é um arquivo de migration numerado, com o caminho de volta (down/rollback) escrito junto. Nunca apagar coluna ou tabela com dado sem backup e sem avisar o Paulo.
+5. **Rollback:** antes de publicar, saber como voltar à versão anterior (tag/release, commit anterior ou zip da versão anterior). Escrever no PR, em uma linha: "Para voltar: ...".
+6. **Logs:** erros do servidor ficam registrados (data, rota, mensagem), sem senha, token, CPF, e-mail ou outro dado pessoal no log.
+7. **Variáveis de ambiente:** o que muda entre teste e produção (URL, chave, modo) fica em variável de ambiente, nunca fixo no código (ver Segurança, item 8).
+8. **Cache:** ao publicar versão nova de site, jogo ou app, garantir que o navegador pegue a versão nova (versão no nome do arquivo ou `?v=` no link; service worker atualizado).
+9. **Rate limit:** rotas públicas que gastam recurso (login, busca, formulário, chamada a API paga ou IA) têm limite de pedidos por usuário ou IP.
+
+Sites e jogos sem servidor: valem os itens 1, 2, 3, 5 e 8.
