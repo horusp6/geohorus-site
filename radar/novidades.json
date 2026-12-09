@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-08T22:27Z",
+ "atualizado": "2026-12-09T13:01Z",
  "_aviso": "Gerado pelo robô radar/scripts/atualizar_radar.py. Não editar à mão: para tirar um item, use 'ocultar' em fontes.json.",
  "temas": {
   "restauracao": "Restauração",
@@ -321,6 +321,19 @@
  ],
  "videos": [
   {
+   "titulo": "Lançamento do Monitor da Água | Plataforma de monitoramento mensal da superfície de água no Brasil",
+   "link": "https://www.youtube.com/watch?v=DLutEB-jGIw",
+   "data": "2026-12-09",
+   "fonte": "yt-mapbiomas",
+   "fonte_nome": "MapBiomas Brasil",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "video_id": "DLutEB-jGIw"
+  },
+  {
    "titulo": "Chamada pública - Embrapa Agrossilvipastoril Sinop-MT - Lançamento da Nova Vitrine",
    "link": "https://www.youtube.com/watch?v=To8nfyNM-bY",
    "data": "2026-12-08",
@@ -386,19 +399,6 @@
    "regiao": false,
    "chamada": true,
    "video_id": "VjW_D60adOY"
-  },
-  {
-   "titulo": "Lançamento do Monitor da Água | Plataforma de monitoramento mensal da superfície de água no Brasil",
-   "link": "https://www.youtube.com/watch?v=DLutEB-jGIw",
-   "data": "2026-11-24",
-   "fonte": "yt-mapbiomas",
-   "fonte_nome": "MapBiomas Brasil",
-   "temas": [
-    "geo"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "video_id": "DLutEB-jGIw"
   },
   {
    "titulo": "8ª edição Prêmio MapBiomas | Categoria especial Desmatamento",
@@ -571,7 +571,7 @@
   },
   {
    "fonte": "yt-wri",
-   "itens": 3
+   "itens": 2
   }
  ],
  "fontes_erro": []
