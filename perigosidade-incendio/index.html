@@ -681,6 +681,9 @@ td.win{font-weight:700}
 .pill{display:inline-block;padding:1px 7px;border-radius:9px;color:#fff;font-size:12px}
 .btn{display:block;width:100%;margin-top:10px;padding:10px;border:0;border-radius:8px;background:var(--acc);color:#fff;font:600 14px system-ui;cursor:pointer}
 .btn:disabled{opacity:.6;cursor:wait}
+.exp{display:flex;gap:6px}.exp .btn{margin-top:0}.b2{background:#1f2328}
+.exp3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:8px}.b3{padding:7px 4px;border:1px solid var(--line);background:#fff;border-radius:7px;cursor:pointer;font:600 12.5px system-ui;color:var(--ink)}
+.b3:hover{background:#f0f1f3}.b3 small{display:block;font-weight:400;color:var(--mute);font-size:11px}
 .leaflet-popup-content{font-size:13px;line-height:1.4}.bar{height:6px;background:#eee;border-radius:3px;margin:2px 0 6px}.bar i{display:block;height:6px;border-radius:3px;background:#b3262d}
 footer{font-size:11.5px;color:var(--mute);margin-top:16px}#load{position:absolute;z-index:999;top:12px;left:50%;transform:translateX(-50%);background:#1f2328;color:#fff;padding:6px 12px;border-radius:6px;font-size:13px;display:none}
 @media (max-width:800px){#app{flex-direction:column-reverse}#side{width:100%;height:55%}#map{height:45%}}
@@ -700,8 +703,21 @@ footer{font-size:11.5px;color:var(--mute);margin-top:16px}#load{position:absolut
 <label class="opt" style="margin-top:6px"><input type="checkbox" id="ptest" checked><span id="ptestl">Contorno do incêndio testado</span></label>
 <label class="opt"><input type="checkbox" id="poutros">Outros incêndios ≥ 100 ha (1975–2025)</label>
 <label class="opt">Transparência <input type="range" id="op" min="0.2" max="1" step="0.05" value="0.75" style="width:55%;vertical-align:middle"></label>
-<button class="btn" id="pdf">Gerar prancha em PDF desta vista</button>
-<div class="sub" style="margin-top:4px">Gera um PDF A4 com a camada escolhida, o relevo, os contornos, a legenda, a escala e as fontes.</div>
+<h2>Exportar</h2>
+<div class="sub">Mapa da vista atual (camada escolhida, relevo, contornos, legenda, escala e fontes):</div>
+<div class="exp"><button class="btn" id="pdf">Prancha PDF (A4)</button><button class="btn b2" id="png">Imagem PNG</button></div>
+<div class="sub" style="margin-top:10px">Dados desta área:</div>
+<div class="exp3">
+<button class="b3" id="xtif" title="Camada escolhida em GeoTIFF (grade do mapa interativo, ~110 m, EPSG:3857)">Camada atual<small>GeoTIFF</small></button>
+<button class="b3" id="xkml" title="Contornos dos incêndios e limite da área, para o Google Earth">Contornos<small>KML</small></button>
+<button class="b3" id="xgeojson" title="Contornos dos incêndios e limite da área (WGS84)">Contornos<small>GeoJSON</small></button>
+<button class="b3" id="xfwi" title="FWI diário de 2001 a 2025 com a classe do dia">FWI diário<small>CSV</small></button>
+<button class="b3" id="xval" title="Resultado da validação de cada incêndio nesta área">Validação<small>CSV</small></button>
+<button class="b3" id="xpt" title="Clique no mapa primeiro; exporta os valores do ponto">Ponto clicado<small>CSV</small></button>
+</div>
+<a class="btn b2" id="xzip" style="text-align:center;text-decoration:none" download>Pacote GIS completo (ZIP)</a>
+<div class="sub" style="margin-top:4px">Todas as camadas em resolução total (30 m, ETRS89/PT-TM06), estilos prontos para o QGIS, contornos em GeoPackage e o FWI. Os CSV abrem direto no Excel.</div>
+<div class="sub" id="xmsg" style="color:#b3262d"></div>
 
 <h2>Tempo de fogo (FWI diário)</h2>
 <div class="row"><select id="ano"></select><span id="dlabel" style="white-space:nowrap;font-weight:600"></span></div>
@@ -1131,7 +1147,7 @@ const NOMEC=['muito baixa','baixa','média','alta','muito alta'], FWIN=['baixo',
 const LNOME={m26:'Perigosidade para 2026 (modelo)',test:'Teste às cegas',icnf:'Carta de perigosidade estrutural ICNF 2020–2030',hist:'Histórico de áreas ardidas 1975–2025',dyn:'Perigosidade do dia (modelo × FWI)'};
 const dec=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const $=id=>document.getElementById(id);
-let D=null,I={},W=0,H=0,ov=null,aoiL=null,grp=null,dynCanvas=document.createElement('canvas');
+let ULT=null,D=null,I={},W=0,H=0,ov=null,aoiL=null,grp=null,dynCanvas=document.createElement('canvas');
 const map=L.map('map',{zoomControl:true,preferCanvas:true}).setView([38.3,-8.2],7);
 const osm=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'});
 const sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Esri World Imagery'}).addTo(map);
@@ -1142,7 +1158,7 @@ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>loadArea(b.da
 function loadArea(a){if(!AREAS.some(x=>x[0]==a))a='monchique';if(location.hash!='#'+a)history.replaceState(null,'','#'+a);document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.a==a));
  if(window.AREA_DATA&&AREA_DATA[a])return setArea(AREA_DATA[a]);$('load').style.display='block';
  const s=document.createElement('script');s.src=`data_${a}.js`;s.onload=()=>{$('load').style.display='none';setArea(AREA_DATA[a])};document.body.appendChild(s);}
-function setArea(d){D=d;I={};for(const k of ['p26','pt','cp','nb','last','c1','c2','c3'])I[k]=dec(D.info[k]);W=D.info.w;H=D.info.h;dynCanvas.width=W;dynCanvas.height=H;
+function setArea(d){D=d;I={};ULT=null;$('xzip').href=`GIS_${{monchique:'Monchique',caldeirao:'Caldeirao',macao:'Macao'}[d.id]}_30m.zip`;$('xzip').textContent=`Pacote GIS completo de ${d.nome} (ZIP)`;for(const k of ['p26','pt','cp','nb','last','c1','c2','c3'])I[k]=dec(D.info[k]);W=D.info.w;H=D.info.h;dynCanvas.width=W;dynCanvas.height=H;
  map.fitBounds(D.bounds);if(aoiL)map.removeLayer(aoiL);aoiL=L.geoJSON(D.aoi,{style:{color:'#fff',weight:1.5,fill:false,dashArray:'4 4'},interactive:false}).addTo(map);
  if(grp){for(const k in grp)map.removeLayer(grp[k])}grp={ptest:L.layerGroup(),poutros:L.layerGroup()};
  L.geoJSON(D.peris,{style:f=>f.properties.ano==D.ano_teste?{color:'#000',weight:2.5,fill:false}:{color:'#fff',weight:1.3,fill:false},
@@ -1186,7 +1202,7 @@ function update(){if(!D)return;const d=curDate(),v=fval(d),fc=fclass(v);$('dlabe
  drawChart();const L_=layer();legend(L_);setOverlay(L_=='dyn'?dynamic():D.img[L_]);}
 document.querySelectorAll('input[name=lay]').forEach(r=>r.onchange=update);$('ano').onchange=update;$('dia').oninput=update;
 map.on('click',e=>{if(!D)return;const P=map.options.crs.project(e.latlng),a=map.options.crs.project(L.latLng(D.bounds[0])),b=map.options.crs.project(L.latLng(D.bounds[1]));
- const col=Math.floor((P.x-a.x)/(b.x-a.x)*W),row=Math.floor((b.y-P.y)/(b.y-a.y)*H);if(col<0||row<0||col>=W||row>=H)return;const k=row*W+col;if(I.p26[k]==255)return;
+ const col=Math.floor((P.x-a.x)/(b.x-a.x)*W),row=Math.floor((b.y-P.y)/(b.y-a.y)*H);if(col<0||row<0||col>=W||row>=H)return;const k=row*W+col;if(I.p26[k]==255)return;ULT={k,lat:e.latlng.lat,lng:e.latlng.lng};
  const pill=p=>`<span class="pill" style="background:${PAL[Math.min(4,Math.floor(p/20))]}">${NOMEC[Math.min(4,Math.floor(p/20))]}</span>`;
  const fat=[I.c1[k],I.c2[k],I.c3[k]].map(c=>{const id=Math.abs(c-100)-1,up=c>100;return `${up?'▲':'▼'} ${D.nomes[id]} <span style="color:#5b6470">(${up?'aumenta':'reduz'})</span>`}).join('<br>');
  const nb=I.nb[k],last=I.last[k]?1900+I.last[k]:null;
@@ -1201,7 +1217,7 @@ const mx=window.IMP[0][1];$('imp').innerHTML=window.IMP.slice(0,8).map(([n,v])=>
 // ---------- prancha em PDF (A4 paisagem, desenhada num canvas próprio: não depende de mapas de terceiros) ----------
 const loadImg=src=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.src=src});
 const m2lat=y=>(2*Math.atan(Math.exp(y/6378137))-Math.PI/2)*180/Math.PI;
-$('pdf').onclick=async()=>{const btn=$('pdf');btn.disabled=true;btn.textContent='gerando…';try{
+async function prancha(){
  const S=150/25.4, PW=297*S, PH=210*S, c=document.createElement('canvas');c.width=PW;c.height=PH;const g=c.getContext('2d');
  g.fillStyle='#fff';g.fillRect(0,0,PW,PH);const L_=layer();
  // moldura do mapa
@@ -1241,8 +1257,58 @@ $('pdf').onclick=async()=>{const btn=$('pdf');btn.disabled=true;btn.textContent=
  py+=10;T('Nota','bold 24px system-ui');wrap('Protótipo de pesquisa com resultados preliminares, baseado em poucos incêndios. Não substitui a carta oficial do ICNF nem o risco do IPMA.','20px system-ui',80*S,26,'#1f2328');
  py+=10;T('Fontes','bold 24px system-ui');wrap('Áreas ardidas e carta de perigosidade: ICNF. Imagens: Landsat 5/7/8/9 (USGS, via Microsoft Planetary Computer). Relevo: Copernicus DEM GLO-30. Estradas e edificações: © OpenStreetMap. Tempo: NASA POWER (MERRA-2). Modelo: LightGBM. Projeção do mapa: Web Mercator.','20px system-ui',80*S,26,'#5b6470');
  g.font='20px system-ui';g.fillStyle='#5b6470';g.fillText(`Paulo Santos Neto · GEO HORUS · gerado em ${new Date().toLocaleDateString('pt-BR')} · protótipo v1`,10*S,206*S);
- const {jsPDF}=window.jspdf;const pdf=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});pdf.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',0,0,297,210);
- pdf.save(`Prancha_${D.id}_${L_}${L_=='dyn'?'_'+d:''}.pdf`);}catch(e){console.error(e);$('pdf').insertAdjacentHTML('afterend','<div class=sub style=color:#b3262d>Erro ao gerar o PDF: '+e+'</div>')}btn.disabled=false;btn.textContent='Gerar prancha em PDF desta vista';};
+ return [c,`Prancha_${D.id}_${L_}${L_=='dyn'?'_'+d:''}`];}
+async function comBotao(id,fn){const b=$(id),t=b.innerHTML;b.disabled=true;b.textContent='gerando…';$('xmsg').textContent='';try{await fn()}catch(e){console.error(e);$('xmsg').textContent='Erro ao exportar: '+e}b.disabled=false;b.innerHTML=t}
+$('pdf').onclick=()=>comBotao('pdf',async()=>{const [c,nm]=await prancha();const {jsPDF}=window.jspdf;const pdf=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});pdf.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',0,0,297,210);pdf.save(nm+'.pdf')});
+$('png').onclick=()=>comBotao('png',async()=>{const [c,nm]=await prancha();const b=await new Promise(r=>c.toBlob(r,'image/png'));baixar(b,nm+'.png')});
+// ---------- exportação de dados ----------
+function baixar(blob,nome){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+const csvBlob=linhas=>new Blob(['\ufeff'+linhas.map(r=>r.join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+const dec2=(v,n)=>v==null?'':(+v).toFixed(n).replace('.',',');
+// GeoTIFF de 1 banda (uint8, EPSG:3857, nodata 255) a partir da grade do mapa interativo
+function geotiff(px,w,h,ml,mt,sx,sy){const tags=[[256,3,1,w],[257,3,1,h],[258,3,1,8],[259,3,1,1],[262,3,1,1],[273,4,1,0],[277,3,1,1],[278,3,1,h],[279,4,1,w*h],[284,3,1,1],[339,3,1,1],
+ [33550,12,3,[sx,sy,0]],[33922,12,6,[0,0,0,ml,mt,0]],[34735,3,16,[1,1,0,3,1024,0,1,1,1025,0,1,1,3072,0,1,3857]],[42113,2,4,'255\0']];
+ const n=tags.length,ifd=8,ext0=ifd+2+n*12+4;let ext=ext0;const extra=[];
+ const sz={2:1,3:2,4:4,12:8};tags.forEach(t=>{const by=sz[t[1]]*t[2];if(by>4){t.off=ext;ext+=by+(by%2)}});
+ const dat=ext;const buf=new ArrayBuffer(dat+w*h),v=new DataView(buf);v.setUint8(0,73);v.setUint8(1,73);v.setUint16(2,42,true);v.setUint32(4,ifd,true);v.setUint16(ifd,n,true);
+ tags.forEach((t,i)=>{const o=ifd+2+i*12;v.setUint16(o,t[0],true);v.setUint16(o+2,t[1],true);v.setUint32(o+4,t[2],true);if(t[0]==273)t[3]=dat;
+  const put=(base)=>{const a=Array.isArray(t[3])?t[3]:typeof t[3]=='string'?[...t[3]].map(c=>c.charCodeAt(0)):[t[3]];a.forEach((x,k)=>{if(t[1]==3)v.setUint16(base+2*k,x,true);else if(t[1]==4)v.setUint32(base+4*k,x,true);else if(t[1]==12)v.setFloat64(base+8*k,x,true);else v.setUint8(base+k,x)})};
+  if(t.off){v.setUint32(o+8,t.off,true);put(t.off)}else put(o+8)});
+ v.setUint32(ifd+2+n*12,0,true);new Uint8Array(buf,dat).set(px);return new Blob([buf],{type:'image/tiff'});}
+const NOMEARQ={m26:'perigosidade_2026_percentil',test:'teste_cegas_percentil',icnf:'carta_ICNF_classes',hist:'vezes_que_ardeu',dyn:'perigosidade_do_dia_classes'};
+$('xtif').onclick=()=>comBotao('xtif',async()=>{const L_=layer(),n=W*H,px=new Uint8Array(n),fc=fclass(fval(curDate()));
+ if(L_=='dyn'&&fc==null)throw 'sem FWI neste dia';
+ for(let k=0;k<n;k++){const p=I.p26[k];if(p==255){px[k]=255;continue}
+  px[k]=L_=='m26'?p:L_=='test'?I.pt[k]:L_=='icnf'?(I.cp[k]>=1&&I.cp[k]<=5?I.cp[k]:255):L_=='hist'?(I.nb[k]==255?0:I.nb[k]):Math.min(5,Math.ceil((Math.min(4,Math.floor(p/20))+1+fc)/2))}
+ const [ml,mb,mr,mt]=D.merc;baixar(geotiff(px,W,H,ml,mt,(mr-ml)/W,(mt-mb)/H),`${D.id}_${NOMEARQ[L_]}${L_=='dyn'?'_'+curDate():''}_EPSG3857.tif`)});
+function vetores(){const fs=[];D.aoi.features.forEach(f=>fs.push({type:'Feature',geometry:f.geometry,properties:{tipo:'limite da área de estudo',area:D.nome}}));
+ D.peris.features.forEach(f=>{const p=f.properties;fs.push({type:'Feature',geometry:f.geometry,properties:{tipo:p.ano==D.ano_teste?'incêndio do teste às cegas':'incêndio ≥100 ha',ano:p.ano,inicio:p.inicio||null,ha:p.ha,causa:p.causa||null,fonte:'ICNF'}})});
+ return {type:'FeatureCollection',name:`${D.id}_incendios_e_limite`,features:fs}}
+$('xgeojson').onclick=()=>comBotao('xgeojson',async()=>baixar(new Blob([JSON.stringify(vetores())],{type:'application/geo+json'}),`${D.id}_incendios_e_limite.geojson`));
+$('xkml').onclick=()=>comBotao('xkml',async()=>{const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ const ring=r=>r.map(([x,y])=>`${x.toFixed(6)},${y.toFixed(6)}`).join(' ');
+ const poly=c=>`<Polygon><outerBoundaryIs><LinearRing><coordinates>${ring(c[0])}</coordinates></LinearRing></outerBoundaryIs>${c.slice(1).map(r=>`<innerBoundaryIs><LinearRing><coordinates>${ring(r)}</coordinates></LinearRing></innerBoundaryIs>`).join('')}</Polygon>`;
+ const geom=g=>g.type=='Polygon'?poly(g.coordinates):`<MultiGeometry>${g.coordinates.map(poly).join('')}</MultiGeometry>`;
+ const pm=vetores().features.map(f=>{const p=f.properties,st=p.tipo.startsWith('limite')?'lim':p.tipo.includes('teste')?'tst':'out';
+  return `<Placemark><name>${esc(p.ano?'Incêndio '+p.ano+' ('+p.ha.toLocaleString('pt-BR')+' ha)':p.tipo)}</name><description>${esc(p.ano?`${p.tipo}; início ${p.inicio||'—'}; causa ${p.causa||'—'}; fonte ICNF`:p.area)}</description><styleUrl>#${st}</styleUrl>${geom(f.geometry)}</Placemark>`}).join('\n');
+ const k=`<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>${esc(D.nome)}: incêndios e limite</name>
+<Style id="lim"><LineStyle><color>ff333333</color><width>2</width></LineStyle><PolyStyle><fill>0</fill></PolyStyle></Style>
+<Style id="tst"><LineStyle><color>ff000000</color><width>3</width></LineStyle><PolyStyle><color>402d26cb</color></PolyStyle></Style>
+<Style id="out"><LineStyle><color>ffffffff</color><width>1.5</width></LineStyle><PolyStyle><color>2000a5ff</color></PolyStyle></Style>
+${pm}</Document></kml>`;baixar(new Blob([k],{type:'application/vnd.google-earth.kml+xml'}),`${D.id}_incendios_e_limite.kml`)});
+$('xfwi').onclick=()=>comBotao('xfwi',async()=>{const L=[['data','FWI','classe_do_dia']];D.fwi.d.forEach((d,i)=>{const v=D.fwi.v[i];L.push([d,dec2(v,1),v==null?'':FWIN[fclass(v)-1]])});
+ L.push([]);L.push(['limiares (verões 2001-2025 desta área)','p50 '+dec2(D.fwi.q[0],1),'p75 '+dec2(D.fwi.q[1],1),'p90 '+dec2(D.fwi.q[2],1),'p97 '+dec2(D.fwi.q[3],1)]);
+ L.push(['fonte','FWI calculado pelo autor com NASA POWER (MERRA-2); não é o FWI oficial do IPMA nem do EFFIS']);baixar(csvBlob(L),`${D.id}_FWI_diario_2001_2025.csv`)});
+$('xval').onclick=()=>comBotao('xval',async()=>{const L=[['area','ano_incendio','ha_ardidos_na_area','AUC_modelo','AUC_ICNF','captura_modelo_%','captura_ICNF_%','carta_ICNF_ja_tinha_visto']];
+ D.met.forEach(m=>L.push([D.nome,m.ano,m.ha,dec2(m.auc_m,2),dec2(m.auc_i,2),m.cap_m,m.cap_i,m.ano<=2018?'sim':'não']));
+ L.push([]);L.push(['nota','Modelo treinado só nas outras duas áreas. AUC 0,5 = acaso. Resultados preliminares.']);baixar(csvBlob(L),`${D.id}_validacao_por_incendio.csv`)});
+
+$('xpt').onclick=()=>comBotao('xpt',async()=>{if(!ULT)throw 'clique primeiro num ponto do mapa';const k=ULT.k,nb=I.nb[k],fc=fclass(fval(curDate()));
+ const L=[['campo','valor'],['area',D.nome],['latitude',dec2(ULT.lat,6)],['longitude',dec2(ULT.lng,6)],['perigosidade_2026_percentil',I.p26[k]],['perigosidade_2026_classe',NOMEC[Math.min(4,Math.floor(I.p26[k]/20))]],
+  ['teste_cegas_'+D.ano_teste+'_percentil',I.pt[k]==255?'':I.pt[k]],['carta_ICNF_classe',I.cp[k]>=1&&I.cp[k]<=5?NOMEC[I.cp[k]-1]:''],['vezes_que_ardeu_1975_2025',nb==255?0:nb],['ano_ultimo_fogo',I.last[k]?1900+I.last[k]:''],
+  ['data_FWI',curDate()],['FWI_do_dia',dec2(fval(curDate()),1)],['classe_FWI_do_dia',fc?FWIN[fc-1]:'']];
+ [I.c1[k],I.c2[k],I.c3[k]].forEach((c,i)=>L.push(['fator_'+(i+1),`${D.nomes[Math.abs(c-100)-1]} (${c>100?'aumenta':'reduz'})`]));
+ L.push(['nota','Valores da grade do mapa interativo (~110 m). Resultados preliminares.']);baixar(csvBlob(L),`${D.id}_ponto_${ULT.lat.toFixed(4)}_${ULT.lng.toFixed(4)}.csv`)});
 window.onhashchange=()=>loadArea((location.hash||'#monchique').slice(1));
 loadArea((location.hash||'#monchique').slice(1));
 </script></body></html>
