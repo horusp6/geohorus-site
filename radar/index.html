@@ -7,10 +7,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Radar GEO HORUS · editais, notícias e videoaulas de restauração, CAR e geoprocessamento</title>
-<meta name="description" content="Editais abertos de restauração, notícias de fontes oficiais, videoaulas e dicas sobre CAR, georreferenciamento e satélite. Atualizado todo dia pela GEO HORUS.">
+<meta name="description" content="Editais abertos de restauração, notícias de fontes oficiais, videoaulas e cursos gratuitos de meio ambiente e geoprocessamento. Atualizado todo dia pela GEO HORUS.">
 <link rel="canonical" href="https://geohorus.com/radar/">
 <meta property="og:title" content="Radar GEO HORUS">
-<meta property="og:description" content="Editais abertos, notícias, videoaulas e dicas de restauração, CAR e geoprocessamento.">
+<meta property="og:description" content="Editais abertos, notícias, videoaulas e cursos gratuitos de restauração, CAR e geoprocessamento.">
 <meta property="og:image" content="https://geohorus.com/img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,7 +66,8 @@ section.painel{padding:18px 0 40px}
 .tag.cont{background:#E3EDF7;color:var(--st-cont)}
 .tag.watch{background:#F4EEDC;color:var(--st-watch)}
 .tag.urg{background:var(--red);color:#fff}
-.tag.rasc{background:#FFF4CC;color:#7A5B00}
+.tag.gov{background:#E1F2E8;color:var(--st-open)}
+.tag.int{background:#E3EDF7;color:var(--st-cont)}
 dl{margin:0;display:grid;grid-template-columns:86px 1fr;gap:3px 10px;font-size:13.5px}
 dt{color:var(--muted)} dd{margin:0}
 .acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
@@ -96,7 +97,7 @@ footer p{margin:0 0 6px}
 <main class="wrap">
   <div class="hero">
     <h1>Radar GEO HORUS</h1>
-    <p>Editais abertos de restauração, notícias de fontes oficiais, videoaulas e dicas sobre CAR, regularização da terra e satélite. Tudo num lugar, com link para a fonte.</p>
+    <p>Editais abertos de restauração, notícias de fontes oficiais, videoaulas e cursos gratuitos de meio ambiente e geoprocessamento. Tudo num lugar, com link para a fonte.</p>
     <span class="atual" id="atual"><i></i>carregando…</span>
   </div>
 
@@ -104,7 +105,7 @@ footer p{margin:0 0 6px}
     <button role="tab" id="t-editais" aria-controls="p-editais" data-aba="editais">Editais<span class="n" id="n-editais"></span></button>
     <button role="tab" id="t-noticias" aria-controls="p-noticias" data-aba="noticias">Notícias<span class="n" id="n-noticias"></span></button>
     <button role="tab" id="t-videos" aria-controls="p-videos" data-aba="videos">Videoaulas<span class="n" id="n-videos"></span></button>
-    <button role="tab" id="t-dicas" aria-controls="p-dicas" data-aba="dicas">Dicas<span class="n" id="n-dicas"></span></button>
+    <button role="tab" id="t-cursos" aria-controls="p-cursos" data-aba="cursos">Cursos grátis<span class="n" id="n-cursos"></span></button>
   </div>
 
   <section class="painel" role="tabpanel" id="p-editais" aria-labelledby="t-editais">
@@ -125,9 +126,10 @@ footer p{margin:0 0 6px}
     <div class="grade" id="vid-lista"></div>
   </section>
 
-  <section class="painel" role="tabpanel" id="p-dicas" aria-labelledby="t-dicas" hidden>
-    <p class="nota">Dicas curtas da GEO HORUS, com o link oficial para conferir.</p>
-    <div class="grade" id="dic-lista"></div>
+  <section class="painel" role="tabpanel" id="p-cursos" aria-labelledby="t-cursos" hidden>
+    <p class="nota">Cursos gratuitos de meio ambiente e geoprocessamento oferecidos por governo, órgãos públicos, universidades e organismos internacionais. A inscrição é feita no site de cada um.</p>
+    <div class="filtros" id="cur-filtros" aria-label="Filtrar cursos"></div>
+    <div class="grade" id="cur-lista"></div>
   </section>
 
   <div class="chamada">
@@ -141,6 +143,6 @@ footer p{margin:0 0 6px}
   <p id="fontes"></p>
   <p>GEO HORUS · Paulo Santos Neto, geógrafo · <a href="/">geohorus.com</a></p>
 </div></footer>
-<script src="app.js" defer></script>
+<script src="radar.js" defer></script>
 </body>
 </html>

@@ -1,14 +1,14 @@
 # Radar GEO HORUS
 
-Página pública (rota planejada: geohorus.com/radar/) com quatro abas: **Editais**, **Notícias**, **Videoaulas** e **Dicas**.
+Página pública (rota planejada: geohorus.com/radar/) com quatro abas: **Editais**, **Notícias**, **Videoaulas** e **Cursos grátis**.
 
 | Arquivo | O que é | Quem mexe |
 |---|---|---|
-| `index.html` + `app.js` | a página (sem biblioteca externa) | código |
+| `index.html` + `radar.js` | a página (sem biblioteca externa). `app.js` e `dicas.json` são da versão antiga e podem ser apagados | código |
 | `../mapa-editais/editais.json` | editais conferidos. **É o mesmo arquivo do mapa**: o Radar só lê, não copia | conferência de 15 em 15 dias |
 | `fontes.json` | lista FECHADA de feeds oficiais e canais do YouTube, temas e palavras, e a lista `ocultar` | à mão, raramente |
 | `novidades.json` | notícias e vídeos encontrados | **só o robô** |
-| `dicas.json` | dicas curtas escritas pela GEO HORUS (`revisado: false` mostra o selo RASCUNHO) | à mão |
+| `cursos.json` | cursos GRATUITOS de governo, órgão público, universidade ou organismo internacional (nada de concorrente privado); texto curto próprio + link oficial | à mão |
 | `scripts/atualizar_radar.py` | o robô: lê as fontes, filtra por tema e grava `novidades.json` | código |
 
 ## Como o robô funciona

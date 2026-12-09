@@ -1,0 +1,105 @@
+{
+ "_como_editar": "Cursos GRATUITOS de meio ambiente e geoprocessamento, de preferência de governo, órgão público, universidade pública ou organismo internacional (regra do Paulo, 09/12/2026: nada de concorrente privado). Texto curto escrito pela GEO HORUS; link para a página oficial. Confira o link e troque 'conferido'.",
+ "cursos": [
+  {
+   "id": "saberes-floresta",
+   "nome": "Saberes da Floresta",
+   "quem": "Serviço Florestal Brasileiro (governo federal)",
+   "tipo": "governo",
+   "texto": "A escola on-line do Serviço Florestal. Cursos gratuitos, no seu ritmo e com certificado, sobre florestas e os temas do Serviço Florestal.",
+   "detalhe": "Português, espanhol e inglês · certificado",
+   "link": "https://saberes.florestal.gov.br/",
+   "conferido": "2026-12-09"
+  },
+  {
+   "id": "embrapa-ecampo",
+   "nome": "e-Campo",
+   "quem": "Embrapa (governo federal)",
+   "tipo": "governo",
+   "texto": "Capacitações on-line da Embrapa, muitas gratuitas: sistemas agroflorestais, solo, recuperação de pastagens, produção sustentável. Dá para filtrar por tema.",
+   "detalhe": "Português · veja em cada curso se é gratuito",
+   "link": "https://e-campo.sede.embrapa.br/",
+   "conferido": "2026-12-09"
+  },
+  {
+   "id": "ana",
+   "nome": "Capacitação ANA",
+   "quem": "Agência Nacional de Águas e Saneamento Básico (governo federal)",
+   "tipo": "governo",
+   "texto": "Cursos a distância sobre água: bacias hidrográficas, outorga, gestão de recursos hídricos e saneamento. Bom para quem trabalha com APP e licenciamento.",
+   "detalhe": "Português · certificado",
+   "link": "https://capacitacao.ana.gov.br/",
+   "conferido": "2026-12-09"
+  },
+  {
+   "id": "evg",
+   "nome": "Escola Virtual de Governo (EV.G)",
+   "quem": "Enap (governo federal)",
+   "tipo": "governo",
+   "texto": "Centenas de cursos gratuitos de vários órgãos públicos num lugar só. Busque por meio ambiente, clima ou geoinformação.",
+   "detalhe": "Português · certificado",
+   "link": "https://www.escolavirtual.gov.br/",
+   "conferido": "2026-12-09"
+  },
+  {
+   "id": "senar",
+   "nome": "Senar Play",
+   "quem": "Serviço Nacional de Aprendizagem Rural",
+   "tipo": "publico",
+   "texto": "Cursos on-line gratuitos para o meio rural. Procure os de meio ambiente e de gestão da propriedade.",
+   "detalhe": "Português · certificado",
+   "link": "https://ead.senar.org.br/",
+   "conferido": "2026-12-09"
+  },
+  {
+   "id": "arset",
+   "nome": "ARSET: treinamentos em sensoriamento remoto",
+   "quem": "NASA (Estados Unidos)",
+   "tipo": "internacional",
+   "texto": "O programa de treinamento aplicado da NASA. Cursos e webinários gratuitos sobre uso de satélite para florestas, água, fogo, desastres e qualidade do ar, com gravações e exercícios.",
+   "detalhe": "Maioria em inglês · gratuito",
+   "link": "https://www.earthdata.nasa.gov/data/projects/arset",
+   "conferido": "2026-12-09"
+  },
+  {
+   "id": "fao-sepal",
+   "nome": "Monitoramento de florestas e uso da terra com SEPAL",
+   "quem": "FAO (ONU)",
+   "tipo": "internacional",
+   "texto": "Curso no seu ritmo da FAO para monitorar floresta e uso da terra com a plataforma gratuita SEPAL, com certificado.",
+   "detalhe": "Espanhol, inglês e francês · certificado",
+   "link": "https://www.fao.org/in-action/sepal/certified-course/es",
+   "conferido": "2026-12-09"
+  },
+  {
+   "id": "fao-elearning",
+   "nome": "FAO elearning Academy",
+   "quem": "FAO (ONU)",
+   "tipo": "internacional",
+   "texto": "Cursos gratuitos e certificados da FAO em dezenas de temas: florestas, clima, solo, água e estatística ambiental.",
+   "detalhe": "Vários idiomas, alguns em português · certificado",
+   "link": "https://elearning.fao.org/",
+   "conferido": "2026-12-09"
+  },
+  {
+   "id": "eo-college",
+   "nome": "EO College",
+   "quem": "Universidade de Jena (Alemanha), com a Agência Espacial Europeia",
+   "tipo": "universidade",
+   "texto": "Plataforma aberta de observação da Terra. Destaque para o curso de radar (SAR), que enxerga através das nuvens.",
+   "detalhe": "Inglês · gratuito",
+   "link": "https://eo-college.org/",
+   "conferido": "2026-12-09"
+  },
+  {
+   "id": "imazon-gee",
+   "nome": "Introdução ao Google Earth Engine",
+   "quem": "Imazon (instituto de pesquisa sem fins lucrativos)",
+   "tipo": "ong",
+   "texto": "Material aberto, em português, para começar a processar imagens de satélite na nuvem, feito pelo Imazon, um dos parceiros do MapBiomas.",
+   "detalhe": "Português · material aberto",
+   "link": "https://sites.google.com/imazon.org.br/cursodeearthengine/início",
+   "conferido": "2026-12-09"
+  }
+ ]
+}
