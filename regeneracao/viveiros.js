@@ -36,7 +36,8 @@ async function telefoneCNPJ(cnpj) {
       const r = await fetch('https://brasilapi.com.br/api/cnpj/v1/' + cnpj, { signal: ac.signal, referrerPolicy: 'no-referrer' }); if (!r.ok) return null;
       const d = await r.json(); if (d.opcao_pelo_mei || !/ATIVA/i.test(d.descricao_situacao_cadastral || '')) return { mei: !!d.opcao_pelo_mei, tel: '' };
       const f = x => { x = String(x || '').replace(/\D/g, ''); return x.length >= 10 ? `(${x.slice(0, 2)}) ${x.slice(2, -4)}-${x.slice(-4)}` : ''; };
-      return { tel: [f(d.ddd_telefone_1), f(d.ddd_telefone_2)].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(' · '), fantasia: d.nome_fantasia || '' };
+      const em = String(d.email || '').trim().toLowerCase();
+      return { tel: [f(d.ddd_telefone_1), f(d.ddd_telefone_2)].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(' · '), email: /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(em) ? em : '', fantasia: d.nome_fantasia || '' };
     } catch (e) { return null; } finally { clearTimeout(t); }
   })();
   return VIV_TEL[cnpj];
@@ -48,20 +49,24 @@ const vivNome = v => v.tipo === 'F' ? 'Produtor pessoa física' : v.nome;
 
 function vivCentro(r) { let x = 0, y = 0, n = 0; for (const p of r.polis) for (const [a, b] of p[0]) { x += a; y += b; n++; } return [y / n, x / n]; }
 
-async function mostrarViveiros() {
+// pre = prefixo dos elementos: 'viv' (aba Relatório) ou 'vivp' (aba Projeto)
+const vivSite = (v, t) => v.tipo !== 'J' ? '' : `<a href="https://www.google.com/search?q=${encodeURIComponent(`${(t && t.fantasia) || v.nome} ${v.mun} ${v.uf} mudas`)}" target="_blank" rel="noopener noreferrer">procurar site</a>`;
+async function mostrarViveiros(pre = 'viv') {
   const r = window.regeneracao && window.regeneracao.estado(); if (!r) return;
-  const out = $('viv-res'), [lat, lon] = vivCentro(r), soN = $('viv-nat').checked;
+  const out = $(pre + '-res'), [lat, lon] = vivCentro(r), soN = $(pre + '-nat').checked;
   out.innerHTML = '<p class="sub">Procurando…</p>';
   for (let i = 0; i < 20 && !r.bases; i++) await new Promise(s => setTimeout(s, 500));   // bases oficiais ainda chegando
   const uf = r.bases && r.bases.uf;
-  if (!uf && !r.bases) (async () => { for (let i = 0; i < 360 && !r.bases; i++) await new Promise(s => setTimeout(s, 500)); if (r.bases && r.bases.uf && window.regeneracao.estado() === r && $('viv-res').innerHTML) mostrarViveiros(); })();
+  if (!uf && !r.bases) (async () => { for (let i = 0; i < 360 && !r.bases; i++) await new Promise(s => setTimeout(s, 500)); if (r.bases && r.bases.uf && window.regeneracao.estado() === r && $(pre + '-res') && $(pre + '-res').innerHTML) mostrarViveiros(pre); })();
   try {
     const x = await viveirosPerto(lat, lon, uf, { n: 15, soNativas: soN });
     out.innerHTML = `<p>${uf ? `<b>${x.noUF.toLocaleString('pt-BR')}</b> produtores de mudas com inscrição válida no RENASEM em ${esc(uf)} (${x.noUFnativas} com nome de viveiro florestal, ambiental ou de instituição).` : 'Estado ainda não identificado (as bases oficiais estão chegando).'}${uf && x.ufs.length && !x.ufs.includes(uf) ? ` <b>A lista desta prévia ainda cobre só ${x.ufs.join(', ')}; ${esc(uf)} entra na próxima atualização.</b>` : ''} ${x.ate50} a até 50 km e ${x.ate100} a até 100 km da área${soN ? ', contando só os de nome florestal, ambiental ou de instituição' : ''}.</p>
-      <table class="viv"><tr><th>Distância</th><th>Município</th><th>Produtor</th><th>RENASEM · validade</th><th>Contato</th></tr>${x.lista.map((v, i) => `<tr><td>${fmtKm(v.km)}</td><td>${esc(v.mun)}/${v.uf}</td><td>${esc(vivNome(v))}${v.nativa ? ' <span class="tag-n">florestal/nativas</span>' : v.inst ? ' <span class="tag-n">instituição</span>' : ''}${v.cnpj ? `<br><small>CNPJ ${fmtCNPJ(v.cnpj)}</small>` : ''}</td><td>${esc(v.ren)}<br><small>até ${fmtData(v.val)}</small></td><td id="viv-t${i}">${v.cnpj ? '<small>buscando…</small>' : '<small>pela consulta do RENASEM</small>'}</td></tr>`).join('')}</table>
+      <div class="viv-rol"><table class="viv"><tr><th>Município</th><th>Distância da área</th><th>Produtor</th><th>Contato</th><th>Site</th></tr>${x.lista.map((v, i) => `<tr><td>${esc(v.mun)}/${v.uf}</td><td>${fmtKm(v.km)}</td><td>${esc(vivNome(v))}${v.nativa ? ' <span class="tag-n">florestal/nativas</span>' : v.inst ? ' <span class="tag-n">instituição</span>' : ''}<br><small>RENASEM ${esc(v.ren)}, até ${fmtData(v.val)}${v.cnpj ? ` · CNPJ ${fmtCNPJ(v.cnpj)}` : ''}</small></td><td id="${pre}-t${i}">${v.cnpj ? '<small>buscando…</small>' : '<small>pela consulta do RENASEM</small>'}</td><td id="${pre}-s${i}">${vivSite(v)}</td></tr>`).join('')}</table></div>
       ${x.privados.length ? `<p class="sub"><b>Possíveis viveiros privados</b> (usinas com produção de mudas para uso próprio; em geral não vendem, por isso sem contato): ${x.privados.map(v => `${esc(v.nome)} (${esc(v.mun)}/${v.uf}, ${fmtKm(v.km)})`).join('; ')}.</p>` : ''}
-      <p class="fonte">Fonte: MAPA, RENASEM, consulta pública de inscritos, atividade “Produtor de Mudas” (consultado em ${fmtData(x.consulta)}${x.ufs.length < 27 ? '; estados nesta versão: ' + x.ufs.join(', ') : ''}). Distância em linha reta até a sede do município do produtor. O RENASEM traz produtores de mudas de qualquer espécie (frutíferas, café, cana, eucalipto): ligue e pergunte por mudas nativas e pela lista de espécies. Telefone: só de empresas fora do MEI, como está nos dados públicos do CNPJ (Receita Federal, via BrasilAPI). Produtor pessoa física aparece sem nome nem CPF (LGPD); o contato sai na <a href="https://sistemasweb.agricultura.gov.br/renasem/" target="_blank" rel="noopener">consulta do RENASEM</a> pelo número. A Lei nº 10.711/2003 (arts. 8º e 19) exige que quem produz e vende mudas esteja inscrito no RENASEM.</p>`;
-    x.lista.forEach(async (v, i) => { if (!v.cnpj) return; const t = await telefoneCNPJ(v.cnpj), el = $('viv-t' + i); if (!el) return; el.innerHTML = t && t.tel ? esc(t.tel) + (t.fantasia ? `<br><small>${esc(t.fantasia)}</small>` : '') : t && t.mei ? '<small>MEI: pela consulta do RENASEM</small>' : '<small>sem telefone público</small>'; });
+      <p class="fonte">Fonte: MAPA, RENASEM, consulta pública de inscritos, atividade “Produtor de Mudas” (consultado em ${fmtData(x.consulta)}${x.ufs.length < 27 ? '; estados nesta versão: ' + x.ufs.join(', ') : ''}). Distância em linha reta até a sede do município do produtor. O RENASEM traz produtores de mudas de qualquer espécie (frutíferas, café, cana, eucalipto): ligue e pergunte por mudas nativas e pela lista de espécies. Telefone e e-mail: só de empresas fora do MEI, como estão nos dados públicos do CNPJ (Receita Federal, via BrasilAPI). Produtor pessoa física aparece sem nome nem CPF (LGPD); o contato sai na <a href="https://sistemasweb.agricultura.gov.br/renasem/" target="_blank" rel="noopener">consulta do RENASEM</a> pelo número. A Lei nº 10.711/2003 (arts. 8º e 19) exige que quem produz e vende mudas esteja inscrito no RENASEM.</p>`;
+    x.lista.forEach(async (v, i) => { if (!v.cnpj) return; const t = await telefoneCNPJ(v.cnpj), el = $(pre + '-t' + i); if (!el) return;
+      el.innerHTML = t && (t.tel || t.email) ? [t.tel && esc(t.tel), t.email && `<a href="mailto:${esc(t.email)}">${esc(t.email)}</a>`, t.fantasia && `<small>${esc(t.fantasia)}</small>`].filter(Boolean).join('<br>') : t && t.mei ? '<small>MEI: pela consulta do RENASEM</small>' : '<small>sem telefone público</small>';
+      const s = $(pre + '-s' + i); if (s && t && t.fantasia) s.innerHTML = vivSite(v, t); });
     camadaViveiros(x.todos);
   } catch (e) { out.innerHTML = `<p class="nota">${esc(e.message)}</p>`; }
 }
@@ -85,6 +90,12 @@ async function viveirosPRAD(r) {
 
 function iniciarViveiros() {
   const b = $('b-viv'); if (!b) return;
-  b.onclick = mostrarViveiros; $('viv-nat').onchange = () => { if ($('viv-res').innerHTML) mostrarViveiros(); };
+  b.onclick = () => mostrarViveiros('viv'); $('viv-nat').onchange = () => { if ($('viv-res').innerHTML) mostrarViveiros('viv'); };
 }
 iniciarViveiros();
+
+// aba Projeto: o mesmo botão, perto de onde se decide o plantio
+function ligarViveirosProjeto() {
+  const b = $('b-vivp'); if (!b) return;
+  b.onclick = () => mostrarViveiros('vivp'); $('vivp-nat').onchange = () => { if ($('vivp-res').innerHTML) mostrarViveiros('vivp'); };
+}

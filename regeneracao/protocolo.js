@@ -65,7 +65,21 @@ const PARC_CBRN = [{ k: 'P', n: 'Parcela', w: 4, l: 25, cor: '#ffffff', o: 'Linh
 function comNiveis(nv, fn) { const guard = NIVEIS.splice(0, NIVEIS.length, ...nv); try { return fn(); } finally { NIVEIS.splice(0, NIVEIS.length, ...guard); } }
 async function comNiveisAsync(nv, fn) { const guard = NIVEIS.splice(0, NIVEIS.length, ...nv); try { return await fn(); } finally { NIVEIS.splice(0, NIVEIS.length, ...guard); } }
 const nCBRN = ha => ha <= 1 ? 5 : Math.min(50, Math.ceil(ha) + 4);
-function seletorCampo(r) { return `<label for="cp-modo">Modelo de parcela</label><select id="cp-modo"><option value="aninhada"${r.campoModo !== 'cbrn' ? ' selected' : ''}>aninhada, com subparcelas (Embrapa)</option><option value="cbrn"${r.campoModo === 'cbrn' ? ' selected' : ''}>protocolo oficial 25 × 4 m (SP, CBRN 01/2015)</option></select>`; }
+function seletorCampo(r) { return `<label for="cp-modo">Modelo de parcela</label><select id="cp-modo"><option value="aninhada"${r.campoModo !== 'cbrn' ? ' selected' : ''}>1. Parcela aninhada, com subparcelas (diagnóstico completo)</option><option value="cbrn"${r.campoModo === 'cbrn' ? ' selected' : ''}>2. Parcela 25 × 4 m (protocolo oficial de SP, CBRN 01/2015)</option></select>${explicaProtocolos()}`; }
+// os dois modelos de parcela, lado a lado, para escolher
+function explicaProtocolos() {
+  return `<details class="prot-exp" style="grid-column:1/-1"><summary>Qual modelo usar? Entenda os dois</summary>
+  <div class="viv-rol"><table>
+    <tr><th></th><th>1. Parcela aninhada</th><th>2. Parcela 25 × 4 m</th></tr>
+    <tr><td><b>Para quê</b></td><td>Diagnóstico completo <b>antes</b> do projeto: descreve a estrutura da vegetação que já existe (árvores, regenerantes, plântulas e capim) e mostra se dá para conduzir a regeneração ou se é preciso plantar.</td><td><b>Acompanhamento e monitoramento</b> depois da implantação: mede os 3 indicadores oficiais e compara com valores de referência por idade do projeto.</td></tr>
+    <tr><td><b>Desenho</b></td><td>Parcela de 10 × 50 m (ajustável) com 3 subparcelas no canto: 5 × 5 m, 2 × 2 m e 1 × 1 m.</td><td>Faixa de 25 × 4 m (100 m²) com uma linha central de 25 m.</td></tr>
+    <tr><td><b>O que medir</b></td><td>Parcela: árvores com DAP ≥ 5 cm (espécie, DAP, altura). 5 × 5 m: regenerantes lenhosos ≥ 1 m. 2 × 2 m: plântulas de 30 cm a 1 m. 1 × 1 m: % de capim, invasoras e solo exposto.</td><td>Linha de 25 m: trechos com copa de nativas (vira % de cobertura). Faixa de 2 m de cada lado: regenerantes nativos lenhosos com altura ≥ 50 cm e CAP < 15 cm, e as espécies.</td></tr>
+    <tr><td><b>Quantas parcelas</b></td><td>Você escolhe (a sugestão cresce com a área). A norma não fixa tamanho nem número: justificar no projeto.</td><td>Área em hectares + 4, no máximo 50 (até 1 ha: 5).</td></tr>
+    <tr><td><b>Resultado</b></td><td>Regenerantes por hectare, nº de espécies, cobertura de invasoras e estrutura. Alimenta o potencial de regeneração (critérios do roteiro da Embrapa, Documentos 373).</td><td>Cobertura nativa (%), densidade de regenerantes (ind./ha) e riqueza, com nível crítico, mínimo ou adequado aos 3, 5, 10, 15 e 20 anos.</td></tr>
+    <tr><td><b>Base</b></td><td>Amostragem com parcelas aninhadas (método usual de inventário e fitossociologia); indicadores do Documentos 373 (Embrapa, 2021).</td><td>Portaria CBRN nº 01/2015 e Resolução SMA nº 32/2014 (São Paulo). Em Alagoas não há protocolo com valores: dá para usar como referência técnica, dizendo isso no PRAD.</td></tr>
+  </table></div>
+  <p class="fonte">Na prática: use a 1 para decidir o método (diagnóstico) e a 2 para provar ao órgão que a área está se recuperando (relatórios de monitoramento).</p></details>`;
+}
 function ligarSeletorCampo(r) { if ($('cp-modo')) $('cp-modo').onchange = () => { r.campoModo = $('cp-modo').value; limparCampo(); if (r.campo) { r.campo.parcelas = null; r.campo.dados = {}; } abrirCampo(r); }; }
 function abrirCampoCBRN(r) {
   r.campo = r.campo || { n: nCBRN(r.areaHa), parcelas: null, dados: {} }; const n = nCBRN(r.areaHa);

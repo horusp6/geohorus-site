@@ -225,6 +225,8 @@ dialog h1{font-size:19px}
   body.desenhando .leaflet-pm-toolbar{display:block}
 }
 @media (min-width:900px){.cel-so{display:none!important}}
+.viv-rol{overflow-x:auto}
+.prot-exp table{font-size:.82rem}.prot-exp td{vertical-align:top}
 
 </style>
 </head>
@@ -310,6 +312,8 @@ dialog h1{font-size:19px}
       <div id="classes"></div>
       <div id="indices"></div>
       <div id="solo-mb"></div>
+      <div class="botoes"><button id="b-kmz-diag">Baixar KMZ do diagnóstico</button></div>
+      <p class="fonte">KMZ abre no Google Earth, no QGIS e no celular: área, estágio estimado, APP modelada, mata de referência, mata perdida, parcelas e fotos.</p>
       </div>
       <h2>Meio físico e situação legal (bases oficiais)</h2>
       <p class="fonte">Consultadas agora, direto nos serviços do IBGE, do Serviço Geológico do Brasil e do SICAR. Funciona para qualquer área no Brasil. Escala regional: confirme em campo.</p>
@@ -355,6 +359,8 @@ dialog h1{font-size:19px}
       <div class="botoes">
         <button class="forte" id="b-pdf">Gerar PDF</button>
         <button id="b-geo">Baixar GeoJSON com os resultados</button>
+        <button id="b-kmz-diag2">Baixar KMZ do diagnóstico</button>
+        <button id="b-kmz-proj2">Baixar KMZ do projeto</button>
       </div>
       <h2>Viveiros credenciados</h2>
       <p class="sub">Produtores de mudas inscritos no RENASEM (Ministério da Agricultura) no estado e os mais perto desta área, com o número de inscrição e o telefone público das empresas.</p>
@@ -385,15 +391,15 @@ dialog h1{font-size:19px}
 
   <details>
     <summary>Por que esta ferramenta (e o que ela não faz)</summary>
-    <p>O <b>WebAmbiente</b> e o <b>AgroTag VEG</b> da Embrapa organizaram o que precisa ser observado numa área em recomposição. Os dois dependem do que o técnico vê e digita em campo: o satélite aparece como imagem de fundo. Esta prévia testa o caminho complementar: <b>puxar as bases abertas para dentro dos mesmos critérios</b>, para chegar à vistoria já sabendo onde olhar.</p>
+    <p>Os métodos usuais de diagnóstico e acompanhamento de áreas em recomposição dependem quase só do que o técnico vê e anota em campo, e o satélite aparece apenas como imagem de fundo. Esta ferramenta faz o caminho complementar: <b>puxa as bases abertas para dentro dos critérios de diagnóstico</b>, para chegar à vistoria já sabendo onde olhar, e acompanha a área pela série de imagens.</p>
     <table>
-      <tr><th></th><th>WebAmbiente</th><th>AgroTag VEG</th><th>Esta prévia</th></tr>
-      <tr><td>Diagnóstico</td><td>respostas do usuário</td><td>formulário de campo</td><td>satélite + campo opcional</td></tr>
-      <tr><td>Histórico da área</td><td>informado</td><td>informado</td><td>2001–2026 automático</td></tr>
-      <tr><td>Acompanhamento</td><td>–</td><td>parcelas e fotos</td><td>série semestral + alertas</td></tr>
-      <tr><td>Nuvens</td><td>–</td><td>–</td><td>radar Sentinel-1</td></tr>
-      <tr><td>APP e paisagem</td><td>informada</td><td>desenho no mapa</td><td>calculadas</td></tr>
-      <tr><td>Método de restauração</td><td><b>sim, com espécies (o forte dele)</b></td><td>–</td><td>método por parte da área, desenhado no mapa (sem lista de espécies)</td></tr>
+      <tr><th></th><th>O que a ferramenta faz</th></tr>
+      <tr><td>Diagnóstico</td><td>satélite e bases oficiais, mais o campo (opcional)</td></tr>
+      <tr><td>Histórico da área</td><td>2001–2026, automático</td></tr>
+      <tr><td>Acompanhamento</td><td>série semestral, alertas, parcelas e fotos georreferenciadas</td></tr>
+      <tr><td>Nuvens</td><td>radar Sentinel-1</td></tr>
+      <tr><td>APP e paisagem</td><td>calculadas</td></tr>
+      <tr><td>Método de restauração</td><td>método por parte da área, desenhado no mapa, com espécies por local e simulação das mudas</td></tr>
     </table>
     <p><b>Limites, com franqueza.</b> É triagem para decidir onde ir a campo, não laudo. NDVI vê “verde”, não espécie: capim alto, cana e eucalipto também ficam verdes. Satélite de 10 m não vê muda pequena nos primeiros anos nem conta regenerantes. A APP é modelada (não é a hidrografia oficial). A mata de referência é estimada. Os limiares de “cobertura” e “solo” por satélite são uma aproximação nossa dos critérios do roteiro, ainda sem validação de campo.</p>
     <p><b>Para escalar:</b> qualquer polígono do Brasil (Google Earth Engine), MapBiomas (série 1985–2024 e fogo), CAR/SICAR e embargos públicos, e validação com drone e parcelas.</p>
@@ -513,5 +519,7 @@ dialog h1{font-size:19px}
 <script src="viveiros.js"></script>
 <script src="fotos.js"></script>
 <script src="celular.js"></script>
+<script src="plantas.js"></script>
+<script src="kml.js"></script>
 </body>
 </html>

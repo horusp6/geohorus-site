@@ -386,8 +386,15 @@ function prepararProjeto(r) {
       <label for="q-rec">Recurso para mudas e manutenção</label><select id="q-rec"><option value="m">médio</option><option value="p">pouco</option><option value="b">bom</option></select>
     </div>
     <div id="proj-zonas"></div>
-    <div class="botoes"><button class="forte" id="b-proj">Desenhar o projeto no mapa</button><button id="b-proj-limpar">Limpar desenho</button></div>
-    <div id="proj-res"></div>`;
+    <div class="botoes"><button class="forte" id="b-proj">Desenhar o projeto no mapa</button><button id="b-sim" disabled title="Desenhe o projeto primeiro">Simular plantas</button><button id="b-proj-limpar">Limpar desenho</button><button id="b-kmz-proj" disabled title="Desenhe o projeto primeiro">Baixar KMZ do projeto</button></div>
+    <div id="proj-res"></div><div id="sim-res"></div>
+    <h2>Viveiros perto do projeto</h2>
+    <label class="chk"><input type="checkbox" id="vivp-nat"> só nomes de viveiro florestal, ambiental ou de instituição</label>
+    <div class="botoes"><button id="b-vivp">Procurar viveiros</button></div>
+    <div id="vivp-res"></div>`;
+  if (typeof ligarViveirosProjeto === 'function') ligarViveirosProjeto();
+  $('b-sim').onclick = () => typeof simularPlantas === 'function' && simularPlantas(r);
+  $('b-kmz-proj').onclick = () => typeof kmzProjeto === 'function' && kmzProjeto(r);
   ['q-obj', 'q-gado', 'q-fogo', 'q-capim', 'q-maq', 'q-rec'].forEach(id => $(id).onchange = () => sugerir(r));
   $('b-proj').onclick = () => desenharProjeto(r);
   $('b-proj-limpar').onclick = limparProjeto;
@@ -409,10 +416,10 @@ function sugerir(r) {
   $('proj-zonas').innerHTML = `<h2>Método sugerido por parte da área</h2><table><tr><th>Parte</th><th class="c">ha</th><th>Método</th></tr>${z.map(([c, v]) => { const s = sugestao(+c, q); r.projeto.zonas[c] = s;
     return `<tr><td><i class="sw" style="background:rgb(${CLASSES[c].cor.join(',')})"></i>${CLASSES[c].n}</td><td class="c">${fmtHa(v.ha)}</td><td><select data-z="${c}">${Object.entries(METODOS).map(([k, m]) => `<option value="${k}" ${k === s ? 'selected' : ''}>${m.n}</option>`).join('')}</select></td></tr>`; }).join('')}</table>
     <ul class="fonte">${[q.gado && 'Cercar o perímetro (gado ou animais entram).', q.fogo && 'Aceiro de 3 m capinado no perímetro (risco de fogo).', q.capim && 'Controlar o capim agressivo antes e depois do plantio (coroamento e roçada nas entrelinhas).', 'Combater formigas cortadeiras antes do plantio e nos primeiros anos.', (z.find(([c]) => c == 3)) && 'Solo exposto: descompactar (subsolagem) e adubação verde antes do plantio.'].filter(Boolean).map(t => `<li>${t}</li>`).join('')}</ul>
-    <p class="fonte">Lógica de escolha inspirada nos roteiros da Embrapa (WebAmbiente e Documentos 373): quanto mais regeneração e mata por perto, menos plantio. Espaçamentos e densidades são os usuais em restauração; ajuste ao projeto e às normas do estado.</p>`;
+    <p class="fonte">Lógica de escolha baseada no roteiro da Embrapa (Documentos 373, 2021): quanto mais regeneração e mata por perto, menos plantio. Espaçamentos e densidades são os usuais em restauração; ajuste ao projeto e às normas do estado.</p>`;
   $('proj-zonas').querySelectorAll('select[data-z]').forEach(s => s.onchange = () => { r.projeto.zonas[s.dataset.z] = s.value; });
 }
-function limparProjeto() { gProj.clearLayers(); if (mapa.hasLayer(gProj)) mapa.removeLayer(gProj); if ($('proj-res')) $('proj-res').innerHTML = ''; }
+function limparProjeto() { gProj.clearLayers(); if (mapa.hasLayer(gProj)) mapa.removeLayer(gProj); if ($('proj-res')) $('proj-res').innerHTML = ''; if (typeof limparSimulacao === 'function') limparSimulacao(); ['b-sim', 'b-kmz-proj'].forEach(id => { if ($(id)) $(id).disabled = true; }); if (atual && atual.projeto) atual.projeto.geo = null; }
 function desenharProjeto(r) {
   limparProjeto(); gProj.addTo(mapa);
   const dentro = new Uint8Array(NN); r.idx.forEach(i => dentro[i] = 1);
@@ -427,7 +434,7 @@ function desenharProjeto(r) {
   let bx0 = Infinity, bx1 = -Infinity, by0 = Infinity, by1 = -Infinity; for (const i of r.idx) { const c = i % N, rr = (i / N) | 0; bx0 = Math.min(bx0, c); bx1 = Math.max(bx1, c); by0 = Math.min(by0, rr); by1 = Math.max(by1, rr); }
   const cx = x0 + ((bx0 + bx1) / 2 + .5) * pxM, cy = y1 - ((by0 + by1) / 2 + .5) * pxM, R = Math.hypot(bx1 - bx0 + 2, by1 - by0 + 2) * pxM / 2;
   const ll = (x, y) => L.CRS.EPSG3857.unproject(L.point(x, y));
-  const resumo = {}; let nPts = 0; const pontos = [];
+  const resumo = {}; let nPts = 0; const pontos = [], geo = { linhas: [], pontos, met, chaves };
   for (const [k, m] of Object.entries(METODOS)) {
     const mi = chaves.indexOf(k) + 1; let px = 0; for (const i of r.idx) if (met[i] === mi) px++;
     if (!px) continue;
@@ -437,12 +444,13 @@ function desenharProjeto(r) {
       for (let o = -R; o <= R; o += esp) { let seg = null; const segs = [];
         for (let t = -R; t <= R; t += passo) { const x = cx + vx * o + ux * t, y = cy + vy * o + uy * t; if (naZona(x, y, mi)) { if (!seg) seg = [ll(x, y)]; seg[1] = ll(x, y); } else if (seg) { segs.push(seg); seg = null; } }
         if (seg) segs.push(seg);
-        segs.forEach(s => s[1] && gProj.addLayer(L.polyline(s, { color: `rgb(${m.cor.join(',')})`, weight: 1.2, opacity: .95, interactive: false, pmIgnore: true })));
+        const fila = Math.round((o + R) / esp);
+        segs.forEach(s => { if (!s[1]) return; geo.linhas.push({ k, fila, a: s[0], b: s[1] }); gProj.addLayer(L.polyline(s, { color: `rgb(${m.cor.join(',')})`, weight: 1.2, opacity: .95, interactive: false, pmIgnore: true })); });
       }
     }
     if (m.grade || m.nucleo) {   // mudas de enriquecimento/adensamento ou núcleos
       const ex = (m.grade ? m.grade[0] : m.nucleo) / K, ey = (m.grade ? m.grade[1] : m.nucleo) / K;
-      for (let o = -R; o <= R; o += ey) for (let t = -R; t <= R; t += ex) { const x = cx + vx * o + ux * t, y = cy + vy * o + uy * t; if (naZona(x, y, mi)) { pontos.push([ll(x, y), m, !!m.nucleo]); nPts++; } }
+      for (let o = -R; o <= R; o += ey) for (let t = -R; t <= R; t += ex) { const x = cx + vx * o + ux * t, y = cy + vy * o + uy * t; if (naZona(x, y, mi)) { pontos.push([ll(x, y), m, !!m.nucleo, k]); nPts++; } }
     }
   }
   const rend = L.canvas({ padding: .3 });
@@ -453,6 +461,7 @@ function desenharProjeto(r) {
     if (q.fogo) gProj.addLayer(L.polyline(lls, { color: '#ff6d00', weight: 7, opacity: .55, interactive: false, pmIgnore: true }));
     if (q.gado) gProj.addLayer(L.polyline(lls, { color: '#4e342e', weight: 2.5, dashArray: '2 6', interactive: false, pmIgnore: true })); });
   gArea.eachLayer(l => l.bringToFront && l.bringToFront());
+  r.projeto.geo = geo; ['b-sim', 'b-kmz-proj'].forEach(id => { if ($(id)) { $(id).disabled = false; $(id).title = ''; } });
   r.projeto.resumo = resumo; r.projeto.cerca_m = q.gado ? Math.round(perim) : 0; r.projeto.aceiro_m = q.fogo ? Math.round(perim) : 0;
   const tot = Object.values(resumo).reduce((s, v) => s + v.mudas, 0);
   $('proj-res').innerHTML = `<h2>Projeto desenhado</h2><table><tr><th>Método</th><th class="c">ha</th><th class="c">Mudas</th></tr>${Object.entries(resumo).map(([k, v]) => `<tr><td><i class="sw" style="background:rgb(${METODOS[k].cor.join(',')})"></i>${METODOS[k].n}</td><td class="c">${fmtHa(v.ha)}</td><td class="c">${v.mudas ? v.mudas.toLocaleString('pt-BR') : '–'}</td></tr>`).join('')}

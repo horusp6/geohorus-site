@@ -4,12 +4,7 @@ Ferramenta da GEO HORUS para **diagnosticar** e **acompanhar** áreas em recuper
 
 ## Por que existe
 
-A Embrapa tem duas ferramentas de referência para a recomposição da vegetação nativa:
-
-- **WebAmbiente** (Embrapa com MMA, lançado em 2018; ligado ao SICAR pelo Módulo de Regularização Ambiental desde 2021): o usuário informa local e condições da área; o sistema classifica o potencial de regeneração natural e sugere estratégia, espécies e um PRADA simplificado.
-- **AgroTag VEG** (Embrapa Meio Ambiente): aplicativo Android + WebGIS para registrar em campo a recomposição de APP, Reserva Legal e uso restrito (fotos, desenho da gleba, indicadores em parcelas de 100 m²).
-
-As duas dependem do que o técnico observa e digita; o satélite entra como imagem de fundo. Esta prévia testa o caminho complementar: **calcular automaticamente, com bases abertas, os critérios que dá para medir de longe** (mesmos limiares do roteiro da Embrapa, Documentos 373, 2021) e acompanhar a área por série temporal, deixando para o campo só o que só o campo vê.
+Os métodos usuais de diagnóstico e acompanhamento de áreas em recomposição dependem quase só do que o técnico observa e digita em campo; o satélite entra como imagem de fundo. Esta ferramenta testa o caminho complementar: **calcular automaticamente, com bases abertas, os critérios que dá para medir de longe** (limiares do roteiro da Embrapa, Documentos 373, 2021) e acompanhar a área por série temporal, deixando para o campo só o que só o campo vê.
 
 ## O que faz
 
@@ -67,6 +62,9 @@ Para gerar outro município: `scripts/05a` (grade e cenas, a partir de `municipi
 - **Viveiros credenciados** (aba Relatório e PRAD): produtores de mudas inscritos no RENASEM (MAPA, consulta pública), os do estado e os mais perto da área, por distância até a sede do município. Pessoa física aparece sem nome nem CPF (LGPD). Telefone só de empresa fora do MEI, buscado na hora nos dados públicos do CNPJ (Receita Federal, via BrasilAPI), sem guardar. Dados em `dados/viveiros/` (scripts/08_viveiros_renasem.py). Nesta versão: Alagoas; os demais estados entram na próxima carga.
 - **Fotos da área** (botão de câmera no mapa): foto do celular (GPS e bússola do aparelho) ou do computador (GPS, direção e data do EXIF; sem GPS, marca-se no mapa). No mapa, ponto com cone na direção da foto; o clique mostra a foto, a data, a coordenada e o azimute (editável). Ficam só no navegador (IndexedDB). As fotos dentro da área entram no PRAD como registro fotográfico.
 - **Solo (MapBiomas Solo)** (Diagnóstico, painel de camadas e PRAD): estoque de carbono orgânico 0–30 cm, argila/areia/silte, textura e profundidade até as pedras, a 30 m, com a leitura do que muda no método (solo arenoso, argiloso, pedregoso) e o carbono da mata vizinha como referência. No PRAD entra na caracterização do solo, como indicador de monitoramento (linha de base de carbono) e nas referências. Só no município-base: roteiro do Earth Engine em `scripts/09_GEE_mapbiomas_solo.js` (tenta a Coleção 4 e cai para a 3) e conversão para os tiles em `scripts/09b_solo_para_tiles.py`. Estimativa por modelo: não substitui a análise de solo.
+- **Simular plantas** (aba Projeto, depois de desenhar): cada muda vira um ponto com espécie sorteada da lista do local, em linhas alternadas de preenchimento e diversidade (Pacto pela Restauração da Mata Atlântica, 2009); copas por ano (ilustrativas) e cobertura de copa estimada; lista de mudas por espécie com 10% de replantio (CSV). `plantas.js`.
+- **KMZ** do diagnóstico (área, estágio, APP modelada, mata de referência, mata perdida, solo, parcelas, fotos) e do projeto (métodos, linhas em nível, mudas, cerca/aceiro, plantas simuladas): vetores como Placemarks e camadas de pixel como GroundOverlay, montado no navegador. `kml.js`.
+- **Viveiros na aba Projeto**: botão "Procurar viveiros" com município, distância até a área, telefone e e-mail públicos do CNPJ (empresa fora do MEI) e link para procurar o site.
 
 ## Bases oficiais no diagnóstico (`bases.js`)
 
