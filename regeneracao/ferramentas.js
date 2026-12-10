@@ -85,10 +85,10 @@ function classesNaArea(r) {
 
 // ---------- painel de mapas ----------
 const FUNDOS = {
-  sat: { n: 'Satélite (Esri)', l: () => L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, maxNativeZoom: 18, attribution: 'Imagem © Esri, Maxar, Earthstar Geographics' }) },
-  satn: { n: 'Satélite com nomes', l: () => L.layerGroup([FUNDOS.sat.l(), L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 }), L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, opacity: .7 })]) },
-  osm: { n: 'Ruas (OpenStreetMap)', l: () => L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }) },
-  topo: { n: 'Relevo (OpenTopoMap)', l: () => L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: '© OpenTopoMap (CC-BY-SA), © OpenStreetMap' }) },
+  sat: { n: 'Satélite (Esri)', l: () => L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 21, maxNativeZoom: 18, attribution: 'Imagem © Esri, Maxar, Earthstar Geographics' }) },
+  satn: { n: 'Satélite com nomes', l: () => L.layerGroup([FUNDOS.sat.l(), L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 21, maxNativeZoom: 19 }), L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}', { maxZoom: 21, maxNativeZoom: 19, opacity: .7 })]) },
+  osm: { n: 'Ruas (OpenStreetMap)', l: () => L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 21, maxNativeZoom: 19, attribution: '© OpenStreetMap' }) },
+  topo: { n: 'Relevo (OpenTopoMap)', l: () => L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 21, maxNativeZoom: 17, attribution: '© OpenTopoMap (CC-BY-SA), © OpenStreetMap' }) },
 };
 let fundoAtual = null;
 const GRUPOS = [
@@ -160,7 +160,7 @@ function registrarCamadas() {
   registrar('appcar', { g: 'legal', n: 'APP e Reserva Legal declaradas (CAR)', indisponivel: 'Não são públicas no serviço do SICAR; entram com o download do CAR do município.' });
 }
 const WMS_ALERTA = 'https://geoserver.alerta.mapbiomas.org/geoserver/ows', WMS_INPE = 'https://terrabrasilis.dpi.inpe.br/geoserver/ows';
-const wmsCam = (url, camada, op = .9) => L.tileLayer.wms(url, { layers: camada, format: 'image/png', transparent: true, version: '1.1.1', opacity: op, maxZoom: 19, pmIgnore: true, attribution: url === WMS_INPE ? 'INPE/PRODES' : 'MapBiomas Alerta' });
+const wmsCam = (url, camada, op = .9) => L.tileLayer.wms(url, { layers: camada, format: 'image/png', transparent: true, version: '1.1.1', opacity: op, maxZoom: 21, pmIgnore: true, attribution: url === WMS_INPE ? 'INPE/PRODES' : 'MapBiomas Alerta' });
 // WFS do retângulo visível (ou do município) — desenho só de contorno; CAR nunca na janela do caso real
 async function wfsVista(url, tipo, estilo, max, rotuloCampo) {
   const b = MUN && !BXY ? IDX.b4326 : M.b4326;
@@ -368,6 +368,11 @@ const METODOS = {
   nucleacao: { n: 'Nucleação (núcleos de 5 mudas a cada 20 m)', cor: [255, 193, 7], mudas: 125, nucleo: 20 },
   plantio32: { n: 'Plantio total 3 × 2 m', cor: [255, 112, 67], mudas: 1667, linhas: [3, 2] },
   plantio33: { n: 'Plantio total 3 × 3 m', cor: [255, 138, 101], mudas: 1111, linhas: [3, 3] },
+  plantio22: { n: 'Plantio total 2 × 2 m', cor: [244, 81, 30], mudas: 2500, linhas: [2, 2] },
+  plantio315: { n: 'Plantio total 3 × 1,5 m', cor: [251, 140, 0], mudas: 2222, linhas: [3, 1.5] },
+  plantio2525: { n: 'Plantio total 2,5 × 2,5 m', cor: [255, 167, 38], mudas: 1600, linhas: [2.5, 2.5] },
+  plantio42: { n: 'Plantio total 4 × 2 m', cor: [255, 183, 77], mudas: 1250, linhas: [4, 2] },
+  plantiox: { n: 'Plantio total, espaçamento personalizado', cor: [230, 74, 25], mudas: 1667, linhas: [3, 2], personal: true },
   semeadura: { n: 'Semeadura direta (muvuca) em linhas', cor: [186, 104, 200], mudas: 0, linhas: [1.5, 0] },
   saf: { n: 'Sistema agroflorestal (SAF)', cor: [121, 85, 72], mudas: 1667, linhas: [3, 2] },
   nada: { n: 'Não intervir', cor: [158, 158, 158], mudas: 0 },
@@ -376,13 +381,18 @@ const METODOS = {
 // clímax (diversidade: secundárias tardias e clímax). Fração de pioneiras por método; o resto é clímax.
 // Plantio total e SAF: linhas alternadas meio a meio (referencial do Pacto pela Restauração da Mata Atlântica, Rodrigues, Brancalion e Isernhagen, org., 2009).
 // Adensamento só com pioneiras, enriquecimento só com clímax e núcleo de 5 mudas (4 pioneiras em volta de 1 clímax): proporções usuais, sem fonte conferida (⚠).
-const GRUPO_P = { plantio32: .5, plantio33: .5, saf: .5, adensamento: 1, enriquecimento: 0, nucleacao: .8 };
-const GRUPO_CONF = { plantio32: true, plantio33: true };
+const GRUPO_P = { saf: .5, adensamento: 1, enriquecimento: 0, nucleacao: .8 }, GRUPO_CONF = {};
+for (const k of Object.keys(METODOS)) if (/^plantio/.test(k)) { GRUPO_P[k] = .5; GRUPO_CONF[k] = true; }
+// espaçamento personalizado (entre linhas × entre plantas, em metros)
+function espacoPersonal(a, b) { const m = METODOS.plantiox; a = Math.min(10, Math.max(1, +a || 3)); b = Math.min(10, Math.max(.5, +b || 2)); m.linhas = [a, b]; m.mudas = Math.round(1e4 / (a * b)); m.n = `Plantio total ${String(a).replace('.', ',')} × ${String(b).replace('.', ',')} m (personalizado)`; }
 const COR_P = '#fbc02d', COR_C = '#1b5e20';
 function mudasGrupo(k, ha) { const m = METODOS[k], n = Math.round(ha * (m.mudas || 0)), p = Math.round(n * (GRUPO_P[k] || 0)); return { n, p, c: n - p }; }
 const fmtN = v => Math.round(v).toLocaleString('pt-BR');
 function celMudas(g, k) { return g.n ? `<br><small>≈ <b>${fmtN(g.n)}</b> mudas<br>${fmtN(g.p)} pion. · ${fmtN(g.c)} clím.${GRUPO_CONF[k] ? '' : ' ⚠'}</small>` : '<br><small>sem mudas</small>'; }
 const gProj = L.layerGroup();
+// pontos das mudas crescem com o zoom (no zoom máximo dá para ver muda por muda)
+const MUDAS_MK = [], fatorMuda = () => { const z = mapa.getZoom(); return z >= 21 ? 2.4 : z >= 20 ? 1.6 : 1; };
+let mudasZoomOk = false;
 let projRender = null;
 function prepararProjeto(r) {
   limparProjeto();
@@ -427,11 +437,19 @@ function sugerir(r) {
     return `<tr><td><i class="sw" style="background:rgb(${CLASSES[c].cor.join(',')})"></i>${CLASSES[c].n}</td><td class="c" data-m="${c}" data-ha="${fmtHa(v.ha)}"></td><td><select data-z="${c}">${Object.entries(METODOS).map(([k, m]) => `<option value="${k}" ${k === s ? 'selected' : ''}>${m.n}</option>`).join('')}</select></td></tr>`; }).join('')}<tr><td><b>Total</b></td><td class="c" id="zonas-tot" data-ha="${fmtHa(z.reduce((a, [, v]) => a + v.ha, 0))}"></td><td></td></tr></table>
     <ul class="fonte">${[q.gado && 'Cercar o perímetro (gado ou animais entram).', q.fogo && 'Aceiro de 3 m capinado no perímetro (risco de fogo).', q.capim && 'Controlar o capim agressivo antes e depois do plantio (coroamento e roçada nas entrelinhas).', 'Combater formigas cortadeiras antes do plantio e nos primeiros anos.', (z.find(([c]) => c == 3)) && 'Solo exposto: descompactar (subsolagem) e adubação verde antes do plantio.'].filter(Boolean).map(t => `<li>${t}</li>`).join('')}</ul>
     <p class="fonte">Lógica de escolha baseada no roteiro da Embrapa (Documentos 373, 2021): quanto mais regeneração e mata por perto, menos plantio. Espaçamentos e densidades são os usuais em restauração; ajuste ao projeto e às normas do estado.</p>`;
+  const [ea, eb] = METODOS.plantiox.linhas;
+  $('proj-zonas').insertAdjacentHTML('beforeend', `<div class="campo q" id="esp-x" hidden><label for="esp-a">Personalizado: entre linhas (m)</label><input id="esp-a" type="number" inputmode="decimal" min="1" max="10" step="0.5" value="${ea}"><label for="esp-b">Personalizado: entre plantas na linha (m)</label><input id="esp-b" type="number" inputmode="decimal" min="0.5" max="10" step="0.5" value="${eb}"></div>
+    <div id="entre-op"></div>`);
+  const espX = () => { espacoPersonal($('esp-a').value, $('esp-b').value); mudasZonas(r); };
+  $('esp-a').oninput = $('esp-b').oninput = espX;
   $('proj-zonas').querySelectorAll('select[data-z]').forEach(s => s.onchange = () => { r.projeto.zonas[s.dataset.z] = s.value; mudasZonas(r); });
+  if (typeof entrelinhasUI === 'function') entrelinhasUI(r);
   mudasZonas(r);
 }
 function mudasZonas(r) {   // mudas aproximadas por parte (ha × densidade do método), com pioneiras e clímax
   const t = { n: 0, p: 0, c: 0 };
+  if ($('esp-x')) $('esp-x').hidden = !Object.values(r.projeto.zonas).includes('plantiox');
+  if (typeof entrelinhasUI === 'function') entrelinhasUI(r);
   for (const [c, v] of Object.entries(r.classes)) { const td = $('proj-zonas').querySelector(`[data-m="${c}"]`); if (!td) continue; const k = r.projeto.zonas[c], g = mudasGrupo(k, v.ha); td.innerHTML = td.dataset.ha + celMudas(g, k); t.n += g.n; t.p += g.p; t.c += g.c; }
   const zt = $('zonas-tot'); if (zt) zt.innerHTML = `<b>${zt.dataset.ha}</b>` + (t.n ? `<br><small>≈ <b>${fmtN(t.n)}</b> mudas<br>${fmtN(t.p)} pion. · ${fmtN(t.c)} clím.</small>` : '');
 }
@@ -450,19 +468,24 @@ function desenharProjeto(r) {
   let bx0 = Infinity, bx1 = -Infinity, by0 = Infinity, by1 = -Infinity; for (const i of r.idx) { const c = i % N, rr = (i / N) | 0; bx0 = Math.min(bx0, c); bx1 = Math.max(bx1, c); by0 = Math.min(by0, rr); by1 = Math.max(by1, rr); }
   const cx = x0 + ((bx0 + bx1) / 2 + .5) * pxM, cy = y1 - ((by0 + by1) / 2 + .5) * pxM, R = Math.hypot(bx1 - bx0 + 2, by1 - by0 + 2) * pxM / 2;
   const ll = (x, y) => L.CRS.EPSG3857.unproject(L.point(x, y));
-  const resumo = {}; let nPts = 0; const pontos = [], geo = { linhas: [], pontos, met, chaves };
+  const resumo = {}; let nPts = 0; const pontos = [], mudasL = [], geo = { linhas: [], pontos, met, chaves, entre: [] };
+  const EL = typeof ENTRE !== 'undefined' && r.projeto.entre ? ENTRE[r.projeto.entre] : null;
+  const varrer = (o, passo, mi) => { let seg = null; const segs = [];   // trechos de uma linha (deslocamento o) dentro da zona
+    for (let t = -R; t <= R; t += passo) { const x = cx + vx * o + ux * t, y = cy + vy * o + uy * t; if (naZona(x, y, mi)) { if (!seg) seg = [ll(x, y)]; seg[1] = ll(x, y); } else if (seg) { segs.push(seg); seg = null; } }
+    if (seg) segs.push(seg); return segs.filter(q => q[1]); };
   for (const [k, m] of Object.entries(METODOS)) {
     const mi = chaves.indexOf(k) + 1; let px = 0; for (const i of r.idx) if (met[i] === mi) px++;
     if (!px) continue;
     const ha = px * M.pixel_m ** 2 / 1e4; resumo[k] = { ha, mudas: Math.round(ha * m.mudas) };
     if (m.linhas) {   // linhas de plantio em nível
       const esp = m.linhas[0] / K, passo = 1 / K;
-      for (let o = -R; o <= R; o += esp) { let seg = null; const segs = [];
-        for (let t = -R; t <= R; t += passo) { const x = cx + vx * o + ux * t, y = cy + vy * o + uy * t; if (naZona(x, y, mi)) { if (!seg) seg = [ll(x, y)]; seg[1] = ll(x, y); } else if (seg) { segs.push(seg); seg = null; } }
-        if (seg) segs.push(seg);
+      for (let o = -R; o <= R; o += esp) { const segs = varrer(o, passo, mi);
         const fila = Math.round((o + R) / esp);
+        if (EL && k !== 'semeadura') varrer(o + esp / 2, passo, mi).forEach(q => { geo.entre.push(q); gProj.addLayer(L.polyline(q, { color: EL.cor, weight: 2.2, opacity: .85, dashArray: '4 4', interactive: false, pmIgnore: true })); });
+        if (m.linhas[1] > 0) segs.forEach(q => { const d = mapa.distance(q[0], q[1]), n = Math.floor(d / m.linhas[1]) + 1;   // cada muda na linha
+          for (let j = 0; j < n; j++) { const f = n > 1 ? j * m.linhas[1] / d : .5; mudasL.push([L.latLng(q[0].lat + (q[1].lat - q[0].lat) * f, q[0].lng + (q[1].lng - q[0].lng) * f), GRUPO_P[k] === .5 ? (fila % 2 ? 'C' : 'P') : 'P']); } });
         const cor = GRUPO_P[k] === .5 ? (fila % 2 ? COR_C : COR_P) : `rgb(${m.cor.join(',')})`;   // linhas alternadas: pioneiras e clímax
-        segs.forEach(s => { if (!s[1]) return; geo.linhas.push({ k, fila, a: s[0], b: s[1] }); gProj.addLayer(L.polyline(s, { color: cor, weight: 1.6, opacity: .95, interactive: false, pmIgnore: true })); });
+        segs.forEach(s => { geo.linhas.push({ k, fila, a: s[0], b: s[1] }); gProj.addLayer(L.polyline(s, { color: cor, weight: 1, opacity: .6, interactive: false, pmIgnore: true })); });
       }
     }
     if (m.grade || m.nucleo) {   // mudas de enriquecimento/adensamento ou núcleos
@@ -471,7 +494,11 @@ function desenharProjeto(r) {
     }
   }
   const rend = L.canvas({ padding: .3 });
-  const muda = (p, cor, raio = 2.4) => gProj.addLayer(L.circleMarker(p, { renderer: rend, radius: raio, color: '#263238', weight: .8, fillColor: cor, fillOpacity: 1, interactive: false, pmIgnore: true }));
+  MUDAS_MK.length = 0;
+  if (!mudasZoomOk) { mudasZoomOk = true; mapa.on('zoomend', () => { const f = fatorMuda(); MUDAS_MK.forEach(m => m.setRadius(m._raio * f)); }); }
+  const muda = (p, cor, raio = 2.4) => { const m = L.circleMarker(p, { renderer: rend, radius: raio * fatorMuda(), color: '#263238', weight: .8, fillColor: cor, fillOpacity: 1, interactive: false, pmIgnore: true }); m._raio = raio; MUDAS_MK.push(m); gProj.addLayer(m); };
+  const nMudas = mudasL.length + nPts * 5;
+  if (nMudas <= 40000) mudasL.forEach(([p, g]) => muda(p, g === 'C' ? COR_C : COR_P, g === 'C' ? 2.6 : 2.2));
   if (nPts <= 30000) pontos.forEach(([p, m, nuc, k]) => { const q = L.latLng(p);
     if (nuc) { const dy = 1.5 / 111320, dx = dy / Math.cos(q.lat * Math.PI / 180); [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(([a, b]) => muda([q.lat + a * dy, q.lng + b * dx], COR_P, 1.8)); muda(q, COR_C, 2.2); }   // núcleo: 4 pioneiras em volta de 1 clímax
     else muda(q, (GRUPO_P[k] || 0) >= .5 ? COR_P : COR_C); });
@@ -488,10 +515,11 @@ function desenharProjeto(r) {
   const usaGrupo = Object.keys(resumo).some(k => GRUPO_P[k] != null), semFonte = Object.keys(resumo).some(k => GRUPO_P[k] != null && !GRUPO_CONF[k]);
   $('proj-res').innerHTML = `<h2>Projeto desenhado</h2><table><tr><th>Método</th><th class="c">ha</th><th class="c">Mudas</th><th class="c">Pioneiras</th><th class="c">Clímax</th></tr>${Object.entries(resumo).map(([k, v]) => `<tr><td><i class="sw" style="background:rgb(${METODOS[k].cor.join(',')})"></i>${METODOS[k].n}</td><td class="c">${fmtHa(v.ha)}</td><td class="c">${v.mudas ? fmtN(v.mudas) : '–'}</td><td class="c">${v.mudas ? fmtN(v.pioneiras) : '–'}</td><td class="c">${v.mudas ? fmtN(v.climax) + (GRUPO_CONF[k] ? '' : ' ⚠') : '–'}</td></tr>`).join('')}
     <tr><td><b>Total</b></td><td></td><td class="c"><b>${fmtN(tot)}</b></td><td class="c"><b>${fmtN(totP)}</b></td><td class="c"><b>${fmtN(tot - totP)}</b></td></tr></table>
-    <p class="sub">${q.gado ? `Cerca: <b>${Math.round(perim).toLocaleString('pt-BR')} m</b>. ` : ''}${q.fogo ? `Aceiro: <b>${Math.round(perim).toLocaleString('pt-BR')} m</b> (3 m de largura). ` : ''}Linhas de plantio em nível (cortando a descida do terreno).${nPts > 30000 ? ' Pontos de muda escondidos: são muitos para mostrar.' : ''}</p>
-    <div class="leg">${Object.keys(resumo).map(k => `<span><i style="background:rgb(${METODOS[k].cor.join(',')})"></i>${METODOS[k].n}</span>`).join('')}${usaGrupo ? `<span><i style="background:${COR_P}"></i>pioneira</span><span><i style="background:${COR_C}"></i>clímax</span>` : ''}${q.gado ? '<span><i style="background:#4e342e"></i>cerca</span>' : ''}${q.fogo ? '<span><i style="background:#ff6d00"></i>aceiro</span>' : ''}</div>
+    <p class="sub">${q.gado ? `Cerca: <b>${Math.round(perim).toLocaleString('pt-BR')} m</b>. ` : ''}${q.fogo ? `Aceiro: <b>${Math.round(perim).toLocaleString('pt-BR')} m</b> (3 m de largura). ` : ''}Linhas de plantio em nível (cortando a descida do terreno).${nMudas > 40000 || nPts > 30000 ? ' Mudas escondidas no mapa: são muitas para mostrar.' : ' Cada ponto é uma muda: amarelo = pioneira, verde-escuro = clímax.'}</p>
+    <div class="leg">${Object.keys(resumo).map(k => `<span><i style="background:rgb(${METODOS[k].cor.join(',')})"></i>${METODOS[k].n}</span>`).join('')}${usaGrupo ? `<span><i style="background:${COR_P}"></i>pioneira</span><span><i style="background:${COR_C}"></i>clímax</span>` : ''}${EL && geo.entre.length ? `<span><i style="background:${EL.cor}"></i>entrelinha: ${EL.curto}</span>` : ''}${q.gado ? '<span><i style="background:#4e342e"></i>cerca</span>' : ''}${q.fogo ? '<span><i style="background:#ff6d00"></i>aceiro</span>' : ''}</div>
     ${usaGrupo ? `<p class="fonte">Pioneiras = grupo de preenchimento (pioneiras e secundárias iniciais, crescem rápido e sombreiam o capim). Clímax = grupo de diversidade (secundárias tardias e clímax). No plantio total, as linhas se alternam meio a meio, uma de pioneiras e outra de clímax, como no referencial do Pacto pela Restauração da Mata Atlântica (Rodrigues, Brancalion e Isernhagen, org., 2009).${semFonte ? ' ⚠ Adensamento só com pioneiras, enriquecimento só com clímax e núcleo com 4 pioneiras em volta de 1 clímax são proporções usuais, ainda sem fonte conferida.' : ''}</p>` : ''}
     <p class="fonte">Desenho esquemático para discutir o projeto; a locação final é feita em campo.</p>
+    ${EL && geo.entre.length && typeof entrelinhasTexto === 'function' ? entrelinhasTexto(r, EL) : ''}
     <div id="proj-fin"></div>`;
   if (typeof financeiroProjeto === 'function') financeiroProjeto(r);
 }

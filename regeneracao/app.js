@@ -15,7 +15,7 @@ const MUN = JAN === 'murici', DMUN = 'dados/municipio/';
 let IDX = null, BLOCO = null, BXY = null, DISP = null, ovs = [], VISTA = null;
 
 // ---------- mapa ----------
-const mapa = L.map('mapa', { zoomControl: false, maxZoom: 19, pmIgnore: false }).setView(JAN === 'prad' ? [-10.596, -37.134] : [-9.27, -35.95], JAN === 'prad' ? 14 : 12);
+const mapa = L.map('mapa', { zoomControl: false, maxZoom: 21, pmIgnore: false }).setView(JAN === 'prad' ? [-10.596, -37.134] : [-9.27, -35.95], JAN === 'prad' ? 14 : 12);
 mapa.attributionControl.addAttribution('Dados: Copernicus, Hansen/UMD, ESA WorldCover, GLAD/UMD, NASA, IBGE, SFB, MMA');
 L.control.zoom({ position: 'topright' }).addTo(mapa);
 L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(mapa);

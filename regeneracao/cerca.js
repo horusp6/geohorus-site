@@ -1,11 +1,10 @@
 // cerca.js · Calculadora de cerca para isolar a área (opcional, aba Relatório).
 // Quantidades: perímetro do polígono × nº de fios, estacas pelo espaçamento, mourões esticadores a cada trecho e nos cantos.
-// Limites de espaçamento do manual da Belgo (cercas rurais): mourão intermediário a no máximo 6 m (farpado) e 10 m (liso),
-// balancim a no máximo 2 m no arame liso. Preços: o usuário põe os da região; sem eles, mostra só a referência de R$ 15/m
-// citada na aula de Métodos de Restauração (Prof. Ricardo Viani, UFSCar, 28/11/2026, valor de São Paulo).
+// Espaçamentos usuais: estaca a no máximo 6 m (farpado) e 10 m (liso), balancim a no máximo 2 m no arame liso.
+// Preços: o usuário põe os da região; sem eles, o custo fica "a cotar".
 'use strict';
 
-const CERCA_REF_M = 15;   // R$/m, referência da aula (SP, 2026)
+const CERCA_REF_M = null;   // sem preço de referência oficial: a cotar
 let CERCA = null;         // último cálculo, usado no PRAD (item 2.7 do orçamento)
 const CERCA_PAD = { tipo: 'farpado', fios: 4, esp: 2.5, estic: 50, rolo: 500, bal: 0, p_rolo: '', p_estaca: '', p_mourao: '', p_bal: '', p_mo: '' };
 
@@ -26,9 +25,9 @@ function cercaCalcular(P, cantos, o) {
   itens.push(['Mão de obra de construção', 'm', Math.round(P), preco('p_mo')]);
   const todos = itens.every(i => i[3] != null), total = todos ? itens.reduce((s, i) => s + i[2] * i[3], 0) : null;
   const avisos = [];
-  if (o.tipo === 'farpado' && o.esp > 6) avisos.push('Arame farpado: o manual da Belgo recomenda mourão intermediário a no máximo 6 m.');
-  if (o.tipo === 'liso' && o.esp > 10) avisos.push('Arame liso: o manual da Belgo recomenda mourão intermediário a no máximo 10 m.');
-  if (o.tipo === 'liso' && o.esp > 2 && !(o.bal > 0 && o.bal <= 2)) avisos.push('Arame liso com estacas a mais de 2 m pede balancim a no máximo 2 m (manual da Belgo).');
+  if (o.tipo === 'farpado' && o.esp > 6) avisos.push('Arame farpado: o usual é estaca a no máximo 6 m.');
+  if (o.tipo === 'liso' && o.esp > 10) avisos.push('Arame liso: o usual é estaca a no máximo 10 m.');
+  if (o.tipo === 'liso' && o.esp > 2 && !(o.bal > 0 && o.bal <= 2)) avisos.push('Arame liso com estacas a mais de 2 m pede balancim a no máximo 2 m.');
   return { P, cantos, fio, itens, total, porM: total != null ? total / P : null, avisos };
 }
 function cercaLer() { const o = { ...CERCA_PAD }; for (const k of Object.keys(CERCA_PAD)) { const el = $('ce-' + k); if (!el) continue; o[k] = el.type === 'number' ? +el.value || CERCA_PAD[k] : el.value; } return o; }
@@ -49,12 +48,12 @@ function abrirCerca(r) {
   const refazer = () => {
     const op = cercaLer(), c = cercaCalcular(P, cantos, op); CERCA = { ...c, o: op, desc: `arame ${op.tipo}, ${op.fios} fios, estacas a cada ${String(op.esp).replace('.', ',')} m` };
     $('ce-res').innerHTML = `<table class="cerca-t"><tr><th>Item</th><th class="n">Quant.</th><th class="n">Preço</th><th class="n">Total</th></tr>${c.itens.map(([n, u, q, p]) => `<tr><td>${n}</td><td class="n">${q.toLocaleString('pt-BR')} ${u}</td><td class="n">${p != null ? brl(p) : '–'}</td><td class="n">${p != null ? brl(p * q) : '–'}</td></tr>`).join('')}</table>
-      <p class="nota">${c.total != null ? `Custo estimado: <b>${brl(c.total)}</b>, ou <b>${brl(c.porM)} por metro</b>.` : `Arame total: ${Math.round(c.fio).toLocaleString('pt-BR')} m (com 5% de perda). Sem os preços, a referência é de cerca de ${brl(CERCA_REF_M)} por metro (aula de Métodos de Restauração, Prof. Viani, 2026, valor de São Paulo): <b>${brl(CERCA_REF_M * P)}</b> para esta área.`} O valor entra no orçamento do PRAD.</p>
+      <p class="nota">${c.total != null ? `Custo estimado: <b>${brl(c.total)}</b>, ou <b>${brl(c.porM)} por metro</b>.` : `Arame total: ${Math.round(c.fio).toLocaleString('pt-BR')} m (com 5% de perda). Ponha os preços da região (acima) para ver o custo.`} O valor entra no orçamento do PRAD.</p>
       ${c.avisos.map(a => `<p class="fonte">⚠️ ${a}</p>`).join('')}
-      <p class="fonte">Espaçamentos de referência: manual de cercas rurais da Belgo. Cerca elétrica e tela não estão nesta calculadora.</p>`;
+      <p class="fonte">Espaçamentos usuais de cerca rural; confira com quem vai construir. Cerca elétrica e tela não estão nesta calculadora.</p>`;
   };
   el.querySelectorAll('input,select').forEach(i => i.oninput = refazer);
   refazer();
 }
 // linha do orçamento do PRAD: [descrição, preço por metro ou null]
-function cercaPRAD() { if (!CERCA) return null; return { desc: `Cercamento do perímetro (${CERCA.desc})`, rm: CERCA.porM != null ? CERCA.porM : CERCA_REF_M, ref: CERCA.porM == null }; }
+function cercaPRAD() { if (!CERCA) return null; return { desc: `Cercamento do perímetro (${CERCA.desc})`, rm: CERCA.porM != null ? CERCA.porM : null, ref: CERCA.porM == null }; }

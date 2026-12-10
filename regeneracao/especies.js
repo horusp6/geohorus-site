@@ -12,7 +12,6 @@ const REFS_ESP = {
   reis: 'REIS, A.; BECHARA, F. C.; TRES, D. R. Nucleation in tropical ecological restoration. <i>Scientia Agricola</i>, v. 67, n. 2, 2010.',
   durigan: 'DURIGAN, G.; MELO, A. C. G.; MAX, J. C. M.; VILAS BOAS, O.; CONTIERI, W. A.; RAMOS, V. S. <i>Manual para recuperação da vegetação de cerrado</i>. 3. ed. rev. e atual. São Paulo: SMA, 2011.',
   flora: 'FLORA E FUNGA DO BRASIL. Jardim Botânico do Rio de Janeiro. Lista oficial, Darwin Core Archive de 01/12/2026. Disponível em: https://floradobrasil.jbrj.gov.br. DOI: 10.15468/1mtkaw. Licença CC BY 4.0.',
-  viani: 'VIANI, R. A. G. <i>Métodos de restauração</i>: aula 1 (28 nov. 2026). MBA em Restauração Ecológica, Universidade Federal de São Carlos. Notas de aula.',
   gbif: 'GBIF.org. GBIF Occurrence Search API, consulta de registros de Plantae no entorno da área. Disponível em: https://www.gbif.org.',
 };
 
@@ -88,8 +87,8 @@ function regraMetodo(r, c, a, f = {}) {
   }
   // pasto, lavoura e solo exposto (classes 3 a 5)
   if (R === 'A' && I !== 'B' && D === 'A') return { m: 'conducao', por: 'alto potencial (regenerantes ≥ 2.000/ha, mata a até 200 m, invasoras controláveis): isolar e conduzir; plantar só onde a densidade não subir em dois anos', ref: ['doc373', 'holl', 'crouzeilles'] };
-  // preditores de regeneração (aula de Métodos, Prof. Viani): pouco tempo desde o desmate, pouco capim e uso recém-parado → esperar e medir
-  if (R !== 'A' && a.p_tempo === '0' && a.p_desmate === '10' && I === 'A' && D !== 'B') return { m: 'conducao', por: 'área parada há menos de 1 ano, desmatada há menos de 10 anos e com pouco capim: sinais de boa regeneração. Cercar, tirar o fator de degradação e esperar 1 a 3 anos medindo os regenerantes antes de decidir pelo plantio (limiar prático: 3.000/ha com mais de 50 cm)', ref: ['viani', 'doc373'] };
+  // sinais de boa regeneração: pouco tempo desde o desmate, pouco capim e uso recém-parado → esperar e medir
+  if (R !== 'A' && a.p_tempo === '0' && a.p_desmate === '10' && I === 'A' && D !== 'B') return { m: 'conducao', por: 'área parada há menos de 1 ano, desmatada há menos de 10 anos e com pouco capim: sinais de boa regeneração. Cercar, tirar o fator de degradação e esperar 1 a 3 anos medindo os regenerantes antes de decidir pelo plantio (potencial alto: 2.000 ou mais por hectare, Documentos 373)', ref: ['doc373'] };
   if ((R === 'M' || rebrota) && D !== 'B') return { m: 'adensamento', por: 'potencial médio (regeneração parcial ou rebrota, mata a até 600 m): adensamento com pioneiras nas falhas', ref: ['doc373', 'holl'] };
   if (a.p_rec === 'p' && D !== 'B') return { m: 'nucleacao', por: 'pouco recurso e fonte de sementes próxima: nucleação em cerca de 10% da área (grupos de mudas, poleiros, galharia e transposição de solo)', ref: ['reis', 'doc373'] };
   if (a.p_trator === 's' && a.p_pedra !== 's' && a.p_agua !== 'perm' && a.p_mudas !== 'n') return { m: 'semeadura', por: 'baixo potencial em área mecanizável: semeadura direta em área total (muvuca), com preparo do solo e controle de invasoras', ref: ['durigan', 'doc373'] };
@@ -171,7 +170,7 @@ async function sugerirEspecies(r, a, metodosUsados) {
   lista.sort((x, y) => x.fam.localeCompare(y.fam) || x.sp.localeCompare(y.sp));
   return { lista, uf, biomas, fito, alvo: [...alvo], total15: g15.total, total50: g50.total, erroGbif: g15.erro || g50.erro, candidatos: cand.length, nUF: db.esp.length };
 }
-// ---------- função de cada espécie na restauração (aula de Métodos, Prof. Viani: escolher por função, não só por grupo) ----------
+// ---------- função de cada espécie na restauração (escolher por função, não só por grupo) ----------
 // Recobrimento: grupo pioneira. Leguminosa: Fabaceae (pode fixar nitrogênio; nem toda nodula, conferir).
 // Atrai fauna: famílias de fruto carnoso ou arilado (estimativa pela família; conferir por espécie).
 const FAM_ZOO = new Set(['Myrtaceae', 'Lauraceae', 'Sapotaceae', 'Annonaceae', 'Moraceae', 'Urticaceae', 'Arecaceae', 'Chrysobalanaceae', 'Burseraceae', 'Myristicaceae', 'Salicaceae', 'Anacardiaceae', 'Erythroxylaceae', 'Boraginaceae']);

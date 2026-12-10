@@ -12,14 +12,22 @@ const OSM_TIPO = {
 let OSM_PEDIDO = 0;
 
 async function osmConsulta(q) {
+  // Os servidores do Overpass às vezes respondem uma página HTML (fila cheia, limite de uso) em vez de JSON:
+  // isso não é erro do usuário. Lê como texto, confere se é JSON e tenta o próximo servidor; faz 2 rodadas.
   let ult = null;
-  for (const u of OSM_URLS) {
-    const ac = new AbortController(), t = setTimeout(() => ac.abort(), 25000);
-    try {
-      const r = await fetch(u, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: ac.signal });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      const j = await r.json(); clearTimeout(t); return j;
-    } catch (e) { ult = e; clearTimeout(t); }
+  for (let rodada = 0; rodada < 2; rodada++) {
+    if (rodada) await new Promise(ok => setTimeout(ok, 4000));
+    for (const u of OSM_URLS) {
+      const ac = new AbortController(), t = setTimeout(() => ac.abort(), 25000);
+      try {
+        const r = await fetch(u, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: ac.signal });
+        const txt = await r.text(); clearTimeout(t);
+        if (!r.ok) throw new Error(r.status === 429 ? 'servidor ocupado' : 'HTTP ' + r.status);
+        if (!/^\s*\{/.test(txt)) throw new Error('servidor ocupado');
+        const j = JSON.parse(txt); if (j.remark && /runtime error|timeout/i.test(j.remark) && !(j.elements || []).length) throw new Error('servidor ocupado');
+        return j;
+      } catch (e) { ult = e; clearTimeout(t); }
+    }
   }
   throw ult || new Error('sem resposta');
 }
@@ -60,8 +68,10 @@ async function osmEntorno(r) {
   } catch (e) {
     if (meu !== OSM_PEDIDO || atual !== r) return;
     r.osm = { erro: e.message };
-    el.innerHTML = `<p class="fonte">O OpenStreetMap não respondeu agora (${esc(e.message)}). <button id="osm-de-novo">Tentar de novo</button></p>`;
+    const auto = !r.osmTentou; r.osmTentou = true;   // uma nova tentativa automática em 30 s
+    el.innerHTML = `<p class="fonte">Os servidores gratuitos do OpenStreetMap estão ocupados agora e não mandaram as estradas do entorno. Isso não afeta o resto do diagnóstico.${auto ? ' Vou tentar de novo sozinho em 30 segundos.' : ''} <button id="osm-de-novo">Tentar agora</button></p>`;
     if ($('osm-de-novo')) $('osm-de-novo').onclick = () => osmEntorno(r);
+    if (auto) setTimeout(() => { if (atual === r && r.osm && r.osm.erro) osmEntorno(r); }, 30000);
   }
 }
 

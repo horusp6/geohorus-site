@@ -120,8 +120,7 @@ function cfComentarios(r) {
   return { c, itens: out };
 }
 
-// ---------- efeito de borda: % da área a menos de 35 m do limite ----------
-// Valor de referência citado na aula 4 de Ecologia da Restauração (Prof. Viani, UFSCar, 2026): faixas estreitas, como APP de 30 m, são quase só borda.
+// ---------- borda: % da área a menos de 35 m do limite (parâmetro da plataforma) ----------
 function cfBorda(polis, lim = 35) {
   const A = cfPontos(polis, 600), k = A.kx * 111320, m = 110540, seg = [];
   for (const p of polis) for (const r of p) for (let i = 0; i < r.length - 1; i++) seg.push([r[i], r[i + 1]]);
@@ -153,8 +152,9 @@ function mostrarLegal(r) {
     <h3>O que o Código Florestal diz para esta área</h3>
     <ul class="cf-lista">${itens.map(i => `<li class="n${i.nivel}">${esc(i.t)} <span class="fonte">(${esc(i.art)})</span></li>`).join('')}</ul>
     <p class="fonte">Leitura automática da Lei 12.651/2012 a partir das bases e do que foi informado. Não substitui a análise do CAR pelo órgão ambiental nem o PRA do estado.</p>
-    <h3>Efeito de borda</h3><p class="sub">${(r.borda = r.borda ?? cfBorda(r.polis)) >= .6 ? '<b>' + Math.round(r.borda * 100) + '% da área</b> fica a menos de 35 m do limite: é quase toda borda (vento, luz, capim e fogo entram pelo lado). Ganha mais se estiver ligada a fragmentos vizinhos e se a borda for fechada primeiro com espécies de recobrimento.' : Math.round(r.borda * 100) + '% da área fica a menos de 35 m do limite. O miolo protege melhor as espécies de sombra; fechar a borda primeiro ajuda.'}</p>
-    <p class="fonte">Borda de até ~35 m: valor citado na aula de Ecologia da Restauração (Prof. Ricardo Viani, UFSCar, 2026).</p>`;
+    <h3>Borda da área</h3><p class="sub">${(() => { const b = Math.round((r.borda = r.borda ?? cfBorda(r.polis)) * 100);
+      return `<b>${b}% da área</b> fica a menos de 35 m da divisa. Essa faixa perto da divisa é a borda: ali entra mais sol, vento, capim e fogo vindos de fora, e as mudas que gostam de sombra sofrem mais. ${b >= 60 ? 'Quase toda a área é borda (faixas estreitas, como APP de rio, são assim): comece fechando a divisa com pioneiras, que crescem rápido e fazem sombra, e capriche no aceiro e no controle do capim.' : b >= 30 ? 'Comece o plantio pela divisa, com pioneiras, para criar sombra para o miolo, e mantenha o aceiro limpo.' : 'A maior parte da área fica longe da divisa, o que ajuda as espécies de sombra.'}`; })()}</p>
+    <p class="fonte">A faixa de 35 m é um parâmetro da plataforma para medir a borda, não uma regra de lei.</p>`;
   r.cf = { itens, ctx: c };
   if (typeof protDiag === 'function') protDiag(r);
   if ($('cf-ver')) $('cf-ver').onclick = () => { if (CF.camada) { mapa.removeLayer(CF.camada); CF.camada = null; } else if (imv && imv.geom) { CF.camada = L.geoJSON(imv.geom, { pmIgnore: true, interactive: false, style: { color: '#ffd54f', weight: 2.5, dashArray: '6 4', fillOpacity: 0 } }).addTo(mapa); } mostrarLegal(r); };
