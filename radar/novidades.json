@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-09T13:01Z",
+ "atualizado": "2026-12-10T00:10Z",
  "_aviso": "Gerado pelo robô radar/scripts/atualizar_radar.py. Não editar à mão: para tirar um item, use 'ocultar' em fontes.json.",
  "temas": {
   "restauracao": "Restauração",
@@ -10,6 +10,42 @@
   "desmatamento": "Desmatamento e fogo"
  },
  "noticias": [
+  {
+   "titulo": "Os alertas da ciência climática em 2026",
+   "link": "https://oeco.org.br/analises/os-alertas-da-ciencia-climatica-em-2026/",
+   "data": "2026-12-09",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false
+  },
+  {
+   "titulo": "Floresta Viva destina R$ 10,4 milhões para restauração de terras indígenas",
+   "link": "https://www.funbio.org.br/floresta-viva-destina-r-104-milhoes-para-restauracao-de-terras-indigenas/",
+   "data": "2026-12-09",
+   "fonte": "funbio",
+   "fonte_nome": "Funbio",
+   "temas": [
+    "restauracao"
+   ],
+   "regiao": false,
+   "chamada": false
+  },
+  {
+   "titulo": "Bioeconomia na Amazônia Legal tem PIB estimado em US$ 4,8 bilhões e gera 468 mil empregos",
+   "link": "https://www.wribrasil.org.br/noticias/bioeconomia-na-amazonia-legal-tem-pib-estimado-em-us-48-bilhoes-e-gera-468-mil-empregos",
+   "data": "2026-12-09",
+   "fonte": "wri",
+   "fonte_nome": "WRI Brasil",
+   "temas": [
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false
+  },
   {
    "titulo": "Amazônia registra superfície de água abaixo da média de janeiro a outubro de 2026",
    "link": "https://brasil.mapbiomas.org/amazonia-registra-superficie-de-agua-abaixo-da-media-de-janeiro-a-outubro-de-2026/",
@@ -334,6 +370,30 @@
    "video_id": "DLutEB-jGIw"
   },
   {
+   "titulo": "Depósito de dados no SoilData: como realizar?",
+   "link": "https://www.youtube.com/watch?v=jMpKVT_ag58",
+   "data": "2026-12-09",
+   "fonte": "yt-mapbiomas",
+   "fonte_nome": "MapBiomas Brasil",
+   "temas": [],
+   "regiao": false,
+   "chamada": false,
+   "video_id": "jMpKVT_ag58"
+  },
+  {
+   "titulo": "Como criar sua conta no SoilData?",
+   "link": "https://www.youtube.com/watch?v=1hBCh99-g-M",
+   "data": "2026-12-09",
+   "fonte": "yt-mapbiomas",
+   "fonte_nome": "MapBiomas Brasil",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "video_id": "1hBCh99-g-M"
+  },
+  {
    "titulo": "Chamada pública - Embrapa Agrossilvipastoril Sinop-MT - Lançamento da Nova Vitrine",
    "link": "https://www.youtube.com/watch?v=To8nfyNM-bY",
    "data": "2026-12-08",
@@ -535,7 +595,7 @@
   },
   {
    "fonte": "funbio",
-   "itens": 0
+   "itens": 1
   },
   {
    "fonte": "ocf",
@@ -551,7 +611,7 @@
   },
   {
    "fonte": "oeco",
-   "itens": 0
+   "itens": 1
   },
   {
    "fonte": "yt-mapbiomas",
@@ -567,7 +627,7 @@
   },
   {
    "fonte": "yt-ibge",
-   "itens": 1
+   "itens": 0
   },
   {
    "fonte": "yt-wri",
