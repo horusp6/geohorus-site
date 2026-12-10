@@ -55,7 +55,7 @@ function linhas(el, st = {}) {   // trechos de texto (negrito, itálico, etiquet
   const out = [];
   for (const n of el.childNodes) {
     if (n.nodeType === 3) { const t = pdfTxt(n.textContent.replace(/\s+/g, ' ')); if (t) out.push({ text: t, ...st }); continue; }
-    if (n.nodeType !== 1 || PDF_PULA.has(n.tagName) || n.hidden) continue;
+    if (n.nodeType !== 1 || PDF_PULA.has(n.tagName) || n.hidden || n.classList.contains('so-tela')) continue;
     const tg = n.tagName, c = n.classList;
     if (tg === 'BR') { out.push({ text: '\n', ...st }); continue; }
     if (tg === 'IMG' || tg === 'SVG' || tg === 'I' && !n.textContent.trim()) continue;
@@ -77,7 +77,7 @@ function linhas(el, st = {}) {   // trechos de texto (negrito, itálico, etiquet
 const aparar = rs => { while (rs.length && !rs[0].text.trim() && rs[0].text !== '\n') rs.shift(); while (rs.length && !rs[rs.length - 1].text.trim()) rs.pop(); if (rs.length) { rs[0] = { ...rs[0], text: rs[0].text.replace(/^ +/, '') }; const u = rs.length - 1; rs[u] = { ...rs[u], text: rs[u].text.replace(/ +$/, '') }; } return rs; };
 
 function legendaPDF(el) {   // legenda dos mapas: quadradinhos de cor + texto
-  const itens = [...el.querySelectorAll(':scope > span')].map(sp => { const i = sp.querySelector('i'), cor = i ? corCSS(getComputedStyle(i).backgroundColor) || i.style.background : '#999';
+  const itens = [...el.querySelectorAll(':scope > span')].map(sp => { const i = sp.querySelector('i'), cor = i ? corCSS(i.style.backgroundColor) || corCSS(getComputedStyle(i).backgroundColor) || '#999' : '#999';
     return { columns: [{ width: 8, canvas: [{ type: 'rect', x: 0, y: 1.5, w: 6.5, h: 6.5, color: cor, lineColor: '#555', lineWidth: .3 }] }, { text: pdfTxt(sp.textContent.trim()), fontSize: 7 }], columnGap: 2, margin: [0, 0, 0, 1] }; });
   return { stack: itens, margin: [0, 2, 0, 2] };
 }
@@ -96,7 +96,7 @@ function blocos(el, ctx) {
   const out = []; let run = [];
   const fecha = () => { const t = aparar(run); run = []; if (t.length) out.push({ text: t, margin: [0, 0, 0, 4] }); };
   for (const n of el.childNodes) {
-    if (n.nodeType === 1 && (PDF_PULA.has(n.tagName) || n.hidden || n.matches('.capa,.prancha,[data-pranchas]'))) { if (n.nodeType === 1 && n.matches('[data-pranchas]')) { fecha(); out.push({ pranchas: true }); } continue; }
+    if (n.nodeType === 1 && (PDF_PULA.has(n.tagName) || n.hidden || n.matches('.capa,.prancha,.so-tela,[data-pranchas]'))) { if (n.nodeType === 1 && n.matches('[data-pranchas]')) { fecha(); out.push({ pranchas: true }); } continue; }
     if (!ehBloco(n)) { if (n.nodeType === 3 || n.nodeType === 1) run.push(...linhas({ childNodes: [n] })); continue; }
     fecha(); out.push(...bloco(n, ctx));
   }
