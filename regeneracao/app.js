@@ -465,6 +465,7 @@ function basesProps(r) {
 }
 $('b-pdf').onclick = async () => {
   const r = atual, bt = $('b-pdf'), txt = bt.textContent; bt.disabled = true; bt.textContent = 'Preparando os mapas…';
+  if (!r.bases) { bt.textContent = 'Esperando as bases oficiais…'; for (let t = 0; t < 60 && !r.bases && atual === r; t++) await new Promise(ok => setTimeout(ok, 500)); bt.textContent = 'Preparando os mapas…'; }
   let mapasH = ''; try { mapasH = await mapasRelatorio(r); } catch (e) { mapasH = '<p class="fonte">Não consegui montar os mapas agora: ' + esc(e.message) + '</p>'; }
   bt.disabled = false; bt.textContent = txt;
   const basesH = $('bases').innerHTML, fonteB = 'Bases oficiais consultadas na hora: IBGE (BDIA, BC250/BC100, biomas, TIs e quilombolas), Serviço Geológico do Brasil (geologia, geodiversidade, hidrogeologia, suscetibilidade) e SICAR (imóveis). Escalas regionais (1:250 mil a 1:5 milhões): servem para orientar, não substituem levantamento de campo.';
@@ -472,7 +473,8 @@ $('b-pdf').onclick = async () => {
     $('relatorio').innerHTML = `<h1>Diagnóstico da área: meio físico e situação legal</h1>
       <p><b>${esc(r.nome)}</b> · ${fmtHa(r.areaHa)} · gerado em ${new Date().toLocaleDateString('pt-BR')}</p>${basesH}${mapasH}
       <p class="fonte">${fonteB} Prévia da GEO HORUS · Paulo Santos Neto, geógrafo · geohorus.com</p>`;
-    setTimeout(() => print(), 100); return;
+    return laudoRelatorio(r, `<section class="capa"><h1>Diagnóstico da área</h1><p class="capa-sub">Meio físico e situação legal</p></section>
+      <h2>Meio físico e situação legal</h2>${basesH}${mapasH}<h2 class="semnum">Fontes e limites</h2><p class="fonte">${fonteB}</p>`, 'Diagnóstico da área', bt, txt);
   }
   if (!r.acompFeito) { r.acompFeito = true; await mostrarAcomp(); }
   const k = criterios(r), data = new Date().toLocaleDateString('pt-BR');
@@ -490,8 +492,35 @@ $('b-pdf').onclick = async () => {
     ${mapasH}
     ${r.projeto && r.projeto.resumo ? `<h2>Projeto de restauração (esquemático)</h2>${$('proj-res').innerHTML.replace(/<h2>Projeto desenhado<\/h2>/, '')}` : ''}
     <p class="fonte">Triagem por satélite para orientar a vistoria; não substitui laudo. Critérios: Embrapa, Documentos 373 (2021). Bases: Sentinel-2 e Sentinel-1 (Copernicus/ESA), Hansen/UMD GFC v1.12, ESA WorldCover 2021, Copernicus DEM, MODIS MCD64A1. ${fonteB} Prévia da GEO HORUS · Paulo Santos Neto, geógrafo · geohorus.com</p>`;
-  setTimeout(() => print(), 100);
+  const crit = $('tab-crit').outerHTML + $('tab-diag').outerHTML;
+  laudoRelatorio(r, `<section class="capa"><h1>Diagnóstico e acompanhamento da regeneração</h1><p class="capa-sub">Triagem por satélite para orientar a vistoria de campo</p></section>
+    <h2>Diagnóstico: potencial de regeneração ${k.geral ? CL[k.geral].toLowerCase() : '–'}</h2><p>${k.geral ? esc(ESTRAT[k.geral]) : ''}</p>
+    <p class="cap">Quadro 1. Critérios do potencial de regeneração</p>${crit}
+    <h2>Meio físico e situação legal</h2>${basesH}
+    <h2>Acompanhamento: ${esc(r.semaforo ? r.semaforo.t : '')}</h2><p>${esc(r.semaforo ? r.semaforo.p : '')}</p>
+    <figure><div class="graf">${$('g-ndvi').innerHTML}</div><figcaption>Figura 1. Verde da área ÷ mata vizinha no período seco (Sentinel-2, 2017–2026).</figcaption></figure>
+    ${(r.alertas || []).length ? `<h2>Alertas</h2><ul>${r.alertas.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
+    <h2>Leitura no padrão do MapBiomas (adaptada)</h2>${$('mb').innerHTML}
+    ${$('classes').innerHTML}${$('indices').innerHTML.replace(/<a href="#" id="est-mudar">mudar<\/a>/, '')}
+    ${mapasH.replace('<h2>Mapas da área</h2>', '<h2>Mapas da área</h2><p>Mapas na mesma escala, com a área em destaque. As bases regionais servem para orientar e não substituem levantamento de campo.</p>')}
+    ${r.projeto && r.projeto.resumo ? `<h2>Projeto de restauração (esquemático)</h2>${$('proj-res').innerHTML.replace(/<h2>Projeto desenhado<\/h2>/, '')}` : ''}
+    <h2 class="semnum">Fontes e limites</h2><p class="fonte">Triagem por satélite para orientar a vistoria; não substitui laudo de campo. Critérios: Embrapa, Documentos 373 (2021). Bases: Sentinel-2 e Sentinel-1 (Copernicus/ESA), Hansen/UMD GFC v1.12, ESA WorldCover 2021, Copernicus DEM, MODIS MCD64A1. ${fonteB}</p>`,
+    'Diagnóstico e acompanhamento da regeneração', bt, txt, k);
 };
+// relatório em PDF (pdf.js); se o gerador não carregar, cai na impressão do navegador
+async function laudoRelatorio(r, html, titulo, bt, txt, k) {
+  const [lon0, lat0] = typeof centroide === 'function' ? centroide(r.polis) : [NaN, NaN];
+  const ident = [['Área', r.nome], ['Superfície', fmtHa(r.areaHa)]];
+  if (!r.fora) ident.push(['Em APP modelada', pct(r.fApp)]);
+  if (k && k.geral) ident.push(['Potencial de regeneração', CL[k.geral]]);
+  if (Number.isFinite(lat0) && typeof gms === 'function') ident.push(['Coordenada central', gms(lat0, 'lat') + ' · ' + gms(lon0, 'lon') + ' (SIRGAS 2000)']);
+  ident.push(['Data', new Date().toLocaleDateString('pt-BR')]);
+  const slug = String(r.nome || 'area').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').slice(0, 40).toLowerCase();
+  bt.disabled = true;
+  try { await baixarLaudo({ html, titulo, ident, arquivo: `Regenera-diagnostico-${slug}-${new Date().toISOString().slice(0, 10)}.pdf`, aviso: 'Triagem por satélite para orientar a vistoria; não substitui laudo de campo.', passo: t => { bt.textContent = t; } }); }
+  catch (e) { console.error(e); setTimeout(() => print(), 100); }
+  finally { bt.disabled = false; bt.textContent = txt; }
+}
 
 // ---------- carga inicial ----------
 (async () => {

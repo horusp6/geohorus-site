@@ -275,9 +275,14 @@ async function gerarPRAD() {
     PRAD_DADOS = { r, f, mem, cl, bac, cen, tr, UNI, mudas, parc: parc || [], a, esp, viv, fotosA, soloA };
     passo('Escrevendo o PRAD…');
     $('relatorio').className = 'prad';
-    $('relatorio').innerHTML = textoPRAD(PRAD_DADOS, pr);
-    $('dlg-prad').close();
-    setTimeout(() => print(), 150);
+    $('relatorio').innerHTML = textoPRAD(PRAD_DADOS, pr);   // fica pronto para a impressão, se o PDF falhar
+    const [lo, la] = centroide(r.polis), nomeArq = String(f.imovel || r.nome || 'area').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').slice(0, 40).toLowerCase();
+    try {
+      await baixarLaudo({ html: textoPRAD(PRAD_DADOS, { ...pr, html: pr.indice + '<div data-pranchas></div>' }), titulo: 'PRAD Completo', numerar: false, folhas: pr.folhas, passo,
+        ident: [['Área do PRAD', fmtHa(mem.areaT / 1e4) + ' · perímetro ' + nf(mem.perT, 1) + ' m'], ['Coordenada central', gms(la, 'lat') + ' · ' + gms(lo, 'lon') + ' (SIRGAS 2000)'], ['Responsável técnico', f.rt1 ? f.rt1 + (f.rt1_reg ? ' · ' + f.rt1_reg : '') : '—'], ['Data', new Date().toLocaleDateString('pt-BR')]],
+        arquivo: `Regenera-PRAD-${nomeArq}-${new Date().toISOString().slice(0, 10)}.pdf` });
+      $('dlg-prad').close();
+    } catch (e) { console.error(e); $('dlg-prad').close(); setTimeout(() => print(), 150); }
   } catch (e) { alertaPRAD('Não consegui gerar o PRAD: ' + e.message); console.error(e); }
   finally { bt.disabled = false; bt.textContent = txt; }
 }
@@ -334,7 +339,9 @@ async function pranchasPRAD(r, f, mem, UNI, parc, dentro, a = {}) {
     </div></section>`));
   const indice = `<section class="pr-indice"><h2 class="semnum">Anexo B. Pranchas cartográficas</h2><p>Mapas em folha A4, sistema SIRGAS 2000, projeção UTM, fuso ${fuso} Sul, com grade de coordenadas, norte, escala gráfica e numérica, legenda e carimbo. Os arquivos vetoriais da área, dos vértices e das parcelas acompanham o projeto em KML (art. 17, I).</p>
     <table><tr><th>Folha</th><th>Mapa</th><th>Fonte</th><th class="c">Escala aprox.</th></tr>${total.map((p, k) => `<tr><td class="c">${k + 1}/${n}</td><td>${esc(p.titulo)}</td><td>${esc(p.fonte)}</td><td class="c">1:${p.escala.toLocaleString('pt-BR')}</td></tr>`).join('')}</table></section>`;
-  return { html: indice + out.join(''), lista: total.map((p, k) => `Mapa ${k + 1}. ${p.titulo}`) };
+  const folhas = total.map((p, k) => ({ img: p.img, w: PW, h: PH, titulo: p.titulo, leg: p.leg, fonte: p.fonte, escala: p.escala, ref: `SIRGAS 2000 · Projeção UTM, fuso ${fuso}S (EPSG:${31960 + fuso}) · grade em metros`,
+    carimbo: [['Imóvel', f.imovel || '—'], ['Município/UF', f.municipio || '—'], ['Área do PRAD', fmtHa(mem.areaT / 1e4)], ['Resp. técnico', (f.rt1 || '—') + (f.rt1_reg ? ' · ' + f.rt1_reg : '')], ['Data · Folha', `${hoje} · ${k + 1}/${n}`]] }));
+  return { html: indice + out.join(''), indice, folhas, lista: total.map((p, k) => `Mapa ${k + 1}. ${p.titulo}`) };
 }
 
 // ---------- texto do PRAD ----------
