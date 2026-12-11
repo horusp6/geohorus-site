@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-10T00:10Z",
+ "atualizado": "2026-12-11T02:43Z",
  "_aviso": "Gerado pelo robô radar/scripts/atualizar_radar.py. Não editar à mão: para tirar um item, use 'ocultar' em fontes.json.",
  "temas": {
   "restauracao": "Restauração",
@@ -10,6 +10,18 @@
   "desmatamento": "Desmatamento e fogo"
  },
  "noticias": [
+  {
+   "titulo": "Chamada aberta para serviço para criação de conteúdo e design para mídias sociais e comunicação digital",
+   "link": "https://observatorioflorestal.org.br/chamada-aberta-para-servico-para-criacao-de-conteudo-e-design-para-midias-sociais-e-comunicacao-digital/",
+   "data": "2026-12-10",
+   "fonte": "ocf",
+   "fonte_nome": "Observatório do Código Florestal",
+   "temas": [
+    "car"
+   ],
+   "regiao": false,
+   "chamada": false
+  },
   {
    "titulo": "Os alertas da ciência climática em 2026",
    "link": "https://oeco.org.br/analises/os-alertas-da-ciencia-climatica-em-2026/",
@@ -357,6 +369,19 @@
  ],
  "videos": [
   {
+   "titulo": "O que é a Integração Lavoura-Pecuária-Floresta (ILPF)? | Tem Ciência no Prato",
+   "link": "https://www.youtube.com/watch?v=3FARpbxxIJc",
+   "data": "2026-12-10",
+   "fonte": "yt-embrapa",
+   "fonte_nome": "Embrapa",
+   "temas": [
+    "restauracao"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "video_id": "3FARpbxxIJc"
+  },
+  {
    "titulo": "Lançamento do Monitor da Água | Plataforma de monitoramento mensal da superfície de água no Brasil",
    "link": "https://www.youtube.com/watch?v=DLutEB-jGIw",
    "data": "2026-12-09",
@@ -599,7 +624,7 @@
   },
   {
    "fonte": "ocf",
-   "itens": 5
+   "itens": 6
   },
   {
    "fonte": "pacto",
@@ -623,7 +648,7 @@
   },
   {
    "fonte": "yt-embrapa",
-   "itens": 1
+   "itens": 2
   },
   {
    "fonte": "yt-ibge",
