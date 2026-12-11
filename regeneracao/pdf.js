@@ -201,7 +201,7 @@ function pranchasPDF(folhas) {
 }
 
 // monta e baixa o PDF. html: corpo do documento (pode ter section.capa e div[data-pranchas]); folhas: pranchas em paisagem
-async function baixarLaudo({ html, arquivo, titulo, subtitulo, ident, nota, aviso, numerar = true, folhas = [], passo = () => {} }) {
+async function baixarLaudo({ html, arquivo, titulo, subtitulo, ident, nota, aviso, numerar = true, folhas = [], passo = () => {}, autor = '' }) {
   passo('Carregando o gerador de PDF…'); await carregarPDF();
   if (!pdfMake.tableLayouts || !pdfMake.tableLayouts.laudo) pdfMake.tableLayouts = { ...(pdfMake.tableLayouts || {}), laudo: { hLineWidth: () => .5, vLineWidth: () => .5, hLineColor: () => PDF_COR.linha, vLineColor: () => PDF_COR.linha, paddingLeft: () => 4, paddingRight: () => 4, paddingTop: () => 2.5, paddingBottom: () => 2.5 } };
   passo('Preparando figuras…');
@@ -210,12 +210,12 @@ async function baixarLaudo({ html, arquivo, titulo, subtitulo, ident, nota, avis
     await prepararImagens(box);
     passo('Montando o PDF…');
     const L = A4.r[0] - PDF_MARGEM[0] - PDF_MARGEM[2], ctx = { larg: L, numerar, sec: 0 };
-    const capa = capaPDF(box.querySelector('section.capa'), { titulo, subtitulo, ident, nota, aviso, autor: 'Paulo Santos Neto, geógrafo · GEO HORUS', data: new Date().toLocaleDateString('pt-BR') });
+    const capa = capaPDF(box.querySelector('section.capa'), { titulo, subtitulo, ident, nota, aviso, autor: autor ? 'Responsável técnico: ' + autor : 'Gerado na plataforma Regenera · GEO HORUS', data: new Date().toLocaleDateString('pt-BR') });
     let corpo = blocos(box, ctx); const iP = corpo.findIndex(x => x.pranchas);
     if (iP >= 0) corpo.splice(iP, 1, ...pranchasPDF(folhas)); else corpo.push(...pranchasPDF(folhas));
     const hoje = new Date().toLocaleDateString('pt-BR'), tituloCab = pdfTxt(titulo);
     const dd = {
-      pageSize: 'A4', pageMargins: PDF_MARGEM, info: { title: tituloCab, author: 'GEO HORUS · Paulo Santos Neto', creator: 'Regenera · GEO HORUS', producer: 'Regenera · GEO HORUS' },
+      pageSize: 'A4', pageMargins: PDF_MARGEM, info: { title: tituloCab, author: autor || 'Regenera · GEO HORUS', creator: 'Regenera · GEO HORUS', producer: 'Regenera · GEO HORUS' },
       defaultStyle: { font: 'Roboto', fontSize: 9.3, lineHeight: 1.22, color: PDF_COR.tinta },
       styles: { h1: { fontSize: 16, bold: true, color: PDF_COR.marca, margin: [0, 0, 0, 8] }, h2: { fontSize: 12.5, bold: true, color: PDF_COR.marca }, h3: { fontSize: 10, bold: true, color: PDF_COR.marca, margin: [0, 7, 0, 3] },
         p: { margin: [0, 0, 0, 5], alignment: 'justify' }, sub: { margin: [0, 0, 0, 6], color: PDF_COR.cinza }, fonte: { fontSize: 7.5, color: '#555', margin: [0, 0, 0, 6] }, cap: { fontSize: 8.3, bold: true, color: PDF_COR.marca, margin: [0, 6, 0, 2] }, legenda: { fontSize: 7.8, color: '#333' } },
@@ -223,7 +223,7 @@ async function baixarLaudo({ html, arquivo, titulo, subtitulo, ident, nota, avis
       header: (pg, n, size) => pg === 1 ? null : { margin: [PDF_MARGEM[0], 30, PDF_MARGEM[2], 0], stack: [
         { columns: [{ text: [{ text: 'GEO HORUS', bold: true, color: PDF_COR.marca, characterSpacing: 1 }, { text: '   Regenera', color: PDF_COR.cinza }], fontSize: 8 }, { text: tituloCab, alignment: 'right', fontSize: 8, color: PDF_COR.cinza }] },
         { canvas: [{ type: 'line', x1: 0, y1: 5, x2: size.width - PDF_MARGEM[0] - PDF_MARGEM[2], y2: 5, lineWidth: .8, lineColor: PDF_COR.marca }] }] },
-      footer: (pg, n, size) => pg === 1 ? { text: capa._rodape, alignment: 'center', fontSize: 8, color: PDF_COR.cinza, margin: [0, 22, 0, 0] } : { margin: [PDF_MARGEM[0], 20, PDF_MARGEM[2], 0], columns: [{ text: 'Paulo Santos Neto, geógrafo · geohorus.com · gerado em ' + hoje, fontSize: 7, color: PDF_COR.cinza }, { text: 'Página ' + pg + ' de ' + n, alignment: 'right', fontSize: 7.5, color: PDF_COR.cinza }] },
+      footer: (pg, n, size) => pg === 1 ? { text: capa._rodape, alignment: 'center', fontSize: 8, color: PDF_COR.cinza, margin: [0, 22, 0, 0] } : { margin: [PDF_MARGEM[0], 20, PDF_MARGEM[2], 0], columns: [{ text: (autor ? autor + ' · ' : '') + 'gerado na plataforma Regenera (geohorus.com) em ' + hoje, fontSize: 7, color: PDF_COR.cinza }, { text: 'Página ' + pg + ' de ' + n, alignment: 'right', fontSize: 7.5, color: PDF_COR.cinza }] },
       pageBreakBefore: (no, seguintes) => !!no.headlineLevel && seguintes.filter(x => !x.canvas).length === 0,   // título nunca fica sozinho no pé da página
       content: [capa.stack, ...corpo],
     };

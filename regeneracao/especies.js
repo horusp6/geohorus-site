@@ -81,7 +81,8 @@ function regraMetodo(r, c, a, f = {}) {
   if ((f.uso === 'saf' || a.p_saf === 's') && c >= 3 && c <= 5) return { m: 'saf', por: 'uso futuro em sistema agroflorestal com nativas, onde a lei permitir (em APP, só em pequena propriedade ou posse rural familiar, com exóticas em até 50% da área: Lei 12.651/2012, art. 61-A, § 13, IV; em Reserva Legal, exóticas em até 50%: art. 66, § 3º)', ref: ['doc373'] };
   if (c === 7 || c === 6) {
     if (I === 'B') return { m: 'adensamento', por: 'regeneração presente, mas invasoras acima de 70%: manejo da regeneração com controle das invasoras e adensamento com pioneiras', ref: ['doc373'] };
-    if (R === 'A' || (c === 7 && R !== 'B')) return { m: 'conducao', por: 'regeneração densa: isolar a área, controlar as ameaças e conduzir os regenerantes', ref: ['doc373', 'chazdon', 'crouzeilles'] };
+    if (R === 'A') return { m: 'conducao', por: 'regeneração densa medida em campo (2.000 ou mais regenerantes/ha): isolar a área, controlar as ameaças e conduzir os regenerantes', ref: ['doc373', 'chazdon', 'crouzeilles'] };
+    if (c === 7 && !R) return { m: 'enriquecimento', por: 'regeneração intermediária vista pelo satélite (estimativa): enriquecimento nas falhas; se a contagem de campo der 2.000 ou mais regenerantes/ha, passe a só conduzir', ref: ['doc373'] };
     if (R === 'B') return { m: 'adensamento', por: 'regeneração rala: adensamento com pioneiras de crescimento rápido para fechar as falhas', ref: ['doc373'] };
     return { m: 'enriquecimento', por: 'já há pioneiras: enriquecimento com espécies secundárias e tardias', ref: ['doc373'] };
   }
@@ -94,6 +95,22 @@ function regraMetodo(r, c, a, f = {}) {
   if (a.p_trator === 's' && a.p_pedra !== 's' && a.p_agua !== 'perm' && a.p_mudas !== 'n') return { m: 'semeadura', por: 'baixo potencial em área mecanizável: semeadura direta em área total (muvuca), com preparo do solo e controle de invasoras', ref: ['durigan', 'doc373'] };
   return { m: 'plantio33', por: 'baixo potencial (menos de 1.000 regenerantes/ha ou mata a mais de 600 m): plantio de mudas em área total', ref: ['doc373', 'holl'] };
 }
+
+// ---------- motor único de método (Diagnóstico, aba Projeto e PRAD usam o mesmo) ----------
+// respostas: perguntas do PRAD (formulário ou as últimas salvas) + contagens de campo do Diagnóstico/aba Campo + perguntas da aba Projeto
+function respostasMetodo(r) {
+  let a = {};
+  if ($('p_reg')) { for (const [, qs] of PERGUNTAS) for (const [id] of qs) { const sl = $(id); if (sl && sl.value) a[id] = sl.value; } }
+  else { try { a = JSON.parse(localStorage.getItem(CHAVE_Q) || '{}'); } catch (e) { a = {}; } }
+  const sc = r && r.campo && r.campo.sintese || {}, num = id => $(id) ? parseFloat($(id).value) : NaN;
+  const reg = Number.isFinite(num('c-reg')) ? num('c-reg') : sc.reg, inv = Number.isFinite(num('c-inv')) ? num('c-inv') : sc.inv;
+  if (!a.p_reg && Number.isFinite(reg)) a.p_reg = reg >= 2000 ? 'A' : reg >= 1000 ? 'M' : 'B';
+  if (!a.p_inv && Number.isFinite(inv)) a.p_inv = inv <= 40 ? 'A' : inv <= 70 ? 'M' : 'B';
+  const q = r && r.projeto && r.projeto.q;
+  if (q) { if (!a.p_trator) a.p_trator = q.maq ? 's' : 'n'; if (!a.p_rec && q.rec) a.p_rec = q.rec; if (!a.p_saf && q.obj === 'saf') a.p_saf = 's'; }
+  return a;
+}
+function metodoUnico(r, c, f = {}) { return regraMetodo(r, c, respostasMetodo(r), f); }
 
 // ---------- vegetação-alvo pela fitofisionomia do IBGE e pelas respostas ----------
 function vegAlvo(fito, a) {

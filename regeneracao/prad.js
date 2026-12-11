@@ -95,6 +95,8 @@ function cenarioAmbiental(r) {
   let c = 'B';
   if ((regen >= .6 && perto && !(inv > 40)) || (reg >= 2000 && perto)) c = 'A';
   if ((aberto >= .7 && (longe || r.mata600 < .1)) || solo >= .3 || inv > 70 || (Number.isFinite(reg) && reg < 300 && longe)) c = 'C';
+  // mesmo potencial do Diagnóstico (motor único): Alto → cenário A, Médio → B, Baixo → C
+  if (r.idx && typeof criterios === 'function' && $('c-reg')) { const kk = criterios(r); if (kk.geral) { c = { A: 'A', M: 'B', B: 'C' }[kk.geral]; if (kk.conf !== 'alta') por.push('potencial estimado por sensoriamento remoto' + (kk.nCampo ? ' com parte dos dados de campo' : '') + ', a confirmar em campo'); } }
   return { c, por, regen, aberto, solo };
 }
 const CEN_TXT = {
@@ -162,8 +164,12 @@ function respPRAD(f = {}) {
   const base = $('q-obj') ? respostas() : { obj: f.uso === 'saf' ? 'saf' : 'prad', maq: !!f.amea_maq, rec: 'm' };
   return { ...base, gado: !!f.amea_gado, fogo: !!f.amea_fogo, capim: !!f.amea_capim };
 }
-// método da classe: o escolhido na aba Projeto; senão a sugestão, com plantio total em 3 × 3 m como nos PRADs da GEO HORUS
-function metodoPRAD(r, c, q, a = {}, f = {}) { const z = r.projeto && r.projeto.zonas[c]; if (z && z !== sugestao(+c, r.projeto.q || q)) return { m: z, por: 'método escolhido pelo técnico na aba Projeto', ref: [] }; return regraMetodo(r, c, a, f); }   // escolha feita à mão na aba Projeto prevalece
+// método da classe: motor único (o mesmo da aba Projeto e do Diagnóstico); se o técnico trocou à mão na aba Projeto, vale a escolha dele
+function metodoPRAD(r, c, q, a = {}, f = {}) {
+  const P = r.projeto, auto = regraMetodo(r, c, { ...respostasMetodo(r), ...a }, f);
+  if (P && P.manual && P.manual[c] && P.zonas[c] && P.zonas[c] !== auto.m) return { m: P.zonas[c], por: 'método escolhido pelo técnico na aba Projeto', ref: [] };
+  return auto;
+}
 
 // ---------- formulário ----------
 const CAMPOS_PRAD = ['adm', 'adm_doc', 'adm_end', 'imovel', 'municipio', 'imovel_ha', 'porte', 'ate1mf', 'car', 'matricula', 'processo', 'auto', 'embargo',
@@ -176,8 +182,9 @@ function lerForm() {
 }
 function preencherForm() {
   let f = {}; try { f = JSON.parse(localStorage.getItem('geohorus-prad') || '{}'); } catch (e) { f = {}; }
+  if (f.rt1 === 'Paulo Santos Neto' && f.rt1_form === 'Geógrafo' && !f.rt1_reg) { delete f.rt1; delete f.rt1_form; }   // valor antigo pré-preenchido: o responsável técnico é quem digita
   const q = $('q-obj') ? respostas() : {};
-  const pad = { rt1: 'Paulo Santos Neto', rt1_form: 'Geógrafo', anos: '4', porte: 'medio', uso: 'conservacao', causa: 'supressao', amea_formiga: true, amea_gado: !!q.gado, amea_fogo: !!q.fogo, amea_capim: !!q.capim, amea_maq: !!q.maq };
+  const pad = { anos: '4', porte: 'medio', uso: 'conservacao', causa: 'supressao', amea_formiga: true, amea_gado: !!q.gado, amea_fogo: !!q.fogo, amea_capim: !!q.capim, amea_maq: !!q.maq };
   if (!f.inicio) { const d = new Date(); f.inicio = `${d.getFullYear() + (d.getMonth() >= 2 ? 1 : 0)}-03`; }
   for (const k of CAMPOS_PRAD) { const el = $('pr-' + k); if (!el) continue; const v = k in f ? f[k] : pad[k]; if (el.type === 'checkbox') el.checked = !!v; else if (v != null) el.value = v; }
   if (typeof cfPreencher === 'function') cfPreencher();   // CAR público do imóvel (car.js), só onde estiver vazio
@@ -257,9 +264,14 @@ async function gerarPRAD() {
     const tr = termoRef(cen.c, f.porte, f.ate1mf);
     // unidades de projeto: classe de satélite → método (aba Projeto, se usada; senão sugestão automática)
     const q = respPRAD(f), a = lerPerguntas(), uni = {};
+    // uma só conta: duração, cerca e aceiro do formulário passam para a aba Projeto, e os métodos são os mesmos
+    r.anosProj = Math.max(3, Math.min(5, +f.anos || 4));
+    if (r.projeto && r.projeto.q) { const pq = r.projeto.q; pq.gado = !!f.amea_gado; pq.fogo = !!(f.amea_fogo || f.amea_cana);
+      if ($('q-gado')) $('q-gado').value = pq.gado ? 's' : 'n'; if ($('q-fogo')) $('q-fogo').value = pq.fogo ? 's' : 'n'; }
+    if (dentro && typeof sincronizarProjeto === 'function') sincronizarProjeto(r);
     if (dentro && r.classes) for (const [c, v] of Object.entries(r.classes)) { const x = metodoPRAD(r, c, q, a, f), m = x.m; (uni[m] = uni[m] || { ha: 0, cls: [], por: [], ref: new Set() }).ha += v.ha; uni[m].cls.push(CLASSES[c].n); if (!uni[m].por.includes(x.por)) uni[m].por.push(x.por); x.ref.forEach(k => uni[m].ref.add(k)); }
     else { const x = regraMetodo(r, 5, a, f); uni[x.m] = { ha: r.areaHa, cls: ['área total'], por: [x.por], ref: new Set(x.ref) }; }
-    const UNI = Object.entries(uni).filter(([m, v]) => v.ha > 0.005).sort((a, b) => b[1].ha - a[1].ha).map(([m, v], i) => ({ id: 'UP-' + (i + 1), m, ...v, mudas: Math.ceil(v.ha * METODOS[m].mudas) }));
+    const UNI = Object.entries(uni).filter(([m, v]) => v.ha > 0.005).sort((a, b) => b[1].ha - a[1].ha).map(([m, v], i) => ({ id: 'UP-' + (i + 1), m, ...v, mudas: mudasGrupo(m, v.ha).n }));
     const mudas = UNI.reduce((s, u) => s + u.mudas, 0);
     // parcelas de monitoramento: as da aba Campo ou sorteadas agora
     let parc = r.campo && r.campo.parcelas;
@@ -279,7 +291,7 @@ async function gerarPRAD() {
     const [lo, la] = centroide(r.polis), nomeArq = String(f.imovel || r.nome || 'area').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').slice(0, 40).toLowerCase();
     try {
       await baixarLaudo({ html: textoPRAD(PRAD_DADOS, { ...pr, html: pr.indice + '<div data-pranchas></div>' }), titulo: 'PRAD Completo', numerar: false, folhas: pr.folhas, passo,
-        ident: [['Área do PRAD', fmtHa(mem.areaT / 1e4) + ' · perímetro ' + nf(mem.perT, 1) + ' m'], ['Coordenada central', gms(la, 'lat') + ' · ' + gms(lo, 'lon') + ' (SIRGAS 2000)'], ['Responsável técnico', f.rt1 ? f.rt1 + (f.rt1_reg ? ' · ' + f.rt1_reg : '') : '—'], ['Data', new Date().toLocaleDateString('pt-BR')]],
+        ident: [['Área do PRAD', fmtHa(mem.areaT / 1e4) + ' · perímetro ' + nf(mem.perT, 1) + ' m'], ['Coordenada central', gms(la, 'lat') + ' · ' + gms(lo, 'lon') + ' (SIRGAS 2000)'], ...(f.rt1 ? [['Responsável técnico', f.rt1 + (f.rt1_reg ? ' · ' + f.rt1_reg : '')]] : []), ['Data', new Date().toLocaleDateString('pt-BR')]], autor: f.rt1 ? f.rt1 + (f.rt1_form ? ', ' + f.rt1_form.toLowerCase() : '') : '',
         arquivo: `Regenera-PRAD-${nomeArq}-${new Date().toISOString().slice(0, 10)}.pdf` });
       $('dlg-prad').close();
     } catch (e) { console.error(e); $('dlg-prad').close(); setTimeout(() => print(), 150); }
@@ -335,12 +347,12 @@ async function pranchasPRAD(r, f, mem, UNI, parc, dentro, a = {}) {
       <div class="pr-leg"><b>Legenda</b>${p.leg}</div>
       <div class="pr-info"><b>Referência</b><p>SIRGAS 2000 · Projeção UTM, fuso ${fuso}S (EPSG:${31960 + fuso}) · grade em metros</p><p>Escala aproximada 1:${p.escala.toLocaleString('pt-BR')} (impressão em A4)</p><p class="fonte">Fonte: ${esc(p.fonte)}</p></div>
       <div class="pr-carimbo"><div class="pr-logo">GEO HORUS</div><div class="pr-tit">MAPA ${k + 1}: ${esc(p.titulo.toUpperCase())}</div>
-        <table><tr><td>Imóvel</td><td>${esc(f.imovel || '—')}</td></tr><tr><td>Município/UF</td><td>${esc(f.municipio || '—')}</td></tr><tr><td>Área do PRAD</td><td>${fmtHa(mem.areaT / 1e4)}</td></tr><tr><td>Resp. técnico</td><td>${esc(f.rt1 || '—')}${f.rt1_reg ? ' · ' + esc(f.rt1_reg) : ''}</td></tr><tr><td>Data · Folha</td><td>${hoje} · ${k + 1}/${n}</td></tr></table></div>
+        <table><tr><td>Imóvel</td><td>${esc(f.imovel || '—')}</td></tr><tr><td>Município/UF</td><td>${esc(f.municipio || '—')}</td></tr><tr><td>Área do PRAD</td><td>${fmtHa(mem.areaT / 1e4)}</td></tr><tr><td>Resp. técnico</td><td>${esc(f.rt1 || '')}${f.rt1_reg ? ' · ' + esc(f.rt1_reg) : ''}</td></tr><tr><td>Data · Folha</td><td>${hoje} · ${k + 1}/${n}</td></tr></table></div>
     </div></section>`));
   const indice = `<section class="pr-indice"><h2 class="semnum">Anexo B. Pranchas cartográficas</h2><p>Mapas em folha A4, sistema SIRGAS 2000, projeção UTM, fuso ${fuso} Sul, com grade de coordenadas, norte, escala gráfica e numérica, legenda e carimbo. Os arquivos vetoriais da área, dos vértices e das parcelas acompanham o projeto em KML (art. 17, I).</p>
     <table><tr><th>Folha</th><th>Mapa</th><th>Fonte</th><th class="c">Escala aprox.</th></tr>${total.map((p, k) => `<tr><td class="c">${k + 1}/${n}</td><td>${esc(p.titulo)}</td><td>${esc(p.fonte)}</td><td class="c">1:${p.escala.toLocaleString('pt-BR')}</td></tr>`).join('')}</table></section>`;
   const folhas = total.map((p, k) => ({ img: p.img, w: PW, h: PH, titulo: p.titulo, leg: p.leg, fonte: p.fonte, escala: p.escala, ref: `SIRGAS 2000 · Projeção UTM, fuso ${fuso}S (EPSG:${31960 + fuso}) · grade em metros`,
-    carimbo: [['Imóvel', f.imovel || '—'], ['Município/UF', f.municipio || '—'], ['Área do PRAD', fmtHa(mem.areaT / 1e4)], ['Resp. técnico', (f.rt1 || '—') + (f.rt1_reg ? ' · ' + f.rt1_reg : '')], ['Data · Folha', `${hoje} · ${k + 1}/${n}`]] }));
+    carimbo: [['Imóvel', f.imovel || '—'], ['Município/UF', f.municipio || '—'], ['Área do PRAD', fmtHa(mem.areaT / 1e4)], ['Resp. técnico', (f.rt1 || '') + (f.rt1_reg ? ' · ' + f.rt1_reg : '')], ['Data · Folha', `${hoje} · ${k + 1}/${n}`]] }));
   return { html: indice + out.join(''), indice, folhas, lista: total.map((p, k) => `Mapa ${k + 1}. ${p.titulo}`) };
 }
 
@@ -356,7 +368,7 @@ function textoPRAD(D, pr) {
   const ameacas = [f.amea_gado && 'presença ou proximidade de animais de criação', f.amea_fogo && 'risco de incêndio (vizinhança de canavial, pasto ou estradas)', f.amea_capim && 'gramíneas exóticas agressivas (capins)', f.amea_formiga && 'formigas cortadeiras (Atta spp. e Acromyrmex spp.)', f.amea_maq && 'trânsito de máquinas e carreadores no entorno', f.amea_erosao && 'processos erosivos', f.amea_cana && 'canavial ou estrada na divisa (fogo que entra pela borda)', f.amea_montante && 'enxurrada e sedimento vindos de cana ou solo exposto morro acima', typeof osmAmeaca === 'function' && osmAmeaca(r)].filter(Boolean);
   const chuva = cl && !cl.erro ? estacaoChuvosa(cl) : null, mesesChuva = chuva ? Array.from({ length: chuva[1] }, (_, i) => MESES[(chuva[0] + i) % 12]) : [];
   // calendário: semestres civis a partir do ano do plantio
-  const [anoI, mesI] = (f.inicio || '').split('-').map(Number), anos = Math.max(3, Math.min(4, +f.anos || 4)), A0 = anoI || new Date().getFullYear() + 1;
+  const [anoI, mesI] = (f.inicio || '').split('-').map(Number), anos = Math.max(3, Math.min(5, +f.anos || 4)), A0 = anoI || new Date().getFullYear() + 1;
   const sem = Array.from({ length: anos * 2 }, (_, i) => ({ ano: Math.floor(i / 2) + 1, s: i % 2 + 1, civil: A0 + Math.floor(i / 2) }));
   const prazoRAS = sm => sm.s === 1 ? `31/07/${sm.civil}` : `31/01/${sm.civil + 1}`;
   // números da área
@@ -367,25 +379,12 @@ function textoPRAD(D, pr) {
   const n = { s: 0 }, sec = t => `<h2>${++n.s}. ${t}</h2>`, quadro = { n: 0 }, Qd = t => `<p class="cap">Quadro ${++quadro.n}. ${t}</p>`;
   const mapaRef = t => { const i = pr.lista.findIndex(x => x.includes(t)); return i >= 0 ? `Mapa ${i + 1}` : ''; };
 
-  // custos (valores de referência dos PRADs da GEO HORUS em 2026; ajustar à realidade local)
-  const mProd = Math.ceil(mudas * 1.1), pes = (q, por) => Math.max(1, Math.ceil(q / por));
-  const C = [
-    ...(mudas ? [['1. Produção de mudas'], ['1.1', 'Substrato', 'kg', .31, [mProd * 1.5]], ['1.2', 'Sacos plásticos 15 × 25 cm', 'un.', .06, [mProd]], ['1.3', 'Tela de sombreamento (sombrite)', 'un.', 200, [Math.max(1, Math.ceil(mProd / 5000))]],
-    ['1.4', 'Reservatório de água 3.000 L', 'un.', 1000, [1]], ['1.5', 'Mão de obra do viveiro', 'pessoa·mês', 1000, [pes(mProd, 550)]]] : []),
-    ['2. Implantação'], ['2.1', 'Placas de sinalização', 'un.', 100, [Math.max(2, Math.ceil(ha / 5))]], ['2.2', 'Ferramentas e EPI da equipe (3 pessoas)', 'vb.', 1300, [1]],
-    ['2.3', 'Isca formicida (combate prévio)', 'kg', 3.5, [Math.max(1, Math.ceil(ha * 1.6))]], ...(mudas ? [['2.4', 'Calcário e adubo de plantio', 't', 800, [Math.max(.1, +(mudas * .2 / 1000).toFixed(2))]],
-    ['2.5', 'Abertura de covas, plantio e coroamento', 'pessoa·mês', 1000, [pes(mudas, 680)]]] : []), ['2.6', 'Reserva para controle erosivo contingencial', 'vb.', Math.max(1000, Math.round(ha * 360)), [1, .3, .15]],
-    ...(f.amea_gado ? [(c => ['2.7', c ? c.desc : 'Cercamento do perímetro (arame liso, 4 fios)', 'm', c && c.rm != null ? +c.rm.toFixed(2) : null, [Math.round(mem.perT)]])(typeof cercaPRAD === 'function' ? cercaPRAD() : null)] : []),
-    ...(f.amea_fogo || f.amea_cana ? [['2.8', 'Aceiro de 3 m no perímetro (abertura e manutenção)', 'pessoa·mês', 1000, [pes(mem.perT, 1500), pes(mem.perT, 3000), pes(mem.perT, 3000), pes(mem.perT, 3000)]]] : []),
-    ['3. Manutenção e monitoramento'], ...(mudas ? [['3.1', `Replantio de ${Math.ceil(mudas * .1).toLocaleString('pt-BR')} mudas (10%, já produzidas no viveiro)`, 'pessoa·mês', 1000, [0, pes(mudas * .1, 680)]]] : []), ['3.2', 'Isca formicida (manutenção)', 'kg', 3.5, [0, ...Array(anos - 1).fill(Math.max(2, Math.ceil(ha * 1.1)))]],
-    ['3.3', 'Tratos culturais (coroamento, roçada, adubação de cobertura)', 'pessoa·mês', 1000, [0, ...Array(anos - 1).fill(Math.max(2, Math.ceil(ha * .85)))]],
-    ['3.4', 'Responsável técnico (implantação, manutenção e monitoramento)', 'pessoa·mês', 3000, Array(anos).fill(1).map((v, i) => i ? 1 : 2)],
-    ['3.5', 'Relatórios semestrais de monitoramento (Anexo IV)', 'relatório', 1500, sem.slice(0, -1).reduce((a, x) => { a[x.ano - 1] = (a[x.ano - 1] || 0) + 1; return a; }, Array(anos).fill(0))],
-    ['3.6', 'Relatório de conclusão do PRAD', 'relatório', 3000, [...Array(anos - 1).fill(0), 1]],
-  ];
+  // custos: a mesma conta da aba Projeto (financeiro.js, itensCusto)
+  const FC = itensCusto(r, { anos, mudas, ha: haIntervencao(r, UNI.map(u => [u.m, u.ha])), perim: perimetroArea(r), cerca: !!f.amea_gado, aceiro: !!(f.amea_fogo || f.amea_cana) }), mProd = FC.mProd;
+  const C = []; { let g = 0, it = 0; for (const l of FC.itens) { if (l.length === 1) { g++; it = 0; C.push([g + '. ' + l[0]]); } else C.push([g + '.' + (++it), ...l]); } }
   const totAno = Array(anos).fill(0);
   const linhasC = C.map(l => { if (l.length === 1) return `<tr class="grupo"><td colspan="${4 + anos}">${l[0]}</td></tr>`;
-    const [id, at, un, cu, qs] = l; const cel = Array.from({ length: anos }, (_, i) => { const qd = qs[i] || 0; if (!qd) return '<td class="c">—</td>'; if (cu == null) return `<td class="c">${nf(qd, 0)} ${un} · a cotar</td>`; const v = qd * cu; totAno[i] += v; return `<td class="n">${moeda(v)}</td>`; }).join('');
+    const [id, at, un, cu, qs] = l; const cel = Array.from({ length: anos }, (_, i) => { const qd = qs[i] || 0; if (!qd) return '<td class="c">—</td>'; if (cu == null) return `<td class="c">${nf(qd, qd % 1 ? 1 : 0)} ${un} · a cotar</td>`; const v = qd * cu; totAno[i] += v; return `<td class="n">${moeda(v)}</td>`; }).join('');
     return `<tr><td>${id}</td><td>${at}</td><td class="c">${un}</td><td class="n">${cu == null ? 'a cotar' : cu ? moeda(cu) : '—'}</td>${cel}</tr>`; }).join('');
   const totGeral = totAno.reduce((a, b) => a + b, 0);
 
@@ -615,7 +614,7 @@ function textoPRAD(D, pr) {
   ${Qd('Orçamento por ano (R$)')}
   <table class="fin"><tr><th>Item</th><th>Atividade</th><th class="c">Unid.</th><th class="c">Custo unit.</th>${Array.from({ length: anos }, (_, i) => `<th class="c">Ano ${i + 1}</th>`).join('')}</tr>${linhasC}
     <tr class="grupo"><td colspan="4">Total por ano</td>${totAno.map(v => `<td class="n">${moeda(v)}</td>`).join('')}</tr><tr class="grupo"><td colspan="4">Total do PRAD</td><td colspan="${anos}" class="n">R$ ${moeda(totGeral)}</td></tr></table>
-  <p class="fonte">Memória de cálculo: ${mudas ? '' : 'sem plantio de mudas (condução da regeneração); '}${mudas.toLocaleString('pt-BR')} mudas (soma das unidades de projeto) mais 10% para replantio = ${mProd.toLocaleString('pt-BR')} mudas produzidas; substrato de 1,5 kg por muda; adubo de 0,2 kg por cova; plantio a 680 mudas por pessoa·mês; viveiro a 550 mudas por pessoa·mês; tratos culturais a 0,85 pessoa·mês por hectare por ano. Custos unitários de referência dos PRADs da GEO HORUS em 2026; atualizar com cotação local. Os custos servem ao dimensionamento e não compõem a análise do projeto (TR, item 15).</p>
+  <p class="fonte">Memória de cálculo: ${mudas ? '' : 'sem plantio de mudas (condução da regeneração); '}${mudas.toLocaleString('pt-BR')} mudas (soma das unidades de projeto) mais 10% para replantio = ${mProd.toLocaleString('pt-BR')} mudas produzidas; substrato de 1,5 kg por muda; adubo de 0,2 kg por cova; plantio a 680 mudas por pessoa·mês; viveiro a 550 mudas por pessoa·mês; tratos culturais a 0,85 pessoa·mês por hectare por ano; pessoa·mês a R$ ${moeda(FC.PM)}${FC.PM === SALARIO_MIN_2026 ? ' (salário mínimo de 2026, Decreto nº 12.797/2025, sem encargos sociais)' : ''}. É a mesma conta da aba Projeto da plataforma. Demais custos unitários de referência dos PRADs da GEO HORUS em 2026; atualizar com cotação local. Os custos servem ao dimensionamento e não compõem a análise do projeto (TR, item 15).</p>
 
   ${sec('Considerações finais')}
   <p>O PRAD propõe a recuperação de ${haS} em ${UNI.length} unidades de projeto, com métodos proporcionais ao potencial de regeneração de cada parte da área, ${mudas.toLocaleString('pt-BR')} mudas de espécies nativas, controle dos fatores de degradação e monitoramento semestral por ${anos} anos, com linha de base já medida em campo e por satélite. A conclusão será atestada pelo Relatório de Conclusão, previsto para 31/12/${A0 + anos - 1}, condicionada à manifestação do Ibama (art. 69).</p>

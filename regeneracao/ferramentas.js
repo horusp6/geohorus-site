@@ -432,17 +432,18 @@ function sugestao(c, q) {
 }
 function sugerir(r) {
   const q = respostas(), z = Object.entries(r.classes).sort((a, b) => b[1].ha - a[1].ha);
-  r.projeto = { q, zonas: {} };
-  $('proj-zonas').innerHTML = `<h2>Método sugerido por parte da área</h2><table class="zonas"><tr><th>Parte</th><th class="c">ha · mudas</th><th>Método</th></tr>${z.map(([c, v]) => { const s = sugestao(+c, q); r.projeto.zonas[c] = s;
+  const manual = r.projeto && r.projeto.manual || {}, antes = r.projeto && r.projeto.zonas || {};
+  r.projeto = { q, zonas: {}, manual, entre: r.projeto && r.projeto.entre || '' };
+  $('proj-zonas').innerHTML = `<h2>Método sugerido por parte da área</h2><table class="zonas"><tr><th>Parte</th><th class="c">ha · mudas</th><th>Método</th></tr>${z.map(([c, v]) => { const s = manual[c] && antes[c] ? antes[c] : typeof metodoUnico === 'function' ? metodoUnico(r, c).m : sugestao(+c, q); r.projeto.zonas[c] = s;
     return `<tr><td><i class="sw" style="background:rgb(${CLASSES[c].cor.join(',')})"></i>${CLASSES[c].n}</td><td class="c" data-m="${c}" data-ha="${fmtHa(v.ha)}"></td><td><select data-z="${c}">${Object.entries(METODOS).map(([k, m]) => `<option value="${k}" ${k === s ? 'selected' : ''}>${m.n}</option>`).join('')}</select></td></tr>`; }).join('')}<tr><td><b>Total</b></td><td class="c" id="zonas-tot" data-ha="${fmtHa(z.reduce((a, [, v]) => a + v.ha, 0))}"></td><td></td></tr></table>
     <ul class="fonte">${[q.gado && 'Cercar o perímetro (gado ou animais entram).', q.fogo && 'Aceiro de 3 m capinado no perímetro (risco de fogo).', q.capim && 'Controlar o capim agressivo antes e depois do plantio (coroamento e roçada nas entrelinhas).', 'Combater formigas cortadeiras antes do plantio e nos primeiros anos.', (z.find(([c]) => c == 3)) && 'Solo exposto: descompactar (subsolagem) e adubação verde antes do plantio.'].filter(Boolean).map(t => `<li>${t}</li>`).join('')}</ul>
-    <p class="fonte">Lógica de escolha baseada no roteiro da Embrapa (Documentos 373, 2021): quanto mais regeneração e mata por perto, menos plantio. Espaçamentos e densidades são os usuais em restauração; ajuste ao projeto e às normas do estado.</p>`;
+    <p class="fonte">Mesma regra do Diagnóstico e do PRAD, baseada no roteiro da Embrapa (Documentos 373, 2021): quanto mais regeneração e mata por perto, menos plantio. "Só conduzir" só aparece com regenerantes contados em campo. Espaçamentos e densidades são os usuais em restauração; ajuste ao projeto e às normas do estado.</p>`;
   const [ea, eb] = METODOS.plantiox.linhas;
   $('proj-zonas').insertAdjacentHTML('beforeend', `<div class="campo q" id="esp-x" hidden><label for="esp-a">Personalizado: entre linhas (m)</label><input id="esp-a" type="number" inputmode="decimal" min="1" max="10" step="0.5" value="${ea}"><label for="esp-b">Personalizado: entre plantas na linha (m)</label><input id="esp-b" type="number" inputmode="decimal" min="0.5" max="10" step="0.5" value="${eb}"></div>
     <div id="entre-op"></div>`);
   const espX = () => { espacoPersonal($('esp-a').value, $('esp-b').value); mudasZonas(r); };
   $('esp-a').oninput = $('esp-b').oninput = espX;
-  $('proj-zonas').querySelectorAll('select[data-z]').forEach(s => s.onchange = () => { r.projeto.zonas[s.dataset.z] = s.value; mudasZonas(r); });
+  $('proj-zonas').querySelectorAll('select[data-z]').forEach(s => s.onchange = () => { r.projeto.zonas[s.dataset.z] = s.value; r.projeto.manual[s.dataset.z] = true; mudasZonas(r); });
   if (typeof entrelinhasUI === 'function') entrelinhasUI(r);
   mudasZonas(r);
 }
@@ -451,7 +452,24 @@ function mudasZonas(r) {   // mudas aproximadas por parte (ha × densidade do m�
   if ($('esp-x')) $('esp-x').hidden = !Object.values(r.projeto.zonas).includes('plantiox');
   if (typeof entrelinhasUI === 'function') entrelinhasUI(r);
   for (const [c, v] of Object.entries(r.classes)) { const td = $('proj-zonas').querySelector(`[data-m="${c}"]`); if (!td) continue; const k = r.projeto.zonas[c], g = mudasGrupo(k, v.ha); td.innerHTML = td.dataset.ha + celMudas(g, k); t.n += g.n; t.p += g.p; t.c += g.c; }
+  resumoMetodosDiag(r);
   const zt = $('zonas-tot'); if (zt) zt.innerHTML = `<b>${zt.dataset.ha}</b>` + (t.n ? `<br><small>≈ <b>${fmtN(t.n)}</b> mudas<br>${fmtN(t.p)} pion. · ${fmtN(t.c)} clím.</small>` : '');
+}
+// refaz os métodos que o técnico não trocou à mão (depois de novas respostas de campo ou do PRAD) e redesenha se já desenhado
+function sincronizarProjeto(r) {
+  if (!r || !r.projeto || !r.classes || !$('proj-zonas')) return;
+  const P = r.projeto; let mudou = false;
+  for (const c of Object.keys(r.classes)) { if (P.manual[c]) continue; const m = typeof metodoUnico === 'function' ? metodoUnico(r, c).m : P.zonas[c]; if (m !== P.zonas[c]) { P.zonas[c] = m; mudou = true; const sl = $('proj-zonas').querySelector(`select[data-z="${c}"]`); if (sl) sl.value = m; } }
+  if (mudou) mudasZonas(r);
+  if (P.geo) desenharProjeto(r); else resumoMetodosDiag(r);
+}
+// Diagnóstico: o método por parte, igual ao da aba Projeto e do PRAD
+function resumoMetodosDiag(r) {
+  const el = $('prn-met'); if (!el) return;
+  if (!r || !r.projeto || !r.classes) { el.innerHTML = ''; return; }
+  const por = {}; for (const [c, v] of Object.entries(r.classes)) { const k = r.projeto.zonas[c] || 'nada'; por[k] = (por[k] || 0) + v.ha; }
+  const it = Object.entries(por).filter(([k, ha]) => ha > .005 && k !== 'nada').sort((a, b) => b[1] - a[1]).map(([k, ha]) => { const n = mudasGrupo(k, ha).n; return `${METODOS[k].n} em ${fmtHa(ha)}${n ? ` (≈ ${fmtN(n)} mudas)` : ''}`; });
+  el.innerHTML = it.length ? `<b>Método por parte da área</b> (o mesmo da aba Projeto e do PRAD): ${it.join('; ')}.` : '';
 }
 function limparProjeto() { gProj.clearLayers(); if (mapa.hasLayer(gProj)) mapa.removeLayer(gProj); if ($('proj-res')) $('proj-res').innerHTML = ''; if (typeof limparSimulacao === 'function') limparSimulacao(); ['b-sim', 'b-kmz-proj'].forEach(id => { if ($(id)) $(id).disabled = true; }); if (atual && atual.projeto) atual.projeto.geo = null; }
 function desenharProjeto(r) {
@@ -743,7 +761,7 @@ async function fichaCampo(r) {
     <h2>O que medir</h2><table><tr><th>Nível</th><th>Tamanho</th><th>O que anotar</th></tr>${NIVEIS.map(nv => `<tr><td><b>${nv.n}</b></td><td>${nv.w} × ${nv.l} m</td><td>${nv.o}</td></tr>`).join('')}</table>
     <p class="fonte">Subparcelas aninhadas no canto sudoeste da parcela; o lado maior da parcela no sentido norte–sul.</p>
     <h2>Anotações</h2><table class="ficha-t"><tr><th>Parcela</th><th>Lat / Lon</th><th>Altitude</th><th>Classe (satélite)</th><th>R3 (nº)</th><th>R2 (nº)</th><th>Espécies</th><th>Invasoras %</th><th>Obs.</th></tr>${linhas}</table>
-    <p class="fonte">Regenerantes/ha = (nº em R3 ÷ ${NIVEIS[1].w * NIVEIS[1].l} m² + nº em R2 ÷ ${NIVEIS[2].w * NIVEIS[2].l} m²) × 10.000. Indicadores do roteiro da Embrapa (Documentos 373, 2021). Prévia da GEO HORUS · Paulo Santos Neto, geógrafo · geohorus.com</p>`;
+    <p class="fonte">Regenerantes/ha = (nº em R3 ÷ ${NIVEIS[1].w * NIVEIS[1].l} m² + nº em R2 ÷ ${NIVEIS[2].w * NIVEIS[2].l} m²) × 10.000. Indicadores do roteiro da Embrapa (Documentos 373, 2021). Gerado na plataforma Regenera (GEO HORUS) · geohorus.com</p>`;
   setTimeout(() => print(), 100);
 }
 

@@ -198,36 +198,52 @@ function calcular(polis, nome, desc) {
   // "lenhosa" = pixel com pelo menos 85% do verde da mata vizinha no seco (relativo: um ano seco não derruba tudo)
   const refSeco = mediana(ref.map(ndSeco).filter(Number.isFinite));
   const lenhosa = vals.filter(v => v >= .85 * refSeco).length / vals.length, solo = vals.filter(v => v < .30).length / vals.length;
+  // tendência da cobertura arbórea: fração com verde de mata em cada seco (cada ano contra a mata vizinha do mesmo ano)
+  const lenAno = ND.per.map((p, k) => { if (!p.endsWith('seca')) return null; const vm = mediana(ref.map(i => ND.buf[k * NN + i]).filter(v => v !== 255)), a = idx.map(i => ND.buf[k * NN + i]).filter(v => v !== 255);
+    return Number.isFinite(vm) && a.length >= Math.max(3, idx.length * .3) ? { ano: +p.slice(0, 4), f: a.filter(v => v >= .85 * vm).length / a.length } : null; }).filter(Boolean).slice(-4);
+  const tendLen = lenAno.length >= 3 ? theilSen(lenAno.map(x => x.ano), lenAno.map(x => x.f)) : NaN;   // fração por ano
   const secos = serie.filter(s => s.p.endsWith('seca') && Number.isFinite(s.rel));
   const verde = media(secos.slice(-2).map(s => s.rel));
-  return { nome, desc, polis, idx, ref, n: idx.length, areaHa, fApp, appHa: { rio: appRio * pxHa, nas: appNas * pxHa, dec: appDec * pxHa }, decl, elev: [Math.min(...elev), Math.max(...elev)], cob, tc2000, perdaAno, dMin, mata200: anel200[0] / anel200[1], mata600: anel600[0] / anel600[1], serie, lenhosa, solo, verde };
+  return { nome, desc, polis, idx, ref, n: idx.length, areaHa, fApp, appHa: { rio: appRio * pxHa, nas: appNas * pxHa, dec: appDec * pxHa }, decl, elev: [Math.min(...elev), Math.max(...elev)], cob, tc2000, perdaAno, dMin, mata200: anel200[0] / anel200[1], mata600: anel600[0] / anel600[1], serie, lenhosa, solo, verde, lenAno, tendLen };
 }
 function criterios(r) {
   const campo = { reg: parseFloat($('c-reg').value), esp: parseFloat($('c-esp').value), inv: parseFloat($('c-inv').value), solo: $('c-solo').value };
   const C = [
-    { n: 'Cobertura de vegetação nativa', lim: '≥ 60% · 30–60% · < 30%', v: pct(r.lenhosa) + ' com verde de mata no seco', c: classe(r.lenhosa, .6, .3), o: 'satélite' },
+    { n: 'Cobertura arbórea (verde de mata no seco)', lim: '≥ 60% · 30–60% · < 30%', v: pct(r.lenhosa) + ' da área', c: classe(r.lenhosa, .6, .3), o: 'satélite' },
+    { n: 'Tendência da cobertura arbórea', lim: 'sobe ≥ 10%/ano · sobe < 10%/ano · parada ou caindo', v: Number.isFinite(r.tendLen) ? (r.tendLen > 0 ? '+' : '') + (r.tendLen * 100).toFixed(1).replace('.', ',') + ' pontos/ano (' + r.lenAno[0].ano + '–' + r.lenAno[r.lenAno.length - 1].ano + ')' : 'série curta', c: Number.isFinite(r.tendLen) ? (r.tendLen >= .1 ? 'A' : r.tendLen > .005 ? 'M' : 'B') : null, o: 'satélite' },
     { n: 'Remanescente natural vizinho', lim: '≤ 200 m · 200–600 m · > 600 m', v: Number.isFinite(r.dMin) ? Math.round(r.dMin) + ' m' : '> 650 m', c: classe(Number.isFinite(r.dMin) ? r.dMin : 9999, 200, 600, false), o: 'satélite' },
-    { n: 'Solo', lim: 'coberto · exposto em partes · exposto', v: campo.solo ? { A: 'coberto', M: 'exposto em partes', B: 'exposto/compactado' }[campo.solo] : pct(r.solo) + ' com solo à mostra no seco', c: campo.solo || classe(r.solo, .1, .5, false), o: campo.solo ? 'campo' : 'satélite' },
+    // satélite só vê solo à mostra; chão verde pode ser capim (a principal barreira), por isso "coberto" só vale com campo
+    { n: 'Solo', lim: 'coberto · exposto em partes · exposto', v: campo.solo ? { A: 'coberto', M: 'exposto em partes', B: 'exposto/compactado' }[campo.solo] : pct(r.solo) + ' com solo à mostra no seco' + (r.solo < .1 ? ' (chão verde: capim ou nativa? conferir)' : ''), c: campo.solo || (r.solo < .1 ? null : classe(r.solo, .1, .5, false)), o: campo.solo ? 'campo' : 'satélite' },
     { n: 'Regenerantes nativos/ha', lim: '≈ 2 mil · 1–2 mil · < 1 mil', v: Number.isFinite(campo.reg) ? campo.reg.toLocaleString('pt-BR') : 'conferir', c: classe(campo.reg, 2000, 1000), o: 'campo' },
     { n: 'Espécies nativas', lim: '> 20 · 10–20 · < 10', v: Number.isFinite(campo.esp) ? campo.esp : 'conferir', c: Number.isFinite(campo.esp) ? (campo.esp > 20 ? 'A' : campo.esp >= 10 ? 'M' : 'B') : null, o: 'campo' },
     { n: 'Invasoras/exóticas competidoras', lim: '≤ 40% · 40–70% · > 70%', v: Number.isFinite(campo.inv) ? campo.inv + '%' : 'conferir', c: classe(campo.inv, 40, 70, false), o: 'campo' },
   ];
   const com = C.filter(c => c.c), nota = com.length ? Math.floor(mediana(com.map(c => NV[c.c]))) : NaN;
-  const geral = Number.isFinite(nota) ? ['B', 'B', 'M', 'A'][nota] : null;
-  return { C, geral, nCampo: C.filter(c => c.o === 'campo' && c.c).length };
+  let geral = Number.isFinite(nota) ? ['B', 'B', 'M', 'A'][nota] : null;
+  // "Alto" (só conduzir) exige certeza: regenerantes contados em campo (≥ 2.000/ha, Documentos 373). Só com satélite, no máximo Médio.
+  const altoSat = geral === 'A' && classe(campo.reg, 2000, 1000) !== 'A';
+  if (altoSat) geral = 'M';
+  const nCampo = C.filter(c => c.o === 'campo' && c.c).length;
+  return { C, geral, nCampo, altoSat, conf: classe(campo.reg, 2000, 1000) && Number.isFinite(campo.inv) ? 'alta' : nCampo ? 'média' : 'baixa' };
 }
 const ESTRAT = {
   A: 'Condução da regeneração natural: isolar a área e controlar o que degrada (gado, fogo, gramínea exótica). Plantar só onde falhar.',
   M: 'Plantio conjugado com condução da regeneração: adensamento, enriquecimento ou nucleação nas falhas.',
   B: 'Plantio em área total (mudas ou semeadura direta), com preparo e controle de competidoras.',
 };
+function textoPotencial(k) {
+  if (!k.geral) return '';
+  return esc(ESTRAT[k.geral]) + (k.altoSat ? ' O satélite aponta sinais de potencial alto, mas só a contagem de regenerantes em campo (2.000 ou mais por hectare) permite recomendar apenas conduzir.' : '')
+    + (k.conf === 'alta' ? '' : ' Esta classificação é uma estimativa por sensoriamento remoto' + (k.nCampo ? ' com parte dos dados de campo' : '') + ': confirme em campo antes de decidir.');
+}
 function mostrarDiag() {
   const r = atual, k = criterios(r);
   const cor = { A: 'var(--ok)', M: 'var(--mid)', B: 'var(--bad)' }[k.geral] || 'var(--muted)';
   $('prn').style.color = cor;
   $('prn-t').style.color = 'var(--ink)';
-  $('prn-t').textContent = k.geral ? `Potencial de regeneração ${CL[k.geral].toLowerCase()}` : 'Sem dados suficientes';
-  $('prn-p').innerHTML = (k.geral ? esc(ESTRAT[k.geral]) : '') + `<br><span class="fonte">${k.nCampo ? `Satélite + ${k.nCampo} item(ns) de campo.` : 'Pré-classificação só por satélite. Os itens de campo (regenerantes, espécies, invasoras) fecham a classificação.'}</span>`;
+  $('prn-t').textContent = k.geral ? `Potencial de regeneração ${CL[k.geral].toLowerCase()}${k.conf === 'alta' ? '' : ' (estimativa)'}` : 'Sem dados suficientes';
+  $('prn-p').innerHTML = (k.geral ? esc(ESTRAT[k.geral]) : '') + (k.altoSat ? ' O satélite aponta sinais de potencial alto, mas só a contagem de regenerantes em campo (2.000 ou mais por hectare) permite recomendar apenas conduzir.' : '')
+    + `<br><span class="fonte">${k.conf === 'alta' ? `Satélite + ${k.nCampo} itens de campo: confiança alta.` : k.nCampo ? `Satélite + ${k.nCampo} item(ns) de campo: confiança média. Faltam regenerantes/ha e invasoras para fechar.` : 'Estimativa só por sensoriamento remoto (confiança baixa): o satélite não separa capim de vegetação nativa baixa. Os itens de campo (regenerantes, espécies, invasoras) fecham a classificação.'}</span>`;
   $('tab-crit').innerHTML = '<tr><th>Critério</th><th>Na área</th><th>Classe</th></tr>' + k.C.map(c => `<tr><td>${esc(c.n)}<br><span class="fonte">${esc(c.lim)} · ${c.o}</span></td><td>${esc(c.v)}</td><td>${c.c ? `<span class="tag ${c.c}">${CL[c.c]}</span>` : '<span class="tag N">campo</span>'}</td></tr>`).join('');
   const perda = Object.entries(r.perdaAno).sort(), perdaHa = perda.reduce((s, [, v]) => s + v, 0), pos2008 = perda.filter(([a]) => +a >= 2009).reduce((s, [, v]) => s + v, 0);
   const fogo = RF.fogo.anos.length ? 'ver alertas' : 'nenhuma cicatriz 2017–2026';
@@ -410,6 +426,8 @@ function aba(q) {
 }
 $('a-diag').onclick = () => aba('diag'); $('a-acomp').onclick = () => aba('acomp'); $('a-proj').onclick = () => aba('proj'); $('a-campo').onclick = () => aba('campo'); $('a-rel').onclick = () => aba('rel');
 ['c-reg', 'c-esp', 'c-inv', 'c-solo', 'c-cob', 'c-idade', 'c-veg'].forEach(id => $(id) && $(id).addEventListener('input', () => atual && (atual.fora ? typeof protDiag === 'function' && protDiag(atual) : mostrarDiag())));
+// regenerantes e invasoras de campo mudam o método por parte (motor único): Projeto e PRAD acompanham
+let tSinc = null; ['c-reg', 'c-inv'].forEach(id => $(id) && $(id).addEventListener('input', () => { clearTimeout(tSinc); tSinc = setTimeout(() => atual && !atual.fora && typeof sincronizarProjeto === 'function' && sincronizarProjeto(atual), 700); }));
 $('s-ini').innerHTML = Array.from({ length: 8 }, (_, i) => `<option>${2017 + i}</option>`).join('');
 $('s-ini').onchange = $('s-meta').onchange = () => atual && mostrarAcomp();
 if ($('det-cerca')) $('det-cerca').addEventListener('toggle', () => { if ($('det-cerca').open && typeof abrirCerca === 'function') abrirCerca(atual); });
@@ -472,7 +490,7 @@ $('b-pdf').onclick = async () => {
   if (r.fora) {
     $('relatorio').innerHTML = `<h1>Diagnóstico da área: meio físico e situação legal</h1>
       <p><b>${esc(r.nome)}</b> · ${fmtHa(r.areaHa)} · gerado em ${new Date().toLocaleDateString('pt-BR')}</p>${basesH}${mapasH}
-      <p class="fonte">${fonteB} Prévia da GEO HORUS · Paulo Santos Neto, geógrafo · geohorus.com</p>`;
+      <p class="fonte">${fonteB} Gerado na plataforma Regenera (GEO HORUS) · geohorus.com</p>`;
     return laudoRelatorio(r, `<section class="capa"><h1>Diagnóstico da área</h1><p class="capa-sub">Meio físico e situação legal</p></section>
       <h2>Meio físico e situação legal</h2>${basesH}${mapasH}<h2 class="semnum">Fontes e limites</h2><p class="fonte">${fonteB}</p>`, 'Diagnóstico da área', bt, txt);
   }
@@ -481,7 +499,7 @@ $('b-pdf').onclick = async () => {
   const rel = $('relatorio');
   rel.innerHTML = `<h1>Diagnóstico e acompanhamento da regeneração</h1>
     <p><b>${esc(r.nome)}</b> · ${fmtHa(r.areaHa)} · ${pct(r.fApp)} em APP modelada · gerado em ${data}</p>
-    <h2>Diagnóstico: potencial de regeneração ${k.geral ? CL[k.geral].toLowerCase() : '–'}</h2><p>${k.geral ? esc(ESTRAT[k.geral]) : ''}</p>
+    <h2>Diagnóstico: potencial de regeneração ${k.geral ? CL[k.geral].toLowerCase() + (k.conf === 'alta' ? '' : ' (estimativa)') : '–'}</h2><p>${textoPotencial(k)}</p>
     ${$('tab-crit').outerHTML}${$('tab-diag').outerHTML}
     <h2>Meio físico e situação legal</h2>${basesH}
     <h2>Acompanhamento: ${esc(r.semaforo ? r.semaforo.t : '')}</h2><p>${esc(r.semaforo ? r.semaforo.p : '')}</p>
@@ -491,10 +509,10 @@ $('b-pdf').onclick = async () => {
     ${$('classes').innerHTML}${$('indices').innerHTML.replace(/<a href="#" id="est-mudar">mudar<\/a>/, '')}
     ${mapasH}
     ${r.projeto && r.projeto.resumo ? `<h2>Projeto de restauração (esquemático)</h2>${$('proj-res').innerHTML.replace(/<h2>Projeto desenhado<\/h2>/, '')}` : ''}
-    <p class="fonte">Triagem por satélite para orientar a vistoria; não substitui laudo. Critérios: Embrapa, Documentos 373 (2021). Bases: Sentinel-2 e Sentinel-1 (Copernicus/ESA), Hansen/UMD GFC v1.12, ESA WorldCover 2021, Copernicus DEM, MODIS MCD64A1. ${fonteB} Prévia da GEO HORUS · Paulo Santos Neto, geógrafo · geohorus.com</p>`;
+    <p class="fonte">Triagem por satélite para orientar a vistoria; não substitui laudo. Critérios: Embrapa, Documentos 373 (2021). Bases: Sentinel-2 e Sentinel-1 (Copernicus/ESA), Hansen/UMD GFC v1.12, ESA WorldCover 2021, Copernicus DEM, MODIS MCD64A1. ${fonteB} Gerado na plataforma Regenera (GEO HORUS) · geohorus.com</p>`;
   const crit = $('tab-crit').outerHTML + $('tab-diag').outerHTML;
   laudoRelatorio(r, `<section class="capa"><h1>Diagnóstico e acompanhamento da regeneração</h1><p class="capa-sub">Triagem por satélite para orientar a vistoria de campo</p></section>
-    <h2>Diagnóstico: potencial de regeneração ${k.geral ? CL[k.geral].toLowerCase() : '–'}</h2><p>${k.geral ? esc(ESTRAT[k.geral]) : ''}</p>
+    <h2>Diagnóstico: potencial de regeneração ${k.geral ? CL[k.geral].toLowerCase() + (k.conf === 'alta' ? '' : ' (estimativa)') : '–'}</h2><p>${textoPotencial(k)}</p>
     <p class="cap">Quadro 1. Critérios do potencial de regeneração</p>${crit}
     <h2>Meio físico e situação legal</h2>${basesH}
     <h2>Acompanhamento: ${esc(r.semaforo ? r.semaforo.t : '')}</h2><p>${esc(r.semaforo ? r.semaforo.p : '')}</p>
@@ -512,7 +530,7 @@ async function laudoRelatorio(r, html, titulo, bt, txt, k) {
   const [lon0, lat0] = typeof centroide === 'function' ? centroide(r.polis) : [NaN, NaN];
   const ident = [['Área', r.nome], ['Superfície', fmtHa(r.areaHa)]];
   if (!r.fora) ident.push(['Em APP modelada', pct(r.fApp)]);
-  if (k && k.geral) ident.push(['Potencial de regeneração', CL[k.geral]]);
+  if (k && k.geral) ident.push(['Potencial de regeneração', CL[k.geral] + (k.conf === 'alta' ? '' : ' (estimativa por satélite, a confirmar em campo)')]);
   if (Number.isFinite(lat0) && typeof gms === 'function') ident.push(['Coordenada central', gms(lat0, 'lat') + ' · ' + gms(lon0, 'lon') + ' (SIRGAS 2000)']);
   ident.push(['Data', new Date().toLocaleDateString('pt-BR')]);
   const slug = String(r.nome || 'area').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').slice(0, 40).toLowerCase();
