@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-11T02:43Z",
+ "atualizado": "2026-12-12T02:34Z",
  "_aviso": "Gerado pelo robô radar/scripts/atualizar_radar.py. Não editar à mão: para tirar um item, use 'ocultar' em fontes.json.",
  "temas": {
   "restauracao": "Restauração",
@@ -10,6 +10,78 @@
   "desmatamento": "Desmatamento e fogo"
  },
  "noticias": [
+  {
+   "titulo": "Área queimada no Pará em novembro é maior para o mês de série histórica iniciada em 2019; estado concentra metade do fogo no Brasil",
+   "link": "https://brasil.mapbiomas.org/area-queimada-no-para-em-novembro-e-maior-para-o-mes-de-serie-historica-iniciada-em-2019-estado-concentra-metade-do-fogo-no-brasil/",
+   "data": "2026-12-11",
+   "fonte": "mapbiomas",
+   "fonte_nome": "MapBiomas",
+   "temas": [
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false
+  },
+  {
+   "titulo": "Sociedade civil e ONGs pedem regulamentação da profissão de brigadista florestal",
+   "link": "https://oeco.org.br/salada-verde/sociedade-civil-e-ongs-pedem-regulamentacao-da-profissao-de-brigadista-florestal/",
+   "data": "2026-12-11",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false
+  },
+  {
+   "titulo": "Ibama rejeita último recurso e encerra licenciamento de termelétrica a gás no DF",
+   "link": "https://oeco.org.br/noticias/ibama-rejeita-ultimo-recurso-e-encerra-licenciamento-de-termeletrica-a-gas-no-df/",
+   "data": "2026-12-11",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "terra"
+   ],
+   "regiao": false,
+   "chamada": false
+  },
+  {
+   "titulo": "Grilagem de terras avança junto com a devastação do Cerrado no Matopiba",
+   "link": "https://oeco.org.br/noticias/grilagem-de-terras-avanca-junto-com-a-devastacao-do-cerrado-no-matopiba/",
+   "data": "2026-12-11",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false
+  },
+  {
+   "titulo": "Com 8,3 mi de hectares em restauração, Brasil avança na estruturação de um novo setor da economia",
+   "link": "https://www.wribrasil.org.br/noticias/com-83-mi-de-hectares-em-restauracao-brasil-avanca",
+   "data": "2026-12-11",
+   "fonte": "wri",
+   "fonte_nome": "WRI Brasil",
+   "temas": [
+    "restauracao"
+   ],
+   "regiao": false,
+   "chamada": false
+  },
+  {
+   "titulo": "Brasil chega a 8,3 milhões de hectares em restauração; próximo passo é estruturar o setor econômico da restauração",
+   "link": "https://www.wribrasil.org.br/imprensa/brasil-chega-83-milhoes-de-hectares-em-restauracao-proximo-passo-e-estruturar-o-setor",
+   "data": "2026-12-11",
+   "fonte": "wri",
+   "fonte_nome": "WRI Brasil",
+   "temas": [
+    "restauracao"
+   ],
+   "regiao": false,
+   "chamada": false
+  },
   {
    "titulo": "Chamada aberta para serviço para criação de conteúdo e design para mídias sociais e comunicação digital",
    "link": "https://observatorioflorestal.org.br/chamada-aberta-para-servico-para-criacao-de-conteudo-e-design-para-midias-sociais-e-comunicacao-digital/",
@@ -203,6 +275,18 @@
    "chamada": false
   },
   {
+   "titulo": "Minutos da Ciência fala sobre os perigos da poluição de incêndios florestais",
+   "link": "https://www.fapeal.br/2026/11/minutos-da-ciencia-fala-sobre-os-perigos-da-poluicao-de-incendios-florestais/",
+   "data": "2026-11-25",
+   "fonte": "fapeal",
+   "fonte_nome": "FAPEAL",
+   "temas": [
+    "desmatamento"
+   ],
+   "regiao": true,
+   "chamada": false
+  },
+  {
    "titulo": "O que ficou da COP31 e o que segue para a COP32",
    "link": "https://www.wribrasil.org.br/noticias/o-que-ficou-da-cop31-e-o-que-segue-para-cop32",
    "data": "2026-11-24",
@@ -368,6 +452,19 @@
   }
  ],
  "videos": [
+  {
+   "titulo": "Conexões entre território e atmosfera | MapBiomas Atmosfera",
+   "link": "https://www.youtube.com/watch?v=w0RmoOsBeRU",
+   "data": "2026-12-11",
+   "fonte": "yt-mapbiomas",
+   "fonte_nome": "MapBiomas Brasil",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "video_id": "w0RmoOsBeRU"
+  },
   {
    "titulo": "O que é a Integração Lavoura-Pecuária-Floresta (ILPF)? | Tem Ciência no Prato",
    "link": "https://www.youtube.com/watch?v=3FARpbxxIJc",
@@ -616,7 +713,7 @@
   },
   {
    "fonte": "fapeal",
-   "itens": 2
+   "itens": 1
   },
   {
    "fonte": "funbio",
@@ -636,7 +733,7 @@
   },
   {
    "fonte": "oeco",
-   "itens": 1
+   "itens": 3
   },
   {
    "fonte": "yt-mapbiomas",
