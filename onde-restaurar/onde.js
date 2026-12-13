@@ -34,14 +34,19 @@ function el(tag, props, kids) {
 function hoje() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
 
 let w = {...CEN[0].w}, corte = 20, R, G, Wd, Hd, N, HA_WK;
-let cand, ag, bi, so, sc, mun, app, flor, cls, munInfo, editais = [], listas = {}, camadas, map, overlay, urlAtual;
+let cand, ag, bi, so, sc, mun, app, flor, cls, munInfo, editais = [], listas = {}, camadas, map, overlay;
 let altaHa = [], mostrarTodos = false;
 
 /* ---------- carga com progresso ---------- */
 const recebido = {};
 function prog() { $('prog').textContent = (Object.values(recebido).reduce((a, b) => a + b, 0) / 1048576).toFixed(1) + ' MB recebidos'; }
 async function baixar(url) {
-  const r = await fetch(url, {credentials: 'omit'});
+  let r;
+  for (let t = 0; t < 4; t++) {          // tenta de novo se o servidor recusar de primeira
+    r = await fetch(url, {credentials: 'same-origin', cache: t ? 'reload' : 'default'});
+    if (r.ok) break;
+    await new Promise(ok => setTimeout(ok, 600 * (t + 1)));
+  }
   if (!r.ok) throw new Error(url + ' ' + r.status);
   const rd = r.body.getReader(), partes = [];
   recebido[url] = 0;
@@ -118,30 +123,39 @@ function calcular() {
   return alta;
 }
 let flags, pos;     // pos: índice do pixel na grade para cada candidato
+// camada que mostra um <canvas> direto no mapa (sem virar imagem: mais rápido e sem depender de blob: ou data:)
+let CanvasLayer, tela;
 function pintar() {
-  const cv = document.createElement('canvas'); cv.width = Wd; cv.height = Hd;
-  const cx = cv.getContext('2d'), img = cx.createImageData(Wd, Hd), o = img.data;
+  if (!tela) { tela = document.createElement('canvas'); tela.width = Wd; tela.height = Hd; }
+  const cx = tela.getContext('2d'), img = cx.createImageData(Wd, Hd), o = img.data;
   const soAlta = $('c-so-alta').checked, mata = $('c-mata').checked;
   for (let k = 0; k < Hd; k++) {
     const r = rowSrc[k], base = r * Wd, ob = k * Wd;
     for (let c = 0; c < Wd; c++) {
       const p = base + c, q = (ob + c) * 4, i = pos[p];
       if (i >= 0 && (!soAlta || flags[i])) {
-        const v = cls[i], k = cor(v, flags[i], v / 255 >= 1 - (corte + 30) / 100);
-        o[q] = k[0]; o[q + 1] = k[1]; o[q + 2] = k[2];
-        o[q + 3] = Math.round(k[3] * (.55 + cand[i] * .028));
+        const v = cls[i], k2 = cor(v, flags[i], v / 255 >= 1 - (corte + 30) / 100);
+        o[q] = k2[0]; o[q + 1] = k2[1]; o[q + 2] = k2[2];
+        o[q + 3] = Math.round(k2[3] * (.55 + cand[i] * .028));
       } else if (mata && flor[p] > 40 && C[p * 4]) {
         o[q] = 47; o[q + 1] = 125; o[q + 2] = 74; o[q + 3] = Math.min(150, flor[p] * .6);
       }
     }
   }
   cx.putImageData(img, 0, 0);
-  cv.toBlob(b => {
-    const u = URL.createObjectURL(b);
-    if (overlay) overlay.setUrl(u); else overlay = L.imageOverlay(u, [[G.sul, G.oeste], [G.norte, G.leste]], {opacity: .92, interactive: false}).addTo(map);
-    if (urlAtual) URL.revokeObjectURL(urlAtual);
-    urlAtual = u;
-  });
+  if (!overlay) {
+    CanvasLayer = L.ImageOverlay.extend({
+      _initImage() {
+        const el = this._image = this._url;
+        L.DomUtil.addClass(el, 'leaflet-image-layer');
+        if (this._zoomAnimated) L.DomUtil.addClass(el, 'leaflet-zoom-animated');
+        el.onselectstart = L.Util.falseFn; el.onmousemove = L.Util.falseFn;
+        if (this.options.zIndex != null) this._updateZIndex();
+        this._updateOpacity();
+      }
+    });
+    overlay = new CanvasLayer(tela, [[G.sul, G.oeste], [G.norte, G.leste]], {opacity: .92, interactive: false}).addTo(map);
+  }
 }
 
 /* ---------- textos e tabela ---------- */
@@ -246,8 +260,9 @@ let C;
 async function iniciar() {
   map = L.map('mapa', {zoomSnap: .25, attributionControl: true, preferCanvas: true});
   map.attributionControl.setPrefix(false).addAttribution('ESA WorldCover · Copernicus DEM · IBGE · MMA · GEO HORUS');
-  const [res, A, B, Cc, cam, ed] = await Promise.all([json(D + 'resumo.json'), pixels(D + 'criterios_a.webp'),
-    pixels(D + 'criterios_b.webp'), pixels(D + 'municipio_bioma.webp'), json(D + 'camadas.json'), carregarEditais()]);
+  // um arquivo de cada vez: menos recusas do servidor e progresso mais claro
+  const res = await json(D + 'resumo.json'), A = await pixels(D + 'criterios_a.webp'), B = await pixels(D + 'criterios_b.webp');
+  const Cc = await pixels(D + 'municipio_bioma.webp'), cam = await json(D + 'camadas.json'), ed = await carregarEditais();
   C = Cc; R = res; G = res.grade; Wd = G.largura; Hd = G.altura; N = Wd * Hd; HA_WK = G.ha_pixel_trabalho;
   munInfo = res.municipios; editais = ed.editais || []; listas = ed.listas || {}; camadas = cam;
   $('gerado').textContent = 'mapa gerado em ' + res.gerado.split('-').reverse().join('/');
