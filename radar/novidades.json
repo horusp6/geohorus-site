@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-13T12:50Z",
+ "atualizado": "2026-12-13T12:51Z",
  "_aviso": "Gerado pelo robô radar/scripts/atualizar_radar.py. Não editar à mão: para tirar um item, use 'ocultar' em fontes.json.",
  "temas": {
   "restauracao": "Restauração",
@@ -30,6 +30,19 @@
    "regiao": false,
    "chamada": false,
    "area": "br"
+  },
+  {
+   "titulo": "What's new in openEO: Gamma0 RTC backscatter and accurate Sentinel-2 viewing angles",
+   "link": "https://dataspace.copernicus.eu/news/2026-12-11-whats-new-openeo-gamma0-rtc-backscatter-and-accurate-sentinel-2-viewing-angles",
+   "data": "2026-12-11",
+   "fonte": "cdse",
+   "fonte_nome": "Copernicus Data Space",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu"
   },
   {
    "titulo": "Sociedade civil e ONGs pedem regulamentação da profissão de brigadista florestal",
@@ -97,6 +110,19 @@
    "area": "br"
   },
   {
+   "titulo": "Copernicus Sentinel-5 Precursor (S5P) – UPAS processor v3.0.2 operational switch",
+   "link": "https://dataspace.copernicus.eu/news/2026-12-10-copernicus-sentinel-5-precursor-s5p-upas-processor-v302-operational-switch",
+   "data": "2026-12-10",
+   "fonte": "cdse",
+   "fonte_nome": "Copernicus Data Space",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu"
+  },
+  {
    "titulo": "Chamada aberta para serviço para criação de conteúdo e design para mídias sociais e comunicação digital",
    "link": "https://observatorioflorestal.org.br/chamada-aberta-para-servico-para-criacao-de-conteudo-e-design-para-midias-sociais-e-comunicacao-digital/",
    "data": "2026-12-10",
@@ -120,6 +146,33 @@
    ],
    "regiao": false,
    "chamada": false
+  },
+  {
+   "titulo": "New Geospatial AI Playbook: A Guide Across the Machine-Learning Workflow",
+   "link": "https://dataspace.copernicus.eu/news/2026-12-9-new-geospatial-ai-playbook-guide-across-machine-learning-workflow",
+   "data": "2026-12-09",
+   "fonte": "cdse",
+   "fonte_nome": "Copernicus Data Space",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu"
+  },
+  {
+   "titulo": "Hunting for Hidden Fires in the Amazon",
+   "link": "https://science.nasa.gov/earth/earth-observatory/hunting-for-hidden-fires-in-the-amazon/",
+   "data": "2026-12-09",
+   "fonte": "nasa-earth",
+   "fonte_nome": "NASA Earth",
+   "temas": [
+    "geo",
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "na"
   },
   {
    "titulo": "Floresta Viva destina R$ 10,4 milhões para restauração de terras indígenas",
@@ -170,6 +223,45 @@
    "regiao": false,
    "chamada": false,
    "area": "br"
+  },
+  {
+   "titulo": "From the surface to the roots: Copernicus expands soil moisture monitoring worldwide",
+   "link": "https://dataspace.copernicus.eu/news/2026-12-7-surface-roots-copernicus-expands-soil-moisture-monitoring-worldwide",
+   "data": "2026-12-07",
+   "fonte": "cdse",
+   "fonte_nome": "Copernicus Data Space",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu"
+  },
+  {
+   "titulo": "Copernicus Browser is fully translated to all EU official languages",
+   "link": "https://dataspace.copernicus.eu/news/2026-12-7-copernicus-browser-fully-translated-all-eu-official-languages",
+   "data": "2026-12-07",
+   "fonte": "cdse",
+   "fonte_nome": "Copernicus Data Space",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu"
+  },
+  {
+   "titulo": "A Greener Anatahan",
+   "link": "https://science.nasa.gov/earth/earth-observatory/a-greener-anatahan/",
+   "data": "2026-12-07",
+   "fonte": "nasa-earth",
+   "fonte_nome": "NASA Earth",
+   "temas": [
+    "terra"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "na"
   },
   {
    "titulo": "Proposta de orçamento do MMA é de R$ 4,9 bilhões",
@@ -247,6 +339,19 @@
    "area": "br"
   },
   {
+   "titulo": "CDSE Interactive Christmas Workshop: From Satellite Imagery to Art Prints",
+   "link": "https://dataspace.copernicus.eu/news/2026-12-4-cdse-interactive-christmas-workshop-satellite-imagery-art-prints",
+   "data": "2026-12-04",
+   "fonte": "cdse",
+   "fonte_nome": "Copernicus Data Space",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu"
+  },
+  {
    "titulo": "Brigadistas do ICMBio viajam do Rio de Janeiro ao Pará para reforçar combate ao fogo",
    "link": "https://oeco.org.br/salada-verde/brigadistas-do-icmbio-viajam-do-rio-de-janeiro-ao-para-para-reforcar-combate-ao-fogo/",
    "data": "2026-12-04",
@@ -257,6 +362,46 @@
    ],
    "regiao": false,
    "chamada": false
+  },
+  {
+   "titulo": "10 unusual sights captured by NOAA’s GOES-R satellites",
+   "link": "https://www.noaa.gov/news/10-unusual-sights-captured-by-noaas-goes-r-series-satellites-ext",
+   "data": "2026-12-04",
+   "fonte": "noaa",
+   "fonte_nome": "NOAA",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "na"
+  },
+  {
+   "titulo": "Pixels & Parcels – Managing New Mexico’s Water with Landsat",
+   "link": "https://science.nasa.gov/earth/pixels-parcels-managing-new-mexicos-water-with-landsat/",
+   "data": "2026-12-03",
+   "fonte": "nasa-earth",
+   "fonte_nome": "NASA Earth",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "na"
+  },
+  {
+   "titulo": "NOAA advances the future of fire detection",
+   "link": "https://www.noaa.gov/news-release/noaa-advances-future-of-fire-detection",
+   "data": "2026-12-02",
+   "fonte": "noaa",
+   "fonte_nome": "NOAA",
+   "temas": [
+    "geo",
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "na"
   },
   {
    "titulo": "Garimpo ocupa quase o dobro da área de mineração industrial no país",
@@ -270,6 +415,32 @@
    "regiao": false,
    "chamada": false,
    "area": "br"
+  },
+  {
+   "titulo": "Copernicus Sentinel-3A unavailability notice for IP Manoeuvre #167 planned on 03/12/2026 [DOY 337]",
+   "link": "https://dataspace.copernicus.eu/news/2026-12-2-copernicus-sentinel-3a-unavailability-notice-ip-manoeuvre-167-planned-03122026-doy",
+   "data": "2026-12-02",
+   "fonte": "cdse",
+   "fonte_nome": "Copernicus Data Space",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu"
+  },
+  {
+   "titulo": "Copernicus Browser reaches more than one million visitors in 30 days!",
+   "link": "https://dataspace.copernicus.eu/news/2026-11-30-copernicus-browser-reaches-more-one-million-visitors-30-days",
+   "data": "2026-11-30",
+   "fonte": "cdse",
+   "fonte_nome": "Copernicus Data Space",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu"
   },
   {
    "titulo": "Planejamento Estratégico 2026-2029: Pacto se reúne para construir os próximos passos do movimento",
@@ -324,6 +495,19 @@
    "chamada": false
   },
   {
+   "titulo": "Hurricane season wrap-up: El Nino fueled record number of Pacific storms but calmed Atlantic",
+   "link": "https://www.noaa.gov/news-release/hurricane-season-wrap-up-el-nino-fueled-record-number-of-pacific-storms-but-calmed-atlantic",
+   "data": "2026-11-24",
+   "fonte": "noaa",
+   "fonte_nome": "NOAA",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "na"
+  },
+  {
    "titulo": "Florestas que geram valor: painel debate CRA, certificação e serviços ecossistêmicos no III Seminário de Incentivos Econômicos para a Conservação da Natureza",
    "link": "https://observatorioflorestal.org.br/florestas-que-geram-valor-painel-debate-cra-certificacao-e-servicos-ecossistemicos-no-iii-seminario-de-incentivos-economicos-para-a-conservacao-da-natureza/",
    "data": "2026-11-19",
@@ -347,6 +531,19 @@
    "regiao": true,
    "chamada": false,
    "area": "br"
+  },
+  {
+   "titulo": "2025 fire season: official data from 35 countries show how record season unfolded",
+   "link": "https://joint-research-centre.ec.europa.eu/jrc-news-and-updates/2025-fire-season-official-data-35-countries-show-how-record-season-unfolded-2026-11-17_en",
+   "data": "2026-11-16",
+   "fonte": "jrc",
+   "fonte_nome": "EU Joint Research Centre",
+   "temas": [
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu"
   },
   {
    "titulo": "Planalto da Bacia do Alto Paraguai perdeu 6,7 milhões de hectares de vegetação nativa em quatro décadas",
@@ -398,6 +595,19 @@
    "chamada": false
   },
   {
+   "titulo": "Ten citizen-led energy communities win the first EU Prize for Governance Innovations in Energy Communities",
+   "link": "https://research-and-innovation.ec.europa.eu/news/all-research-and-innovation-news/ten-citizen-led-energy-communities-win-first-eu-prize-governance-innovations-energy-communities-2026-11-10_en",
+   "data": "2026-11-09",
+   "fonte": "ec-ri",
+   "fonte_nome": "European Commission · Research and Innovation",
+   "temas": [
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
+   "area": "eu"
+  },
+  {
    "titulo": "Evento na USP apresenta novos dados do MapBiomas sobre urbanização, favelas e risco climático",
    "link": "https://brasil.mapbiomas.org/evento-na-usp-apresenta-novos-dados-do-mapbiomas-sobre-urbanizacao-favelas-e-risco-climatico/",
    "data": "2026-11-04",
@@ -409,6 +619,19 @@
    "regiao": false,
    "chamada": false,
    "area": "br"
+  },
+  {
+   "titulo": "JRC makes climate risk data for Europe’s regions available through a single dashboard",
+   "link": "https://joint-research-centre.ec.europa.eu/jrc-news-and-updates/jrc-makes-climate-risk-data-europes-regions-available-through-single-dashboard-2026-10-30_en",
+   "data": "2026-10-29",
+   "fonte": "jrc",
+   "fonte_nome": "EU Joint Research Centre",
+   "temas": [
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu"
   },
   {
    "titulo": "Cinco estados concentram quase metade dos fragmentos de vegetação nativa do Brasil",
@@ -781,51 +1004,47 @@
    "itens": 3
   },
   {
-   "fonte": "t-esa3",
+   "fonte": "esa",
    "itens": 0
   },
   {
-   "fonte": "t-jrc",
-   "itens": 1
-  },
-  {
-   "fonte": "t-rtd",
-   "itens": 1
-  },
-  {
-   "fonte": "t-cdse",
+   "fonte": "cdse",
    "itens": 8
   },
   {
-   "fonte": "t-nasa3",
-   "itens": 0
+   "fonte": "jrc",
+   "itens": 2
   },
   {
-   "fonte": "t-nrcan",
-   "itens": 0
-  },
-  {
-   "fonte": "t-eccc",
-   "itens": 0
-  },
-  {
-   "fonte": "t-nasaearth",
+   "fonte": "ec-ri",
    "itens": 1
   },
   {
-   "fonte": "t-nasacat",
-   "itens": 1
-  },
-  {
-   "fonte": "t-noaa",
+   "fonte": "eea",
    "itens": 0
   },
   {
-   "fonte": "t-cfs",
+   "fonte": "nasa-earth",
+   "itens": 3
+  },
+  {
+   "fonte": "nasa",
    "itens": 0
   },
   {
-   "fonte": "t-eea",
+   "fonte": "noaa",
+   "itens": 3
+  },
+  {
+   "fonte": "nrcan",
+   "itens": 0
+  },
+  {
+   "fonte": "cfs",
+   "itens": 0
+  },
+  {
+   "fonte": "eccc",
    "itens": 0
   },
   {
@@ -857,18 +1076,5 @@
    "itens": 0
   }
  ],
- "fontes_erro": [
-  {
-   "fonte": "t-landsat",
-   "motivo": "ParseError: syntax error: line 1, column 0"
-  },
-  {
-   "fonte": "t-applied",
-   "motivo": "ParseError: syntax error: line 1, column 0"
-  },
-  {
-   "fonte": "t-epa",
-   "motivo": "ParseError: no element found: line 1, column 0"
-  }
- ]
+ "fontes_erro": []
 }
