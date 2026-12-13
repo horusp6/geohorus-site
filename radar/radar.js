@@ -22,7 +22,7 @@ const T = {
     nota_fora: 'Lista curta de chamadas e cursos, conferida na fonte oficial. Os títulos das notícias e dos vídeos ficam no idioma de cada fonte.',
     aba_mapa: 'Mapa', mapa_tit: 'Mapa de comunidades e editais de restauração',
     mapa_txt: 'Assentamentos, quilombos, territórios tradicionais e terras indígenas do Brasil todo, a vegetação em volta e os editais abertos que podem financiar a restauração em cada lugar. Só dado público, com a fonte.',
-    mapa_abrir: 'Abrir o mapa', mapa_aqui: 'Carregar o mapa aqui', mapa_full: 'Abrir em tela cheia',
+    mapa_abrir: 'Abrir o mapa', mapa_aqui: 'Carregar o mapa aqui', mapa_full: 'Ampliar o mapa ↗',
     mapa_peso: 'O mapa só carrega quando você pede. No celular ele abre em tela cheia, que é melhor para mexer com o dedo.',
     mapa_num: (n, e) => [`${n} comunidades e territórios`, '27 estados', `${e} editais abertos ligados a lugares do mapa`],
     mapa_alt: 'Prévia do mapa: Brasil com biomas e pontos de comunidades',
@@ -66,7 +66,7 @@ const T = {
     nota_fora: 'A short list of calls and courses, checked at the official source. News and video titles stay in each source’s language.',
     aba_mapa: 'Map (Brazil)', mapa_tit: 'Map of rural communities and restoration funding in Brazil',
     mapa_txt: 'Agrarian reform settlements, quilombola communities, traditional territories and Indigenous lands across Brazil, the vegetation around them, and the open calls that could fund restoration in each place. Public data only, every layer with its source. The map itself is in Portuguese.',
-    mapa_abrir: 'Open the map', mapa_aqui: 'Load the map here', mapa_full: 'Open full screen',
+    mapa_abrir: 'Open the map', mapa_aqui: 'Load the map here', mapa_full: 'Open the full map ↗',
     mapa_peso: 'The map loads only when you ask for it. On a phone it opens full screen, which works better with a finger.',
     mapa_num: (n, e) => [`${n} communities and territories`, '27 states', `${e} open calls linked to places on the map`],
     mapa_alt: 'Map preview: Brazil with biomes and community points',
@@ -399,12 +399,10 @@ async function cursos() {
 /* ---------- Mapa: nada pesado até a pessoa abrir a aba ----------
    Brasil: /mapa-editais/?embed=1 (comunidades, base de 3 MB). Europa: /mapa-editais/europa.html?embed=1 (~120 KB).
    No computador a aba põe o mapa numa moldura (iframe). No celular mostra o cartão e o botão abre o mapa em tela cheia. */
-const MAPA_IMG = 'https://cdn.jsdelivr.net/gh/horusp6/geohorus-site@3b2d11f73e5febcc680ed20f35dfc3ed87ceb2fb/img/mapa-editais-previa.webp';
 const N_COMUNIDADES = 14051; // base.json de 28/11/2026 (27 estados)
-const telaGrande = () => matchMedia('(min-width: 900px) and (pointer: fine)').matches;
 const mapaUrl = (embed) => area === 'eu'
   ? `../mapa-editais/europa.html?lang=${lang}${embed ? '&embed=1' : ''}`
-  : `../mapa-editais/${embed ? '?embed=1' : ''}`;
+  : `../mapa-editais/${embed ? '?embed=1&edital=abertos' : ''}`; // dentro do Radar já abre nos lugares com edital aberto (sem o pop-up inicial)
 function carregarMapa() {
   const box = $('mapa-moldura');
   const src = mapaUrl(true);
@@ -422,10 +420,7 @@ async function mapa() {
   const box = $('mapa-moldura');
   if (box.dataset.src && box.dataset.src !== mapaUrl(true)) { box.replaceChildren(); box.hidden = true; delete box.dataset.src; } // trocou região/idioma
   const card = $('p-mapa').querySelector('.mapa-card');
-  card.classList.toggle('compacto', eu || !!box.dataset.src);
-  const img = $('mapa-img');
-  if (!eu && !img.getAttribute('src')) img.src = MAPA_IMG;
-  img.alt = t('mapa_alt');
+  card.classList.add('compacto'); // o próprio mapa aparece logo abaixo; a imagem de prévia não é mais baixada
   card.querySelector('[data-t="mapa_tit"]').textContent = t(eu ? 'mapa_tit_eu' : 'mapa_tit');
   card.querySelector('[data-t="mapa_txt"]').textContent = t(eu ? 'mapa_txt_eu' : 'mapa_txt');
   $('mapa-full').href = mapaUrl(false);
@@ -450,7 +445,7 @@ async function mapa() {
   }
   $('mapa-num').replaceChildren(...num.map((x) => el('span', { class: 'tag' }, x)));
   if (area !== (eu ? 'eu' : 'br')) return; // trocou de região enquanto lia
-  if (telaGrande()) carregarMapa(); else if (!box.dataset.src) $('mapa-aqui').hidden = !matchMedia('(min-width: 761px)').matches;
+  carregarMapa(); // Paulo, 13/12: versão pequena já interativa na aba (celular também), com botão de ampliar
 }
 
 function tudo() {
