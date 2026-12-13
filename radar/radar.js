@@ -10,6 +10,8 @@
 'use strict';
 
 const $ = (id) => document.getElementById(id);
+/* página que já nasce num idioma (ex.: /radar/en.html tem <html data-idioma="en">) */
+const FIXO = document.documentElement.dataset.idioma;
 const hoje = new Date().toISOString().slice(0, 10);
 
 /* ---------- textos da página ---------- */
@@ -119,7 +121,7 @@ function areaPadrao(lang) {
   return 'eu';
 }
 const q = new URLSearchParams(location.search);
-let lang = [q.get('lang'), guardado('radar_lang')].find((v) => v === 'pt' || v === 'en')
+let lang = [q.get('lang'), FIXO, guardado('radar_lang')].find((v) => v === 'pt' || v === 'en')
   || ((navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en');
 let area = [q.get('r'), guardado('radar_area')].find((v) => AREAS.includes(v)) || areaPadrao(lang);
 const t = (k) => T[lang][k];
