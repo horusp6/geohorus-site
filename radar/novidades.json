@@ -568,20 +568,6 @@
    "video_id": "To8nfyNM-bY"
   },
   {
-   "titulo": "Live Video from the International Space Station (Official NASA Stream)",
-   "link": "https://www.youtube.com/watch?v=zY-ep8L9KGQ",
-   "data": "2026-12-07",
-   "fonte": "yt-nasa",
-   "fonte_nome": "NASA",
-   "temas": [
-    "geo"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "na",
-   "video_id": "zY-ep8L9KGQ"
-  },
-  {
    "titulo": "Uso de imagens na composição das estatísticas",
    "link": "https://www.youtube.com/watch?v=YsKeXxkOsgE",
    "data": "2026-12-04",
@@ -610,34 +596,6 @@
    "video_id": "lo2v7lOj9gE"
   },
   {
-   "titulo": "Unveiling Gaia’s biggest data release yet (Official ESA broadcast)",
-   "link": "https://www.youtube.com/watch?v=OMGK9WWa2oM",
-   "data": "2026-12-02",
-   "fonte": "yt-esa",
-   "fonte_nome": "European Space Agency",
-   "temas": [
-    "geo"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "eu",
-   "video_id": "OMGK9WWa2oM"
-  },
-  {
-   "titulo": "Space science enters the dancefloor with @HalinaRice 🪩🎧",
-   "link": "https://www.youtube.com/watch?v=8Tc0glQtikE",
-   "data": "2026-12-02",
-   "fonte": "yt-esa",
-   "fonte_nome": "European Space Agency",
-   "temas": [
-    "geo"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "eu",
-   "video_id": "8Tc0glQtikE"
-  },
-  {
    "titulo": "La huella del fuego en Paraguay: 41 años de historia",
    "link": "https://www.youtube.com/watch?v=CG8WGSdu5KA",
    "data": "2026-12-02",
@@ -650,20 +608,6 @@
    "chamada": false,
    "area": "br",
    "video_id": "CG8WGSdu5KA"
-  },
-  {
-   "titulo": "Gaia’s new map of our galaxy and its neighbours",
-   "link": "https://www.youtube.com/watch?v=ke460IeOaFg",
-   "data": "2026-12-02",
-   "fonte": "yt-esa",
-   "fonte_nome": "European Space Agency",
-   "temas": [
-    "geo"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "eu",
-   "video_id": "ke460IeOaFg"
   },
   {
    "titulo": "8ª edição Prêmio MapBiomas | Categoria povos e comunidades tradicionais",

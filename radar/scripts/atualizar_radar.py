@@ -182,6 +182,9 @@ def processar(fontes, cfg, tipo, agora, ocultar, relatorio):
             temas_tudo = achar_temas(titulo + " " + b["apoio"], cfg["temas"])
             if f.get("filtrar", True) and not temas_tudo:
                 continue
+            # fonte muito ampla (ex.: canal geral da NASA ou da ESA): só entra se o TÍTULO for do tema
+            if f.get("filtrar") == "titulo" and not temas_tit:
+                continue
             temas = temas_tit or temas_tudo[:2]
             apoio_norm = normalizar(b["apoio"])
             item = {

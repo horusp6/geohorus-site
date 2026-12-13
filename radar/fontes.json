@@ -50,52 +50,115 @@
       "filtrar": true
     },
     {
-      "id": "esa-eo",
-      "nome": "ESA · Observing the Earth",
-      "url": "https://www.esa.int/rssfeed/Applications/Observing_the_Earth",
-      "filtrar": false,
+      "id": "t-esa1",
+      "nome": "ESA",
+      "url": "https://www.esa.int/rssfeed/Our_Activities/Observing_the_Earth",
+      "filtrar": "titulo",
       "area": "eu"
     },
     {
-      "id": "eea",
-      "nome": "European Environment Agency",
-      "url": "https://www.eea.europa.eu/en/newsroom/rss-feeds/eeas-press-releases-rss",
-      "filtrar": true,
+      "id": "t-esa2",
+      "nome": "ESA",
+      "url": "https://www.esa.int/rssfeed/Applications",
+      "filtrar": "titulo",
       "area": "eu"
     },
     {
-      "id": "eea-artigos",
-      "nome": "European Environment Agency",
-      "url": "https://www.eea.europa.eu/en/newsroom/rss-feeds/featured-articles-rss",
-      "filtrar": true,
+      "id": "t-esa3",
+      "nome": "ESA",
+      "url": "https://www.esa.int/rssfeed/TopNews",
+      "filtrar": "titulo",
       "area": "eu"
     },
     {
-      "id": "nasa-earthdata",
-      "nome": "NASA Earthdata",
-      "url": "https://www.earthdata.nasa.gov/rss.xml",
-      "filtrar": true,
+      "id": "t-cop",
+      "nome": "Copernicus",
+      "url": "https://www.copernicus.eu/en/rss.xml",
+      "filtrar": "titulo",
+      "area": "eu"
+    },
+    {
+      "id": "t-jrc",
+      "nome": "JRC",
+      "url": "https://joint-research-centre.ec.europa.eu/node/2/rss_en",
+      "filtrar": "titulo",
+      "area": "eu"
+    },
+    {
+      "id": "t-rtd",
+      "nome": "EC R&I",
+      "url": "https://research-and-innovation.ec.europa.eu/node/2/rss_en",
+      "filtrar": "titulo",
+      "area": "eu"
+    },
+    {
+      "id": "t-env",
+      "nome": "EC Environment",
+      "url": "https://environment.ec.europa.eu/node/2/rss_en",
+      "filtrar": "titulo",
+      "area": "eu"
+    },
+    {
+      "id": "t-cdse",
+      "nome": "Copernicus Data Space",
+      "url": "https://dataspace.copernicus.eu/rss.xml",
+      "filtrar": "titulo",
+      "area": "eu"
+    },
+    {
+      "id": "t-nasa1",
+      "nome": "NASA Science Earth",
+      "url": "https://science.nasa.gov/earth/feed/",
+      "filtrar": "titulo",
       "area": "na"
     },
     {
-      "id": "nasa-eo",
-      "nome": "NASA Earth Observatory",
-      "url": "https://earthobservatory.nasa.gov/feeds/earth-observatory.rss",
-      "filtrar": true,
+      "id": "t-nasa2",
+      "nome": "NASA Science",
+      "url": "https://science.nasa.gov/feed/",
+      "filtrar": "titulo",
       "area": "na"
     },
     {
-      "id": "usgs-landsat",
-      "nome": "USGS Landsat",
-      "url": "https://www.usgs.gov/science-support/landsat-missions/news/feed",
-      "filtrar": false,
+      "id": "t-nasa3",
+      "nome": "NASA",
+      "url": "https://www.nasa.gov/feed/",
+      "filtrar": "titulo",
       "area": "na"
     },
     {
-      "id": "gfw",
-      "nome": "Global Forest Watch (WRI)",
-      "url": "https://www.globalforestwatch.org/blog/feed/",
-      "filtrar": false,
+      "id": "t-usgs",
+      "nome": "USGS",
+      "url": "https://www.usgs.gov/news/feed",
+      "filtrar": "titulo",
+      "area": "na"
+    },
+    {
+      "id": "t-nrcan",
+      "nome": "NRCan",
+      "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=naturalresourcescanada&type=newsreleases&sort=publishedDate&orderBy=desc&pick=50&format=atom&atomtitle=Natural%20Resources%20Canada",
+      "filtrar": "titulo",
+      "area": "na"
+    },
+    {
+      "id": "t-eccc",
+      "nome": "ECCC",
+      "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentenvironment&type=newsreleases&sort=publishedDate&orderBy=desc&pick=50&format=atom&atomtitle=Environment%20Canada",
+      "filtrar": "titulo",
+      "area": "na"
+    },
+    {
+      "id": "t-unep",
+      "nome": "UNEP",
+      "url": "https://www.unep.org/rss.xml",
+      "filtrar": "titulo",
+      "area": "int"
+    },
+    {
+      "id": "t-fao",
+      "nome": "FAO",
+      "url": "https://www.fao.org/newsroom/rss/en/",
+      "filtrar": "titulo",
       "area": "int"
     }
   ],
@@ -134,14 +197,14 @@
       "id": "yt-esa",
       "nome": "European Space Agency",
       "canal": "UCIBaDdAbGlFDeS33shmlD0A",
-      "filtrar": true,
+      "filtrar": "titulo",
       "area": "eu"
     },
     {
       "id": "yt-nasa",
       "nome": "NASA",
       "canal": "UCLA_DiR1FfKNvjuUpBHmylQ",
-      "filtrar": true,
+      "filtrar": "titulo",
       "area": "na"
     }
   ],
@@ -252,8 +315,6 @@
         "alertas de desmatamento",
         "remote sensing",
         "earth observation",
-        "satellite",
-        "satellites",
         "satellite data",
         "satellite imagery",
         "copernicus",
@@ -262,14 +323,14 @@
         "gis",
         "geospatial",
         "mapping",
-        "map",
-        "maps",
         "hyperspectral",
-        "radar",
-        "sar",
         "nisar",
         "gedi",
-        "harmonized landsat"
+        "harmonized landsat",
+        "satellite data",
+        "satellite imagery",
+        "satellite images",
+        "satellite map"
       ],
       "rotulo_en": "Satellites and maps"
     },
@@ -289,12 +350,13 @@
         "calls for proposals",
         "funding opportunity",
         "funding opportunities",
-        "grant",
-        "grants",
         "prize",
         "apply now",
         "applications open",
-        "request for proposals"
+        "request for proposals",
+        "grant program",
+        "grant programme",
+        "research grants"
       ],
       "rotulo_en": "Funding and calls"
     },
@@ -313,10 +375,11 @@
         "tree cover loss",
         "wildfire",
         "wildfires",
-        "fire",
-        "fires",
         "burned area",
-        "burn scar"
+        "burn scar",
+        "forest fire",
+        "forest fires",
+        "fire season"
       ],
       "rotulo_en": "Deforestation and fire"
     }
