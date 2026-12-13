@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-13T01:15Z",
+ "atualizado": "2026-12-13T12:46Z",
  "_aviso": "Gerado pelo robô radar/scripts/atualizar_radar.py. Não editar à mão: para tirar um item, use 'ocultar' em fontes.json.",
  "temas": {
   "restauracao": "Restauração",
@@ -8,6 +8,14 @@
   "geo": "Satélite e mapas",
   "editais": "Editais e chamadas",
   "desmatamento": "Desmatamento e fogo"
+ },
+ "temas_en": {
+  "restauracao": "Restoration",
+  "car": "Land and forest policy",
+  "terra": "Land and permits",
+  "geo": "Satellites and maps",
+  "editais": "Funding and calls",
+  "desmatamento": "Deforestation and fire"
  },
  "noticias": [
   {
@@ -20,7 +28,8 @@
     "desmatamento"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Sociedade civil e ONGs pedem regulamentação da profissão de brigadista florestal",
@@ -32,7 +41,8 @@
     "desmatamento"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Ibama rejeita último recurso e encerra licenciamento de termelétrica a gás no DF",
@@ -44,7 +54,8 @@
     "terra"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Grilagem de terras avança junto com a devastação do Cerrado no Matopiba",
@@ -56,7 +67,8 @@
     "desmatamento"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Com 8,3 mi de hectares em restauração, Brasil avança na estruturação de um novo setor da economia",
@@ -68,7 +80,8 @@
     "restauracao"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Brasil chega a 8,3 milhões de hectares em restauração; próximo passo é estruturar o setor econômico da restauração",
@@ -80,7 +93,8 @@
     "restauracao"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Chamada aberta para serviço para criação de conteúdo e design para mídias sociais e comunicação digital",
@@ -92,7 +106,8 @@
     "car"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Os alertas da ciência climática em 2026",
@@ -116,7 +131,8 @@
     "restauracao"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Bioeconomia na Amazônia Legal tem PIB estimado em US$ 4,8 bilhões e gera 468 mil empregos",
@@ -128,7 +144,8 @@
     "desmatamento"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Amazônia registra superfície de água abaixo da média de janeiro a outubro de 2026",
@@ -138,7 +155,8 @@
    "fonte_nome": "MapBiomas",
    "temas": [],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Monitorar a restauração fortalece organizações na Amazônia",
@@ -150,7 +168,8 @@
     "restauracao"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Proposta de orçamento do MMA é de R$ 4,9 bilhões",
@@ -224,7 +243,8 @@
     "geo"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Brigadistas do ICMBio viajam do Rio de Janeiro ao Pará para reforçar combate ao fogo",
@@ -248,7 +268,8 @@
     "geo"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Planejamento Estratégico 2026-2029: Pacto se reúne para construir os próximos passos do movimento",
@@ -260,7 +281,8 @@
     "restauracao"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Pacto realiza capacitação de Regeneração Natural Assistida na região Nordeste",
@@ -272,7 +294,8 @@
     "restauracao"
    ],
    "regiao": true,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Minutos da Ciência fala sobre os perigos da poluição de incêndios florestais",
@@ -284,7 +307,8 @@
     "desmatamento"
    ],
    "regiao": true,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "O que ficou da COP31 e o que segue para a COP32",
@@ -310,7 +334,8 @@
     "car"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "De cada 10 hectares de vegetação nativa substituídos por usinas solares e eólicas no Brasil, oito estão na Caatinga",
@@ -320,7 +345,8 @@
    "fonte_nome": "MapBiomas",
    "temas": [],
    "regiao": true,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Planalto da Bacia do Alto Paraguai perdeu 6,7 milhões de hectares de vegetação nativa em quatro décadas",
@@ -333,7 +359,8 @@
     "desmatamento"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Edital Nº 06/2026 – PNAGEI Centelha 3 Alagoas – Fapeal/Secti-AL/Sebrae-AL",
@@ -355,7 +382,8 @@
    "fonte_nome": "MapBiomas",
    "temas": [],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Mobility Confap Italy 2026",
@@ -379,7 +407,8 @@
     "geo"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Cinco estados concentram quase metade dos fragmentos de vegetação nativa do Brasil",
@@ -402,7 +431,8 @@
     "desmatamento"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Observatório do Código Florestal debate conservação do Cerrado em evento do MPMG",
@@ -414,7 +444,8 @@
     "car"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Como se posicionam os partidos dos candidatos à Presidência em relação ao Código Florestal",
@@ -426,7 +457,8 @@
     "car"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Observatório do Código Florestal participa de evento do GEDA/UFMG e fala sobre desafios da implementação da lei",
@@ -438,7 +470,8 @@
     "car"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Agropecuária cresce 561% no entorno de áreas protegidas da Amazônia nos últimos 41 anos",
@@ -463,6 +496,7 @@
    ],
    "regiao": false,
    "chamada": false,
+   "area": "br",
    "video_id": "w0RmoOsBeRU"
   },
   {
@@ -476,6 +510,7 @@
    ],
    "regiao": false,
    "chamada": false,
+   "area": "br",
    "video_id": "3FARpbxxIJc"
   },
   {
@@ -489,6 +524,7 @@
    ],
    "regiao": false,
    "chamada": false,
+   "area": "br",
    "video_id": "DLutEB-jGIw"
   },
   {
@@ -500,6 +536,7 @@
    "temas": [],
    "regiao": false,
    "chamada": false,
+   "area": "br",
    "video_id": "jMpKVT_ag58"
   },
   {
@@ -513,6 +550,7 @@
    ],
    "regiao": false,
    "chamada": false,
+   "area": "br",
    "video_id": "1hBCh99-g-M"
   },
   {
@@ -526,7 +564,22 @@
    ],
    "regiao": false,
    "chamada": true,
+   "area": "br",
    "video_id": "To8nfyNM-bY"
+  },
+  {
+   "titulo": "Live Video from the International Space Station (Official NASA Stream)",
+   "link": "https://www.youtube.com/watch?v=zY-ep8L9KGQ",
+   "data": "2026-12-07",
+   "fonte": "yt-nasa",
+   "fonte_nome": "NASA",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "na",
+   "video_id": "zY-ep8L9KGQ"
   },
   {
    "titulo": "Uso de imagens na composição das estatísticas",
@@ -553,7 +606,36 @@
    ],
    "regiao": false,
    "chamada": false,
+   "area": "br",
    "video_id": "lo2v7lOj9gE"
+  },
+  {
+   "titulo": "Unveiling Gaia’s biggest data release yet (Official ESA broadcast)",
+   "link": "https://www.youtube.com/watch?v=OMGK9WWa2oM",
+   "data": "2026-12-02",
+   "fonte": "yt-esa",
+   "fonte_nome": "European Space Agency",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu",
+   "video_id": "OMGK9WWa2oM"
+  },
+  {
+   "titulo": "Space science enters the dancefloor with @HalinaRice 🪩🎧",
+   "link": "https://www.youtube.com/watch?v=8Tc0glQtikE",
+   "data": "2026-12-02",
+   "fonte": "yt-esa",
+   "fonte_nome": "European Space Agency",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu",
+   "video_id": "8Tc0glQtikE"
   },
   {
    "titulo": "La huella del fuego en Paraguay: 41 años de historia",
@@ -566,7 +648,22 @@
    ],
    "regiao": false,
    "chamada": false,
+   "area": "br",
    "video_id": "CG8WGSdu5KA"
+  },
+  {
+   "titulo": "Gaia’s new map of our galaxy and its neighbours",
+   "link": "https://www.youtube.com/watch?v=ke460IeOaFg",
+   "data": "2026-12-02",
+   "fonte": "yt-esa",
+   "fonte_nome": "European Space Agency",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu",
+   "video_id": "ke460IeOaFg"
   },
   {
    "titulo": "8ª edição Prêmio MapBiomas | Categoria povos e comunidades tradicionais",
@@ -580,6 +677,7 @@
    ],
    "regiao": false,
    "chamada": true,
+   "area": "br",
    "video_id": "VjW_D60adOY"
   },
   {
@@ -595,6 +693,7 @@
    ],
    "regiao": false,
    "chamada": true,
+   "area": "br",
    "video_id": "Gf8DWJJW_R8"
   },
   {
@@ -608,6 +707,7 @@
    ],
    "regiao": false,
    "chamada": false,
+   "area": "br",
    "video_id": "PScd3TyxVdo"
   },
   {
@@ -621,6 +721,7 @@
    ],
    "regiao": false,
    "chamada": false,
+   "area": "br",
    "video_id": "JP_h0mkbIFQ"
   },
   {
@@ -754,7 +855,44 @@
   {
    "fonte": "yt-wri",
    "itens": 2
+  },
+  {
+   "fonte": "yt-esa",
+   "itens": 3
+  },
+  {
+   "fonte": "yt-nasa",
+   "itens": 1
   }
  ],
- "fontes_erro": []
+ "fontes_erro": [
+  {
+   "fonte": "esa-eo",
+   "motivo": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+   "fonte": "eea",
+   "motivo": "ParseError: syntax error: line 1, column 0"
+  },
+  {
+   "fonte": "eea-artigos",
+   "motivo": "ParseError: syntax error: line 1, column 0"
+  },
+  {
+   "fonte": "nasa-earthdata",
+   "motivo": "HTTPError: HTTP Error 403: Forbidden"
+  },
+  {
+   "fonte": "nasa-eo",
+   "motivo": "ParseError: not well-formed (invalid token): line 8, column 45"
+  },
+  {
+   "fonte": "usgs-landsat",
+   "motivo": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+   "fonte": "gfw",
+   "motivo": "ValueError: feed com DTD/entidades, ignorado por segurança"
+  }
+ ]
 }
