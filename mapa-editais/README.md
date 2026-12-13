@@ -14,3 +14,9 @@ Página pública da GEO HORUS (rota planejada: geohorus.com/mapa-editais/). O Wo
 Dados públicos (Brasil, 27 estados): Incra (SIPRA 03/2026 e Acervo Fundiário, cópia de 08/2026 no Internet Archive), Fundação Cultural Palmares (04/2025), IBGE Censo 2022 (territórios quilombolas), MMA/CNUC 08/2025, FUNAI 06/2025 via IPEA, MapBiomas Coleção 11 (2025), IBGE (malha, biomas, vegetação 1:250.000 e BC250 nos estados com camada detalhada), MMA (áreas prioritárias), SUDENE (semiárido) e FBDS (municípios do Recaatingar). Sempre leia o edital oficial antes de montar uma proposta.
 
 Responsável técnico: Paulo Santos Neto, geógrafo · GEO HORUS · geohorus.com
+
+## 13/12/2026
+- Editais com `"mapa": false` (prêmios e chamadas sem recorte de território, como InovaCAR, Prêmio MapBiomas e COOPERAMAIS) aparecem só na aba Editais do Radar, não no mapa.
+- `?embed=1`: modo moldura, usado pela aba **Mapa** do Radar (esconde a barra da marca e mostra o botão "Tela cheia").
+- Botão **Compartilhar** copia o link do recorte que está na tela (estado, grupos, edital, busca). Na aba Camadas, texto de **como citar**.
+- Prévia para WhatsApp/LinkedIn: `img/mapa-editais-og.jpg` (jsDelivr, fixada no commit). A camada "Municípios do Recaatingar" some quando o edital sai da lista.

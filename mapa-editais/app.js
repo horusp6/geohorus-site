@@ -12,6 +12,9 @@ const SYN={I:'terra indigena ti indio indios indigenas aldeia aldeias tribo trib
   Q:'quilombo quilombos quilombola quilombolas comunidade remanescente',
   A:'assentamento assentamentos reforma agraria pa incra comunidade',
   T:'territorio tradicional tradicionais reserva extrativista resex rds pescadores ribeirinhos comunidade'};
+/* ?embed=1: mapa dentro do Radar (moldura). Esconde a barra da marca e mostra o botão de tela cheia. */
+const EMBED=(()=>{try{return new URLSearchParams(location.search).get('embed')==='1'}catch(e){return false}})();
+if(EMBED){document.documentElement.classList.add('embed');const f=document.getElementById('btn-full');if(f)f.hidden=false;}
 const hint=document.getElementById('zhint');
 function say(t){hint.textContent=t;hint.hidden=!t;}
 
@@ -22,7 +25,8 @@ Promise.all([fetch('base.json').then(r=>{if(!r.ok)throw r.status;return r.json()
 function start(B,E){
 /* ---------- editais ---------- */
 const hoje=new Date().toISOString().slice(0,10);
-const ED=E.editais.filter(e=>!(e.status==='aberto'&&e.prazo&&e.prazo<hoje)); // prazo vencido some sozinho
+const NOMAP=e=>e.mapa===false; // prêmio ou chamada sem recorte de território: só na aba Editais do Radar
+const ED=E.editais.filter(e=>!NOMAP(e)&&!(e.status==='aberto'&&e.prazo&&e.prazo<hoje)); // prazo vencido some sozinho
 const EDB=Object.fromEntries(ED.map(e=>[e.id,e]));
 const STL={aberto:'Aberto',continuo:'Fluxo contínuo',acompanhar:'Acompanhar'};
 const isOpen=e=>e.status==='aberto'||e.status==='continuo';
@@ -265,11 +269,13 @@ const LYRDEF=[
  {k:'uc',nm:'Unidades de conservação',ds:'MMA/CNUC, agosto de 2025. Aparecem ao aproximar o mapa ou escolher um estado.',ky:()=>`<span><i class="bx" style="background:var(--uc-pi)"></i>Proteção integral</span><span><i class="bx" style="background:var(--uc-us)"></i>Uso sustentável</span>`},
  {k:'ti',nm:'Terras indígenas (limites)',ds:'FUNAI, 25/06/2025 (redistribuída pelo IPEA).',ky:()=>`<span><i class="bx" style="background:var(--ti-fill)"></i>Terra indígena</span>`},
  {k:'semi',nm:'Limite do semiárido',ds:'Delimitação SUDENE (2017).',ky:()=>`<span><i class="ln" style="border-top:2px dashed var(--semi)"></i>Semiárido</span>`}];
+if(!EDB.rec){const i=LYRDEF.findIndex(d=>d.k==='rec'); if(i>=0) LYRDEF.splice(i,1); st.lyr.rec=false;}
 const lyrBox=document.getElementById('lyrs');
 LYRDEF.forEach(d=>{const lab=document.createElement('label');lab.className='lyr';
   lab.innerHTML=`<input type="checkbox" id="ly-${d.k}"><span class="nm">${d.nm}</span><span class="ds">${d.ds}</span><span class="ky">${d.ky()}</span>`;
   lab.querySelector('input').onchange=e=>{st.lyr[d.k]=e.target.checked;save();syncStatic();order();};lyrBox.appendChild(lab);});
 document.getElementById('fontes').textContent=B.fontes;
+document.getElementById('citar').textContent='GEO HORUS. Mapa de comunidades e editais de restauração. Responsável técnico: Paulo Santos Neto, geógrafo. Editais conferidos em '+dbr(atual)+'. Disponível em: https://geohorus.com/mapa-editais/. Acesso em: '+new Date().toLocaleDateString('pt-BR')+'.';
 const indSel=document.getElementById('ind');
 Object.entries(IND).forEach(([k,v])=>{const o=document.createElement('option');o.value=k;o.textContent=v.label;indSel.appendChild(o);});
 indSel.onchange=()=>{st.ind=indSel.value;save();syncStatic();drawRamp();legend();};
@@ -329,7 +335,7 @@ function fromURL(){
   const ed=P.get('edital'), uf=(P.get('uf')||'').toUpperCase(), tp=(P.get('tipos')||'').toUpperCase().split(',').filter(k=>['A','Q','T','I'].includes(k)), q=P.get('q'), lst=P.get('editais');
   if(!(ed||uf||tp.length||q||lst)) return;
   if(ed&&EDB[ed]){st.ed=ed;st.types=new Set(['A','Q','T','I']);}
-  if(ed==='abertos') st.ed='*';
+  if(ed==='abertos'){st.ed='*';st.types=new Set(['A','Q','T','I']);}
   if(tp.length) st.types=new Set(tp); else if(q) st.types=new Set(['A','Q','T','I']);
   if(uf&&UFI[uf]) st.uf=uf; else if(ed||q) st.uf='ALL';
   if(q){st.q=q.slice(0,80);document.getElementById('q').value=st.q;}
@@ -338,6 +344,20 @@ function fromURL(){
   render(st.q?'q':true);
   if(lst) openEd();
 }
+/* compartilhar o recorte que está na tela (mesmos parâmetros do link direto) */
+function shareURL(base){const u=new URL(base||'https://geohorus.com/mapa-editais/');
+  if(st.ed) u.searchParams.set('edital',st.ed==='*'?'abertos':st.ed);
+  if(st.uf!=='ALL') u.searchParams.set('uf',st.uf);
+  if(st.types.size&&st.types.size<4) u.searchParams.set('tipos',[...st.types].join(','));
+  if(st.q&&st.q.trim()) u.searchParams.set('q',st.q.trim());
+  return u.toString();}
+document.getElementById('btn-full').onclick=e=>{e.preventDefault(); const u=shareURL(new URL(location.pathname,location.href).toString()); try{window.top.location.href=u;}catch(x){window.open(u,'_blank');}};
+document.getElementById('btn-share').onclick=async()=>{const url=shareURL();
+  const txt='Mapa de comunidades e editais de restauração (GEO HORUS)';
+  try{ if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:txt,url});return;} }catch(e){if(e&&e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(url);say('Link copiado: '+url.replace('https://',''));}
+  catch(e){window.prompt('Copie o link:',url);}
+  setTimeout(()=>say(''),4000);};
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',rebuildAll);}catch(e){}
 new MutationObserver(rebuildAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 
@@ -389,7 +409,7 @@ function initWelcome(){
 var openEd=()=>{};
 function initEdModal(){
   const M=document.getElementById('edmodal'), lst=document.getElementById('edm-list');
-  const old=E.editais.filter(e=>!ED.includes(e));
+  const old=E.editais.filter(e=>!NOMAP(e)&&!ED.includes(e));
   const c=s=>ED.filter(e=>e.status===s).length;
   document.getElementById('ned').textContent=ED.length;
   document.getElementById('edm-sum').innerHTML=`<span><b>${ED.length}</b> cadastrados</span><span><b>${c('aberto')}</b> abertos com prazo</span><span><b>${c('continuo')}</b> em fluxo contínuo</span><span><b>${c('acompanhar')}</b> para acompanhar</span><span>Conferidos em <b>${dbr(atual)}</b></span>`;
