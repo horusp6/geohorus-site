@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-11-28",
+ "atualizado": "2026-12-13",
  "_como_atualizar": "Edite só este arquivo. status: aberto | continuo | acompanhar. 'onde' define em que comunidades o edital aparece: ufs (lista), biomas (lista), municipios_csv (arquivo uf;municipio); vazio {} = Brasil todo; so_lista=true = aparece só na aba Editais. Tudo junto precisa bater. Confira na fonte oficial e troque 'conferido'.",
  "editais": [
   {
@@ -18,7 +18,7 @@
    },
    "link": "https://floresta-viva.fbds.org.br/apoio-a-recuperacao-socioprodutiva-de-terras-degradadas-do-bioma-caatinga",
    "fonte": "FBDS",
-   "conferido": "2026-11-28"
+   "conferido": "2026-12-13"
   },
   {
    "id": "iki",
@@ -34,17 +34,17 @@
    "onde": {},
    "link": "https://iki-small-grants.de/funding/",
    "fonte": "IKI Small Grants",
-   "conferido": "2026-11-28"
+   "conferido": "2026-12-13"
   },
   {
    "id": "cga",
    "nome": "Projetos de Pequeno Porte · Consulado-Geral da Alemanha no Recife",
    "curto": "Consulado alemão (Recife)",
    "financiador": "Governo da Alemanha",
-   "status": "continuo",
+   "status": "acompanhar",
    "prazo": null,
-   "prazo_txt": "fluxo contínuo, conforme verba do ano; projeto termina no mesmo ano",
-   "valor": "até € 15 mil por projeto",
+   "prazo_txt": "chamada anual; a última conferida (2024) fechou em 17/05/2024 e a próxima ainda não saiu",
+   "valor": "até € 12.500 por projeto (edição 2024); o projeto termina no mesmo ano",
    "quem": "ONGs e instituições sem fins lucrativos do Nordeste",
    "onde_txt": "Os nove estados do Nordeste",
    "onde": {
@@ -62,7 +62,7 @@
    },
    "link": "https://brasil.diplo.de/blob/2592168/b0e1e93f71b7770876d54e96c52ff014/edital-kleinsprojekte-gk-recife-data.pdf",
    "fonte": "Consulado-Geral da Alemanha no Recife",
-   "conferido": "2026-11-28"
+   "conferido": "2026-12-13"
   },
   {
    "id": "fvse",
@@ -124,7 +124,7 @@
    },
    "link": "https://ispn.org.br/en/tema/fundo-ecos/",
    "fonte": "ISPN",
-   "conferido": "2026-11-28"
+   "conferido": "2026-12-13"
   },
   {
    "id": "casama",
@@ -211,7 +211,74 @@
    },
    "link": "https://www.florestamaisamazonia.org.br/editais/edital-de-psa-para-conservacao-da-vegetacao-nativa-em-territorios-coletivos/",
    "fonte": "Floresta+ Amazônia",
-   "conferido": "2026-11-28"
+   "conferido": "2026-12-13"
+  },
+  {
+   "id": "fnrb",
+   "nome": "Saberes e Sementes on farm · Fundo Nacional para a Repartição de Benefícios (FNRB/MMA)",
+   "curto": "Saberes e Sementes (FNRB)",
+   "financiador": "MMA, Fundo Nacional para a Repartição de Benefícios",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "minuta discutida no comitê gestor do fundo; edital ainda não lançado",
+   "valor": "ainda não divulgado",
+   "quem": "Apoio a coleções de sementes mantidas por povos indígenas, comunidades quilombolas, povos tradicionais e agricultores familiares (conferir no edital quando sair)",
+   "onde_txt": "Brasil todo",
+   "onde": {},
+   "link": "https://www.gov.br/mma/pt-br/assuntos/bioeconomia/patrimonio-genetico/reparticao-de-beneficios/fundo-nacional-para-a-reparticao-de-beneficios/comite-gestor-fnrb/22_RO_CGFNRB_Item5.MinutaEditalApoioonfarmSabereseSementes.pdf",
+   "fonte": "MMA (minuta do comitê gestor do FNRB)",
+   "conferido": "2026-12-05"
+  },
+  {
+   "id": "sosclima27",
+   "nome": "SOS Clima · Chamada CNPq/MCTI/FNDCT CT-Hidro nº 27/2026 (vulnerabilidades em eventos climáticos extremos)",
+   "curto": "SOS Clima (CNPq)",
+   "mapa": false,
+   "financiador": "CNPq, MCTI e FNDCT (CT-Hidro)",
+   "status": "aberto",
+   "prazo": "2027-02-01",
+   "prazo_txt": "até 01/02/2027, 18h30 (Brasília)",
+   "valor": "R$ 2 a 5 milhões por projeto (R$ 150,9 milhões no total); pelo menos 30% para instituições do Norte, Nordeste e Centro-Oeste",
+   "quem": "Pesquisador doutor ligado a uma ICT, com outra instituição de pesquisa parceira e pelo menos um município (ou consórcio) com termo de anuência",
+   "onde_txt": "Brasil todo",
+   "onde": {},
+   "link": "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-27-2026/Chamada_27_2026___Vulnerabilidades.pdf",
+   "fonte": "CNPq",
+   "conferido": "2026-12-13"
+  },
+  {
+   "id": "mapbiomas9",
+   "nome": "9º Prêmio MapBiomas",
+   "curto": "Prêmio MapBiomas",
+   "mapa": false,
+   "financiador": "MapBiomas",
+   "status": "aberto",
+   "prazo": "2027-01-31",
+   "prazo_txt": "inscrição até 31/01/2027",
+   "valor": "11 prêmios em 9 categorias, R$ 110 mil no total",
+   "quem": "Pessoa física ou jurídica que usa dados do MapBiomas em pesquisa, gestão, fiscalização ou projeto",
+   "onde_txt": "Brasil todo",
+   "onde": {},
+   "link": "https://brasil.mapbiomas.org/premio-mapbiomas/",
+   "fonte": "MapBiomas",
+   "conferido": "2026-12-13"
+  },
+  {
+   "id": "coopmais",
+   "nome": "Finep COOPERAMAIS Empresas · máquinas e beneficiamento com cooperativas da agricultura familiar",
+   "curto": "Finep COOPERAMAIS",
+   "mapa": false,
+   "financiador": "Finep (subvenção econômica)",
+   "status": "aberto",
+   "prazo": "2027-04-30",
+   "prazo_txt": "até 30/04/2027, 17h (Brasília)",
+   "valor": "R$ 120 milhões de subvenção no total",
+   "quem": "Empresa junto com cooperativa da agricultura familiar (CAF, 70% ou mais de agricultores familiares); foco em máquinas, beneficiamento e pesca artesanal",
+   "onde_txt": "Brasil todo",
+   "onde": {},
+   "link": "https://www.finep.gov.br/e/chamada-publica/222684/1060720",
+   "fonte": "Finep",
+   "conferido": "2026-12-13"
   }
  ],
  "listas": {

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Europa: áreas protegidas e chamadas de restauração · GEO HORUS</title>
+<meta name="description" content="Mapa simples da União Europeia: quanto de cada país é área protegida (Natura 2000 e áreas nacionais) e as chamadas de financiamento de restauração abertas, conferidas na fonte oficial.">
+<link rel="canonical" href="https://geohorus.com/mapa-editais/europa.html">
+<meta property="og:title" content="Europa: áreas protegidas e chamadas de restauração · GEO HORUS">
+<meta property="og:description" content="Quanto de cada país da UE é área protegida e quais chamadas de restauração estão abertas, com a fonte oficial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Leaflet 1.9.4 (BSD-2), só o essencial */
+.leaflet-pane,.leaflet-tile,.leaflet-tile-container,.leaflet-pane>svg,.leaflet-pane>canvas,.leaflet-layer{position:absolute;left:0;top:0}
+.leaflet-container{overflow:hidden;-webkit-tap-highlight-color:transparent}
+.leaflet-container .leaflet-overlay-pane svg{max-width:none!important;max-height:none!important}
+.leaflet-container.leaflet-touch-zoom{touch-action:pan-x pan-y}.leaflet-container.leaflet-touch-drag{touch-action:pinch-zoom}
+.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom{touch-action:none}
+.leaflet-pane{z-index:400}.leaflet-overlay-pane{z-index:400}.leaflet-tooltip-pane{z-index:650}
+.leaflet-control{position:relative;z-index:800;pointer-events:auto;float:left;clear:both}
+.leaflet-top,.leaflet-bottom{position:absolute;z-index:1000;pointer-events:none}
+.leaflet-top{top:0}.leaflet-right{right:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}
+.leaflet-right .leaflet-control{float:right}.leaflet-top .leaflet-control{margin-top:10px}.leaflet-right .leaflet-control{margin-right:10px}
+.leaflet-bottom .leaflet-control{margin-bottom:10px}.leaflet-left .leaflet-control{margin-left:10px}
+.leaflet-zoom-animated{transform-origin:0 0}.leaflet-zoom-anim .leaflet-zoom-animated{transition:transform .25s cubic-bezier(0,0,.25,1)}
+.leaflet-interactive{cursor:pointer}.leaflet-grab{cursor:grab}.leaflet-dragging .leaflet-grab{cursor:grabbing}
+.leaflet-pane>svg path{pointer-events:none}.leaflet-pane>svg path.leaflet-interactive{pointer-events:auto}
+.leaflet-bar{border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.leaflet-bar a{display:block;width:30px;height:30px;line-height:30px;text-align:center;text-decoration:none;font:600 18px Inter,sans-serif;background:var(--panel);color:var(--ink)}
+.leaflet-bar a:first-child{border-radius:6px 6px 0 0;border-bottom:1px solid var(--line)}.leaflet-bar a:last-child{border-radius:0 0 6px 6px}
+.leaflet-control-scale-line{border:2px solid var(--ink);border-top:none;line-height:1.1;padding:2px 5px 1px;font-size:11px;background:transparent;color:var(--ink)}
+.leaflet-tooltip{position:absolute;padding:5px 8px;border:1px solid var(--line);border-radius:6px;white-space:nowrap;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.25);font-size:12.5px;background:var(--panel);color:var(--ink)}
+</style>
+<style>
+:root{--bg:#F3F6F6;--panel:#fff;--ink:#0B3439;--muted:#56706F;--line:#D5E0DF;--soft:#E3EEEC;--red:#D8262E;--sea:#D9E7EA;--other:#E4E8E6;
+  --g1:#EAF2DF;--g2:#C3DDA6;--g3:#8DBF7F;--g4:#4E9461;--g5:#1F5E3B;--st-open:#1F7A4D;--st-soon:#5B3E96;--st-watch:#8A6A1F;
+  --fh:"Archivo","Helvetica Neue",Arial,sans-serif;--fb:"Inter",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0A1A1C;--panel:#0F2427;--ink:#E2EEEC;--muted:#93AEAB;--line:#21393B;--soft:#163437;--sea:#0A1416;--other:#1A2A2B;
+  --g1:#22382A;--g2:#2F5A3B;--g3:#3F7D4E;--g4:#5FAA6E;--g5:#8FD39A;--st-open:#5CC98F;--st-soon:#B49BE6;--st-watch:#D9B25A;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0A1A1C;--panel:#0F2427;--ink:#E2EEEC;--muted:#93AEAB;--line:#21393B;--soft:#163437;--sea:#0A1416;--other:#1A2A2B;
+  --g1:#22382A;--g2:#2F5A3B;--g3:#3F7D4E;--g4:#5FAA6E;--g5:#8FD39A;--st-open:#5CC98F;--st-soon:#B49BE6;--st-watch:#D9B25A;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 var(--fb)}
+a{color:inherit}
+.app{display:grid;grid-template-columns:minmax(320px,400px) 1fr;height:100%}
+.rail{background:var(--panel);border-right:1px solid var(--line);overflow:auto;padding:18px 18px 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.marca{font:800 15px var(--fh);letter-spacing:.06em;text-decoration:none}.marca span{color:var(--red)}
+.embed .top,.embed h1,.embed .lede{display:none}
+.leaflet-interactive:focus{outline:none}
+@media (max-width:760px){.embed .mapwrap{height:100vh}.embed .stamp{font-size:10px;padding:5px 8px;bottom:30px}}
+.lang{display:flex;gap:2px;background:var(--soft);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:var(--muted);font:600 12px var(--fb);border-radius:999px;padding:4px 10px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+h1{font:800 24px/1.12 var(--fh);margin:16px 0 8px}
+p{margin:0 0 10px}
+.lede{color:var(--muted)}
+h2{font:600 15px/1.3 var(--fh);margin:20px 0 8px}
+.ramp{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ramp i{display:block;height:10px;border-radius:2px;margin-bottom:3px}
+.note{font-size:12px;color:var(--muted)}
+.pais{background:var(--soft);border-radius:10px;padding:12px 14px;margin-top:12px}
+.pais b.n{font:800 28px var(--fh);display:block;line-height:1.1}
+.bar{height:8px;background:var(--line);border-radius:4px;position:relative;margin:8px 0 4px}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--g4);border-radius:4px}
+.bar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.card{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:5px}
+.card h3{font:600 14.5px/1.3 var(--fh);margin:0}
+.tag{justify-self:start;font-size:11px;font-weight:600;border-radius:5px;padding:2px 7px;color:#fff}
+.tag.aberto{background:var(--st-open)}.tag.em_breve{background:var(--st-soon)}.tag.acompanhar,.tag.continuo{background:var(--st-watch)}
+.card .m{font-size:12.5px;color:var(--muted)}
+.btn{display:inline-block;font:600 12.5px var(--fb);text-decoration:none;border:1px solid var(--ink);border-radius:7px;padding:6px 10px;min-height:32px}
+.btn.s{background:var(--ink);color:var(--panel)}
+.links{display:grid;gap:6px}
+.cta{position:sticky;bottom:0;background:var(--soft);margin:18px -18px 0;padding:12px 18px;border-top:1px solid var(--line);display:grid;gap:6px;font-size:12.5px}
+.mapwrap{position:relative}
+#map{position:absolute;inset:0;background:var(--sea)}
+.stamp{position:absolute;left:12px;bottom:34px;z-index:500;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:11px;color:var(--muted);line-height:1.35}
+.stamp b{color:var(--ink);letter-spacing:.2em;font-weight:600}
+@media (max-width:760px){.app{display:flex;flex-direction:column;height:auto}.mapwrap{height:58vh;order:-1}.rail{border-right:0;overflow:visible}.cta{position:static}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <div class="top">
+      <a class="marca" href="https://geohorus.com/">GEO <span>HORUS</span></a>
+      <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-l="pt">PT</button><button type="button" data-l="en">EN</button></div>
+    </div>
+    <h1 data-t="h1"></h1>
+    <p class="lede" data-t="lede"></p>
+    <h2 data-t="ind"></h2>
+    <div class="ramp" id="ramp"></div>
+    <p class="note" data-t="ind_nota" style="margin-top:6px"></p>
+    <div class="pais" id="pais"><span data-t="clique"></span></div>
+    <h2 data-t="lei_tit"></h2>
+    <p data-t="lei"></p>
+    <h2 data-t="cham_tit"></h2>
+    <p class="note" id="cham-nota"></p>
+    <div id="chamadas"></div>
+    <h2 data-t="links_tit"></h2>
+    <div class="links" id="links"></div>
+    <p class="note" style="margin-top:14px" id="fontes"></p>
+    <div class="cta"><span data-t="cta"></span><a class="btn s" id="cta" href="mailto:paulo@geohorus.com">paulo@geohorus.com</a></div>
+  </aside>
+  <div class="mapwrap">
+    <div id="map" role="region" aria-label="Mapa"></div>
+    <div class="stamp"><b>GEO HORUS</b><br><span data-t="resp"></span></div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" integrity="sha512-BwHfrr4c9kmRkLw6iXFdzcdWV/PGkVgiIyIWLLlTSXzWQzxuSg4DiQUCpauz/EWjgk5TYQqX/kvn9pG1NpYfqg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="europa.js?v=20261213"></script>
+</body>
+</html>

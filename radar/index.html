@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Segurança: a página só roda o próprio app.js; imagens só daqui e das capas do YouTube. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<!-- Segurança: a página só roda o próprio radar.js; imagens só daqui, das capas do YouTube e do jsDelivr (repositório do site); moldura só do próprio geohorus.com (mapa). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com https://cdn.jsdelivr.net; frame-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Radar GEO HORUS · editais, notícias e videoaulas de restauração, CAR e geoprocessamento</title>
 <meta name="description" content="Editais abertos de restauração, notícias de fontes oficiais, videoaulas e cursos gratuitos de meio ambiente e geoprocessamento. Atualizado todo dia pela GEO HORUS.">
@@ -100,6 +100,15 @@ footer p{margin:0 0 6px}
 #area-nota{font-size:13px;color:var(--muted);margin:10px 0 0}
 .tag.soon{background:#EDE7F6;color:#5B3E96}
 .card p.txt{margin:0;font-size:14px}
+.mapa-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.mapa-card img{width:100%;height:100%;object-fit:cover;background:var(--soft);min-height:180px}
+.mapa-txt{padding:18px;display:flex;flex-direction:column;gap:10px}
+.mapa-txt .sub{margin:0}
+.mapa-txt p{margin:0}
+.mapa-card.compacto{grid-template-columns:1fr}.mapa-card.compacto img{display:none}.mapa-card.compacto .mapa-txt{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 18px}.mapa-card.compacto .mapa-txt>p{grid-column:1}.mapa-card.compacto .meta{grid-column:1}.mapa-card.compacto .acoes{grid-column:2;grid-row:1/span 3}
+.mapa-moldura{margin-top:14px;height:min(78vh,760px);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft)}
+.mapa-moldura iframe{width:100%;height:100%;border:0;display:block}
+@media (max-width:760px){.mapa-moldura{height:62vh}.mapa-card.compacto .mapa-txt{display:flex}.mapa-card{grid-template-columns:1fr}.mapa-card img{height:auto;aspect-ratio:1200/630}}
 @media (max-width:560px){header.top nav{display:none}.lista .card{flex-direction:column}}
 </style>
 </head>
@@ -131,6 +140,7 @@ footer p{margin:0 0 6px}
 
   <div class="abas" role="tablist" aria-label="Radar">
     <button role="tab" id="t-editais" aria-controls="p-editais" data-aba="editais"><span data-t="aba_editais">Editais</span><span class="n" id="n-editais"></span></button>
+    <button role="tab" id="t-mapa" aria-controls="p-mapa" data-aba="mapa"><span data-t="aba_mapa">Mapa</span></button>
     <button role="tab" id="t-noticias" aria-controls="p-noticias" data-aba="noticias"><span data-t="aba_noticias">Notícias</span><span class="n" id="n-noticias"></span></button>
     <button role="tab" id="t-videos" aria-controls="p-videos" data-aba="videos"><span data-t="aba_videos">Videoaulas</span><span class="n" id="n-videos"></span></button>
     <button role="tab" id="t-cursos" aria-controls="p-cursos" data-aba="cursos"><span data-t="aba_cursos">Cursos grátis</span><span class="n" id="n-cursos"></span></button>
@@ -142,6 +152,23 @@ footer p{margin:0 0 6px}
     <h2 class="sub" data-t="novas_tit">Chamadas que apareceram nas fontes</h2>
     <p class="nota" data-t="novas_nota">Encontradas pelo robô nas notícias das fontes oficiais. Ainda não conferidas pela GEO HORUS.</p>
     <div class="lista" id="ed-novas"></div>
+  </section>
+
+  <section class="painel" role="tabpanel" id="p-mapa" aria-labelledby="t-mapa" hidden>
+    <div class="mapa-card">
+      <img id="mapa-img" alt="" width="1200" height="630" decoding="async">
+      <div class="mapa-txt">
+        <h2 class="sub" data-t="mapa_tit">Mapa de comunidades e editais de restauração</h2>
+        <p data-t="mapa_txt">Assentamentos, quilombos, territórios tradicionais e terras indígenas do Brasil todo, a vegetação em volta e os editais abertos que podem financiar a restauração em cada lugar. Só dado público, com a fonte.</p>
+        <div class="meta" id="mapa-num"></div>
+        <div class="acoes">
+          <a class="btn cheio" id="mapa-full" href="../mapa-editais/" data-t="mapa_abrir">Abrir o mapa</a>
+          <button class="btn" id="mapa-aqui" type="button" data-t="mapa_aqui" hidden>Carregar o mapa aqui</button>
+        </div>
+        <p class="nota" id="mapa-peso" data-t="mapa_peso">O mapa só carrega quando você pede. No celular ele abre em tela cheia, que é melhor para mexer com o dedo.</p>
+      </div>
+    </div>
+    <div class="mapa-moldura" id="mapa-moldura" hidden></div>
   </section>
 
   <section class="painel" role="tabpanel" id="p-noticias" aria-labelledby="t-noticias" hidden>

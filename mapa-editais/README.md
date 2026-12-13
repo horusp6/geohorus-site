@@ -5,8 +5,32 @@ Página pública da GEO HORUS (rota planejada: geohorus.com/mapa-editais/). O Wo
 - `index.html` + `app.js`: a página (Leaflet 1.9.4 pelo cdnjs).
 - `base.json`: contorno dos estados, biomas, semiárido, terras indígenas e as comunidades.
 - `editais.json`: editais e listas oficiais de municípios. **É o único arquivo da conferência de 15 em 15 dias.** Edital com prazo vencido some da página sozinho no dia seguinte ao prazo.
+- Ao abrir, um pop-up pergunta o que a pessoa quer ver (terras indígenas, quilombos, assentamentos, reservas/territórios tradicionais ou tudo), o estado, se quer só lugares com edital aberto e se quer as camadas ambientais. Nada de pontos é desenhado antes dessa escolha. A escolha fica salva no navegador.
+- Busca: ignora acento, maiúscula, hífen e letra dobrada; aceita as palavras em qualquer ordem; acha também pelo povo (TIs), pelo estado e por palavras do tipo (aldeia, tribo, quilombo, assentamento, resex). Sugere "Ir para <município>" e leva o mapa até o resultado.
+- Botão "Editais cadastrados" no mapa abre a lista completa (e os encerrados há pouco). O selo "Última atualização" mostra a data mais recente entre `editais.json` (atualizado) e `base.json` (atualizado_base).
+- Link direto (o pop-up não aparece): `?edital=<id>` (id de editais.json), `?edital=abertos`, `?uf=AL`, `?tipos=I,Q` (A, Q, T, I), `?q=nome`, `?editais=1` (abre a lista).
 - `uf/<UF>.json`: vegetação, rios, nascentes, municípios com indicadores, UCs e áreas prioritárias de cada estado, baixados só quando o mapa chega no estado.
 
 Dados públicos (Brasil, 27 estados): Incra (SIPRA 03/2026 e Acervo Fundiário, cópia de 08/2026 no Internet Archive), Fundação Cultural Palmares (04/2025), IBGE Censo 2022 (territórios quilombolas), MMA/CNUC 08/2025, FUNAI 06/2025 via IPEA, MapBiomas Coleção 11 (2025), IBGE (malha, biomas, vegetação 1:250.000 e BC250 nos estados com camada detalhada), MMA (áreas prioritárias), SUDENE (semiárido) e FBDS (municípios do Recaatingar). Sempre leia o edital oficial antes de montar uma proposta.
 
 Responsável técnico: Paulo Santos Neto, geógrafo · GEO HORUS · geohorus.com
+
+## 13/12/2026
+- Editais com `"mapa": false` (prêmios e chamadas sem recorte de território, como SOS Clima do CNPq, Prêmio MapBiomas e COOPERAMAIS) aparecem só na aba Editais do Radar, não no mapa.
+- `?embed=1`: modo moldura, usado pela aba **Mapa** do Radar (esconde a barra da marca e mostra o botão "Tela cheia").
+- Botão **Compartilhar** copia o link do recorte que está na tela (estado, grupos, edital, busca). Na aba Camadas, texto de **como citar**.
+- Prévia para WhatsApp/LinkedIn: `img/mapa-editais-og.jpg` (jsDelivr, fixada no commit). A camada "Municípios do Recaatingar" some quando o edital sai da lista.
+
+## Versão Europa (13/12/2026)
+
+- `europa.html` + `europa.js` + `europa.json` (98 KB): mapa simples dos 27 países da UE, cor = % da área terrestre protegida (Eurostat SDG_15_20, 2024; Natura 2000 + áreas nacionais), meta de 30% da UE. Clique no país mostra o número. Lista de chamadas vem de `../radar/internacional.json` (área `eu` ou `int`; prazo vencido some sozinho).
+- Contorno dos países: Eurostat/GISCO NUTS 2021 nível 0, 1:20 milhões (via eurostat/Nuts2json). Para atualizar o número de um país, trocar `prot` em `europa.json`.
+- `?lang=pt|en` e `?embed=1` (dentro do Radar some o cabeçalho). No Radar, a aba Mapa aparece em Brasil e Europa; América do Norte ainda não tem mapa.
+- Situação do plano nacional de restauração por país ficou de fora: não há lista oficial atualizada de quem entregou.
+
+## Pedidos do Paulo (13/12/2026, noite)
+
+- Busca acha estado (nome ou sigla) e qualquer município do Brasil (`municipios.json`, 5.571 sedes do IBGE via kelvins/municipios-brasileiros, MIT; carrega só quando a pessoa clica na busca). Município sem comunidade: o mapa vai até a sede.
+- Começa limpo: só terras indígenas e territórios tradicionais; nascentes desligadas (o "Camadas ambientais" do pop-up não liga mais nascentes). Preferência salva mudou de chave (`gh-mapa-editais4`), então quem tinha nascentes ligadas começa limpo.
+- Fundo de satélite (Esri World Imagery) com rótulos de lugares e estradas (Esri Reference), atribuição no canto. Na aba Camadas dá pra voltar ao mapa simples de biomas.
+- "Colorir municípios por" virou "Potencial de restauração", com os indicadores em grupos.

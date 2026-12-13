@@ -19,6 +19,11 @@ Página pública (rota planejada: geohorus.com/radar/) com quatro abas: **Editai
 - Fontes e cursos têm o campo de região (`area` em fontes.json, `areas` em cursos.json). Notícia de fonte `int` aparece em Europa e em América do Norte.
 - Todo texto em inglês passa pelo Humanizer antes de entrar.
 
+## Aba Mapa (13/12/2026)
+- Brasil e Europa (América do Norte ainda não tem). Desde 13/12 (pedido do Paulo) a aba já mostra o mapa pequeno e interativo também no celular, com botão "Ampliar o mapa" pra página cheia; o do Brasil abre em `?embed=1&edital=abertos` (sem o pop-up inicial). Europa: `/mapa-editais/europa.html?embed=1&lang=..` (~120 KB), mesma regra de carregar só no computador; no celular o botão abre em tela cheia.
+- Brasil: nada pesado carrega antes de abrir a aba: no computador (tela de 900 px ou mais, com mouse) a aba põe `/mapa-editais/?embed=1` numa moldura; no celular mostra uma imagem leve (`img/mapa-editais-previa.webp`, 60 KB, pelo jsDelivr) e o botão abre o mapa em tela cheia.
+- O número de editais abertos sai do mesmo `editais.json`; o de comunidades é fixo em `radar.js` (N_COMUNIDADES) e muda quando a base do mapa mudar.
+
 ## Como o robô funciona
 - `.github/workflows/radar-atualizar.yml` roda todo dia às 6h17 (Brasília) e grava só `radar/novidades.json` na main, se algo mudou. Também dá para rodar na hora pelo botão *Run workflow* na aba Actions.
 - Só Python padrão, nada para instalar, nenhuma chave ou senha.
