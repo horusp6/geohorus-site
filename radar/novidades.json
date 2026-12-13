@@ -32,19 +32,6 @@
    "area": "br"
   },
   {
-   "titulo": "What's new in openEO: Gamma0 RTC backscatter and accurate Sentinel-2 viewing angles",
-   "link": "https://dataspace.copernicus.eu/news/2026-12-11-whats-new-openeo-gamma0-rtc-backscatter-and-accurate-sentinel-2-viewing-angles",
-   "data": "2026-12-11",
-   "fonte": "t-cdse",
-   "fonte_nome": "Copernicus Data Space",
-   "temas": [
-    "geo"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "eu"
-  },
-  {
    "titulo": "Sociedade civil e ONGs pedem regulamentação da profissão de brigadista florestal",
    "link": "https://oeco.org.br/salada-verde/sociedade-civil-e-ongs-pedem-regulamentacao-da-profissao-de-brigadista-florestal/",
    "data": "2026-12-11",
@@ -110,19 +97,6 @@
    "area": "br"
   },
   {
-   "titulo": "Copernicus Sentinel-5 Precursor (S5P) – UPAS processor v3.0.2 operational switch",
-   "link": "https://dataspace.copernicus.eu/news/2026-12-10-copernicus-sentinel-5-precursor-s5p-upas-processor-v302-operational-switch",
-   "data": "2026-12-10",
-   "fonte": "t-cdse",
-   "fonte_nome": "Copernicus Data Space",
-   "temas": [
-    "geo"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "eu"
-  },
-  {
    "titulo": "Chamada aberta para serviço para criação de conteúdo e design para mídias sociais e comunicação digital",
    "link": "https://observatorioflorestal.org.br/chamada-aberta-para-servico-para-criacao-de-conteudo-e-design-para-midias-sociais-e-comunicacao-digital/",
    "data": "2026-12-10",
@@ -146,19 +120,6 @@
    ],
    "regiao": false,
    "chamada": false
-  },
-  {
-   "titulo": "New Geospatial AI Playbook: A Guide Across the Machine-Learning Workflow",
-   "link": "https://dataspace.copernicus.eu/news/2026-12-9-new-geospatial-ai-playbook-guide-across-machine-learning-workflow",
-   "data": "2026-12-09",
-   "fonte": "t-cdse",
-   "fonte_nome": "Copernicus Data Space",
-   "temas": [
-    "geo"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "eu"
   },
   {
    "titulo": "Floresta Viva destina R$ 10,4 milhões para restauração de terras indígenas",
@@ -209,32 +170,6 @@
    "regiao": false,
    "chamada": false,
    "area": "br"
-  },
-  {
-   "titulo": "From the surface to the roots: Copernicus expands soil moisture monitoring worldwide",
-   "link": "https://dataspace.copernicus.eu/news/2026-12-7-surface-roots-copernicus-expands-soil-moisture-monitoring-worldwide",
-   "data": "2026-12-07",
-   "fonte": "t-cdse",
-   "fonte_nome": "Copernicus Data Space",
-   "temas": [
-    "geo"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "eu"
-  },
-  {
-   "titulo": "Copernicus Browser is fully translated to all EU official languages",
-   "link": "https://dataspace.copernicus.eu/news/2026-12-7-copernicus-browser-fully-translated-all-eu-official-languages",
-   "data": "2026-12-07",
-   "fonte": "t-cdse",
-   "fonte_nome": "Copernicus Data Space",
-   "temas": [
-    "geo"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "eu"
   },
   {
    "titulo": "Proposta de orçamento do MMA é de R$ 4,9 bilhões",
@@ -312,19 +247,6 @@
    "area": "br"
   },
   {
-   "titulo": "CDSE Interactive Christmas Workshop: From Satellite Imagery to Art Prints",
-   "link": "https://dataspace.copernicus.eu/news/2026-12-4-cdse-interactive-christmas-workshop-satellite-imagery-art-prints",
-   "data": "2026-12-04",
-   "fonte": "t-cdse",
-   "fonte_nome": "Copernicus Data Space",
-   "temas": [
-    "geo"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "eu"
-  },
-  {
    "titulo": "Brigadistas do ICMBio viajam do Rio de Janeiro ao Pará para reforçar combate ao fogo",
    "link": "https://oeco.org.br/salada-verde/brigadistas-do-icmbio-viajam-do-rio-de-janeiro-ao-para-para-reforcar-combate-ao-fogo/",
    "data": "2026-12-04",
@@ -335,19 +257,6 @@
    ],
    "regiao": false,
    "chamada": false
-  },
-  {
-   "titulo": "Pixels & Parcels – Managing New Mexico’s Water with Landsat",
-   "link": "https://science.nasa.gov/earth/pixels-parcels-managing-new-mexicos-water-with-landsat/",
-   "data": "2026-12-03",
-   "fonte": "t-nasacat",
-   "fonte_nome": "NASA Earth",
-   "temas": [
-    "geo"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "na"
   },
   {
    "titulo": "Garimpo ocupa quase o dobro da área de mineração industrial no país",
@@ -361,32 +270,6 @@
    "regiao": false,
    "chamada": false,
    "area": "br"
-  },
-  {
-   "titulo": "Copernicus Sentinel-3A unavailability notice for IP Manoeuvre #167 planned on 03/12/2026 [DOY 337]",
-   "link": "https://dataspace.copernicus.eu/news/2026-12-2-copernicus-sentinel-3a-unavailability-notice-ip-manoeuvre-167-planned-03122026-doy",
-   "data": "2026-12-02",
-   "fonte": "t-cdse",
-   "fonte_nome": "Copernicus Data Space",
-   "temas": [
-    "geo"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "eu"
-  },
-  {
-   "titulo": "Copernicus Browser reaches more than one million visitors in 30 days!",
-   "link": "https://dataspace.copernicus.eu/news/2026-11-30-copernicus-browser-reaches-more-one-million-visitors-30-days",
-   "data": "2026-11-30",
-   "fonte": "t-cdse",
-   "fonte_nome": "Copernicus Data Space",
-   "temas": [
-    "geo"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "eu"
   },
   {
    "titulo": "Planejamento Estratégico 2026-2029: Pacto se reúne para construir os próximos passos do movimento",
@@ -466,19 +349,6 @@
    "area": "br"
   },
   {
-   "titulo": "2025 fire season: official data from 35 countries show how record season unfolded",
-   "link": "https://joint-research-centre.ec.europa.eu/jrc-news-and-updates/2025-fire-season-official-data-35-countries-show-how-record-season-unfolded-2026-11-17_en",
-   "data": "2026-11-16",
-   "fonte": "t-jrc",
-   "fonte_nome": "JRC",
-   "temas": [
-    "desmatamento"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "eu"
-  },
-  {
    "titulo": "Planalto da Bacia do Alto Paraguai perdeu 6,7 milhões de hectares de vegetação nativa em quatro décadas",
    "link": "https://brasil.mapbiomas.org/planalto-da-bacia-do-alto-paraguai-perdeu-67-milhoes-de-hectares-de-vegetacao-nativa-em-quatro-decadas/",
    "data": "2026-11-12",
@@ -526,19 +396,6 @@
    ],
    "regiao": true,
    "chamada": false
-  },
-  {
-   "titulo": "Ten citizen-led energy communities win the first EU Prize for Governance Innovations in Energy Communities",
-   "link": "https://research-and-innovation.ec.europa.eu/news/all-research-and-innovation-news/ten-citizen-led-energy-communities-win-first-eu-prize-governance-innovations-energy-communities-2026-11-10_en",
-   "data": "2026-11-09",
-   "fonte": "t-rtd",
-   "fonte_nome": "EC R&I",
-   "temas": [
-    "editais"
-   ],
-   "regiao": false,
-   "chamada": true,
-   "area": "eu"
   },
   {
    "titulo": "Evento na USP apresenta novos dados do MapBiomas sobre urbanização, favelas e risco climático",

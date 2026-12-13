@@ -1,5 +1,5 @@
 {
-  "_como_editar": "Lista FECHADA de fontes do Radar. O robô (radar/scripts/atualizar_radar.py) só lê o que está aqui. Para tirar uma notícia do ar, cole o link dela em 'ocultar'. 'filtrar': false = todos os itens da fonte entram (fonte 100% do tema); true = só entram itens que batem com algum tema. 'area': br (padrão), eu (Europa), na (América do Norte) ou int (aparece em Europa e América do Norte). Fontes de fora também são só oficiais (agências, governos, ONU).",
+  "_como_editar": "Lista FECHADA de fontes do Radar. O robô (radar/scripts/atualizar_radar.py) só lê o que está aqui. Para tirar uma notícia do ar, cole o link dela em 'ocultar'. 'filtrar': false = todos os itens da fonte entram (fonte 100% do tema); true = só entram itens que batem com algum tema. 'area': br (padrão), eu (Europa), na (América do Norte) ou int (aparece em Europa e América do Norte). Fontes de fora também são só oficiais (agências, governos, ONU). 'filtrar': 'titulo' = fonte ampla (NASA, ESA): só entra se o título for do tema.",
   "noticias": [
     {
       "id": "mapbiomas",
@@ -50,109 +50,81 @@
       "filtrar": true
     },
     {
-      "id": "t-esa3",
-      "nome": "ESA",
+      "id": "esa",
+      "nome": "ESA (European Space Agency)",
       "url": "https://www.esa.int/rssfeed/TopNews",
       "filtrar": "titulo",
       "area": "eu"
     },
     {
-      "id": "t-jrc",
-      "nome": "JRC",
-      "url": "https://joint-research-centre.ec.europa.eu/node/2/rss_en",
-      "filtrar": "titulo",
+      "id": "cdse",
+      "nome": "Copernicus Data Space",
+      "url": "https://dataspace.copernicus.eu/rss.xml",
+      "filtrar": true,
       "area": "eu"
     },
     {
-      "id": "t-rtd",
-      "nome": "EC R&I",
+      "id": "jrc",
+      "nome": "EU Joint Research Centre",
+      "url": "https://joint-research-centre.ec.europa.eu/node/2/rss_en",
+      "filtrar": true,
+      "area": "eu"
+    },
+    {
+      "id": "ec-ri",
+      "nome": "European Commission · Research and Innovation",
       "url": "https://research-and-innovation.ec.europa.eu/node/2/rss_en",
       "filtrar": "titulo",
       "area": "eu"
     },
     {
-      "id": "t-cdse",
-      "nome": "Copernicus Data Space",
-      "url": "https://dataspace.copernicus.eu/rss.xml",
-      "filtrar": "titulo",
+      "id": "eea",
+      "nome": "European Environment Agency",
+      "url": "https://www.eea.europa.eu/en/newsroom/rss-feeds/featured-articles-rss/rss.xml",
+      "filtrar": true,
       "area": "eu"
     },
     {
-      "id": "t-nasa3",
+      "id": "nasa-earth",
+      "nome": "NASA Earth",
+      "url": "https://www.nasa.gov/earth/feed/",
+      "filtrar": true,
+      "area": "na"
+    },
+    {
+      "id": "nasa",
       "nome": "NASA",
       "url": "https://www.nasa.gov/feed/",
       "filtrar": "titulo",
       "area": "na"
     },
     {
-      "id": "t-nrcan",
-      "nome": "NRCan",
-      "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=naturalresourcescanada&type=newsreleases&sort=publishedDate&orderBy=desc&pick=50&format=atom&atomtitle=Natural%20Resources%20Canada",
-      "filtrar": "titulo",
-      "area": "na"
-    },
-    {
-      "id": "t-eccc",
-      "nome": "ECCC",
-      "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentenvironment&type=newsreleases&sort=publishedDate&orderBy=desc&pick=50&format=atom&atomtitle=Environment%20Canada",
-      "filtrar": "titulo",
-      "area": "na"
-    },
-    {
-      "id": "t-landsat",
-      "nome": "NASA Landsat Science",
-      "url": "https://landsat.gsfc.nasa.gov/feed/",
-      "filtrar": "titulo",
-      "area": "na"
-    },
-    {
-      "id": "t-nasaearth",
-      "nome": "NASA Earth",
-      "url": "https://www.nasa.gov/earth/feed/",
-      "filtrar": "titulo",
-      "area": "na"
-    },
-    {
-      "id": "t-nasacat",
-      "nome": "NASA Earth",
-      "url": "https://www.nasa.gov/category/earth/feed/",
-      "filtrar": "titulo",
-      "area": "na"
-    },
-    {
-      "id": "t-applied",
-      "nome": "NASA Applied Sciences",
-      "url": "https://appliedsciences.nasa.gov/rss.xml",
-      "filtrar": "titulo",
-      "area": "na"
-    },
-    {
-      "id": "t-epa",
-      "nome": "EPA",
-      "url": "https://www.epa.gov/newsreleases/search/rss",
-      "filtrar": "titulo",
-      "area": "na"
-    },
-    {
-      "id": "t-noaa",
+      "id": "noaa",
       "nome": "NOAA",
       "url": "https://www.noaa.gov/rss.xml",
-      "filtrar": "titulo",
+      "filtrar": true,
       "area": "na"
     },
     {
-      "id": "t-cfs",
+      "id": "nrcan",
+      "nome": "Natural Resources Canada",
+      "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=naturalresourcescanada&type=newsreleases&sort=publishedDate&orderBy=desc&pick=50&format=atom&atomtitle=Natural%20Resources%20Canada",
+      "filtrar": true,
+      "area": "na"
+    },
+    {
+      "id": "cfs",
       "nome": "Canadian Forest Service",
       "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=canadianforestservice&sort=publishedDate&orderBy=desc&pick=50&format=atom&atomtitle=CFS",
-      "filtrar": "titulo",
+      "filtrar": true,
       "area": "na"
     },
     {
-      "id": "t-eea",
-      "nome": "EEA",
-      "url": "https://www.eea.europa.eu/en/newsroom/rss-feeds/featured-articles-rss/rss.xml",
-      "filtrar": "titulo",
-      "area": "eu"
+      "id": "eccc",
+      "nome": "Environment and Climate Change Canada",
+      "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentenvironment&type=newsreleases&sort=publishedDate&orderBy=desc&pick=50&format=atom&atomtitle=Environment%20Canada",
+      "filtrar": true,
+      "area": "na"
     }
   ],
   "videos": [
