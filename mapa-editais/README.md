@@ -2,7 +2,7 @@
 
 Página pública da GEO HORUS (rota planejada: geohorus.com/mapa-editais/). O Worker do site busca estes arquivos na branch `main` e serve cada um com o tipo certo.
 
-- `index.html` + `app.js`: a página (Leaflet 1.9.4 pelo cdnjs).
+- `index.html` + `app-AAAAMMDD.js` (hoje `app-20261213.js`): a página (Leaflet 1.9.4 pelo cdnjs). O Worker guarda .js por 24h e ignora `?v=`: ao mudar o código, renomeie o arquivo com a data e troque o `<script src>` no index.html.
 - `base.json`: contorno dos estados, biomas, semiárido, terras indígenas e as comunidades.
 - `editais.json`: editais e listas oficiais de municípios. **É o único arquivo da conferência de 15 em 15 dias.** Edital com prazo vencido some da página sozinho no dia seguinte ao prazo.
 - Ao abrir, um pop-up pergunta o que a pessoa quer ver (terras indígenas, quilombos, assentamentos, reservas/territórios tradicionais ou tudo), o estado, se quer só lugares com edital aberto e se quer as camadas ambientais. Nada de pontos é desenhado antes dessa escolha. A escolha fica salva no navegador.
