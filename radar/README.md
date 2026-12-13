@@ -8,8 +8,16 @@ Página pública (rota planejada: geohorus.com/radar/) com quatro abas: **Editai
 | `../mapa-editais/editais.json` | editais conferidos. **É o mesmo arquivo do mapa**: o Radar só lê, não copia | conferência de 15 em 15 dias |
 | `fontes.json` | lista FECHADA de feeds oficiais e canais do YouTube, temas e palavras, e a lista `ocultar` | à mão, raramente |
 | `novidades.json` | notícias e vídeos encontrados | **só o robô** |
+| `internacional.json` | chamadas de financiamento da **Europa** e da **América do Norte**, lista curta com texto em pt e en, conferida na fonte oficial | à mão, de 15 em 15 dias (rotina do mapa de editais) |
 | `cursos.json` | cursos GRATUITOS de governo, órgão público, universidade ou organismo internacional (nada de concorrente privado); texto curto próprio + link oficial | à mão |
 | `scripts/atualizar_radar.py` | o robô: lê as fontes, filtra por tema e grava `novidades.json` | código |
+
+## Idioma e região (13/12/2026)
+- Botões PT/EN no topo e Brasil / Europa / América do Norte embaixo do título. A escolha fica guardada no navegador.
+- Link direto: `geohorus.com/radar/?lang=en&r=eu#editais` (lang = pt ou en; r = br, eu ou na; a âncora escolhe a aba).
+- Sem escolha, a página usa o idioma do navegador; em inglês, o fuso decide entre Europa e América do Norte.
+- Fontes e cursos têm o campo de região (`area` em fontes.json, `areas` em cursos.json). Notícia de fonte `int` aparece em Europa e em América do Norte.
+- Todo texto em inglês passa pelo Humanizer antes de entrar.
 
 ## Como o robô funciona
 - `.github/workflows/radar-atualizar.yml` roda todo dia às 6h17 (Brasília) e grava só `radar/novidades.json` na main, se algo mudou. Também dá para rodar na hora pelo botão *Run workflow* na aba Actions.

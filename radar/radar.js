@@ -1,13 +1,115 @@
-/* Radar GEO HORUS (radar.js; app.js e dicas.json antigos ficam só até o cache de 1 h da Cloudflare virar, depois podem ser apagados). Lê três arquivos e monta as abas:
-   - ../mapa-editais/editais.json  (a MESMA lista do mapa: um arquivo só, conferido pela GEO HORUS)
-   - novidades.json                (notícias e vídeos, gerado todo dia pelo robô scripts/atualizar_radar.py)
-   - cursos.json                   (cursos gratuitos públicos, conferidos à mão)
+/* Radar GEO HORUS (radar.js). Lê os arquivos e monta as abas, em português ou inglês e por região do público:
+   - ../mapa-editais/editais.json  (a MESMA lista do mapa: editais do Brasil, conferidos pela GEO HORUS)
+   - internacional.json            (chamadas da Europa e da América do Norte, lista curta conferida à mão)
+   - novidades.json                (notícias e vídeos, gerado todo dia pelo robô scripts/atualizar_radar.py; campo "area")
+   - cursos.json                   (cursos gratuitos públicos, conferidos à mão; campo "areas")
+   Idioma e região: ?lang=pt|en e ?r=br|eu|na no endereço (para mandar o link certo no LinkedIn),
+   senão a última escolha da pessoa, senão o idioma e o fuso do navegador.
    Segurança: todo texto vem de fora, então entra na página só por textContent (nunca innerHTML),
-   e link só é aceito se for http(s). */
+   e link só é aceito se for http(s) ou mailto. */
 'use strict';
 
 const $ = (id) => document.getElementById(id);
 const hoje = new Date().toISOString().slice(0, 10);
+
+/* ---------- textos da página ---------- */
+const T = {
+  pt: {
+    titulo: 'Radar GEO HORUS · editais, notícias e videoaulas de restauração, CAR e geoprocessamento',
+    nav_inicio: 'Início', nav_mapa: 'Mapa de editais',
+    sub: 'Editais abertos de restauração, notícias de fontes oficiais, videoaulas e cursos gratuitos de meio ambiente e geoprocessamento. Tudo num lugar, com link para a fonte.',
+    ver: 'Ver oportunidades de:', area_br: 'Brasil', area_eu: 'Europa', area_na: 'América do Norte',
+    nota_fora: 'Lista curta de chamadas e cursos, conferida na fonte oficial. Os títulos das notícias e dos vídeos ficam no idioma de cada fonte.',
+    aba_editais: 'Editais', aba_noticias: 'Notícias', aba_videos: 'Videoaulas', aba_cursos: 'Cursos grátis',
+    carregando: 'carregando…', atualizado: 'Atualizado em ', sem_robo: 'sem conexão com o robô agora',
+    ed_nota_br: 'Editais conferidos pela GEO HORUS na fonte oficial. Edital com prazo vencido sai da lista sozinho. Leia sempre o edital oficial antes de montar uma proposta.',
+    ed_nota_fora: 'Chamadas de financiamento conferidas pela GEO HORUS na fonte oficial. A lista é curta e não cobre tudo: leia sempre a página oficial antes de montar uma proposta.',
+    conferida_em: 'Lista conferida em ',
+    novas_tit: 'Chamadas que apareceram nas fontes', novas_nota: 'Encontradas pelo robô nas notícias das fontes oficiais. Ainda não conferidas pela GEO HORUS.',
+    vid_nota: 'Vídeos novos de canais oficiais. O vídeo abre no YouTube, no canal de quem fez.',
+    cur_nota: 'Cursos gratuitos de meio ambiente e geoprocessamento oferecidos por governo, órgãos públicos, universidades e organismos internacionais. A inscrição é feita no site de cada um.',
+    rodape: 'Notícias e vídeos vêm de uma lista fechada de fontes oficiais e são lidos todo dia por um robô. Mostramos só o título, a data e o link: o conteúdo é de cada fonte.',
+    geografo: 'geógrafo', fontes_agora: 'Fontes com itens agora: ',
+    st: { aberto: 'Aberto', continuo: 'Fluxo contínuo', acompanhar: 'Para acompanhar', em_breve: 'Abre em breve' },
+    termina_hoje: 'termina hoje', termina_amanha: 'termina amanhã', faltam: (d) => `faltam ${d} dias`, abre_em: (s) => 'abre em ' + s,
+    conferido: 'conferido em ',
+    rot: { prazo: 'Prazo', valor: 'Valor', quem: 'Quem pode', onde: 'Onde', fin: 'Financia' },
+    ler_edital: 'Ler o edital oficial', ver_mapa: 'Ver no mapa', ler_chamada: 'Ler a chamada oficial',
+    sem_editais: 'Nenhum edital cadastrado agora.', erro_editais: 'Não deu para carregar a lista agora. Tente de novo mais tarde.',
+    sem_chamadas: 'Nenhuma chamada nova nas fontes nos últimos 60 dias.',
+    tudo: 'Tudo', nordeste: 'Nordeste e Alagoas', tag_ne: 'Nordeste / AL',
+    sem_filtro: 'Nada com esse filtro nos últimos 60 dias.', sem_noticias: 'Nenhuma notícia desta região nos últimos 60 dias.',
+    erro_noticias: 'Não deu para carregar as notícias agora. Tente de novo mais tarde.', erro_videos: 'Não deu para carregar os vídeos agora.',
+    sem_videos: 'Nenhum vídeo novo nos últimos meses.',
+    cur_todos: 'Todos', cur_br: 'Brasil · público', cur_int: 'Internacional', cur_ong: 'Sem fins lucrativos',
+    ver_cursos: 'Ver os cursos', sem_cursos: 'Cursos em breve.', erro_cursos: 'Não deu para carregar os cursos agora.',
+    cta_br: ['Achou um edital ou tem um problema com CAR, georreferenciamento ou licença?', ' A GEO HORUS ajuda a montar o mapa, a proposta e a documentação.'],
+    cta_fora: ['Achou uma chamada lá fora e precisa de mapa ou dado do Brasil?', ' A GEO HORUS faz o mapa, a análise por satélite e o levantamento de campo no Nordeste.'],
+    cta_btn: 'Falar no WhatsApp',
+  },
+  en: {
+    titulo: 'GEO HORUS Radar · funding calls, news, video lessons and free courses on restoration and geospatial work',
+    nav_inicio: 'Home', nav_mapa: 'Brazil funding map',
+    sub: 'Open funding calls, news from official sources, video lessons and free courses on the environment, restoration and geospatial work. One place, with a link to every source.',
+    ver: 'Show opportunities in:', area_br: 'Brazil', area_eu: 'Europe', area_na: 'North America',
+    nota_br_en: 'Brazilian listings come from Brazilian sources and stay in Portuguese.',
+    nota_fora: 'A short list of calls and courses, checked at the official source. News and video titles stay in each source’s language.',
+    aba_editais: 'Funding calls', aba_noticias: 'News', aba_videos: 'Video lessons', aba_cursos: 'Free courses',
+    carregando: 'loading…', atualizado: 'Updated ', sem_robo: 'the update robot is offline right now',
+    ed_nota_br: 'Brazilian calls checked by GEO HORUS at the official source, shown as published (in Portuguese). Calls drop off the list when the deadline passes.',
+    ed_nota_fora: 'Funding calls checked by GEO HORUS at the official source. The list is short and not complete, so always read the official page before you write a proposal.',
+    conferida_em: 'List checked on ',
+    novas_tit: 'Calls spotted in the sources', novas_nota: 'Found by the robot in official news feeds. Not yet checked by GEO HORUS.',
+    vid_nota: 'New videos from official channels. Each video opens on YouTube, on the channel that made it.',
+    cur_nota: 'Free courses on environment and geospatial work from governments, public agencies, universities and international organisations. You sign up on each provider’s site.',
+    rodape: 'News and videos come from a closed list of official sources, read every day by a robot. We show only the title, date and link. The content belongs to each source.',
+    geografo: 'geographer', fontes_agora: 'Sources with items now: ',
+    st: { aberto: 'Open', continuo: 'Rolling', acompanhar: 'Watch list', em_breve: 'Opening soon' },
+    termina_hoje: 'closes today', termina_amanha: 'closes tomorrow', faltam: (d) => `${d} days left`, abre_em: (s) => 'opens ' + s,
+    conferido: 'checked ',
+    rot: { prazo: 'Deadline', valor: 'Funding', quem: 'Who can apply', onde: 'Where', fin: 'Funder' },
+    ler_edital: 'Read the official call', ver_mapa: 'See on the map', ler_chamada: 'Read the official call',
+    sem_editais: 'No calls listed right now.', erro_editais: 'The list could not load. Please try again later.',
+    sem_chamadas: 'No new calls in the sources in the last 60 days.',
+    tudo: 'All', nordeste: 'Northeast Brazil', tag_ne: 'Northeast Brazil',
+    sem_filtro: 'Nothing with this filter in the last 60 days.', sem_noticias: 'No news for this region in the last 60 days.',
+    erro_noticias: 'The news could not load. Please try again later.', erro_videos: 'The videos could not load right now.',
+    sem_videos: 'No new videos in recent months.',
+    cur_todos: 'All', cur_br: 'Brazil · public', cur_int: 'International', cur_ong: 'Non-profit',
+    ver_cursos: 'See the courses', sem_cursos: 'Courses coming soon.', erro_cursos: 'The courses could not load right now.',
+    cta_br: ['Working on a project in Brazil?', ' GEO HORUS does satellite mapping, land and environmental data and field surveys in Northeast Brazil.'],
+    cta_fora: ['Working on a project in Brazil?', ' GEO HORUS does satellite mapping, land and environmental data and field surveys in Northeast Brazil.'],
+    cta_btn: 'Email GEO HORUS',
+  },
+};
+const MESES = {
+  pt: ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'],
+  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+};
+
+/* ---------- idioma e região ---------- */
+const AREAS = ['br', 'eu', 'na'];
+function guardado(k) { try { return localStorage.getItem(k); } catch { return null; } }
+function guardar(k, v) { try { localStorage.setItem(k, v); } catch { /* modo privado */ } }
+function areaPadrao(lang) {
+  if (lang === 'pt') return 'br';
+  let tz = '';
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { /* sem fuso */ }
+  if (/^(America\/(New_York|Chicago|Denver|Phoenix|Los_Angeles|Anchorage|Detroit|Boise|Indiana|Kentucky|North_Dakota|Juneau|Sitka|Nome|Adak|Menominee|Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Moncton|Whitehorse|Yellowknife|Iqaluit|Glace_Bay|Goose_Bay)|US\/|Canada\/|Pacific\/Honolulu)/.test(tz)) return 'na';
+  return 'eu';
+}
+const q = new URLSearchParams(location.search);
+let lang = [q.get('lang'), guardado('radar_lang')].find((v) => v === 'pt' || v === 'en')
+  || ((navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en');
+let area = [q.get('r'), guardado('radar_area')].find((v) => AREAS.includes(v)) || areaPadrao(lang);
+const t = (k) => T[lang][k];
+
+function atualizarEndereco() {
+  const u = new URL(location.href);
+  u.searchParams.set('lang', lang);
+  u.searchParams.set('r', area);
+  history.replaceState(null, '', u.pathname + u.search + u.hash);
+}
 
 /* ---------- utilidades ---------- */
 function el(tag, attrs, ...filhos) {
@@ -20,26 +122,29 @@ function el(tag, attrs, ...filhos) {
   return e;
 }
 function linkOk(u) {
-  try { const p = new URL(u, location.href); return (p.protocol === 'https:' || p.protocol === 'http:') ? p.href : null; }
+  try { const p = new URL(u, location.href); return ['https:', 'http:'].includes(p.protocol) ? p.href : null; }
   catch { return null; }
 }
 function aExterno(url, texto, cls) {
   const h = linkOk(url);
   return h ? el('a', { href: h, target: '_blank', rel: 'noopener noreferrer', class: cls }, texto) : el('span', {}, texto);
 }
-const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
-function dataBr(iso) {
+function data(iso) {
   if (!iso) return '';
   const [a, m, d] = iso.slice(0, 10).split('-');
-  return `${+d} ${MESES[+m - 1]} ${a}`;
+  return `${+d} ${MESES[lang][+m - 1]} ${a}`;
 }
 function diasAte(iso) { return Math.round((Date.parse(iso) - Date.parse(hoje)) / 864e5); }
-async function lerJson(url) {
-  const r = await fetch(url, { cache: 'no-cache' });
-  if (!r.ok) throw new Error(url + ' ' + r.status);
-  return r.json();
+/* campo bilíngue {pt, en} ou texto simples */
+function tx(v) { return v && typeof v === 'object' ? (v[lang] || v.pt || v.en || '') : (v || ''); }
+const cache = {};
+function lerJson(url) {
+  if (!cache[url]) cache[url] = fetch(url, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); });
+  return cache[url];
 }
 function vazio(alvo, msg) { alvo.replaceChildren(el('div', { class: 'vazio' }, msg)); }
+/* item do robô vale para a região escolhida? "int" aparece em Europa e América do Norte */
+function daArea(it) { const a = it.area || 'br'; return a === area || (a === 'int' && area !== 'br'); }
 
 /* ---------- abas (com #endereço para poder mandar o link de uma aba) ---------- */
 const ABAS = ['editais', 'noticias', 'videos', 'cursos'];
@@ -53,77 +158,131 @@ function abrir(aba) {
 }
 document.querySelector('.abas').addEventListener('click', (ev) => {
   const b = ev.target.closest('button[data-aba]');
-  if (b) { history.replaceState(null, '', '#' + b.dataset.aba); abrir(b.dataset.aba); }
+  if (b) { history.replaceState(null, '', location.pathname + location.search + '#' + b.dataset.aba); abrir(b.dataset.aba); }
 });
 window.addEventListener('hashchange', () => abrir(location.hash.slice(1)));
 abrir(location.hash.slice(1));
 
-/* ---------- Editais (do mapa) ---------- */
-const ORDEM = { aberto: 0, continuo: 1, acompanhar: 2 };
-const ROTULO = { aberto: ['Aberto', 'open'], continuo: ['Fluxo contínuo', 'cont'], acompanhar: ['Para acompanhar', 'watch'] };
+/* ---------- textos fixos, idioma e região ---------- */
+function textosFixos() {
+  document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+  document.title = t('titulo');
+  for (const n of document.querySelectorAll('[data-t]')) { const v = t(n.dataset.t); if (typeof v === 'string') n.textContent = v; }
+  for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+  for (const b of document.querySelectorAll('[data-area]')) b.setAttribute('aria-pressed', String(b.dataset.area === area));
 
-function cardEdital(e) {
-  const [rot, cls] = ROTULO[e.status] || ['', ''];
-  const meta = el('div', { class: 'meta' }, el('span', { class: 'tag ' + cls }, rot));
-  if (e.status === 'aberto' && e.prazo) {
-    const d = diasAte(e.prazo);
-    meta.append(el('span', { class: 'tag' + (d <= 10 ? ' urg' : '') }, d === 0 ? 'termina hoje' : d === 1 ? 'termina amanhã' : `faltam ${d} dias`));
+  const nota = $('area-nota');
+  const msg = area !== 'br' ? t('nota_fora') : (lang === 'en' ? t('nota_br_en') : '');
+  nota.textContent = msg; nota.hidden = !msg;
+
+  // chamada para contato: WhatsApp em português, e-mail em inglês
+  const [forte, resto] = area === 'br' ? t('cta_br') : t('cta_fora');
+  $('cta-txt').replaceChildren(el('strong', {}, forte), resto);
+  const btn = $('cta-btn');
+  btn.textContent = t('cta_btn');
+  btn.href = lang === 'pt'
+    ? 'https://wa.me/5582988537763?text=' + encodeURIComponent('Olá! Vim pelo Radar da GEO HORUS.')
+    : 'mailto:paulo@geohorus.com?subject=' + encodeURIComponent('GEO HORUS Radar');
+  if (lang === 'pt') btn.setAttribute('target', '_blank'); else btn.removeAttribute('target');
+}
+document.querySelector('.idioma').addEventListener('click', (ev) => {
+  const b = ev.target.closest('button[data-lang]');
+  if (!b || b.dataset.lang === lang) return;
+  lang = b.dataset.lang; guardar('radar_lang', lang); atualizarEndereco(); tudo();
+});
+document.querySelector('.regioes').addEventListener('click', (ev) => {
+  const b = ev.target.closest('button[data-area]');
+  if (!b || b.dataset.area === area) return;
+  area = b.dataset.area; guardar('radar_area', area); atualizarEndereco(); tudo();
+});
+
+/* ---------- Editais ---------- */
+const ORDEM = { aberto: 0, em_breve: 1, continuo: 2, acompanhar: 3 };
+const CLS = { aberto: 'open', em_breve: 'soon', continuo: 'cont', acompanhar: 'watch' };
+
+function metaStatus(status, prazo, abre, conferido) {
+  const meta = el('div', { class: 'meta' }, el('span', { class: 'tag ' + (CLS[status] || '') }, t('st')[status] || ''));
+  if (status === 'aberto' && prazo) {
+    const d = diasAte(prazo);
+    meta.append(el('span', { class: 'tag' + (d <= 10 ? ' urg' : '') }, d === 0 ? t('termina_hoje') : d === 1 ? t('termina_amanha') : t('faltam')(d)));
   }
-  if (e.conferido) meta.append(el('span', {}, 'conferido em ' + dataBr(e.conferido)));
-
+  if (status === 'em_breve' && abre) meta.append(el('span', { class: 'tag' }, t('abre_em')(data(abre))));
+  if (conferido) meta.append(el('span', {}, t('conferido') + data(conferido)));
+  return meta;
+}
+function linhas(pares) {
   const dl = el('dl', {});
-  for (const [rotulo, v] of [['Prazo', e.prazo_txt], ['Valor', e.valor], ['Quem pode', e.quem], ['Onde', e.onde_txt], ['Financia', e.financiador]]) {
-    if (v) dl.append(el('dt', {}, rotulo), el('dd', {}, v));
-  }
+  for (const [rot, v] of pares) if (v) dl.append(el('dt', {}, t('rot')[rot]), el('dd', {}, v));
+  return dl;
+}
+function ordenar(a, b) { return (ORDEM[a.status] ?? 9) - (ORDEM[b.status] ?? 9) || (a.prazo || '9').localeCompare(b.prazo || '9'); }
+
+function cardEditalBr(e) {
   const acoes = el('div', { class: 'acoes' },
-    aExterno(e.link, 'Ler o edital oficial', 'btn cheio'),
-    el('a', { class: 'btn', href: '../mapa-editais/?edital=' + encodeURIComponent(e.id) }, 'Ver no mapa'));
-  return el('article', { class: 'card' }, meta, el('h3', {}, e.nome || e.curto), dl, acoes);
+    aExterno(e.link, t('ler_edital'), 'btn cheio'),
+    el('a', { class: 'btn', href: '../mapa-editais/?edital=' + encodeURIComponent(e.id) }, t('ver_mapa')));
+  return el('article', { class: 'card' }, metaStatus(e.status, e.prazo, null, e.conferido), el('h3', {}, e.nome || e.curto),
+    linhas([['prazo', e.prazo_txt], ['valor', e.valor], ['quem', e.quem], ['onde', e.onde_txt], ['fin', e.financiador]]), acoes);
+}
+function cardChamada(c) {
+  return el('article', { class: 'card' }, metaStatus(c.status, c.prazo, c.abre, c.conferido), el('h3', {}, tx(c.nome)),
+    c.texto ? el('p', { class: 'txt' }, tx(c.texto)) : null,
+    linhas([['prazo', tx(c.prazo_txt)], ['valor', tx(c.valor)], ['quem', tx(c.quem)], ['fin', tx(c.financiador)]]),
+    el('div', { class: 'acoes' }, aExterno(c.link, t('ler_chamada'), 'btn cheio')));
 }
 
 async function editais() {
   const alvo = $('ed-lista');
+  const nota = $('ed-nota');
+  nota.textContent = area === 'br' ? t('ed_nota_br') : t('ed_nota_fora');
   try {
-    const E = await lerJson('../mapa-editais/editais.json');
-    // mesma regra do mapa: edital aberto com prazo vencido some sozinho
-    const lista = (E.editais || [])
-      .filter((e) => !(e.status === 'aberto' && e.prazo && e.prazo < hoje))
-      .sort((a, b) => (ORDEM[a.status] ?? 9) - (ORDEM[b.status] ?? 9) || (a.prazo || '9').localeCompare(b.prazo || '9'));
+    let lista, atualizado, cards;
+    if (area === 'br') {
+      const E = await lerJson('../mapa-editais/editais.json');
+      lista = (E.editais || []).filter((e) => !(e.status === 'aberto' && e.prazo && e.prazo < hoje)).sort(ordenar);
+      atualizado = E.atualizado; cards = lista.map(cardEditalBr);
+    } else {
+      const I = await lerJson('internacional.json');
+      lista = (I.chamadas || []).filter((c) => (c.area === area || c.area === 'int') && !(c.status === 'aberto' && c.prazo && c.prazo < hoje)).sort(ordenar);
+      atualizado = I.atualizado; cards = lista.map(cardChamada);
+    }
     $('n-editais').textContent = lista.filter((e) => e.status !== 'acompanhar').length || '';
-    if (!lista.length) return vazio(alvo, 'Nenhum edital cadastrado agora.');
-    alvo.replaceChildren(...lista.map(cardEdital));
-    if (E.atualizado) $('ed-nota').prepend(`Lista conferida em ${dataBr(E.atualizado)}. `);
+    if (!lista.length) return vazio(alvo, t('sem_editais'));
+    alvo.replaceChildren(...cards);
+    if (atualizado) nota.prepend(t('conferida_em') + data(atualizado) + '. ');
   } catch (err) {
-    vazio(alvo, 'Não deu para carregar a lista de editais agora. Veja no mapa de editais.');
+    $('n-editais').textContent = '';
+    vazio(alvo, t('erro_editais'));
   }
 }
 
 /* ---------- Notícias e vídeos (do robô) ---------- */
-let NOV = { noticias: [], videos: [], temas: {} };
+let NOV = null;
 let filtro = 'todos';
+function rotTema(k) { return (lang === 'en' && NOV.temas_en && NOV.temas_en[k]) || NOV.temas[k]; }
 
 function itemNoticia(n) {
-  const meta = el('div', { class: 'meta' }, el('span', {}, dataBr(n.data)), el('span', {}, '·'), el('span', {}, n.fonte_nome || n.fonte));
-  if (n.regiao) meta.append(el('span', { class: 'tag ne' }, 'Nordeste / AL'));
-  for (const t of n.temas || []) if (NOV.temas[t]) meta.append(el('span', { class: 'tag' }, NOV.temas[t]));
+  const meta = el('div', { class: 'meta' }, el('span', {}, data(n.data)), el('span', {}, '·'), el('span', {}, n.fonte_nome || n.fonte));
+  if (n.regiao && area === 'br') meta.append(el('span', { class: 'tag ne' }, t('tag_ne')));
+  for (const k of n.temas || []) if (NOV.temas[k]) meta.append(el('span', { class: 'tag' }, rotTema(k)));
   return el('article', { class: 'card' }, el('div', { class: 'corpo' }, el('h3', {}, aExterno(n.link, n.titulo)), meta));
 }
-
+function noticiasDaArea() { return NOV.noticias.filter(daArea); }
 function desenharNoticias() {
-  const alvo = $('not-lista');
-  const lista = NOV.noticias.filter((n) =>
-    filtro === 'todos' ? true : filtro === 'regiao' ? n.regiao : (n.temas || []).includes(filtro));
-  if (!lista.length) return vazio(alvo, 'Nada com esse filtro nos últimos 60 dias.');
-  alvo.replaceChildren(...lista.map(itemNoticia));
+  const base = noticiasDaArea();
+  const lista = base.filter((n) => filtro === 'todos' ? true : filtro === 'regiao' ? n.regiao : (n.temas || []).includes(filtro));
+  if (!lista.length) return vazio($('not-lista'), base.length ? t('sem_filtro') : t('sem_noticias'));
+  $('not-lista').replaceChildren(...lista.map(itemNoticia));
 }
-
 function montarFiltros() {
   const box = $('filtros');
-  const usados = new Set(NOV.noticias.flatMap((n) => n.temas || []));
-  const opcoes = [['todos', 'Tudo'], ['regiao', 'Nordeste e Alagoas'],
-    ...Object.entries(NOV.temas).filter(([k]) => usados.has(k))];
-  box.replaceChildren(...opcoes.map(([k, rot]) =>
-    el('button', { type: 'button', 'data-f': k, 'aria-pressed': String(k === filtro) }, rot)));
+  const base = noticiasDaArea();
+  const usados = new Set(base.flatMap((n) => n.temas || []));
+  const opcoes = [['todos', t('tudo')]];
+  if (area === 'br') opcoes.push(['regiao', t('nordeste')]);
+  for (const k of Object.keys(NOV.temas)) if (usados.has(k)) opcoes.push([k, rotTema(k)]);
+  if (!opcoes.some(([k]) => k === filtro)) filtro = 'todos';
+  box.replaceChildren(...opcoes.map(([k, rot]) => el('button', { type: 'button', 'data-f': k, 'aria-pressed': String(k === filtro) }, rot)));
   box.onclick = (ev) => {
     const b = ev.target.closest('button[data-f]');
     if (!b) return;
@@ -132,81 +291,91 @@ function montarFiltros() {
     desenharNoticias();
   };
 }
-
 function cardVideo(v) {
   const id = /^[A-Za-z0-9_-]{6,20}$/.test(v.video_id || '') ? v.video_id : null;
   const link = id ? 'https://www.youtube.com/watch?v=' + id : v.link;
   const capa = id ? el('img', { src: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, alt: '', loading: 'lazy', width: '480', height: '270' }) : null;
-  const meta = el('div', { class: 'meta' }, el('span', {}, dataBr(v.data)), el('span', {}, '·'), el('span', {}, v.fonte_nome || v.fonte));
+  const meta = el('div', { class: 'meta' }, el('span', {}, data(v.data)), el('span', {}, '·'), el('span', {}, v.fonte_nome || v.fonte));
   return el('article', { class: 'card video' }, capa ? aExterno(link, capa) : null, el('h3', {}, aExterno(link, v.titulo)), meta);
 }
 
 async function novidades() {
   try {
-    NOV = await lerJson('novidades.json');
-    NOV.noticias = NOV.noticias || []; NOV.videos = NOV.videos || []; NOV.temas = NOV.temas || {};
+    if (!NOV) {
+      NOV = await lerJson('novidades.json');
+      NOV.noticias = NOV.noticias || []; NOV.videos = NOV.videos || []; NOV.temas = NOV.temas || {};
+    }
   } catch (err) {
-    vazio($('not-lista'), 'Não deu para carregar as notícias agora. Tente de novo mais tarde.');
-    vazio($('vid-lista'), 'Não deu para carregar os vídeos agora.');
-    vazio($('ed-novas'), 'Sem chamadas novas para mostrar agora.');
-    $('atual').lastChild.textContent = 'sem conexão com o robô agora';
+    vazio($('not-lista'), t('erro_noticias'));
+    vazio($('vid-lista'), t('erro_videos'));
+    vazio($('ed-novas'), t('sem_chamadas'));
+    $('atual-txt').textContent = t('sem_robo');
     return;
   }
   if (NOV.atualizado) {
     const d = new Date(NOV.atualizado.replace('Z', ':00Z'));
-    $('atual').lastChild.textContent = 'Atualizado em ' + (isNaN(d) ? NOV.atualizado :
-      d.toLocaleString('pt-BR', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }));
+    $('atual-txt').textContent = t('atualizado') + (isNaN(d) ? NOV.atualizado :
+      d.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }));
   }
-  $('n-noticias').textContent = NOV.noticias.length || '';
-  $('n-videos').textContent = NOV.videos.length || '';
+  const nots = noticiasDaArea();
+  const vids = NOV.videos.filter(daArea);
+  $('n-noticias').textContent = nots.length || '';
+  $('n-videos').textContent = vids.length || '';
   montarFiltros();
   desenharNoticias();
 
-  const vids = $('vid-lista');
-  if (NOV.videos.length) vids.replaceChildren(...NOV.videos.map(cardVideo)); else vazio(vids, 'Nenhum vídeo novo nos últimos meses.');
+  if (vids.length) $('vid-lista').replaceChildren(...vids.map(cardVideo)); else vazio($('vid-lista'), t('sem_videos'));
 
-  // Chamadas vistas nas fontes (tema "editais"), ainda sem conferência: ficam embaixo dos editais conferidos
-  const novas = NOV.noticias.filter((n) => n.chamada).slice(0, 8);
-  if (novas.length) $('ed-novas').replaceChildren(...novas.map(itemNoticia)); else vazio($('ed-novas'), 'Nenhuma chamada nova nas fontes nos últimos 60 dias.');
+  // chamadas vistas nas fontes, ainda sem conferência: ficam embaixo dos editais conferidos
+  const novas = nots.filter((n) => n.chamada).slice(0, 8);
+  if (novas.length) $('ed-novas').replaceChildren(...novas.map(itemNoticia)); else vazio($('ed-novas'), t('sem_chamadas'));
 
-  const nomes = [...new Set([...NOV.noticias, ...NOV.videos].map((n) => n.fonte_nome).filter(Boolean))];
-  if (nomes.length) $('fontes').textContent = 'Fontes com itens agora: ' + nomes.join(', ') + '.';
+  const nomes = [...new Set([...nots, ...vids].map((n) => n.fonte_nome).filter(Boolean))];
+  $('fontes').textContent = nomes.length ? t('fontes_agora') + nomes.join(', ') + '.' : '';
 }
 
 /* ---------- Cursos gratuitos (lista conferida à mão em cursos.json) ---------- */
-const GRUPO = { governo: ['Brasil · público', 'gov'], publico: ['Brasil · público', 'gov'],
-  internacional: ['Internacional', 'int'], universidade: ['Internacional', 'int'], ong: ['Sem fins lucrativos', ''] };
+const GRUPO = { governo: ['cur_br', 'gov'], publico: ['cur_br', 'gov'], internacional: ['cur_int', 'int'], universidade: ['cur_int', 'int'], ong: ['cur_ong', ''] };
+const campo = (c, k) => (lang === 'en' && c[k + '_en']) || c[k];
+
 async function cursos() {
   const alvo = $('cur-lista');
+  const box = $('cur-filtros');
   try {
     const C = await lerJson('cursos.json');
-    const lista = C.cursos || [];
+    const lista = (C.cursos || []).filter((c) => (c.areas || ['br']).includes(area));
     $('n-cursos').textContent = lista.length || '';
-    if (!lista.length) return vazio(alvo, 'Cursos em breve.');
+    if (!lista.length) { box.replaceChildren(); return vazio(alvo, t('sem_cursos')); }
     const cards = lista.map((c) => {
-      const [rot, cls] = GRUPO[c.tipo] || ['', ''];
-      const meta = el('div', { class: 'meta' }, rot ? el('span', { class: 'tag ' + cls }, rot) : null, el('span', {}, c.quem));
-      const card = el('article', { class: 'card', 'data-g': rot }, meta, el('h3', {}, c.nome), el('p', { style: 'margin:0' }, c.texto),
-        c.detalhe ? el('div', { class: 'meta' }, c.detalhe) : null,
-        el('div', { class: 'acoes' }, aExterno(c.link, 'Ver os cursos', 'btn cheio')));
-      return card;
+      const [k, cls] = GRUPO[c.tipo] || ['', ''];
+      const rot = k ? t(k) : '';
+      const meta = el('div', { class: 'meta' }, rot ? el('span', { class: 'tag ' + cls }, rot) : null, el('span', {}, campo(c, 'quem')));
+      return el('article', { class: 'card', 'data-g': k }, meta, el('h3', {}, campo(c, 'nome')), el('p', { class: 'txt' }, campo(c, 'texto')),
+        c.detalhe ? el('div', { class: 'meta' }, campo(c, 'detalhe')) : null,
+        el('div', { class: 'acoes' }, aExterno(c.link, t('ver_cursos'), 'btn cheio')));
     });
     alvo.replaceChildren(...cards);
-    // filtro simples: Todos / Brasil · público / Internacional
-    const box = $('cur-filtros');
-    const ops = ['Todos', 'Brasil · público', 'Internacional'];
-    box.replaceChildren(...ops.map((o, i) => el('button', { type: 'button', 'data-f': o, 'aria-pressed': String(i === 0) }, o)));
+    // filtro simples só no Brasil, onde há cursos públicos daqui e internacionais
+    if (area !== 'br') { box.replaceChildren(); return; }
+    const ops = [['', t('cur_todos')], ['cur_br', t('cur_br')], ['cur_int', t('cur_int')]];
+    box.replaceChildren(...ops.map(([k, rot], i) => el('button', { type: 'button', 'data-f': k, 'aria-pressed': String(i === 0) }, rot)));
     box.onclick = (ev) => {
       const b = ev.target.closest('button[data-f]');
       if (!b) return;
       for (const x of box.children) x.setAttribute('aria-pressed', String(x === b));
-      for (const k of cards) k.hidden = !(b.dataset.f === 'Todos' || k.dataset.g === b.dataset.f);
+      for (const card of cards) card.hidden = !(b.dataset.f === '' || card.dataset.g === b.dataset.f);
     };
   } catch (err) {
-    vazio(alvo, 'Não deu para carregar os cursos agora.');
+    box.replaceChildren();
+    vazio(alvo, t('erro_cursos'));
   }
 }
 
-editais();
-novidades();
-cursos();
+function tudo() {
+  textosFixos();
+  if (!NOV) $('atual-txt').textContent = t('carregando');
+  editais();
+  novidades();
+  cursos();
+}
+tudo();

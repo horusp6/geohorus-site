@@ -9,8 +9,11 @@
 <title>Radar GEO HORUS · editais, notícias e videoaulas de restauração, CAR e geoprocessamento</title>
 <meta name="description" content="Editais abertos de restauração, notícias de fontes oficiais, videoaulas e cursos gratuitos de meio ambiente e geoprocessamento. Atualizado todo dia pela GEO HORUS.">
 <link rel="canonical" href="https://geohorus.com/radar/">
+<link rel="alternate" hreflang="pt-BR" href="https://geohorus.com/radar/">
+<link rel="alternate" hreflang="en" href="https://geohorus.com/radar/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://geohorus.com/radar/">
 <meta property="og:title" content="Radar GEO HORUS">
-<meta property="og:description" content="Editais abertos, notícias, videoaulas e cursos gratuitos de restauração, CAR e geoprocessamento.">
+<meta property="og:description" content="Editais abertos, notícias, videoaulas e cursos gratuitos de restauração, CAR e geoprocessamento. Também em inglês, com chamadas e cursos da Europa e da América do Norte.">
 <meta property="og:image" content="https://geohorus.com/img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,6 +49,7 @@ header.top nav a:hover{color:#fff}
 .abas{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-top:22px;overflow-x:auto;scrollbar-width:none}
 .abas button{font:600 15px var(--f-body);color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;cursor:pointer;white-space:nowrap}
 .abas button[aria-selected="true"]{color:var(--ink);border-color:var(--red)}
+.abas button .n:empty{display:none}
 .abas button .n{font-size:12px;background:var(--soft);color:var(--ink);border-radius:999px;padding:1px 7px;margin-left:6px}
 
 section.painel{padding:18px 0 40px}
@@ -85,63 +89,88 @@ dt{color:var(--muted)} dd{margin:0}
 .chamada .btn{background:#fff;color:var(--ink);border-color:#fff}
 footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:12.5px;color:var(--muted)}
 footer p{margin:0 0 6px}
+.idioma{display:flex;gap:2px;background:rgba(255,255,255,.08);border-radius:999px;padding:3px}
+.idioma button{font:600 12.5px var(--f-body);color:#cfe6e1;background:none;border:0;border-radius:999px;padding:4px 10px;cursor:pointer}
+.idioma button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+.direita{display:flex;align-items:center;gap:14px}
+.regioes{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.regioes button{font:600 14px var(--f-body);border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer}
+.regioes button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.regioes .rot{font-size:13px;color:var(--muted);align-self:center;margin-right:4px}
+#area-nota{font-size:13px;color:var(--muted);margin:10px 0 0}
+.tag.soon{background:#EDE7F6;color:#5B3E96}
+.card p.txt{margin:0;font-size:14px}
 @media (max-width:560px){header.top nav{display:none}.lista .card{flex-direction:column}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="marca" href="/">GEO <span>HORUS</span></a>
-  <nav><a href="/">Início</a><a href="/mapa-editais/">Mapa de editais</a><a href="#editais">Radar</a></nav>
+  <div class="direita">
+    <nav><a href="/" data-t="nav_inicio">Início</a><a href="/mapa-editais/" data-t="nav_mapa">Mapa de editais</a></nav>
+    <div class="idioma" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="pt" aria-pressed="true" lang="pt-BR">PT</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+    </div>
+  </div>
 </div></header>
 
 <main class="wrap">
   <div class="hero">
     <h1>Radar GEO HORUS</h1>
-    <p>Editais abertos de restauração, notícias de fontes oficiais, videoaulas e cursos gratuitos de meio ambiente e geoprocessamento. Tudo num lugar, com link para a fonte.</p>
-    <span class="atual" id="atual"><i></i>carregando…</span>
+    <p data-t="sub">Editais abertos de restauração, notícias de fontes oficiais, videoaulas e cursos gratuitos de meio ambiente e geoprocessamento. Tudo num lugar, com link para a fonte.</p>
+    <div class="regioes" role="group" aria-label="Região">
+      <span class="rot" data-t="ver">Ver oportunidades de:</span>
+      <button type="button" data-area="br" aria-pressed="true" data-t="area_br">Brasil</button>
+      <button type="button" data-area="eu" aria-pressed="false" data-t="area_eu">Europa</button>
+      <button type="button" data-area="na" aria-pressed="false" data-t="area_na">América do Norte</button>
+    </div>
+    <p id="area-nota" hidden></p>
+    <span class="atual" id="atual"><i></i><span id="atual-txt">carregando…</span></span>
   </div>
 
-  <div class="abas" role="tablist" aria-label="Seções do Radar">
-    <button role="tab" id="t-editais" aria-controls="p-editais" data-aba="editais">Editais<span class="n" id="n-editais"></span></button>
-    <button role="tab" id="t-noticias" aria-controls="p-noticias" data-aba="noticias">Notícias<span class="n" id="n-noticias"></span></button>
-    <button role="tab" id="t-videos" aria-controls="p-videos" data-aba="videos">Videoaulas<span class="n" id="n-videos"></span></button>
-    <button role="tab" id="t-cursos" aria-controls="p-cursos" data-aba="cursos">Cursos grátis<span class="n" id="n-cursos"></span></button>
+  <div class="abas" role="tablist" aria-label="Radar">
+    <button role="tab" id="t-editais" aria-controls="p-editais" data-aba="editais"><span data-t="aba_editais">Editais</span><span class="n" id="n-editais"></span></button>
+    <button role="tab" id="t-noticias" aria-controls="p-noticias" data-aba="noticias"><span data-t="aba_noticias">Notícias</span><span class="n" id="n-noticias"></span></button>
+    <button role="tab" id="t-videos" aria-controls="p-videos" data-aba="videos"><span data-t="aba_videos">Videoaulas</span><span class="n" id="n-videos"></span></button>
+    <button role="tab" id="t-cursos" aria-controls="p-cursos" data-aba="cursos"><span data-t="aba_cursos">Cursos grátis</span><span class="n" id="n-cursos"></span></button>
   </div>
 
   <section class="painel" role="tabpanel" id="p-editais" aria-labelledby="t-editais">
-    <p class="nota" id="ed-nota">Editais conferidos pela GEO HORUS na fonte oficial. Edital com prazo vencido sai da lista sozinho. Leia sempre o edital oficial antes de montar uma proposta.</p>
+    <p class="nota" id="ed-nota"></p>
     <div class="grade" id="ed-lista"></div>
-    <h2 class="sub">Chamadas que apareceram nas fontes</h2>
-    <p class="nota">Encontradas pelo robô nas notícias das fontes oficiais. <strong>Ainda não conferidas</strong> pela GEO HORUS.</p>
+    <h2 class="sub" data-t="novas_tit">Chamadas que apareceram nas fontes</h2>
+    <p class="nota" data-t="novas_nota">Encontradas pelo robô nas notícias das fontes oficiais. Ainda não conferidas pela GEO HORUS.</p>
     <div class="lista" id="ed-novas"></div>
   </section>
 
   <section class="painel" role="tabpanel" id="p-noticias" aria-labelledby="t-noticias" hidden>
-    <div class="filtros" id="filtros" aria-label="Filtrar por tema"></div>
+    <p class="nota" id="not-nota" hidden></p>
+    <div class="filtros" id="filtros" aria-label="Filtro"></div>
     <div class="lista" id="not-lista"></div>
   </section>
 
   <section class="painel" role="tabpanel" id="p-videos" aria-labelledby="t-videos" hidden>
-    <p class="nota">Vídeos novos de canais oficiais. O vídeo abre no YouTube, no canal de quem fez.</p>
+    <p class="nota" data-t="vid_nota">Vídeos novos de canais oficiais. O vídeo abre no YouTube, no canal de quem fez.</p>
     <div class="grade" id="vid-lista"></div>
   </section>
 
   <section class="painel" role="tabpanel" id="p-cursos" aria-labelledby="t-cursos" hidden>
-    <p class="nota">Cursos gratuitos de meio ambiente e geoprocessamento oferecidos por governo, órgãos públicos, universidades e organismos internacionais. A inscrição é feita no site de cada um.</p>
-    <div class="filtros" id="cur-filtros" aria-label="Filtrar cursos"></div>
+    <p class="nota" data-t="cur_nota">Cursos gratuitos de meio ambiente e geoprocessamento oferecidos por governo, órgãos públicos, universidades e organismos internacionais. A inscrição é feita no site de cada um.</p>
+    <div class="filtros" id="cur-filtros" aria-label="Filtro"></div>
     <div class="grade" id="cur-lista"></div>
   </section>
 
   <div class="chamada">
-    <p><strong>Achou um edital ou tem um problema com CAR, georreferenciamento ou licença?</strong> A GEO HORUS ajuda a montar o mapa, a proposta e a documentação.</p>
-    <a class="btn" href="https://wa.me/5582988537763?text=Ol%C3%A1!%20Vim%20pelo%20Radar%20da%20GEO%20HORUS." rel="noopener" target="_blank">Falar no WhatsApp</a>
+    <p id="cta-txt"><strong>Achou um edital ou tem um problema com CAR, georreferenciamento ou licença?</strong> A GEO HORUS ajuda a montar o mapa, a proposta e a documentação.</p>
+    <a class="btn" id="cta-btn" href="https://wa.me/5582988537763?text=Ol%C3%A1!%20Vim%20pelo%20Radar%20da%20GEO%20HORUS." rel="noopener" target="_blank">Falar no WhatsApp</a>
   </div>
 </main>
 
 <footer><div class="wrap">
-  <p>Notícias e vídeos vêm de uma lista fechada de fontes oficiais e são lidos todo dia por um robô. Mostramos só o título, a data e o link: o conteúdo é de cada fonte.</p>
+  <p data-t="rodape">Notícias e vídeos vêm de uma lista fechada de fontes oficiais e são lidos todo dia por um robô. Mostramos só o título, a data e o link: o conteúdo é de cada fonte.</p>
   <p id="fontes"></p>
-  <p>GEO HORUS · Paulo Santos Neto, geógrafo · <a href="/">geohorus.com</a></p>
+  <p>GEO HORUS · Paulo Santos Neto, <span data-t="geografo">geógrafo</span> · <a href="/">geohorus.com</a> · <a href="mailto:paulo@geohorus.com">paulo@geohorus.com</a></p>
 </div></footer>
 <script src="radar.js" defer></script>
 </body>

@@ -1,30 +1,335 @@
 {
-  "_como_editar": "Lista FECHADA de fontes do Radar. O robô (radar/scripts/atualizar_radar.py) só lê o que está aqui. Para tirar uma notícia do ar, cole o link dela em 'ocultar'. 'filtrar': false = todos os itens da fonte entram (fonte 100% do tema); true = só entram itens que batem com algum tema.",
+  "_como_editar": "Lista FECHADA de fontes do Radar. O robô (radar/scripts/atualizar_radar.py) só lê o que está aqui. Para tirar uma notícia do ar, cole o link dela em 'ocultar'. 'filtrar': false = todos os itens da fonte entram (fonte 100% do tema); true = só entram itens que batem com algum tema. 'area': br (padrão), eu (Europa), na (América do Norte) ou int (aparece em Europa e América do Norte). Fontes de fora também são só oficiais (agências, governos, ONU).",
   "noticias": [
-    {"id": "mapbiomas", "nome": "MapBiomas", "url": "https://brasil.mapbiomas.org/feed/", "filtrar": false},
-    {"id": "ibama", "nome": "Ibama", "url": "https://www.gov.br/ibama/pt-br/assuntos/noticias/RSS", "filtrar": true},
-    {"id": "fapeal", "nome": "FAPEAL", "url": "https://www.fapeal.br/feed/", "filtrar": true},
-    {"id": "funbio", "nome": "Funbio", "url": "https://www.funbio.org.br/feed/", "filtrar": true},
-    {"id": "ocf", "nome": "Observatório do Código Florestal", "url": "https://observatorioflorestal.org.br/feed/", "filtrar": false},
-    {"id": "pacto", "nome": "Pacto pela Restauração da Mata Atlântica", "url": "https://pactomataatlantica.org.br/feed/", "filtrar": false},
-    {"id": "wri", "nome": "WRI Brasil", "url": "https://www.wribrasil.org.br/rss.xml", "filtrar": true},
-    {"id": "oeco", "nome": "((o))eco", "url": "https://oeco.org.br/feed/", "filtrar": true}
+    {
+      "id": "mapbiomas",
+      "nome": "MapBiomas",
+      "url": "https://brasil.mapbiomas.org/feed/",
+      "filtrar": false
+    },
+    {
+      "id": "ibama",
+      "nome": "Ibama",
+      "url": "https://www.gov.br/ibama/pt-br/assuntos/noticias/RSS",
+      "filtrar": true
+    },
+    {
+      "id": "fapeal",
+      "nome": "FAPEAL",
+      "url": "https://www.fapeal.br/feed/",
+      "filtrar": true
+    },
+    {
+      "id": "funbio",
+      "nome": "Funbio",
+      "url": "https://www.funbio.org.br/feed/",
+      "filtrar": true
+    },
+    {
+      "id": "ocf",
+      "nome": "Observatório do Código Florestal",
+      "url": "https://observatorioflorestal.org.br/feed/",
+      "filtrar": false
+    },
+    {
+      "id": "pacto",
+      "nome": "Pacto pela Restauração da Mata Atlântica",
+      "url": "https://pactomataatlantica.org.br/feed/",
+      "filtrar": false
+    },
+    {
+      "id": "wri",
+      "nome": "WRI Brasil",
+      "url": "https://www.wribrasil.org.br/rss.xml",
+      "filtrar": true
+    },
+    {
+      "id": "oeco",
+      "nome": "((o))eco",
+      "url": "https://oeco.org.br/feed/",
+      "filtrar": true
+    },
+    {
+      "id": "esa-eo",
+      "nome": "ESA · Observing the Earth",
+      "url": "https://www.esa.int/rssfeed/Applications/Observing_the_Earth",
+      "filtrar": false,
+      "area": "eu"
+    },
+    {
+      "id": "eea",
+      "nome": "European Environment Agency",
+      "url": "https://www.eea.europa.eu/en/newsroom/rss-feeds/eeas-press-releases-rss",
+      "filtrar": true,
+      "area": "eu"
+    },
+    {
+      "id": "eea-artigos",
+      "nome": "European Environment Agency",
+      "url": "https://www.eea.europa.eu/en/newsroom/rss-feeds/featured-articles-rss",
+      "filtrar": true,
+      "area": "eu"
+    },
+    {
+      "id": "nasa-earthdata",
+      "nome": "NASA Earthdata",
+      "url": "https://www.earthdata.nasa.gov/rss.xml",
+      "filtrar": true,
+      "area": "na"
+    },
+    {
+      "id": "nasa-eo",
+      "nome": "NASA Earth Observatory",
+      "url": "https://earthobservatory.nasa.gov/feeds/earth-observatory.rss",
+      "filtrar": true,
+      "area": "na"
+    },
+    {
+      "id": "usgs-landsat",
+      "nome": "USGS Landsat",
+      "url": "https://www.usgs.gov/science-support/landsat-missions/news/feed",
+      "filtrar": false,
+      "area": "na"
+    },
+    {
+      "id": "gfw",
+      "nome": "Global Forest Watch (WRI)",
+      "url": "https://www.globalforestwatch.org/blog/feed/",
+      "filtrar": false,
+      "area": "int"
+    }
   ],
   "videos": [
-    {"id": "yt-mapbiomas", "nome": "MapBiomas Brasil", "canal": "UCYXyUt65II43fvpeEJTmXZQ", "filtrar": false},
-    {"id": "yt-qgisbrasil", "nome": "QGIS Brasil", "canal": "UCsvAnywzNWZnorEjFLmjkbQ", "filtrar": false},
-    {"id": "yt-embrapa", "nome": "Embrapa", "canal": "UCW0ZdZjp_1NjVi7FQeuvOZw", "filtrar": true},
-    {"id": "yt-ibge", "nome": "IBGE", "canal": "UCvvMwDTf_LG68j83N-esY-A", "filtrar": true},
-    {"id": "yt-wri", "nome": "WRI Brasil", "canal": "UCe3NQMOYieE0ngP5hIlnRcg", "filtrar": true}
+    {
+      "id": "yt-mapbiomas",
+      "nome": "MapBiomas Brasil",
+      "canal": "UCYXyUt65II43fvpeEJTmXZQ",
+      "filtrar": false
+    },
+    {
+      "id": "yt-qgisbrasil",
+      "nome": "QGIS Brasil",
+      "canal": "UCsvAnywzNWZnorEjFLmjkbQ",
+      "filtrar": false
+    },
+    {
+      "id": "yt-embrapa",
+      "nome": "Embrapa",
+      "canal": "UCW0ZdZjp_1NjVi7FQeuvOZw",
+      "filtrar": true
+    },
+    {
+      "id": "yt-ibge",
+      "nome": "IBGE",
+      "canal": "UCvvMwDTf_LG68j83N-esY-A",
+      "filtrar": true
+    },
+    {
+      "id": "yt-wri",
+      "nome": "WRI Brasil",
+      "canal": "UCe3NQMOYieE0ngP5hIlnRcg",
+      "filtrar": true
+    },
+    {
+      "id": "yt-esa",
+      "nome": "European Space Agency",
+      "canal": "UCIBaDdAbGlFDeS33shmlD0A",
+      "filtrar": true,
+      "area": "eu"
+    },
+    {
+      "id": "yt-nasa",
+      "nome": "NASA",
+      "canal": "UCLA_DiR1FfKNvjuUpBHmylQ",
+      "filtrar": true,
+      "area": "na"
+    }
   ],
   "temas": {
-    "restauracao": {"rotulo": "Restauração", "termos": ["restauracao", "restaurar", "reflorestamento", "recomposicao", "regeneracao", "recuperacao de areas degradadas", "areas degradadas", "prad", "mudas", "sementes nativas", "viveiro", "viveiros", "agrofloresta", "agroflorestais", "agroflorestal", "plantio de arvores", "nascentes"]},
-    "car": {"rotulo": "CAR e Código Florestal", "termos": ["cadastro ambiental rural", "sicar", "codigo florestal", "reserva legal", "area de preservacao permanente", "areas de preservacao permanente", "programa de regularizacao ambiental", "regularizacao ambiental"]},
-    "terra": {"rotulo": "Terra e licenças", "termos": ["licenciamento", "licenca ambiental", "licencas ambientais", "outorga", "estudo de impacto", "condicionantes", "georreferenciamento", "sigef", "incra", "regularizacao fundiaria", "titulacao"]},
-    "geo": {"rotulo": "Satélite e mapas", "termos": ["geoprocessamento", "sensoriamento remoto", "satelite", "satelites", "imagens de satelite", "mapbiomas", "sentinel", "landsat", "qgis", "earth engine", "lidar", "drone", "drones", "mapeamento", "deter", "prodes", "alertas de desmatamento"]},
-    "editais": {"rotulo": "Editais e chamadas", "termos": ["edital", "editais", "chamada publica", "chamamento", "inscricoes abertas", "inscricoes ate", "premio", "selecao de projetos", "submissao de propostas"]},
-    "desmatamento": {"rotulo": "Desmatamento e fogo", "termos": ["desmatamento", "desmate", "queimada", "queimadas", "incendio", "incendios", "fogo"]}
+    "restauracao": {
+      "rotulo": "Restauração",
+      "termos": [
+        "restauracao",
+        "restaurar",
+        "reflorestamento",
+        "recomposicao",
+        "regeneracao",
+        "recuperacao de areas degradadas",
+        "areas degradadas",
+        "prad",
+        "mudas",
+        "sementes nativas",
+        "viveiro",
+        "viveiros",
+        "agrofloresta",
+        "agroflorestais",
+        "agroflorestal",
+        "plantio de arvores",
+        "nascentes",
+        "restoration",
+        "restore",
+        "restoring",
+        "reforestation",
+        "afforestation",
+        "regeneration",
+        "degraded land",
+        "degraded lands",
+        "tree planting",
+        "seedlings",
+        "nursery",
+        "agroforestry",
+        "rewilding",
+        "wetland",
+        "wetlands",
+        "nature restoration law"
+      ],
+      "rotulo_en": "Restoration"
+    },
+    "car": {
+      "rotulo": "CAR e Código Florestal",
+      "termos": [
+        "cadastro ambiental rural",
+        "sicar",
+        "codigo florestal",
+        "reserva legal",
+        "area de preservacao permanente",
+        "areas de preservacao permanente",
+        "programa de regularizacao ambiental",
+        "regularizacao ambiental",
+        "land registry",
+        "cadastre",
+        "forest code",
+        "eudr",
+        "deforestation regulation",
+        "deforestation-free",
+        "land tenure"
+      ],
+      "rotulo_en": "Land and forest policy"
+    },
+    "terra": {
+      "rotulo": "Terra e licenças",
+      "termos": [
+        "licenciamento",
+        "licenca ambiental",
+        "licencas ambientais",
+        "outorga",
+        "estudo de impacto",
+        "condicionantes",
+        "georreferenciamento",
+        "sigef",
+        "incra",
+        "regularizacao fundiaria",
+        "titulacao",
+        "environmental impact",
+        "environmental permit",
+        "permitting",
+        "land use",
+        "land cover",
+        "land rights",
+        "land degradation"
+      ],
+      "rotulo_en": "Land and permits"
+    },
+    "geo": {
+      "rotulo": "Satélite e mapas",
+      "termos": [
+        "geoprocessamento",
+        "sensoriamento remoto",
+        "satelite",
+        "satelites",
+        "imagens de satelite",
+        "mapbiomas",
+        "sentinel",
+        "landsat",
+        "qgis",
+        "earth engine",
+        "lidar",
+        "drone",
+        "drones",
+        "mapeamento",
+        "deter",
+        "prodes",
+        "alertas de desmatamento",
+        "remote sensing",
+        "earth observation",
+        "satellite",
+        "satellites",
+        "satellite data",
+        "satellite imagery",
+        "copernicus",
+        "sentinel-1",
+        "sentinel-2",
+        "gis",
+        "geospatial",
+        "mapping",
+        "map",
+        "maps",
+        "hyperspectral",
+        "radar",
+        "sar",
+        "nisar",
+        "gedi",
+        "harmonized landsat"
+      ],
+      "rotulo_en": "Satellites and maps"
+    },
+    "editais": {
+      "rotulo": "Editais e chamadas",
+      "termos": [
+        "edital",
+        "editais",
+        "chamada publica",
+        "chamamento",
+        "inscricoes abertas",
+        "inscricoes ate",
+        "premio",
+        "selecao de projetos",
+        "submissao de propostas",
+        "call for proposals",
+        "calls for proposals",
+        "funding opportunity",
+        "funding opportunities",
+        "grant",
+        "grants",
+        "prize",
+        "apply now",
+        "applications open",
+        "request for proposals"
+      ],
+      "rotulo_en": "Funding and calls"
+    },
+    "desmatamento": {
+      "rotulo": "Desmatamento e fogo",
+      "termos": [
+        "desmatamento",
+        "desmate",
+        "queimada",
+        "queimadas",
+        "incendio",
+        "incendios",
+        "fogo",
+        "deforestation",
+        "forest loss",
+        "tree cover loss",
+        "wildfire",
+        "wildfires",
+        "fire",
+        "fires",
+        "burned area",
+        "burn scar"
+      ],
+      "rotulo_en": "Deforestation and fire"
+    }
   },
-  "regiao": ["alagoas", "maceio", "caatinga", "mata atlantica", "nordeste", "semiarido", "sergipe", "pernambuco"],
+  "regiao": [
+    "alagoas",
+    "maceio",
+    "caatinga",
+    "mata atlantica",
+    "nordeste",
+    "semiarido",
+    "sergipe",
+    "pernambuco"
+  ],
   "ocultar": []
 }
