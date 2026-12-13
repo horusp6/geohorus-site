@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-13T01:15Z",
+ "atualizado": "2026-12-13T12:53Z",
  "_aviso": "Gerado pelo robô radar/scripts/atualizar_radar.py. Não editar à mão: para tirar um item, use 'ocultar' em fontes.json.",
  "temas": {
   "restauracao": "Restauração",
@@ -8,6 +8,14 @@
   "geo": "Satélite e mapas",
   "editais": "Editais e chamadas",
   "desmatamento": "Desmatamento e fogo"
+ },
+ "temas_en": {
+  "restauracao": "Restoration",
+  "car": "Land and forest policy",
+  "terra": "Land and permits",
+  "geo": "Satellites and maps",
+  "editais": "Funding and calls",
+  "desmatamento": "Deforestation and fire"
  },
  "noticias": [
   {
@@ -20,7 +28,21 @@
     "desmatamento"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "What's new in openEO: Gamma0 RTC backscatter and accurate Sentinel-2 viewing angles",
+   "link": "https://dataspace.copernicus.eu/news/2026-12-11-whats-new-openeo-gamma0-rtc-backscatter-and-accurate-sentinel-2-viewing-angles",
+   "data": "2026-12-11",
+   "fonte": "cdse",
+   "fonte_nome": "Copernicus Data Space",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu"
   },
   {
    "titulo": "Sociedade civil e ONGs pedem regulamentação da profissão de brigadista florestal",
@@ -32,7 +54,8 @@
     "desmatamento"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Ibama rejeita último recurso e encerra licenciamento de termelétrica a gás no DF",
@@ -44,7 +67,8 @@
     "terra"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Grilagem de terras avança junto com a devastação do Cerrado no Matopiba",
@@ -56,7 +80,8 @@
     "desmatamento"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Com 8,3 mi de hectares em restauração, Brasil avança na estruturação de um novo setor da economia",
@@ -68,7 +93,8 @@
     "restauracao"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Brasil chega a 8,3 milhões de hectares em restauração; próximo passo é estruturar o setor econômico da restauração",
@@ -80,7 +106,21 @@
     "restauracao"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Copernicus Sentinel-5 Precursor (S5P) – UPAS processor v3.0.2 operational switch",
+   "link": "https://dataspace.copernicus.eu/news/2026-12-10-copernicus-sentinel-5-precursor-s5p-upas-processor-v302-operational-switch",
+   "data": "2026-12-10",
+   "fonte": "cdse",
+   "fonte_nome": "Copernicus Data Space",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu"
   },
   {
    "titulo": "Chamada aberta para serviço para criação de conteúdo e design para mídias sociais e comunicação digital",
@@ -92,7 +132,8 @@
     "car"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Os alertas da ciência climática em 2026",
@@ -107,6 +148,33 @@
    "chamada": false
   },
   {
+   "titulo": "New Geospatial AI Playbook: A Guide Across the Machine-Learning Workflow",
+   "link": "https://dataspace.copernicus.eu/news/2026-12-9-new-geospatial-ai-playbook-guide-across-machine-learning-workflow",
+   "data": "2026-12-09",
+   "fonte": "cdse",
+   "fonte_nome": "Copernicus Data Space",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu"
+  },
+  {
+   "titulo": "Hunting for Hidden Fires in the Amazon",
+   "link": "https://science.nasa.gov/earth/earth-observatory/hunting-for-hidden-fires-in-the-amazon/",
+   "data": "2026-12-09",
+   "fonte": "nasa-earth",
+   "fonte_nome": "NASA Earth",
+   "temas": [
+    "geo",
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "na"
+  },
+  {
    "titulo": "Floresta Viva destina R$ 10,4 milhões para restauração de terras indígenas",
    "link": "https://www.funbio.org.br/floresta-viva-destina-r-104-milhoes-para-restauracao-de-terras-indigenas/",
    "data": "2026-12-09",
@@ -116,7 +184,8 @@
     "restauracao"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Bioeconomia na Amazônia Legal tem PIB estimado em US$ 4,8 bilhões e gera 468 mil empregos",
@@ -128,7 +197,8 @@
     "desmatamento"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Amazônia registra superfície de água abaixo da média de janeiro a outubro de 2026",
@@ -138,7 +208,8 @@
    "fonte_nome": "MapBiomas",
    "temas": [],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Monitorar a restauração fortalece organizações na Amazônia",
@@ -150,7 +221,47 @@
     "restauracao"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "From the surface to the roots: Copernicus expands soil moisture monitoring worldwide",
+   "link": "https://dataspace.copernicus.eu/news/2026-12-7-surface-roots-copernicus-expands-soil-moisture-monitoring-worldwide",
+   "data": "2026-12-07",
+   "fonte": "cdse",
+   "fonte_nome": "Copernicus Data Space",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu"
+  },
+  {
+   "titulo": "Copernicus Browser is fully translated to all EU official languages",
+   "link": "https://dataspace.copernicus.eu/news/2026-12-7-copernicus-browser-fully-translated-all-eu-official-languages",
+   "data": "2026-12-07",
+   "fonte": "cdse",
+   "fonte_nome": "Copernicus Data Space",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu"
+  },
+  {
+   "titulo": "A Greener Anatahan",
+   "link": "https://science.nasa.gov/earth/earth-observatory/a-greener-anatahan/",
+   "data": "2026-12-07",
+   "fonte": "nasa-earth",
+   "fonte_nome": "NASA Earth",
+   "temas": [
+    "terra"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "na"
   },
   {
    "titulo": "Proposta de orçamento do MMA é de R$ 4,9 bilhões",
@@ -224,7 +335,21 @@
     "geo"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "CDSE Interactive Christmas Workshop: From Satellite Imagery to Art Prints",
+   "link": "https://dataspace.copernicus.eu/news/2026-12-4-cdse-interactive-christmas-workshop-satellite-imagery-art-prints",
+   "data": "2026-12-04",
+   "fonte": "cdse",
+   "fonte_nome": "Copernicus Data Space",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu"
   },
   {
    "titulo": "Brigadistas do ICMBio viajam do Rio de Janeiro ao Pará para reforçar combate ao fogo",
@@ -239,6 +364,46 @@
    "chamada": false
   },
   {
+   "titulo": "10 unusual sights captured by NOAA’s GOES-R satellites",
+   "link": "https://www.noaa.gov/news/10-unusual-sights-captured-by-noaas-goes-r-series-satellites-ext",
+   "data": "2026-12-04",
+   "fonte": "noaa",
+   "fonte_nome": "NOAA",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "na"
+  },
+  {
+   "titulo": "Pixels & Parcels – Managing New Mexico’s Water with Landsat",
+   "link": "https://science.nasa.gov/earth/pixels-parcels-managing-new-mexicos-water-with-landsat/",
+   "data": "2026-12-03",
+   "fonte": "nasa-earth",
+   "fonte_nome": "NASA Earth",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "na"
+  },
+  {
+   "titulo": "NOAA advances the future of fire detection",
+   "link": "https://www.noaa.gov/news-release/noaa-advances-future-of-fire-detection",
+   "data": "2026-12-02",
+   "fonte": "noaa",
+   "fonte_nome": "NOAA",
+   "temas": [
+    "geo",
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "na"
+  },
+  {
    "titulo": "Garimpo ocupa quase o dobro da área de mineração industrial no país",
    "link": "https://brasil.mapbiomas.org/garimpo-ocupa-quase-o-dobro-da-area-de-mineracao-industrial-no-pais/",
    "data": "2026-12-02",
@@ -248,7 +413,34 @@
     "geo"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Copernicus Sentinel-3A unavailability notice for IP Manoeuvre #167 planned on 03/12/2026 [DOY 337]",
+   "link": "https://dataspace.copernicus.eu/news/2026-12-2-copernicus-sentinel-3a-unavailability-notice-ip-manoeuvre-167-planned-03122026-doy",
+   "data": "2026-12-02",
+   "fonte": "cdse",
+   "fonte_nome": "Copernicus Data Space",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu"
+  },
+  {
+   "titulo": "Copernicus Browser reaches more than one million visitors in 30 days!",
+   "link": "https://dataspace.copernicus.eu/news/2026-11-30-copernicus-browser-reaches-more-one-million-visitors-30-days",
+   "data": "2026-11-30",
+   "fonte": "cdse",
+   "fonte_nome": "Copernicus Data Space",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu"
   },
   {
    "titulo": "Planejamento Estratégico 2026-2029: Pacto se reúne para construir os próximos passos do movimento",
@@ -260,7 +452,8 @@
     "restauracao"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Pacto realiza capacitação de Regeneração Natural Assistida na região Nordeste",
@@ -272,7 +465,8 @@
     "restauracao"
    ],
    "regiao": true,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Minutos da Ciência fala sobre os perigos da poluição de incêndios florestais",
@@ -284,7 +478,8 @@
     "desmatamento"
    ],
    "regiao": true,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "O que ficou da COP31 e o que segue para a COP32",
@@ -300,6 +495,19 @@
    "chamada": false
   },
   {
+   "titulo": "Hurricane season wrap-up: El Nino fueled record number of Pacific storms but calmed Atlantic",
+   "link": "https://www.noaa.gov/news-release/hurricane-season-wrap-up-el-nino-fueled-record-number-of-pacific-storms-but-calmed-atlantic",
+   "data": "2026-11-24",
+   "fonte": "noaa",
+   "fonte_nome": "NOAA",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "na"
+  },
+  {
    "titulo": "Florestas que geram valor: painel debate CRA, certificação e serviços ecossistêmicos no III Seminário de Incentivos Econômicos para a Conservação da Natureza",
    "link": "https://observatorioflorestal.org.br/florestas-que-geram-valor-painel-debate-cra-certificacao-e-servicos-ecossistemicos-no-iii-seminario-de-incentivos-economicos-para-a-conservacao-da-natureza/",
    "data": "2026-11-19",
@@ -310,7 +518,8 @@
     "car"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "De cada 10 hectares de vegetação nativa substituídos por usinas solares e eólicas no Brasil, oito estão na Caatinga",
@@ -320,7 +529,21 @@
    "fonte_nome": "MapBiomas",
    "temas": [],
    "regiao": true,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "2025 fire season: official data from 35 countries show how record season unfolded",
+   "link": "https://joint-research-centre.ec.europa.eu/jrc-news-and-updates/2025-fire-season-official-data-35-countries-show-how-record-season-unfolded-2026-11-17_en",
+   "data": "2026-11-16",
+   "fonte": "jrc",
+   "fonte_nome": "EU Joint Research Centre",
+   "temas": [
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu"
   },
   {
    "titulo": "Planalto da Bacia do Alto Paraguai perdeu 6,7 milhões de hectares de vegetação nativa em quatro décadas",
@@ -333,7 +556,8 @@
     "desmatamento"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Edital Nº 06/2026 – PNAGEI Centelha 3 Alagoas – Fapeal/Secti-AL/Sebrae-AL",
@@ -355,7 +579,8 @@
    "fonte_nome": "MapBiomas",
    "temas": [],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Mobility Confap Italy 2026",
@@ -370,6 +595,19 @@
    "chamada": false
   },
   {
+   "titulo": "Ten citizen-led energy communities win the first EU Prize for Governance Innovations in Energy Communities",
+   "link": "https://research-and-innovation.ec.europa.eu/news/all-research-and-innovation-news/ten-citizen-led-energy-communities-win-first-eu-prize-governance-innovations-energy-communities-2026-11-10_en",
+   "data": "2026-11-09",
+   "fonte": "ec-ri",
+   "fonte_nome": "European Commission · Research and Innovation",
+   "temas": [
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
+   "area": "eu"
+  },
+  {
    "titulo": "Evento na USP apresenta novos dados do MapBiomas sobre urbanização, favelas e risco climático",
    "link": "https://brasil.mapbiomas.org/evento-na-usp-apresenta-novos-dados-do-mapbiomas-sobre-urbanizacao-favelas-e-risco-climatico/",
    "data": "2026-11-04",
@@ -379,7 +617,21 @@
     "geo"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "JRC makes climate risk data for Europe’s regions available through a single dashboard",
+   "link": "https://joint-research-centre.ec.europa.eu/jrc-news-and-updates/jrc-makes-climate-risk-data-europes-regions-available-through-single-dashboard-2026-10-30_en",
+   "data": "2026-10-29",
+   "fonte": "jrc",
+   "fonte_nome": "EU Joint Research Centre",
+   "temas": [
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu"
   },
   {
    "titulo": "Cinco estados concentram quase metade dos fragmentos de vegetação nativa do Brasil",
@@ -402,7 +654,8 @@
     "desmatamento"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Observatório do Código Florestal debate conservação do Cerrado em evento do MPMG",
@@ -414,7 +667,8 @@
     "car"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Como se posicionam os partidos dos candidatos à Presidência em relação ao Código Florestal",
@@ -426,7 +680,8 @@
     "car"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Observatório do Código Florestal participa de evento do GEDA/UFMG e fala sobre desafios da implementação da lei",
@@ -438,7 +693,8 @@
     "car"
    ],
    "regiao": false,
-   "chamada": false
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "Agropecuária cresce 561% no entorno de áreas protegidas da Amazônia nos últimos 41 anos",
@@ -463,6 +719,7 @@
    ],
    "regiao": false,
    "chamada": false,
+   "area": "br",
    "video_id": "w0RmoOsBeRU"
   },
   {
@@ -476,6 +733,7 @@
    ],
    "regiao": false,
    "chamada": false,
+   "area": "br",
    "video_id": "3FARpbxxIJc"
   },
   {
@@ -489,6 +747,7 @@
    ],
    "regiao": false,
    "chamada": false,
+   "area": "br",
    "video_id": "DLutEB-jGIw"
   },
   {
@@ -500,6 +759,7 @@
    "temas": [],
    "regiao": false,
    "chamada": false,
+   "area": "br",
    "video_id": "jMpKVT_ag58"
   },
   {
@@ -513,6 +773,7 @@
    ],
    "regiao": false,
    "chamada": false,
+   "area": "br",
    "video_id": "1hBCh99-g-M"
   },
   {
@@ -526,6 +787,7 @@
    ],
    "regiao": false,
    "chamada": true,
+   "area": "br",
    "video_id": "To8nfyNM-bY"
   },
   {
@@ -553,6 +815,7 @@
    ],
    "regiao": false,
    "chamada": false,
+   "area": "br",
    "video_id": "lo2v7lOj9gE"
   },
   {
@@ -566,6 +829,7 @@
    ],
    "regiao": false,
    "chamada": false,
+   "area": "br",
    "video_id": "CG8WGSdu5KA"
   },
   {
@@ -580,6 +844,7 @@
    ],
    "regiao": false,
    "chamada": true,
+   "area": "br",
    "video_id": "VjW_D60adOY"
   },
   {
@@ -595,6 +860,7 @@
    ],
    "regiao": false,
    "chamada": true,
+   "area": "br",
    "video_id": "Gf8DWJJW_R8"
   },
   {
@@ -608,6 +874,7 @@
    ],
    "regiao": false,
    "chamada": false,
+   "area": "br",
    "video_id": "PScd3TyxVdo"
   },
   {
@@ -621,6 +888,7 @@
    ],
    "regiao": false,
    "chamada": false,
+   "area": "br",
    "video_id": "JP_h0mkbIFQ"
   },
   {
@@ -736,6 +1004,50 @@
    "itens": 3
   },
   {
+   "fonte": "esa",
+   "itens": 0
+  },
+  {
+   "fonte": "cdse",
+   "itens": 8
+  },
+  {
+   "fonte": "jrc",
+   "itens": 2
+  },
+  {
+   "fonte": "ec-ri",
+   "itens": 1
+  },
+  {
+   "fonte": "eea",
+   "itens": 0
+  },
+  {
+   "fonte": "nasa-earth",
+   "itens": 3
+  },
+  {
+   "fonte": "nasa",
+   "itens": 0
+  },
+  {
+   "fonte": "noaa",
+   "itens": 3
+  },
+  {
+   "fonte": "nrcan",
+   "itens": 0
+  },
+  {
+   "fonte": "cfs",
+   "itens": 0
+  },
+  {
+   "fonte": "eccc",
+   "itens": 0
+  },
+  {
    "fonte": "yt-mapbiomas",
    "itens": 8
   },
@@ -754,6 +1066,14 @@
   {
    "fonte": "yt-wri",
    "itens": 2
+  },
+  {
+   "fonte": "yt-esa",
+   "itens": 0
+  },
+  {
+   "fonte": "yt-nasa",
+   "itens": 0
   }
  ],
  "fontes_erro": []

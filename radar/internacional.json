@@ -1,0 +1,265 @@
+{
+ "_como_editar": "Chamadas de financiamento da Europa (eu) e da América do Norte (na) para o Radar. Lista CURTA, conferida na fonte oficial; mais simples que a do Brasil. status: aberto (com prazo), em_breve (data de abertura já publicada), continuo (fluxo contínuo), acompanhar (fechou ou ainda sem data). Chamada aberta com prazo vencido some sozinha da página. Todo texto tem versão pt e en (o en passa no Humanizer). Conferência: rotina quinzenal do mapa de editais.",
+ "atualizado": "2026-12-13",
+ "chamadas": [
+  {
+   "id": "he-nature-2027-02",
+   "area": "eu",
+   "status": "aberto",
+   "prazo": "2027-01-14",
+   "nome": {
+    "pt": "Horizonte Europa: restauração da natureza e biodiversidade (HORIZON-NATURE-2027-02)",
+    "en": "Horizon Europe: nature restoration and biodiversity (HORIZON-NATURE-2027-02)"
+   },
+   "financiador": {
+    "pt": "Comissão Europeia",
+    "en": "European Commission"
+   },
+   "prazo_txt": {
+    "pt": "14 jan 2027, 17h (Bruxelas)",
+    "en": "14 Jan 2027, 17:00 Brussels time"
+   },
+   "valor": {
+    "pt": "Cerca de 108 milhões de euros em 5 temas. O maior: 60 milhões para 6 living labs de restauração de ecossistemas",
+    "en": "About EUR 108 million across 5 topics. The largest is EUR 60 million for 6 living labs on ecosystem restoration"
+   },
+   "quem": {
+    "pt": "Consórcios com instituições de países da UE ou associados. Parceiros de fora podem entrar, mas nem todo país recebe verba automaticamente",
+    "en": "Consortia led by organisations in EU or associated countries. Partners from elsewhere can join, but not every country is funded automatically"
+   },
+   "texto": {
+    "pt": "Também tem monitoramento de biodiversidade a baixo custo (16 milhões), declínio de invertebrados e espécies invasoras.",
+    "en": "Other topics: low-cost biodiversity monitoring for EU policy (EUR 16 million), invertebrate decline, and invasive species and wildlife trafficking."
+   },
+   "link": "https://www.ffg.at/en/europa/heu/nature/call2027-02-singlestage",
+   "fonte": "FFG (agência nacional da Áustria para o Horizonte Europa)",
+   "conferido": "2026-12-13"
+  },
+  {
+   "id": "he-cl6-2027-biodiv-01",
+   "area": "eu",
+   "status": "em_breve",
+   "abre": "2027-04-20",
+   "prazo": "2027-09-22",
+   "nome": {
+    "pt": "Horizonte Europa: satélite e dados de campo para biodiversidade (HORIZON-CL6-2027-01-BIODIV-01)",
+    "en": "Horizon Europe: remote sensing and in-situ data for biodiversity (HORIZON-CL6-2027-01-BIODIV-01)"
+   },
+   "financiador": {
+    "pt": "Comissão Europeia (Cluster 6)",
+    "en": "European Commission (Cluster 6)"
+   },
+   "prazo_txt": {
+    "pt": "Abre 20 abr 2027 e fecha 22 set 2027",
+    "en": "Opens 20 Apr 2027, closes 22 Sep 2027"
+   },
+   "valor": {
+    "pt": "10 milhões de euros (projeto de pesquisa e inovação)",
+    "en": "EUR 10 million (research and innovation action)"
+   },
+   "quem": {
+    "pt": "Consórcios, nas regras gerais do Horizonte Europa",
+    "en": "Consortia, under the general Horizon Europe rules"
+   },
+   "texto": {
+    "pt": "Juntar sensoriamento remoto e observação de campo numa base de dados de biodiversidade que converse entre si. Dá tempo de montar o consórcio.",
+    "en": "Combining satellite data with field observation into interoperable biodiversity data. There is time to build a consortium now."
+   },
+   "link": "https://www.horizon-europe.gouv.fr/integrating-remote-sensing-and-situ-observations-biodiversity-towards-fully-interoperable-41757",
+   "fonte": "Ministério da Pesquisa da França (ponto de contato do Horizonte Europa)",
+   "conferido": "2026-12-13"
+  },
+  {
+   "id": "life-2027",
+   "area": "eu",
+   "status": "acompanhar",
+   "nome": {
+    "pt": "Programa LIFE (natureza, clima e ambiente)",
+    "en": "LIFE Programme (nature, climate and environment)"
+   },
+   "financiador": {
+    "pt": "Comissão Europeia (CINEA)",
+    "en": "European Commission (CINEA)"
+   },
+   "prazo_txt": {
+    "pt": "As chamadas de 2026 fecharam em setembro. As de 2027 ainda não têm data",
+    "en": "The 2026 calls closed in September. No dates yet for 2027"
+   },
+   "valor": {
+    "pt": "Varia por tipo de projeto",
+    "en": "Depends on the project type"
+   },
+   "quem": {
+    "pt": "Instituições de países da UE (algumas linhas aceitam parceiros de fora)",
+    "en": "Organisations in EU countries (some strands accept outside partners)"
+   },
+   "texto": {
+    "pt": "O principal fundo europeu para projetos de natureza e biodiversidade no terreno, inclusive restauração.",
+    "en": "The main EU fund for on-the-ground nature and biodiversity projects, restoration included."
+   },
+   "link": "https://cinea.ec.europa.eu/life-calls-proposals-2026_en",
+   "fonte": "CINEA (Comissão Europeia)",
+   "conferido": "2026-12-13"
+  },
+  {
+   "id": "cost-2027",
+   "area": "eu",
+   "status": "acompanhar",
+   "nome": {
+    "pt": "COST Actions (redes de pesquisa europeias)",
+    "en": "COST Actions (European research networks)"
+   },
+   "financiador": {
+    "pt": "COST (financiado pelo Horizonte Europa)",
+    "en": "COST (funded by Horizon Europe)"
+   },
+   "prazo_txt": {
+    "pt": "A janela de 2026 foi de 31 jul a 28 out. A de 2027 ainda não tem data",
+    "en": "The 2026 window ran from 31 Jul to 28 Oct. No 2027 date yet"
+   },
+   "valor": {
+    "pt": "Paga encontros, intercâmbios e escolas de verão, não a pesquisa em si",
+    "en": "Pays for meetings, exchanges and training schools, not the research itself"
+   },
+   "quem": {
+    "pt": "Pesquisadores de pelo menos 7 países membros do COST",
+    "en": "Researchers from at least 7 COST member countries"
+   },
+   "texto": {
+    "pt": "Bom caminho para entrar numa rede europeia de qualquer tema, inclusive geoprocessamento e ambiente.",
+    "en": "A way into a European network on any topic, geospatial and environment included."
+   },
+   "link": "https://www.cost.eu/how-to-apply/",
+   "fonte": "COST",
+   "conferido": "2026-12-13"
+  },
+  {
+   "id": "nasa-roses-27",
+   "area": "na",
+   "status": "em_breve",
+   "nome": {
+    "pt": "NASA ROSES-27 (pesquisa em ciências da Terra)",
+    "en": "NASA ROSES-27 (Earth science research)"
+   },
+   "financiador": {
+    "pt": "NASA (Estados Unidos)",
+    "en": "NASA (United States)"
+   },
+   "prazo_txt": {
+    "pt": "A NASA diz que publica até janeiro de 2027. Cada linha terá seu prazo",
+    "en": "NASA says it will be released no later than January 2027. Each element will have its own deadline"
+   },
+   "valor": {
+    "pt": "Varia por linha",
+    "en": "Depends on the element"
+   },
+   "quem": {
+    "pt": "Principalmente instituições dos EUA. Grupos de fora costumam participar sem receber verba da NASA (veja cada linha)",
+    "en": "Mainly US institutions. Groups outside the US usually take part without NASA funding (check each element)"
+   },
+   "texto": {
+    "pt": "O grande edital anual de pesquisa da NASA, com linhas de sensoriamento remoto, uso da terra, biosfera e água.",
+    "en": "NASA's main yearly research solicitation, with elements on remote sensing, land use, biosphere and water."
+   },
+   "link": "https://science.nasa.gov/researchers/solicitations/roses-2025/nasa-prepares-roses-27-to-advance-american-science-and-leadership-in-space/",
+   "fonte": "NASA Science",
+   "conferido": "2026-12-13"
+  },
+  {
+   "id": "canada-2bt",
+   "area": "na",
+   "status": "continuo",
+   "nome": {
+    "pt": "2 Billion Trees (plantio de árvores no Canadá)",
+    "en": "2 Billion Trees Program (Canada)"
+   },
+   "financiador": {
+    "pt": "Natural Resources Canada (governo do Canadá)",
+    "en": "Natural Resources Canada"
+   },
+   "prazo_txt": {
+    "pt": "Chamada contínua: pedidos analisados por ordem de chegada, resposta em cerca de 6 meses",
+    "en": "Ongoing call: applications are reviewed in the order received, decisions in about 6 months"
+   },
+   "valor": {
+    "pt": "Não informado na página",
+    "en": "Not stated on the page"
+   },
+   "quem": {
+    "pt": "Organizações que plantam árvores no Canadá, com linha própria para povos indígenas. Projetos urbanos vão pela Federação de Municípios",
+    "en": "Organisations planting trees in Canada, with a separate Indigenous stream. Urban projects apply through the Federation of Canadian Municipalities"
+   },
+   "texto": {
+    "pt": "Programa federal de plantio em larga escala. A página tem um teste de elegibilidade antes do formulário.",
+    "en": "Federal large-scale tree planting program. The page has an eligibility check before the application form."
+   },
+   "link": "https://www.canada.ca/en/campaign/2-billion-trees/2-billion-trees-program/2-billion-trees-program-ongoing-call-for-proposals.html",
+   "fonte": "Governo do Canadá",
+   "conferido": "2026-12-13"
+  },
+  {
+   "id": "nfwf-five-star",
+   "area": "na",
+   "status": "acompanhar",
+   "nome": {
+    "pt": "NFWF Five Star e Urban Waters (restauração com comunidades nos EUA)",
+    "en": "NFWF Five Star and Urban Waters Restoration"
+   },
+   "financiador": {
+    "pt": "National Fish and Wildlife Foundation, com a EPA e parceiros",
+    "en": "National Fish and Wildlife Foundation, with EPA and partners"
+   },
+   "prazo_txt": {
+    "pt": "A rodada de 2026 fechou em 4 jun 2026. A próxima ainda não foi publicada",
+    "en": "The 2026 round closed on 4 Jun 2026. The next one is not out yet"
+   },
+   "valor": {
+    "pt": "US$ 30 mil a 150 mil por projeto",
+    "en": "USD 30,000 to 150,000 per project"
+   },
+   "quem": {
+    "pt": "ONGs, governos locais e estaduais, tribos e instituições de ensino dos EUA. Empresas e pessoas físicas não",
+    "en": "US non-profits, state and local governments, tribes and schools. Not businesses or individuals"
+   },
+   "texto": {
+    "pt": "Restauração de margens, áreas úmidas e mata urbana com pelo menos cinco parceiros locais.",
+    "en": "Restoration of streams, wetlands and urban canopy with at least five local partners."
+   },
+   "link": "https://www.nfwf.org/programs/five-star-program/five-star-grant-program-2026-request-proposals",
+   "fonte": "NFWF",
+   "conferido": "2026-12-13"
+  },
+  {
+   "id": "natgeo-rfp",
+   "area": "na",
+   "status": "acompanhar",
+   "nome": {
+    "pt": "National Geographic Society: chamadas por tema",
+    "en": "National Geographic Society requests for proposals"
+   },
+   "financiador": {
+    "pt": "National Geographic Society",
+    "en": "National Geographic Society"
+   },
+   "prazo_txt": {
+    "pt": "Nenhuma chamada aberta em 13 dez 2026. Cada chamada nova traz seu prazo",
+    "en": "No open calls on 13 Dec 2026. Each new call sets its own deadline"
+   },
+   "valor": {
+    "pt": "Definido em cada chamada",
+    "en": "Set in each call"
+   },
+   "quem": {
+    "pt": "Pessoas maiores de 18 anos que lideram o próprio projeto. Há exploradores do mundo todo",
+    "en": "Individuals 18 or older who lead their own project. Explorers come from around the world"
+   },
+   "texto": {
+    "pt": "A sociedade trocou o edital aberto por chamadas temáticas, várias ligadas a mapas e lugar.",
+    "en": "The Society moved from open calls to themed requests for proposals, several of them about place and mapping."
+   },
+   "link": "https://www.nationalgeographic.org/society/grants-and-investments/",
+   "fonte": "National Geographic Society",
+   "conferido": "2026-12-13"
+  }
+ ]
+}

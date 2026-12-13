@@ -31,8 +31,8 @@ BYTES_MAX = 3 * 1024 * 1024    # 3 MB por feed; acima disso a fonte é ignorada
 DIAS_NOTICIA = 60              # notícia mais velha que isso sai da página
 DIAS_VIDEO = 180
 MAX_POR_FONTE = 8              # para uma fonte muito ativa não tomar a página
-MAX_NOTICIAS = 60
-MAX_VIDEOS = 30
+MAX_NOTICIAS = 60            # por região (br, eu, na, int)
+MAX_VIDEOS = 30              # por região
 
 NS = {
     "atom": "http://www.w3.org/2005/Atom",
@@ -182,6 +182,9 @@ def processar(fontes, cfg, tipo, agora, ocultar, relatorio):
             temas_tudo = achar_temas(titulo + " " + b["apoio"], cfg["temas"])
             if f.get("filtrar", True) and not temas_tudo:
                 continue
+            # fonte muito ampla (ex.: canal geral da NASA ou da ESA): só entra se o TÍTULO for do tema
+            if f.get("filtrar") == "titulo" and not temas_tit:
+                continue
             temas = temas_tit or temas_tudo[:2]
             apoio_norm = normalizar(b["apoio"])
             item = {
@@ -195,6 +198,8 @@ def processar(fontes, cfg, tipo, agora, ocultar, relatorio):
                 "regiao": eh_regiao(titulo, cfg["regiao"]) or "alagoas" in apoio_norm,
                 # "chamada" = edital/prêmio/chamada no TÍTULO: vai para o quadro "não conferidas" da aba Editais
                 "chamada": "editais" in temas_tit,
+                # região do público no Radar: br (padrão), eu, na ou int (Europa e América do Norte)
+                "area": f.get("area", "br"),
             }
             vid = (b.get("video_id") or "").strip()
             if tipo == "video":
@@ -218,8 +223,12 @@ def juntar(novos, antigos, dias, agora, ocultar, maximo):
         if it.get("link") in ocultar or it.get("data", "") < limite:
             continue
         por_link[it["link"]] = it
-    lista = sorted(por_link.values(), key=lambda x: (x["data"], x["titulo"]), reverse=True)
-    return lista[:maximo]
+    # o limite vale por região, para as fontes de fora não empurrarem as do Brasil para fora da página
+    por_area = {}
+    for it in sorted(por_link.values(), key=lambda x: (x["data"], x["titulo"]), reverse=True):
+        por_area.setdefault(it.get("area", "br"), []).append(it)
+    lista = [it for grupo in por_area.values() for it in grupo[:maximo]]
+    return sorted(lista, key=lambda x: (x["data"], x["titulo"]), reverse=True)
 
 
 def main():
@@ -247,6 +256,7 @@ def main():
         "atualizado": agora.strftime("%Y-%m-%dT%H:%MZ"),
         "_aviso": "Gerado pelo robô radar/scripts/atualizar_radar.py. Não editar à mão: para tirar um item, use 'ocultar' em fontes.json.",
         "temas": {k: v["rotulo"] for k, v in cfg["temas"].items()},
+        "temas_en": {k: v.get("rotulo_en", v["rotulo"]) for k, v in cfg["temas"].items()},
         "noticias": juntar(noticias, antigo.get("noticias", []), DIAS_NOTICIA, agora, ocultar, MAX_NOTICIAS),
         "videos": juntar(videos, antigo.get("videos", []), DIAS_VIDEO, agora, ocultar, MAX_VIDEOS),
         "fontes_ok": rel["ok"],

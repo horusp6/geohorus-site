@@ -1,5 +1,5 @@
 {
- "_como_editar": "Cursos GRATUITOS de meio ambiente e geoprocessamento, de preferência de governo, órgão público, universidade pública ou organismo internacional (regra do Paulo, 09/12/2026: nada de concorrente privado). Texto curto escrito pela GEO HORUS; link para a página oficial. Confira o link e troque 'conferido'.",
+ "_como_editar": "Cursos GRATUITOS de meio ambiente e geoprocessamento, de preferência de governo, órgão público, universidade pública ou organismo internacional (regra do Paulo, 09/12/2026: nada de concorrente privado). Texto curto escrito pela GEO HORUS; link para a página oficial. Confira o link e troque 'conferido'. 'areas' diz em que região do Radar o curso aparece: br (Brasil), eu (Europa), na (América do Norte). Campos *_en são a versão em inglês (passar no Humanizer).",
  "cursos": [
   {
    "id": "saberes-floresta",
@@ -9,7 +9,14 @@
    "texto": "A escola on-line do Serviço Florestal. Cursos gratuitos, no seu ritmo e com certificado, sobre florestas e os temas do Serviço Florestal.",
    "detalhe": "Português, espanhol e inglês · certificado",
    "link": "https://saberes.florestal.gov.br/",
-   "conferido": "2026-12-09"
+   "conferido": "2026-12-09",
+   "areas": [
+    "br"
+   ],
+   "nome_en": "Saberes da Floresta",
+   "quem_en": "Brazilian Forest Service (federal government)",
+   "texto_en": "The Brazilian Forest Service's online school. Free self-paced courses with a certificate on forests and forest policy in Brazil.",
+   "detalhe_en": "Portuguese, Spanish and English · certificate"
   },
   {
    "id": "embrapa-ecampo",
@@ -19,7 +26,14 @@
    "texto": "Capacitações on-line da Embrapa, muitas gratuitas: sistemas agroflorestais, solo, recuperação de pastagens, produção sustentável. Dá para filtrar por tema.",
    "detalhe": "Português · veja em cada curso se é gratuito",
    "link": "https://e-campo.sede.embrapa.br/",
-   "conferido": "2026-12-09"
+   "conferido": "2026-12-09",
+   "areas": [
+    "br"
+   ],
+   "nome_en": "e-Campo",
+   "quem_en": "Embrapa (Brazilian agricultural research agency)",
+   "texto_en": "Embrapa's online training, much of it free: agroforestry, soil, pasture recovery and low-carbon farming. You can filter by topic.",
+   "detalhe_en": "Portuguese · check each course for cost"
   },
   {
    "id": "ana",
@@ -29,7 +43,14 @@
    "texto": "Cursos a distância sobre água: bacias hidrográficas, outorga, gestão de recursos hídricos e saneamento. Bom para quem trabalha com APP e licenciamento.",
    "detalhe": "Português · certificado",
    "link": "https://capacitacao.ana.gov.br/",
-   "conferido": "2026-12-09"
+   "conferido": "2026-12-09",
+   "areas": [
+    "br"
+   ],
+   "nome_en": "ANA training",
+   "quem_en": "Brazil's National Water and Sanitation Agency",
+   "texto_en": "Distance courses on water: river basins, water use permits, water resources management and sanitation.",
+   "detalhe_en": "Portuguese · certificate"
   },
   {
    "id": "evg",
@@ -39,7 +60,14 @@
    "texto": "Centenas de cursos gratuitos de vários órgãos públicos num lugar só. Busque por meio ambiente, clima ou geoinformação.",
    "detalhe": "Português · certificado",
    "link": "https://www.escolavirtual.gov.br/",
-   "conferido": "2026-12-09"
+   "conferido": "2026-12-09",
+   "areas": [
+    "br"
+   ],
+   "nome_en": "Escola Virtual de Governo (EV.G)",
+   "quem_en": "Enap (Brazilian federal government)",
+   "texto_en": "Hundreds of free courses from Brazilian public agencies in one place. Search for environment, climate or geoinformation.",
+   "detalhe_en": "Portuguese · certificate"
   },
   {
    "id": "senar",
@@ -49,7 +77,14 @@
    "texto": "Cursos on-line gratuitos para o meio rural. Procure os de meio ambiente e de gestão da propriedade.",
    "detalhe": "Português · certificado",
    "link": "https://ead.senar.org.br/",
-   "conferido": "2026-12-09"
+   "conferido": "2026-12-09",
+   "areas": [
+    "br"
+   ],
+   "nome_en": "Senar Play",
+   "quem_en": "Brazil's National Rural Learning Service",
+   "texto_en": "Free online courses for rural producers. Look for the ones on environment and farm management.",
+   "detalhe_en": "Portuguese · certificate"
   },
   {
    "id": "arset",
@@ -59,7 +94,16 @@
    "texto": "O programa de treinamento aplicado da NASA. Cursos e webinários gratuitos sobre uso de satélite para florestas, água, fogo, desastres e qualidade do ar, com gravações e exercícios.",
    "detalhe": "Maioria em inglês · gratuito",
    "link": "https://www.earthdata.nasa.gov/data/projects/arset",
-   "conferido": "2026-12-09"
+   "conferido": "2026-12-09",
+   "areas": [
+    "br",
+    "eu",
+    "na"
+   ],
+   "nome_en": "ARSET remote sensing training",
+   "quem_en": "NASA (United States)",
+   "texto_en": "NASA's applied training program. Free courses and webinars on using satellite data for forests, water, fire, disasters and air quality, with recordings and exercises.",
+   "detalhe_en": "Mostly English, some in Spanish · free"
   },
   {
    "id": "fao-sepal",
@@ -69,7 +113,16 @@
    "texto": "Curso no seu ritmo da FAO para monitorar floresta e uso da terra com a plataforma gratuita SEPAL, com certificado.",
    "detalhe": "Espanhol, inglês e francês · certificado",
    "link": "https://www.fao.org/in-action/sepal/certified-course/es",
-   "conferido": "2026-12-09"
+   "conferido": "2026-12-09",
+   "areas": [
+    "br",
+    "eu",
+    "na"
+   ],
+   "nome_en": "Forest and land monitoring with SEPAL",
+   "quem_en": "FAO (United Nations)",
+   "texto_en": "A self-paced FAO course on monitoring forests and land use with SEPAL, a free cloud platform. Certificate at the end.",
+   "detalhe_en": "Spanish, English and French · certificate"
   },
   {
    "id": "fao-elearning",
@@ -79,7 +132,16 @@
    "texto": "Cursos gratuitos e certificados da FAO em dezenas de temas: florestas, clima, solo, água e estatística ambiental.",
    "detalhe": "Vários idiomas, alguns em português · certificado",
    "link": "https://elearning.fao.org/",
-   "conferido": "2026-12-09"
+   "conferido": "2026-12-09",
+   "areas": [
+    "br",
+    "eu",
+    "na"
+   ],
+   "nome_en": "FAO elearning Academy",
+   "quem_en": "FAO (United Nations)",
+   "texto_en": "Free FAO courses with certificates on forests, climate, soil, water and environmental statistics.",
+   "detalhe_en": "Many languages · certificate"
   },
   {
    "id": "eo-college",
@@ -89,7 +151,16 @@
    "texto": "Plataforma aberta de observação da Terra. Destaque para o curso de radar (SAR), que enxerga através das nuvens.",
    "detalhe": "Inglês · gratuito",
    "link": "https://eo-college.org/",
-   "conferido": "2026-12-09"
+   "conferido": "2026-12-09",
+   "areas": [
+    "br",
+    "eu",
+    "na"
+   ],
+   "nome_en": "EO College",
+   "quem_en": "University of Jena (Germany), with the European Space Agency",
+   "texto_en": "An open Earth observation learning platform. Start with Echoes in Space, the radar (SAR) course, or Cubes and Clouds for cloud processing.",
+   "detalhe_en": "English · free"
   },
   {
    "id": "imazon-gee",
@@ -99,7 +170,118 @@
    "texto": "Material aberto, em português, para começar a processar imagens de satélite na nuvem, feito pelo Imazon, um dos parceiros do MapBiomas.",
    "detalhe": "Português · material aberto",
    "link": "https://sites.google.com/imazon.org.br/cursodeearthengine/início",
-   "conferido": "2026-12-09"
+   "conferido": "2026-12-09",
+   "areas": [
+    "br"
+   ],
+   "nome_en": "Introduction to Google Earth Engine",
+   "quem_en": "Imazon (non-profit research institute)",
+   "texto_en": "Open material in Portuguese for processing satellite images in the cloud, made by Imazon, one of the MapBiomas partners.",
+   "detalhe_en": "Portuguese · open material"
+  },
+  {
+   "id": "esa-moocs",
+   "areas": [
+    "eu",
+    "na"
+   ],
+   "tipo": "internacional",
+   "nome": "MOOCs de observação da Terra da ESA",
+   "nome_en": "ESA Earth observation MOOCs",
+   "quem": "Agência Espacial Europeia (ESA)",
+   "quem_en": "European Space Agency (ESA)",
+   "texto": "Lista oficial dos cursos abertos que a ESA apoia: radar (SAR), uso do solo, seca, ciência de dados na nuvem. Os marcados como arquivados já fecharam.",
+   "texto_en": "ESA's official list of the open courses it supports: radar (SAR), land, drought, cloud data science. The ones marked archived have closed.",
+   "detalhe": "Inglês · gratuito",
+   "detalhe_en": "English · free",
+   "link": "https://eo4society.esa.int/training-education/massive-open-online-courses-moocs/",
+   "conferido": "2026-12-13"
+  },
+  {
+   "id": "ai-earth-monitoring",
+   "areas": [
+    "eu"
+   ],
+   "tipo": "internacional",
+   "nome": "IA para monitoramento da Terra (Copernicus)",
+   "nome_en": "AI for Earth Monitoring (Copernicus)",
+   "quem": "EUMETSAT, ECMWF, Mercator Ocean e Agência Europeia do Ambiente",
+   "quem_en": "EUMETSAT, ECMWF, Mercator Ocean and the European Environment Agency",
+   "texto": "Curso de seis semanas, no seu ritmo, sobre aprendizado de máquina com dados do Copernicus. Os exercícios rodam na plataforma WEkEO, com conta gratuita.",
+   "texto_en": "A six-week, self-paced course on machine learning with Copernicus data. The notebooks run on WEkEO with a free account.",
+   "detalhe": "Inglês · hospedado no FutureLearn",
+   "detalhe_en": "English · hosted on FutureLearn",
+   "link": "https://eumetsat.int/artificial-intelligence-earth-monitoring-mooc",
+   "conferido": "2026-12-13"
+  },
+  {
+   "id": "eu-space-academy",
+   "areas": [
+    "eu"
+   ],
+   "tipo": "internacional",
+   "nome": "EU Space Academy",
+   "nome_en": "EU Space Academy",
+   "quem": "Agência da União Europeia para o Programa Espacial (EUSPA)",
+   "quem_en": "EU Agency for the Space Programme (EUSPA)",
+   "texto": "Plataforma gratuita com trilhas sobre Copernicus (dados de satélite) e Galileo (GNSS). Aberta a quem mora na UE, no EEE ou em país associado ao Horizonte Europa.",
+   "texto_en": "Free learning tracks on Copernicus (satellite data) and Galileo (GNSS). Open to residents of EEA countries, EU candidate countries and Horizon Europe associated countries.",
+   "detalhe": "Inglês · gratuito",
+   "detalhe_en": "English · free",
+   "link": "https://www.euspa.europa.eu/publications-multimedia/training-materials/eu-space-academy",
+   "conferido": "2026-12-13"
+  },
+  {
+   "id": "noaa-digital-coast",
+   "areas": [
+    "na"
+   ],
+   "tipo": "internacional",
+   "nome": "Digital Coast Academy",
+   "nome_en": "Digital Coast Academy",
+   "quem": "NOAA (Estados Unidos)",
+   "quem_en": "NOAA (United States)",
+   "texto": "Treinamentos da NOAA para quem trabalha com costa: SIG, lidar, imagens e risco climático. Há módulos e webinários gravados para fazer quando quiser.",
+   "texto_en": "NOAA training for coastal work: GIS, lidar, imagery and climate risk. Recorded webinars and interactive modules you can take any time.",
+   "detalhe": "Inglês · veja o custo em cada curso presencial",
+   "detalhe_en": "English · on-demand material is free; check instructor-led courses",
+   "link": "https://coast.noaa.gov/digitalcoast/training/calendar.html",
+   "conferido": "2026-12-13"
+  },
+  {
+   "id": "nrcan-tutorials",
+   "areas": [
+    "na"
+   ],
+   "tipo": "internacional",
+   "nome": "Tutoriais de sensoriamento remoto",
+   "nome_en": "Remote sensing tutorials",
+   "quem": "Natural Resources Canada (governo do Canadá)",
+   "quem_en": "Natural Resources Canada (Government of Canada)",
+   "texto": "O clássico tutorial de fundamentos de sensoriamento remoto do centro canadense, mais um teste de interpretação de imagem e um de polarimetria de radar.",
+   "texto_en": "The Canada Centre for Remote Sensing's classic fundamentals tutorial, plus an image interpretation quiz and a radar polarimetry tutorial.",
+   "detalhe": "Inglês e francês · material aberto",
+   "detalhe_en": "English and French · open material",
+   "link": "https://natural-resources.canada.ca/maps-tools-publications/satellite-elevation-air-photos/educational-resources",
+   "conferido": "2026-12-13"
+  },
+  {
+   "id": "psu-oer",
+   "areas": [
+    "na",
+    "eu"
+   ],
+   "tipo": "universidade",
+   "nome": "Cursos abertos de geografia e SIG da Penn State",
+   "nome_en": "Penn State open GIS and geography courses",
+   "quem": "Penn State University (Estados Unidos)",
+   "quem_en": "Penn State University (United States)",
+   "texto": "O material completo de disciplinas de pós em SIG fica aberto na internet, como mapeamento web com software livre (GEOG 585). Sem certificado, mas é conteúdo de universidade.",
+   "texto_en": "Full course materials from Penn State's online GIS programs are open to read, such as Open Web Mapping (GEOG 585). No certificate, but it is university-level content.",
+   "detalhe": "Inglês · material aberto",
+   "detalhe_en": "English · open material",
+   "link": "https://www.ems.psu.edu/academics/outreach-programs/open-educational-resources",
+   "conferido": "2026-12-13"
   }
  ]
 }
