@@ -41,6 +41,7 @@ const T = {
     sem_filtro: 'Nada com esse filtro nos últimos 60 dias.', sem_noticias: 'Nenhuma notícia desta região nos últimos 60 dias.',
     erro_noticias: 'Não deu para carregar as notícias agora. Tente de novo mais tarde.', erro_videos: 'Não deu para carregar os vídeos agora.',
     sem_videos: 'Nenhum vídeo novo nos últimos meses.',
+    sem_videos_fora: 'Nenhum vídeo de satélite ou meio ambiente nos canais oficiais desta região nas últimas semanas. Veja a aba Cursos grátis.',
     cur_todos: 'Todos', cur_br: 'Brasil · público', cur_int: 'Internacional', cur_ong: 'Sem fins lucrativos',
     ver_cursos: 'Ver os cursos', sem_cursos: 'Cursos em breve.', erro_cursos: 'Não deu para carregar os cursos agora.',
     cta_br: ['Achou um edital ou tem um problema com CAR, georreferenciamento ou licença?', ' A GEO HORUS ajuda a montar o mapa, a proposta e a documentação.'],
@@ -75,6 +76,7 @@ const T = {
     sem_filtro: 'Nothing with this filter in the last 60 days.', sem_noticias: 'No news for this region in the last 60 days.',
     erro_noticias: 'The news could not load. Please try again later.', erro_videos: 'The videos could not load right now.',
     sem_videos: 'No new videos in recent months.',
+    sem_videos_fora: 'No satellite or environment videos from this region’s official channels in recent weeks. See the Free courses tab.',
     cur_todos: 'All', cur_br: 'Brazil · public', cur_int: 'International', cur_ong: 'Non-profit',
     ver_cursos: 'See the courses', sem_cursos: 'Courses coming soon.', erro_cursos: 'The courses could not load right now.',
     cta_br: ['Working on a project in Brazil?', ' GEO HORUS does satellite mapping, land and environmental data and field surveys in Northeast Brazil.'],
@@ -108,7 +110,7 @@ function atualizarEndereco() {
   const u = new URL(location.href);
   u.searchParams.set('lang', lang);
   u.searchParams.set('r', area);
-  history.replaceState(null, '', u.pathname + u.search + u.hash);
+  try { history.replaceState(null, '', u.pathname + u.search + u.hash); } catch { /* moldura sem histórico */ }
 }
 
 /* ---------- utilidades ---------- */
@@ -324,7 +326,7 @@ async function novidades() {
   montarFiltros();
   desenharNoticias();
 
-  if (vids.length) $('vid-lista').replaceChildren(...vids.map(cardVideo)); else vazio($('vid-lista'), t('sem_videos'));
+  if (vids.length) $('vid-lista').replaceChildren(...vids.map(cardVideo)); else vazio($('vid-lista'), area === 'br' ? t('sem_videos') : t('sem_videos_fora'));
 
   // chamadas vistas nas fontes, ainda sem conferência: ficam embaixo dos editais conferidos
   const novas = nots.filter((n) => n.chamada).slice(0, 8);
