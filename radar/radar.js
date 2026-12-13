@@ -10,7 +10,7 @@
 'use strict';
 
 const $ = (id) => document.getElementById(id);
-/* página que já nasce num idioma (ex.: /radar/en/ tem <html data-idioma="en">) */
+/* página que já nasce num idioma (ex.: /radar/en.html tem <html data-idioma="en">) */
 const FIXO = document.documentElement.dataset.idioma;
 const hoje = new Date().toISOString().slice(0, 10);
 
