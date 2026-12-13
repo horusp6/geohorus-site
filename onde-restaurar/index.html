@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Segurança: só scripts e dados daqui; imagens do mapa nascem no próprio navegador (blob:). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Onde restaurar em Alagoas · GEO HORUS</title>
+<meta name="claude:search" content="Mapa interativo de prioridade para restaurar vegetação nativa em Alagoas, com pesos ajustáveis para água, biodiversidade, solo e comunidades. Mostra quanto pasto e lavoura de cada município cai na faixa de alta prioridade e quais editais de restauração valem ali. Página clara com mapa grande, controles deslizantes e ranking de municípios.">
+<meta name="description" content="Mapa de prioridade para restaurar a vegetação nativa em Alagoas, com dados públicos e pesos ajustáveis, ligado aos editais de restauração. GEO HORUS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="leaflet.min.css">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#F3F6F6; --panel:#FFFFFF; --ink:#0B3439; --muted:#56706F; --line:#D5E0DF;
+  --soft:#E3EEEC; --agua:#2E8C80; --red:#D8262E; --alta:#B3122E; --media:#F08A3C; --baixa:#F3DFA6;
+  --f-head:"Archivo","Helvetica Neue",Arial,sans-serif; --f-body:"Inter",system-ui,Arial,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body);overflow-x:clip}
+a{color:var(--agua)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header.top{background:var(--ink);color:#fff;padding:12px 0}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.marca{font:800 18px var(--f-head);letter-spacing:.06em;color:#fff;text-decoration:none}
+.marca span{color:#7fd3c3}
+header.top nav a{color:#cfe6e1;text-decoration:none;font-size:14px;margin-left:16px}
+.hero{background:var(--ink);color:#fff;padding:18px 0 22px}
+h1{font:800 clamp(30px,4.6vw,48px)/1.05 var(--f-head);margin:0 0 10px}
+.lead{max-width:780px;color:#d7e9e6;margin:0 0 16px;font-size:17px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#24545a;border-radius:10px;overflow:hidden}
+.nums div{background:#0f3f45;padding:12px 14px}
+.nums b{display:block;font:800 clamp(22px,3vw,30px)/1.1 var(--f-head);color:#fff}
+.nums b.al{color:#ff8a8a}
+.nums span{font-size:13px;color:#b9d6d1}
+.app{display:grid;grid-template-columns:330px minmax(0,1fr);gap:0;background:var(--panel);border-bottom:1px solid var(--line)}
+.ctl{padding:16px 18px;border-right:1px solid var(--line);max-height:calc(100vh - 20px);overflow:auto}
+.ctl h2{font:800 17px var(--f-head);margin:0 0 8px}
+.pre{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.pre button{font:500 14px var(--f-body);border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 12px;min-height:40px;cursor:pointer}
+.pre button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.peso{margin:10px 0 14px}
+.peso label{display:flex;justify-content:space-between;font-weight:600;font-size:15px}
+.peso label output{font-weight:500;color:var(--muted)}
+.peso small{display:block;color:var(--muted);font-size:13px;line-height:1.35;margin-top:2px}
+input[type=range]{width:100%;height:32px;accent-color:var(--agua)}
+select{font:16px var(--f-body);padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);width:100%}
+.cam{display:grid;gap:6px;margin:8px 0 12px;font-size:15px}
+.cam label{display:flex;gap:8px;align-items:center;min-height:32px}
+.cam input{width:18px;height:18px;accent-color:var(--agua)}
+.leg{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin:6px 0 2px}
+.leg i{flex:1;height:12px;border-radius:3px;background:linear-gradient(90deg,#E2D6B6 0 50%,#F3B66B 50% 80%,#EC602B 80%,#9E0B2B)}
+.mapa{position:relative;min-height:560px}
+#mapa{position:absolute;inset:0;background:#EEF3F2}
+.leaflet-image-layer{image-rendering:pixelated}
+.carregando{position:absolute;inset:0;display:grid;place-items:center;z-index:1200;background:rgba(243,246,246,.85);font-weight:600;text-align:center;padding:20px}
+.carregando small{display:block;font-weight:400;color:var(--muted)}
+.leaflet-popup-content{font:14px/1.45 var(--f-body);color:var(--ink);margin:12px 14px;min-width:230px}
+.pp h3{font:800 16px var(--f-head);margin:0 0 2px}
+.pp .sub{color:var(--muted);font-size:13px;margin-bottom:8px}
+.bar{display:grid;grid-template-columns:96px minmax(0,1fr) 34px;gap:6px;align-items:center;font-size:13px;margin:3px 0}
+.bar i{display:block;height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
+.bar i b{display:block;height:100%;background:var(--agua)}
+.selo{display:inline-block;border-radius:999px;padding:2px 9px;font-weight:600;font-size:13px;color:#fff}
+.s-alta{background:var(--alta)}.s-media{background:var(--media)}.s-baixa{background:#a3895a}
+.ed{margin:8px 0 0;padding:0;list-style:none;font-size:13px}
+.ed li{margin:3px 0}
+.sec{padding:26px 0;border-bottom:1px solid var(--line)}
+.sec h2{font:800 clamp(22px,2.6vw,28px)/1.15 var(--f-head);margin:0 0 6px}
+.sec p.d{color:var(--muted);margin:0 0 14px;max-width:820px}
+table{width:100%;border-collapse:collapse;background:var(--panel);font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.cl{cursor:pointer}tr.cl:hover td{background:#F6FAF9}
+.hb{display:block;height:6px;border-radius:3px;background:var(--alta);margin-top:4px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12px;margin:1px 2px 1px 0;white-space:nowrap}
+.tag.ab{border-color:#1F7A4D;color:#1F7A4D;font-weight:600}
+button.mais{margin-top:10px;font:600 15px var(--f-body);background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer;color:var(--ink)}
+.crit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.crit div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.crit h3{font:800 16px var(--f-head);margin:0 0 6px}
+.crit p{margin:0;font-size:14px;color:#2b4f53}
+.lim{font-size:15px;max-width:900px}
+.lim li{margin:6px 0}
+.cta{background:var(--ink);color:#fff;padding:26px 0}
+.cta .wrap{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cta p{margin:0;max-width:720px;font-size:17px}
+.cta a{background:#25D366;color:#06301a;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+footer{padding:18px 0 30px;font-size:13px;color:var(--muted)}
+:focus-visible{outline:3px solid #F0B429;outline-offset:2px}
+@media(max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .ctl{border-right:0;border-top:1px solid var(--line);max-height:none;order:2}
+  .mapa{min-height:68vh;order:1}
+  .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .crit{grid-template-columns:minmax(0,1fr)}
+  header.top nav a{margin-left:10px}
+}
+@media(max-width:600px){
+  table{font-size:13px}
+  .hide-s{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="marca" href="https://geohorus.com/">GEO <span>HORUS</span></a>
+  <nav><a href="https://geohorus.com/radar/">Radar de editais</a><a href="https://geohorus.com/mapa-editais/">Mapa de editais</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <h1>Onde restaurar em Alagoas</h1>
+  <p class="lead" id="lead">Mapa de prioridade para recuperar a vegetação nativa no estado, feito com dados públicos. Mude os pesos e veja o mapa, os municípios e os editais mudarem junto.</p>
+  <div class="nums">
+    <div><b id="n-cand">…</b><span>de pasto e lavoura avaliados</span></div>
+    <div><b id="n-alta" class="al">…</b><span id="n-alta-t">na faixa de alta prioridade</span></div>
+    <div><b id="n-app">…</b><span>dentro de APP de rio e nascente</span></div>
+    <div><b id="n-ed">…</b><span>editais de restauração que valem em AL</span></div>
+  </div>
+</div></section>
+
+<section class="app">
+  <div class="ctl">
+    <h2>Monte o seu cenário</h2>
+    <div class="pre" id="pre" role="group" aria-label="Cenários prontos"></div>
+    <div id="pesos"></div>
+    <div class="peso">
+      <label for="corte">Faixa de alta prioridade</label>
+      <select id="corte">
+        <option value="10">os 10 % mais prioritários</option>
+        <option value="20" selected>os 20 % mais prioritários</option>
+        <option value="30">os 30 % mais prioritários</option>
+      </select>
+    </div>
+    <div class="leg"><span>baixa</span><i></i><span>alta</span></div>
+    <div class="cam" role="group" aria-label="Camadas">
+      <label><input type="checkbox" id="c-so-alta"> Mostrar só a faixa alta</label>
+      <label><input type="checkbox" id="c-mata" checked> Vegetação nativa (verde)</label>
+      <label><input type="checkbox" id="c-rios" checked> Rios principais</label>
+      <label><input type="checkbox" id="c-uc"> Unidades de conservação</label>
+      <label><input type="checkbox" id="c-com"> Assentamentos, quilombos e terras indígenas</label>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin:0">Toque no mapa para ver por que um lugar ficou com aquela prioridade e quais editais valem no município.</p>
+  </div>
+  <div class="mapa">
+    <div id="mapa" aria-label="Mapa de prioridade de restauração em Alagoas"></div>
+    <div class="carregando" id="carregando">Carregando o mapa de Alagoas…<small id="prog">0 MB</small></div>
+  </div>
+</section>
+
+<section class="sec"><div class="wrap">
+  <h2 id="t-rank">Municípios com mais área de alta prioridade</h2>
+  <p class="d">Hectares de pasto e lavoura que caem na faixa alta do cenário escolhido. Toque numa linha para ir ao município no mapa.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Município</th><th class="hide-s">Bioma</th><th class="n">Alta prioridade</th><th class="n hide-s">Em APP</th><th>Editais que valem aqui</th></tr></thead>
+    <tbody id="rank"></tbody>
+  </table></div>
+  <button class="mais" id="mais" type="button">Ver os 102 municípios</button>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>Como a prioridade é calculada</h2>
+  <p class="d">Seguimos o roteiro oficial da <a href="https://www.gov.br/mma/pt-br/composicao/sbio/dflo/comissao-nacional-para-recuperacao-da-vegetacao-nativa-conaveg/resolucao-conaveg-no-6-de-17-de-setembro-de-2025-dou-imprensa-nacional.pdf" rel="noopener">Resolução Conaveg nº 6/2025</a> (Planaveg): cada pixel de cerca de 28 m ganha uma nota de 0 a 1 em quatro critérios, você escolhe os pesos e a página soma. O resultado é um gradiente, não uma lista de exclusão: área fora da faixa alta também pode e deve ser restaurada.</p>
+  <div class="crit">
+    <div><h3>Água</h3><p>Nota máxima dentro da APP de rio, nascente e lagoa (Código Florestal, faixas gerais). Fora dela, a nota cai até 300 m do curso d'água. Hidrografia do IBGE (BC100, 2022).</p></div>
+    <div><h3>Biodiversidade</h3><p>Perto de fragmento de mata nativa, nas pontes entre fragmentos de 10 ha ou mais e nas Áreas Prioritárias do MMA (2018). É onde a mata volta mais fácil e os corredores se fecham.</p></div>
+    <div><h3>Solo</h3><p>Declividade do relevo (Copernicus DEM, 30 m): quanto mais inclinado, maior o risco de erosão e de assoreamento dos rios.</p></div>
+    <div><h3>Comunidades</h3><p>Perto de assentamentos do Incra, quilombos e terras indígenas, onde a restauração gera renda e muitos editais pedem atuação.</p></div>
+  </div>
+  <h2 style="margin-top:22px;font-size:20px">O que este mapa ainda não faz</h2>
+  <ul class="lim">
+    <li><b>Uso do solo de 2021.</b> A área avaliada vem do ESA WorldCover 2021 (10 m). A troca pelo MapBiomas mais recente está prevista.</li>
+    <li><b>Na Caatinga o número é teto.</b> O WorldCover chama de "campo" tanto pasto quanto caatinga aberta, então parte da área avaliada no sertão é vegetação nativa.</li>
+    <li><b>APP simplificada.</b> Usa as faixas gerais do art. 4º da Lei 12.651/2012, sem as regras de área consolidada (art. 61-A) e sem o CAR de cada imóvel.</li>
+    <li><b>Falta o critério de clima</b> (potencial de carbono) e os custos de implantação, que o roteiro da Conaveg também pede.</li>
+    <li><b>Falta a validação.</b> O roteiro pede que pesos e resultado sejam discutidos com quem conhece o território. Professores e técnicos de Alagoas são convidados a revisar.</li>
+  </ul>
+  <p style="font-size:14px;color:var(--muted)">Fontes: ESA WorldCover 2021 v200 · Copernicus DEM GLO-30 · IBGE (BC100 Alagoas 2022, Biomas 1:250.000, malha municipal) · MMA, Áreas Prioritárias para a Biodiversidade, 2ª atualização (2018) · Incra, Fundação Palmares e Funai (base do mapa de editais da GEO HORUS) · editais conferidos pela GEO HORUS. Escala de trabalho regional: serve para planejar e escolher onde olhar, não para laudo de imóvel.</p>
+</div></section>
+
+<section class="cta"><div class="wrap">
+  <p>Quer esse estudo na escala da sua fazenda, da sua bacia ou do seu projeto de edital, com visita de campo e PRAD?</p>
+  <a href="https://wa.me/5582988537763?text=Ol%C3%A1!%20Vi%20o%20mapa%20Onde%20restaurar%20em%20Alagoas%20da%20GEO%20HORUS." rel="noopener">Falar no WhatsApp</a>
+</div></section>
+<footer><div class="wrap">GEO HORUS · Geoprocessamento e restauração · <span id="gerado"></span></div></footer>
+
+<script src="leaflet.min.js"></script>
+<script src="onde.js"></script>
+</body>
+</html>
