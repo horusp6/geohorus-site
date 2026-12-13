@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-13T12:48Z",
+ "atualizado": "2026-12-13T12:50Z",
  "_aviso": "Gerado pelo robô radar/scripts/atualizar_radar.py. Não editar à mão: para tirar um item, use 'ocultar' em fontes.json.",
  "temas": {
   "restauracao": "Restauração",
@@ -335,6 +335,19 @@
    ],
    "regiao": false,
    "chamada": false
+  },
+  {
+   "titulo": "Pixels & Parcels – Managing New Mexico’s Water with Landsat",
+   "link": "https://science.nasa.gov/earth/pixels-parcels-managing-new-mexicos-water-with-landsat/",
+   "data": "2026-12-03",
+   "fonte": "t-nasacat",
+   "fonte_nome": "NASA Earth",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "na"
   },
   {
    "titulo": "Garimpo ocupa quase o dobro da área de mineração industrial no país",
@@ -939,6 +952,26 @@
    "itens": 0
   },
   {
+   "fonte": "t-nasaearth",
+   "itens": 1
+  },
+  {
+   "fonte": "t-nasacat",
+   "itens": 1
+  },
+  {
+   "fonte": "t-noaa",
+   "itens": 0
+  },
+  {
+   "fonte": "t-cfs",
+   "itens": 0
+  },
+  {
+   "fonte": "t-eea",
+   "itens": 0
+  },
+  {
    "fonte": "yt-mapbiomas",
    "itens": 8
   },
@@ -969,40 +1002,16 @@
  ],
  "fontes_erro": [
   {
-   "fonte": "t-esa1",
-   "motivo": "HTTPError: HTTP Error 404: Not Found"
+   "fonte": "t-landsat",
+   "motivo": "ParseError: syntax error: line 1, column 0"
   },
   {
-   "fonte": "t-esa2",
-   "motivo": "HTTPError: HTTP Error 404: Not Found"
+   "fonte": "t-applied",
+   "motivo": "ParseError: syntax error: line 1, column 0"
   },
   {
-   "fonte": "t-cop",
-   "motivo": "ValueError: feed com DTD/entidades, ignorado por segurança"
-  },
-  {
-   "fonte": "t-env",
-   "motivo": "HTTPError: HTTP Error 429: Too Many Requests"
-  },
-  {
-   "fonte": "t-nasa1",
-   "motivo": "HTTPError: HTTP Error 404: Not Found"
-  },
-  {
-   "fonte": "t-nasa2",
-   "motivo": "ParseError: not well-formed (invalid token): line 8, column 45"
-  },
-  {
-   "fonte": "t-usgs",
-   "motivo": "HTTPError: HTTP Error 404: Not Found"
-  },
-  {
-   "fonte": "t-unep",
-   "motivo": "HTTPError: HTTP Error 404: Not Found"
-  },
-  {
-   "fonte": "t-fao",
-   "motivo": "HTTPError: HTTP Error 404: Not Found"
+   "fonte": "t-epa",
+   "motivo": "ParseError: no element found: line 1, column 0"
   }
  ]
 }
