@@ -36,6 +36,39 @@
    "conferido": "2026-12-13"
   },
   {
+   "id": "iki-medium-2026",
+   "area": "eu",
+   "status": "aberto",
+   "prazo": "2027-01-12",
+   "nome": {
+    "pt": "IKI Medium Grants 2026 (Iniciativa Internacional para o Clima, governo alemão)",
+    "en": "IKI Medium Grants 2026 (International Climate Initiative, German government)"
+   },
+   "financiador": {
+    "pt": "Governo da Alemanha (IKI)",
+    "en": "German Federal Government (IKI)"
+   },
+   "prazo_txt": {
+    "pt": "ideia (outline) até 12 jan 2027, 11h59 (horário da Europa Central)",
+    "en": "Outline by 12 Jan 2027, 11:59 CET"
+   },
+   "valor": {
+    "pt": "300 a 800 mil euros por projeto, de 2 a 3 anos (até 8 milhões de euros na chamada)",
+    "en": "EUR 300,000 to 800,000 per project, 2 to 3 years (up to EUR 8 million in the call)"
+   },
+   "quem": {
+    "pt": "Organização sem fins lucrativos ou instituição acadêmica com sede na Alemanha, com 1 ou 2 parceiros locais em 1 ou 2 países em desenvolvimento",
+    "en": "Non-profit or academic organisations based in Germany, working with one or two local partners in one or two developing or emerging countries"
+   },
+   "texto": {
+    "pt": "Temas de 2026: capacitação verde para ação climática local e costas preparadas para o futuro (soluções digitais e práticas para ecossistemas marinhos). A lista de países não aparece na página da chamada.",
+    "en": "2026 themes: green skills for local climate action, and future-proof coasts (digital and practical solutions for marine ecosystems). The call page does not list eligible countries."
+   },
+   "link": "https://www.international-climate-initiative.com/en/find-funding/medium-grants/medium-grants-2026/",
+   "fonte": "IKI (international-climate-initiative.com)",
+   "conferido": "2026-12-13"
+  },
+  {
    "id": "he-cl6-2027-biodiv-01",
    "area": "eu",
    "status": "em_breve",
