@@ -20,7 +20,8 @@ Página pública (rota planejada: geohorus.com/radar/) com quatro abas: **Editai
 - Todo texto em inglês passa pelo Humanizer antes de entrar.
 
 ## Aba Mapa (13/12/2026)
-- Só na região Brasil. Nada pesado carrega antes de abrir a aba: no computador (tela de 900 px ou mais, com mouse) a aba põe `/mapa-editais/?embed=1` numa moldura; no celular mostra uma imagem leve (`img/mapa-editais-previa.webp`, 60 KB, pelo jsDelivr) e o botão abre o mapa em tela cheia.
+- Brasil e Europa (América do Norte ainda não tem). Europa: `/mapa-editais/europa.html?embed=1&lang=..` (~120 KB), mesma regra de carregar só no computador; no celular o botão abre em tela cheia.
+- Brasil: nada pesado carrega antes de abrir a aba: no computador (tela de 900 px ou mais, com mouse) a aba põe `/mapa-editais/?embed=1` numa moldura; no celular mostra uma imagem leve (`img/mapa-editais-previa.webp`, 60 KB, pelo jsDelivr) e o botão abre o mapa em tela cheia.
 - O número de editais abertos sai do mesmo `editais.json`; o de comunidades é fixo em `radar.js` (N_COMUNIDADES) e muda quando a base do mapa mudar.
 
 ## Como o robô funciona

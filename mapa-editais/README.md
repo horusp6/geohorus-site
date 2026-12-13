@@ -20,3 +20,10 @@ Responsável técnico: Paulo Santos Neto, geógrafo · GEO HORUS · geohorus.com
 - `?embed=1`: modo moldura, usado pela aba **Mapa** do Radar (esconde a barra da marca e mostra o botão "Tela cheia").
 - Botão **Compartilhar** copia o link do recorte que está na tela (estado, grupos, edital, busca). Na aba Camadas, texto de **como citar**.
 - Prévia para WhatsApp/LinkedIn: `img/mapa-editais-og.jpg` (jsDelivr, fixada no commit). A camada "Municípios do Recaatingar" some quando o edital sai da lista.
+
+## Versão Europa (13/12/2026)
+
+- `europa.html` + `europa.js` + `europa.json` (98 KB): mapa simples dos 27 países da UE, cor = % da área terrestre protegida (Eurostat SDG_15_20, 2024; Natura 2000 + áreas nacionais), meta de 30% da UE. Clique no país mostra o número. Lista de chamadas vem de `../radar/internacional.json` (área `eu` ou `int`; prazo vencido some sozinho).
+- Contorno dos países: Eurostat/GISCO NUTS 2021 nível 0, 1:20 milhões (via eurostat/Nuts2json). Para atualizar o número de um país, trocar `prot` em `europa.json`.
+- `?lang=pt|en` e `?embed=1` (dentro do Radar some o cabeçalho). No Radar, a aba Mapa aparece em Brasil e Europa; América do Norte ainda não tem mapa.
+- Situação do plano nacional de restauração por país ficou de fora: não há lista oficial atualizada de quem entregou.

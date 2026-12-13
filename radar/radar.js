@@ -26,6 +26,9 @@ const T = {
     mapa_peso: 'O mapa só carrega quando você pede. No celular ele abre em tela cheia, que é melhor para mexer com o dedo.',
     mapa_num: (n, e) => [`${n} comunidades e territórios`, '27 estados', `${e} editais abertos ligados a lugares do mapa`],
     mapa_alt: 'Prévia do mapa: Brasil com biomas e pontos de comunidades',
+    aba_mapa_eu: 'Mapa', mapa_tit_eu: 'Europa: áreas protegidas e chamadas de restauração',
+    mapa_txt_eu: 'Quanto de cada país da União Europeia já é área protegida (Natura 2000 e áreas nacionais) e as chamadas abertas que financiam restauração. Versão simples, só com dado oficial.',
+    mapa_num_eu: (e) => ['27 países da UE', 'área protegida: Eurostat 2024', e === 1 ? '1 chamada aberta agora' : `${e} chamadas abertas agora`],
     aba_editais: 'Editais', aba_noticias: 'Notícias', aba_videos: 'Videoaulas', aba_cursos: 'Cursos grátis',
     carregando: 'carregando…', atualizado: 'Atualizado em ', sem_robo: 'sem conexão com o robô agora',
     ed_nota_br: 'Editais conferidos pela GEO HORUS na fonte oficial. Edital com prazo vencido sai da lista sozinho. Leia sempre o edital oficial antes de montar uma proposta.',
@@ -67,6 +70,9 @@ const T = {
     mapa_peso: 'The map loads only when you ask for it. On a phone it opens full screen, which works better with a finger.',
     mapa_num: (n, e) => [`${n} communities and territories`, '27 states', `${e} open calls linked to places on the map`],
     mapa_alt: 'Map preview: Brazil with biomes and community points',
+    aba_mapa_eu: 'Map', mapa_tit_eu: 'Europe: protected land and restoration funding',
+    mapa_txt_eu: 'How much of each EU country is already protected (Natura 2000 plus national areas) and which restoration funding calls are open. A simple version, official data only.',
+    mapa_num_eu: (e) => ['27 EU countries', 'protected land: Eurostat 2024', e === 1 ? '1 call open now' : `${e} calls open now`],
     aba_editais: 'Funding calls', aba_noticias: 'News', aba_videos: 'Video lessons', aba_cursos: 'Free courses',
     carregando: 'loading…', atualizado: 'Updated ', sem_robo: 'the update robot is offline right now',
     ed_nota_br: 'Brazilian calls checked by GEO HORUS at the official source, shown as published (in Portuguese). Calls drop off the list when the deadline passes.',
@@ -162,7 +168,8 @@ function daArea(it) { const a = it.area || 'br'; return a === area || (a === 'in
 
 /* ---------- abas (com #endereço para poder mandar o link de uma aba) ---------- */
 const ABAS = ['editais', 'mapa', 'noticias', 'videos', 'cursos'];
-const abasDaArea = () => ABAS.filter((a) => a !== 'mapa' || area === 'br'); // o mapa é só do Brasil
+const temMapa = () => area === 'br' || area === 'eu'; // Brasil: mapa de comunidades; Europa: mapa simples por país. América do Norte ainda não tem.
+const abasDaArea = () => ABAS.filter((a) => a !== 'mapa' || temMapa());
 function abrir(aba) {
   if (!abasDaArea().includes(aba)) aba = 'editais';
   for (const a of ABAS) {
@@ -170,7 +177,8 @@ function abrir(aba) {
     $('t-' + a).tabIndex = a === aba ? 0 : -1;
     $('p-' + a).hidden = a !== aba;
   }
-  $('t-mapa').hidden = area !== 'br';
+  $('t-mapa').hidden = !temMapa();
+  $('t-mapa').firstElementChild.textContent = t(area === 'eu' ? 'aba_mapa_eu' : 'aba_mapa');
   if (aba === 'mapa') mapa();
 }
 document.querySelector('.abas').addEventListener('click', (ev) => {
@@ -388,16 +396,21 @@ async function cursos() {
   }
 }
 
-/* ---------- Mapa (Brasil): nada pesado até a pessoa abrir a aba ----------
-   No computador a aba põe o mapa numa moldura (iframe) da própria página /mapa-editais/?embed=1.
-   No celular só mostra a prévia (uma imagem) e o botão abre o mapa em tela cheia. */
+/* ---------- Mapa: nada pesado até a pessoa abrir a aba ----------
+   Brasil: /mapa-editais/?embed=1 (comunidades, base de 3 MB). Europa: /mapa-editais/europa.html?embed=1 (~120 KB).
+   No computador a aba põe o mapa numa moldura (iframe). No celular mostra o cartão e o botão abre o mapa em tela cheia. */
 const MAPA_IMG = 'https://cdn.jsdelivr.net/gh/horusp6/geohorus-site@3b2d11f73e5febcc680ed20f35dfc3ed87ceb2fb/img/mapa-editais-previa.webp';
 const N_COMUNIDADES = 14051; // base.json de 28/11/2026 (27 estados)
 const telaGrande = () => matchMedia('(min-width: 900px) and (pointer: fine)').matches;
+const mapaUrl = (embed) => area === 'eu'
+  ? `../mapa-editais/europa.html?lang=${lang}${embed ? '&embed=1' : ''}`
+  : `../mapa-editais/${embed ? '?embed=1' : ''}`;
 function carregarMapa() {
   const box = $('mapa-moldura');
-  if (box.firstChild) return;
-  box.append(el('iframe', { src: '../mapa-editais/?embed=1', title: t('mapa_tit'), loading: 'lazy', allow: 'clipboard-write; fullscreen' }));
+  const src = mapaUrl(true);
+  if (box.dataset.src === src) return;
+  box.dataset.src = src;
+  box.replaceChildren(el('iframe', { src, title: t(area === 'eu' ? 'mapa_tit_eu' : 'mapa_tit'), loading: 'lazy', allow: 'clipboard-write; fullscreen' }));
   box.hidden = false;
   $('p-mapa').querySelector('.mapa-card').classList.add('compacto'); // com o mapa aberto, a prévia sai e fica só o texto
   $('mapa-full').textContent = t('mapa_full');
@@ -405,18 +418,39 @@ function carregarMapa() {
   $('mapa-peso').hidden = true;
 }
 async function mapa() {
+  const eu = area === 'eu';
+  const box = $('mapa-moldura');
+  if (box.dataset.src && box.dataset.src !== mapaUrl(true)) { box.replaceChildren(); box.hidden = true; delete box.dataset.src; } // trocou região/idioma
+  const card = $('p-mapa').querySelector('.mapa-card');
+  card.classList.toggle('compacto', eu || !!box.dataset.src);
   const img = $('mapa-img');
-  if (!img.getAttribute('src')) img.src = MAPA_IMG;
+  if (!eu && !img.getAttribute('src')) img.src = MAPA_IMG;
   img.alt = t('mapa_alt');
+  card.querySelector('[data-t="mapa_tit"]').textContent = t(eu ? 'mapa_tit_eu' : 'mapa_tit');
+  card.querySelector('[data-t="mapa_txt"]').textContent = t(eu ? 'mapa_txt_eu' : 'mapa_txt');
+  $('mapa-full').href = mapaUrl(false);
+  $('mapa-full').textContent = t(box.dataset.src ? 'mapa_full' : 'mapa_abrir');
   $('mapa-aqui').onclick = carregarMapa;
-  let abertos = 0;
-  try {
-    const E = await lerJson('../mapa-editais/editais.json');
-    abertos = (E.editais || []).filter((e) => e.mapa !== false && (e.status === 'aberto' || e.status === 'continuo') && !(e.prazo && e.prazo < hoje)).length;
-  } catch { /* conta fica sem o número */ }
-  const num = t('mapa_num')(N_COMUNIDADES.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-GB'), abertos);
+  $('mapa-peso').hidden = !!box.dataset.src;
+  let num;
+  if (eu) {
+    let abertos = 0;
+    try {
+      const I = await lerJson('internacional.json');
+      abertos = (I.chamadas || []).filter((c) => (c.area === 'eu' || c.area === 'int') && (c.status === 'aberto' || c.status === 'continuo') && !(c.prazo && c.prazo < hoje)).length;
+    } catch { /* conta fica zerada */ }
+    num = t('mapa_num_eu')(abertos);
+  } else {
+    let abertos = 0;
+    try {
+      const E = await lerJson('../mapa-editais/editais.json');
+      abertos = (E.editais || []).filter((e) => e.mapa !== false && (e.status === 'aberto' || e.status === 'continuo') && !(e.prazo && e.prazo < hoje)).length;
+    } catch { /* conta fica sem o número */ }
+    num = t('mapa_num')(N_COMUNIDADES.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-GB'), abertos);
+  }
   $('mapa-num').replaceChildren(...num.map((x) => el('span', { class: 'tag' }, x)));
-  if (telaGrande()) carregarMapa(); else if (!$('mapa-moldura').firstChild) $('mapa-aqui').hidden = !matchMedia('(min-width: 761px)').matches;
+  if (area !== (eu ? 'eu' : 'br')) return; // trocou de região enquanto lia
+  if (telaGrande()) carregarMapa(); else if (!box.dataset.src) $('mapa-aqui').hidden = !matchMedia('(min-width: 761px)').matches;
 }
 
 function tudo() {
