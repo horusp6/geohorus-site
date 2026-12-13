@@ -50,30 +50,9 @@
       "filtrar": true
     },
     {
-      "id": "t-esa1",
-      "nome": "ESA",
-      "url": "https://www.esa.int/rssfeed/Our_Activities/Observing_the_Earth",
-      "filtrar": "titulo",
-      "area": "eu"
-    },
-    {
-      "id": "t-esa2",
-      "nome": "ESA",
-      "url": "https://www.esa.int/rssfeed/Applications",
-      "filtrar": "titulo",
-      "area": "eu"
-    },
-    {
       "id": "t-esa3",
       "nome": "ESA",
       "url": "https://www.esa.int/rssfeed/TopNews",
-      "filtrar": "titulo",
-      "area": "eu"
-    },
-    {
-      "id": "t-cop",
-      "nome": "Copernicus",
-      "url": "https://www.copernicus.eu/en/rss.xml",
       "filtrar": "titulo",
       "area": "eu"
     },
@@ -92,13 +71,6 @@
       "area": "eu"
     },
     {
-      "id": "t-env",
-      "nome": "EC Environment",
-      "url": "https://environment.ec.europa.eu/node/2/rss_en",
-      "filtrar": "titulo",
-      "area": "eu"
-    },
-    {
       "id": "t-cdse",
       "nome": "Copernicus Data Space",
       "url": "https://dataspace.copernicus.eu/rss.xml",
@@ -106,30 +78,9 @@
       "area": "eu"
     },
     {
-      "id": "t-nasa1",
-      "nome": "NASA Science Earth",
-      "url": "https://science.nasa.gov/earth/feed/",
-      "filtrar": "titulo",
-      "area": "na"
-    },
-    {
-      "id": "t-nasa2",
-      "nome": "NASA Science",
-      "url": "https://science.nasa.gov/feed/",
-      "filtrar": "titulo",
-      "area": "na"
-    },
-    {
       "id": "t-nasa3",
       "nome": "NASA",
       "url": "https://www.nasa.gov/feed/",
-      "filtrar": "titulo",
-      "area": "na"
-    },
-    {
-      "id": "t-usgs",
-      "nome": "USGS",
-      "url": "https://www.usgs.gov/news/feed",
       "filtrar": "titulo",
       "area": "na"
     },
@@ -148,18 +99,60 @@
       "area": "na"
     },
     {
-      "id": "t-unep",
-      "nome": "UNEP",
-      "url": "https://www.unep.org/rss.xml",
+      "id": "t-landsat",
+      "nome": "NASA Landsat Science",
+      "url": "https://landsat.gsfc.nasa.gov/feed/",
       "filtrar": "titulo",
-      "area": "int"
+      "area": "na"
     },
     {
-      "id": "t-fao",
-      "nome": "FAO",
-      "url": "https://www.fao.org/newsroom/rss/en/",
+      "id": "t-nasaearth",
+      "nome": "NASA Earth",
+      "url": "https://www.nasa.gov/earth/feed/",
       "filtrar": "titulo",
-      "area": "int"
+      "area": "na"
+    },
+    {
+      "id": "t-nasacat",
+      "nome": "NASA Earth",
+      "url": "https://www.nasa.gov/category/earth/feed/",
+      "filtrar": "titulo",
+      "area": "na"
+    },
+    {
+      "id": "t-applied",
+      "nome": "NASA Applied Sciences",
+      "url": "https://appliedsciences.nasa.gov/rss.xml",
+      "filtrar": "titulo",
+      "area": "na"
+    },
+    {
+      "id": "t-epa",
+      "nome": "EPA",
+      "url": "https://www.epa.gov/newsreleases/search/rss",
+      "filtrar": "titulo",
+      "area": "na"
+    },
+    {
+      "id": "t-noaa",
+      "nome": "NOAA",
+      "url": "https://www.noaa.gov/rss.xml",
+      "filtrar": "titulo",
+      "area": "na"
+    },
+    {
+      "id": "t-cfs",
+      "nome": "Canadian Forest Service",
+      "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=canadianforestservice&sort=publishedDate&orderBy=desc&pick=50&format=atom&atomtitle=CFS",
+      "filtrar": "titulo",
+      "area": "na"
+    },
+    {
+      "id": "t-eea",
+      "nome": "EEA",
+      "url": "https://www.eea.europa.eu/en/newsroom/rss-feeds/featured-articles-rss/rss.xml",
+      "filtrar": "titulo",
+      "area": "eu"
     }
   ],
   "videos": [
