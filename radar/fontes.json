@@ -162,14 +162,14 @@
       "id": "yt-esa",
       "nome": "European Space Agency",
       "canal": "UCIBaDdAbGlFDeS33shmlD0A",
-      "filtrar": "titulo",
+      "filtrar": true,
       "area": "eu"
     },
     {
       "id": "yt-nasa",
       "nome": "NASA",
       "canal": "UCLA_DiR1FfKNvjuUpBHmylQ",
-      "filtrar": "titulo",
+      "filtrar": true,
       "area": "na"
     }
   ],
