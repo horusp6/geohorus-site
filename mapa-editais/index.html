@@ -249,6 +249,12 @@ details.old summary{cursor:pointer;color:var(--muted);font-size:12.5px;padding-t
 .morefil summary{cursor:pointer;font:600 12.5px var(--f-body);color:var(--ink);padding:2px 0}
 .morefil[open]{display:grid;gap:12px}
 .embed .brandbar{display:none}
+.leaflet-container img.leaflet-tile{max-width:none!important;max-height:none!important}.leaflet-tile{visibility:hidden}.leaflet-tile-loaded{visibility:inherit}.leaflet-tile-container{pointer-events:none}
+html.fundo-sat{--stroke-strong:rgba(255,255,255,.9);--stroke:rgba(255,255,255,.45);--semi:#FFD54A}
+html.fundo-sat .leaflet-tooltip.uf{color:#fff;text-shadow:0 0 3px #000,0 0 2px #000}
+html.fundo-sat .leaflet-container{background:#0b1d22}
+.fundo-op{display:grid;gap:6px;font-size:14px}.fundo-op label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.leaflet-control-attribution{font-size:10px;max-width:60vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 a.mt{text-decoration:none;display:inline-block}
 .indic.note{display:grid;gap:8px}
 .morefil[open] summary{margin-bottom:-4px}
@@ -293,7 +299,7 @@ a.mt{text-decoration:none;display:inline-block}
     <section class="panel" id="p-c" role="tabpanel" aria-labelledby="tab-c">
       <div class="controls pad">
         <div class="seg"><span class="now" id="segnow">Mostrando: tudo</span><button class="btn" id="btn-ver2" type="button">Mudar o que vejo</button></div>
-        <input id="q" class="search" type="search" placeholder="Buscar: aldeia, povo, quilombo, assentamento ou município" aria-label="Buscar comunidade, aldeia, povo ou município" autocomplete="off">
+        <input id="q" class="search" type="search" placeholder="Buscar: cidade, estado, aldeia, quilombo, assentamento" aria-label="Buscar município, estado, comunidade, aldeia ou povo" autocomplete="off">
         <div><div class="group-label">Estado</div><select id="uf" aria-label="Estado"></select></div>
         <details class="morefil" id="morefil"><summary>Mais filtros: tipo e edital</summary>
           <div><div class="group-label">Tipo</div><div class="types" id="types"></div></div>
@@ -311,10 +317,14 @@ a.mt{text-decoration:none;display:inline-block}
     </section>
     <section class="panel" id="p-l" role="tabpanel" aria-labelledby="tab-l" hidden>
       <div class="scroll">
+        <div class="indic pad fundo-box">
+          <div class="group-label" style="margin:0">Fundo do mapa</div>
+          <div class="fundo-op"><label><input type="radio" name="fundo" value="sat"> Satélite com nomes de cidades e estradas</label><label><input type="radio" name="fundo" value="mapa"> Mapa simples (biomas)</label></div>
+        </div>
         <div class="lyrs pad" id="lyrs"></div>
         <div class="indic pad">
-          <div class="group-label" style="margin:0">Colorir municípios por</div>
-          <select id="ind" aria-label="Colorir municípios por"></select>
+          <div class="group-label" style="margin:0">Potencial de restauração (colorir municípios)</div>
+          <select id="ind" aria-label="Potencial de restauração: colorir municípios por"></select>
           <div id="ramp"></div>
           <div class="note" id="indnote"></div>
           <div class="note">Clique em qualquer ponto do mapa para ver os números do município.</div>

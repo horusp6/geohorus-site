@@ -27,3 +27,10 @@ Responsável técnico: Paulo Santos Neto, geógrafo · GEO HORUS · geohorus.com
 - Contorno dos países: Eurostat/GISCO NUTS 2021 nível 0, 1:20 milhões (via eurostat/Nuts2json). Para atualizar o número de um país, trocar `prot` em `europa.json`.
 - `?lang=pt|en` e `?embed=1` (dentro do Radar some o cabeçalho). No Radar, a aba Mapa aparece em Brasil e Europa; América do Norte ainda não tem mapa.
 - Situação do plano nacional de restauração por país ficou de fora: não há lista oficial atualizada de quem entregou.
+
+## Pedidos do Paulo (13/12/2026, noite)
+
+- Busca acha estado (nome ou sigla) e qualquer município do Brasil (`municipios.json`, 5.571 sedes do IBGE via kelvins/municipios-brasileiros, MIT; carrega só quando a pessoa clica na busca). Município sem comunidade: o mapa vai até a sede.
+- Começa limpo: só terras indígenas e territórios tradicionais; nascentes desligadas (o "Camadas ambientais" do pop-up não liga mais nascentes). Preferência salva mudou de chave (`gh-mapa-editais4`), então quem tinha nascentes ligadas começa limpo.
+- Fundo de satélite (Esri World Imagery) com rótulos de lugares e estradas (Esri Reference), atribuição no canto. Na aba Camadas dá pra voltar ao mapa simples de biomas.
+- "Colorir municípios por" virou "Potencial de restauração", com os indicadores em grupos.

@@ -57,9 +57,9 @@ const MUNS={}; R.forEach(r=>{const k=r.uf+'|'+r.m; (MUNS[k]=MUNS[k]||{m:r.m,uf:r
 const MUNL=Object.values(MUNS);
 R.forEach(r=>{r.ed=ED.filter(e=>serve(e,r.uf,r.m,r.b)).map(e=>e.id);r.open=r.ed.filter(id=>isOpen(EDB[id]));});
 document.getElementById('eyebrow').textContent=UFL.length+' estados · editais conferidos em '+dbr(atual);
-const st={uf:'ALL',types:new Set(['I']),q:'',ed:'',ind:'none',chosen:false,lyr:{veg:false,rios:false,nasc:false,apcb:false,uc:false,ti:true,semi:true,rec:false}};
-try{const s=JSON.parse(localStorage.getItem('gh-mapa-editais3')||'null'); if(s){st.ind=s.ind||'none'; if(s.types&&s.types.length) st.types=new Set(s.types); if(s.lyr) Object.assign(st.lyr,s.lyr); if(s.uf&&(s.uf==='ALL'||UFI[s.uf])) st.uf=s.uf; if(s.ed==='*') st.ed='*';}}catch(e){}
-const save=()=>{try{localStorage.setItem('gh-mapa-editais3',JSON.stringify({types:[...st.types],ind:st.ind,lyr:st.lyr,uf:st.uf,ed:st.ed==='*'?'*':''}))}catch(e){}};
+const st={uf:'ALL',types:new Set(['I','T']),q:'',ed:'',ind:'none',chosen:false,fundo:'sat',lyr:{veg:false,rios:false,nasc:false,apcb:false,uc:false,ti:true,semi:true,rec:false}};
+try{const s=JSON.parse(localStorage.getItem('gh-mapa-editais4')||'null'); if(s){st.ind=s.ind||'none'; if(s.types&&s.types.length) st.types=new Set(s.types); if(s.lyr) Object.assign(st.lyr,s.lyr); if(s.uf&&(s.uf==='ALL'||UFI[s.uf])) st.uf=s.uf; if(s.ed==='*') st.ed='*'; if(s.fundo==='sat'||s.fundo==='mapa') st.fundo=s.fundo;}}catch(e){}
+const save=()=>{try{localStorage.setItem('gh-mapa-editais4',JSON.stringify({types:[...st.types],ind:st.ind,lyr:st.lyr,fundo:st.fundo,uf:st.uf,ed:st.ed==='*'?'*':''}))}catch(e){}};
 
 /* ---------- mapa ---------- */
 const map=L.map('map',{zoomControl:false,attributionControl:false,minZoom:3,maxZoom:14});
@@ -68,6 +68,14 @@ L.control.scale({imperial:false,position:'bottomleft'}).addTo(map);
 const REN={};
 [['base',300],['veg',310],['choro',320],['rios',330],['lines',340]].forEach(([n,z])=>{const p=map.createPane(n);p.style.zIndex=z;p.style.pointerEvents='none';REN[n]=L.canvas({pane:n,padding:.3});});
 const MAIN=L.canvas({padding:.3});
+/* fundo: satélite (Esri World Imagery) com nomes de lugares e estradas por cima, ou o mapa simples de biomas */
+map.createPane('sat').style.zIndex=200; const pl=map.createPane('rotulos'); pl.style.zIndex=640; pl.style.pointerEvents='none';
+const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/';
+const SAT=L.tileLayer(ESRI+'World_Imagery/MapServer/tile/{z}/{y}/{x}',{pane:'sat',maxZoom:19,maxNativeZoom:18,attribution:'Imagem: Esri, Maxar, Earthstar Geographics e comunidade de usuários do GIS'});
+const ROT=L.layerGroup([
+  L.tileLayer(ESRI+'Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{pane:'rotulos',maxZoom:19,maxNativeZoom:18,opacity:.75}),
+  L.tileLayer(ESRI+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{pane:'rotulos',maxZoom:19,maxNativeZoom:18,attribution:'Rótulos: Esri, HERE, Garmin, OpenStreetMap'})]);
+L.control.attribution({position:'bottomright',prefix:false}).addTo(map);
 const VEG={floresta:['Floresta (ombrófila / estacional)','--v-flo'],caatinga:['Caatinga (savana-estépica)','--v-caa'],cerrado:['Cerrado (savana)','--v-cer'],
   pioneira:['Mangue, restinga, várzea','--v-pio'],outra_nat:['Contato / refúgio','--v-out'],secundaria:['Vegetação secundária (em regeneração)','--v-sec'],
   agropec:['Agropecuária','--v-agr'],urbano:['Área urbana','--v-urb']};
@@ -86,13 +94,24 @@ const IND={
 /* camadas nacionais */
 let L_bio,L_states,L_semi,I_ti;
 function drawBase(){
+  document.documentElement.classList.toggle('fundo-sat',st.fundo==='sat'); // cores de linha mais claras em cima do satélite
   [L_bio,L_states,L_semi,I_ti].forEach(l=>l&&map.removeLayer(l));
   const BC={'Amazônia':css('--b-am'),'Caatinga':css('--b-ca'),'Mata Atlântica':css('--b-ma'),'Cerrado':css('--b-ce'),'Pampa':css('--b-ce'),'Pantanal':css('--b-am')};
-  L_bio=L.geoJSON(B.biomes,{renderer:REN.base,pane:'base',interactive:false,style:f=>({stroke:false,fillColor:BC[f.properties.name_biome]||css('--land'),fillOpacity:1})}).addTo(map);
+  L_bio=L.geoJSON(B.biomes,{renderer:REN.base,pane:'base',interactive:false,style:f=>({stroke:false,fillColor:BC[f.properties.name_biome]||css('--land'),fillOpacity:1})});
+  fundo();
   L_states=L.geoJSON(B.states,{renderer:REN.lines,pane:'lines',interactive:false,style:f=>{const on=!!UFI[f.properties.abbrev_state];return{color:on?css('--stroke-strong'):css('--stroke'),weight:on?1.2:.6,fill:false}}}).addTo(map);
   L_semi=L.geoJSON(B.semi,{renderer:REN.lines,pane:'lines',interactive:false,style:{color:css('--semi'),weight:1.3,dashArray:'5 4',fill:false}});
   I_ti=L.geoJSON(B.ti,{renderer:MAIN,style:{color:css('--ti-line'),weight:.9,fillColor:css('--ti-fill'),fillOpacity:.45},onEachFeature:(f,l)=>{const e=f.properties.e;l.bindTooltip('TI '+f.properties.n+(e?' · '+e:''),{sticky:true});l.bindPopup(`<div class="pp"><h3>TI ${esc(f.properties.n)}</h3>${e?`<div class="v">Povo ${esc(e)}</div>`:''}<div class="warn">Limite da FUNAI (25/06/2025).</div></div>`)}});
 }
+
+function fundo(){
+  const sat=st.fundo==='sat';
+  [SAT,ROT].forEach(l=>sat?map.hasLayer(l)||l.addTo(map):map.removeLayer(l));
+  if(L_bio){sat?map.removeLayer(L_bio):map.hasLayer(L_bio)||L_bio.addTo(map);}
+  document.documentElement.classList.toggle('fundo-sat',sat);
+  document.querySelectorAll('[name=fundo]').forEach(i=>i.checked=i.value===st.fundo);
+}
+document.querySelectorAll('[name=fundo]').forEach(i=>i.onchange=()=>{st.fundo=i.value;save();rebuildAll();});
 
 /* camadas por estado, carregadas sob demanda */
 const UFD={}, LOADING={};
@@ -207,14 +226,22 @@ function render(fit){
   order();
   document.getElementById('count').textContent=fmt(F.length)+' de '+fmt(R.length);
   const list=document.getElementById('list'); list.innerHTML='';
-  /* sugestões de município: "ir até" */
-  if(T.length&&qc.length>=3){
-    const ms=MUNL.filter(x=>(st.uf==='ALL'||x.uf===st.uf)&&(x.k.replace(/ /g,'').includes(qc)||T.every(w=>x.k.includes(w)))).sort((a,b)=>(b.k.replace(/ /g,'').startsWith(qc))-(a.k.replace(/ /g,'').startsWith(qc))||b.rows.length-a.rows.length).slice(0,4);
-    if(ms.length){const box=document.createElement('div');box.className='sugg';
-      ms.forEach(x=>{const b=document.createElement('button');b.className='item';b.type='button';
-        b.innerHTML=`<div class="t1">Ir para ${esc(x.m)}/${x.uf}</div><div class="t2">Município · ${fmt(x.rows.length)} comunidades e territórios no mapa</div>`;
-        b.onclick=()=>goMun(x); box.appendChild(b);});
-      list.appendChild(box);}
+  /* sugestões de lugar: estado e qualquer município do Brasil (lista do IBGE carregada só na 1ª busca) */
+  if(T.length&&qc.length>=2){
+    const box=document.createElement('div');box.className='sugg';
+    const add=(t1,t2,go)=>{const b=document.createElement('button');b.className='item';b.type='button';b.innerHTML=`<div class="t1">${t1}</div><div class="t2">${t2}</div>`;b.onclick=go;box.appendChild(b);};
+    UFL.filter(u=>u.toLowerCase()===qc||sNorm(UFI[u].nome).replace(/ /g,'').startsWith(qc)).slice(0,2).forEach(u=>{
+      const n=R.filter(r=>r.uf===u).length;
+      add(`Ir para ${esc(UFI[u].nome)} (${u})`,`Estado · ${fmt(n)} comunidades e territórios no mapa`,()=>{st.uf=u;st.q='';document.getElementById('q').value='';save();syncUI();segNow();ensureUF(u);render(true);});});
+    if(qc.length>=3){
+      if(GAZ){
+        GAZ.filter(x=>(st.uf==='ALL'||x.uf===st.uf)&&(x.kc.includes(qc)||T.every(w=>x.k.includes(w))))
+          .sort((a,b)=>(b.kc.startsWith(qc))-(a.kc.startsWith(qc))||((MUNS[b.uf+'|'+b.m]||{rows:[]}).rows.length-(MUNS[a.uf+'|'+a.m]||{rows:[]}).rows.length))
+          .slice(0,5).forEach(x=>{const mu=MUNS[x.uf+'|'+x.m]||null;
+            add(`Ir para ${esc(x.m)}/${x.uf}`,`Município · ${mu?fmt(mu.rows.length)+(mu.rows.length===1?' comunidade ou território no mapa':' comunidades e territórios no mapa'):'nenhuma comunidade no mapa; mostra o lugar'}`,()=>goPlace(x,mu));});
+      } else carregarGaz();
+    }
+    if(box.childNodes.length) list.appendChild(box);
   }
   const sorted=[...F].sort((a,b)=>rank(b,T)-rank(a,T)||b.open.length-a.open.length||a.uf.localeCompare(b.uf)||a.m.localeCompare(b.m,'pt')||a.n.localeCompare(b.n,'pt'));
   sorted.slice(0,200).forEach(r=>{const b=document.createElement('button');b.className='item';b.type='button';
@@ -237,6 +264,13 @@ function render(fit){
     else {const ll=F.filter(r=>r.lat!=null).map(r=>[r.lat,r.lon]); if(ll.length) map.fitBounds(ll,{padding:[30,30],maxZoom:11});}}
 }
 let lastZ=null; const zc=z=>z<5?0:z<6?1:2; map.on('zoomend',()=>{const z=map.getZoom(); if(zc(z)!==zc(lastZ)) render(false); lastZ=z;});
+let GAZ=null, GAZ_P=null;
+function carregarGaz(){ if(GAZ_P) return; GAZ_P=fetch('municipios.json').then(r=>r.json()).then(j=>{
+  GAZ=j.m.map(([m,uf,lat,lon])=>{const k=sNorm(m);return{m,uf,lat,lon,k,kc:k.replace(/ /g,'')};}); if(st.q.trim()) render(false);}).catch(()=>{GAZ_P=null;}); }
+function goPlace(x,mu){ if(mu&&mu.rows.some(r=>r.lat!=null)) return goMun(mu);
+  if(st.uf!=='ALL'&&st.uf!==x.uf){st.uf=x.uf;syncUI();} ensureUF(x.uf);
+  map.flyTo([x.lat,x.lon],11,{duration:.6}); say(`${x.m}/${x.uf}: sede do município`); setTimeout(()=>say(''),4000);
+  if(matchMedia('(max-width:760px)').matches) document.getElementById('map').scrollIntoView({behavior:'smooth'}); }
 function goMun(x){ if(st.uf!=='ALL'&&st.uf!==x.uf){st.uf=x.uf;syncUI();}
   ensureUF(x.uf); const ll=x.rows.filter(r=>r.lat!=null).map(r=>[r.lat,r.lon]);
   if(ll.length) map.fitBounds(ll,{padding:[60,60],maxZoom:11});
@@ -277,7 +311,9 @@ LYRDEF.forEach(d=>{const lab=document.createElement('label');lab.className='lyr'
 document.getElementById('fontes').textContent=B.fontes;
 document.getElementById('citar').textContent='GEO HORUS. Mapa de comunidades e editais de restauração. Responsável técnico: Paulo Santos Neto, geógrafo. Editais conferidos em '+dbr(atual)+'. Disponível em: https://geohorus.com/mapa-editais/. Acesso em: '+new Date().toLocaleDateString('pt-BR')+'.';
 const indSel=document.getElementById('ind');
-Object.entries(IND).forEach(([k,v])=>{const o=document.createElement('option');o.value=k;o.textContent=v.label;indSel.appendChild(o);});
+{const GR=[['','none'],['Onde falta mata',['pct_nat','app_ha','nasc_agro']],['Onde a mata já está voltando',['pct_sec']]];
+ GR.forEach(([g,ks])=>{const par=g?document.createElement('optgroup'):indSel; if(g){par.label=g;indSel.appendChild(par);}
+  [].concat(ks).forEach(k=>{if(!IND[k])return;const o=document.createElement('option');o.value=k;o.textContent=IND[k].label;par.appendChild(o);});});}
 indSel.onchange=()=>{st.ind=indSel.value;save();syncStatic();drawRamp();legend();};
 function drawRamp(){
   const I=IND[st.ind]; const box=document.getElementById('ramp');
@@ -309,6 +345,7 @@ TYPES.forEach(t=>{const lab=document.createElement('label');lab.className='type'
   lab.querySelector('input').onchange=e=>{e.target.checked?st.types.add(t.k):st.types.delete(t.k);save();segNow();render(false)};tBox.appendChild(lab);});
 const eBox=document.getElementById('edchips');
 [['','Qualquer'],['*','Algum aberto agora'],...ED.filter(isOpen).filter(e=>R.some(r=>r.ed.includes(e.id))).map(e=>[e.id,e.curto])].forEach(([k,l])=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=l;b.dataset.k=k;b.onclick=()=>{st.ed=k;save();syncUI();segNow();render(false)};eBox.appendChild(b);});
+document.getElementById('q').addEventListener('focus',carregarGaz,{once:true});
 let tmr;document.getElementById('q').oninput=e=>{clearTimeout(tmr);tmr=setTimeout(()=>{st.q=e.target.value;render(st.q.trim()?'q':false)},250)};
 function syncUI(){
   ufSel.value=st.uf;
@@ -335,7 +372,7 @@ function fromURL(){
   const ed=P.get('edital'), uf=(P.get('uf')||'').toUpperCase(), tp=(P.get('tipos')||'').toUpperCase().split(',').filter(k=>['A','Q','T','I'].includes(k)), q=P.get('q'), lst=P.get('editais');
   if(!(ed||uf||tp.length||q||lst)) return;
   if(ed&&EDB[ed]){st.ed=ed;st.types=new Set(['A','Q','T','I']);}
-  if(ed==='abertos'){st.ed='*';st.types=new Set(['A','Q','T','I']);}
+  if(ed==='abertos'){st.ed='*';st.types=new Set(['I','T']);}
   if(tp.length) st.types=new Set(tp); else if(q) st.types=new Set(['A','Q','T','I']);
   if(uf&&UFI[uf]) st.uf=uf; else if(ed||q) st.uf='ALL';
   if(q){st.q=q.slice(0,80);document.getElementById('q').value=st.q;}
@@ -388,7 +425,7 @@ function initWelcome(){
   function load(){ sel.clear(); st.types.forEach(k=>sel.add(k)); wuf.value=st.uf; wopen.checked=st.ed==='*'; wamb.checked=!!(st.lyr.veg||st.lyr.rios||st.lyr.uc); paint(); }
   function apply(q){
     st.types=new Set(sel); st.uf=wuf.value; st.ed=wopen.checked?'*':(st.ed==='*'?'':st.ed);
-    ['veg','rios','nasc','uc'].forEach(k=>st.lyr[k]=wamb.checked);
+    ['veg','rios','uc'].forEach(k=>st.lyr[k]=wamb.checked); // nascentes ficam de fora: poluem o mapa (Paulo, 13/12)
     st.q=q||''; document.getElementById('q').value=st.q; st.chosen=true;
     save(); syncUI(); segNow(); syncStatic(); if(st.uf!=='ALL') ensureUF(st.uf);
     close(); render(st.q?'q':true); }
