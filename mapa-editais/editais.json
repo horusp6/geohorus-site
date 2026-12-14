@@ -305,7 +305,7 @@
    "financiador": "BNDES (Fundo Rio Doce)",
    "status": "aberto",
    "prazo": "2027-01-29",
-   "prazo_txt": "prorrogada até 29/01/2027 ⚠️ (data da Aedas e do Capitaai; o prazo inicial era 30/12/2026; confirmar na página do BNDES)",
+   "prazo_txt": "prorrogada até 29/01/2027, às 16h59 (horário de Brasília); o prazo inicial era 30/12/2026",
    "valor": "R$ 225 milhões no total; R$ 5 a 10 mi (eixo I), R$ 10 a 20 mi (eixo II), até R$ 23 mi juntando os dois",
    "quem": "Entidade privada sem fins lucrativos com sede em MG ou ES e experiência com atingidos ou desenvolvimento territorial",
    "onde_txt": "49 municípios do acordo do Rio Doce (bacia do Rio Doce em MG e ES e litoral norte do ES); não é restauração: economia solidária, resiliência e empreendimentos produtivos",
@@ -313,7 +313,7 @@
     "so_lista": true
    },
    "link": "https://www.bndes.gov.br/wps/portal/site/home/transparencia/fundos-governamentais/fundo-rio-doce/chamada-rio-doce-participativo",
-   "fonte": "BNDES; Estado de Minas (out/2026); Aedas (02/12/2026)",
+   "fonte": "BNDES (prorrogação conferida na página da chamada em 14/12/2026); Estado de Minas (out/2026); Aedas (02/12/2026)",
    "conferido": "2026-12-14"
   },
   {
