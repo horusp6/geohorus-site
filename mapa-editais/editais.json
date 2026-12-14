@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-13",
+ "atualizado": "2026-12-14",
  "_como_atualizar": "Edite só este arquivo. status: aberto | continuo | acompanhar. 'onde' define em que comunidades o edital aparece: ufs (lista), biomas (lista), municipios_csv (arquivo uf;municipio); vazio {} = Brasil todo; so_lista=true = aparece só na aba Editais. Tudo junto precisa bater. Confira na fonte oficial e troque 'conferido'.",
  "editais": [
   {
@@ -279,6 +279,135 @@
    "link": "https://www.finep.gov.br/e/chamada-publica/222684/1060720",
    "fonte": "Finep",
    "conferido": "2026-12-13"
+  },
+  {
+   "id": "ief05riodoce",
+   "nome": "Edital IEF nº 05/2026 · Projeto Rio Doce Mais Vida, Polo Mariana (MG)",
+   "curto": "Rio Doce Mais Vida (IEF-MG)",
+   "financiador": "IEF-MG (Governo de Minas), com recursos do Acordo de Reparação do Rio Doce",
+   "status": "aberto",
+   "prazo": "2026-12-23",
+   "prazo_txt": "propostas de 10/12 a 23/12/2026, pelo SEI (peticionamento \"Edital IEF 05/2026 – RESTAMB\")",
+   "valor": "até R$ 64,6 milhões em contrato de gestão de 5 anos",
+   "quem": "Entidade privada sem fins lucrativos (precisa se qualificar como Organização Social em MG antes de assinar o contrato)",
+   "onde_txt": "Minas Gerais, só no Polo Mariana da bacia do Rio Doce: regularização ambiental, restauração e pagamento por serviços ambientais",
+   "onde": {
+    "so_lista": true
+   },
+   "link": "https://www.ief.mg.gov.br/edital-ief-05/2026-polo-mariana-projeto-rio-doce-mais-vida",
+   "fonte": "IEF-MG",
+   "conferido": "2026-12-14"
+  },
+  {
+   "id": "riodocepart",
+   "nome": "Chamada Rio Doce Participativo · projetos estruturantes para o desenvolvimento territorial (Fundo Rio Doce)",
+   "curto": "Rio Doce Participativo (BNDES)",
+   "financiador": "BNDES (Fundo Rio Doce)",
+   "status": "aberto",
+   "prazo": "2027-01-29",
+   "prazo_txt": "prorrogada até 29/01/2027, às 16h59 (horário de Brasília); o prazo inicial era 30/12/2026",
+   "valor": "R$ 225 milhões no total; R$ 5 a 10 mi (eixo I), R$ 10 a 20 mi (eixo II), até R$ 23 mi juntando os dois",
+   "quem": "Entidade privada sem fins lucrativos com sede em MG ou ES e experiência com atingidos ou desenvolvimento territorial",
+   "onde_txt": "49 municípios do acordo do Rio Doce (bacia do Rio Doce em MG e ES e litoral norte do ES); não é restauração: economia solidária, resiliência e empreendimentos produtivos",
+   "onde": {
+    "so_lista": true
+   },
+   "link": "https://www.bndes.gov.br/wps/portal/site/home/transparencia/fundos-governamentais/fundo-rio-doce/chamada-rio-doce-participativo",
+   "fonte": "BNDES (prorrogação conferida na página da chamada em 14/12/2026); Estado de Minas (out/2026); Aedas (02/12/2026)",
+   "conferido": "2026-12-14"
+  },
+  {
+   "id": "restriodoce",
+   "nome": "Edital Restaura Rio Doce",
+   "curto": "Restaura Rio Doce",
+   "financiador": "BNDES e MMA (Fundo Rio Doce)",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "inscrições encerradas em 2026 ⚠️ (data exata não conferida no site do BNDES); vigiar nova rodada",
+   "valor": "cerca de R$ 618 milhões para restaurar 12.500 ha ⚠️ (valores da imprensa)",
+   "quem": "Organizações que executam restauração (ver regras no edital)",
+   "onde_txt": "Bacia do Rio Doce em MG e ES",
+   "onde": {
+    "so_lista": true
+   },
+   "link": "https://www.bndes.gov.br/restaurariodoce",
+   "fonte": "BNDES (página não abriu daqui; dados pela imprensa)",
+   "conferido": "2026-12-14"
+  },
+  {
+   "id": "plantarjuntos",
+   "nome": "Plantar Juntos · Organizações Socioambientais (Edital Semas-PE nº 03/2025)",
+   "curto": "Plantar Juntos (Semas-PE)",
+   "financiador": "Governo de Pernambuco (Semas)",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "a edição 03/2025 fechou em 25/01/2026 e já tem resultado; o programa repete (houve também o Plantar Juntos Manguezal em 2024)",
+   "valor": "R$ 20 milhões na edição 03/2025",
+   "quem": "Organizações socioambientais sem fins lucrativos",
+   "onde_txt": "Pernambuco: recuperação da vegetação nativa",
+   "onde": {
+    "ufs": [
+     "PE"
+    ]
+   },
+   "link": "https://semas.pe.gov.br/edital-plantar-juntos-organizacoes-socioambientais-recuperacao-da-vegetacao-nativa-edital-semas-03-2025/",
+   "fonte": "Semas-PE",
+   "conferido": "2026-12-14"
+  },
+  {
+   "id": "psaaraucaria",
+   "nome": "PSA Araucária · Programa Pró-Araucária (Fundação Florestal, SP)",
+   "curto": "PSA Araucária (SP)",
+   "financiador": "Fundação Florestal e Semil (Governo de SP), recursos do FECOP",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "1ª edição (Cunha) em abril/2026; 2ª edição (Edital FF nº 060/2026) recebeu inscrições até 30/11/2026 ⚠️ (data pela imprensa); vigiar a próxima",
+   "valor": "até R$ 36 mil por produtor e até R$ 250 mil por organização",
+   "quem": "Produtor rural (agricultor familiar e pequeno proprietário, com CAR) e organizações da sociedade civil com 12 meses ou mais",
+   "onde_txt": "São Paulo: Cunha, Campos do Jordão, Santo Antônio do Pinhal, São Bento do Sapucaí, São Luiz do Paraitinga, Bom Sucesso de Itararé e Itararé",
+   "onde": {
+    "municipios_csv": "psa_araucaria_sp.csv"
+   },
+   "link": "https://semil.sp.gov.br/2026/04/governo-de-sp-vai-pagar-ate-r-36-mil-por-produtor-para-salvar-araucaria-da-extincao/",
+   "fonte": "Semil-SP (22/04/2026); Brasil Inovador (26/10/2026)",
+   "conferido": "2026-12-14"
+  },
+  {
+   "id": "biotafapesp",
+   "nome": "Chamada BIOTA-FAPESP Síntese e Transformação",
+   "curto": "BIOTA-FAPESP",
+   "mapa": false,
+   "financiador": "FAPESP",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "pré-proposta por e-mail fechou em 04/12/2026; proposta completa até 22/02/2027 só para quem foi convidado",
+   "valor": "R$ 15 milhões no total",
+   "quem": "Pesquisador de instituição de SP (consultar a FAPESP sobre elegibilidade); uma proposta por pesquisador",
+   "onde_txt": "Pesquisa em São Paulo (biodiversidade e serviços ecossistêmicos aplicados a políticas públicas)",
+   "onde": {
+    "ufs": [
+     "SP"
+    ]
+   },
+   "link": "https://fapesp.br/18456",
+   "fonte": "Agência FAPESP (04/11/2026)",
+   "conferido": "2026-12-14"
+  },
+  {
+   "id": "reverdear",
+   "nome": "Programa ReVerdeAr · conversão de multas em recuperação da vegetação nativa (Edital Ibama nº 22/2026)",
+   "curto": "ReVerdeAr (Ibama)",
+   "financiador": "Ibama (pago por autuados que convertem multas)",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "1º ciclo fechou em 08/09/2026; o edital vale 36 meses e o Ibama vai abrir novos ciclos",
+   "valor": "até R$ 62 mil por hectare; projeto de 4 a 10 anos, pode ser dividido em cotas de 1 ha",
+   "quem": "Instituição sem fins lucrativos, cooperativa ou órgão público com 3 anos ou mais e 2 projetos iguais já concluídos",
+   "onde_txt": "Brasil todo",
+   "onde": {},
+   "link": "https://www.gov.br/ibama/pt-br/servicos/conversao-multas-ambientais/arquivos/2026/20260716_Edital_22_SEI_27826658_sem_anexos.pdf",
+   "fonte": "Ibama",
+   "conferido": "2026-12-14"
   }
  ],
  "listas": {
@@ -862,6 +991,17 @@
     "Timbaúba dos Batistas",
     "Vera Cruz",
     "Várzea"
+   ]
+  },
+  "psa_araucaria_sp.csv": {
+   "SP": [
+    "Cunha",
+    "Campos do Jordão",
+    "Santo Antônio do Pinhal",
+    "São Bento do Sapucaí",
+    "São Luiz do Paraitinga",
+    "Bom Sucesso de Itararé",
+    "Itararé"
    ]
   }
  }
