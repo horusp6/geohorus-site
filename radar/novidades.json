@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-13T13:04Z",
+ "atualizado": "2026-12-14T01:04Z",
  "_aviso": "Gerado pelo robô radar/scripts/atualizar_radar.py. Não editar à mão: para tirar um item, use 'ocultar' em fontes.json.",
  "temas": {
   "restauracao": "Restauração",
@@ -695,16 +695,6 @@
    "regiao": false,
    "chamada": false,
    "area": "br"
-  },
-  {
-   "titulo": "Agropecuária cresce 561% no entorno de áreas protegidas da Amazônia nos últimos 41 anos",
-   "link": "https://brasil.mapbiomas.org/agropecuaria-cresce-561-no-entorno-de-areas-protegidas-nos-ultimos-41-anos/",
-   "data": "2026-10-14",
-   "fonte": "mapbiomas",
-   "fonte_nome": "MapBiomas",
-   "temas": [],
-   "regiao": false,
-   "chamada": false
   }
  ],
  "videos": [
@@ -775,6 +765,21 @@
    "chamada": false,
    "area": "br",
    "video_id": "1hBCh99-g-M"
+  },
+  {
+   "titulo": "8ª edição Prêmio MapBiomas",
+   "link": "https://www.youtube.com/watch?v=QRGl73rqIW0",
+   "data": "2026-12-09",
+   "fonte": "yt-mapbiomas",
+   "fonte_nome": "MapBiomas Brasil",
+   "temas": [
+    "geo",
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
+   "area": "br",
+   "video_id": "QRGl73rqIW0"
   },
   {
    "titulo": "Chamada pública - Embrapa Agrossilvipastoril Sinop-MT - Lançamento da Nova Vitrine",
