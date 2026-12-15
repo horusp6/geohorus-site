@@ -94,3 +94,11 @@ Responsável técnico: Paulo Santos Neto, geógrafo · GEO HORUS · geohorus.com
 - Tipo novo `cidade` = "Cidade e gestão pública" (iluminação, defesa civil, saneamento, planejamento urbano). Escolher Prefeitura no pop-up inicial marca esse tipo junto.
 - Dados (conferidos em 15/12/2026): `pref` marcado em ReVerdeAr (Edital Ibama 22/2026, item 4.1-I-c), Fundeci 01/2026 (item 4.1) e Prêmio MapBiomas. 13 itens novos para prefeitura: abertos `fepcaixa-ip26` (até 25/01/2027) e `carnavalba27` (só BA, até 20/12/2026); contínuos `fundoclima-urbano`, `s2id-defesacivil`, `paa-adesao`, `mapa-turismo`, `sinapir-adesao`; para acompanhar `adaptacao-mcid` (⚠️ 2ª seleção anunciada, chamada não conferida), `pnab-ciclo2`, `fnma-municipios`, `novopac-selecoes`, `funasa-saneamento`, `equipadh`.
 - Não conferidos (site bloqueia acesso automático): Edital BDMG Municípios 2027, Fundo Socioambiental CAIXA e Prêmio AMM de Boas Práticas.
+
+## 15/12/2026, fim da tarde: informações ambientais no Brasil todo + RJ e ES
+
+- Rios: serviço WMS do IBGE (BC250 2025, `CCAR:BC250_2025_hid_trecho_drenagem_l`) em todo o Brasil, a partir do zoom 8. Vegetação: WMS do IBGE (Base Contínua de Vegetação, `BDIA:gpc_vege`) a partir do zoom 7, com link para a legenda do IBGE. Nos estados com camada própria (AL, PB, PE, SE; vegetação também PA) a nossa fica por cima.
+- Áreas prioritárias do MMA (2ª atualização, 2018) agora nos 27 estados: geradas dos shapes oficiais do MMA (dados.mma.gov.br, conjunto `areas_prioritarias`: Amazônia, Caatinga, Cerrado/Pantanal, Mata Atlântica, Pampa e Zona Costeira e Marinha), recortadas por estado, simplificadas a ~200 m. Mata Atlântica, Pampa e ZCM têm a ação em código: traduzida pelas listas oficiais de ações do MMA. "rec" = a ação principal é recuperação de áreas degradadas.
+- Nascentes estimadas continuam só em AL, PB, PE e SE (o ponto de início de drenagem do IBGE não está publicado no serviço).
+- Editais: Cultura Presente ao Vivo e a Cores (SECEC-RJ, até 29/01/2027), Reflorestar ES (acompanhar), BNDES Territórios da Restauração: Bacias Resilientes (acompanhar).
+- JS = `app-20261215g.js` (`f`, `e` e `d` ficam 1 dia).
