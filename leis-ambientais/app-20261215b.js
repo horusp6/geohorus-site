@@ -108,7 +108,7 @@
         if (n.rel === 'regulamenta') tipo = 'regulamenta';
         else if (/^aplica|^parâmetros/.test(n.rel || '')) tipo = 'complementa';
         else if (n.rel === 'alterou (revogada)') tipo = 'altera';
-        if (tipo && !tem(n.id, pai.id, tipo)) REL.push({ de: n.id, para: pai.id, tipo, texto: n.ementa, derivada: true, conferido: n.conferido });
+        if (tipo && !tem(n.id, pai.id, tipo)) REL.push({ de: n.id, para: pai.id, tipo, texto: n.ementa, derivada: true, conferido: n.conferido, porque: n.porque_ligacao });
       }
       const rp = n.revogada_por;
       if (rp && porId[rp.id] && !tem(rp.id, n.id, 'revoga')) REL.push({ de: rp.id, para: n.id, tipo: 'revoga', onde: rp.texto, texto: `Revogada em ${dataBR(rp.data)}.`, derivada: true });
@@ -242,7 +242,7 @@
   }
   // linhas coloridas entre leis que não estão lado a lado na árvore
   function desenharLigacoes(gx, gr, relSel) {
-    const lista = st.sel ? relSel : REL.filter((r) => !r.derivada);
+    const lista = st.sel ? relSel : REL.filter((r) => !r.derivada && !r.base);
     const porPar = {};
     lista.forEach((r) => {
       const a = noPor[r.de], b = noPor[r.para]; if (!a || !b) return;
@@ -298,7 +298,7 @@
         const m = mudouDesdeLeitura(n);
         g.append(sv('circle', { cx: 0, cy: 0, r: 10, fill: m ? '#F0A623' : '#1F7A4D', stroke: '#fff', 'stroke-width': 2 }), sv('text', { x: 0, y: 4.5, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#fff' }, m ? '!' : '✓'));
       }
-      const nl = relDe(n.id).filter((r) => !r.derivada).length;
+      const nl = relDe(n.id).filter((r) => !r.derivada && !r.base).length;
       if (nl && st.ligacoes && !revogada(n)) {
         const lg = sv('g', { transform: `translate(${no.w - 34},${no.h - 22})` });
         lg.append(sv('rect', { width: 26, height: 16, rx: 8, fill: '#F7EEFA', stroke: '#E7C7F0' }), sv('text', { x: 13, y: 12, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 700, fill: '#86198F' }, '↔' + nl));
@@ -459,6 +459,9 @@
       r.onde ? el('div', { class: 'onde' }, r.onde) : null,
       r.texto && !(r.derivada && r.texto === n.ementa) ? el('div', { class: 'tx' }, r.texto) : null,
       r.aviso ? el('div', { class: 'aviso' }, r.aviso) : null,
+      el('details', { class: 'pq' }, el('summary', {}, 'Por que elas se ligam?'),
+        el('p', {}, r.porque || t.porque || ''), r.porque && t.porque ? el('p', { class: 'regra' }, el('b', {}, 'Regra geral: '), t.porque) : null,
+        t.porque_fonte ? el('div', { class: 'conf' }, 'Base: ', el('a', { href: t.porque_fonte.link, target: '_blank', rel: 'noopener' }, t.porque_fonte.onde + ' ↗')) : null),
       r.link ? el('div', { class: 'conf' }, el('a', { href: r.link, target: '_blank', rel: 'noopener' }, 'Ver no texto oficial ↗')) : null);
   }
   function mesmoAssunto(n) {
@@ -562,6 +565,7 @@
         H.itens.map((i) => el('div', { class: 'cfi' }, el('span', { class: 'onde' }, i.onde), i.texto)),
         H.link ? el('a', { class: 'oficial', href: H.link, target: '_blank', rel: 'noopener' }, 'Abrir a Constituição ↗') : null,
         H.conferido ? el('div', { class: 'conf' }, `Fonte: ${H.conferido.onde} · conferido em ${dataBR(H.conferido.quando)}`) : null,
+        (H.perguntas || []).length ? [el('h4', {}, 'Perguntas comuns'), H.perguntas.map((q) => el('details', { class: 'pq' }, el('summary', {}, q.p), el('p', {}, q.r), q.fonte ? el('div', { class: 'conf' }, 'Base: ', el('a', { href: q.fonte.link, target: '_blank', rel: 'noopener' }, q.fonte.onde + ' ↗')) : null))] : null,
         el('h4', {}, 'Quando duas leis valem no mesmo lugar'),
         el('p', {}, 'Elas valem juntas. No mapa, a linha roxa ', el('b', { style: 'color:#C026D3' }, '“valem juntas”'), ' mostra onde uma lei diz, no próprio texto, como conversa com a outra. Exemplo: em área de Mata Atlântica valem o Código Florestal e a Lei da Mata Atlântica, e o art. 35 da Lei 11.428 permite contar a mata conservada como Reserva Legal.'),
         el('p', {}, linkNorma('F-066', 'Ver a Lei da Mata Atlântica e as ligações dela →')),

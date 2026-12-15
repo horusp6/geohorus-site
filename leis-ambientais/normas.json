@@ -4,6 +4,11 @@
  "aviso": "Protótipo: Código Florestal, Mata Atlântica e algumas normas de fauna, fogo, água e crimes. Lista-mãe das normas em vigor: base de legislação da GEO HORUS (planilha 10 - BIBLIOGRAFIA DE REFERENCIA, IMHOTEP, 15/12/2026). Versões antigas e textos anteriores: conferidos no Planalto em 15/12/2026 (THOTH). Sempre leia o texto oficial antes de citar.",
  "temas": [
   {
+   "id": "base",
+   "nome": "Base: PNMA e SISNAMA",
+   "cor": "#334155"
+  },
+  {
    "id": "florestas",
    "nome": "Florestas e vegetação nativa",
    "cor": "#2F7D4F"
@@ -14,6 +19,21 @@
    "cor": "#0F766E"
   },
   {
+   "id": "licenciamento",
+   "nome": "Licenciamento",
+   "cor": "#9D174D"
+  },
+  {
+   "id": "uc",
+   "nome": "Unidades de conservação",
+   "cor": "#4D7C0F"
+  },
+  {
+   "id": "agua",
+   "nome": "Água e rios",
+   "cor": "#2563A8"
+  },
+  {
    "id": "fauna",
    "nome": "Fauna",
    "cor": "#A0632A"
@@ -22,11 +42,6 @@
    "id": "fogo",
    "nome": "Fogo e queimadas",
    "cor": "#C2412D"
-  },
-  {
-   "id": "agua",
-   "nome": "Água e rios",
-   "cor": "#2563A8"
   },
   {
    "id": "crimes",
@@ -197,6 +212,50 @@
     "cidade",
     "area urbana consolidada",
     "reurb"
+   ]
+  },
+  {
+   "id": "licenciamento",
+   "nome": "Licenciamento",
+   "sin": [
+    "licenca",
+    "licenca ambiental",
+    "licenciar",
+    "eia",
+    "rima",
+    "eia/rima",
+    "lp",
+    "li",
+    "lo",
+    "lac",
+    "lae"
+   ]
+  },
+  {
+   "id": "uc-snuc",
+   "nome": "Unidades de conservação",
+   "sin": [
+    "unidade de conservacao",
+    "unidades de conservacao",
+    "snuc",
+    "parque",
+    "apa",
+    "reserva biologica",
+    "zona de amortecimento",
+    "compensacao ambiental"
+   ]
+  },
+  {
+   "id": "sisnama",
+   "nome": "SISNAMA e CONAMA",
+   "sin": [
+    "sisnama",
+    "conama",
+    "orgao ambiental",
+    "ibama",
+    "competencia",
+    "pnma",
+    "politica nacional do meio ambiente"
    ]
   }
  ],
@@ -522,7 +581,8 @@
    "conferido": {
     "quando": "2026-12-15",
     "onde": "IMA/AL (base GEO HORUS)"
-   }
+   },
+   "porque_ligacao": "O Código Florestal manda União, estados e DF implantarem os Programas de Regularização Ambiental (art. 59), e a Constituição dá aos estados competência para suplementar as normas gerais federais (art. 24, § 2º). Por isso o IMA/AL detalha o CAR e o PRA em Alagoas. O estado não reescreve a lei federal: completa a regra geral para o seu território."
   },
   {
    "id": "PE-105",
@@ -547,7 +607,8 @@
    "conferido": {
     "quando": "2026-12-15",
     "onde": "Alepe (base GEO HORUS)"
-   }
+   },
+   "porque_ligacao": "O Código Florestal manda os estados implantarem os PRAs (art. 59) e a Constituição dá aos estados competência suplementar (art. 24, § 2º). Por isso Pernambuco regulamenta o CAR e o PRA no estado, completando a regra geral federal."
   },
   {
    "id": "H-002",
@@ -963,7 +1024,8 @@
    "conferido": {
     "quando": "2026-12-15",
     "onde": "SNIF/SFB (base GEO HORUS)"
-   }
+   },
+   "porque_ligacao": "A própria Lei 11.428 (art. 4º) entregou ao CONAMA a tarefa de definir vegetação primária e os estágios de regeneração. Por isso a resolução funciona como régua técnica da lei."
   },
   {
    "id": "F-069",
@@ -1012,7 +1074,8 @@
    "conferido": {
     "quando": "2026-12-15",
     "onde": "SNIF/SFB (base GEO HORUS)"
-   }
+   },
+   "porque_ligacao": "A Lei 11.428 (art. 4º) entregou ao CONAMA a definição dos estágios de regeneração. Esta resolução faz isso para Alagoas."
   },
   {
    "id": "PE-110",
@@ -1037,7 +1100,8 @@
    "conferido": {
     "quando": "2026-12-15",
     "onde": "SNIF/SFB (base GEO HORUS)"
-   }
+   },
+   "porque_ligacao": "A Lei 11.428 (art. 4º) entregou ao CONAMA a definição dos estágios de regeneração. Esta resolução faz isso para Pernambuco."
   },
   {
    "id": "T-001",
@@ -1176,6 +1240,775 @@
      ]
     }
    ]
+  },
+  {
+   "id": "F-043",
+   "pai": "tema:base",
+   "rel": "lei principal",
+   "apelido": "Política Nacional do Meio Ambiente (cria o SISNAMA)",
+   "tipo": "Lei",
+   "numero": "6.938",
+   "data": "1981-08-31",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "ementa": "Política Nacional do Meio Ambiente: fins, mecanismos e o Sistema Nacional do Meio Ambiente (SISNAMA), do qual o CONAMA é o órgão consultivo e deliberativo (art. 6º, II); licenciamento (art. 10).",
+   "situacao": "vigente-alterada",
+   "assuntos": [
+    "sisnama",
+    "licenciamento"
+   ],
+   "link": "https://www.planalto.gov.br/ccivil_03/leis/l6938.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   },
+   "pendente": "Alterações ainda não listadas aqui; ver o texto compilado no Planalto."
+  },
+  {
+   "id": "F-044",
+   "pai": "F-043",
+   "rel": "competências (CF, art. 23)",
+   "apelido": "Lei das competências ambientais (LC 140)",
+   "tipo": "Lei Complementar",
+   "numero": "140",
+   "data": "2011-12-08",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "ementa": "Fixa normas, nos termos do art. 23 da Constituição, para a cooperação entre União, estados, DF e municípios no licenciamento, na fiscalização e nas demais ações ambientais.",
+   "situacao": "vigente",
+   "assuntos": [
+    "sisnama",
+    "licenciamento"
+   ],
+   "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp140.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   }
+  },
+  {
+   "id": "AL-091",
+   "pai": "F-043",
+   "rel": "lei estadual (AL)",
+   "apelido": "Lei ambiental de Alagoas",
+   "tipo": "Lei estadual (AL)",
+   "numero": "4.090",
+   "data": "1979-12-05",
+   "esfera": "estadual",
+   "uf": [
+    "AL"
+   ],
+   "ementa": "Proteção do meio ambiente no Estado de Alagoas (lei-base citada pelo IMA).",
+   "situacao": "vigente",
+   "assuntos": [
+    "sisnama"
+   ],
+   "link": "https://www2.ima.al.gov.br/wp-content/uploads/2015/03/Lei-nb0-4.090_79.pdf",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "base GEO HORUS (Imhotep)"
+   },
+   "pendente": "Conferir alterações (base do Imhotep)."
+  },
+  {
+   "id": "PE-104",
+   "pai": "F-043",
+   "rel": "lei estadual (PE)",
+   "apelido": "Licenciamento e infrações em Pernambuco",
+   "tipo": "Lei estadual (PE)",
+   "numero": "14.249",
+   "data": "2010-12-17",
+   "esfera": "estadual",
+   "uf": [
+    "PE"
+   ],
+   "ementa": "Licenciamento ambiental e infrações administrativas ambientais em Pernambuco (CPRH).",
+   "situacao": "vigente-alterada",
+   "assuntos": [
+    "licenciamento",
+    "crimes"
+   ],
+   "link": "https://legis.alepe.pe.gov.br/",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "base GEO HORUS (Imhotep)"
+   }
+  },
+  {
+   "id": "F-045",
+   "pai": "tema:licenciamento",
+   "rel": "lei principal",
+   "apelido": "Lei Geral do Licenciamento Ambiental",
+   "tipo": "Lei",
+   "numero": "15.190",
+   "data": "2025-08-08",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "ementa": "Dispõe sobre o licenciamento ambiental; regulamenta o inciso IV do § 1º do art. 225 da Constituição; altera as Leis 9.605, 9.985 e 6.938.",
+   "situacao": "vigente-alterada",
+   "assuntos": [
+    "licenciamento"
+   ],
+   "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15190.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   },
+   "pendente": "Há ADIs no STF (7913, 7916, 7919) segundo a base do Imhotep; conferir antes de aplicar. Estados ainda ajustando normas."
+  },
+  {
+   "id": "F-046",
+   "pai": "F-045",
+   "rel": "altera",
+   "apelido": "Licença Ambiental Especial (LAE)",
+   "tipo": "Lei",
+   "numero": "15.300",
+   "data": "2025-12-22",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "ementa": "Licenciamento ambiental especial para atividades e empreendimentos estratégicos; conversão da MP 1.308/2025; altera a Lei 15.190.",
+   "situacao": "vigente",
+   "assuntos": [
+    "licenciamento"
+   ],
+   "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/L15300.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   }
+  },
+  {
+   "id": "F-047",
+   "pai": "tema:licenciamento",
+   "rel": "resolução CONAMA",
+   "apelido": "EIA/RIMA",
+   "tipo": "Resolução CONAMA",
+   "numero": "001/1986",
+   "data": "1986-01-23",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "ementa": "Critérios básicos e diretrizes gerais para o Estudo de Impacto Ambiental (EIA) e o Relatório (RIMA).",
+   "situacao": "vigente",
+   "assuntos": [
+    "licenciamento"
+   ],
+   "link": "https://conama.mma.gov.br/atos-normativos-sistema",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "base GEO HORUS (Imhotep)"
+   },
+   "pendente": "Número e data seguros (base do Imhotep); texto e alterações ainda a reler antes de citar. Conferir convivência com a Lei 15.190."
+  },
+  {
+   "id": "F-048",
+   "pai": "tema:licenciamento",
+   "rel": "resolução CONAMA",
+   "apelido": "Procedimentos do licenciamento (LP, LI, LO)",
+   "tipo": "Resolução CONAMA",
+   "numero": "237/1997",
+   "data": "1997-12-19",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "ementa": "Procedimentos e competências do licenciamento ambiental (LP, LI, LO; Anexo I de atividades).",
+   "situacao": "vigente",
+   "assuntos": [
+    "licenciamento"
+   ],
+   "link": "https://conama.mma.gov.br/atos-normativos-sistema",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "base GEO HORUS (Imhotep)"
+   },
+   "pendente": "Vale no que não conflitar com a LC 140 e a Lei 15.190 (nota da base do Imhotep)."
+  },
+  {
+   "id": "F-049",
+   "pai": "tema:licenciamento",
+   "rel": "resolução CONAMA",
+   "apelido": "Licenciamento que afeta unidade de conservação",
+   "tipo": "Resolução CONAMA",
+   "numero": "428/2010",
+   "data": "2010-12-17",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "ementa": "Licenciamento de empreendimento que afete unidade de conservação ou sua zona de amortecimento (autorização ou ciência do órgão gestor).",
+   "situacao": "vigente-alterada",
+   "assuntos": [
+    "licenciamento",
+    "uc-snuc"
+   ],
+   "link": "https://conama.mma.gov.br/atos-normativos-sistema",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "base GEO HORUS (Imhotep)"
+   }
+  },
+  {
+   "id": "F-050",
+   "pai": "F-049",
+   "rel": "altera",
+   "apelido": "Atualiza a 428/2010",
+   "tipo": "Resolução CONAMA",
+   "numero": "508/2025",
+   "data": "2025-07-29",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "ementa": "Atualiza as regras de ciência e autorização do órgão gestor de UC no licenciamento (altera a 428/2010).",
+   "situacao": "vigente",
+   "assuntos": [
+    "licenciamento",
+    "uc-snuc"
+   ],
+   "link": "https://www.lex.com.br/resolucao-conama-no-508-de-29-de-julho-de-2025/",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "base GEO HORUS (Imhotep)"
+   },
+   "pendente": "Link da base é de site privado (Lex); trocar pelo DOU ou CONAMA."
+  },
+  {
+   "id": "F-051",
+   "pai": "tema:licenciamento",
+   "rel": "resolução CONAMA",
+   "apelido": "Licenciamento em assentamentos",
+   "tipo": "Resolução CONAMA",
+   "numero": "458/2013",
+   "data": "2013-07-16",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "ementa": "Licenciamento ambiental em assentamentos de reforma agrária (revogou a 387/2006).",
+   "situacao": "vigente",
+   "assuntos": [
+    "licenciamento"
+   ],
+   "link": "https://conama.mma.gov.br/atos-normativos-sistema",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "base GEO HORUS (Imhotep)"
+   }
+  },
+  {
+   "id": "AL-094",
+   "pai": "F-045",
+   "rel": "aplica em Alagoas",
+   "apelido": "Enquadramento do licenciamento em Alagoas",
+   "tipo": "Resolução CEPRAM",
+   "numero": "01/2024",
+   "data": "2024",
+   "esfera": "estadual",
+   "uf": [
+    "AL"
+   ],
+   "ementa": "Enquadramento das atividades no licenciamento estadual (porte e potencial poluidor); base da LAC (IMA+).",
+   "situacao": "vigente",
+   "assuntos": [
+    "licenciamento"
+   ],
+   "link": "https://www2.ima.al.gov.br/",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "base GEO HORUS (Imhotep)"
+   },
+   "pendente": "Data exata do dia e mês a conferir; adequação à Lei 15.190 a conferir (base do Imhotep)."
+  },
+  {
+   "id": "PB-122",
+   "pai": "F-045",
+   "rel": "aplica na Paraíba",
+   "apelido": "Licenciamento na Paraíba",
+   "tipo": "Decreto estadual (PB)",
+   "numero": "41.560",
+   "data": "2021-08-27",
+   "esfera": "estadual",
+   "uf": [
+    "PB"
+   ],
+   "ementa": "Licenciamento ambiental no âmbito do Poder Executivo estadual (Lei 4.335/1981).",
+   "situacao": "vigente",
+   "assuntos": [
+    "licenciamento"
+   ],
+   "link": "https://www.normasbrasil.com.br/norma/decreto-41560-2021-pb_420581.html",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "base GEO HORUS (Imhotep)"
+   },
+   "pendente": "Link da base é de site privado; trocar pelo DOE-PB."
+  },
+  {
+   "id": "RN-113",
+   "pai": "F-045",
+   "rel": "aplica no Rio Grande do Norte",
+   "apelido": "Política e sistema ambiental do RN",
+   "tipo": "Lei Complementar estadual (RN)",
+   "numero": "272",
+   "data": "2004-03-03",
+   "esfera": "estadual",
+   "uf": [
+    "RN"
+   ],
+   "ementa": "Política e Sistema Estadual do Meio Ambiente do RN; licenciamento pelo IDEMA.",
+   "situacao": "vigente-alterada",
+   "assuntos": [
+    "licenciamento",
+    "sisnama"
+   ],
+   "link": "https://www.normasbrasil.com.br/norma/lei-complementar-272-2004-rn_152206.html",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "base GEO HORUS (Imhotep)"
+   },
+   "pendente": "Link da base é de site privado; trocar pelo DOE-RN."
+  },
+  {
+   "id": "F-070",
+   "pai": "F-052",
+   "rel": "resolução CONAMA",
+   "apelido": "Parâmetros de APP (302 e 303)",
+   "tipo": "Resolução CONAMA",
+   "numero": "302 e 303/2002",
+   "data": "2002-03-20",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "ementa": "Parâmetros de APP: reservatório artificial (302); nascente, topo de morro, restinga, manguezal (303).",
+   "situacao": "vigente",
+   "assuntos": [
+    "app",
+    "nascentes",
+    "rios"
+   ],
+   "link": "https://conama.mma.gov.br/atos-normativos-sistema",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "base GEO HORUS (Imhotep)"
+   },
+   "pendente": "Segundo a base do Imhotep, a revogação pela CONAMA 500/2020 foi anulada pelo STF (ADPFs 747, 748, 749) e só se aplicam no que não contrariam a Lei 12.651. ⚠️ Não conferido por mim no STF."
+  },
+  {
+   "id": "F-071",
+   "pai": "F-052",
+   "rel": "resolução CONAMA",
+   "apelido": "Intervenção em APP (utilidade pública, interesse social)",
+   "tipo": "Resolução CONAMA",
+   "numero": "369/2006",
+   "data": "2006-03-28",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "ementa": "Casos de utilidade pública, interesse social e baixo impacto que permitem intervenção ou supressão de vegetação em APP.",
+   "situacao": "vigente",
+   "assuntos": [
+    "app"
+   ],
+   "link": "https://conama.mma.gov.br/atos-normativos-sistema",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "base GEO HORUS (Imhotep)"
+   },
+   "pendente": "Número e data seguros (base do Imhotep); texto e alterações ainda a reler antes de citar. Vale no que não contraria a Lei 12.651."
+  },
+  {
+   "id": "F-072",
+   "pai": "F-052",
+   "rel": "resolução CONAMA",
+   "apelido": "Recuperação de APP",
+   "tipo": "Resolução CONAMA",
+   "numero": "429/2011",
+   "data": "2011-02-28",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "ementa": "Metodologia de recuperação das APPs.",
+   "situacao": "vigente",
+   "assuntos": [
+    "app",
+    "restauracao"
+   ],
+   "link": "https://conama.mma.gov.br/atos-normativos-sistema",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "base GEO HORUS (Imhotep)"
+   },
+   "pendente": "Número e data seguros (base do Imhotep); texto e alterações ainda a reler antes de citar."
+  },
+  {
+   "id": "F-073",
+   "pai": "F-052",
+   "rel": "norma do IBAMA",
+   "apelido": "PRAD",
+   "tipo": "Instrução Normativa IBAMA",
+   "numero": "14/2024",
+   "data": "2024-07-01",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "ementa": "Procedimentos de elaboração, análise e acompanhamento do Projeto de Recuperação de Área Degradada ou Alterada (PRAD).",
+   "situacao": "vigente",
+   "assuntos": [
+    "restauracao"
+   ],
+   "link": "https://www.gov.br/ibama/pt-br/acesso-a-informacao/legislacao",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "base GEO HORUS (Imhotep)"
+   }
+  },
+  {
+   "id": "F-064",
+   "pai": "F-052",
+   "rel": "regulamenta",
+   "apelido": "Cota de Reserva Ambiental (CRA)",
+   "tipo": "Decreto",
+   "numero": "9.640",
+   "data": "2018-12-27",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "ementa": "Regulamenta a Cota de Reserva Ambiental (CRA).",
+   "situacao": "vigente",
+   "assuntos": [
+    "reserva-legal"
+   ],
+   "link": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/decreto/d9640.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "base GEO HORUS (Imhotep)"
+   }
+  },
+  {
+   "id": "F-057",
+   "pai": "F-055",
+   "rel": "procedimentos (MMA)",
+   "apelido": "Procedimentos do SICAR e do CAR",
+   "tipo": "Instrução Normativa MMA",
+   "numero": "2/2014",
+   "data": "2014-05-06",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "ementa": "Procedimentos de integração e operação do SICAR e do CAR (definições, inscrição, retificação).",
+   "situacao": "vigente",
+   "assuntos": [
+    "car"
+   ],
+   "link": "https://www.gov.br/car/pt-br/central-de-conteudo",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "base GEO HORUS (Imhotep)"
+   }
+  },
+  {
+   "id": "PE-106",
+   "pai": "PE-105",
+   "rel": "definições da CPRH",
+   "apelido": "Definições do PRA em Pernambuco",
+   "tipo": "Instrução Normativa CPRH",
+   "numero": "4/2017",
+   "data": "2017-09-04",
+   "esfera": "estadual",
+   "uf": [
+    "PE"
+   ],
+   "ementa": "Definições da CPRH no âmbito do PRA estadual.",
+   "situacao": "vigente",
+   "assuntos": [
+    "pra"
+   ],
+   "link": "https://www2.cprh.pe.gov.br/",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "base GEO HORUS (Imhotep)"
+   }
+  },
+  {
+   "id": "RN-118",
+   "pai": "F-066",
+   "rel": "parâmetros para o RN",
+   "apelido": "Estágios da Mata Atlântica no RN",
+   "tipo": "Resolução CONAMA",
+   "numero": "32/1994",
+   "data": "1994-12-30",
+   "esfera": "federal",
+   "uf": [
+    "RN"
+   ],
+   "ementa": "Estágios sucessionais da Mata Atlântica no Rio Grande do Norte.",
+   "situacao": "vigente",
+   "assuntos": [
+    "mata-atlantica",
+    "flora"
+   ],
+   "link": "https://snif.florestal.gov.br/pt-br/legislacao-florestal/461-resolucoes-do-conselho-nacional-do-meio-ambiente",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "base GEO HORUS (Imhotep)"
+   }
+  },
+  {
+   "id": "PB-133",
+   "pai": "F-066",
+   "rel": "parâmetros para a Paraíba",
+   "apelido": "Estágios da Mata Atlântica na PB",
+   "tipo": "Resolução CONAMA",
+   "numero": "391/2007",
+   "data": "2007-06-25",
+   "esfera": "federal",
+   "uf": [
+    "PB"
+   ],
+   "ementa": "Estágios sucessionais da Mata Atlântica na Paraíba.",
+   "situacao": "vigente",
+   "assuntos": [
+    "mata-atlantica",
+    "flora"
+   ],
+   "link": "https://www.normasbrasil.com.br/norma/resolucao-391-2007_105852.html",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "base GEO HORUS (Imhotep)"
+   },
+   "pendente": "Link da base é de site privado; trocar pelo CONAMA."
+  },
+  {
+   "id": "SE-139",
+   "pai": "F-066",
+   "rel": "parâmetros para Sergipe",
+   "apelido": "Estágios da Mata Atlântica em SE",
+   "tipo": "Resolução CONAMA",
+   "numero": "34/1994",
+   "data": "1994-12-30",
+   "esfera": "federal",
+   "uf": [
+    "SE"
+   ],
+   "ementa": "Estágios sucessionais da Mata Atlântica em Sergipe.",
+   "situacao": "vigente",
+   "assuntos": [
+    "mata-atlantica",
+    "flora"
+   ],
+   "link": "https://snif.florestal.gov.br/pt-br/legislacao-florestal/461-resolucoes-do-conselho-nacional-do-meio-ambiente",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "base GEO HORUS (Imhotep)"
+   }
+  },
+  {
+   "id": "F-078",
+   "pai": "tema:uc",
+   "rel": "lei principal",
+   "apelido": "SNUC (Sistema Nacional de Unidades de Conservação)",
+   "tipo": "Lei",
+   "numero": "9.985",
+   "data": "2000-07-18",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "ementa": "Regulamenta o art. 225, § 1º, I, II, III e VII da Constituição e institui o SNUC: categorias de UC, zona de amortecimento, compensação ambiental (art. 36).",
+   "situacao": "vigente-alterada",
+   "assuntos": [
+    "uc-snuc"
+   ],
+   "link": "https://www.planalto.gov.br/ccivil_03/leis/l9985.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   },
+   "pendente": "Alterações ainda não listadas aqui."
+  },
+  {
+   "id": "F-079",
+   "pai": "F-078",
+   "rel": "regulamenta",
+   "apelido": "Regulamento do SNUC",
+   "tipo": "Decreto",
+   "numero": "4.340",
+   "data": "2002-08-22",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "ementa": "Regulamenta artigos da Lei 9.985/2000 (SNUC).",
+   "situacao": "vigente",
+   "assuntos": [
+    "uc-snuc"
+   ],
+   "link": "https://www.planalto.gov.br/ccivil_03/decreto/2002/d4340.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   }
+  },
+  {
+   "id": "AL-101",
+   "pai": "F-078",
+   "rel": "aplica em Alagoas",
+   "apelido": "APA de Murici",
+   "tipo": "Lei estadual (AL)",
+   "numero": "5.904",
+   "data": "1997",
+   "esfera": "estadual",
+   "uf": [
+    "AL"
+   ],
+   "ementa": "Cria a Área de Proteção Ambiental (APA) de Murici.",
+   "situacao": "vigente",
+   "assuntos": [
+    "uc-snuc"
+   ],
+   "link": "https://www2.ima.al.gov.br/legislacao/leis-estaduais",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "base GEO HORUS (Imhotep)"
+   },
+   "pendente": "Dia e mês a conferir (base do Imhotep traz só o ano)."
+  },
+  {
+   "id": "F-081",
+   "pai": "F-080",
+   "rel": "resolução do CNRH",
+   "apelido": "Critérios de outorga",
+   "tipo": "Resolução CNRH",
+   "numero": "16/2001",
+   "data": "2001-05-08",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "ementa": "Critérios gerais de outorga de direito de uso de recursos hídricos.",
+   "situacao": "vigente",
+   "assuntos": [
+    "agua"
+   ],
+   "link": "https://cnrh.mdr.gov.br/",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "base GEO HORUS (Imhotep)"
+   },
+   "pendente": "Número e data seguros (base do Imhotep); texto e alterações ainda a reler antes de citar."
+  },
+  {
+   "id": "AL-097",
+   "pai": "F-080",
+   "rel": "aplica em Alagoas",
+   "apelido": "Política de Recursos Hídricos de Alagoas",
+   "tipo": "Lei estadual (AL)",
+   "numero": "5.965",
+   "data": "1997-11-10",
+   "esfera": "estadual",
+   "uf": [
+    "AL"
+   ],
+   "ementa": "Política Estadual de Recursos Hídricos de Alagoas (outorga pela SEMARH).",
+   "situacao": "vigente",
+   "assuntos": [
+    "agua"
+   ],
+   "link": "https://progestao.ana.gov.br/panorama-dos-estados/al/lei-no5-965-97_al.pdf",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "base GEO HORUS (Imhotep)"
+   },
+   "pendente": "Conferir alterações (base do Imhotep)."
+  },
+  {
+   "id": "PB-127",
+   "pai": "F-080",
+   "rel": "aplica na Paraíba",
+   "apelido": "Política de Recursos Hídricos da Paraíba",
+   "tipo": "Lei estadual (PB)",
+   "numero": "6.308",
+   "data": "1996",
+   "esfera": "estadual",
+   "uf": [
+    "PB"
+   ],
+   "ementa": "Política Estadual de Recursos Hídricos da Paraíba (outorga pela AESA).",
+   "situacao": "vigente-alterada",
+   "assuntos": [
+    "agua"
+   ],
+   "link": "https://transparencia.pb.gov.br/conselhos-estaduais/conselho-estadual-de-recursos-hidricos/legislacao/lei-no-6-308-96-politica-estadual-atualizada.pdf",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "base GEO HORUS (Imhotep)"
+   },
+   "pendente": "Dia e mês a conferir (a base traz só o ano)."
+  },
+  {
+   "id": "F-076",
+   "pai": "F-075",
+   "rel": "regulamenta",
+   "apelido": "Infrações e sanções administrativas",
+   "tipo": "Decreto",
+   "numero": "6.514",
+   "data": "2008-07-22",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "ementa": "Infrações e sanções administrativas ao meio ambiente e processo administrativo federal para apurá-las (embargo, desembargo).",
+   "situacao": "vigente-alterada",
+   "assuntos": [
+    "crimes"
+   ],
+   "link": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/decreto/d6514.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   },
+   "pendente": "Alterações ainda não listadas aqui."
+  },
+  {
+   "id": "F-077",
+   "pai": "F-076",
+   "rel": "norma do IBAMA",
+   "apelido": "Suspensão de sanções com adesão ao PRA",
+   "tipo": "Instrução Normativa IBAMA",
+   "numero": "12/2014",
+   "data": "2014-08-06",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "ementa": "Suspensão de sanções por supressão anterior a 22/07/2008 (adesão ao PRA).",
+   "situacao": "vigente",
+   "assuntos": [
+    "crimes",
+    "pra"
+   ],
+   "link": "https://www.gov.br/ibama/pt-br/acesso-a-informacao/legislacao",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "base GEO HORUS (Imhotep)"
+   },
+   "pendente": "Vigência a conferir (base do Imhotep)."
   }
  ],
  "relacoes": [
@@ -1201,7 +2034,8 @@
    "conferido": {
     "quando": "2026-12-15",
     "onde": "Planalto"
-   }
+   },
+   "porque": "Cada lei cuida de um recorte: o Código Florestal vale para toda a vegetação nativa; a Lei da Mata Atlântica traz regras especiais para esse bioma. Lei especial ao lado da geral não revoga a geral (LINDB, art. 2º, § 2º), então as duas valem, e o art. 35 da 11.428 diz como se encaixam na Reserva Legal."
   },
   {
    "de": "F-066",
@@ -1225,7 +2059,8 @@
    "conferido": {
     "quando": "2026-12-15",
     "onde": "Planalto"
-   }
+   },
+   "porque": "A Lei da Mata Atlântica não criou um sistema de punição próprio: aponta para a Lei de Crimes Ambientais e ainda acrescentou nela um crime específico para o bioma (art. 38-A)."
   },
   {
    "de": "F-052",
@@ -1237,7 +2072,8 @@
    "conferido": {
     "quando": "2026-12-15",
     "onde": "Planalto"
-   }
+   },
+   "porque": "O Código Florestal escolheu o PRA como caminho para regularizar o passivo. Para dar segurança a quem entra no programa, suspende a punição de três crimes enquanto o termo é cumprido. O Planalto anota decisões do STF ligadas ao art. 60 (ADC 42, ADIs 4.902 e 4.937): leia antes de aplicar."
   },
   {
    "de": "F-075",
@@ -1249,7 +2085,8 @@
    "conferido": {
     "quando": "2026-12-15",
     "onde": "Planalto"
-   }
+   },
+   "porque": "O Código Florestal define o que é APP; a Lei de Crimes Ambientais pune quem a destrói. Por isso o próprio Código cita os arts. 38, 39 e 48 da 9.605."
   },
   {
    "de": "T-002",
@@ -1261,7 +2098,8 @@
    "conferido": {
     "quando": "2026-12-15",
     "onde": "Planalto"
-   }
+   },
+   "porque": "A Política de Manejo Integrado do Fogo é posterior e trata do mesmo assunto (fogo na vegetação). Para não deixar duas regras diferentes, ela reescreveu o artigo do Código Florestal sobre o tema."
   },
   {
    "de": "T-002",
@@ -1273,7 +2111,8 @@
    "conferido": {
     "quando": "2026-12-15",
     "onde": "Planalto"
-   }
+   },
+   "porque": "Mesma lógica: a política nova do fogo ajustou o crime de incêndio na Lei de Crimes Ambientais para ficar coerente com ela."
   },
   {
    "de": "F-052",
@@ -1285,7 +2124,8 @@
    "conferido": {
     "quando": "2026-12-15",
     "onde": "Planalto"
-   }
+   },
+   "porque": "A cobrança pelo uso da água é um instrumento da Política Nacional de Recursos Hídricos. O Código Florestal aproveita esse dinheiro para pagar a recuperação de APP e Reserva Legal na mesma bacia, porque a vegetação protege a água que gerou a cobrança."
   },
   {
    "de": "F-056",
@@ -1322,7 +2162,8 @@
    "conferido": {
     "quando": "2026-12-15",
     "onde": "Planalto"
-   }
+   },
+   "porque": "A própria Lei 11.428 (art. 4º) entregou ao CONAMA a tarefa de definir vegetação primária e os estágios de regeneração. Por isso a resolução funciona como régua técnica da lei."
   },
   {
    "de": "F-069",
@@ -1334,7 +2175,8 @@
     "quando": "2026-12-15",
     "onde": "ementa na base GEO HORUS"
    },
-   "aviso": "⚠️ Lista exata das resoluções convalidadas não conferida no texto da 388."
+   "aviso": "⚠️ Lista exata das resoluções convalidadas não conferida no texto da 388.",
+   "porque": "As resoluções estaduais de estágios são anteriores à Lei 11.428 (2006). A 388/2007 as confirmou para que continuassem valendo para a lei nova."
   },
   {
    "de": "F-069",
@@ -1346,7 +2188,8 @@
     "quando": "2026-12-15",
     "onde": "ementa na base GEO HORUS"
    },
-   "aviso": "⚠️ Lista exata das resoluções convalidadas não conferida no texto da 388."
+   "aviso": "⚠️ Lista exata das resoluções convalidadas não conferida no texto da 388.",
+   "porque": "As resoluções estaduais de estágios são anteriores à Lei 11.428 (2006). A 388/2007 as confirmou para que continuassem valendo para a lei nova."
   },
   {
    "de": "F-075",
@@ -1358,7 +2201,352 @@
    "conferido": {
     "quando": "2026-12-15",
     "onde": "Planalto"
+   },
+   "porque": "A Lei 5.197 define a fauna silvestre e a protege; a Lei 9.605 traz o crime e a pena para quem a mata ou captura sem autorização."
+  },
+  {
+   "de": "F-047",
+   "para": "F-043",
+   "tipo": "complementa",
+   "onde": "Lei 6.938, art. 6º, II, e art. 8º",
+   "texto": "Resolução do CONAMA, conselho criado no SISNAMA pela Lei 6.938.",
+   "porque": "O CONAMA é o órgão consultivo e deliberativo do SISNAMA e delibera sobre normas e padrões ambientais (Lei 6.938, art. 6º, II); entre suas competências está estabelecer normas e critérios para o licenciamento (art. 8º, I). Por isso as resoluções do CONAMA valem como norma técnica nacional, abaixo das leis.",
+   "link": "https://www.planalto.gov.br/ccivil_03/leis/l6938.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   },
+   "base": true
+  },
+  {
+   "de": "F-048",
+   "para": "F-043",
+   "tipo": "complementa",
+   "onde": "Lei 6.938, art. 6º, II, e art. 8º",
+   "texto": "Resolução do CONAMA, conselho criado no SISNAMA pela Lei 6.938.",
+   "porque": "O CONAMA é o órgão consultivo e deliberativo do SISNAMA e delibera sobre normas e padrões ambientais (Lei 6.938, art. 6º, II); entre suas competências está estabelecer normas e critérios para o licenciamento (art. 8º, I). Por isso as resoluções do CONAMA valem como norma técnica nacional, abaixo das leis.",
+   "link": "https://www.planalto.gov.br/ccivil_03/leis/l6938.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   },
+   "base": true
+  },
+  {
+   "de": "F-049",
+   "para": "F-043",
+   "tipo": "complementa",
+   "onde": "Lei 6.938, art. 6º, II, e art. 8º",
+   "texto": "Resolução do CONAMA, conselho criado no SISNAMA pela Lei 6.938.",
+   "porque": "O CONAMA é o órgão consultivo e deliberativo do SISNAMA e delibera sobre normas e padrões ambientais (Lei 6.938, art. 6º, II); entre suas competências está estabelecer normas e critérios para o licenciamento (art. 8º, I). Por isso as resoluções do CONAMA valem como norma técnica nacional, abaixo das leis.",
+   "link": "https://www.planalto.gov.br/ccivil_03/leis/l6938.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   },
+   "base": true
+  },
+  {
+   "de": "F-050",
+   "para": "F-043",
+   "tipo": "complementa",
+   "onde": "Lei 6.938, art. 6º, II, e art. 8º",
+   "texto": "Resolução do CONAMA, conselho criado no SISNAMA pela Lei 6.938.",
+   "porque": "O CONAMA é o órgão consultivo e deliberativo do SISNAMA e delibera sobre normas e padrões ambientais (Lei 6.938, art. 6º, II); entre suas competências está estabelecer normas e critérios para o licenciamento (art. 8º, I). Por isso as resoluções do CONAMA valem como norma técnica nacional, abaixo das leis.",
+   "link": "https://www.planalto.gov.br/ccivil_03/leis/l6938.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   },
+   "base": true
+  },
+  {
+   "de": "F-051",
+   "para": "F-043",
+   "tipo": "complementa",
+   "onde": "Lei 6.938, art. 6º, II, e art. 8º",
+   "texto": "Resolução do CONAMA, conselho criado no SISNAMA pela Lei 6.938.",
+   "porque": "O CONAMA é o órgão consultivo e deliberativo do SISNAMA e delibera sobre normas e padrões ambientais (Lei 6.938, art. 6º, II); entre suas competências está estabelecer normas e critérios para o licenciamento (art. 8º, I). Por isso as resoluções do CONAMA valem como norma técnica nacional, abaixo das leis.",
+   "link": "https://www.planalto.gov.br/ccivil_03/leis/l6938.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   },
+   "base": true
+  },
+  {
+   "de": "F-070",
+   "para": "F-043",
+   "tipo": "complementa",
+   "onde": "Lei 6.938, art. 6º, II, e art. 8º",
+   "texto": "Resolução do CONAMA, conselho criado no SISNAMA pela Lei 6.938.",
+   "porque": "O CONAMA é o órgão consultivo e deliberativo do SISNAMA e delibera sobre normas e padrões ambientais (Lei 6.938, art. 6º, II); entre suas competências está estabelecer normas e critérios para o licenciamento (art. 8º, I). Por isso as resoluções do CONAMA valem como norma técnica nacional, abaixo das leis.",
+   "link": "https://www.planalto.gov.br/ccivil_03/leis/l6938.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   },
+   "base": true
+  },
+  {
+   "de": "F-071",
+   "para": "F-043",
+   "tipo": "complementa",
+   "onde": "Lei 6.938, art. 6º, II, e art. 8º",
+   "texto": "Resolução do CONAMA, conselho criado no SISNAMA pela Lei 6.938.",
+   "porque": "O CONAMA é o órgão consultivo e deliberativo do SISNAMA e delibera sobre normas e padrões ambientais (Lei 6.938, art. 6º, II); entre suas competências está estabelecer normas e critérios para o licenciamento (art. 8º, I). Por isso as resoluções do CONAMA valem como norma técnica nacional, abaixo das leis.",
+   "link": "https://www.planalto.gov.br/ccivil_03/leis/l6938.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   },
+   "base": true
+  },
+  {
+   "de": "F-072",
+   "para": "F-043",
+   "tipo": "complementa",
+   "onde": "Lei 6.938, art. 6º, II, e art. 8º",
+   "texto": "Resolução do CONAMA, conselho criado no SISNAMA pela Lei 6.938.",
+   "porque": "O CONAMA é o órgão consultivo e deliberativo do SISNAMA e delibera sobre normas e padrões ambientais (Lei 6.938, art. 6º, II); entre suas competências está estabelecer normas e critérios para o licenciamento (art. 8º, I). Por isso as resoluções do CONAMA valem como norma técnica nacional, abaixo das leis.",
+   "link": "https://www.planalto.gov.br/ccivil_03/leis/l6938.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   },
+   "base": true
+  },
+  {
+   "de": "F-068",
+   "para": "F-043",
+   "tipo": "complementa",
+   "onde": "Lei 6.938, art. 6º, II, e art. 8º",
+   "texto": "Resolução do CONAMA, conselho criado no SISNAMA pela Lei 6.938.",
+   "porque": "O CONAMA é o órgão consultivo e deliberativo do SISNAMA e delibera sobre normas e padrões ambientais (Lei 6.938, art. 6º, II); entre suas competências está estabelecer normas e critérios para o licenciamento (art. 8º, I). Por isso as resoluções do CONAMA valem como norma técnica nacional, abaixo das leis.",
+   "link": "https://www.planalto.gov.br/ccivil_03/leis/l6938.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   },
+   "base": true
+  },
+  {
+   "de": "F-069",
+   "para": "F-043",
+   "tipo": "complementa",
+   "onde": "Lei 6.938, art. 6º, II, e art. 8º",
+   "texto": "Resolução do CONAMA, conselho criado no SISNAMA pela Lei 6.938.",
+   "porque": "O CONAMA é o órgão consultivo e deliberativo do SISNAMA e delibera sobre normas e padrões ambientais (Lei 6.938, art. 6º, II); entre suas competências está estabelecer normas e critérios para o licenciamento (art. 8º, I). Por isso as resoluções do CONAMA valem como norma técnica nacional, abaixo das leis.",
+   "link": "https://www.planalto.gov.br/ccivil_03/leis/l6938.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   },
+   "base": true
+  },
+  {
+   "de": "AL-100",
+   "para": "F-043",
+   "tipo": "complementa",
+   "onde": "Lei 6.938, art. 6º, II, e art. 8º",
+   "texto": "Resolução do CONAMA, conselho criado no SISNAMA pela Lei 6.938.",
+   "porque": "O CONAMA é o órgão consultivo e deliberativo do SISNAMA e delibera sobre normas e padrões ambientais (Lei 6.938, art. 6º, II); entre suas competências está estabelecer normas e critérios para o licenciamento (art. 8º, I). Por isso as resoluções do CONAMA valem como norma técnica nacional, abaixo das leis.",
+   "link": "https://www.planalto.gov.br/ccivil_03/leis/l6938.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   },
+   "base": true
+  },
+  {
+   "de": "PE-110",
+   "para": "F-043",
+   "tipo": "complementa",
+   "onde": "Lei 6.938, art. 6º, II, e art. 8º",
+   "texto": "Resolução do CONAMA, conselho criado no SISNAMA pela Lei 6.938.",
+   "porque": "O CONAMA é o órgão consultivo e deliberativo do SISNAMA e delibera sobre normas e padrões ambientais (Lei 6.938, art. 6º, II); entre suas competências está estabelecer normas e critérios para o licenciamento (art. 8º, I). Por isso as resoluções do CONAMA valem como norma técnica nacional, abaixo das leis.",
+   "link": "https://www.planalto.gov.br/ccivil_03/leis/l6938.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   },
+   "base": true
+  },
+  {
+   "de": "RN-118",
+   "para": "F-043",
+   "tipo": "complementa",
+   "onde": "Lei 6.938, art. 6º, II, e art. 8º",
+   "texto": "Resolução do CONAMA, conselho criado no SISNAMA pela Lei 6.938.",
+   "porque": "O CONAMA é o órgão consultivo e deliberativo do SISNAMA e delibera sobre normas e padrões ambientais (Lei 6.938, art. 6º, II); entre suas competências está estabelecer normas e critérios para o licenciamento (art. 8º, I). Por isso as resoluções do CONAMA valem como norma técnica nacional, abaixo das leis.",
+   "link": "https://www.planalto.gov.br/ccivil_03/leis/l6938.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   },
+   "base": true
+  },
+  {
+   "de": "PB-133",
+   "para": "F-043",
+   "tipo": "complementa",
+   "onde": "Lei 6.938, art. 6º, II, e art. 8º",
+   "texto": "Resolução do CONAMA, conselho criado no SISNAMA pela Lei 6.938.",
+   "porque": "O CONAMA é o órgão consultivo e deliberativo do SISNAMA e delibera sobre normas e padrões ambientais (Lei 6.938, art. 6º, II); entre suas competências está estabelecer normas e critérios para o licenciamento (art. 8º, I). Por isso as resoluções do CONAMA valem como norma técnica nacional, abaixo das leis.",
+   "link": "https://www.planalto.gov.br/ccivil_03/leis/l6938.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   },
+   "base": true
+  },
+  {
+   "de": "SE-139",
+   "para": "F-043",
+   "tipo": "complementa",
+   "onde": "Lei 6.938, art. 6º, II, e art. 8º",
+   "texto": "Resolução do CONAMA, conselho criado no SISNAMA pela Lei 6.938.",
+   "porque": "O CONAMA é o órgão consultivo e deliberativo do SISNAMA e delibera sobre normas e padrões ambientais (Lei 6.938, art. 6º, II); entre suas competências está estabelecer normas e critérios para o licenciamento (art. 8º, I). Por isso as resoluções do CONAMA valem como norma técnica nacional, abaixo das leis.",
+   "link": "https://www.planalto.gov.br/ccivil_03/leis/l6938.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   },
+   "base": true
+  },
+  {
+   "de": "F-045",
+   "para": "F-043",
+   "tipo": "altera",
+   "onde": "Lei 15.190, art. 63",
+   "texto": "Deu nova redação ao inciso I do art. 6º da Lei 6.938 (órgão superior do SISNAMA).",
+   "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15190.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
    }
+  },
+  {
+   "de": "F-045",
+   "para": "F-075",
+   "tipo": "altera",
+   "onde": "Lei 15.190 (ementa e alteração do art. 60 da 9.605)",
+   "texto": "Mudou o crime do art. 60 da Lei de Crimes Ambientais (obra ou atividade sem licença).",
+   "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15190.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   },
+   "aviso": "⚠️ Texto exato do novo art. 60 não transcrito aqui; ler no Planalto."
+  },
+  {
+   "de": "F-045",
+   "para": "F-078",
+   "tipo": "altera",
+   "onde": "Lei 15.190, art. 61",
+   "texto": "Deu nova redação ao § 3º do art. 36 da Lei do SNUC (compensação ambiental e UC).",
+   "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15190.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   }
+  },
+  {
+   "de": "F-045",
+   "para": "F-066",
+   "tipo": "altera",
+   "onde": "Lei 15.190",
+   "texto": "Revogou o § 1º do art. 14 da Lei da Mata Atlântica.",
+   "link": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11428.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   }
+  },
+  {
+   "de": "F-046",
+   "para": "F-045",
+   "tipo": "altera",
+   "onde": "Lei 15.300, ementa",
+   "texto": "Criou a Licença Ambiental Especial e alterou a Lei Geral do Licenciamento.",
+   "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/L15300.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   }
+  },
+  {
+   "de": "F-044",
+   "para": "F-043",
+   "tipo": "altera",
+   "onde": "LC 140, art. 20",
+   "texto": "Deu nova redação ao art. 10 da Lei 6.938 (licenciamento).",
+   "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp140.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   },
+   "porque": "A LC 140 organiza quem licencia e fiscaliza (União, estado ou município), com base no art. 23 da Constituição; por isso ajustou o artigo da Lei 6.938 que trata do licenciamento."
+  },
+  {
+   "de": "F-050",
+   "para": "F-049",
+   "tipo": "altera",
+   "onde": "Resolução CONAMA 508/2025",
+   "texto": "Atualiza as regras de ciência e autorização do órgão gestor de UC.",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "base GEO HORUS (Imhotep)"
+   }
+  },
+  {
+   "de": "F-049",
+   "para": "F-078",
+   "tipo": "complementa",
+   "onde": "Resolução CONAMA 428/2010",
+   "texto": "Detalha como o licenciamento conversa com as unidades de conservação e suas zonas de amortecimento criadas pelo SNUC.",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "base GEO HORUS (Imhotep)"
+   },
+   "aviso": "Ligação descrita pela ementa da base; artigo exato da 9.985 não conferido."
+  },
+  {
+   "de": "F-070",
+   "para": "F-052",
+   "tipo": "sobrepoe",
+   "onde": "Resoluções CONAMA 302 e 303/2002",
+   "texto": "As resoluções são anteriores ao Código Florestal de 2012 e tratam também de APP. Valem só no que não contrariam a lei.",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "base GEO HORUS (Imhotep)"
+   },
+   "porque": "Resolução fica abaixo da lei: se a lei de 2012 regulou o mesmo ponto de outro jeito, vale a lei.",
+   "aviso": "⚠️ Situação no STF (ADPFs 747, 748, 749) segundo a base do Imhotep; não conferida por mim."
+  },
+  {
+   "de": "F-071",
+   "para": "F-052",
+   "tipo": "sobrepoe",
+   "onde": "Resolução CONAMA 369/2006",
+   "texto": "Trata de intervenção em APP, tema que o Código Florestal de 2012 também regula (utilidade pública, interesse social, baixo impacto). Vale no que não contraria a lei.",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "base GEO HORUS (Imhotep)"
+   },
+   "porque": "Resolução fica abaixo da lei: onde a lei de 2012 diz diferente, vale a lei."
+  },
+  {
+   "de": "F-076",
+   "para": "F-052",
+   "tipo": "pune",
+   "onde": "Decreto 6.514",
+   "texto": "Traz as infrações administrativas (multas, embargo) que se aplicam a quem descumpre as regras de vegetação, APP e Reserva Legal.",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   },
+   "aviso": "Artigos exatos não transcritos aqui."
   }
  ],
  "tipos_relacao": [
@@ -1367,49 +2555,72 @@
    "nome": "Regulamenta",
    "cor": "#2563A8",
    "ida": "regulamenta",
-   "volta": "é regulamentada por"
+   "volta": "é regulamentada por",
+   "porque": "O presidente expede decretos \"para a fiel execução\" das leis. O decreto detalha como cumprir a lei; quem cria obrigação é a lei, porque ninguém é obrigado a fazer algo \"senão em virtude de lei\" (CF, art. 5º, II).",
+   "porque_fonte": {
+    "onde": "CF, art. 84, IV",
+    "link": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+   }
   },
   {
    "id": "complementa",
    "nome": "Complementa / aplica",
    "cor": "#0E7490",
    "ida": "complementa",
-   "volta": "é complementada por"
+   "volta": "é complementada por",
+   "porque": "A norma de baixo detalha um ponto técnico ou local que a norma de cima deixou para ser definido. Ela completa, não substitui."
   },
   {
    "id": "altera",
    "nome": "Altera o texto",
    "cor": "#D97706",
    "ida": "altera",
-   "volta": "foi alterada por"
+   "volta": "foi alterada por",
+   "porque": "A lei vale até que outra a modifique ou revogue. A lei mais nova muda o texto da antiga, e a redação nova passa a valer a partir da sua publicação ou da data que ela marcar.",
+   "porque_fonte": {
+    "onde": "LINDB (Decreto-Lei 4.657/1942), art. 2º",
+    "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del4657compilado.htm"
+   }
   },
   {
    "id": "revoga",
    "nome": "Revoga",
    "cor": "#8A6F55",
    "ida": "revoga",
-   "volta": "foi revogada por"
+   "volta": "foi revogada por",
+   "porque": "A lei posterior revoga a anterior quando diz isso expressamente, quando é incompatível com ela ou quando regula inteiramente o mesmo assunto. A lei revogada não volta a valer só porque a revogadora deixou de valer.",
+   "porque_fonte": {
+    "onde": "LINDB (Decreto-Lei 4.657/1942), art. 2º",
+    "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del4657compilado.htm"
+   }
   },
   {
    "id": "sobrepoe",
    "nome": "Valem juntas (sobreposição)",
    "cor": "#C026D3",
    "ida": "se sobrepõe a",
-   "volta": "se sobrepõe a"
+   "volta": "se sobrepõe a",
+   "porque": "Uma lei nova com regras gerais ou especiais \"a par das já existentes\" não revoga nem modifica a anterior: as duas valem juntas, cada uma no seu recorte.",
+   "porque_fonte": {
+    "onde": "LINDB (Decreto-Lei 4.657/1942), art. 2º",
+    "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del4657compilado.htm"
+   }
   },
   {
    "id": "pune",
    "nome": "Crime ou sanção",
    "cor": "#B91C1C",
    "ida": "prevê crime ligado a",
-   "volta": "tem crime previsto em"
+   "volta": "tem crime previsto em",
+   "porque": "A lei de proteção diz o que é protegido (por exemplo, o que é APP); a Lei de Crimes Ambientais diz qual conduta é crime e qual é a pena. Uma completa a outra."
   },
   {
    "id": "remete",
    "nome": "Cita / usa",
    "cor": "#64748B",
    "ida": "cita",
-   "volta": "é citada por"
+   "volta": "é citada por",
+   "porque": "Uma lei cita a outra para usar um instrumento que já existe nela, em vez de criar outro."
   }
  ],
  "hierarquia": {
@@ -1438,6 +2649,120 @@
    {
     "onde": "CF, art. 23, VI e VII",
     "texto": "Proteger o meio ambiente e preservar florestas, fauna e flora é tarefa comum da União, dos estados, do DF e dos municípios."
+   }
+  ],
+  "perguntas": [
+   {
+    "p": "Um estado pode mudar uma lei federal?",
+    "r": "Não muda o texto dela. Em meio ambiente a União faz as normas gerais e o estado suplementa, ou seja, completa a regra para o seu território (CF, art. 24, §§ 1º e 2º). Se não houver lei federal geral, o estado legisla por inteiro; quando a lei federal vier, a lei estadual perde a eficácia no que for contrário (art. 24, §§ 3º e 4º).",
+    "fonte": {
+     "onde": "CF, art. 24, §§ 1º a 4º",
+     "link": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+    }
+   },
+   {
+    "p": "E o município?",
+    "r": "Legisla sobre assunto de interesse local e suplementa a lei federal e a estadual no que couber (CF, art. 30, I e II).",
+    "fonte": {
+     "onde": "CF, art. 30",
+     "link": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+    }
+   },
+   {
+    "p": "Um decreto pode criar uma obrigação que a lei não tem?",
+    "r": "O decreto existe para a \"fiel execução\" da lei (CF, art. 84, IV), e ninguém é obrigado a fazer algo senão em virtude de lei (CF, art. 5º, II). Ele detalha, não cria do zero.",
+    "fonte": {
+     "onde": "CF, art. 84, IV",
+     "link": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+    }
+   },
+   {
+    "p": "Medida provisória vale como lei?",
+    "r": "Sim, tem força de lei desde a publicação, mas precisa ser votada pelo Congresso (CF, art. 62). Por isso a MP 2.166-67/2001 alterou o Código Florestal de 1965.",
+    "fonte": {
+     "onde": "CF, art. 62",
+     "link": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+    }
+   },
+   {
+    "p": "Lei nova sempre apaga a antiga?",
+    "r": "Não. Só revoga se disser isso, se for incompatível ou se regular o assunto inteiro. Se só acrescentar regras gerais ou especiais ao lado das existentes, as duas valem (LINDB, art. 2º, §§ 1º e 2º). E a lei revogada não volta sozinha (§ 3º).",
+    "fonte": {
+     "onde": "LINDB (Decreto-Lei 4.657/1942), art. 2º",
+     "link": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del4657compilado.htm"
+    }
+   }
+  ]
+ },
+ "estrutura": {
+  "fonte": {
+   "onde": "Lei Complementar 95/1998, arts. 10, 11 e 12",
+   "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp95.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   }
+  },
+  "itens": [
+   {
+    "id": "tit",
+    "nome": "Título, Capítulo, Seção, Subseção",
+    "curto": "Agrupamento",
+    "expl": "São “gavetas” que juntam artigos do mesmo assunto. Artigos formam Subseções; Subseções formam a Seção; Seções, o Capítulo; Capítulos, o Título (LC 95, art. 10, V). Não trazem regra sozinhos: servem para organizar e achar."
+   },
+   {
+    "id": "art",
+    "nome": "Artigo (Art.)",
+    "curto": "Regra",
+    "expl": "A unidade básica da lei (LC 95, art. 10, I). Cada artigo deve tratar de um único assunto ou princípio (art. 11, III, b). Do 1º ao 9º se lê “primeiro, segundo...”; do 10 em diante, “dez, onze...”."
+   },
+   {
+    "id": "caput",
+    "nome": "Caput",
+    "curto": "Cabeça do artigo",
+    "expl": "É o texto principal do artigo, logo depois de “Art. 4º”. É ali que está a regra; o resto do artigo detalha."
+   },
+   {
+    "id": "par",
+    "nome": "Parágrafo (§ ou Parágrafo único)",
+    "curto": "Complemento ou exceção",
+    "expl": "Traz os aspectos complementares da regra do caput e as exceções a ela (LC 95, art. 11, III, c). Quando o artigo tem só um, escreve-se “Parágrafo único” por extenso (art. 10, III)."
+   },
+   {
+    "id": "inc",
+    "nome": "Inciso (I, II, III...)",
+    "curto": "Item de lista",
+    "expl": "Algarismos romanos que enumeram casos, situações ou exigências (LC 95, art. 10, IV, e art. 11, III, d). Ex.: cada tipo de APP do art. 4º do Código Florestal é um inciso."
+   },
+   {
+    "id": "ali",
+    "nome": "Alínea (a, b, c...)",
+    "curto": "Subitem",
+    "expl": "Letras minúsculas que dividem um inciso (LC 95, art. 10, II e IV). Ex.: as larguras de APP conforme a largura do rio são alíneas."
+   },
+   {
+    "id": "ite",
+    "nome": "Item (1, 2, 3...)",
+    "curto": "Subitem da alínea",
+    "expl": "Números que dividem uma alínea (LC 95, art. 10, II e IV)."
+   },
+   {
+    "id": "letra",
+    "nome": "Art. 1º-A, 4º-A...",
+    "curto": "Artigo acrescentado depois",
+    "expl": "Quando uma lei nova acrescenta um artigo no meio, ele recebe o número do anterior seguido de letra, para não renumerar a lei (LC 95, art. 12, III, b)."
+   },
+   {
+    "id": "vet",
+    "nome": "(VETADO), (Revogado)",
+    "curto": "Número que não vale",
+    "expl": "O número de um dispositivo vetado ou revogado não é reaproveitado; a lei mantém a indicação (LC 95, art. 12, III, c)."
+   },
+   {
+    "id": "nota",
+    "nome": "(Redação dada pela Lei...), (Incluído pela Lei...)",
+    "curto": "Nota de mudança",
+    "expl": "Anotação do Planalto mostrando qual lei mudou ou acrescentou aquele trecho. “NR” no fim indica artigo com nova redação (LC 95, art. 12, III, d)."
    }
   ]
  }
