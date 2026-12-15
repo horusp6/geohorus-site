@@ -1227,6 +1227,81 @@
     "restauracao"
    ],
    "conferido": "2026-12-15"
+  },
+  {
+   "id": "rjculturapresente",
+   "curto": "Cultura Presente ao Vivo e a Cores (RJ)",
+   "nome": "SECEC-RJ, edital Cultura Presente ao Vivo e a Cores: apresentações artísticas gratuitas em municípios fluminenses",
+   "financiador": "Secretaria de Estado de Cultura e Economia Criativa do RJ",
+   "fonte": "SECEC-RJ, página do edital",
+   "link": "http://cultura.rj.gov.br/cultura-presente-ao-vivo-e-a-cores/",
+   "status": "aberto",
+   "prazo": "2027-01-29",
+   "prazo_txt": "inscrições de 09/12/2026 a 29/01/2027, 18h, pela plataforma Desenvolve Cultura",
+   "onde": {
+    "ufs": [
+     "RJ"
+    ]
+   },
+   "onde_txt": "Só o estado do Rio de Janeiro (vagas divididas por região)",
+   "quem": "Artistas, pessoa física, do RJ: categoria A para quem nunca ganhou edital da Secretaria, categoria B para quem já ganhou",
+   "valor": "R$ 10 mil por projeto, em parcela única; 600 vagas, R$ 6 milhões no total",
+   "publico": [],
+   "tipos": [
+    "cultura"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "esreflorestar",
+   "curto": "Reflorestar (ES)",
+   "nome": "Programa Reflorestar, Espírito Santo: pagamento por serviços ambientais e apoio à restauração",
+   "financiador": "Seama/ES, com recursos do Fundágua",
+   "fonte": "Seama/ES, notícia oficial de 08/04/2025",
+   "link": "https://seama.es.gov.br/Noticia/seama-lanca-novo-ciclo-e-o-edital-do-programa-reflorestar",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "o último ciclo com edital achado é o de 2025 (lançado em 07/04/2025); acompanhar o próximo ⚠️ não achei edital de 2026",
+   "onde": {
+    "ufs": [
+     "ES"
+    ]
+   },
+   "onde_txt": "Só o Espírito Santo",
+   "quem": "Produtores rurais do ES com CAR, em área não desmatada depois de 22/07/2008 e sem apoio anterior para restaurar",
+   "valor": "no ciclo de 2025: 700 produtores e R$ 17 milhões em PSA",
+   "publico": [
+    "prod"
+   ],
+   "tipos": [
+    "restauracao",
+    "renda"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "bndesbacias",
+   "curto": "BNDES Territórios da Restauração: Bacias Resilientes",
+   "nome": "BNDES Territórios da Restauração: Bacias Resilientes (chamada pública)",
+   "financiador": "BNDES Fundo Socioambiental e parceiros",
+   "fonte": "BNDES, página da chamada",
+   "link": "https://www.bndes.gov.br/wps/portal/site/home/onde-atuamos/meio-ambiente/bndes-territorios-da-restauracao-bacias-resilientes",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "propostas foram de 11/06 a 13/10/2026, 17h; acompanhar resultado e novas rodadas",
+   "onde": {
+    "so_lista": true
+   },
+   "onde_txt": "Bacias que abastecem grandes centros urbanos e regiões metropolitanas (ver a chamada)",
+   "quem": "Redes de organizações sem fins lucrativos, com uma organização líder",
+   "valor": "R$ 15 a 20 milhões por projeto, até 48 meses, contrapartida de 50%; até R$ 120 milhões no total",
+   "publico": [
+    "org"
+   ],
+   "tipos": [
+    "restauracao"
+   ],
+   "conferido": "2026-12-15"
   }
  ],
  "listas": {
