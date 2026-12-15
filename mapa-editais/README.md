@@ -83,3 +83,11 @@ Responsável técnico: Paulo Santos Neto, geógrafo · GEO HORUS · geohorus.com
 - O filtro de tipo vale para tudo: "só lugares com edital aberto", caixa "Editais nesta área", pop-up do ponto, ficha e listas.
 - Editais novos: Fundo Brasil Territórios de Direitos (até 15/02/2027), Fundo Brasil Labora 2027 (até 05/02/2027) e Certificação de Ponto de Cultura (contínua). `coopmais` = renda; `fmais` = restauração + renda.
 - JS = `app-20261215e.js` (`app-20261215d.js` fica 1 dia por causa do cache; `15c` apagado).
+
+## 15/12/2026, noite: prefeituras (Paulo: "coloque prefeituras também e tudo que prefeitura pode participar")
+
+- Novo código em `publico`: `pref` = prefeitura ou consórcio de municípios. `pub` passou a ser só órgão público estadual ou federal.
+- "Quem vai propor?" ganhou **Prefeitura** nas listas e também no pop-up inicial (`#w-quem`). Link direto: `?quem=pref`.
+- Edital só para poder público (`publico` só com `pref` e/ou `pub`) não aparece no pop-up das comunidades, na caixa "Editais nesta área" nem na ficha, a não ser que a pessoa escolha Prefeitura ou Órgão público. Na aba Editais ele aparece sempre, sem o botão "Ver comunidades".
+- Pop-up do **município** (clique no município com o estado carregado) mostra "Editais para a prefeitura". Ao ir para um município pela busca, abre um balão na sede com os mesmos editais. Bioma do município = o mais comum entre as comunidades dele; se não houver comunidade, edital com recorte de bioma aparece com aviso para conferir.
+- JS = `app-20261215f.js` (`app-20261215e.js` e `app-20261215d.js` ficam 1 dia por causa do cache).
