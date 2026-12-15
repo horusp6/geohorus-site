@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write # gravar só o radar/novidades.json
+  issues: write   # abrir um aviso (issue) quando aparecer edital novo para conferir; nada entra no mapa sozinho
 
 concurrency:
   group: radar-atualizar
@@ -25,7 +26,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Ler as fontes (sem instalar nada)
-        run: python3 -I radar/scripts/atualizar_radar.py
+        run: python3 -I radar/scripts/atualizar_radar.py --novos "$RUNNER_TEMP/novos.json"
       - name: Gravar se mudou
         run: |
           git add radar/novidades.json
@@ -39,3 +40,24 @@ jobs:
           test "$(git diff --cached --name-only)" = "radar/novidades.json"
           git commit -m "Radar: novidades de $(date -u +%Y-%m-%d)"
           git push
+      - name: Avisar edital novo para conferir (no máximo 3 por dia)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I - "$RUNNER_TEMP/novos.json" <<'PY'
+          import json, os, subprocess, sys
+          from pathlib import Path
+          arq = Path(sys.argv[1])
+          novos = json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else []
+          repo = os.environ["GITHUB_REPOSITORY"]
+          for c in novos[:3]:
+              titulo = ("Edital para conferir: " + c["titulo"])[:200]
+              corpo = (
+                  "O robô do Radar viu esta chamada numa fonte oficial e ela ainda não está no mapa de editais.\n\n"
+                  f"- Fonte: {c['fonte_nome']}\n- Data: {c['data']}\n- Link: {c['link']}\n\n"
+                  "Nada entra no mapa sozinho. Se servir, confira na fonte oficial e cadastre em mapa-editais/editais.json; "
+                  "se não servir, é só fechar este aviso."
+              )
+              # lista de argumentos sem shell: título e link vêm de fora e não são interpretados
+              subprocess.run(["gh", "api", f"repos/{repo}/issues", "-f", f"title={titulo}", "-f", f"body={corpo}"], check=False)
+          PY

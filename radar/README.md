@@ -31,6 +31,14 @@ Página pública (rota planejada: geohorus.com/radar/) com quatro abas: **Editai
 - Notícia fica 60 dias; vídeo, 180 dias. No máximo 8 itens novos por fonte por rodada.
 - Fonte fora do ar não derruba as outras; se nenhuma responder, o arquivo não muda.
 
+## Aviso de edital novo (15/12/2026)
+Quando uma fonte publica uma chamada (edital, prêmio, chamamento no título) do Brasil que ainda não está em
+`mapa-editais/editais.json`, o robô a coloca em `editais_para_conferir` dentro de `novidades.json` (fica 45 dias).
+Se a chamada é dos últimos 7 dias, o workflow abre um aviso (issue) no GitHub, no máximo 3 por rodada; o GitHub
+manda e-mail ao dono do repositório. **Nada entra no mapa sozinho**: uma pessoa confere na fonte oficial e cadastra
+à mão, ou fecha o aviso. O robô também lê RSS 1.0 (RDF), formato do gov.br; por isso o Ibama passou a usar o feed
+geral `gov.br/ibama/pt-br/RSS` (fotos e arquivos são ignorados).
+
 ## Tirar um item do ar
 Cole o link dele na lista `ocultar` de `fontes.json`. Na próxima rodada ele some (ou rode o robô na hora).
 
