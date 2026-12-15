@@ -35,8 +35,9 @@
 
   // ---------- meus estudos (fica só neste aparelho, no localStorage) ----------
   const CHAVE = 'geohorus-leis-estudo-v1';
-  let EST = { lidas: {}, seguindo: {} };
+  let EST = { lidas: {}, seguindo: {}, ligArt: [] };
   try { EST = Object.assign(EST, JSON.parse(localStorage.getItem(CHAVE) || '{}')); } catch (e) { /* sem armazenamento */ }
+  if (!Array.isArray(EST.ligArt)) EST.ligArt = [];
   const salvar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(EST)); } catch (e) { } };
   const hojeISO = () => new Date().toISOString().slice(0, 10);
   // data da última mudança conhecida da norma (alteração mais recente, revogação ou a própria data)
@@ -68,7 +69,7 @@
 
   // ---------- estado ----------
   let D, porId = {}, filhos = {}, ASS = {}, TEMA = {}, TR = {}, REL = [];
-  const st = { q: '', tema: '', esfera: '', uf: '', antigas: true, ligacoes: true, assuntos: new Set(), sel: null, vista: 'mapa', fechados: new Set(), painel: null };
+  const st = { q: '', tema: '', esfera: '', uf: '', antigas: true, ligacoes: true, assuntos: new Set(), sel: null, vista: 'mapa', fechados: new Set(), painel: null, artNorma: new Set(), abertos: new Set(), ligando: null };
   const vista = { k: 1, x: 40, y: 0 };
   let layout = [], noPor = {};
 
@@ -128,7 +129,7 @@
 
   // ---------- filtros ----------
   function visivel(n) {
-    if (n.tipoNo === 'raiz') return true;
+    if (n.tipoNo === 'raiz' || n.tipoNo === 'art' || n.tipoNo === 'texto') return true;
     if (n.tipoNo === 'tema') return !st.tema || n.tema === st.tema;
     if (!st.antigas && revogada(n)) return false;
     if (st.tema && n.tema !== st.tema) return false;
@@ -156,8 +157,10 @@
   }
 
   // ---------- layout da árvore (horizontal) ----------
-  const LARG = { raiz: 168, tema: 224, norma: 268 };
-  const ALT = { raiz: 50, tema: 46, norma: 64 };
+  const LARG = { raiz: 168, tema: 224, norma: 268, texto: 268, art: 268 };
+  const ALT = { raiz: 50, tema: 46, norma: 78, texto: 50, art: 58 };
+  const tamanho = (n) => [LARG[n.tipoNo], n.tipoNo === 'art' && (n.k === 'tit' || n.k === 'sec') ? 50 : ALT[n.tipoNo]];
+  const sint = (n) => n && (n.tipoNo === 'art' || n.tipoNo === 'texto');
   const GAPX = 64, GAPY = 14, GAPTEMA = 28;
   function calcular() {
     layout = []; noPor = {};
@@ -174,12 +177,22 @@
     function visitar(id, depth, paiNo) {
       const n = porId[id];
       if (!visivel(n)) return null;
-      const no = { n, depth, x: x(depth), w: LARG[n.tipoNo], h: ALT[n.tipoNo], pai: paiNo, kids: [] };
-      no.achado = destaque && achados.has(id);
-      no.apagado = destaque && !achados.has(id) && !caminho.has(id);
-      const ks = (filhos[id] || []).filter((k) => visivel(porId[k]));
+      const [w, h] = tamanho(n);
+      const no = { n, depth, x: x(depth), w, h, pai: paiNo, kids: [] };
+      let ks;
+      if (sint(n)) {
+        no.achado = !!st.q && semAcento(n.x || '').includes(semAcento(st.q).trim());
+        no.apagado = false;
+        ks = (ARV[n.norma].filhos[id] || []).slice();
+        no.aberto = st.abertos.has(id);
+      } else {
+        no.achado = destaque && achados.has(id);
+        no.apagado = destaque && !achados.has(id) && !caminho.has(id);
+        ks = (filhos[id] || []).filter((k) => visivel(porId[k]));
+        if (n.tipoNo === 'norma' && st.artNorma.has(id) && ARV[id]) ks.unshift(ARV[id].raiz);
+        no.aberto = !st.fechados.has(id) || abrirAte.has(id) || (destaque && caminho.has(id) && ks.some((k) => caminho.has(k)));
+      }
       no.temFilhos = ks.length > 0;
-      no.aberto = !st.fechados.has(id) || abrirAte.has(id) || (destaque && caminho.has(id) && ks.some((k) => caminho.has(k)));
       if (n.tipoNo === 'tema' && yCursor > 0) yCursor += GAPTEMA;
       layout.push(no); noPor[id] = no;
       if (no.aberto) ks.forEach((k) => { const c = visitar(k, depth + 1, no); if (c) no.kids.push(c); });
@@ -216,26 +229,27 @@
     for (const no of layout) {
       if (no.pai) {
         const x1 = no.pai.x + no.pai.w, y1 = no.pai.y, x2 = no.x, y2 = no.y, mx = (x1 + x2) / 2;
-        const rev = no.n.tipoNo === 'norma' && revogada(no.n);
+        const rev = (no.n.tipoNo === 'norma' && revogada(no.n)) || (sint(no.n) && revogada(porId[no.n.norma]));
         gl.append(sv('path', { d: `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`, stroke: rev ? '#C2AE96' : (no.n.tipoNo === 'tema' ? '#9DB3B0' : corTema(no.n)), 'stroke-opacity': rev ? 1 : .55, class: 'lig' + (rev ? ' rev' : '') + (no.apagado ? ' apagado' : '') + (longe(no) ? ' longe' : '') }));
       }
       gn.append(desenharNo(no, longe(no)));
     }
-    if (st.ligacoes) desenharLigacoes(gx, gr, relSel);
+    if (st.ligacoes) { desenharLigacoes(gx, gr, relSel); desenharLigArt(gx, gr); }
     $('#vLista').setAttribute('aria-pressed', st.vista === 'lista'); $('#vMapa').setAttribute('aria-pressed', st.vista === 'mapa');
     $('#mapa').hidden = st.vista !== 'mapa'; $('#lista').hidden = st.vista !== 'lista';
     $('#dica').hidden = !!st.sel || temFiltroDestaque();
     if (st.vista === 'lista') renderLista();
     renderResultado(achados);
     aplicarVista();
+    if (!st.ligando || st.vista !== 'mapa') $('#ligbar').hidden = true;
     escreverURL();
   }
 
-  function marcador(tipo) {
+  function marcador(tipo, cor) {
     const id = 'm-' + tipo;
     if (!document.getElementById(id)) {
       const m = sv('marker', { id, viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' });
-      m.append(sv('path', { d: 'M0,0 L10,5 L0,10 z', fill: (TR[tipo] || {}).cor || '#64748B' }));
+      m.append(sv('path', { d: 'M0,0 L10,5 L0,10 z', fill: cor || (TR[tipo] || {}).cor || '#64748B' }));
       $('#defs').append(m);
     }
     return `url(#${id})`;
@@ -277,9 +291,10 @@
 
   function desenharNo(no, longe) {
     const n = no.n, c = estilo(n);
-    const g = sv('g', { class: 'no' + (no.apagado ? ' apagado' : '') + (longe ? ' longe' : '') + (no.achado ? ' achado' : '') + (st.sel === n.id ? ' sel' : ''), transform: `translate(${no.x},${no.y - no.h / 2})`, tabindex: 0, role: 'button' });
-    g.setAttribute('aria-label', n.tipoNo === 'norma' ? `${nomeCurto(n)}, ${n.apelido}${revogada(n) ? ', revogada' : ''}` : n.apelido);
-    if (n.tipoNo === 'norma') {
+    const g = sv('g', { class: 'no' + (no.apagado ? ' apagado' : '') + (longe ? ' longe' : '') + (no.achado ? ' achado' : '') + (st.sel === n.id ? ' sel' : '') + (no.piscar ? ' piscar' : '') + (st.ligando ? ' alvo-lig' : ''), transform: `translate(${no.x},${no.y - no.h / 2})`, tabindex: 0, role: 'button' });
+    g.setAttribute('aria-label', n.tipoNo === 'norma' ? `${nomeCurto(n)}, ${n.apelido}${revogada(n) ? ', revogada' : ''}, ${dataBR(n.data)}` : sint(n) ? (n.tipoNo === 'texto' ? 'Texto da lei' : `${refDe(n) || n.r}: ${cortar(n.x, 80)}`) : n.apelido);
+    if (sint(n)) desenharSint(no, g);
+    else if (n.tipoNo === 'norma') {
       g.append(sv('rect', { x: 1, y: 3, width: no.w, height: no.h, rx: 12, fill: 'rgba(16,41,44,.07)' }));
       const r = sv('rect', { class: 'caixa', width: no.w, height: no.h, rx: 12, fill: c.fill, stroke: c.stroke, 'stroke-width': 1.5, 'stroke-dasharray': c.dash });
       g.append(r, sv('rect', { x: 0, y: 0, width: 6, height: no.h, rx: 3, fill: c.faixa }));
@@ -289,18 +304,26 @@
       const wS = 10 + etiqueta.length * 6.6;
       g.append(sv('text', { x: 16, y: 25, 'font-size': 14.5, 'font-weight': 700, fill: c.ink }, cortar(nomeCurto(n), Math.floor((no.w - wS - 34) / 8.1))));
       const ap = revogada(n) ? Math.floor((no.w - 130) / 6.7) : Math.floor((no.w - 30) / 6.7);
-      g.append(sv('text', { x: 16, y: 46, 'font-size': 12.5, fill: c.ink, opacity: .8 }, cortar(n.apelido, ap)));
+      g.append(sv('text', { x: 16, y: 45, 'font-size': 12.5, fill: c.ink, opacity: .8 }, cortar(n.apelido, Math.floor((no.w - 30) / 6.7))));
+      const dt = sv('text', { x: 16, y: 66, 'font-size': 11.5, fill: c.ink, opacity: .72 }, '📅 ' + dataBR(n.data)); dt.style.fontFamily = 'var(--f-mono)'; g.append(dt);
       g.append(sv('rect', { x: no.w - wS - 10, y: 9, width: wS, height: 18, rx: 9, fill: revogada(n) ? '#E6D9C7' : '#E4ECEA' }));
       const bt = sv('text', { x: no.w - wS / 2 - 10, y: 22, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 600, fill: '#10292C' }, etiqueta); bt.style.fontFamily = 'var(--f-mono)';
       g.append(bt);
-      if (revogada(n)) g.append(sv('text', { x: no.w - 12, y: 47, 'text-anchor': 'end', 'font-size': 11, fill: COR_REV, 'font-weight': 700 }, 'revogada' + (anoRev(n) ? ' em ' + anoRev(n) : '')));
+      if (revogada(n)) g.append(sv('text', { x: no.w - 12, y: 66, 'text-anchor': 'end', 'font-size': 11, fill: COR_REV, 'font-weight': 700 }, 'revogada' + (anoRev(n) ? ' em ' + anoRev(n) : '')));
+      if (D.textos && D.textos[n.id] && !revogada(n)) {
+        const on = st.artNorma.has(n.id), tx = on ? '§ esconder' : '§ ' + D.textos[n.id].artigos + ' art.', wA = tx.length * 6.3 + 14;
+        const ag = sv('g', { class: 'btart', transform: `translate(${no.w - wA - 44},${no.h - 22})` });
+        ag.append(sv('rect', { width: wA, height: 16, rx: 8, fill: on ? '#0B5560' : '#E4F1EE', stroke: '#9FCFC6' }), sv('text', { x: wA / 2, y: 12, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 700, fill: on ? '#fff' : '#0B5560' }, tx));
+        ag.addEventListener('click', (e) => { e.stopPropagation(); if (arrastou) return; on ? esconderArtigos(n.id) : mostrarArtigosDe(n.id, false); });
+        g.append(ag);
+      }
       if (lida(n.id)) {
         const m = mudouDesdeLeitura(n);
         g.append(sv('circle', { cx: 0, cy: 0, r: 10, fill: m ? '#F0A623' : '#1F7A4D', stroke: '#fff', 'stroke-width': 2 }), sv('text', { x: 0, y: 4.5, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#fff' }, m ? '!' : '✓'));
       }
       const nl = relDe(n.id).filter((r) => !r.derivada && !r.base).length;
       if (nl && st.ligacoes && !revogada(n)) {
-        const lg = sv('g', { transform: `translate(${no.w - 34},${no.h - 22})` });
+        const lg = sv('g', { transform: `translate(${no.w - 36},${no.h - 22})` });
         lg.append(sv('rect', { width: 26, height: 16, rx: 8, fill: '#F7EEFA', stroke: '#E7C7F0' }), sv('text', { x: 13, y: 12, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 700, fill: '#86198F' }, '↔' + nl));
         g.append(lg);
       }
@@ -308,22 +331,444 @@
       g.append(sv('rect', { class: 'caixa', width: no.w, height: no.h, rx: no.h / 2, fill: c.fill, stroke: c.stroke }));
       g.append(sv('text', { x: no.w / 2, y: no.h / 2 + 5.5, 'text-anchor': 'middle', 'font-size': n.tipoNo === 'raiz' ? 15.5 : 14.5, 'font-weight': 700, fill: c.ink }, n.apelido));
     }
-    if (no.temFilhos) {
+    if (no.temFilhos && !(n.tipoNo === 'texto')) {
       const bx = sv('g', { transform: `translate(${no.w},${no.h / 2})`, class: 'abrir' });
       bx.append(sv('circle', { r: 11, fill: '#fff', stroke: c.faixa || c.stroke, 'stroke-width': 1.8 }), sv('text', { 'text-anchor': 'middle', y: 5, 'font-size': 15, 'font-weight': 700, fill: '#10292C' }, no.aberto ? '−' : '+'));
       bx.addEventListener('click', (e) => { e.stopPropagation(); if (arrastou) return; alternar(n.id, no.aberto); });
       g.append(bx);
     }
     const acao = () => {
-      if (n.tipoNo === 'norma') abrirFicha(n.id, { enquadrar: 'se-precisar' });
+      if (st.ligando && (n.tipoNo === 'norma' || n.tipoNo === 'art')) { formLigacao(st.ligando, n.tipoNo === 'norma' ? { n: n.id, c: '' } : { n: n.norma, c: n.chave }); return; }
+      if (sint(n)) { balaoArt(noPor[n.id]); return; }
+      if (n.tipoNo === 'norma') { selecionar(n.id); return; }
       else if (n.tipoNo === 'tema') { st.tema = st.tema === n.tema ? '' : n.tema; $('#tema').value = st.tema; render(); enquadrar(); }
       else if (n.tipoNo === 'raiz') { st.tema = ''; $('#tema').value = ''; fecharFicha(); enquadrar(); }
     };
-    g.addEventListener('click', () => { if (arrastou) return; acao(); });
+    g.addEventListener('click', (e) => { e.stopPropagation(); if (arrastou) return; acao(); });
+    if (n.tipoNo === 'norma') g.addEventListener('dblclick', (e) => { e.stopPropagation(); fecharBalao(); abrirFicha(n.id, { enquadrar: 'se-precisar' }); });
     g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); acao(); } });
     return g;
   }
-  function alternar(id, aberto) { if (aberto) st.fechados.add(id); else st.fechados.delete(id); render(); }
+  function alternar(id, aberto) {
+    manterNo(id, () => {
+      if (sint(porId[id])) { if (aberto) st.abertos.delete(id); else st.abertos.add(id); return; }
+      if (aberto) st.fechados.add(id); else st.fechados.delete(id);
+    });
+  }
+  // tocar numa lei: destaca as ligações e mostra o balão com o resumo (sem abrir a ficha)
+  function selecionar(id) {
+    st.sel = id; st.painel = null;
+    if (!$('#ficha').hidden && !CEL()) abrirFicha(id, { semRender: true });
+    render();
+    enquadrarIds([id, ...relDe(id).map((r) => outro(r, id))], true);
+    balaoNorma(porId[id]);
+  }
+  function desenharSint(no, g) {
+    const n = no.n, lei = porId[n.norma], rev = revogada(lei);
+    if (n.tipoNo === 'texto') {
+      const A = ARV[n.norma];
+      g.append(sv('rect', { x: 1, y: 3, width: no.w, height: no.h, rx: 12, fill: 'rgba(16,41,44,.07)' }), sv('rect', { class: 'caixa', width: no.w, height: no.h, rx: 12, fill: '#fff', stroke: corTema(lei), 'stroke-width': 2 }));
+      g.append(sv('text', { x: 14, y: 21, 'font-size': 13.5, 'font-weight': 700, fill: '#10292C' }, '📜 Texto da lei'), sv('text', { x: 14, y: 39, 'font-size': 11.5, fill: '#566563' }, `${A.arts} artigos · toque para abrir tudo`));
+      const bx = sv('g', { transform: `translate(${no.w},${no.h / 2})`, class: 'abrir' });
+      bx.append(sv('circle', { r: 11, fill: '#fff', stroke: corTema(lei), 'stroke-width': 1.8 }), sv('text', { 'text-anchor': 'middle', y: 5, 'font-size': 15, 'font-weight': 700, fill: '#10292C' }, no.aberto ? '−' : '+'));
+      bx.addEventListener('click', (e) => { e.stopPropagation(); if (arrastou) return; alternar(n.id, no.aberto); });
+      g.append(bx);
+      return;
+    }
+    const grupo = n.k === 'tit' || n.k === 'sec', cor = KCOR[n.k] || '#64748B';
+    const morto = /^\(?\s*(revogad|vetad)/i.test(n.x) || /^\(VETADO\)/.test(n.x);
+    if (grupo) {
+      g.append(sv('rect', { class: 'caixa', width: no.w, height: no.h, rx: 10, fill: '#EEF3F2', stroke: '#C9D9D6', 'stroke-width': 1.4 }));
+      g.append(sv('text', { x: 12, y: 20, 'font-size': 12.5, 'font-weight': 800, fill: cor }, cortar(n.r, 34)), sv('text', { x: 12, y: 38, 'font-size': 11.5, fill: '#334155' }, cortar(n.x, 38)));
+    } else {
+      g.append(sv('rect', { class: 'caixa', width: no.w, height: no.h, rx: 10, fill: rev ? '#FBF7F1' : '#fff', stroke: '#D5E0DE', 'stroke-width': 1.3, 'stroke-dasharray': rev ? '5 3' : null }), sv('rect', { width: 5, height: no.h, rx: 2.5, fill: cor }));
+      const rot = n.k === 'txt' ? 'trecho' : n.k === 'pena' ? 'Pena' : limpaRot(n);
+      const t1 = sv('text', { x: 13, y: 20, 'font-size': 13, 'font-weight': 700, fill: cor }, cortar(rot, 18)); g.append(t1);
+      const kn = KNOME[n.k] || n.k, wk = kn.length * 6 + 12;
+      g.append(sv('rect', { x: no.w - wk - 8, y: 7, width: wk, height: 16, rx: 8, fill: '#F1F5F4' }), sv('text', { x: no.w - wk / 2 - 8, y: 19, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 600, fill: '#566563' }, kn));
+      g.append(sv('text', { x: 13, y: 42, 'font-size': 12, fill: '#10292C', opacity: morto ? .5 : .85, 'font-style': morto ? 'italic' : null }, cortar(n.x, 40)));
+      const nl = ligArtDe(n.norma, n.chave).length;
+      if (nl) {
+        const lg = sv('g', { transform: `translate(${no.w - 40},${no.h - 20})` });
+        lg.append(sv('rect', { width: 32, height: 15, rx: 7.5, fill: '#FCE7F3', stroke: '#F9A8D4' }), sv('text', { x: 16, y: 11.5, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: '#9D174D' }, '🔗' + nl));
+        g.append(lg);
+      }
+    }
+  }
+
+  // ---------- artigos e subdivisões dentro do mapa ----------
+  // ARV[idNorma] = árvore do texto: nós (artigo, parágrafo, inciso, alínea, item, pena, trecho, agrupamentos)
+  // Cada nó tem uma "chave" estável (ex.: art-4/par-1/inc-II) usada nas ligações entre artigos.
+  const ARV = {};
+  const KCOR = { art: '#0B5560', par: '#5B3EA8', inc: '#1E4E9A', ali: '#8A4B06', ite: '#475569', pena: '#B91C1C', txt: '#94A3B8', tit: '#334155', sec: '#475569' };
+  const KNOME = { art: 'artigo', par: 'parágrafo', inc: 'inciso', ali: 'alínea', ite: 'item', pena: 'pena', txt: 'trecho', tit: 'agrupamento', sec: 'agrupamento' };
+  const RANK = { parte: 1, livro: 2, titulo: 3, capitulo: 4, secao: 5, subsecao: 6 };
+  const rankDe = (r) => { const p = semAcento(String(r || '').split(/\s+/)[0]); return RANK[p] || (/^resolu/.test(p) ? 0 : 5); };
+  function chaveGrupo(r) {
+    const p = semAcento(String(r || '').trim()).split(/\s+/);
+    const tipo = p[0] || 'g', num = (p[1] === 'n' || p[1] === 'no' || p[1] === 'nº' ? p[2] : p[1]) || '';
+    return tipo.slice(0, 3) + '-' + num.replace(/[^0-9a-z.-]/gi, '').toUpperCase();
+  }
+  function chaveDe(k, r) {
+    const s = String(r || '').trim();
+    if (k === 'art') return idArt(s).replace(/\.$/, '');
+    if (k === 'par') return /nico/i.test(s) ? 'par-u' : 'par-' + s.replace(/§/g, '').replace(/(\d)\s*[º°o]/, '$1').replace(/[^0-9A-Za-z-]/g, '').toUpperCase();
+    if (k === 'inc') return 'inc-' + s.replace(/\s*[-–—]\s*$/, '').replace(/\s/g, '');
+    if (k === 'ali') return 'ali-' + s.replace(/\)\s*$/, '').replace(/\s/g, '');
+    if (k === 'ite') return 'ite-' + s.replace(/[.)\s]+$/, '');
+    return k;
+  }
+  function construirArvore(id, T) {
+    if (ARV[id]) return ARV[id];
+    const lei = porId[id];
+    const raizId = id + '::';
+    const A = { nos: {}, filhos: {}, chave: [], arts: 0, raiz: raizId, ordem: [] };
+    const raiz = { id: raizId, tipoNo: 'texto', norma: id, chave: '', pai: id, tema: lei.tema, k: 'texto' };
+    A.nos[raizId] = raiz; porId[raizId] = raiz;
+    const usadas = new Set();
+    const unica = (c) => { let k = c, i = 2; while (usadas.has(k)) k = c + '~' + i++; usadas.add(k); return k; };
+    let grupos = [], resol = null, art = null, par = null, inc = null, ali = null, ite = null;
+    const topo = () => (grupos.length ? grupos[grupos.length - 1].no : raiz);
+    T.blocos.forEach((b, bi) => {
+      const k = b.k; let pai, chave;
+      if (k === 'tit' || k === 'sec') {
+        const rk = rankDe(b.r);
+        while (grupos.length && grupos[grupos.length - 1].rank >= rk) grupos.pop();
+        pai = topo();
+        chave = unica((pai.chave ? pai.chave + '/' : '') + chaveGrupo(b.r));
+      } else if (k === 'art') { pai = topo(); chave = unica((resol ? resol.chave + '/' : '') + chaveDe('art', b.r)); }
+      else if (k === 'par') pai = art || topo();
+      else if (k === 'inc') pai = par || art || topo();
+      else if (k === 'ali') pai = inc || par || art || topo();
+      else if (k === 'ite') pai = ali || inc || par || art || topo();
+      else if (k === 'pena') pai = par || art || topo();
+      else pai = ite || ali || inc || par || art || topo();
+      if (!chave) chave = unica((pai.chave ? pai.chave + '/' : '') + chaveDe(k, b.r));
+      const no = { id: id + '::' + chave, tipoNo: 'art', k, r: b.r || '', x: b.x || '', notas: b.notas, bi, norma: id, chave, pai: pai.id, tema: lei.tema };
+      A.nos[no.id] = no; porId[no.id] = no; A.chave[bi] = chave; A.ordem.push(no.id);
+      (A.filhos[pai.id] = A.filhos[pai.id] || []).push(no.id);
+      if (k === 'tit' || k === 'sec') { const rk = rankDe(b.r); grupos.push({ rank: rk, no }); if (rk === 0) resol = no; art = par = inc = ali = ite = null; }
+      else if (k === 'art') { art = no; par = inc = ali = ite = null; A.arts++; }
+      else if (k === 'par') { par = no; inc = ali = ite = null; }
+      else if (k === 'inc') { inc = no; ali = ite = null; }
+      else if (k === 'ali') { ali = no; ite = null; }
+      else if (k === 'ite') ite = no;
+    });
+    ARV[id] = A;
+    return A;
+  }
+  async function garantirArvore(id) {
+    if (ARV[id]) return ARV[id];
+    if (!D.textos || !D.textos[id]) return null;
+    const T = await carregarTexto(id);
+    return construirArvore(id, T);
+  }
+  // "Art. 4º, § 1º, II, a" a partir do nó
+  const limpaRot = (no) => {
+    const r = String(no.r || '').trim();
+    if (no.k === 'art') return r.replace(/\.$/, '').replace(/(\d)o\b/, '$1º');
+    if (no.k === 'par') return /nico/i.test(r) ? 'parágrafo único' : r.replace(/\.$/, '').replace(/(\d)o\b/, '$1º');
+    if (no.k === 'inc') return r.replace(/\s*[-–—]\s*$/, '');
+    if (no.k === 'ali') return r.replace(/\)\s*$/, '');
+    if (no.k === 'ite') return 'item ' + r.replace(/[.)\s]+$/, '');
+    if (no.k === 'pena') return 'pena';
+    if (no.k === 'txt') return 'trecho';
+    return r;
+  };
+  function refDe(no) {
+    if (!no || no.tipoNo === 'texto') return 'texto inteiro';
+    if (no.k === 'tit' || no.k === 'sec') return no.r;
+    const partes = []; let p = no;
+    while (p && p.tipoNo === 'art' && p.k !== 'tit' && p.k !== 'sec') { partes.unshift(limpaRot(p)); p = porId[p.pai]; }
+    return partes.join(', ');
+  }
+  // texto bonito de uma chave quando a lei ainda não foi carregada (ex.: art-6/inc-I -> art. 6º, I)
+  function chaveBonita(c) {
+    if (!c) return 'a lei inteira';
+    return c.split('/').map((p) => {
+      const [t, ...v] = p.split('-'); const x = v.join('-').replace(/~\d+$/, '');
+      if (t === 'art') return 'art. ' + (/^[1-9]$/.test(x) ? x + 'º' : /^[1-9]-/.test(x) ? x.replace(/^(\d)/, '$1º') : x);
+      if (t === 'par') return x === 'U' || x === 'u' ? 'parágrafo único' : '§ ' + (/^[1-9]$/.test(x) ? x + 'º' : x);
+      if (t === 'inc' || t === 'ali') return x;
+      if (t === 'ite') return 'item ' + x;
+      if (t === 'cap') return 'Capítulo ' + x; if (t === 'tit') return 'Título ' + x; if (t === 'sec') return 'Seção ' + x; if (t === 'sub') return 'Subseção ' + x;
+      return p;
+    }).join(', ');
+  }
+  function refPonta(e) {
+    const lei = porId[e.n]; if (!lei) return e.n;
+    const no = e.c && ARV[e.n] ? ARV[e.n].nos[e.n + '::' + e.c] : null;
+    return `${nomeCurto(lei)}${e.c ? ', ' + (no ? refDe(no) : chaveBonita(e.c)) : ''}`;
+  }
+  // abre no mapa os ramos até um artigo e mostra o artigo
+  async function mostrarArtigo(n, c, op) {
+    const A = await garantirArvore(n); if (!A) { abrirFicha(n, { centrar: true }); return; }
+    st.artNorma.add(n); st.fechados.delete(n);
+    let p = porId[n]; while (p) { st.fechados.delete(p.id); p = porId[p.pai]; }
+    let alvo = c ? A.nos[n + '::' + c] : null;
+    st.abertos.add(A.raiz);
+    if (alvo) { let q = porId[alvo.pai]; while (q && sint(q)) { st.abertos.add(q.id); q = porId[q.pai]; } }
+    if (st.vista !== 'mapa') st.vista = 'mapa';
+    if (op && op.fecharLeitor) fecharLeitor();
+    if (CEL()) { $('#ficha').hidden = true; $('#veu').hidden = true; }
+    render();
+    const ids = [alvo ? alvo.id : A.raiz].concat(op && op.junto ? op.junto : []);
+    requestAnimationFrame(() => { enquadrarIds(ids.filter((i) => noPor[i])); if (alvo && noPor[alvo.id]) piscar(alvo.id); });
+  }
+  function piscar(id) { const no = noPor[id]; if (!no) return; no.piscar = true; render(); setTimeout(() => { no.piscar = false; }, 50); }
+  async function mostrarArtigosDe(n, tudo) {
+    const A = await garantirArvore(n); if (!A) return;
+    const jaVisivel = !!noPor[A.raiz];
+    st.artNorma.add(n); st.fechados.delete(n);
+    let p = porId[n]; while (p) { st.fechados.delete(p.id); p = porId[p.pai]; }
+    if (!tudo) Object.keys(A.nos).forEach((i) => st.abertos.delete(i));
+    st.abertos.add(A.raiz);
+    Object.values(A.nos).forEach((no) => {
+      const temK = (A.filhos[no.id] || []).length > 0; if (!temK) return;
+      if (tudo || no.k === 'tit' || no.k === 'sec') st.abertos.add(no.id);
+    });
+    if (st.vista !== 'mapa') st.vista = 'mapa';
+    if (CEL()) { $('#ficha').hidden = true; $('#veu').hidden = true; }
+    const primeiro = tudo ? A.ordem.find((i) => A.nos[i].k === 'art') : (A.filhos[A.raiz] || [])[0];
+    if (jaVisivel) manterNo(A.raiz, () => {}); else { render(); requestAnimationFrame(() => centrarNo(primeiro && noPor[primeiro] ? primeiro : A.raiz)); }
+  }
+  function esconderArtigos(n) {
+    st.artNorma.delete(n);
+    const A = ARV[n]; if (A) Object.keys(A.nos).forEach((i) => st.abertos.delete(i));
+    render();
+  }
+  // muda o mapa mantendo um nó no mesmo lugar da tela (não "pula")
+  function manterNo(id, fn) {
+    const a = noPor[id]; const sx = a ? a.x * vista.k + vista.x : null, sy = a ? a.y * vista.k + vista.y : null;
+    fn(); render();
+    const b = noPor[id]; if (a && b) { vista.x = sx - b.x * vista.k; vista.y = sy - b.y * vista.k; aplicarVista(); }
+  }
+  function abrirAbaixo(no, tudo) {
+    const A = ARV[no.norma];
+    manterNo(no.id, () => {
+      st.abertos.add(no.id);
+      if (tudo) { const pilha = [no.id]; while (pilha.length) { const i = pilha.pop(); const ks = A.filhos[i] || []; if (ks.length) { st.abertos.add(i); pilha.push(...ks); } } }
+    });
+  }
+  function fecharAbaixo(no) {
+    const A = ARV[no.norma];
+    manterNo(no.id, () => { const pilha = [no.id]; while (pilha.length) { const i = pilha.pop(); st.abertos.delete(i); pilha.push(...(A.filhos[i] || [])); } });
+  }
+
+  // ---------- ligações entre artigos (as conferidas + as que a pessoa cria) ----------
+  const todasLigArt = () => (D.ligacoes_artigos || []).map((x, i) => Object.assign({ oficial: true, idx: i }, x))
+    .concat(EST.ligArt.map((x, i) => Object.assign({ minha: true, idx: i }, x)));
+  const pontaEm = (e, n, c) => e.n === n && (c == null || e.c === c || (c && String(e.c || '').startsWith(c + '/')));
+  const ligArtDe = (n, c) => todasLigArt().filter((l) => pontaEm(l.de, n, c) || pontaEm(l.para, n, c));
+  function pontaVisivel(e) {
+    const id = e.c ? e.n + '::' + e.c : e.n;
+    if (noPor[id]) return noPor[id];
+    let p = porId[id];
+    while (p) { if (noPor[p.id]) return noPor[p.id]; p = porId[p.pai]; }
+    return noPor[e.n] || null;
+  }
+  function desenharLigArt(gx, gr) {
+    const porPar = {};
+    todasLigArt().forEach((l) => {
+      const a = pontaVisivel(l.de), b = pontaVisivel(l.para);
+      if (!a || !b || a === b) return;
+      if (!sint(a.n) && !sint(b.n)) return;
+      const t = TR[l.tipo] || {}; const cor = l.minha ? '#DB2777' : (t.cor || '#64748B');
+      const chave = [a.n.id, b.n.id].sort().join('|'); const i = porPar[chave] = (porPar[chave] || 0) + 1;
+      const ax = a.x + a.w, ay = a.y, bx = b.x + b.w, by = b.y;
+      const cx = Math.max(ax, bx) + 40 + Math.min(220, Math.abs(ay - by) * 0.2) + (i - 1) * 50;
+      const p = sv('path', { d: `M${ax},${ay} C${cx},${ay} ${cx},${by} ${bx},${by}`, class: 'cruz art' + (l.minha ? ' minha' : ''), stroke: cor });
+      p.setAttribute('marker-end', marcador(l.minha ? 'minha' : l.tipo, cor));
+      gx.append(p);
+      const lx = 0.125 * ax + 0.75 * cx + 0.125 * bx, ly = (ay + by) / 2;
+      const txt = (l.minha ? 'minha · ' : '') + (ROT_CURTO[l.tipo] || l.tipo), w = txt.length * 6.6 + 16;
+      const g = sv('g', { class: 'rotrel', transform: `translate(${lx - w / 2},${ly - 10})` });
+      g.append(sv('rect', { width: w, height: 20, rx: 10, fill: '#fff', stroke: cor, 'stroke-width': 1.5 }), sv('text', { x: w / 2, y: 14, 'text-anchor': 'middle', fill: cor, 'font-size': 11.5 }, txt));
+      gr.append(g);
+    });
+  }
+  function apagarLigacao(idx) {
+    EST.ligArt.splice(idx, 1); salvar(); fecharBalao(); render();
+    if (st.sel && !$('#ficha').hidden && !st.painel) abrirFicha(st.sel, { semRender: true });
+    else if (st.painel === 'estudo') abrirEstudos();
+  }
+  function linhaLig(l, daqui) {
+    const t = TR[l.tipo] || { ida: l.tipo, volta: l.tipo, cor: '#64748B' };
+    const ida = !daqui || (l.de.n === daqui.n && (daqui.c == null || pontaEm(l.de, daqui.n, daqui.c)));
+    const [a, b] = ida ? [l.de, l.para] : [l.para, l.de];
+    const verbo = ida ? t.ida : t.volta;
+    return el('div', { class: 'relc la' + (l.minha ? ' minha' : ''), style: `--rc:${l.minha ? '#DB2777' : t.cor}` },
+      el('div', { class: 'v' }, l.minha ? 'Minha ligação · ' : '', cap(verbo || l.tipo), l.data ? ` · ${dataBR(l.data)}` : ''),
+      el('div', { class: 'par-art' },
+        el('button', { class: 'ref', onclick: () => mostrarArtigo(a.n, a.c, { fecharLeitor: true, junto: [b.c ? b.n + '::' + b.c : b.n] }) }, refPonta(a)),
+        el('span', { class: 'seta' }, ' → '),
+        el('button', { class: 'ref', onclick: () => mostrarArtigo(b.n, b.c, { fecharLeitor: true, junto: [a.c ? a.n + '::' + a.c : a.n] }) }, refPonta(b))),
+      l.texto ? el('div', { class: 'tx' }, l.texto) : null,
+      l.nota ? el('div', { class: 'tx' }, '📝 ', l.nota) : null,
+      l.porque ? el('details', { class: 'pq' }, el('summary', {}, 'Por que elas se ligam?'), el('p', {}, l.porque)) : null,
+      el('div', { class: 'conf' }, l.minha ? `Criada por você em ${dataBR(l.em)} · fica só neste navegador ` : (l.fonte || ''),
+        l.minha ? el('button', { class: 'apagar', onclick: () => apagarLigacao(l.idx) }, 'Apagar') : null));
+  }
+
+  // ---------- balão: o resumo ao tocar numa caixa do mapa ----------
+  let ancora = null;
+  function fecharBalao() { const b = $('#balao'); if (b) { b.hidden = true; b.classList.remove('form'); } ancora = null; }
+  function abrirBalao(conteudo, no, classe) {
+    ancora = no && no.n ? no.n.id : null;
+    const b = $('#balao');
+    b.className = 'balao' + (classe ? ' ' + classe : '');
+    b.replaceChildren(el('button', { class: 'bx', 'aria-label': 'Fechar', onclick: fecharBalao }, '✕'), ...conteudo.flat(Infinity).filter(Boolean));
+    b.hidden = false; b.scrollTop = 0;
+    posicionarBalao();
+  }
+  function posicionarBalao() {
+    const b = $('#balao'); if (!b || b.hidden) return;
+    b.style.left = ''; b.style.top = '';
+    if (CEL() || !ancora || !noPor[ancora] || st.vista !== 'mapa') {
+      if (!CEL()) { b.style.left = Math.max(12, (window.innerWidth - b.offsetWidth) / 2) + 'px'; b.style.top = Math.max(12, (window.innerHeight - b.offsetHeight) / 2) + 'px'; }
+      return;
+    }
+    const nn = noPor[ancora];
+    const r = $('#mapa').getBoundingClientRect(), w = b.offsetWidth, h = b.offsetHeight;
+    let x = r.left + vista.x + (nn.x + nn.w) * vista.k + 18;
+    if (x + w > window.innerWidth - 10) x = r.left + vista.x + nn.x * vista.k - w - 14;
+    let y = r.top + vista.y + (nn.y - nn.h / 2) * vista.k - 10;
+    if (x < 10) {
+      x = Math.max(10, Math.min(window.innerWidth - w - 10, r.left + vista.x + nn.x * vista.k));
+      const abaixo = r.top + vista.y + (nn.y + nn.h / 2) * vista.k + 12, acima = r.top + vista.y + (nn.y - nn.h / 2) * vista.k - h - 12;
+      y = abaixo + h < window.innerHeight - 10 ? abaixo : acima > 10 ? acima : y;
+    }
+    y = Math.max(10, Math.min(window.innerHeight - h - 10, y));
+    b.style.left = x + 'px'; b.style.top = y + 'px';
+  }
+  const botao = (txt, fn, cls) => el('button', { class: 'bb' + (cls ? ' ' + cls : ''), onclick: (e) => { e.stopPropagation(); fn(); } }, txt);
+  function balaoNorma(n) {
+    const meta = D.textos && D.textos[n.id];
+    const nl = relDe(n.id).length, la = ligArtDe(n.id).length;
+    const uf = (n.uf || []).filter((u) => u !== 'BR');
+    const um = ultimaMudanca(n);
+    const mostrando = st.artNorma.has(n.id);
+    abrirBalao([
+      el('div', { class: 'bn-num', style: `--cor:${revogada(n) ? COR_REV : corTema(n)}` }, `${n.tipo} nº ${n.numero}`),
+      el('h4', {}, n.apelido),
+      el('div', { class: 'bn-pills' },
+        el('span', { class: 'pill' }, '📅 ' + dataBR(n.data)),
+        el('span', { class: 'pill ' + (revogada(n) ? 'rev' : n.situacao === 'vigente-alterada' ? 'alt' : 'vig') }, rotuloSituacao(n)),
+        el('span', { class: 'pill' }, uf.length ? uf.map((u) => UFS[u] || u).join(', ') : 'Federal')),
+      el('p', { class: 'resumo' }, el('b', {}, 'Em poucas palavras: '), n.resumo || n.ementa),
+      revogada(n) && n.revogada_por ? el('p', { class: 'conf' }, `Revogada em ${dataBR(n.revogada_por.data)} por ${n.revogada_por.texto || ''}`) : null,
+      um && um > n.data && !revogada(n) ? el('p', { class: 'conf' }, `Última mudança conhecida: ${dataBR(um)}`) : null,
+      el('p', { class: 'conf' }, [meta ? `${meta.artigos} artigos no texto` : 'Texto completo ainda não copiado para o site', nl ? ` · ${nl} ${nl === 1 ? 'lei ligada' : 'leis ligadas'}` : '', la ? ` · ${la} ${la === 1 ? 'ligação' : 'ligações'} entre artigos` : ''].join('')),
+      el('div', { class: 'bn-acoes' },
+        botao('Abrir a ficha e o texto inteiro', () => { fecharBalao(); abrirFicha(n.id, { enquadrar: 'se-precisar' }); }, 'pri'),
+        meta ? botao(mostrando ? '📜 Esconder os artigos do mapa' : '📜 Mostrar os artigos no mapa', () => { fecharBalao(); mostrando ? esconderArtigos(n.id) : mostrarArtigosDe(n.id, false); }) : null,
+        meta ? botao('⤢ Abrir todas as subdivisões no mapa', () => { fecharBalao(); mostrarArtigosDe(n.id, true); }) : null,
+        meta ? botao('📖 Ler em tela cheia', () => { fecharBalao(); abrirLeitor(n.id); }) : null,
+        el('a', { class: 'bb', href: n.link, target: '_blank', rel: 'noopener' }, 'Texto oficial ↗')),
+      el('p', { class: 'nota-res' }, D.resumo_nota || '')
+    ], noPor[n.id]);
+  }
+  function contarKids(A, id) {
+    const c = {}; (A.filhos[id] || []).forEach((k) => { const x = A.nos[k]; c[x.k] = (c[x.k] || 0) + 1; });
+    const nomes = { art: ['artigo', 'artigos'], par: ['parágrafo', 'parágrafos'], inc: ['inciso', 'incisos'], ali: ['alínea', 'alíneas'], ite: ['item', 'itens'], pena: ['pena', 'penas'], txt: ['trecho', 'trechos'], tit: ['agrupamento', 'agrupamentos'], sec: ['seção', 'seções'] };
+    return Object.entries(c).map(([k, v]) => `${v} ${nomes[k] ? nomes[k][v === 1 ? 0 : 1] : k}`).join(', ');
+  }
+  function balaoArt(no) {
+    const n = no.n, lei = porId[n.norma], A = ARV[n.norma];
+    (D.estrutura ? D.estrutura.itens : []).forEach((x) => { EXPL[x.id] = x; });
+    const temK = (A.filhos[n.id] || []).length > 0;
+    if (n.tipoNo === 'texto') {
+      abrirBalao([el('div', { class: 'bn-num', style: `--cor:${corTema(lei)}` }, nomeCurto(lei)), el('h4', {}, 'Texto da lei no mapa'),
+        el('p', { class: 'conf' }, `${A.arts} artigos · ${A.ordem.length} partes ao todo (artigos, parágrafos, incisos, alíneas...)`),
+        el('div', { class: 'bn-acoes' },
+          botao('Mostrar só os artigos', () => { fecharBalao(); mostrarArtigosDe(lei.id, false); }, 'pri'),
+          botao('⤢ Abrir todas as subdivisões', () => { fecharBalao(); mostrarArtigosDe(lei.id, true); }),
+          botao('Recolher tudo', () => { fecharBalao(); fecharAbaixo(n); }),
+          botao('Esconder os artigos do mapa', () => { fecharBalao(); esconderArtigos(lei.id); }))], no);
+      return;
+    }
+    const grupo = n.k === 'tit' || n.k === 'sec';
+    const e = EXPL[chaveExpl[n.k] || n.k];
+    const tp = el('button', { class: 'tp ' + n.k, style: 'display:inline-block' }, e ? e.curto : KNOME[n.k]);
+    if (e) ligarDica(tp, (x) => explicar(x, n.k));
+    const ligs = grupo ? [] : ligArtDe(lei.id, n.chave);
+    const meu = { n: lei.id, c: n.chave };
+    abrirBalao([
+      el('div', { class: 'bn-num', style: `--cor:${corTema(lei)}` }, `${nomeCurto(lei)} · ${dataBR(lei.data)}`),
+      el('h4', {}, tp, ' ', grupo ? n.r : refDe(n)),
+      el('div', { class: 'bn-txt' }, grupo ? n.x : textoRico(n.x, (TEXTOS[lei.id] && TEXTOS[lei.id].definicoes) || [], '')),
+      n.notas && n.notas.length ? el('div', { class: 'nt' }, n.notas.join(' · ')) : null,
+      e && !grupo ? el('p', { class: 'conf' }, el('b', {}, `O que é ${e.nome.toLowerCase()}: `), e.expl) : null,
+      temK ? el('p', { class: 'conf' }, 'Dentro: ' + contarKids(A, n.id)) : null,
+      ligs.length ? [el('h5', {}, `Ligações (${ligs.length})`), ligs.map((l) => linhaLig(l, meu))] : null,
+      el('div', { class: 'bn-acoes' },
+        temK ? botao(st.abertos.has(n.id) ? 'Recolher' : 'Abrir as subdivisões', () => { fecharBalao(); st.abertos.has(n.id) ? fecharAbaixo(n) : abrirAbaixo(n, false); }, 'pri') : null,
+        temK ? botao('⤢ Abrir tudo abaixo', () => { fecharBalao(); abrirAbaixo(n, true); }) : null,
+        grupo ? null : botao('🔗 Ligar a outro artigo', () => iniciarLigacao(meu)),
+        botao('📖 Ver no texto', () => { fecharBalao(); abrirLeitor(lei.id, null, n.bi); }))
+    ], no);
+  }
+
+  // ---------- criar uma ligação ----------
+  function iniciarLigacao(origem) {
+    st.ligando = origem;
+    if (!$('#leitor').hidden || st.vista !== 'mapa' || CEL()) { formLigacao(origem, null); return; }
+    fecharBalao();
+    const b = $('#ligbar');
+    b.replaceChildren(el('span', {}, '🔗 Ligando ', el('b', {}, refPonta(origem)), '. Toque no artigo de destino no mapa (abra os artigos da outra lei) ou '),
+      el('button', { onclick: () => formLigacao(origem, null) }, 'escolha da lista'),
+      el('button', { class: 'cancel', onclick: cancelarLigacao }, 'Cancelar'));
+    b.hidden = false;
+  }
+  function cancelarLigacao() { st.ligando = null; $('#ligbar').hidden = true; fecharBalao(); }
+  function seletorPonta(rotulo, ponta) {
+    const selN = el('select', { 'aria-label': rotulo + ': lei' });
+    const ord = D.normas.slice().sort((a, b) => (D.textos[b.id] ? 1 : 0) - (D.textos[a.id] ? 1 : 0) || nomeCurto(a).localeCompare(nomeCurto(b), 'pt'));
+    ord.forEach((m) => selN.append(el('option', { value: m.id }, `${nomeCurto(m)} · ${cortar(m.apelido, 40)}${D.textos[m.id] ? '' : ' (sem texto)'}`)));
+    const selA = el('select', { 'aria-label': rotulo + ': artigo' });
+    const busca = el('input', { type: 'search', placeholder: 'Filtrar: 4, II, nascente…', 'aria-label': rotulo + ': filtrar artigos' });
+    async function encher() {
+      const id = selN.value; selA.replaceChildren(el('option', { value: '' }, 'A lei inteira'));
+      const A = await garantirArvore(id); if (!A || selN.value !== id) return;
+      const q = semAcento(busca.value.trim());
+      A.ordem.forEach((i) => {
+        const no = A.nos[i]; if (no.k === 'txt') return;
+        const rot = (no.k === 'tit' || no.k === 'sec') ? `▸ ${no.r}${no.x ? ' · ' + cortar(no.x, 40) : ''}` : `${refDe(no)} · ${cortar(no.x, 56)}`;
+        if (q && !semAcento(rot).includes(q)) return;
+        selA.append(el('option', { value: no.chave }, rot));
+      });
+      if (ponta && ponta.n === id && ponta.c) selA.value = ponta.c;
+    }
+    selN.addEventListener('change', () => { ponta = null; encher(); });
+    let tb; busca.addEventListener('input', () => { clearTimeout(tb); tb = setTimeout(encher, 200); });
+    if (ponta) selN.value = ponta.n;
+    encher();
+    return { el: el('fieldset', { class: 'fs' }, el('legend', {}, rotulo), selN, busca, selA), valor: () => ({ n: selN.value, c: selA.value || '' }) };
+  }
+  function formLigacao(origem, destino) {
+    const A1 = seletorPonta('De', origem), A2 = seletorPonta('Para', destino || (origem ? { n: origem.n, c: '' } : null));
+    const tipo = el('select', { 'aria-label': 'Tipo de ligação' }, Object.values(TR).map((t) => el('option', { value: t.id }, `${t.nome} (${t.ida})`)));
+    tipo.value = TR.remete ? 'remete' : Object.keys(TR)[0];
+    const nota = el('textarea', { rows: 2, placeholder: 'Por que se ligam? Ex.: o art. 4º define a faixa de APP que o art. 61-A permite manter em área consolidada.', 'aria-label': 'Anotação' });
+    const msg = el('div', { class: 'aviso', hidden: true });
+    abrirBalao([
+      el('h4', {}, '🔗 Nova ligação entre artigos'),
+      el('p', { class: 'conf' }, 'Escolha os dois lados. Pode ser artigo, parágrafo, inciso, alínea ou a lei inteira. Fica salva só neste navegador.'),
+      A1.el, A2.el,
+      el('label', { class: 'lb' }, 'Tipo ', tipo), nota, msg,
+      el('div', { class: 'bn-acoes' },
+        botao('Salvar ligação', () => {
+          const de = A1.valor(), para = A2.valor();
+          if (de.n === para.n && de.c === para.c) { msg.hidden = false; msg.textContent = 'Os dois lados são iguais. Escolha outro destino.'; return; }
+          EST.ligArt.push({ de, para, tipo: tipo.value, nota: nota.value.trim(), em: hojeISO() }); salvar();
+          st.ligando = null; $('#ligbar').hidden = true; fecharBalao();
+          if (!$('#leitor').hidden) fecharLeitor();
+          mostrarArtigo(de.n, de.c, { junto: [para.c ? para.n + '::' + para.c : para.n] }).then(() => mostrarArtigo(para.n, para.c, { junto: [de.c ? de.n + '::' + de.c : de.n] }));
+          atualizarContador();
+        }, 'pri'),
+        botao('Cancelar', cancelarLigacao))
+    ], null, 'form');
+  }
 
   // ---------- caixa de resultado ----------
   function renderResultado(achados) {
@@ -372,7 +817,7 @@
         return el('li', { class: revogada(n) ? 'rev' : '' },
           el('button', { class: 'item' + (revogada(n) ? ' rev' : '') + (st.sel === k ? ' sel' : ''), style: `--cor:${corTema(n)}${fraco ? ';opacity:.55' : ''}`, onclick: () => abrirFicha(k) },
             nivel > 0 && n.rel ? el('span', { class: 'rel' }, n.rel) : null,
-            el('span', { class: 't' }, nomeCurto(n)), el('span', { class: 'a' }, n.apelido), el('span', { class: 'p' }, pills(n))),
+            el('span', { class: 't' }, nomeCurto(n), el('span', { class: 'dt' }, ' · ' + dataBR(n.data))), el('span', { class: 'a' }, n.apelido), n.resumo ? el('span', { class: 'rs' }, n.resumo) : null, el('span', { class: 'p' }, pills(n))),
           ramo(k, nivel + 1));
       }));
     }
@@ -492,6 +937,10 @@
     const kidsAntigas = (filhos[id] || []).map((k) => porId[k]).filter((k) => k.rel === 'versão antiga');
     const pai = porId[n.pai];
     const uf = (n.uf || []).filter((u) => u !== 'BR');
+    const meta = D.textos && D.textos[n.id];
+    const las = ligArtDe(n.id);
+    const textoNaFicha = el('div', { class: 'conf' }, 'Carregando o texto…');
+    const irPara = (alvo) => { const a = f.querySelector('#' + alvo); if (a) a.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
     f.replaceChildren(...[
       el('div', { class: 'cab' + (revogada(n) ? ' rev' : ''), style: `--cor:${corTema(n)}` },
         el('button', { class: 'fechar', 'aria-label': 'Fechar ficha', onclick: fecharFicha }, '✕'),
@@ -499,23 +948,44 @@
         el('h2', {}, n.apelido),
         el('div', {}, el('span', { class: 'pill' }, rotuloSituacao(n)), el('span', { class: 'pill' }, uf.length ? 'Vale em ' + uf.map((u) => UFS[u] || u).join(', ') : 'Federal · Brasil todo'), TEMA[n.tema] ? el('span', { class: 'pill' }, TEMA[n.tema].nome) : null)),
       el('div', { class: 'corpo' },
-        el('p', {}, n.ementa),
+        n.resumo ? el('p', { class: 'resumo' }, el('b', {}, 'Em poucas palavras: '), n.resumo) : null,
+        el('p', {}, el('b', {}, 'Ementa: '), n.ementa),
+        el('nav', { class: 'indice', 'aria-label': 'Partes da ficha' },
+          meta ? el('button', { onclick: () => irPara('f-texto') }, `📜 Texto inteiro (${meta.artigos} art.)`) : null,
+          rs.length ? el('button', { onclick: () => irPara('f-leis') }, `↔ Leis ligadas (${rs.length})`) : null,
+          el('button', { onclick: () => irPara('f-arts') }, `🔗 Ligações entre artigos (${las.length})`),
+          (n.versoes || []).length || (n.alteracoes || []).length ? el('button', { onclick: () => irPara('f-versoes') }, '🕘 Versões e alterações') : null),
         el('a', { class: 'oficial', href: n.link, target: '_blank', rel: 'noopener' }, 'Abrir o texto oficial ↗'),
-        D.textos && D.textos[n.id] ? el('button', { class: 'lertudo', onclick: () => abrirLeitor(n.id) }, '📖 Ler a lei inteira aqui') : null,
+        meta ? el('button', { class: 'lertudo', onclick: () => abrirLeitor(n.id) }, '📖 Ler em tela cheia') : null,
+        meta ? el('button', { class: 'lertudo', onclick: () => { st.artNorma.has(n.id) ? esconderArtigos(n.id) : mostrarArtigosDe(n.id, false); if (CEL()) fecharFicha(); else abrirFicha(n.id, { semRender: true }); } }, st.artNorma.has(n.id) ? '📜 Esconder artigos do mapa' : '📜 Artigos no mapa') : null,
         el('div', { class: 'conf' }, `Fonte: ${n.conferido ? n.conferido.onde : 'a conferir'} · conferido em ${n.conferido ? dataBR(n.conferido.quando) : '—'}`),
         n.pendente ? el('div', { class: 'aviso' }, '⚠️ ', n.pendente) : null,
         blocoEstudo(n),
-        rs.length ? [el('h4', {}, `Leis relacionadas (${rs.length})`), teia(n), rs.map((r) => cartaoRel(r, n))] : null,
+        rs.length ? [el('h4', { id: 'f-leis' }, `Leis relacionadas (${rs.length})`), teia(n), rs.map((r) => cartaoRel(r, n))] : null,
+        el('h4', { id: 'f-arts' }, `Ligações entre artigos (${las.length})`),
+        las.length ? las.map((l) => linhaLig(l, { n: n.id })) : el('p', { class: 'conf' }, 'Nenhuma ainda.'),
+        meta ? el('button', { class: 'bt-est', onclick: () => formLigacao({ n: n.id, c: '' }, null) }, '🔗 Criar uma ligação a partir desta lei') : null,
         pai && pai.tipoNo === 'norma' && n.rel === 'versão antiga' ? el('p', { class: 'conf' }, 'Versão antiga de: ', linkNorma(pai.id, `${nomeCurto(pai)} · ${pai.apelido}`)) : null,
         kidsAntigas.length ? [el('h4', {}, 'Versões antigas desta lei'), el('p', {}, kidsAntigas.flatMap((k, i) => [i ? ', ' : '', linkNorma(k.id, `${nomeCurto(k)} (${k.apelido})`)]))] : null,
-        (n.versoes || []).length ? [el('h4', {}, 'Como o texto mudou'), n.versoes.map((v) => el('div', { class: 'disp' }, el('b', {}, v.dispositivo), regua(v),
+        (n.versoes || []).length ? [el('h4', { id: 'f-versoes' }, 'Como o texto mudou'), n.versoes.map((v) => el('div', { class: 'disp' }, el('b', {}, v.dispositivo), regua(v),
           v.textos.map((t) => el('div', { class: 'vt' + (t.atual ? ' atual' : '') }, el('div', { class: 'per' }, `${t.de} → ${t.ate}`, t.atual ? ' · em vigor' : ' · não vale mais'),
             el('div', { class: 'tx' }, t.texto), el('div', { class: 'qual' }, t.link ? el('a', { href: t.link, target: '_blank', rel: 'noopener' }, t.norma) : t.norma)))))] : null,
-        (n.alteracoes || []).length ? [el('h4', {}, `Alterações (${n.alteracoes.length})`), el('ul', { class: 'alts' }, n.alteracoes.slice().sort((a, b) => String(a.data).localeCompare(String(b.data))).map((a) => el('li', { class: a.status === 'sem-efeito' ? 'sem' : '' },
+        (n.alteracoes || []).length ? [el('h4', { id: (n.versoes || []).length ? null : 'f-versoes' }, `Alterações (${n.alteracoes.length})`), el('ul', { class: 'alts' }, n.alteracoes.slice().sort((a, b) => String(a.data).localeCompare(String(b.data))).map((a) => el('li', { class: a.status === 'sem-efeito' ? 'sem' : '' },
           el('span', { class: 'd' }, dataBR(a.data)), a.link ? el('a', { href: a.link, target: '_blank', rel: 'noopener' }, a.norma) : a.norma, ' — ', a.o_que)))] : null,
         mesmoAssunto(n).length ? [el('h4', {}, 'Também tratam do mesmo assunto'), el('div', { class: 'mesmo' }, mesmoAssunto(n))] : null,
-        (n.assuntos || []).length ? [el('h4', {}, 'Ver tudo sobre'), el('div', { class: 'tags' }, n.assuntos.map((a) => el('button', { onclick: () => { marcarAssunto(a, true); if (CEL()) fecharFicha(); } }, ASS[a] ? ASS[a].nome : a)))] : null)
+        (n.assuntos || []).length ? [el('h4', {}, 'Ver tudo sobre'), el('div', { class: 'tags' }, n.assuntos.map((a) => el('button', { onclick: () => { marcarAssunto(a, true); if (CEL()) fecharFicha(); } }, ASS[a] ? ASS[a].nome : a)))] : null,
+        el('h4', { id: 'f-texto' }, 'Texto inteiro da norma'),
+        meta ? textoNaFicha : el('p', { class: 'conf' }, 'O texto completo desta norma ainda não foi copiado para o site. ', el('a', { href: n.link, target: '_blank', rel: 'noopener' }, 'Abrir no site oficial ↗')))
     ].flat(Infinity).filter(Boolean));
+    if (meta) carregarTexto(n.id).then((T) => {
+      if (st.sel !== id) return;
+      const chk = el('input', { type: 'checkbox' }); chk.checked = leigo;
+      const pinta = () => { const r = blocosTexto(n.id, T, { leigo, prefixo: 'f-', estreito: true, semGuia: true }); caixaTxt.replaceChildren(...r.frag); caixaTxt.classList.toggle('leigo', leigo); };
+      chk.addEventListener('change', () => { leigo = chk.checked; try { localStorage.setItem('geohorus-leis-leigo', leigo ? '1' : '0'); } catch (e) { } pinta(); });
+      const caixaTxt = el('div', { class: 'lt-corpo naficha' });
+      textoNaFicha.replaceChildren(el('div', { class: 'naficha-ctl' }, el('label', { class: 'tog' }, chk, ' Explicar para leigo'), el('span', { class: 'conf' }, 'Etiquetas coloridas e palavras sublinhadas explicam ao tocar. 🔗+ liga o trecho a outro artigo; 🗺 mostra no mapa.')), caixaTxt);
+      pinta();
+    }).catch(() => { textoNaFicha.replaceChildren(el('p', { class: 'conf' }, 'Não foi possível carregar o texto.')); });
     mostrarFicha();
     if (!op.semRender) render();
     if (st.vista === 'mapa') requestAnimationFrame(() => { if (op.centrar || op.enquadrar === true) enquadrarIds([id, ...rs.map((r) => outro(r, id))]); else if (op.enquadrar === 'se-precisar') enquadrarIds([id, ...rs.map((r) => outro(r, id))], true); });
@@ -547,10 +1017,18 @@
           return el('div', { class: 'prog' }, el('div', { class: 'pl' }, el('span', {}, t.nome), el('b', {}, `${k}/${ns.length}`)), el('div', { class: 'pb' }, el('i', { style: `width:${(100 * k) / ns.length}%;background:${t.cor}` }))); }),
         el('h4', {}, 'Acompanhando'),
         Object.keys(EST.seguindo).filter((i) => porId[i]).length ? el('ul', { class: 'lst' }, Object.keys(EST.seguindo).filter((i) => porId[i]).map((i) => linha(porId[i]))) : el('p', { class: 'conf' }, 'Nenhuma ainda. Abra uma lei e toque em “Avisar se mudar”.'),
+        el('h4', {}, `Minhas ligações entre artigos (${EST.ligArt.length})`),
+        EST.ligArt.length ? todasLigArt().filter((l) => l.minha).map((l) => linhaLig(l)) : el('p', { class: 'conf' }, 'Nenhuma ainda. Toque num artigo no mapa (ou no 🔗+ do texto) e escolha “Ligar a outro artigo”.'),
+        EST.ligArt.length ? el('button', { class: 'bt-est', onclick: baixarLigacoes }, '⬇ Baixar minhas ligações (.json)') : null,
         el('h4', {}, 'Falta ler'),
         el('ul', { class: 'lst' }, vig.filter((n) => !lida(n.id)).map(linha)),
         el('div', { class: 'aviso' }, 'Fica salvo só neste navegador. Aviso por e-mail ou WhatsApp ainda não está disponível.')));
     mostrarFicha();
+  }
+  function baixarLigacoes() {
+    const dados = { site: 'Leis ambientais em mapa mental · GEO HORUS', gerado_em: hojeISO(), ligacoes: EST.ligArt.map((l) => Object.assign({}, l, { de_texto: refPonta(l.de), para_texto: refPonta(l.para) })) };
+    const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify(dados, null, 1)], { type: 'application/json' })), download: 'minhas-ligacoes-leis.json' });
+    document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
   function mostrarFicha() { const f = $('#ficha'); f.hidden = false; f.scrollTop = 0; $('#veu').hidden = !CEL(); }
   function fecharFicha() { st.sel = null; st.painel = null; $('#ficha').hidden = true; $('#veu').hidden = true; render(); }
@@ -620,8 +1098,66 @@
     partes.push(...comBusca(txt.slice(pos)));
     return partes;
   }
-  const idArt = (r) => 'art-' + String(r).replace(/^Art\.\s?/i, '').replace(/[º°o\.]/g, '').replace(/\s/g, '').toUpperCase();
-  async function abrirLeitor(id, artigo) {
+  const idArt = (r) => 'art-' + String(r).replace(/^Art\.?\s?/i, '').replace(/[º°o\.]/g, '').replace(/\s/g, '').toUpperCase();
+  // o texto da lei em blocos (usado no leitor de tela cheia e dentro da ficha)
+  function blocosTexto(id, T, op) {
+    const n = porId[id], leigo = op.leigo, busca = op.busca || '', pf = op.prefixo || '';
+    const A = construirArvore(id, T);
+    (D.estrutura ? D.estrutura.itens : []).forEach((x) => { EXPL[x.id] = x; });
+    const defs = T.definicoes || [];
+    const frag = [];
+    if (leigo && !op.semGuia) {
+      const ch = ['art', 'par', 'inc', 'ali', 'ite', 'tit', 'nota'].filter((k) => EXPL[k]).map((k) => { const b = el('button', {}, EXPL[k].nome); ligarDica(b, (no) => explicar(no, k)); return b; });
+      frag.push(el('div', { class: 'guia' }, el('b', {}, 'Como ler esta lei. '), 'A regra está no ', el('b', {}, 'artigo'), '; os ', el('b', {}, 'parágrafos'), ' completam ou abrem exceção; ', el('b', {}, 'incisos'), ', ', el('b', {}, 'alíneas'), ' e ', el('b', {}, 'itens'), ' são listas dentro dele. Passe o mouse ou toque nas etiquetas coloridas e nas palavras sublinhadas. O botão 🔗 liga um trecho a outro artigo.',
+        revogada(n) ? el('p', { class: 'aviso' }, 'Esta norma foi revogada. O Planalto mostra o texto histórico, às vezes com a redação antiga e a nova em sequência.') : null,
+        el('div', { class: 'ch' }, ch)));
+    }
+    if (T.ementa) frag.push(el('p', { class: 'b' }, el('i', {}, T.ementa)));
+    let nivel = 0, nInc = 1, total = 0;
+    T.blocos.forEach((b, i) => {
+      if (b.k === 'art') { nivel = 0; nInc = 1; } else if (b.k === 'par') { nivel = 1; nInc = 2; } else if (b.k === 'inc') nivel = nInc; else if (b.k === 'ali') nivel = nInc + 1; else if (b.k === 'ite') nivel = nInc + 2; else if (b.k === 'pena') nivel = Math.max(nivel, 1);
+      if (b.k === 'tit' || b.k === 'sec') {
+        const tp = el('button', { class: 'tp tit' }, 'agrupamento'); ligarDica(tp, (no) => explicar(no, 'tit'));
+        frag.push(el('div', { class: 'b k-' + b.k, id: pf + 'b' + i, 'data-bi': i }, tp, b.r, b.x ? ' · ' + b.x : '')); return;
+      }
+      const kids = [];
+      const chave = A.chave[i];
+      if (b.k !== 'txt') {
+        const tp = el('button', { class: 'tp ' + b.k }, EXPL[b.k] ? EXPL[b.k].curto : nomeTipo[b.k]);
+        ligarDica(tp, (no) => explicar(no, b.k));
+        kids.push(tp, el('span', { class: 'rot' }, b.r), ' ');
+      }
+      const rico = textoRico(b.x, defs, busca);
+      if (busca) total += rico.filter((x) => x && x.tagName === 'MARK').length;
+      kids.push(...rico);
+      if (b.notas && b.notas.length) {
+        const nt = el('span', { class: 'nt' }, b.notas.join(' · '));
+        if (leigo) ligarDica(nt, (no) => explicar(no, 'nota'));
+        kids.push(nt);
+      }
+      if (b.k !== 'txt') {
+        const ls = todasLigArt().filter((l) => (l.de.n === id && l.de.c === chave) || (l.para.n === id && l.para.c === chave));
+        const ferr = el('span', { class: 'ferr' });
+        if (ls.length) {
+          const bl = el('button', { class: 'lk tem', title: 'Ver ligações deste trecho' }, '🔗 ' + ls.length);
+          bl.addEventListener('click', (ev) => { ev.stopPropagation(); abrirBalao([el('h4', {}, `${nomeCurto(n)}, ${refDe(A.nos[id + '::' + chave])}`), ls.map((l) => linhaLig(l, { n: id, c: chave })),
+            el('div', { class: 'bn-acoes' }, botao('🔗 Criar outra ligação', () => formLigacao({ n: id, c: chave }, null)), botao('Ver no mapa', () => { fecharBalao(); mostrarArtigo(id, chave, { fecharLeitor: true }); }))], null, 'form'); });
+          ferr.append(bl);
+        }
+        const bn = el('button', { class: 'lk', title: st.ligando ? 'Ligar a este trecho' : 'Ligar este trecho a outro artigo', 'aria-label': 'Ligar este trecho a outro artigo' }, '🔗+');
+        bn.addEventListener('click', (ev) => { ev.stopPropagation(); if (st.ligando) formLigacao(st.ligando, { n: id, c: chave }); else formLigacao({ n: id, c: chave }, null); });
+        const bm = el('button', { class: 'lk', title: 'Mostrar este trecho no mapa mental', 'aria-label': 'Mostrar no mapa' }, '🗺');
+        bm.addEventListener('click', (ev) => { ev.stopPropagation(); mostrarArtigo(id, chave, { fecharLeitor: true }); });
+        ferr.append(bn, bm);
+        kids.push(ferr);
+      }
+      frag.push(el('div', { class: 'b k-' + b.k, id: b.k === 'art' ? pf + idArt(b.r) : pf + 'b' + i, 'data-bi': i, style: `margin-left:${nivel * (op.estreito ? 14 : 22)}px` }, kids));
+    });
+    if (T.correlacoes) frag.splice(leigo && !op.semGuia ? 1 : 0, 0, el('p', { class: 'aviso' }, 'Correlações anotadas pelo CONAMA: ', T.correlacoes));
+    frag.push(el('div', { class: 'fimtx' }, `Texto copiado (${D.textos[id].fonte}) em ${dataBR(D.textos[id].baixado)}. ${/CONAMA/.test(D.textos[id].fonte) ? 'Pode trazer trechos já alterados: confira antes de citar. ' : ''}${T.fim || ''} `, el('a', { href: n.link, target: '_blank', rel: 'noopener' }, 'Ver no site oficial ↗')));
+    return { frag, total };
+  }
+  async function abrirLeitor(id, artigo, bi) {
     const n = porId[id]; if (!n) return;
     const L = $('#leitor');
     L.hidden = false; document.body.style.overflow = 'hidden';
@@ -645,52 +1181,19 @@
       el('div', { class: 'sub' }, T.cabecalho || ''),
       el('div', { class: 'lt-ctl' }, caixa, prox, cont, sumario, el('label', { class: 'tog' }, chk, ' Explicar para leigo')));
     function desenhar() {
-      const defs = T.definicoes || [];
-      const frag = [];
-      if (leigo) {
-        const ch = ['art', 'par', 'inc', 'ali', 'ite', 'tit', 'nota'].filter((k) => EXPL[k]).map((k) => { const b = el('button', {}, EXPL[k].nome); ligarDica(b, (no) => explicar(no, k)); return b; });
-        frag.push(el('div', { class: 'guia' }, el('b', {}, 'Como ler esta lei. '), 'A regra está no ', el('b', {}, 'artigo'), '; os ', el('b', {}, 'parágrafos'), ' completam ou abrem exceção; ', el('b', {}, 'incisos'), ', ', el('b', {}, 'alíneas'), ' e ', el('b', {}, 'itens'), ' são listas dentro dele. Passe o mouse ou toque nas etiquetas coloridas e nas palavras sublinhadas.',
-          revogada(n) ? el('p', { class: 'aviso' }, 'Esta norma foi revogada. O Planalto mostra o texto histórico, às vezes com a redação antiga e a nova em sequência.') : null,
-          el('div', { class: 'ch' }, ch)));
-      }
-      if (T.ementa) frag.push(el('p', { class: 'b' }, el('i', {}, T.ementa)));
-      let nivel = 0, nInc = 1, total = 0;
-      T.blocos.forEach((b, i) => {
-        if (b.k === 'art') { nivel = 0; nInc = 1; } else if (b.k === 'par') { nivel = 1; nInc = 2; } else if (b.k === 'inc') nivel = nInc; else if (b.k === 'ali') nivel = nInc + 1; else if (b.k === 'ite') nivel = nInc + 2; else if (b.k === 'pena') nivel = Math.max(nivel, 1);
-        if (b.k === 'tit' || b.k === 'sec') {
-          const tp = el('button', { class: 'tp tit' }, 'agrupamento'); ligarDica(tp, (no) => explicar(no, 'tit'));
-          frag.push(el('div', { class: 'b k-' + b.k, id: 'b' + i }, tp, b.r, b.x ? ' · ' + b.x : '')); return;
-        }
-        const kids = [];
-        if (b.k !== 'txt') {
-          const tp = el('button', { class: 'tp ' + b.k }, EXPL[b.k] ? EXPL[b.k].curto : nomeTipo[b.k]);
-          ligarDica(tp, (no) => explicar(no, b.k));
-          kids.push(tp, el('span', { class: 'rot' }, b.r), ' ');
-        }
-        const rico = textoRico(b.x, defs, busca);
-        if (busca && rico.some((x) => x && x.tagName === 'MARK')) total += rico.filter((x) => x && x.tagName === 'MARK').length;
-        kids.push(...rico);
-        if (b.notas && b.notas.length) {
-          const nt = el('span', { class: 'nt' }, b.notas.join(' · '));
-          if (leigo) ligarDica(nt, (no) => explicar(no, 'nota'));
-          kids.push(nt);
-        }
-        frag.push(el('div', { class: 'b k-' + b.k, id: b.k === 'art' ? idArt(b.r) : 'b' + i, style: `margin-left:${nivel * 22}px` }, kids));
-      });
-      if (T.correlacoes) frag.splice(leigo ? 1 : 0, 0, el('p', { class: 'aviso' }, 'Correlações anotadas pelo CONAMA: ', T.correlacoes));
-      frag.push(el('div', { class: 'fimtx' }, `Texto copiado (${D.textos[id].fonte}) em ${dataBR(D.textos[id].baixado)}. ${/CONAMA/.test(D.textos[id].fonte) ? 'Pode trazer trechos já alterados: confira antes de citar. ' : ''}${T.fim || ''} `, el('a', { href: n.link, target: '_blank', rel: 'noopener' }, 'Ver no site oficial ↗')));
-      corpo.replaceChildren(...frag);
-      cont.textContent = busca ? `${total} ${total === 1 ? 'resultado' : 'resultados'}` : '';
+      const r = blocosTexto(id, T, { leigo, busca });
+      corpo.replaceChildren(...r.frag);
+      cont.textContent = busca ? `${r.total} ${r.total === 1 ? 'resultado' : 'resultados'}` : '';
     }
     desenhar();
     L.replaceChildren(el('div', { class: 'lt', style: `--cor:${revogada(n) ? '#7A624B' : corTema(n)}` }, topo, corpo));
     L.onclick = (e) => { if (e.target === L) fecharLeitor(); };
     corpo.addEventListener('scroll', esconderPop);
-    if (artigo) {
-      const a = corpo.querySelector('#' + idArt(artigo));
-      if (a) { a.classList.add('alvo'); requestAnimationFrame(() => a.scrollIntoView({ block: 'start' })); }
+    if (artigo || bi != null) {
+      const a = bi != null ? corpo.querySelector(`[data-bi="${bi}"]`) : corpo.querySelector('#' + idArt(artigo));
+      if (a) { a.classList.add('alvo'); requestAnimationFrame(() => a.scrollIntoView({ block: 'center' })); }
     }
-    caixa.focus({ preventScroll: true });
+    if (!CEL()) caixa.focus({ preventScroll: true });
   }
   function fecharLeitor() { $('#leitor').hidden = true; esconderPop(); document.body.style.overflow = ''; }
 
@@ -792,8 +1295,8 @@
     $('#btnConama').addEventListener('click', abrirConama);
     atualizarContador();
     $('#veu').addEventListener('click', fecharFicha);
-    document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (!$('#pop').hidden) esconderPop(); else if (!$('#leitor').hidden) fecharLeitor(); else if (!$('#ficha').hidden) fecharFicha(); });
-    document.addEventListener('click', (e) => { if (!e.target.closest('#pop')) esconderPop(); });
+    document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (!$('#pop').hidden) esconderPop(); else if (!$('#balao').hidden) { fecharBalao(); if (st.ligando && $('#ligbar').hidden) st.ligando = null; } else if (st.ligando) cancelarLigacao(); else if (!$('#leitor').hidden) fecharLeitor(); else if (!$('#ficha').hidden) fecharFicha(); });
+    document.addEventListener('click', (e) => { if (!e.target.closest('#pop')) esconderPop(); if (!e.target.closest('#balao, #pop, .no, #ligbar')) { if (!$('#balao').hidden && $('#balao').classList.contains('form')) return; fecharBalao(); } });
   }
   function marcarChips() { document.querySelectorAll('#chips .chip').forEach((c) => c.setAttribute('aria-pressed', st.assuntos.has(c.dataset.a))); }
   function marcarAssunto(a, so) {
@@ -828,7 +1331,7 @@
 
   // ---------- zoom e arrasto ----------
   let arrastou = false;
-  function aplicarVista() { $('#cena').setAttribute('transform', `translate(${vista.x},${vista.y}) scale(${vista.k})`); }
+  function aplicarVista() { $('#cena').setAttribute('transform', `translate(${vista.x},${vista.y}) scale(${vista.k})`); if (ancora) posicionarBalao(); }
   function caixaDe(nos) {
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     nos.forEach((no) => { x0 = Math.min(x0, no.x); x1 = Math.max(x1, no.x + no.w + 16); y0 = Math.min(y0, no.y - no.h / 2); y1 = Math.max(y1, no.y + no.h / 2); });
@@ -857,7 +1360,17 @@
       const dentro = (x, y) => x >= 0 && y >= 0 && x <= box.width && y <= box.height;
       if (dentro(b.x0 * vista.k + vista.x, b.y0 * vista.k + vista.y) && dentro(b.x1 * vista.k + vista.x + 120 * vista.k, b.y1 * vista.k + vista.y)) return;
     }
+    const box = $('#mapa').getBoundingClientRect();
+    if ((b.y1 - b.y0) * (CEL() ? 0.5 : 0.62) > box.height - 40 || (b.x1 - b.x0) * (CEL() ? 0.5 : 0.62) > box.width * 1.6) { centrarNo(nos[0].n.id); return; }
     encaixar(b, nos.length > 1 ? 200 : 0);
+  }
+  // põe um nó à esquerda, um pouco acima do meio, sem mudar muito o zoom
+  function centrarNo(id) {
+    const no = noPor[id]; const box = $('#mapa').getBoundingClientRect(); if (!no || !box.width) return;
+    vista.k = Math.max(vista.k, CEL() ? 0.7 : 0.85);
+    vista.x = Math.min(box.width * 0.5, box.width * 0.08 + 0) - no.x * vista.k;
+    vista.y = box.height * 0.38 - no.y * vista.k;
+    aplicarVista();
   }
   function zoomEm(fator, cx, cy) {
     const k2 = Math.max(0.25, Math.min(2.5, vista.k * fator));
@@ -896,5 +1409,6 @@
     let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { medirBarra(); enquadrar(); }, 150); });
   }
 
+  window.__leis = { garantirArvore, ARV, todasLigArt };
   iniciar().catch((e) => { console.error(e); $('#mapa').append(el('div', { class: 'vazio' }, 'Não foi possível carregar as normas. Recarregue a página.')); });
 })();

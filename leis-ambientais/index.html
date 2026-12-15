@@ -183,7 +183,7 @@ abbr.def{text-decoration:underline dotted 2px;text-underline-offset:3px;text-dec
 .leitor mark{background:#FFE58A;border-radius:3px}
 .leitor mark.atual{background:#F0A623}
 .b.alvo{background:#FFF4DC;border-radius:8px;box-shadow:0 0 0 6px #FFF4DC}
-.pop{position:fixed;z-index:60;max-width:min(360px,calc(100vw - 24px));background:#10292C;color:#fff;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.pop{position:fixed;z-index:80;max-width:min(360px,calc(100vw - 24px));background:#10292C;color:#fff;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .pop b{display:block;font-family:var(--f-head);margin-bottom:2px}
 .pop .src{display:block;margin-top:6px;font-size:12px;opacity:.75}
 .fimtx{margin-top:24px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
@@ -227,6 +227,55 @@ abbr.def{text-decoration:underline dotted 2px;text-underline-offset:3px;text-dec
  .dica{font-size:12.5px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* balão do mapa (resumo da lei, artigo, formulário de ligação) */
+.balao{position:fixed;z-index:70;width:min(400px,calc(100vw - 20px));max-height:min(78vh,640px);overflow:auto;background:#fff;color:var(--ink);border-radius:16px;padding:16px 18px 14px;box-shadow:0 16px 44px rgba(16,41,44,.32);border:1px solid var(--line);font-size:15px;overscroll-behavior:contain}
+.balao.form{width:min(520px,calc(100vw - 20px))}
+.balao .bx{position:absolute;right:8px;top:8px;border:0;background:#F1F5F4;width:36px;height:36px;border-radius:10px;cursor:pointer;font-size:15px}
+.balao h4{font:800 19px/1.2 var(--f-head);margin:4px 40px 8px 0}
+.balao h5{font:700 12px var(--f-head);letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.bn-num{font:600 12.5px var(--f-mono);color:var(--cor,var(--accent));padding-right:40px}
+.bn-pills{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.resumo{background:#F2F8F6;border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:8px 10px;margin:8px 0}
+.bn-txt{font-size:15.5px;line-height:1.55;margin:6px 0}
+.bn-acoes{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.bb{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-weight:600;font-size:14px;cursor:pointer;min-height:40px;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
+.bb.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.nota-res{font-size:12px;color:var(--muted);margin:10px 0 0}
+.balao .fs{border:1px solid var(--line);border-radius:12px;padding:8px 10px 10px;margin:8px 0;display:grid;gap:6px}
+.balao .fs legend{font:700 13px var(--f-head);padding:0 4px}
+.balao select,.balao input[type=search],.balao textarea{width:100%;font:inherit;font-size:14.5px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:40px;box-sizing:border-box}
+.balao .lb{display:grid;gap:4px;font-weight:600;margin:6px 0}
+.relc.la .par-art{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin:2px 0}
+.relc.la .ref{border:0;background:none;padding:2px 0;font:700 14.5px var(--f-body);color:var(--ink);border-bottom:2px solid var(--rc);cursor:pointer;text-align:left}
+.relc.la.minha{background:#FFF7FB}
+.relc .apagar{border:0;background:none;color:#B91C1C;font-weight:700;cursor:pointer;text-decoration:underline;padding:2px 0;margin-left:6px}
+/* barra de "ligando" */
+.ligbar{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:12;background:#831843;color:#fff;border-radius:14px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:calc(100% - 24px);box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:14.5px}
+.ligbar button{border:0;border-radius:10px;padding:7px 12px;font-weight:700;cursor:pointer;background:#fff;color:#831843;min-height:36px}
+.ligbar button.cancel{background:rgba(255,255,255,.18);color:#fff}
+.no.alvo-lig{cursor:crosshair}
+.no.piscar rect.caixa{stroke:#F0A623;stroke-width:4}
+.cruz.art{fill:none;stroke-width:2.4}
+.cruz.art.minha{stroke-dasharray:7 4}
+.btart{cursor:pointer}
+/* ficha: índice, texto inteiro */
+.indice{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.indice button{border:1px solid var(--line);background:#F7F5F0;border-radius:999px;padding:6px 11px;font-size:13.5px;font-weight:600;cursor:pointer;min-height:36px;color:var(--ink)}
+.lt-corpo.naficha{overflow:visible;padding:4px 0 10px;font-size:15.5px;line-height:1.6}
+.naficha-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.naficha-ctl .tog{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;background:#fff}
+.ferr{display:inline-flex;gap:3px;margin-left:6px;vertical-align:1px;opacity:.35;transition:opacity .15s}
+.b:hover .ferr,.ferr:focus-within,.ferr .lk.tem{opacity:1}
+@media (hover:none){.ferr{opacity:.8}}
+.lk{border:1px solid #F3C6DE;background:#FFF7FB;color:#9D174D;border-radius:8px;font-size:11.5px;font-weight:700;padding:1px 6px;cursor:pointer;min-height:24px}
+.lk.tem{background:#FCE7F3}
+.item .dt{font:500 12px var(--f-mono);color:var(--muted)}
+.item .rs{display:block;font-size:13.5px;color:#37504D;margin-top:3px}
+@media (max-width:860px){
+ .balao,.balao.form{left:8px!important;right:8px;bottom:8px;top:auto!important;width:auto;max-height:72vh;border-radius:18px}
+ .ligbar{top:auto;bottom:70px;font-size:13.5px}
+}
 </style></head><body>
 <header class="capa"><div class="dentro">
  <div class="marca"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="19" r="2"/><path d="M6 6l4 4M18 6l-4 4M6 18l4-4M18 18l-4-4"/></svg>GEO HORUS · PROTÓTIPO</div>
@@ -258,7 +307,8 @@ abbr.def{text-decoration:underline dotted 2px;text-underline-offset:3px;text-dec
  <div id="mapa" aria-label="Mapa mental das normas">
   <svg id="svg"><defs id="defs"></defs><g id="cena"></g></svg>
   <div class="resultado" id="res" hidden></div>
-  <div class="dica" id="dica">Toque numa lei para ver as ligações · arraste e use + − para mover</div>
+  <div class="dica" id="dica">Toque numa lei para ver do que ela trata · § abre os artigos no mapa · arraste e use + − para mover</div>
+  <div class="ligbar" id="ligbar" hidden></div>
   <div class="zoom"><button id="zMais" aria-label="Aproximar">+</button><button id="zMenos" aria-label="Afastar">−</button><button id="zFit" aria-label="Ver tudo" title="Ver tudo">⤢</button></div>
  </div>
  <div class="lista" id="lista" hidden></div>
@@ -267,6 +317,7 @@ abbr.def{text-decoration:underline dotted 2px;text-underline-offset:3px;text-dec
 </main>
 <div class="leitor" id="leitor" hidden role="dialog" aria-modal="true" aria-label="Texto completo da lei"></div>
 <div class="pop" id="pop" hidden role="tooltip"></div>
+<div class="balao" id="balao" hidden role="dialog" aria-label="Resumo"></div>
 <footer class="rodape">Só fontes oficiais (Planalto, órgãos e diários oficiais). É um guia de consulta: leia sempre o texto oficial antes de citar ou aplicar. <span id="data"></span> · GEO HORUS · geohorus.com</footer>
-<script src="app-20261215b.js"></script>
+<script src="app-20261215c.js"></script>
 </body></html>

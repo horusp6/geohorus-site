@@ -1,7 +1,7 @@
 {
  "atualizado": "2026-12-15",
  "versao": "prototipo-1",
- "aviso": "Protótipo: Código Florestal, Mata Atlântica e algumas normas de fauna, fogo, água e crimes. Lista-mãe das normas em vigor: base de legislação da GEO HORUS (planilha 10 - BIBLIOGRAFIA DE REFERENCIA, IMHOTEP, 15/12/2026). Versões antigas e textos anteriores: conferidos no Planalto em 15/12/2026 (THOTH). Sempre leia o texto oficial antes de citar.",
+ "aviso": "Protótipo: Código Florestal, Mata Atlântica e algumas normas de fauna, fogo, água e crimes. Lista-mãe das normas em vigor: base de legislação da GEO HORUS (15/12/2026). Versões antigas e textos anteriores: conferidos no Planalto em 15/12/2026. Sempre leia o texto oficial antes de citar.",
  "temas": [
   {
    "id": "base",
@@ -506,7 +506,8 @@
       }
      ]
     }
-   ]
+   ],
+   "resumo": "É a lei principal sobre vegetação nativa. Define Área de Preservação Permanente (APP) e Reserva Legal, cria o CAR e os PRAs, trata da área rural consolidada até 22/07/2008, do uso do fogo e da Cota de Reserva Ambiental."
   },
   {
    "id": "F-055",
@@ -531,7 +532,8 @@
    "conferido": {
     "quando": "2026-12-15",
     "onde": "Planalto"
-   }
+   },
+   "resumo": "Regulamenta o Código Florestal na parte do cadastro: cria o SICAR, detalha o CAR e traz as regras gerais dos Programas de Regularização Ambiental (PRA)."
   },
   {
    "id": "F-056",
@@ -556,7 +558,8 @@
    "conferido": {
     "quando": "2026-12-15",
     "onde": "Planalto"
-   }
+   },
+   "resumo": "Completa as regras dos PRAs dos estados e do DF e cria o Programa Mais Ambiente Brasil."
   },
   {
    "id": "AL-093",
@@ -582,7 +585,8 @@
     "quando": "2026-12-15",
     "onde": "IMA/AL (base GEO HORUS)"
    },
-   "porque_ligacao": "O Código Florestal manda União, estados e DF implantarem os Programas de Regularização Ambiental (art. 59), e a Constituição dá aos estados competência para suplementar as normas gerais federais (art. 24, § 2º). Por isso o IMA/AL detalha o CAR e o PRA em Alagoas. O estado não reescreve a lei federal: completa a regra geral para o seu território."
+   "porque_ligacao": "O Código Florestal manda União, estados e DF implantarem os Programas de Regularização Ambiental (art. 59), e a Constituição dá aos estados competência para suplementar as normas gerais federais (art. 24, § 2º). Por isso o IMA/AL detalha o CAR e o PRA em Alagoas. O estado não reescreve a lei federal: completa a regra geral para o seu território.",
+   "resumo": "Regras do CAR em Alagoas e criação do PRA estadual, com os procedimentos gerais. O recurso em 2ª instância vai ao CEPRAM (art. 53)."
   },
   {
    "id": "PE-105",
@@ -608,7 +612,8 @@
     "quando": "2026-12-15",
     "onde": "Alepe (base GEO HORUS)"
    },
-   "porque_ligacao": "O Código Florestal manda os estados implantarem os PRAs (art. 59) e a Constituição dá aos estados competência suplementar (art. 24, § 2º). Por isso Pernambuco regulamenta o CAR e o PRA no estado, completando a regra geral federal."
+   "porque_ligacao": "O Código Florestal manda os estados implantarem os PRAs (art. 59) e a Constituição dá aos estados competência suplementar (art. 24, § 2º). Por isso Pernambuco regulamenta o CAR e o PRA no estado, completando a regra geral federal.",
+   "resumo": "Regras do CAR e do PRA em Pernambuco."
   },
   {
    "id": "H-002",
@@ -691,7 +696,8 @@
      "o_que": "Lei dos campos elétricos e magnéticos; muda um dispositivo da Lei 4.771.",
      "link": "https://www.planalto.gov.br/ccivil_03/_Ato2007-2010/2009/Lei/L11934.htm"
     }
-   ]
+   ],
+   "resumo": "Segundo Código Florestal do país. Nele nasceu a APP (art. 2º) e as regras de exploração florestal; a reserva legal (art. 16) ganhou a forma mais conhecida com a MP 2.166-67/2001."
   },
   {
    "id": "H-001",
@@ -720,7 +726,8 @@
    "conferido": {
     "quando": "2026-12-15",
     "onde": "Planalto"
-   }
+   },
+   "resumo": "Primeiro Código Florestal do Brasil, aprovado em 1934."
   },
   {
    "id": "H-005",
@@ -750,7 +757,8 @@
    "conferido": {
     "quando": "2026-12-15",
     "onde": "Planalto"
-   }
+   },
+   "resumo": "Mudou a largura da APP de rio no Código Florestal de 1965 (alínea a do art. 2º)."
   },
   {
    "id": "H-007",
@@ -781,7 +789,8 @@
    "conferido": {
     "quando": "2026-12-15",
     "onde": "Planalto"
-   }
+   },
+   "resumo": "Reforma de 1989 nas APPs do Código de 1965: APP de rio medida desde o nível mais alto, nascente com raio de 50 m, bordas de tabuleiro e altitude acima de 1.800 m."
   },
   {
    "id": "H-006",
@@ -811,7 +820,8 @@
    "conferido": {
     "quando": "2026-12-15",
     "onde": "Planalto"
-   }
+   },
+   "resumo": "Incluiu no art. 2º do Código de 1965 as áreas metropolitanas definidas em lei."
   },
   {
    "id": "H-003",
@@ -842,7 +852,8 @@
    "conferido": {
     "quando": "2026-12-15",
     "onde": "Planalto"
-   }
+   },
+   "resumo": "Medida provisória de 2001 que reescreveu a reserva legal e a supressão em APP no Código de 1965 e mexeu no ITR (art. 10 da Lei 9.393/1996)."
   },
   {
    "id": "H-004",
@@ -873,7 +884,8 @@
    "conferido": {
     "quando": "2026-12-15",
     "onde": "Planalto"
-   }
+   },
+   "resumo": "Lei de 1989 com medidas para proteger as florestas nas nascentes dos rios."
   },
   {
    "id": "F-066",
@@ -914,7 +926,8 @@
      "o_que": "Revoga o § 1º do art. 14 (autorização do órgão estadual com anuência prévia para supressão).",
      "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15190.htm"
     }
-   ]
+   ],
+   "resumo": "Lei própria da Mata Atlântica. O que pode ou não ser cortado depende do estágio da vegetação (primária ou secundária em estágio inicial, médio ou avançado). Vale junto com o Código Florestal."
   },
   {
    "id": "F-067",
@@ -939,7 +952,8 @@
    "conferido": {
     "quando": "2026-12-15",
     "onde": "Planalto"
-   }
+   },
+   "resumo": "Regulamenta a Lei da Mata Atlântica: adota o mapa do IBGE do bioma, lista as formações florestais e ecossistemas associados e trata das autorizações de corte e supressão."
   },
   {
    "id": "H-008",
@@ -969,7 +983,8 @@
    "conferido": {
     "quando": "2026-12-15",
     "onde": "Planalto"
-   }
+   },
+   "resumo": "Decreto de 1993 que proibia cortar, explorar ou suprimir Mata Atlântica primária ou em estágio médio e avançado de regeneração, com exceções."
   },
   {
    "id": "H-009",
@@ -999,7 +1014,8 @@
    "conferido": {
     "quando": "2026-12-15",
     "onde": "Planalto"
-   }
+   },
+   "resumo": "Decreto de 1990 que proibia, por prazo indeterminado, cortar e explorar a vegetação nativa da Mata Atlântica."
   },
   {
    "id": "F-068",
@@ -1025,7 +1041,8 @@
     "quando": "2026-12-15",
     "onde": "SNIF/SFB (base GEO HORUS)"
    },
-   "porque_ligacao": "A própria Lei 11.428 (art. 4º) entregou ao CONAMA a tarefa de definir vegetação primária e os estágios de regeneração. Por isso a resolução funciona como régua técnica da lei."
+   "porque_ligacao": "A própria Lei 11.428 (art. 4º) entregou ao CONAMA a tarefa de definir vegetação primária e os estágios de regeneração. Por isso a resolução funciona como régua técnica da lei.",
+   "resumo": "Resolução do CONAMA com os parâmetros básicos para dizer em que estágio de sucessão está uma área de Mata Atlântica."
   },
   {
    "id": "F-069",
@@ -1049,7 +1066,8 @@
    "conferido": {
     "quando": "2026-12-15",
     "onde": "SNIF/SFB (base GEO HORUS)"
-   }
+   },
+   "resumo": "Confirma (convalida) as resoluções que definem os estágios de regeneração da Mata Atlântica em cada estado, para aplicar a Lei 11.428."
   },
   {
    "id": "AL-100",
@@ -1075,7 +1093,8 @@
     "quando": "2026-12-15",
     "onde": "SNIF/SFB (base GEO HORUS)"
    },
-   "porque_ligacao": "A Lei 11.428 (art. 4º) entregou ao CONAMA a definição dos estágios de regeneração. Esta resolução faz isso para Alagoas."
+   "porque_ligacao": "A Lei 11.428 (art. 4º) entregou ao CONAMA a definição dos estágios de regeneração. Esta resolução faz isso para Alagoas.",
+   "resumo": "Define, para Alagoas, o que é vegetação primária e secundária nos estágios inicial, médio e avançado de regeneração da Mata Atlântica."
   },
   {
    "id": "PE-110",
@@ -1101,7 +1120,8 @@
     "quando": "2026-12-15",
     "onde": "SNIF/SFB (base GEO HORUS)"
    },
-   "porque_ligacao": "A Lei 11.428 (art. 4º) entregou ao CONAMA a definição dos estágios de regeneração. Esta resolução faz isso para Pernambuco."
+   "porque_ligacao": "A Lei 11.428 (art. 4º) entregou ao CONAMA a definição dos estágios de regeneração. Esta resolução faz isso para Pernambuco.",
+   "resumo": "Define, para Pernambuco, o que é vegetação primária e secundária nos estágios de regeneração da Mata Atlântica."
   },
   {
    "id": "T-001",
@@ -1126,7 +1146,8 @@
     "quando": "2026-12-15",
     "onde": "Planalto"
    },
-   "pendente": "Alterações ainda não listadas aqui; o Planalto tem o texto compilado."
+   "pendente": "Alterações ainda não listadas aqui; o Planalto tem o texto compilado.",
+   "resumo": "Protege a fauna silvestre: os animais que vivem naturalmente fora do cativeiro, seus ninhos, abrigos e criadouros naturais."
   },
   {
    "id": "T-002",
@@ -1151,7 +1172,8 @@
    "conferido": {
     "quando": "2026-12-15",
     "onde": "Planalto"
-   }
+   },
+   "resumo": "Cria a Política Nacional de Manejo Integrado do Fogo e muda leis ligadas ao fogo, como o art. 39 do Código Florestal e o crime de incêndio do art. 41 da Lei 9.605."
   },
   {
    "id": "F-080",
@@ -1176,7 +1198,8 @@
    "conferido": {
     "quando": "2026-12-15",
     "onde": "Planalto"
-   }
+   },
+   "resumo": "Lei das Águas: cria a Política Nacional de Recursos Hídricos e o sistema que gerencia a água no país, incluindo a outorga de direito de uso da água."
   },
   {
    "id": "F-075",
@@ -1239,7 +1262,8 @@
       }
      ]
     }
-   ]
+   ],
+   "resumo": "Lei dos crimes ambientais: diz quais condutas contra o meio ambiente são crime ou infração e quais as penas, como os crimes contra a fauna e contra a flora."
   },
   {
    "id": "F-043",
@@ -1264,7 +1288,8 @@
     "quando": "2026-12-15",
     "onde": "Planalto"
    },
-   "pendente": "Alterações ainda não listadas aqui; ver o texto compilado no Planalto."
+   "pendente": "Alterações ainda não listadas aqui; ver o texto compilado no Planalto.",
+   "resumo": "Lei-mãe da política ambiental do país. Cria o SISNAMA, do qual o CONAMA é o conselho que delibera sobre normas e padrões, e traz instrumentos como o licenciamento (art. 10)."
   },
   {
    "id": "F-044",
@@ -1288,7 +1313,8 @@
    "conferido": {
     "quando": "2026-12-15",
     "onde": "Planalto"
-   }
+   },
+   "resumo": "Diz quem faz o quê entre União, estados, DF e municípios no licenciamento, na fiscalização e na proteção ambiental, conforme o art. 23 da Constituição."
   },
   {
    "id": "AL-091",
@@ -1310,9 +1336,10 @@
    "link": "https://www2.ima.al.gov.br/wp-content/uploads/2015/03/Lei-nb0-4.090_79.pdf",
    "conferido": {
     "quando": "2026-12-15",
-    "onde": "base GEO HORUS (Imhotep)"
+    "onde": "base de legislação da GEO HORUS"
    },
-   "pendente": "Conferir alterações (base do Imhotep)."
+   "pendente": "Conferir alterações (base de legislação da GEO HORUS).",
+   "resumo": "Lei-base de proteção do meio ambiente em Alagoas, citada pelo IMA."
   },
   {
    "id": "PE-104",
@@ -1335,8 +1362,9 @@
    "link": "https://legis.alepe.pe.gov.br/",
    "conferido": {
     "quando": "2026-12-15",
-    "onde": "base GEO HORUS (Imhotep)"
-   }
+    "onde": "base de legislação da GEO HORUS"
+   },
+   "resumo": "Regras de licenciamento ambiental e de infrações administrativas ambientais em Pernambuco (CPRH)."
   },
   {
    "id": "F-045",
@@ -1360,7 +1388,8 @@
     "quando": "2026-12-15",
     "onde": "Planalto"
    },
-   "pendente": "Há ADIs no STF (7913, 7916, 7919) segundo a base do Imhotep; conferir antes de aplicar. Estados ainda ajustando normas."
+   "pendente": "Há ADIs no STF (7913, 7916, 7919) segundo a base de legislação da GEO HORUS; conferir antes de aplicar. Estados ainda ajustando normas.",
+   "resumo": "Lei Geral do Licenciamento Ambiental: regras nacionais para licenciar atividades e empreendimentos. Também mudou a Lei 9.605, a Lei 9.985 e a Lei 6.938."
   },
   {
    "id": "F-046",
@@ -1383,7 +1412,8 @@
    "conferido": {
     "quando": "2026-12-15",
     "onde": "Planalto"
-   }
+   },
+   "resumo": "Cria a Licença Ambiental Especial (LAE) para atividades e empreendimentos considerados estratégicos. Veio da MP 1.308/2025 e mudou a Lei 15.190."
   },
   {
    "id": "F-047",
@@ -1405,9 +1435,10 @@
    "link": "https://conama.mma.gov.br/atos-normativos-sistema",
    "conferido": {
     "quando": "2026-12-15",
-    "onde": "base GEO HORUS (Imhotep)"
+    "onde": "base de legislação da GEO HORUS"
    },
-   "pendente": "Número e data seguros (base do Imhotep); texto e alterações ainda a reler antes de citar. Conferir convivência com a Lei 15.190."
+   "pendente": "Número e data seguros (base de legislação da GEO HORUS); texto e alterações ainda a reler antes de citar. Conferir convivência com a Lei 15.190.",
+   "resumo": "Diz quando e como fazer o Estudo de Impacto Ambiental (EIA) e o relatório dele para o público (RIMA)."
   },
   {
    "id": "F-048",
@@ -1429,9 +1460,10 @@
    "link": "https://conama.mma.gov.br/atos-normativos-sistema",
    "conferido": {
     "quando": "2026-12-15",
-    "onde": "base GEO HORUS (Imhotep)"
+    "onde": "base de legislação da GEO HORUS"
    },
-   "pendente": "Vale no que não conflitar com a LC 140 e a Lei 15.190 (nota da base do Imhotep)."
+   "pendente": "Vale no que não conflitar com a LC 140 e a Lei 15.190 (nota da base de legislação da GEO HORUS).",
+   "resumo": "Detalha o licenciamento: as licenças prévia, de instalação e de operação (LP, LI e LO), quem licencia e a lista de atividades do Anexo I."
   },
   {
    "id": "F-049",
@@ -1454,8 +1486,9 @@
    "link": "https://conama.mma.gov.br/atos-normativos-sistema",
    "conferido": {
     "quando": "2026-12-15",
-    "onde": "base GEO HORUS (Imhotep)"
-   }
+    "onde": "base de legislação da GEO HORUS"
+   },
+   "resumo": "Quando um empreendimento licenciado afeta uma unidade de conservação ou a zona de amortecimento dela, o órgão gestor da UC precisa autorizar ou ser avisado."
   },
   {
    "id": "F-050",
@@ -1478,9 +1511,10 @@
    "link": "https://www.lex.com.br/resolucao-conama-no-508-de-29-de-julho-de-2025/",
    "conferido": {
     "quando": "2026-12-15",
-    "onde": "base GEO HORUS (Imhotep)"
+    "onde": "base de legislação da GEO HORUS"
    },
-   "pendente": "Link da base é de site privado (Lex); trocar pelo DOU ou CONAMA."
+   "pendente": "Link da base é de site privado (Lex); trocar pelo DOU ou CONAMA.",
+   "resumo": "Atualiza as regras da Resolução 428/2010 sobre a autorização ou a ciência do órgão gestor da UC."
   },
   {
    "id": "F-051",
@@ -1502,8 +1536,9 @@
    "link": "https://conama.mma.gov.br/atos-normativos-sistema",
    "conferido": {
     "quando": "2026-12-15",
-    "onde": "base GEO HORUS (Imhotep)"
-   }
+    "onde": "base de legislação da GEO HORUS"
+   },
+   "resumo": "Regras de licenciamento ambiental em assentamentos de reforma agrária."
   },
   {
    "id": "AL-094",
@@ -1525,9 +1560,10 @@
    "link": "https://www2.ima.al.gov.br/",
    "conferido": {
     "quando": "2026-12-15",
-    "onde": "base GEO HORUS (Imhotep)"
+    "onde": "base de legislação da GEO HORUS"
    },
-   "pendente": "Data exata do dia e mês a conferir; adequação à Lei 15.190 a conferir (base do Imhotep)."
+   "pendente": "Data exata do dia e mês a conferir; adequação à Lei 15.190 a conferir (base de legislação da GEO HORUS).",
+   "resumo": "Enquadra as atividades no licenciamento de Alagoas por porte e potencial poluidor. É a base da LAC no IMA+."
   },
   {
    "id": "PB-122",
@@ -1549,9 +1585,10 @@
    "link": "https://www.normasbrasil.com.br/norma/decreto-41560-2021-pb_420581.html",
    "conferido": {
     "quando": "2026-12-15",
-    "onde": "base GEO HORUS (Imhotep)"
+    "onde": "base de legislação da GEO HORUS"
    },
-   "pendente": "Link da base é de site privado; trocar pelo DOE-PB."
+   "pendente": "Link da base é de site privado; trocar pelo DOE-PB.",
+   "resumo": "Licenciamento ambiental feito pelo governo da Paraíba (Lei 4.335/1981)."
   },
   {
    "id": "RN-113",
@@ -1574,9 +1611,10 @@
    "link": "https://www.normasbrasil.com.br/norma/lei-complementar-272-2004-rn_152206.html",
    "conferido": {
     "quando": "2026-12-15",
-    "onde": "base GEO HORUS (Imhotep)"
+    "onde": "base de legislação da GEO HORUS"
    },
-   "pendente": "Link da base é de site privado; trocar pelo DOE-RN."
+   "pendente": "Link da base é de site privado; trocar pelo DOE-RN.",
+   "resumo": "Política e Sistema Estadual do Meio Ambiente do Rio Grande do Norte; o licenciamento é feito pelo IDEMA."
   },
   {
    "id": "F-070",
@@ -1600,9 +1638,10 @@
    "link": "https://conama.mma.gov.br/atos-normativos-sistema",
    "conferido": {
     "quando": "2026-12-15",
-    "onde": "base GEO HORUS (Imhotep)"
+    "onde": "base de legislação da GEO HORUS"
    },
-   "pendente": "Segundo a base do Imhotep, a revogação pela CONAMA 500/2020 foi anulada pelo STF (ADPFs 747, 748, 749) e só se aplicam no que não contrariam a Lei 12.651. ⚠️ Não conferido por mim no STF."
+   "pendente": "Segundo a base de legislação da GEO HORUS, a revogação pela CONAMA 500/2020 foi anulada pelo STF (ADPFs 747, 748, 749) e só se aplicam no que não contrariam a Lei 12.651. ⚠️ Não conferido por mim no STF.",
+   "resumo": "Duas resoluções juntas: a 302 trata da APP em volta de reservatório artificial e a 303 de APPs como nascente, topo de morro, restinga e manguezal."
   },
   {
    "id": "F-071",
@@ -1624,9 +1663,10 @@
    "link": "https://conama.mma.gov.br/atos-normativos-sistema",
    "conferido": {
     "quando": "2026-12-15",
-    "onde": "base GEO HORUS (Imhotep)"
+    "onde": "base de legislação da GEO HORUS"
    },
-   "pendente": "Número e data seguros (base do Imhotep); texto e alterações ainda a reler antes de citar. Vale no que não contraria a Lei 12.651."
+   "pendente": "Número e data seguros (base de legislação da GEO HORUS); texto e alterações ainda a reler antes de citar. Vale no que não contraria a Lei 12.651.",
+   "resumo": "Diz em que casos de utilidade pública, interesse social ou baixo impacto se pode intervir ou suprimir vegetação em APP."
   },
   {
    "id": "F-072",
@@ -1649,9 +1689,10 @@
    "link": "https://conama.mma.gov.br/atos-normativos-sistema",
    "conferido": {
     "quando": "2026-12-15",
-    "onde": "base GEO HORUS (Imhotep)"
+    "onde": "base de legislação da GEO HORUS"
    },
-   "pendente": "Número e data seguros (base do Imhotep); texto e alterações ainda a reler antes de citar."
+   "pendente": "Número e data seguros (base de legislação da GEO HORUS); texto e alterações ainda a reler antes de citar.",
+   "resumo": "Metodologia para recuperar APPs."
   },
   {
    "id": "F-073",
@@ -1673,8 +1714,9 @@
    "link": "https://www.gov.br/ibama/pt-br/acesso-a-informacao/legislacao",
    "conferido": {
     "quando": "2026-12-15",
-    "onde": "base GEO HORUS (Imhotep)"
-   }
+    "onde": "base de legislação da GEO HORUS"
+   },
+   "resumo": "Como fazer, analisar e acompanhar o PRAD (Projeto de Recuperação de Área Degradada ou Alterada)."
   },
   {
    "id": "F-064",
@@ -1696,8 +1738,9 @@
    "link": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/decreto/d9640.htm",
    "conferido": {
     "quando": "2026-12-15",
-    "onde": "base GEO HORUS (Imhotep)"
-   }
+    "onde": "base de legislação da GEO HORUS"
+   },
+   "resumo": "Regulamenta a Cota de Reserva Ambiental (CRA), criada pelo Código Florestal."
   },
   {
    "id": "F-057",
@@ -1719,8 +1762,9 @@
    "link": "https://www.gov.br/car/pt-br/central-de-conteudo",
    "conferido": {
     "quando": "2026-12-15",
-    "onde": "base GEO HORUS (Imhotep)"
-   }
+    "onde": "base de legislação da GEO HORUS"
+   },
+   "resumo": "Procedimentos para operar o SICAR e o CAR: definições, inscrição e retificação."
   },
   {
    "id": "PE-106",
@@ -1742,8 +1786,9 @@
    "link": "https://www2.cprh.pe.gov.br/",
    "conferido": {
     "quando": "2026-12-15",
-    "onde": "base GEO HORUS (Imhotep)"
-   }
+    "onde": "base de legislação da GEO HORUS"
+   },
+   "resumo": "Definições usadas pela CPRH no PRA de Pernambuco."
   },
   {
    "id": "RN-118",
@@ -1766,8 +1811,9 @@
    "link": "https://snif.florestal.gov.br/pt-br/legislacao-florestal/461-resolucoes-do-conselho-nacional-do-meio-ambiente",
    "conferido": {
     "quando": "2026-12-15",
-    "onde": "base GEO HORUS (Imhotep)"
-   }
+    "onde": "base de legislação da GEO HORUS"
+   },
+   "resumo": "Estágios de sucessão da Mata Atlântica no Rio Grande do Norte."
   },
   {
    "id": "PB-133",
@@ -1790,9 +1836,10 @@
    "link": "https://www.normasbrasil.com.br/norma/resolucao-391-2007_105852.html",
    "conferido": {
     "quando": "2026-12-15",
-    "onde": "base GEO HORUS (Imhotep)"
+    "onde": "base de legislação da GEO HORUS"
    },
-   "pendente": "Link da base é de site privado; trocar pelo CONAMA."
+   "pendente": "Link da base é de site privado; trocar pelo CONAMA.",
+   "resumo": "Estágios de sucessão da Mata Atlântica na Paraíba."
   },
   {
    "id": "SE-139",
@@ -1815,8 +1862,9 @@
    "link": "https://snif.florestal.gov.br/pt-br/legislacao-florestal/461-resolucoes-do-conselho-nacional-do-meio-ambiente",
    "conferido": {
     "quando": "2026-12-15",
-    "onde": "base GEO HORUS (Imhotep)"
-   }
+    "onde": "base de legislação da GEO HORUS"
+   },
+   "resumo": "Estágios de sucessão da Mata Atlântica em Sergipe."
   },
   {
    "id": "F-078",
@@ -1840,7 +1888,8 @@
     "quando": "2026-12-15",
     "onde": "Planalto"
    },
-   "pendente": "Alterações ainda não listadas aqui."
+   "pendente": "Alterações ainda não listadas aqui.",
+   "resumo": "Cria o SNUC, o sistema das unidades de conservação: categorias de UC, zona de amortecimento e compensação ambiental (art. 36)."
   },
   {
    "id": "F-079",
@@ -1863,7 +1912,8 @@
    "conferido": {
     "quando": "2026-12-15",
     "onde": "Planalto"
-   }
+   },
+   "resumo": "Regulamenta artigos da Lei do SNUC (9.985/2000)."
   },
   {
    "id": "AL-101",
@@ -1885,9 +1935,10 @@
    "link": "https://www2.ima.al.gov.br/legislacao/leis-estaduais",
    "conferido": {
     "quando": "2026-12-15",
-    "onde": "base GEO HORUS (Imhotep)"
+    "onde": "base de legislação da GEO HORUS"
    },
-   "pendente": "Dia e mês a conferir (base do Imhotep traz só o ano)."
+   "pendente": "Dia e mês a conferir (a base de legislação da GEO HORUS traz só o ano).",
+   "resumo": "Cria a Área de Proteção Ambiental (APA) de Murici."
   },
   {
    "id": "F-081",
@@ -1909,9 +1960,10 @@
    "link": "https://cnrh.mdr.gov.br/",
    "conferido": {
     "quando": "2026-12-15",
-    "onde": "base GEO HORUS (Imhotep)"
+    "onde": "base de legislação da GEO HORUS"
    },
-   "pendente": "Número e data seguros (base do Imhotep); texto e alterações ainda a reler antes de citar."
+   "pendente": "Número e data seguros (base de legislação da GEO HORUS); texto e alterações ainda a reler antes de citar.",
+   "resumo": "Critérios gerais para conceder outorga de direito de uso da água."
   },
   {
    "id": "AL-097",
@@ -1933,9 +1985,10 @@
    "link": "https://progestao.ana.gov.br/panorama-dos-estados/al/lei-no5-965-97_al.pdf",
    "conferido": {
     "quando": "2026-12-15",
-    "onde": "base GEO HORUS (Imhotep)"
+    "onde": "base de legislação da GEO HORUS"
    },
-   "pendente": "Conferir alterações (base do Imhotep)."
+   "pendente": "Conferir alterações (base de legislação da GEO HORUS).",
+   "resumo": "Política de Recursos Hídricos de Alagoas; a outorga é feita pela SEMARH."
   },
   {
    "id": "PB-127",
@@ -1957,9 +2010,10 @@
    "link": "https://transparencia.pb.gov.br/conselhos-estaduais/conselho-estadual-de-recursos-hidricos/legislacao/lei-no-6-308-96-politica-estadual-atualizada.pdf",
    "conferido": {
     "quando": "2026-12-15",
-    "onde": "base GEO HORUS (Imhotep)"
+    "onde": "base de legislação da GEO HORUS"
    },
-   "pendente": "Dia e mês a conferir (a base traz só o ano)."
+   "pendente": "Dia e mês a conferir (a base traz só o ano).",
+   "resumo": "Política de Recursos Hídricos da Paraíba; a outorga é feita pela AESA."
   },
   {
    "id": "F-076",
@@ -1983,7 +2037,8 @@
     "quando": "2026-12-15",
     "onde": "Planalto"
    },
-   "pendente": "Alterações ainda não listadas aqui."
+   "pendente": "Alterações ainda não listadas aqui.",
+   "resumo": "Lista as infrações administrativas ambientais, as sanções (multa, embargo e outras) e o processo federal para apurá-las."
   },
   {
    "id": "F-077",
@@ -2006,9 +2061,10 @@
    "link": "https://www.gov.br/ibama/pt-br/acesso-a-informacao/legislacao",
    "conferido": {
     "quando": "2026-12-15",
-    "onde": "base GEO HORUS (Imhotep)"
+    "onde": "base de legislação da GEO HORUS"
    },
-   "pendente": "Vigência a conferir (base do Imhotep)."
+   "pendente": "Vigência a conferir (base de legislação da GEO HORUS).",
+   "resumo": "Suspende sanções por supressão de vegetação feita antes de 22/07/2008 quando o dono adere ao PRA."
   },
   {
    "id": "T-003",
@@ -2033,7 +2089,8 @@
     "quando": "2026-12-15",
     "onde": "Planalto"
    },
-   "pendente": "Alterações ainda não listadas aqui."
+   "pendente": "Alterações ainda não listadas aqui.",
+   "resumo": "Regulamenta a Lei 6.938 (Política Nacional do Meio Ambiente) e a Lei 6.902 (Estações Ecológicas e Áreas de Proteção Ambiental)."
   }
  ],
  "relacoes": [
@@ -2521,7 +2578,7 @@
    "texto": "Atualiza as regras de ciência e autorização do órgão gestor de UC.",
    "conferido": {
     "quando": "2026-12-15",
-    "onde": "base GEO HORUS (Imhotep)"
+    "onde": "base de legislação da GEO HORUS"
    }
   },
   {
@@ -2543,10 +2600,10 @@
    "texto": "As resoluções são anteriores ao Código Florestal de 2012 e tratam também de APP. Valem só no que não contrariam a lei.",
    "conferido": {
     "quando": "2026-12-15",
-    "onde": "base GEO HORUS (Imhotep)"
+    "onde": "base de legislação da GEO HORUS"
    },
    "porque": "Resolução fica abaixo da lei: se a lei de 2012 regulou o mesmo ponto de outro jeito, vale a lei.",
-   "aviso": "⚠️ Situação no STF (ADPFs 747, 748, 749) segundo a base do Imhotep; não conferida por mim."
+   "aviso": "⚠️ Situação no STF (ADPFs 747, 748, 749) segundo a base de legislação da GEO HORUS; ainda não conferida no STF."
   },
   {
    "de": "F-071",
@@ -2556,7 +2613,7 @@
    "texto": "Trata de intervenção em APP, tema que o Código Florestal de 2012 também regula (utilidade pública, interesse social, baixo impacto). Vale no que não contraria a lei.",
    "conferido": {
     "quando": "2026-12-15",
-    "onde": "base GEO HORUS (Imhotep)"
+    "onde": "base de legislação da GEO HORUS"
    },
    "porque": "Resolução fica abaixo da lei: onde a lei de 2012 diz diferente, vale a lei."
   },
@@ -2805,176 +2862,417 @@
  "textos": {
   "AL-100": {
    "baixado": "2026-12-15",
-   "fonte": "PDF oficial do CONAMA"
+   "fonte": "PDF oficial do CONAMA",
+   "artigos": 6,
+   "blocos": 43
   },
   "F-043": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto"
+   "fonte": "Planalto",
+   "artigos": 37,
+   "blocos": 194
   },
   "F-044": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto"
+   "fonte": "Planalto",
+   "artigos": 22,
+   "blocos": 147
   },
   "F-045": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto"
+   "fonte": "Planalto",
+   "artigos": 67,
+   "blocos": 437
   },
   "F-046": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto"
+   "fonte": "Planalto",
+   "artigos": 10,
+   "blocos": 51
   },
   "F-047": {
    "baixado": "2026-12-15",
-   "fonte": "PDF oficial do CONAMA"
+   "fonte": "PDF oficial do CONAMA",
+   "artigos": 12,
+   "blocos": 64
   },
   "F-048": {
    "baixado": "2026-12-15",
-   "fonte": "PDF oficial do CONAMA"
+   "fonte": "PDF oficial do CONAMA",
+   "artigos": 21,
+   "blocos": 98
   },
   "F-049": {
    "baixado": "2026-12-15",
-   "fonte": "PDF oficial do CONAMA"
+   "fonte": "PDF oficial do CONAMA",
+   "artigos": 10,
+   "blocos": 53
   },
   "F-050": {
    "baixado": "2026-12-15",
-   "fonte": "PDF oficial do CONAMA"
+   "fonte": "PDF oficial do CONAMA",
+   "artigos": 2,
+   "blocos": 25
   },
   "F-051": {
    "baixado": "2026-12-15",
-   "fonte": "PDF oficial do CONAMA"
+   "fonte": "PDF oficial do CONAMA",
+   "artigos": 8,
+   "blocos": 46
   },
   "F-052": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto"
+   "fonte": "Planalto",
+   "artigos": 91,
+   "blocos": 628
   },
   "F-055": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto"
+   "fonte": "Planalto",
+   "artigos": 23,
+   "blocos": 98
   },
   "F-056": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto"
+   "fonte": "Planalto",
+   "artigos": 23,
+   "blocos": 70
   },
   "F-064": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto"
+   "fonte": "Planalto",
+   "artigos": 31,
+   "blocos": 160
   },
   "F-066": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto"
+   "fonte": "Planalto",
+   "artigos": 51,
+   "blocos": 169
   },
   "F-067": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto"
+   "fonte": "Planalto",
+   "artigos": 51,
+   "blocos": 274
   },
   "F-068": {
    "baixado": "2026-12-15",
-   "fonte": "PDF oficial do CONAMA"
+   "fonte": "PDF oficial do CONAMA",
+   "artigos": 10,
+   "blocos": 67
   },
   "F-069": {
    "baixado": "2026-12-15",
-   "fonte": "PDF oficial do CONAMA"
+   "fonte": "PDF oficial do CONAMA",
+   "artigos": 1,
+   "blocos": 24
   },
   "F-070": {
    "baixado": "2026-12-15",
-   "fonte": "PDF oficial do CONAMA"
+   "fonte": "PDF oficial do CONAMA",
+   "artigos": 10,
+   "blocos": 90
   },
   "F-071": {
    "baixado": "2026-12-15",
-   "fonte": "PDF oficial do CONAMA"
+   "fonte": "PDF oficial do CONAMA",
+   "artigos": 18,
+   "blocos": 136
   },
   "F-072": {
    "baixado": "2026-12-15",
-   "fonte": "PDF oficial do CONAMA"
+   "fonte": "PDF oficial do CONAMA",
+   "artigos": 5,
+   "blocos": 55
   },
   "F-075": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto"
+   "fonte": "Planalto",
+   "artigos": 87,
+   "blocos": 347
   },
   "F-076": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto"
+   "fonte": "Planalto",
+   "artigos": 173,
+   "blocos": 674
   },
   "F-078": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto"
+   "fonte": "Planalto",
+   "artigos": 62,
+   "blocos": 268
   },
   "F-079": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto"
+   "fonte": "Planalto",
+   "artigos": 50,
+   "blocos": 158
   },
   "F-080": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto"
+   "fonte": "Planalto",
+   "artigos": 57,
+   "blocos": 268
   },
   "H-001": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto"
+   "fonte": "Planalto",
+   "artigos": 111,
+   "blocos": 259
   },
   "H-002": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto"
+   "fonte": "Planalto",
+   "artigos": 62,
+   "blocos": 246
   },
   "H-003": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto"
+   "fonte": "Planalto",
+   "artigos": 8,
+   "blocos": 98
   },
   "H-004": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto"
+   "fonte": "Planalto",
+   "artigos": 7,
+   "blocos": 10
   },
   "H-005": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto"
+   "fonte": "Planalto",
+   "artigos": 0,
+   "blocos": 14
   },
   "H-006": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto"
+   "fonte": "Planalto",
+   "artigos": 0,
+   "blocos": 5
   },
   "H-007": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto"
+   "fonte": "Planalto",
+   "artigos": 5,
+   "blocos": 36
   },
   "H-008": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto"
+   "fonte": "Planalto",
+   "artigos": 14,
+   "blocos": 31
   },
   "H-009": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto"
+   "fonte": "Planalto",
+   "artigos": 4,
+   "blocos": 8
   },
   "PB-133": {
    "baixado": "2026-12-15",
-   "fonte": "PDF oficial do CONAMA"
+   "fonte": "PDF oficial do CONAMA",
+   "artigos": 4,
+   "blocos": 38
   },
   "PE-110": {
    "baixado": "2026-12-15",
-   "fonte": "PDF oficial do CONAMA"
+   "fonte": "PDF oficial do CONAMA",
+   "artigos": 5,
+   "blocos": 42
   },
   "RN-118": {
    "baixado": "2026-12-15",
-   "fonte": "PDF oficial do CONAMA"
+   "fonte": "PDF oficial do CONAMA",
+   "artigos": 6,
+   "blocos": 45
   },
   "SE-139": {
    "baixado": "2026-12-15",
-   "fonte": "PDF oficial do CONAMA"
+   "fonte": "PDF oficial do CONAMA",
+   "artigos": 6,
+   "blocos": 43
   },
   "T-001": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto"
+   "fonte": "Planalto",
+   "artigos": 38,
+   "blocos": 89
   },
   "T-002": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto"
+   "fonte": "Planalto",
+   "artigos": 52,
+   "blocos": 281
   },
   "T-003": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto"
+   "fonte": "Planalto",
+   "artigos": 45,
+   "blocos": 236
   }
  },
  "conama": {
   "arquivo": "conama.json",
   "total": 525,
   "consultado_em": "2026-12-15"
- }
+ },
+ "resumo_nota": "Resumo em linguagem simples, escrito a partir da ementa e do texto oficial. Não substitui a leitura da norma.",
+ "ligacoes_artigos": [
+  {
+   "de": {
+    "n": "F-052",
+    "c": "art-81"
+   },
+   "para": {
+    "n": "F-066",
+    "c": "art-35"
+   },
+   "tipo": "altera",
+   "data": "2012-05-25",
+   "texto": "O art. 81 do Código Florestal deu nova redação ao caput do art. 35 da Lei da Mata Atlântica.",
+   "porque": "Lei posterior pode mudar a redação de lei anterior do mesmo nível (LINDB, art. 2º, § 1º). Por isso o art. 35 da 11.428 aparece no Planalto com a nota \"Redação dada pela Lei nº 12.651, de 2012\".",
+   "fonte": "Texto do Planalto copiado em 15/12/2026"
+  },
+  {
+   "de": {
+    "n": "F-066",
+    "c": "art-43"
+   },
+   "para": {
+    "n": "F-075",
+    "c": "art-38-A"
+   },
+   "tipo": "altera",
+   "data": "2006-12-22",
+   "texto": "O art. 43 da Lei da Mata Atlântica acrescentou o art. 38-A à Lei de Crimes Ambientais (destruir ou danificar Mata Atlântica primária ou em estágio médio ou avançado).",
+   "porque": "Uma lei nova pode acrescentar artigos a outra lei. O crime passou a existir dentro da 9.605, mas foi criado pela 11.428.",
+   "fonte": "Texto do Planalto copiado em 15/12/2026"
+  },
+  {
+   "de": {
+    "n": "F-052",
+    "c": "art-60"
+   },
+   "para": {
+    "n": "F-075",
+    "c": "art-38"
+   },
+   "tipo": "remete",
+   "texto": "O art. 60 do Código Florestal suspende a punibilidade dos crimes dos arts. 38, 39 e 48 da Lei 9.605 enquanto o termo de compromisso de regularização estiver sendo cumprido.",
+   "porque": "O Código Florestal não muda o texto do crime, mas diz quando ele deixa de ser punido: as duas leis valem juntas.",
+   "fonte": "Texto do Planalto copiado em 15/12/2026"
+  },
+  {
+   "de": {
+    "n": "F-052",
+    "c": "art-60"
+   },
+   "para": {
+    "n": "F-075",
+    "c": "art-39"
+   },
+   "tipo": "remete",
+   "texto": "Mesmo art. 60: suspende a punibilidade do crime do art. 39 da Lei 9.605 durante o cumprimento do termo de compromisso.",
+   "fonte": "Texto do Planalto copiado em 15/12/2026"
+  },
+  {
+   "de": {
+    "n": "F-052",
+    "c": "art-60"
+   },
+   "para": {
+    "n": "F-075",
+    "c": "art-48"
+   },
+   "tipo": "remete",
+   "texto": "Mesmo art. 60: suspende a punibilidade do crime do art. 48 da Lei 9.605 durante o cumprimento do termo de compromisso.",
+   "fonte": "Texto do Planalto copiado em 15/12/2026"
+  },
+  {
+   "de": {
+    "n": "T-002",
+    "c": "art-50"
+   },
+   "para": {
+    "n": "F-052",
+    "c": "art-39"
+   },
+   "tipo": "altera",
+   "data": "2024-07-31",
+   "texto": "O art. 50 da Lei do Manejo Integrado do Fogo deu nova redação ao caput do art. 39 do Código Florestal.",
+   "fonte": "Texto do Planalto copiado em 15/12/2026"
+  },
+  {
+   "de": {
+    "n": "T-002",
+    "c": "art-51"
+   },
+   "para": {
+    "n": "F-075",
+    "c": "art-41"
+   },
+   "tipo": "altera",
+   "data": "2024-07-31",
+   "texto": "O art. 51 da Lei do Manejo Integrado do Fogo deu nova redação ao caput do art. 41 da Lei de Crimes Ambientais (provocar incêndio em floresta ou em demais formas de vegetação).",
+   "fonte": "Texto do Planalto copiado em 15/12/2026"
+  },
+  {
+   "de": {
+    "n": "F-045",
+    "c": "art-61"
+   },
+   "para": {
+    "n": "F-078",
+    "c": "art-36/par-3"
+   },
+   "tipo": "altera",
+   "texto": "O art. 61 da Lei Geral do Licenciamento deu nova redação ao § 3º do art. 36 da Lei do SNUC (empreendimento que afeta unidade de conservação).",
+   "fonte": "Texto do Planalto copiado em 15/12/2026",
+   "data": "2025-08-08"
+  },
+  {
+   "de": {
+    "n": "F-045",
+    "c": "art-62"
+   },
+   "para": {
+    "n": "F-075",
+    "c": "art-60"
+   },
+   "tipo": "altera",
+   "texto": "O art. 62 da Lei Geral do Licenciamento alterou o art. 60 da Lei de Crimes Ambientais.",
+   "fonte": "Texto do Planalto copiado em 15/12/2026",
+   "data": "2025-08-08"
+  },
+  {
+   "de": {
+    "n": "F-045",
+    "c": "art-63"
+   },
+   "para": {
+    "n": "F-043",
+    "c": "art-6/inc-I"
+   },
+   "tipo": "altera",
+   "texto": "O art. 63 da Lei Geral do Licenciamento deu nova redação ao inciso I do art. 6º da Lei 6.938 (órgão superior do SISNAMA).",
+   "fonte": "Texto do Planalto copiado em 15/12/2026",
+   "data": "2025-08-08"
+  },
+  {
+   "de": {
+    "n": "F-044",
+    "c": "art-20"
+   },
+   "para": {
+    "n": "F-043",
+    "c": "art-10"
+   },
+   "tipo": "altera",
+   "data": "2011-12-08",
+   "texto": "O art. 20 da LC 140 deu nova redação ao art. 10 da Lei 6.938 (licenciamento ambiental).",
+   "fonte": "Texto do Planalto copiado em 15/12/2026"
+  }
+ ]
 }
