@@ -1,0 +1,1124 @@
+{
+ "_como_editar": "Ferramentas GIS gratuitas e onde baixar dados abertos (aba 'Dados e ferramentas' do Radar). Lista-mãe = FONTES VIVAS da SESHAT (Drive, DIVULGAÇÃO OFICIAL); aqui fica só o recorte 'onde baixar'. Só link oficial (governo, universidade, organismo internacional, agência espacial ou projeto aberto reconhecido). 'conferido' = data em que o link abriu; null = não conferido (a página mostra ⚠️). 'areas' = br/eu; 'pais' (Europa) = ue/pt/es. status 'em_breve' = sem link ainda. Gerado por scripts/gera_dados.py da thread do THOTH; textos finais passam pela SESHAT.",
+ "atualizado": "2026-12-15",
+ "temas": {
+  "programas": [
+   "Programas grátis",
+   "Free software"
+  ],
+  "base": [
+   "Limites e mapas base",
+   "Boundaries and base maps"
+  ],
+  "imagens": [
+   "Imagens de satélite",
+   "Satellite imagery"
+  ],
+  "relevo": [
+   "Relevo",
+   "Elevation"
+  ],
+  "cobertura": [
+   "Vegetação e uso da terra",
+   "Land cover"
+  ],
+  "fogo": [
+   "Fogo e desastres",
+   "Fire and disasters"
+  ],
+  "agua": [
+   "Água",
+   "Water"
+  ],
+  "solo": [
+   "Solo e geologia",
+   "Soil and geology"
+  ],
+  "protegidas": [
+   "Áreas protegidas e territórios",
+   "Protected areas"
+  ],
+  "fundiario": [
+   "CAR e imóveis rurais",
+   "Rural land registry"
+  ],
+  "clima": [
+   "Clima",
+   "Climate"
+  ],
+  "especies": [
+   "Espécies",
+   "Species"
+  ]
+ },
+ "paises": {
+  "ue": [
+   "União Europeia",
+   "European Union"
+  ],
+  "mundo": [
+   "Mundo todo",
+   "Worldwide"
+  ],
+  "pt": [
+   "Portugal",
+   "Portugal"
+  ],
+  "es": [
+   "Espanha",
+   "Spain"
+  ]
+ },
+ "itens": [
+  {
+   "id": "qgis",
+   "tipo": "ferramenta",
+   "tema": "programas",
+   "areas": [
+    "br",
+    "eu"
+   ],
+   "nome": "QGIS",
+   "quem": "OSGeo (software livre)",
+   "texto": "O programa de SIG livre mais usado no mundo. Abre shapefile, KML, GeoPackage e imagem de satélite, faz mapa com carimbo e escala e tem milhares de plugins grátis.",
+   "como": "Baixe a versão LTR (a mais estável) para Windows, Mac ou Linux.",
+   "link": "https://qgis.org/",
+   "conferido": "2026-12-15",
+   "quem_en": "OSGeo (open source)",
+   "texto_en": "The most used free GIS. Opens shapefiles, KML, GeoPackage and satellite images, makes print-ready maps, and has thousands of free plugins.",
+   "como_en": "Download the LTR (long-term release) for Windows, Mac or Linux."
+  },
+  {
+   "id": "plugin-geohorus",
+   "tipo": "ferramenta",
+   "tema": "programas",
+   "areas": [
+    "br"
+   ],
+   "nome": "Plugin GEO HORUS – Dados do Brasil",
+   "quem": "GEO HORUS (gratuito, código aberto)",
+   "texto": "Plugin para QGIS: escolha o município, a UC ou a bacia, marque as camadas (IBGE, INPE, ANA, SGB, MMA, imagens) e baixe tudo já recortado.",
+   "como": "Em breve no repositório oficial de plugins do QGIS.",
+   "link": "",
+   "conferido": null,
+   "status": "em_breve",
+   "nome_en": "GEO HORUS – Brazil Data plugin",
+   "quem_en": "GEO HORUS (free, open source)",
+   "texto_en": "QGIS plugin: pick a municipality, protected area or basin, tick the layers and download everything already clipped.",
+   "como_en": "Coming soon to the official QGIS plugin repository."
+  },
+  {
+   "id": "grass",
+   "tipo": "ferramenta",
+   "tema": "programas",
+   "areas": [
+    "br",
+    "eu"
+   ],
+   "nome": "GRASS GIS",
+   "quem": "OSGeo (software livre)",
+   "texto": "SIG livre forte em análise de relevo, hidrologia e imagem. Muitas ferramentas dele já aparecem dentro do QGIS.",
+   "como": "Baixe no site oficial ou use pela caixa de ferramentas do QGIS.",
+   "link": "https://grass.osgeo.org/",
+   "conferido": "2026-12-15",
+   "quem_en": "OSGeo (open source)",
+   "texto_en": "Free GIS strong in terrain, hydrology and image analysis. Many of its tools also run inside QGIS.",
+   "como_en": "Download it from the official site or use it from the QGIS Processing Toolbox."
+  },
+  {
+   "id": "snap",
+   "tipo": "ferramenta",
+   "tema": "programas",
+   "areas": [
+    "br",
+    "eu"
+   ],
+   "nome": "SNAP",
+   "quem": "Agência Espacial Europeia (ESA)",
+   "texto": "Programa grátis da ESA para processar Sentinel-1 (radar), Sentinel-2 e outras missões: correção, índices, interferometria.",
+   "como": "Página de download da ESA (Windows, Mac, Linux).",
+   "link": "https://step.esa.int/main/download/snap-download/",
+   "conferido": "2026-12-15",
+   "quem_en": "European Space Agency (ESA)",
+   "texto_en": "ESA's free toolbox for Sentinel-1 radar, Sentinel-2 and other missions: corrections, indices, interferometry.",
+   "como_en": "ESA download page (Windows, Mac, Linux)."
+  },
+  {
+   "id": "gee",
+   "tipo": "ferramenta",
+   "tema": "programas",
+   "areas": [
+    "br",
+    "eu"
+   ],
+   "nome": "Google Earth Engine",
+   "quem": "Google",
+   "texto": "Processa décadas de Landsat, Sentinel e MapBiomas na nuvem, sem baixar imagem. Grátis para pesquisa, ensino e ONG.",
+   "como": "Cadastre um projeto não comercial. Uso comercial é pago.",
+   "link": "https://earthengine.google.com/noncommercial/",
+   "conferido": "2026-12-15",
+   "aviso": "Grátis só para uso não comercial.",
+   "texto_en": "Processes decades of Landsat, Sentinel and other data in the cloud, without downloading images. Free for research, teaching and non-profits.",
+   "como_en": "Register a non-commercial project. Commercial use is paid.",
+   "aviso_en": "Free for non-commercial use only."
+  },
+  {
+   "id": "google-earth-pro",
+   "tipo": "ferramenta",
+   "tema": "programas",
+   "areas": [
+    "br",
+    "eu"
+   ],
+   "nome": "Google Earth Pro",
+   "quem": "Google",
+   "texto": "Imagens de alta resolução com histórico por ano (ícone do relógio). Bom para conferir cerca, açude ou sede numa data antiga.",
+   "como": "Versão para computador, grátis. O histórico não serve de prova sozinho: use junto com Landsat ou Sentinel.",
+   "link": "https://www.google.com/earth/about/versions/",
+   "conferido": "2026-12-15",
+   "texto_en": "High-resolution imagery with a year-by-year history (clock icon). Handy to check a fence, pond or building on an old date.",
+   "como_en": "Free desktop version. The history alone is not proof: use it with Landsat or Sentinel."
+  },
+  {
+   "id": "openeo",
+   "tipo": "ferramenta",
+   "tema": "programas",
+   "areas": [
+    "eu"
+   ],
+   "nome": "openEO (Copernicus)",
+   "quem": "Copernicus Data Space Ecosystem (UE)",
+   "texto": "Processamento de Sentinel na nuvem europeia, por Python, R ou editor web, com cota grátis.",
+   "como": "Crie a conta grátis do Copernicus Data Space.",
+   "link": "https://dataspace.copernicus.eu/analyse/openeo",
+   "conferido": "2026-12-15",
+   "pais": "ue",
+   "quem_en": "Copernicus Data Space Ecosystem (EU)",
+   "texto_en": "Cloud processing of Sentinel data in Europe, from Python, R or a web editor, with a free quota.",
+   "como_en": "Create a free Copernicus Data Space account."
+  },
+  {
+   "id": "ibge-ppp",
+   "tipo": "ferramenta",
+   "tema": "programas",
+   "areas": [
+    "br"
+   ],
+   "nome": "IBGE-PPP",
+   "quem": "IBGE",
+   "texto": "Processa grátis, on-line, o arquivo do seu receptor GNSS e devolve a coordenada em SIRGAS 2000. Básico para georreferenciamento.",
+   "como": "Envie o arquivo RINEX na página do IBGE-PPP.",
+   "link": "https://www.ibge.gov.br/geociencias/informacoes-sobre-posicionamento-geodesico/servicos-para-posicionamento-geodesico/16334-servico-online-para-pos-processamento-de-dados-gnss-ibge-ppp.html",
+   "conferido": null,
+   "texto_en": "Free online processing of your GNSS receiver file, returning SIRGAS 2000 coordinates.",
+   "como_en": "Upload the RINEX file on the IBGE-PPP page."
+  },
+  {
+   "id": "modulo-car",
+   "tipo": "ferramenta",
+   "tema": "programas",
+   "areas": [
+    "br"
+   ],
+   "nome": "Módulo de Cadastro do CAR",
+   "quem": "Serviço Florestal Brasileiro",
+   "texto": "Programa oficial e gratuito para fazer ou retificar o CAR no computador, sem internet, e depois enviar ao SICAR.",
+   "como": "No portal do CAR, procure o download do módulo do seu estado.",
+   "link": "https://www.gov.br/car/pt-br",
+   "conferido": "2026-12-15",
+   "texto_en": "Official free software to file or correct a rural environmental registry (CAR) offline.",
+   "como_en": "On the CAR portal, look for the module download."
+  },
+  {
+   "id": "ibge-geociencias",
+   "tipo": "dados",
+   "tema": "base",
+   "areas": [
+    "br"
+   ],
+   "nome": "IBGE Geociências: downloads",
+   "quem": "IBGE",
+   "texto": "Malha municipal do ano, Base Cartográfica Contínua 1:250.000 (rios, estradas, localidades), solos, geologia, vegetação e relevo do BDiA.",
+   "como": "Página de downloads (pasta por tema). Formatos: shapefile e GeoPackage.",
+   "link": "https://www.ibge.gov.br/geociencias/downloads-geociencias.html",
+   "conferido": null,
+   "aviso": "Arquivos baixados do servidor do IBGE em 23/11/2026; a página não abriu da nossa verificação em 15/12.",
+   "texto_en": "Municipal boundaries, 1:250,000 base map (rivers, roads, places), and soil, geology and vegetation maps.",
+   "como_en": "Downloads page, one folder per theme. Shapefile and GeoPackage.",
+   "aviso_en": "Files downloaded from IBGE on 23/11/2026; the page itself was not reachable from our check on 15/12."
+  },
+  {
+   "id": "inde",
+   "tipo": "dados",
+   "tema": "base",
+   "areas": [
+    "br"
+   ],
+   "nome": "INDE",
+   "quem": "Infraestrutura Nacional de Dados Espaciais (governo federal)",
+   "texto": "O catálogo que junta os serviços de mapa (WMS/WFS) dos órgãos federais. Dá para ligar direto no QGIS.",
+   "como": "Busque pelo tema no catálogo e copie o endereço do serviço.",
+   "link": "https://inde.gov.br/",
+   "conferido": "2026-12-15",
+   "quem_en": "National Spatial Data Infrastructure (federal)",
+   "texto_en": "Catalogue of federal map services (WMS/WFS) you can plug straight into QGIS.",
+   "como_en": "Search by theme and copy the service address."
+  },
+  {
+   "id": "dados-al",
+   "tipo": "dados",
+   "tema": "base",
+   "areas": [
+    "br"
+   ],
+   "nome": "Alagoas em Dados",
+   "quem": "Governo de Alagoas (SEPLAG)",
+   "texto": "Conjuntos abertos do estado: chuva mensal, UCs estaduais, bacias, semiárido e outros.",
+   "como": "Busque pelo tema e baixe em CSV ou shapefile.",
+   "link": "https://dados.al.gov.br/",
+   "conferido": null,
+   "quem_en": "State of Alagoas",
+   "texto_en": "Open data from the state of Alagoas: rainfall, protected areas, basins.",
+   "como_en": "Search by theme; CSV or shapefile."
+  },
+  {
+   "id": "gisco",
+   "tipo": "dados",
+   "tema": "base",
+   "areas": [
+    "eu"
+   ],
+   "nome": "Eurostat GISCO",
+   "quem": "Comissão Europeia (Eurostat)",
+   "texto": "Limites de países, regiões NUTS, municípios (LAU) e grade estatística da Europa, prontos para o SIG.",
+   "como": "Página Geodata: escolha o tema, a escala e o formato.",
+   "link": "https://ec.europa.eu/eurostat/web/gisco/geodata",
+   "conferido": "2026-12-15",
+   "pais": "ue",
+   "quem_en": "European Commission (Eurostat)",
+   "texto_en": "Country, NUTS region and municipality (LAU) boundaries and statistical grids for Europe.",
+   "como_en": "Geodata page: choose theme, scale and format."
+  },
+  {
+   "id": "inspire",
+   "tipo": "dados",
+   "tema": "base",
+   "areas": [
+    "eu"
+   ],
+   "nome": "Geoportal INSPIRE",
+   "quem": "Comissão Europeia",
+   "texto": "Catálogo dos dados espaciais oficiais de todos os países da UE, no padrão comum INSPIRE.",
+   "como": "Busque por país e tema.",
+   "link": "https://inspire-geoportal.ec.europa.eu/",
+   "conferido": null,
+   "pais": "ue",
+   "quem_en": "European Commission",
+   "texto_en": "Catalogue of official spatial data from every EU country, in the common INSPIRE standard.",
+   "como_en": "Search by country and theme."
+  },
+  {
+   "id": "dgt-dados",
+   "tipo": "dados",
+   "tema": "base",
+   "areas": [
+    "eu"
+   ],
+   "nome": "DGT: dados abertos",
+   "quem": "Direção-Geral do Território (Portugal)",
+   "texto": "Limites administrativos oficiais (CAOP), Carta de Uso e Ocupação do Solo (COS) e cartografia de Portugal.",
+   "como": "Página de dados abertos da DGT.",
+   "link": "https://www.dgterritorio.gov.pt/dados-abertos",
+   "conferido": "2026-12-15",
+   "pais": "pt",
+   "quem_en": "Directorate-General for Territory (Portugal)",
+   "texto_en": "Official boundaries (CAOP), land use map (COS) and base maps of Portugal.",
+   "como_en": "DGT open data page."
+  },
+  {
+   "id": "snig",
+   "tipo": "dados",
+   "tema": "base",
+   "areas": [
+    "eu"
+   ],
+   "nome": "SNIG",
+   "quem": "Direção-Geral do Território (Portugal)",
+   "texto": "Registo nacional de dados geográficos de Portugal: procura dados e serviços de todos os organismos.",
+   "como": "Pesquise por tema ou entidade.",
+   "link": "https://snig.dgterritorio.gov.pt/",
+   "conferido": "2026-12-15",
+   "pais": "pt",
+   "quem_en": "Directorate-General for Territory (Portugal)",
+   "texto_en": "Portugal's national register of geographic data and services.",
+   "como_en": "Search by theme or agency."
+  },
+  {
+   "id": "cnig",
+   "tipo": "dados",
+   "tema": "base",
+   "areas": [
+    "eu"
+   ],
+   "nome": "CNIG: Centro de Descargas",
+   "quem": "Instituto Geográfico Nacional (Espanha)",
+   "texto": "Mapas topográficos, ortofotos, modelos de elevação e LiDAR de toda a Espanha, grátis.",
+   "como": "Escolha o produto e a folha.",
+   "link": "https://centrodedescargas.cnig.es/CentroDescargas/",
+   "conferido": null,
+   "pais": "es",
+   "quem_en": "National Geographic Institute (Spain)",
+   "texto_en": "Topographic maps, orthophotos, elevation models and LiDAR for all of Spain.",
+   "como_en": "Choose product and map sheet."
+  },
+  {
+   "id": "idee",
+   "tipo": "dados",
+   "tema": "base",
+   "areas": [
+    "eu"
+   ],
+   "nome": "IDEE",
+   "quem": "Infraestrutura de Dados Espaciais de Espanha",
+   "texto": "Portal que reúne os serviços de mapa oficiais da Espanha (nacionais e regionais).",
+   "como": "Busque no catálogo e ligue o serviço no QGIS.",
+   "link": "https://www.idee.es/",
+   "conferido": "2026-12-15",
+   "pais": "es",
+   "quem_en": "Spanish Spatial Data Infrastructure",
+   "texto_en": "Gateway to Spain's official map services, national and regional.",
+   "como_en": "Search the catalogue and add the service to QGIS."
+  },
+  {
+   "id": "copernicus-browser",
+   "tipo": "dados",
+   "tema": "imagens",
+   "areas": [
+    "br",
+    "eu"
+   ],
+   "nome": "Copernicus Browser",
+   "quem": "Copernicus / ESA (União Europeia)",
+   "texto": "Veja e baixe Sentinel-1, 2, 3 e 5P no navegador, com índices prontos (NDVI e outros) e comparação de datas.",
+   "como": "Cadastro grátis. Para análise, escolha Sentinel-2 L2A.",
+   "link": "https://browser.dataspace.copernicus.eu/",
+   "conferido": "2026-12-15",
+   "pais": "ue",
+   "quem_en": "Copernicus / ESA (EU)",
+   "texto_en": "View and download Sentinel-1, 2, 3 and 5P in the browser, with ready-made indices and date comparison.",
+   "como_en": "Free account. For analysis pick Sentinel-2 L2A."
+  },
+  {
+   "id": "earthexplorer",
+   "tipo": "dados",
+   "tema": "imagens",
+   "areas": [
+    "br",
+    "eu"
+   ],
+   "nome": "USGS EarthExplorer",
+   "quem": "Serviço Geológico dos EUA (USGS)",
+   "texto": "Todo o acervo Landsat desde 1972 (ótimo para ver 2008, o marco do Código Florestal), além de outros satélites.",
+   "como": "Cadastro grátis. Escolha Landsat Coleção 2, nível 2.",
+   "link": "https://earthexplorer.usgs.gov/",
+   "conferido": "2026-12-15",
+   "pais": "mundo",
+   "quem_en": "US Geological Survey (USGS)",
+   "texto_en": "The full Landsat archive since 1972, plus other missions.",
+   "como_en": "Free account. Choose Landsat Collection 2, Level 2."
+  },
+  {
+   "id": "inpe-catalogo",
+   "tipo": "dados",
+   "tema": "imagens",
+   "areas": [
+    "br"
+   ],
+   "nome": "Catálogo de imagens do INPE",
+   "quem": "INPE",
+   "texto": "Imagens CBERS-4A (até 2 m na banda pan) e Amazonia-1, grátis.",
+   "como": "Cadastro grátis. Busque pela área e pela data.",
+   "link": "https://www.dgi.inpe.br/catalogo/explore",
+   "conferido": "2026-12-15",
+   "texto_en": "Free CBERS-4A (down to 2 m panchromatic) and Amazonia-1 imagery.",
+   "como_en": "Free account; search by area and date."
+  },
+  {
+   "id": "bdc",
+   "tipo": "dados",
+   "tema": "imagens",
+   "areas": [
+    "br"
+   ],
+   "nome": "Brazil Data Cube",
+   "quem": "INPE",
+   "texto": "Cubos de dados de Sentinel-2, Landsat e CBERS prontos para série temporal, com acesso por STAC.",
+   "como": "Explore no portal ou acesse por Python/R.",
+   "link": "https://data.inpe.br/bdc/",
+   "conferido": "2026-12-15",
+   "texto_en": "Analysis-ready Sentinel-2, Landsat and CBERS data cubes for time series, via STAC.",
+   "como_en": "Browse the portal or use Python/R."
+  },
+  {
+   "id": "copdem",
+   "tipo": "dados",
+   "tema": "relevo",
+   "areas": [
+    "br",
+    "eu"
+   ],
+   "nome": "Copernicus DEM",
+   "quem": "Copernicus / ESA",
+   "texto": "Modelo de elevação global de 30 m (GLO-30), em geral melhor que o SRTM. Na Europa há a versão de 10 m (EEA-10).",
+   "como": "Baixe pelo Copernicus Data Space (GLO-30 é livre).",
+   "link": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+   "conferido": "2026-12-15",
+   "pais": "ue",
+   "texto_en": "Global 30 m elevation model (GLO-30), usually better than SRTM. Europe also has a 10 m version (EEA-10).",
+   "como_en": "Download via Copernicus Data Space (GLO-30 is open)."
+  },
+  {
+   "id": "anadem",
+   "tipo": "dados",
+   "tema": "relevo",
+   "areas": [
+    "br"
+   ],
+   "nome": "ANADEM",
+   "quem": "ANA e UFRGS",
+   "texto": "Modelo digital de terreno de 30 m para a América do Sul, tirando o efeito da vegetação. Bom para drenagem e APP.",
+   "como": "Página do projeto na UFRGS.",
+   "link": "https://www.ufrgs.br/hge/anadem-modelo-digital-de-terreno-mdt/",
+   "conferido": null,
+   "quem_en": "ANA and UFRGS",
+   "texto_en": "30 m digital terrain model for South America with vegetation removed.",
+   "como_en": "Project page at UFRGS."
+  },
+  {
+   "id": "opentopo",
+   "tipo": "dados",
+   "tema": "relevo",
+   "areas": [
+    "br",
+    "eu"
+   ],
+   "nome": "OpenTopography",
+   "quem": "Universidade da Califórnia em San Diego e parceiros (EUA)",
+   "texto": "Recorte de SRTM, Copernicus DEM e outros modelos pela área desenhada, e nuvens de LiDAR públicas.",
+   "como": "Cadastro grátis para baixar.",
+   "link": "https://www.opentopography.org/",
+   "conferido": "2026-12-15",
+   "pais": "mundo",
+   "quem_en": "UC San Diego and partners (USA)",
+   "texto_en": "Clip SRTM, Copernicus DEM and other models to your area, plus public LiDAR point clouds.",
+   "como_en": "Free account to download."
+  },
+  {
+   "id": "dgt-lidar",
+   "tipo": "dados",
+   "tema": "relevo",
+   "areas": [
+    "eu"
+   ],
+   "nome": "DGT: LiDAR e modelos de relevo",
+   "quem": "Direção-Geral do Território (Portugal)",
+   "texto": "Modelos digitais de terreno e superfície feitos com LiDAR para Portugal continental e Açores.",
+   "como": "Centro de Dados da DGT, coleção LiDAR.",
+   "link": "https://cdd.dgterritorio.gov.pt/dgt-fe",
+   "conferido": "2026-12-15",
+   "pais": "pt",
+   "quem_en": "Directorate-General for Territory (Portugal)",
+   "texto_en": "LiDAR terrain and surface models for mainland Portugal and the Azores.",
+   "como_en": "DGT Data Centre, LiDAR collection."
+  },
+  {
+   "id": "mapbiomas",
+   "tipo": "dados",
+   "tema": "cobertura",
+   "areas": [
+    "br"
+   ],
+   "nome": "MapBiomas: cobertura e uso da terra",
+   "quem": "MapBiomas (rede de universidades, ONGs e empresas)",
+   "texto": "Mapas anuais do Brasil desde 1985, com estatística por município, bioma e imóvel. Também tem água, fogo e vegetação secundária.",
+   "como": "Na plataforma, escolha o território e os anos e baixe.",
+   "link": "https://plataforma.brasil.mapbiomas.org/",
+   "conferido": "2026-12-15",
+   "quem_en": "MapBiomas (network of universities, NGOs and tech firms)",
+   "texto_en": "Yearly land cover maps of Brazil since 1985, with statistics by municipality and biome.",
+   "como_en": "On the platform, choose area and years, then download."
+  },
+  {
+   "id": "mapbiomas-alerta",
+   "tipo": "dados",
+   "tema": "cobertura",
+   "areas": [
+    "br"
+   ],
+   "nome": "MapBiomas Alerta",
+   "quem": "MapBiomas",
+   "texto": "Alertas de desmatamento validados, com imagem de antes e depois e cruzamento com CAR e UC.",
+   "como": "Busque por município ou número do CAR.",
+   "link": "https://alerta.mapbiomas.org/",
+   "conferido": "2026-12-15",
+   "texto_en": "Validated deforestation alerts with before/after images.",
+   "como_en": "Search by municipality or CAR number."
+  },
+  {
+   "id": "terrabrasilis",
+   "tipo": "dados",
+   "tema": "cobertura",
+   "areas": [
+    "br"
+   ],
+   "nome": "TerraBrasilis (PRODES e DETER)",
+   "quem": "INPE",
+   "texto": "Desmatamento anual (PRODES) de todos os biomas e alertas (DETER). É o dado que os bancos e o CAR cruzam.",
+   "como": "Menu Downloads: escolha o bioma.",
+   "link": "https://terrabrasilis.dpi.inpe.br/",
+   "conferido": "2026-12-15",
+   "texto_en": "Official annual deforestation (PRODES) for all biomes and DETER alerts.",
+   "como_en": "Downloads menu, pick the biome."
+  },
+  {
+   "id": "fbds",
+   "tipo": "dados",
+   "tema": "cobertura",
+   "areas": [
+    "br"
+   ],
+   "nome": "FBDS: APP e uso do solo por município",
+   "quem": "Fundação Brasileira para o Desenvolvimento Sustentável",
+   "texto": "Hidrografia, APP e uso do solo em escala fina (1:25.000) por município da Mata Atlântica e do Cerrado.",
+   "como": "Escolha estado e município e baixe as pastas.",
+   "link": "https://geo.fbds.org.br/",
+   "conferido": "2026-12-15",
+   "quem_en": "FBDS (Brazilian non-profit)",
+   "texto_en": "Fine-scale (1:25,000) streams, riparian buffers and land use per municipality in the Atlantic Forest and Cerrado.",
+   "como_en": "Pick state and municipality."
+  },
+  {
+   "id": "worldcover",
+   "tipo": "dados",
+   "tema": "cobertura",
+   "areas": [
+    "br",
+    "eu"
+   ],
+   "nome": "ESA WorldCover",
+   "quem": "Agência Espacial Europeia (ESA)",
+   "texto": "Mapa global de cobertura da terra com 10 m (2020 e 2021), 11 classes.",
+   "como": "Visualizador e download por quadrícula.",
+   "link": "https://esa-worldcover.org/",
+   "conferido": "2026-12-15",
+   "pais": "mundo",
+   "quem_en": "European Space Agency (ESA)",
+   "texto_en": "Global 10 m land cover map (2020 and 2021), 11 classes.",
+   "como_en": "Viewer and tile download."
+  },
+  {
+   "id": "clms",
+   "tipo": "dados",
+   "tema": "cobertura",
+   "areas": [
+    "eu"
+   ],
+   "nome": "Copernicus Land Monitoring Service",
+   "quem": "Agência Europeia do Ambiente (EEA)",
+   "texto": "CORINE Land Cover, camadas de alta resolução (árvores, pastagem, água), Urban Atlas e zonas ripárias.",
+   "como": "Cadastro grátis para baixar.",
+   "link": "https://land.copernicus.eu/",
+   "conferido": null,
+   "pais": "ue",
+   "aviso": "Site fora do ar na nossa verificação de 15/12.",
+   "quem_en": "European Environment Agency (EEA)",
+   "texto_en": "CORINE Land Cover, high-resolution layers (tree cover, grassland, water), Urban Atlas and riparian zones.",
+   "como_en": "Free account to download.",
+   "aviso_en": "Site was down at our check on 15/12."
+  },
+  {
+   "id": "queimadas",
+   "tipo": "dados",
+   "tema": "fogo",
+   "areas": [
+    "br"
+   ],
+   "nome": "Programa Queimadas",
+   "quem": "INPE",
+   "texto": "Focos de calor diários, risco de fogo e área queimada, com download em CSV e shapefile.",
+   "como": "Use o BDQueimadas para filtrar por estado, município e período.",
+   "link": "https://terrabrasilis.dpi.inpe.br/queimadas/portal/",
+   "conferido": "2026-12-15",
+   "texto_en": "Daily fire hotspots, fire risk and burned area, downloadable as CSV and shapefile.",
+   "como_en": "Use BDQueimadas to filter by state and period."
+  },
+  {
+   "id": "firms",
+   "tipo": "dados",
+   "tema": "fogo",
+   "areas": [
+    "br",
+    "eu"
+   ],
+   "nome": "NASA FIRMS",
+   "quem": "NASA",
+   "texto": "Focos de fogo MODIS e VIIRS quase em tempo real no mundo todo, com alerta grátis por e-mail para a sua área.",
+   "como": "Mapa e download sem cadastro; alerta pede cadastro.",
+   "link": "https://firms.modaps.eosdis.nasa.gov/",
+   "conferido": "2026-12-15",
+   "pais": "mundo",
+   "texto_en": "Near real-time MODIS and VIIRS fire hotspots worldwide, with free e-mail alerts for your area.",
+   "como_en": "Map and downloads; alerts need an account."
+  },
+  {
+   "id": "effis",
+   "tipo": "dados",
+   "tema": "fogo",
+   "areas": [
+    "eu"
+   ],
+   "nome": "EFFIS",
+   "quem": "Copernicus / Centro Comum de Investigação (JRC)",
+   "texto": "Sistema europeu de informação sobre incêndios: perigo de incêndio diário, áreas ardidas e estatística por país.",
+   "como": "Visualizador e dados no site.",
+   "link": "https://forest-fire.emergency.copernicus.eu/",
+   "conferido": "2026-12-15",
+   "pais": "ue",
+   "quem_en": "Copernicus / Joint Research Centre (JRC)",
+   "texto_en": "European Forest Fire Information System: daily fire danger, burned areas and country statistics.",
+   "como_en": "Viewer and data on the site."
+  },
+  {
+   "id": "cems",
+   "tipo": "dados",
+   "tema": "fogo",
+   "areas": [
+    "eu"
+   ],
+   "nome": "Copernicus EMS: mapeamento de desastres",
+   "quem": "Copernicus (União Europeia)",
+   "texto": "Mapas prontos de cheias, incêndios e outros desastres feitos com satélite, em vetor e PDF.",
+   "como": "Busque pelo evento.",
+   "link": "https://mapping.emergency.copernicus.eu/",
+   "conferido": "2026-12-15",
+   "pais": "ue",
+   "quem_en": "Copernicus (EU)",
+   "texto_en": "Ready-made satellite maps of floods, fires and other disasters, as vectors and PDF.",
+   "como_en": "Search by event."
+  },
+  {
+   "id": "icnf",
+   "tipo": "dados",
+   "tema": "fogo",
+   "areas": [
+    "eu"
+   ],
+   "nome": "ICNF: geocatálogo",
+   "quem": "Instituto da Conservação da Natureza e das Florestas (Portugal)",
+   "texto": "Áreas ardidas, áreas protegidas, Rede Natura e floresta de Portugal.",
+   "como": "Pesquise no geocatálogo e baixe ou ligue o serviço.",
+   "link": "https://geocatalogo.icnf.pt/",
+   "conferido": "2026-12-15",
+   "pais": "pt",
+   "quem_en": "Nature and Forest Conservation Institute (Portugal)",
+   "texto_en": "Burned areas, protected areas, Natura 2000 and forests of Portugal.",
+   "como_en": "Search the catalogue."
+  },
+  {
+   "id": "snirh-bho",
+   "tipo": "dados",
+   "tema": "agua",
+   "areas": [
+    "br"
+   ],
+   "nome": "ANA: catálogo do SNIRH (BHO)",
+   "quem": "Agência Nacional de Águas e Saneamento Básico",
+   "texto": "Base Hidrográfica Ottocodificada (rios e bacias em vários níveis), massas d'água, outorgas e mais.",
+   "como": "No catálogo, busque \"BHO\" e o seu estado.",
+   "link": "https://metadados.snirh.gov.br/",
+   "conferido": "2026-12-15",
+   "quem_en": "National Water Agency (ANA)",
+   "texto_en": "Coded river network and basins (BHO), water bodies, permits and more.",
+   "como_en": "Search \"BHO\" in the catalogue."
+  },
+  {
+   "id": "hidroweb",
+   "tipo": "dados",
+   "tema": "agua",
+   "areas": [
+    "br"
+   ],
+   "nome": "HidroWeb",
+   "quem": "ANA",
+   "texto": "Séries históricas de chuva e vazão das estações do Brasil.",
+   "como": "Busque a estação no mapa e baixe a série.",
+   "link": "https://www.snirh.gov.br/hidroweb/",
+   "conferido": "2026-12-15",
+   "texto_en": "Historical rainfall and river flow series from Brazilian stations.",
+   "como_en": "Find the station on the map and download."
+  },
+  {
+   "id": "gsw",
+   "tipo": "dados",
+   "tema": "agua",
+   "areas": [
+    "br",
+    "eu"
+   ],
+   "nome": "Global Surface Water",
+   "quem": "Centro Comum de Investigação da UE (JRC)",
+   "texto": "Onde houve água de superfície desde 1984, mês a mês, no mundo todo (Landsat).",
+   "como": "Visualizador e download por quadrícula.",
+   "link": "https://global-surface-water.appspot.com/",
+   "conferido": "2026-12-15",
+   "pais": "mundo",
+   "quem_en": "EU Joint Research Centre (JRC)",
+   "texto_en": "Where surface water occurred since 1984, month by month, worldwide.",
+   "como_en": "Viewer and tile download."
+  },
+  {
+   "id": "snirh-pt",
+   "tipo": "dados",
+   "tema": "agua",
+   "areas": [
+    "eu"
+   ],
+   "nome": "SNIRH Portugal",
+   "quem": "Agência Portuguesa do Ambiente",
+   "texto": "Dados de chuva, rios, albufeiras e qualidade da água em Portugal.",
+   "como": "Escolha a rede e a estação.",
+   "link": "https://snirh.apambiente.pt/",
+   "conferido": null,
+   "pais": "pt",
+   "quem_en": "Portuguese Environment Agency",
+   "texto_en": "Rainfall, river, reservoir and water quality data for Portugal.",
+   "como_en": "Choose network and station."
+  },
+  {
+   "id": "geosgb",
+   "tipo": "dados",
+   "tema": "solo",
+   "areas": [
+    "br"
+   ],
+   "nome": "GeoSGB",
+   "quem": "Serviço Geológico do Brasil (SGB)",
+   "texto": "Geologia, recursos minerais, poços (SIAGAS) e cartas de suscetibilidade a deslizamento e inundação.",
+   "como": "Escolha o tema no mapa ou no menu de downloads.",
+   "link": "https://geosgb.sgb.gov.br/",
+   "conferido": "2026-12-15",
+   "quem_en": "Geological Survey of Brazil (SGB)",
+   "texto_en": "Geology, mineral resources, wells and landslide/flood susceptibility maps.",
+   "como_en": "Choose the theme on the map or downloads menu."
+  },
+  {
+   "id": "geoinfo",
+   "tipo": "dados",
+   "tema": "solo",
+   "areas": [
+    "br"
+   ],
+   "nome": "Embrapa GeoInfo",
+   "quem": "Embrapa",
+   "texto": "Mapas de solos, aptidão agrícola e outros dados da Embrapa, com download.",
+   "como": "Busque pelo tema e pelo estado.",
+   "link": "https://geoinfo.dados.embrapa.br/",
+   "conferido": "2026-12-15",
+   "texto_en": "Soil, land suitability and other Embrapa maps.",
+   "como_en": "Search by theme and state."
+  },
+  {
+   "id": "esdac",
+   "tipo": "dados",
+   "tema": "solo",
+   "areas": [
+    "eu"
+   ],
+   "nome": "ESDAC",
+   "quem": "Centro Comum de Investigação da UE (JRC)",
+   "texto": "Centro europeu de dados de solo: mapas de propriedades, erosão e carbono do solo.",
+   "como": "Alguns conjuntos pedem um formulário simples.",
+   "link": "https://esdac.jrc.ec.europa.eu/",
+   "conferido": "2026-12-15",
+   "pais": "ue",
+   "quem_en": "EU Joint Research Centre (JRC)",
+   "texto_en": "European Soil Data Centre: soil properties, erosion and soil carbon maps.",
+   "como_en": "Some datasets need a short request form."
+  },
+  {
+   "id": "cnuc",
+   "tipo": "dados",
+   "tema": "protegidas",
+   "areas": [
+    "br"
+   ],
+   "nome": "Unidades de Conservação (CNUC)",
+   "quem": "Ministério do Meio Ambiente",
+   "texto": "Polígonos de todas as UCs do país (federais, estaduais e municipais), atualizados ao longo do ano.",
+   "como": "No portal de dados do MMA, baixe o polígono mais recente.",
+   "link": "https://dados.mma.gov.br/dataset/unidadesdeconservacao",
+   "conferido": "2026-12-15",
+   "quem_en": "Ministry of Environment",
+   "texto_en": "Boundaries of all Brazilian protected areas.",
+   "como_en": "Download the latest polygon file."
+  },
+  {
+   "id": "prioritarias",
+   "tipo": "dados",
+   "tema": "protegidas",
+   "areas": [
+    "br"
+   ],
+   "nome": "Áreas Prioritárias para a Biodiversidade",
+   "quem": "Ministério do Meio Ambiente",
+   "texto": "Mapa oficial das áreas prioritárias para conservação e restauração, por bioma.",
+   "como": "Página do MMA com os arquivos por bioma.",
+   "link": "https://www.gov.br/mma/pt-br/assuntos/biodiversidade-e-biomas/biomas-e-ecossistemas/conservacao-1/areas-prioritarias",
+   "conferido": "2026-12-15",
+   "quem_en": "Ministry of Environment",
+   "texto_en": "Official priority areas for conservation and restoration, by biome.",
+   "como_en": "MMA page with files per biome."
+  },
+  {
+   "id": "funai",
+   "tipo": "dados",
+   "tema": "protegidas",
+   "areas": [
+    "br"
+   ],
+   "nome": "Terras indígenas",
+   "quem": "Funai",
+   "texto": "Limites oficiais das terras indígenas e a fase de cada uma (declarada, homologada etc.).",
+   "como": "Página de geoprocessamento e mapas da Funai.",
+   "link": "https://www.gov.br/funai/pt-br/atuacao/terras-indigenas/geoprocessamento-e-mapas",
+   "conferido": "2026-12-15",
+   "texto_en": "Official indigenous land boundaries and their legal stage.",
+   "como_en": "Funai GIS and maps page."
+  },
+  {
+   "id": "natura2000",
+   "tipo": "dados",
+   "tema": "protegidas",
+   "areas": [
+    "eu"
+   ],
+   "nome": "Natura 2000 e áreas protegidas",
+   "quem": "Agência Europeia do Ambiente (EEA)",
+   "texto": "Limites da Rede Natura 2000 e das áreas protegidas nacionais (CDDA) de toda a Europa.",
+   "como": "No Datahub da EEA, busque \"Natura 2000\" ou \"CDDA\".",
+   "link": "https://www.eea.europa.eu/en/datahub",
+   "conferido": "2026-12-15",
+   "pais": "ue",
+   "quem_en": "European Environment Agency (EEA)",
+   "texto_en": "Natura 2000 and nationally designated protected areas (CDDA) across Europe.",
+   "como_en": "Search \"Natura 2000\" or \"CDDA\" in the EEA Datahub."
+  },
+  {
+   "id": "miteco",
+   "tipo": "dados",
+   "tema": "protegidas",
+   "areas": [
+    "eu"
+   ],
+   "nome": "Banco de Dados da Natureza",
+   "quem": "Ministério para a Transição Ecológica (Espanha)",
+   "texto": "Mapa Florestal, espaços protegidos, Rede Natura e inventários de espécies da Espanha.",
+   "como": "Escolha o tema e baixe.",
+   "link": "https://www.miteco.gob.es/es/biodiversidad/servicios/banco-datos-naturaleza.html",
+   "conferido": "2026-12-15",
+   "pais": "es",
+   "quem_en": "Ministry for the Ecological Transition (Spain)",
+   "texto_en": "Forest map, protected areas, Natura 2000 and species inventories of Spain.",
+   "como_en": "Pick a theme and download."
+  },
+  {
+   "id": "sicar",
+   "tipo": "dados",
+   "tema": "fundiario",
+   "areas": [
+    "br"
+   ],
+   "nome": "SICAR: consulta pública e downloads",
+   "quem": "Serviço Florestal Brasileiro",
+   "texto": "Imóveis do CAR por município (área do imóvel, APP, Reserva Legal, vegetação) e demonstrativo de cada recibo.",
+   "como": "Escolha estado e município; o link chega por e-mail.",
+   "link": "https://consultapublica.car.gov.br/publico/imoveis/index",
+   "conferido": null,
+   "quem_en": "Brazilian Forest Service",
+   "texto_en": "Rural registry (CAR) properties per municipality, with riparian areas and legal reserves.",
+   "como_en": "Pick state and municipality; the link is e-mailed."
+  },
+  {
+   "id": "sigef",
+   "tipo": "dados",
+   "tema": "fundiario",
+   "areas": [
+    "br"
+   ],
+   "nome": "SIGEF: consulta de parcelas",
+   "quem": "Incra",
+   "texto": "Parcelas certificadas, com perímetro e vértices oficiais. Base para conferir vizinho e sobreposição.",
+   "como": "Use \"Consultar parcelas\".",
+   "link": "https://sigef.incra.gov.br/",
+   "conferido": "2026-12-15",
+   "texto_en": "Certified land parcels with official boundaries.",
+   "como_en": "Use \"Consultar parcelas\"."
+  },
+  {
+   "id": "acervo-incra",
+   "tipo": "dados",
+   "tema": "fundiario",
+   "areas": [
+    "br"
+   ],
+   "nome": "Acervo Fundiário do Incra",
+   "quem": "Incra",
+   "texto": "Shapefiles por estado de imóveis certificados (SIGEF e SNCI), assentamentos e quilombos.",
+   "como": "Escolha o estado e a camada.",
+   "link": "https://acervofundiario.incra.gov.br/",
+   "conferido": null,
+   "texto_en": "State shapefiles of certified properties, settlements and quilombola territories.",
+   "como_en": "Pick state and layer."
+  },
+  {
+   "id": "ibama-embargos",
+   "tipo": "dados",
+   "tema": "fundiario",
+   "areas": [
+    "br"
+   ],
+   "nome": "Ibama: áreas embargadas",
+   "quem": "Ibama",
+   "texto": "Áreas embargadas e autos de infração em dados abertos. Embargo trava crédito rural.",
+   "como": "Portal de dados abertos do Ibama.",
+   "link": "https://dadosabertos.ibama.gov.br/",
+   "conferido": null,
+   "texto_en": "Embargoed areas and environmental fines as open data.",
+   "como_en": "Ibama open data portal."
+  },
+  {
+   "id": "inmet",
+   "tipo": "dados",
+   "tema": "clima",
+   "areas": [
+    "br"
+   ],
+   "nome": "INMET: BDMEP",
+   "quem": "Instituto Nacional de Meteorologia",
+   "texto": "Dados históricos diários e horários das estações do INMET e normais climatológicas 1991-2020.",
+   "como": "Escolha a estação e o período.",
+   "link": "https://bdmep.inmet.gov.br/",
+   "conferido": null,
+   "quem_en": "National Institute of Meteorology",
+   "texto_en": "Historical daily and hourly station data and 1991-2020 climate normals.",
+   "como_en": "Pick station and period."
+  },
+  {
+   "id": "nasa-power",
+   "tipo": "dados",
+   "tema": "clima",
+   "areas": [
+    "br",
+    "eu"
+   ],
+   "nome": "NASA POWER",
+   "quem": "NASA",
+   "texto": "Chuva, temperatura, radiação e vento diários para qualquer ponto do mundo desde 1981, sem cadastro.",
+   "como": "Clique no mapa e escolha as variáveis.",
+   "link": "https://power.larc.nasa.gov/data-access-viewer/",
+   "conferido": "2026-12-15",
+   "pais": "mundo",
+   "texto_en": "Daily rainfall, temperature, radiation and wind for any point on Earth since 1981, no account needed.",
+   "como_en": "Click on the map and pick the variables."
+  },
+  {
+   "id": "cds",
+   "tipo": "dados",
+   "tema": "clima",
+   "areas": [
+    "eu"
+   ],
+   "nome": "Copernicus Climate Data Store",
+   "quem": "Copernicus / ECMWF",
+   "texto": "Reanálise ERA5 (clima hora a hora desde 1940), projeções climáticas e índices.",
+   "como": "Cadastro grátis.",
+   "link": "https://cds.climate.copernicus.eu/",
+   "conferido": "2026-12-15",
+   "pais": "ue",
+   "quem_en": "Copernicus / ECMWF",
+   "texto_en": "ERA5 reanalysis (hourly climate since 1940), climate projections and indices.",
+   "como_en": "Free account."
+  },
+  {
+   "id": "ipma",
+   "tipo": "dados",
+   "tema": "clima",
+   "areas": [
+    "eu"
+   ],
+   "nome": "IPMA",
+   "quem": "Instituto Português do Mar e da Atmosfera",
+   "texto": "Clima, avisos e índices de seca e de risco de incêndio de Portugal.",
+   "como": "Seções de clima e de dados.",
+   "link": "https://www.ipma.pt/pt/",
+   "conferido": "2026-12-15",
+   "pais": "pt",
+   "quem_en": "Portuguese Institute for Sea and Atmosphere",
+   "texto_en": "Climate, warnings, drought and fire danger indices for Portugal.",
+   "como_en": "Climate and data sections."
+  },
+  {
+   "id": "sibbr",
+   "tipo": "dados",
+   "tema": "especies",
+   "areas": [
+    "br"
+   ],
+   "nome": "SiBBr",
+   "quem": "Sistema de Informação sobre a Biodiversidade Brasileira (governo federal)",
+   "texto": "Registros de ocorrência de espécies do Brasil, de coleções e de pesquisa.",
+   "como": "Busque a espécie e baixe as ocorrências.",
+   "link": "https://www.sibbr.gov.br/",
+   "conferido": "2026-12-15",
+   "quem_en": "Brazilian Biodiversity Information System (federal)",
+   "texto_en": "Species occurrence records for Brazil.",
+   "como_en": "Search the species and download."
+  },
+  {
+   "id": "specieslink",
+   "tipo": "dados",
+   "tema": "especies",
+   "areas": [
+    "br"
+   ],
+   "nome": "speciesLink",
+   "quem": "CRIA (Centro de Referência em Informação Ambiental)",
+   "texto": "Registros de herbários e coleções do Brasil, com coordenadas. Ótimo para lista de espécies nativas de uma região.",
+   "como": "Busque por espécie ou município. Respeite a licença de cada coleção.",
+   "link": "https://specieslink.net/",
+   "conferido": "2026-12-15",
+   "quem_en": "CRIA (Brazilian non-profit)",
+   "texto_en": "Herbarium and collection records from Brazil, with coordinates.",
+   "como_en": "Search by species or place; respect each collection's licence."
+  },
+  {
+   "id": "gbif",
+   "tipo": "dados",
+   "tema": "especies",
+   "areas": [
+    "br",
+    "eu"
+   ],
+   "nome": "GBIF",
+   "quem": "Global Biodiversity Information Facility (rede internacional de governos)",
+   "texto": "Mais de 2 bilhões de registros de espécies do mundo todo, com download citável (DOI).",
+   "como": "Cadastro grátis para baixar.",
+   "link": "https://www.gbif.org/",
+   "conferido": null,
+   "pais": "mundo",
+   "quem_en": "Global Biodiversity Information Facility (intergovernmental)",
+   "texto_en": "Over 2 billion species records worldwide, with citable downloads (DOI).",
+   "como_en": "Free account to download."
+  }
+ ]
+}

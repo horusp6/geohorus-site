@@ -99,6 +99,8 @@ footer p{margin:0 0 6px}
 .regioes .rot{font-size:13px;color:var(--muted);align-self:center;margin-right:4px}
 #area-nota{font-size:13px;color:var(--muted);margin:10px 0 0}
 .tag.soon{background:#EDE7F6;color:#5B3E96}
+.card p.como{margin:0;font-size:13px;color:var(--muted)}
+.meta.aviso{color:#8A5A00}
 .card p.txt{margin:0;font-size:14px}
 .mapa-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
 .mapa-card img{width:100%;height:100%;object-fit:cover;background:var(--soft);min-height:180px}
@@ -127,7 +129,7 @@ footer p{margin:0 0 6px}
 <main class="wrap">
   <div class="hero">
     <h1>Radar GEO HORUS</h1>
-    <p data-t="sub">Editais abertos de restauração, notícias de fontes oficiais, videoaulas e cursos gratuitos de meio ambiente e geoprocessamento. Tudo num lugar, com link para a fonte.</p>
+    <p data-t="sub">Editais abertos de restauração, notícias de fontes oficiais, videoaulas, cursos gratuitos e onde baixar dados abertos de meio ambiente e geoprocessamento. Tudo num lugar, com link para a fonte.</p>
     <div class="regioes" role="group" aria-label="Região">
       <span class="rot" data-t="ver">Ver oportunidades de:</span>
       <button type="button" data-area="br" aria-pressed="true" data-t="area_br">Brasil</button>
@@ -144,6 +146,7 @@ footer p{margin:0 0 6px}
     <button role="tab" id="t-noticias" aria-controls="p-noticias" data-aba="noticias"><span data-t="aba_noticias">Notícias</span><span class="n" id="n-noticias"></span></button>
     <button role="tab" id="t-videos" aria-controls="p-videos" data-aba="videos"><span data-t="aba_videos">Videoaulas</span><span class="n" id="n-videos"></span></button>
     <button role="tab" id="t-cursos" aria-controls="p-cursos" data-aba="cursos"><span data-t="aba_cursos">Cursos grátis</span><span class="n" id="n-cursos"></span></button>
+    <button role="tab" id="t-dados" aria-controls="p-dados" data-aba="dados"><span data-t="aba_dados">Dados e ferramentas</span><span class="n" id="n-dados"></span></button>
   </div>
 
   <section class="painel" role="tabpanel" id="p-editais" aria-labelledby="t-editais">
@@ -186,6 +189,13 @@ footer p{margin:0 0 6px}
     <p class="nota" data-t="cur_nota">Cursos gratuitos de meio ambiente e geoprocessamento oferecidos por governo, órgãos públicos, universidades e organismos internacionais. A inscrição é feita no site de cada um.</p>
     <div class="filtros" id="cur-filtros" aria-label="Filtro"></div>
     <div class="grade" id="cur-lista"></div>
+  </section>
+
+  <section class="painel" role="tabpanel" id="p-dados" aria-labelledby="t-dados" hidden>
+    <p class="nota" id="dad-nota"></p>
+    <div class="filtros" id="dad-paises" aria-label="País"></div>
+    <div class="filtros" id="dad-filtros" aria-label="Tema"></div>
+    <div class="grade" id="dad-lista"></div>
   </section>
 
   <div class="chamada">
