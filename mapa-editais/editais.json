@@ -242,7 +242,11 @@
    },
    "link": "https://www.florestamaisamazonia.org.br/editais/edital-de-psa-para-conservacao-da-vegetacao-nativa-em-territorios-coletivos/",
    "fonte": "Floresta+ Amazônia",
-   "conferido": "2026-12-13"
+   "conferido": "2026-12-13",
+   "tipos": [
+    "restauracao",
+    "renda"
+   ]
   },
   {
    "id": "fnrb",
@@ -325,7 +329,10 @@
    "onde": {},
    "link": "https://www.finep.gov.br/e/chamada-publica/222684/1060720",
    "fonte": "Finep",
-   "conferido": "2026-12-13"
+   "conferido": "2026-12-13",
+   "tipos": [
+    "renda"
+   ]
   },
   {
    "id": "ief05riodoce",
@@ -531,6 +538,84 @@
    },
    "link": "https://www.bnb.gov.br/fundeci/editais",
    "fonte": "Banco do Nordeste (página do edital e PDF, 11/12/2026)",
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "fbterritorios27",
+   "nome": "Fundo Brasil · Territórios de Direitos: Democracia, Direitos Humanos e Justiça Climática",
+   "curto": "Territórios de Direitos (Fundo Brasil)",
+   "tipos": [
+    "social",
+    "restauracao"
+   ],
+   "financiador": "Fundo Brasil de Direitos Humanos, com Forest, People, Climate e IKEA Foundation",
+   "status": "aberto",
+   "prazo": "2027-02-15",
+   "prazo_txt": "propostas de 14/12/2026 a 15/02/2027, 18h (Brasília), pelo Portal de Projetos; sem prorrogação",
+   "valor": "até R$ 100 mil por projeto de até 12 meses; R$ 6 milhões no total, pelo menos 60 projetos em 4 eixos (um deles para povos e comunidades tradicionais)",
+   "quem": "Organizações, grupos e coletivos sem fins lucrativos, mesmo sem CNPJ (grupo informal precisa de uma parceira fiscal só na hora do contrato); um projeto por proponente",
+   "publico": [
+    "org",
+    "com"
+   ],
+   "onde_txt": "Amazônia, Cerrado, Caatinga ou Mata Atlântica (a proposta precisa mostrar a ligação com o bioma; a sede sozinha não basta)",
+   "onde": {
+    "biomas": [
+     "Amazônia",
+     "Cerrado",
+     "Caatinga",
+     "Mata Atlântica"
+    ]
+   },
+   "link": "https://www.fundobrasil.org.br/edital/territorios-de-direitos-democracia-direitos-humanos-e-justica-climatica/",
+   "fonte": "Fundo Brasil (página do edital)",
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "labora27",
+   "nome": "Fundo Brasil · Labora: Fortalecendo Trabalhadores Informais na Luta por Direitos 2027",
+   "curto": "Labora 2027 (Fundo Brasil)",
+   "tipos": [
+    "social",
+    "renda"
+   ],
+   "financiador": "Fundo Brasil de Direitos Humanos (Labora | Trabalho Digno)",
+   "status": "aberto",
+   "prazo": "2027-02-05",
+   "prazo_txt": "inscrição de 01/12/2026 a 05/02/2027, 18h (Brasília)",
+   "valor": "R$ 1,5 milhão no total: 20 apoios de R$ 50 mil (Eixo 1; mais R$ 5 mil com parceira fiscal) e 5 de R$ 100 mil (Eixo 2)",
+   "quem": "Grupos, coletivos, sindicatos, movimentos e organizações sem fins lucrativos de trabalhadores informais, mesmo sem CNPJ (com parceira fiscal); não vale governo, empresa nem MEI",
+   "publico": [
+    "org",
+    "com"
+   ],
+   "onde_txt": "Brasil todo",
+   "onde": {},
+   "link": "https://www.fundobrasil.org.br/edital/edital-fortalecendo-trabalhadores-informais-na-luta-por-direitos-2027/",
+   "fonte": "Fundo Brasil (página do edital)",
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "culturaviva",
+   "nome": "Certificação de Ponto ou Pontão de Cultura (Política Nacional de Cultura Viva)",
+   "curto": "Ponto de Cultura (certificação)",
+   "tipos": [
+    "cultura"
+   ],
+   "financiador": "Ministério da Cultura (Cultura Viva)",
+   "status": "continuo",
+   "prazo": null,
+   "prazo_txt": "fluxo contínuo, de graça; a análise leva até 3 meses",
+   "valor": "não é dinheiro: é o reconhecimento como Ponto de Cultura, que abre a porta para editais e prêmios da Cultura Viva",
+   "quem": "Coletivos culturais, grupos e organizações da sociedade civil com atuação cultural na comunidade",
+   "publico": [
+    "com",
+    "org"
+   ],
+   "onde_txt": "Brasil todo",
+   "onde": {},
+   "link": "https://www.gov.br/pt-br/servicos/obter-certificado-de-ponto-ou-pontao-de-cultura",
+   "fonte": "gov.br, serviço do Ministério da Cultura",
    "conferido": "2026-12-15"
   }
  ],
@@ -1292,5 +1377,6 @@
    ]
   }
  },
- "_publico": "Quem pode propor (filtro do mapa): org = associação, ONG, fundação ou cooperativa sem fins lucrativos; com = grupo comunitário ou família; pub = órgão público; prod = produtor rural; pesq = universidade ou pesquisador; emp = empresa. Lista vazia = ainda não definido no edital."
+ "_publico": "Quem pode propor (filtro do mapa): org = associação, ONG, fundação ou cooperativa sem fins lucrativos; com = grupo comunitário ou família; pub = órgão público; prod = produtor rural; pesq = universidade ou pesquisador; emp = empresa. Lista vazia = ainda não definido no edital.",
+ "_tipos": "Tipo de edital (filtro do mapa, campo opcional 'tipos'): restauracao = restauração e meio ambiente; cultura = cultura; social = direitos e social; renda = renda e produção. Sem o campo = restauracao."
 }
