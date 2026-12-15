@@ -677,7 +677,8 @@
         }
         frag.push(el('div', { class: 'b k-' + b.k, id: b.k === 'art' ? idArt(b.r) : 'b' + i, style: `margin-left:${nivel * 22}px` }, kids));
       });
-      frag.push(el('div', { class: 'fimtx' }, `Texto copiado do Planalto em ${dataBR(D.textos[id].baixado)}. ${T.fim || ''} `, el('a', { href: n.link, target: '_blank', rel: 'noopener' }, 'Ver no site oficial ↗')));
+      if (T.correlacoes) frag.splice(leigo ? 1 : 0, 0, el('p', { class: 'aviso' }, 'Correlações anotadas pelo CONAMA: ', T.correlacoes));
+      frag.push(el('div', { class: 'fimtx' }, `Texto copiado (${D.textos[id].fonte}) em ${dataBR(D.textos[id].baixado)}. ${/CONAMA/.test(D.textos[id].fonte) ? 'Pode trazer trechos já alterados: confira antes de citar. ' : ''}${T.fim || ''} `, el('a', { href: n.link, target: '_blank', rel: 'noopener' }, 'Ver no site oficial ↗')));
       corpo.replaceChildren(...frag);
       cont.textContent = busca ? `${total} ${total === 1 ? 'resultado' : 'resultados'}` : '';
     }
@@ -692,6 +693,49 @@
     caixa.focus({ preventScroll: true });
   }
   function fecharLeitor() { $('#leitor').hidden = true; esconderPop(); document.body.style.overflow = ''; }
+
+  // ---------- catálogo: todas as resoluções do CONAMA ----------
+  async function abrirConama() {
+    const L = $('#leitor'); L.hidden = false; document.body.style.overflow = 'hidden';
+    L.replaceChildren(el('div', { class: 'lt' }, el('div', { class: 'lt-corpo' }, 'Carregando o catálogo…')));
+    let C;
+    try { C = window.__CONAMA || await fetch((D.conama && D.conama.arquivo) || 'conama.json', { cache: 'no-cache' }).then((r) => r.json()); } catch (e) { L.replaceChildren(el('div', { class: 'lt' }, el('div', { class: 'lt-corpo' }, 'Não foi possível carregar o catálogo.'))); return; }
+    const corpo = el('div', { class: 'lt-corpo' });
+    const caixa = el('input', { type: 'search', placeholder: 'Buscar: número, ano ou assunto (ex.: 303, APP, ruído)', 'aria-label': 'Buscar resolução' });
+    const filtro = el('select', { 'aria-label': 'Situação' }, el('option', { value: '' }, 'Todas'), el('option', { value: 'nrev' }, 'Sem revogação anotada'), el('option', { value: 'rev' }, 'Revogadas'), el('option', { value: 'mapa' }, 'Só as que estão no mapa'));
+    const cont = el('span', { class: 'cont' });
+    function desenhar() {
+      const q = semAcento(caixa.value.trim()), f = filtro.value;
+      const lst = C.resolucoes.filter((r) => {
+        if (f === 'rev' && !r.rp) return false; if (f === 'nrev' && r.rp) return false; if (f === 'mapa' && !r.id) return false;
+        if (!q) return true;
+        const alvo = semAcento(`${r.n}/${r.a} ${r.n} ${r.a} ${r.e} ${r.s || ''}`);
+        return q.split(/\s+/).every((t) => alvo.includes(t));
+      });
+      cont.textContent = `${lst.length} de ${C.total}`;
+      corpo.replaceChildren(
+        el('div', { class: 'guia' }, el('b', {}, 'O que é uma resolução do CONAMA? '), 'O CONAMA é o conselho do SISNAMA que delibera sobre normas e padrões ambientais (Lei 6.938, art. 6º, II, e art. 8º). As resoluções detalham a parte técnica e ficam abaixo das leis. ',
+          el('span', { class: 'conf' }, `Lista copiada do site oficial do CONAMA em ${dataBR(C.consultado_em)}. A coluna de situação é a do próprio site: quando ele não anota nada, isso não garante que a resolução esteja em vigor.`)),
+        ...lst.slice(0, 600).map((r) => el('div', { class: 'relc', style: `--rc:${r.rp ? COR_REV : r.id ? '#0F766E' : '#94A3B8'}` + (r.rp ? ';background:#F3ECE1' : '') },
+          el('span', { class: 'alvo' }, `Resolução CONAMA ${r.n}/${r.a}`, r.d ? el('span', { class: 'onde' }, ' · ' + dataBR(r.d)) : null),
+          el('div', { class: 'tx' }, r.e),
+          r.s ? el('div', { class: 'onde' }, r.s) : null,
+          el('div', { class: 'tags', style: 'margin-top:6px' },
+            r.rp ? el('span', { class: 'pill rev' }, 'Revogada') : null,
+            r.id ? el('button', { onclick: () => { fecharLeitor(); abrirFicha(r.id, { centrar: true }); } }, 'Ver no mapa →') : null,
+            r.id && D.textos && D.textos[r.id] ? el('button', { onclick: () => abrirLeitor(r.id) }, '📖 Ler aqui') : null,
+            r.l ? el('a', { class: 'pill', href: r.l, target: '_blank', rel: 'noopener', style: 'text-decoration:none' }, 'PDF oficial ↗') : null))));
+    }
+    let tb; caixa.addEventListener('input', () => { clearTimeout(tb); tb = setTimeout(desenhar, 200); });
+    filtro.addEventListener('change', desenhar);
+    const topo = el('div', { class: 'lt-top', style: '--cor:#334155' },
+      el('div', { class: 'l1' }, el('h3', {}, `Todas as resoluções do CONAMA (${C.total})`), el('button', { class: 'x', 'aria-label': 'Fechar', onclick: fecharLeitor }, '✕')),
+      el('div', { class: 'sub' }, 'Fonte: conama.mma.gov.br, atos normativos'),
+      el('div', { class: 'lt-ctl' }, caixa, filtro, cont));
+    desenhar();
+    L.replaceChildren(el('div', { class: 'lt', style: '--cor:#334155' }, topo, corpo));
+    L.onclick = (e) => { if (e.target === L) fecharLeitor(); };
+  }
 
   // ---------- "Quem vale mais?": como as normas se encaixam ----------
   function abrirHierarquia() {
@@ -745,6 +789,7 @@
     $('#btnFiltros').addEventListener('click', () => { const f = $('#filtros'); const ab = f.classList.toggle('aberto'); $('#btnFiltros').setAttribute('aria-expanded', ab); medirBarra(); });
     $('#btnHier').addEventListener('click', abrirHierarquia);
     $('#btnEstudo').addEventListener('click', abrirEstudos);
+    $('#btnConama').addEventListener('click', abrirConama);
     atualizarContador();
     $('#veu').addEventListener('click', fecharFicha);
     document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (!$('#pop').hidden) esconderPop(); else if (!$('#leitor').hidden) fecharLeitor(); else if (!$('#ficha').hidden) fecharFicha(); });

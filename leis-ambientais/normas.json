@@ -2009,6 +2009,31 @@
     "onde": "base GEO HORUS (Imhotep)"
    },
    "pendente": "Vigência a conferir (base do Imhotep)."
+  },
+  {
+   "id": "T-003",
+   "pai": "F-043",
+   "rel": "regulamenta",
+   "apelido": "Regulamento da PNMA e do SISNAMA",
+   "tipo": "Decreto",
+   "numero": "99.274",
+   "data": "1990-06-06",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "ementa": "Regulamenta a Lei nº 6.902, de 27 de abril de 1981, e a Lei nº 6.938, de 31 de agosto de 1981, que dispõem, respectivamente sobre a criação de Estações Ecológicas e Áreas de Proteção Ambiental e sobre a Política Nacional do Meio Ambiente, e dá outras providências.",
+   "situacao": "vigente-alterada",
+   "assuntos": [
+    "sisnama",
+    "licenciamento"
+   ],
+   "link": "https://www.planalto.gov.br/ccivil_03/decreto/antigos/d99274.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   },
+   "pendente": "Alterações ainda não listadas aqui."
   }
  ],
  "relacoes": [
@@ -2503,13 +2528,12 @@
    "de": "F-049",
    "para": "F-078",
    "tipo": "complementa",
-   "onde": "Resolução CONAMA 428/2010",
-   "texto": "Detalha como o licenciamento conversa com as unidades de conservação e suas zonas de amortecimento criadas pelo SNUC.",
+   "onde": "Resolução CONAMA 428/2010, ementa",
+   "texto": "Trata da autorização do órgão que administra a UC no licenciamento, “de que trata o § 3º do artigo 36 da Lei nº 9.985”.",
    "conferido": {
     "quando": "2026-12-15",
-    "onde": "base GEO HORUS (Imhotep)"
-   },
-   "aviso": "Ligação descrita pela ementa da base; artigo exato da 9.985 não conferido."
+    "onde": "PDF oficial do CONAMA"
+   }
   },
   {
    "de": "F-070",
@@ -2779,77 +2803,178 @@
   ]
  },
  "textos": {
+  "AL-100": {
+   "baixado": "2026-12-15",
+   "fonte": "PDF oficial do CONAMA"
+  },
+  "F-043": {
+   "baixado": "2026-12-15",
+   "fonte": "Planalto"
+  },
+  "F-044": {
+   "baixado": "2026-12-15",
+   "fonte": "Planalto"
+  },
+  "F-045": {
+   "baixado": "2026-12-15",
+   "fonte": "Planalto"
+  },
+  "F-046": {
+   "baixado": "2026-12-15",
+   "fonte": "Planalto"
+  },
+  "F-047": {
+   "baixado": "2026-12-15",
+   "fonte": "PDF oficial do CONAMA"
+  },
+  "F-048": {
+   "baixado": "2026-12-15",
+   "fonte": "PDF oficial do CONAMA"
+  },
+  "F-049": {
+   "baixado": "2026-12-15",
+   "fonte": "PDF oficial do CONAMA"
+  },
+  "F-050": {
+   "baixado": "2026-12-15",
+   "fonte": "PDF oficial do CONAMA"
+  },
+  "F-051": {
+   "baixado": "2026-12-15",
+   "fonte": "PDF oficial do CONAMA"
+  },
   "F-052": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+   "fonte": "Planalto"
   },
   "F-055": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+   "fonte": "Planalto"
   },
   "F-056": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+   "fonte": "Planalto"
+  },
+  "F-064": {
+   "baixado": "2026-12-15",
+   "fonte": "Planalto"
   },
   "F-066": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+   "fonte": "Planalto"
   },
   "F-067": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+   "fonte": "Planalto"
+  },
+  "F-068": {
+   "baixado": "2026-12-15",
+   "fonte": "PDF oficial do CONAMA"
+  },
+  "F-069": {
+   "baixado": "2026-12-15",
+   "fonte": "PDF oficial do CONAMA"
+  },
+  "F-070": {
+   "baixado": "2026-12-15",
+   "fonte": "PDF oficial do CONAMA"
+  },
+  "F-071": {
+   "baixado": "2026-12-15",
+   "fonte": "PDF oficial do CONAMA"
+  },
+  "F-072": {
+   "baixado": "2026-12-15",
+   "fonte": "PDF oficial do CONAMA"
   },
   "F-075": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+   "fonte": "Planalto"
+  },
+  "F-076": {
+   "baixado": "2026-12-15",
+   "fonte": "Planalto"
+  },
+  "F-078": {
+   "baixado": "2026-12-15",
+   "fonte": "Planalto"
+  },
+  "F-079": {
+   "baixado": "2026-12-15",
+   "fonte": "Planalto"
   },
   "F-080": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+   "fonte": "Planalto"
   },
   "H-001": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+   "fonte": "Planalto"
   },
   "H-002": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+   "fonte": "Planalto"
   },
   "H-003": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+   "fonte": "Planalto"
   },
   "H-004": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+   "fonte": "Planalto"
   },
   "H-005": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+   "fonte": "Planalto"
   },
   "H-006": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+   "fonte": "Planalto"
   },
   "H-007": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+   "fonte": "Planalto"
   },
   "H-008": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+   "fonte": "Planalto"
   },
   "H-009": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+   "fonte": "Planalto"
+  },
+  "PB-133": {
+   "baixado": "2026-12-15",
+   "fonte": "PDF oficial do CONAMA"
+  },
+  "PE-110": {
+   "baixado": "2026-12-15",
+   "fonte": "PDF oficial do CONAMA"
+  },
+  "RN-118": {
+   "baixado": "2026-12-15",
+   "fonte": "PDF oficial do CONAMA"
+  },
+  "SE-139": {
+   "baixado": "2026-12-15",
+   "fonte": "PDF oficial do CONAMA"
   },
   "T-001": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+   "fonte": "Planalto"
   },
   "T-002": {
    "baixado": "2026-12-15",
-   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+   "fonte": "Planalto"
+  },
+  "T-003": {
+   "baixado": "2026-12-15",
+   "fonte": "Planalto"
   }
+ },
+ "conama": {
+  "arquivo": "conama.json",
+  "total": 525,
+  "consultado_em": "2026-12-15"
  }
 }
