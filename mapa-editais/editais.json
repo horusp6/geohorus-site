@@ -1460,6 +1460,123 @@
     "renda"
    ],
    "conferido": "2026-12-15"
+  },
+  {
+   "id": "amabio2",
+   "curto": "Amabio 2: bioeconomia na Amazônia (Banco da Amazônia)",
+   "nome": "Banco da Amazônia, Edital Amabio 002/2026: seleção pública de projetos de bioeconomia na Amazônia Legal (recursos não reembolsáveis)",
+   "financiador": "Banco da Amazônia, com Expertise France/AFD e Fundação Certi",
+   "fonte": "Banco da Amazônia, edital 002/2026 em PDF (página do Programa Amabio)",
+   "link": "https://www.bancoamazonia.com.br/programa-amabio",
+   "status": "aberto",
+   "prazo": "2026-12-18",
+   "prazo_txt": "inscrições de 10/11 a 18/12/2026, 23h59, na página do Programa Amabio",
+   "onde": {
+    "ufs": [
+     "AC",
+     "AM",
+     "AP",
+     "MA",
+     "MT",
+     "PA",
+     "RO",
+     "RR",
+     "TO"
+    ]
+   },
+   "onde_txt": "Amazônia Legal (AC, AM, AP, MA, MT, PA, RO, RR, TO): CNPJ com sede num desses estados e projeto executado na região",
+   "quem": "Micro e pequenas empresas, startups, associações e cooperativas, constituídas até 31/12/2025, com receita bruta até R$ 4,8 milhões e tração em 2025 (receita acima de R$ 100 mil ou captação acima de R$ 200 mil)",
+   "valor": "até R$ 300 mil por projeto; R$ 7,5 milhões no total (cerca de 25 projetos)",
+   "publico": [
+    "org",
+    "emp"
+   ],
+   "tipos": [
+    "renda"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "mapacultural-pa",
+   "curto": "Editais de cultura no Mapa Cultural do Pará",
+   "nome": "Mapa Cultural do Pará: editais de cultura abertos do Estado e de prefeituras paraenses (PNAB, Cultura Viva e outros)",
+   "financiador": "Secult/PA e secretarias municipais de cultura do Pará",
+   "fonte": "Mapa Cultural do Pará, página de oportunidades (consultada em 15/12/2026)",
+   "link": "https://mapacultural.pa.gov.br/oportunidades/",
+   "status": "continuo",
+   "prazo": null,
+   "prazo_txt": "cada edital tem seu prazo; em 15/12/2026 estavam abertos, até 23/12/2026, os editais 004/2026 (Pontos e Pontões de Cultura) e 005/2026 (Bolsas Cultura Viva a mestras e mestres das culturas tradicionais) da Prefeitura de Marabá",
+   "onde": {
+    "ufs": [
+     "PA"
+    ]
+   },
+   "onde_txt": "Pará (cada edital diz o município ou se vale para o estado todo)",
+   "quem": "Agentes culturais, grupos, mestres e mestras, pontos de cultura e organizações, conforme cada edital",
+   "valor": "varia por edital",
+   "publico": [
+    "com",
+    "org"
+   ],
+   "tipos": [
+    "cultura"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "mapacultural-ce",
+   "curto": "Editais de cultura no Mapa Cultural do Ceará",
+   "nome": "Mapa Cultural do Ceará: editais de cultura abertos da Secult/CE e de prefeituras cearenses",
+   "financiador": "Secult/CE e secretarias municipais de cultura do Ceará",
+   "fonte": "Mapa Cultural do Ceará (consultado em 15/12/2026)",
+   "link": "https://mapacultural.secult.ce.gov.br/",
+   "status": "continuo",
+   "prazo": null,
+   "prazo_txt": "cada edital tem seu prazo; em 15/12/2026 havia mais de 20 chamadas abertas, a maioria municipal (pontos de cultura, prêmios de cultura popular e de mestres, festival da cultura popular 2027)",
+   "onde": {
+    "ufs": [
+     "CE"
+    ]
+   },
+   "onde_txt": "Ceará (cada edital diz o município ou se vale para o estado todo)",
+   "quem": "Agentes culturais, grupos, mestres e mestras, pontos de cultura e organizações, conforme cada edital",
+   "valor": "varia por edital",
+   "publico": [
+    "com",
+    "org"
+   ],
+   "tipos": [
+    "cultura"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "fasterritorio",
+   "curto": "Editais da FAS com o Fundo Amazônia (AM)",
+   "nome": "Fundação Amazônia Sustentável (FAS), editais com apoio do Fundo Amazônia/BNDES, como o 05/2026 Soluções que Vêm do Território (projetos de povos e organizações indígenas do Amazonas)",
+   "financiador": "FAS, com recursos do Fundo Amazônia (BNDES)",
+   "fonte": "FAS, Edital 05/2026 em PDF; Portal Amazônia, 25/09/2026",
+   "link": "https://fas-amazonia.org/wp-content/uploads/2026/08/Edital-05.2026-Solucoes-que-Vem-do-Territorio.pdf",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "o Edital 05/2026 fechou em 28/09/2026; a FAS abre editais desse tipo ao longo do ano: acompanhar o próximo",
+   "onde": {
+    "ufs": [
+     "AM"
+    ]
+   },
+   "onde_txt": "Territórios indígenas do Amazonas (no edital 05/2026)",
+   "quem": "Povos e organizações indígenas do Amazonas",
+   "valor": "no 05/2026: até R$ 250 mil por projeto, até 5 projetos, 12 meses",
+   "publico": [
+    "com",
+    "org"
+   ],
+   "tipos": [
+    "renda",
+    "restauracao"
+   ],
+   "conferido": "2026-12-15"
   }
  ],
  "listas": {

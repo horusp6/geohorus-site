@@ -109,3 +109,11 @@ Só o editais.json mudou (60 editais; JS continua app-20261215g.js).
 - Abertos: IAT/PR curso de coleta de sementes nativas para OSC (até 19/02/2027), Audiovisual RS editais 43 e 44/2026 (até 14/01/2027), BRDE Nexus (até 17/12/2026).
 - Acompanhar: PSA do Arroz RS (edital novo prometido em out/2026 ⚠️ não achado), Desenvolve RS Rural indígenas e quilombolas (última chamada 2025 ⚠️), SC Rural 2 (1ª etapa fechou 24/10/2026; fonte reproduzida no Agrolink ⚠️).
 - Não achado aberto: PIC/SC (só notícia de 2023), Profice/PR 2026-27 (a edição de 2025 abriu em novembro), LIC/RS (último edital de 2026 já tem resultado), TrilhaRS (fechou 15/12/2026).
+
+## 15/12/2026, noite: Norte (PA, AM, AC, RO, RR, AP, TO)
+
+Só o editais.json mudou (64 editais).
+- Aberto: Amabio 002/2026 do Banco da Amazônia (Amazônia Legal, até 18/12/2026, edital em PDF conferido).
+- Contínuos: Mapa Cultural do Pará e do Ceará (os editais de cultura do Estado e das prefeituras aparecem lá; a API do Mapas Culturais, /api/opportunity/find, lista os abertos).
+- Acompanhar: editais da FAS com o Fundo Amazônia (AM).
+- Não achei edital estadual aberto em AC, RO, RR, AP e TO em 15/12/2026.
