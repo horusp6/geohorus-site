@@ -34,3 +34,14 @@ Responsável técnico: Paulo Santos Neto, geógrafo · GEO HORUS · geohorus.com
 - Começa limpo: só terras indígenas e territórios tradicionais; nascentes desligadas (o "Camadas ambientais" do pop-up não liga mais nascentes). Preferência salva mudou de chave (`gh-mapa-editais4`), então quem tinha nascentes ligadas começa limpo.
 - Fundo de satélite (Esri World Imagery) com rótulos de lugares e estradas (Esri Reference), atribuição no canto. Na aba Camadas dá pra voltar ao mapa simples de biomas.
 - "Colorir municípios por" virou "Potencial de restauração", com os indicadores em grupos.
+
+## 15/12/2026 (pedido do Paulo: "melhorar em todos os sentidos")
+
+- Consertos: o mapa abre enquadrando o Brasil; legenda mostra só os grupos escolhidos; nomes de 32 municípios conferidos com a API de localidades do IBGE; 3 comunidades com estado trocado corrigidas; nome do Paulo saiu do selo do mapa e ficou discreto no rodapé da coluna.
+- `editais.json` ganhou o campo `publico` (quem pode propor): `org` associação, ONG, fundação ou cooperativa; `com` grupo comunitário ou família; `pub` órgão público; `prod` produtor rural; `pesq` universidade ou pesquisador; `emp` empresa. Lista vazia = o edital ainda não definiu (aparece sempre). Ao cadastrar edital novo, preencher.
+- Filtro **"Quem vai propor?"** na aba Editais e na lista "Editais cadastrados" (também no pop-up da comunidade). Link direto: `?quem=org`.
+- Pop-up da comunidade mostra **quantos dias faltam** e **por que o edital aparece ali** (município na lista oficial, estado, bioma ou Brasil todo).
+- Edital aberto com prazo tem **"Pôr no Google Agenda"** (link do Google, sem login nosso) e **"Baixar .ics"** (Outlook e celular, com lembrete 7 dias e 1 dia antes).
+- **Ficha em PDF** no pop-up: abre a impressão do navegador com uma página A4 da comunidade (dados oficiais, editais abertos e por que servem, para acompanhar, fontes e contato da GEO HORUS). Não usa biblioteca de fora.
+- Listas novas em `listas`: `ief05_polo_mariana_mg.csv` (77 municípios, Tabela 01 do Termo de Referência do Edital IEF 05/2026), `acordo_rio_doce_49.csv` (38 MG + 11 ES, Portaria GM/MS 8.091/2025) e `floresta_viva_parnaiba_pi.csv` (23 municípios, Anexo A do Edital Funbio 03/2026). Restaura Rio Doce continua `so_lista` (a bacia inteira não tem lista oficial publicada).
+- O robô do Radar agora avisa (issue no GitHub, no máximo 3 por dia) quando uma fonte oficial publica chamada que ainda não está aqui. Nada entra sozinho: conferir e cadastrar à mão.

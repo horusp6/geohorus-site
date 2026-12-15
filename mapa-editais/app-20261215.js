@@ -30,6 +30,36 @@ const ED=E.editais.filter(e=>!NOMAP(e)&&!(e.status==='aberto'&&e.prazo&&e.prazo<
 const EDB=Object.fromEntries(ED.map(e=>[e.id,e]));
 const STL={aberto:'Aberto',continuo:'Fluxo contínuo',acompanhar:'Acompanhar'};
 const isOpen=e=>e.status==='aberto'||e.status==='continuo';
+/* quem pode propor (campo "publico" do editais.json); lista vazia = o edital ainda não definiu, aparece sempre */
+const PUB=[['org','Associação, ONG ou cooperativa'],['com','Grupo comunitário ou família'],['pub','Órgão público'],['prod','Produtor rural'],['pesq','Universidade ou pesquisador'],['emp','Empresa']];
+const PUBN=Object.fromEntries(PUB);
+const okQuem=e=>!st.quem||!(e.publico&&e.publico.length)||e.publico.includes(st.quem);
+const dias=e=>(!e.prazo||e.status!=='aberto')?null:Math.ceil((Date.parse(e.prazo+'T23:59:59-03:00')-Date.now())/864e5);
+const falta=e=>{const d=dias(e);return d==null?'':d<=0?'último dia':d===1?'falta 1 dia':'faltam '+d+' dias';};
+/* por que o edital aparece para este lugar (mesma regra de serve()) */
+function porque(e,r){const o=e.onde||{}, ufn=UFI[r.uf]?UFI[r.uf].nome:r.uf;
+  if(o.municipios_csv) return r.m+' está na lista oficial de municípios do edital';
+  if(o.ufs&&o.ufs.length===1) return 'o edital vale para '+ufn;
+  if(o.ufs) return 'o edital vale para '+o.ufs.length+' estados, entre eles '+ufn;
+  if(o.biomas) return 'o edital vale para '+(o.biomas.length===1?'o bioma ':'os biomas ')+o.biomas.join(', ')+(r.b?', e o lugar fica na '+r.b:'');
+  return 'o edital vale para todo o Brasil';}
+/* prazo na agenda: link do Google Agenda e arquivo .ics (Outlook, celular) */
+const ymd=(iso,plus=0)=>{const d=new Date(iso+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+plus);return d.toISOString().slice(0,10).replace(/-/g,'');};
+const edURL=e=>'https://geohorus.com/mapa-editais/?edital='+encodeURIComponent(e.id);
+function gcal(e){const u=new URL('https://calendar.google.com/calendar/render');u.searchParams.set('action','TEMPLATE');
+  u.searchParams.set('text','Prazo: '+e.curto);u.searchParams.set('dates',ymd(e.prazo)+'/'+ymd(e.prazo,1));
+  u.searchParams.set('details',e.nome+'\n'+e.prazo_txt+'\nEdital oficial: '+e.link+'\nNo mapa: '+edURL(e));return u.toString();}
+function ics(e){const t=x=>String(x).replace(/[\\;,]/g,c=>'\\'+c).replace(/\n/g,'\\n');
+  const now=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+  const txt=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//GEO HORUS//Mapa de editais//PT','BEGIN:VEVENT','UID:'+e.id+'-'+e.prazo+'@geohorus.com','DTSTAMP:'+now,
+    'DTSTART;VALUE=DATE:'+ymd(e.prazo),'DTEND;VALUE=DATE:'+ymd(e.prazo,1),'SUMMARY:'+t('Prazo: '+e.curto),
+    'DESCRIPTION:'+t(e.nome+'\n'+e.prazo_txt+'\nEdital oficial: '+e.link+'\nNo mapa: '+edURL(e)),'URL:'+e.link,
+    'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+t('Falta 1 semana: '+e.curto),'TRIGGER:-P7D','END:VALARM',
+    'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+t('Amanhã: '+e.curto),'TRIGGER:-P1D','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));a.download='prazo-'+e.id+'.ics';
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
+const agenda=e=>e.status==='aberto'&&e.prazo?`<a class="btn" href="${esc(gcal(e))}" target="_blank" rel="noopener">Pôr no Google Agenda</a><button class="btn ics" type="button">Baixar .ics</button>`:'';
+const diasTag=e=>{const f=falta(e);return f?`<span class="dl${dias(e)<=7?' hot':''}">${f}</span>`:'';};
 const LIST={}; Object.entries(E.listas||{}).forEach(([k,byUf])=>{LIST[k]=new Set();Object.entries(byUf).forEach(([u,ms])=>ms.forEach(m=>LIST[k].add(u+'|'+norm(m))));});
 const inList=(k,uf,m)=>LIST[k]&&LIST[k].has(uf+'|'+norm(m));
 function serve(e,uf,m,b){const o=e.onde||{};
@@ -57,7 +87,7 @@ const MUNS={}; R.forEach(r=>{const k=r.uf+'|'+r.m; (MUNS[k]=MUNS[k]||{m:r.m,uf:r
 const MUNL=Object.values(MUNS);
 R.forEach(r=>{r.ed=ED.filter(e=>serve(e,r.uf,r.m,r.b)).map(e=>e.id);r.open=r.ed.filter(id=>isOpen(EDB[id]));});
 document.getElementById('eyebrow').textContent=UFL.length+' estados · editais conferidos em '+dbr(atual);
-const st={uf:'ALL',types:new Set(['I','T']),q:'',ed:'',ind:'none',chosen:false,fundo:'sat',lyr:{veg:false,rios:false,nasc:false,apcb:false,uc:false,ti:true,semi:true,rec:false}};
+const st={uf:'ALL',types:new Set(['I','T']),q:'',ed:'',quem:'',ind:'none',chosen:false,fundo:'sat',lyr:{veg:false,rios:false,nasc:false,apcb:false,uc:false,ti:true,semi:true,rec:false}};
 try{const s=JSON.parse(localStorage.getItem('gh-mapa-editais4')||'null'); if(s){st.ind=s.ind||'none'; if(s.types&&s.types.length) st.types=new Set(s.types); if(s.lyr) Object.assign(st.lyr,s.lyr); if(s.uf&&(s.uf==='ALL'||UFI[s.uf])) st.uf=s.uf; if(s.ed==='*') st.ed='*'; if(s.fundo==='sat'||s.fundo==='mapa') st.fundo=s.fundo;}}catch(e){}
 const save=()=>{try{localStorage.setItem('gh-mapa-editais4',JSON.stringify({types:[...st.types],ind:st.ind,lyr:st.lyr,fundo:st.fundo,uf:st.uf,ed:st.ed==='*'?'*':''}))}catch(e){}};
 
@@ -182,16 +212,17 @@ map.on('zoomend',()=>{G.rios.eachLayer(l=>l.setStyle&&l.setStyle(rioStyle)); con
 
 let I_pts; const markers=new Map();
 function popup(r){
-  const open=r.open.map(id=>`<span class="tag ${EDB[id].status==='aberto'?'open':'cont'}">${esc(EDB[id].curto)}${EDB[id].prazo?' · até '+dbr(EDB[id].prazo):''}</span>`).join('');
-  const watch=r.ed.filter(id=>!isOpen(EDB[id])).map(id=>`<span class="tag">${esc(EDB[id].curto)}</span>`).join('');
+  const open=r.open.filter(id=>okQuem(EDB[id])).map(id=>{const e=EDB[id];return `<div class="oe"><span class="tag ${e.status==='aberto'?'open':'cont'}">${esc(e.curto)}${e.prazo?' · até '+dbr(e.prazo):''}</span> ${diasTag(e)}<div class="why">Por que aparece: ${esc(porque(e,r))}.</div></div>`;}).join('');
+  const watch=r.ed.filter(id=>!isOpen(EDB[id])&&okQuem(EDB[id])).map(id=>`<span class="tag">${esc(EDB[id].curto)}</span>`).join('');
   const size=r.t==='I'?(r.area?fmt(r.area)+' ha':''):(r.fam!=null?fmt(r.fam)+' famílias':'');
   return `<div class="pp"><h3>${esc(r.n)}</h3><div class="v">${TNAME[r.t]} · ${esc(r.m)}/${r.uf}</div>
   ${r.e?`<div class="k">Povo</div><div class="v">${esc(r.e)}</div>`:''}
   <div class="k">Situação oficial</div><div class="v">${esc(r.s)}${size?' · '+size:''}</div>
   <div class="k">Bioma</div><div class="v">${r.b||'—'}${r.sa?' · semiárido':''}</div>
-  <div class="k">Editais abertos que podem servir</div><div class="v">${open||'Nenhum aberto agora para este lugar.'}</div>
+  <div class="k">Editais abertos que podem servir${st.quem?' · para '+esc(PUBN[st.quem].toLowerCase()):''}</div><div class="v">${open||'Nenhum aberto agora para este lugar.'}</div>
   ${watch?`<div class="k">Para acompanhar</div><div class="v">${watch}</div>`:''}
-  <div class="warn">Cada edital tem regras próprias de quem pode propor e de área. Confira na aba Editais.${r.t==='I'?' Projeto em terra indígena começa pela consulta à organização do povo e passa pela FUNAI.':''}${r.ap?' O ponto está na sede do município; a comunidade fica em outro local.':''}</div></div>`;
+  <div class="warn">Cada edital tem regras próprias de quem pode propor e de área. Confira na aba Editais.${r.t==='I'?' Projeto em terra indígena começa pela consulta à organização do povo e passa pela FUNAI.':''}${r.ap?' O ponto está na sede do município; a comunidade fica em outro local.':''}</div>
+  <div class="pacts"><button type="button" class="btn ficha" data-i="${r.i}">Ficha em PDF</button></div></div>`;
 }
 function order(){
   let op=null; if(I_pts) I_pts.eachLayer(m=>{if(!op&&m.isPopupOpen()) op=m;});
@@ -222,7 +253,7 @@ function render(fit){
   const z=map.getZoom(), sm=z<5?.55:z<6?.75:1;
   F.forEach(r=>{ if(r.lat==null) return;
     const m=L.circleMarker([r.lat,r.lon],{renderer:MAIN,radius:(r.t==='A'?3.4:r.t==='I'?4.2:4.6)*sm,color:css('--panel'),weight:.8,fillColor:C[r.t],fillOpacity:.95});
-    m.bindPopup(()=>popup(r),{maxWidth:320}); I_pts.addLayer(m); markers.set(r.i,m);
+    m.bindPopup(()=>popup(r),{maxWidth:320}); m._ri=r.i; I_pts.addLayer(m); markers.set(r.i,m);
   });
   order();
   document.getElementById('count').textContent=fmt(F.length)+' de '+fmt(R.length);
@@ -283,20 +314,34 @@ function goMun(x){ if(st.uf!=='ALL'&&st.uf!==x.uf){st.uf=x.uf;syncUI();}
   if(matchMedia('(max-width:760px)').matches) document.getElementById('map').scrollIntoView({behavior:'smooth'}); }
 document.getElementById('stat').innerHTML=`<b>${fmt(R.length)}</b> comunidades e territórios · <b>${UFL.length}</b> estados · <b>${ED.filter(isOpen).length}</b> editais abertos`;
 
+/* ---------- quem vai propor (filtro das listas de editais e do pop-up) ---------- */
+function pubTxt(e){return e.publico&&e.publico.length?`<span class="pub">${e.publico.map(k=>esc(PUBN[k])).join(' · ')}</span>`:'';}
+const QBARS=[];
+function quemBar(id,pad){const w=document.createElement('div');w.className='quem'+(pad?' pad':'');
+  w.innerHTML=`<label for="${id}">Quem vai propor?</label><select id="${id}"><option value="">Qualquer um</option>${PUB.map(([k,t])=>`<option value="${k}">${esc(t)}</option>`).join('')}</select><span class="qn" aria-live="polite"></span>`;
+  const s=w.querySelector('select'); s.value=st.quem; s.onchange=()=>setQuem(s.value); QBARS.push(w); return w;}
+function setQuem(v){st.quem=PUBN[v]?v:''; let vis=0,tot=0;
+  document.querySelectorAll('#edlist .ed,#edm-list .er:not(.old)').forEach(el=>{const ok=okQuem(el._e);el.hidden=!ok;});
+  ED.forEach(e=>{tot++;if(okQuem(e))vis++;});
+  QBARS.forEach(w=>{w.querySelector('select').value=st.quem;w.querySelector('.qn').textContent=st.quem?vis+' de '+tot+' editais':'';});
+  if(I_pts) I_pts.eachLayer(m=>{if(m.isPopupOpen()) m.setPopupContent(popup(R[m._ri]));});}
+
 /* ---------- aba editais ---------- */
 const ORD={aberto:0,continuo:1,acompanhar:2};
 document.getElementById('ednote').textContent='Editais de restauração que alcançam os estados do mapa. "Para acompanhar" são programas sem chamada aberta hoje. Edital com prazo vencido sai da lista sozinho. Sempre leia o edital oficial antes de montar uma proposta.';
 const edlist=document.getElementById('edlist');
 [...ED].sort((a,b)=>ORD[a.status]-ORD[b.status]||(a.prazo||'9').localeCompare(b.prazo||'9')).forEach(e=>{
   const n=R.filter(r=>r.ed.includes(e.id)).length;
-  const d=document.createElement('article');d.className='ed';
-  d.innerHTML=`<span class="st ${e.status}">${STL[e.status]}</span><h3>${esc(e.nome)}</h3>
-  <dl><dt>Prazo</dt><dd>${esc(e.prazo_txt)}</dd><dt>Valor</dt><dd>${esc(e.valor)}</dd><dt>Quem pode</dt><dd>${esc(e.quem)}</dd><dt>Onde</dt><dd>${esc(e.onde_txt)}</dd><dt>Financia</dt><dd>${esc(e.financiador)}</dd></dl>
-  <div class="acts">${isOpen(e)&&n?`<button class="btn" type="button">Ver ${fmt(n)} comunidades no mapa</button>`:''}<a class="btn" href="${esc(e.link)}" target="_blank" rel="noopener">Fonte oficial</a></div>
+  const d=document.createElement('article');d.className='ed';d._e=e;
+  d.innerHTML=`<span class="st ${e.status}">${STL[e.status]}</span>${diasTag(e)}<h3>${esc(e.nome)}</h3>
+  <dl><dt>Prazo</dt><dd>${esc(e.prazo_txt)}</dd><dt>Valor</dt><dd>${esc(e.valor)}</dd><dt>Quem pode</dt><dd>${esc(e.quem)}${pubTxt(e)}</dd><dt>Onde</dt><dd>${esc(e.onde_txt)}</dd><dt>Financia</dt><dd>${esc(e.financiador)}</dd></dl>
+  <div class="acts">${isOpen(e)&&n?`<button class="btn" type="button">Ver ${fmt(n)} comunidades no mapa</button>`:''}<a class="btn" href="${esc(e.link)}" target="_blank" rel="noopener">Fonte oficial</a>${agenda(e)}</div>
   <div class="src">Fonte: ${esc(e.fonte)} · conferido em ${dbr(e.conferido)}</div>`;
-  const bt=d.querySelector('button'); if(bt) bt.onclick=()=>{st.ed=e.id;st.uf='ALL';syncUI();setTab('c');render(true);};
+  const bt=d.querySelector('button:not(.ics)'); if(bt) bt.onclick=()=>{st.ed=e.id;st.uf='ALL';syncUI();setTab('c');render(true);};
+  const bi=d.querySelector('button.ics'); if(bi) bi.onclick=()=>ics(e);
   edlist.appendChild(d);
 });
+edlist.before(quemBar('q1',true));
 
 /* ---------- aba camadas ---------- */
 const DET=UFL.filter(u=>(UFI[u].camadas||[]).includes('rios')).join(', ')||'nenhum';
@@ -378,7 +423,8 @@ initWelcome(); initEdModal(); segNow(); fromURL();
 /* link direto: ?edital=rec · ?uf=AL · ?tipos=I,Q · ?q=wassu · ?editais=1 (abre a lista). Com qualquer um deles o pop-up não aparece. */
 function fromURL(){
   let P; try{P=new URLSearchParams(location.search);}catch(e){return;}
-  const ed=P.get('edital'), uf=(P.get('uf')||'').toUpperCase(), tp=(P.get('tipos')||'').toUpperCase().split(',').filter(k=>['A','Q','T','I'].includes(k)), q=P.get('q'), lst=P.get('editais');
+  const ed=P.get('edital'), uf=(P.get('uf')||'').toUpperCase(), tp=(P.get('tipos')||'').toUpperCase().split(',').filter(k=>['A','Q','T','I'].includes(k)), q=P.get('q'), lst=P.get('editais'), qm=P.get('quem');
+  if(qm&&PUBN[qm]) setQuem(qm);
   if(!(ed||uf||tp.length||q||lst)) return;
   if(ed&&EDB[ed]){st.ed=ed;st.types=new Set(['A','Q','T','I']);}
   if(ed==='abertos'){st.ed='*';st.types=new Set(['I','T']);}
@@ -396,6 +442,7 @@ function shareURL(base){const u=new URL(base||'https://geohorus.com/mapa-editais
   if(st.uf!=='ALL') u.searchParams.set('uf',st.uf);
   if(st.types.size&&st.types.size<4) u.searchParams.set('tipos',[...st.types].join(','));
   if(st.q&&st.q.trim()) u.searchParams.set('q',st.q.trim());
+  if(st.quem) u.searchParams.set('quem',st.quem);
   return u.toString();}
 document.getElementById('btn-full').onclick=e=>{e.preventDefault(); const u=shareURL(new URL(location.pathname,location.href).toString()); try{window.top.location.href=u;}catch(x){window.open(u,'_blank');}};
 document.getElementById('btn-share').onclick=async()=>{const url=shareURL();
@@ -451,6 +498,32 @@ function initWelcome(){
   load(); go.focus({preventScroll:true}); {const sh=W.querySelector('.sheet');if(sh)sh.scrollTop=0;}
 }
 
+/* ---------- ficha da comunidade (impressão / salvar em PDF pelo navegador) ---------- */
+function ficha(r){ if(!r) return;
+  let F=document.getElementById('ficha'); if(!F){F=document.createElement('div');F.id='ficha';document.body.appendChild(F);}
+  const hojeBR=new Date().toLocaleDateString('pt-BR');
+  const size=r.t==='I'?(r.area?fmt(r.area)+' ha':''):(r.fam!=null?fmt(r.fam)+' famílias':'');
+  const ab=r.open.map(id=>EDB[id]).filter(okQuem), ac=r.ed.map(id=>EDB[id]).filter(e=>!isOpen(e)&&okQuem(e));
+  const mapa=new URL('https://geohorus.com/mapa-editais/'); mapa.searchParams.set('q',r.n);
+  const linha=(k,v)=>v?`<tr><th>${k}</th><td>${esc(v)}</td></tr>`:'';
+  F.innerHTML=`<header><div class="fm">GEO HORUS</div><div class="fd">Ficha da comunidade · gerada em ${hojeBR}</div></header>
+  <h1>${esc(r.n)}</h1><p class="fs">${TNAME[r.t]} · ${esc(r.m)}/${r.uf}</p>
+  <table>${linha('Povo',r.e)}${linha('Situação oficial',r.s)}${linha(r.t==='I'?'Área':'Famílias',size)}${linha('Bioma',(r.b||'—')+(r.sa?' · semiárido':''))}
+  ${linha('Coordenadas',r.lat!=null?fmt(r.lat,5)+', '+fmt(r.lon,5)+(r.ap?' (sede do município; a comunidade fica em outro local)':''):'')}</table>
+  <h2>Editais abertos que podem servir${st.quem?' · para '+esc(PUBN[st.quem].toLowerCase()):''}</h2>
+  ${ab.length?ab.map(e=>`<div class="fe"><h3>${esc(e.nome)}</h3><dl><dt>Prazo</dt><dd>${esc(e.prazo_txt)}${falta(e)?' ('+falta(e)+')':''}</dd><dt>Valor</dt><dd>${esc(e.valor)}</dd><dt>Quem pode</dt><dd>${esc(e.quem)}</dd><dt>Por que aparece</dt><dd>${esc(porque(e,r))}</dd><dt>Edital oficial</dt><dd class="u">${esc(e.link)}</dd></dl></div>`).join(''):'<p>Nenhum edital aberto agora para este lugar.</p>'}
+  ${ac.length?`<h2>Para acompanhar</h2><ul>${ac.map(e=>`<li><b>${esc(e.curto)}</b>: ${esc(e.prazo_txt)}</li>`).join('')}</ul>`:''}
+  <p class="fn">Cada edital tem regras próprias de quem pode propor e de área: leia sempre o edital oficial antes de montar uma proposta.${r.t==='I'?' Projeto em terra indígena começa pela consulta à organização do povo e passa pela FUNAI.':''}</p>
+  <footer><p>Dados das comunidades: ${esc(String(B.fontes||'').replace(/[.\s]+$/,''))}. Editais conferidos pela GEO HORUS em ${dbr(atual)}.</p>
+  <p>Ver no mapa: <span class="u">${esc(mapa.toString())}</span></p>
+  <p class="fc"><b>GEO HORUS</b> · mapas, diagnóstico e apoio a propostas de edital · WhatsApp (82) 98853-7763 · geohorus.com</p></footer>`;
+  const fim=()=>{document.body.classList.remove('ficha-on');removeEventListener('afterprint',fim);};
+  document.body.classList.add('ficha-on'); addEventListener('afterprint',fim);
+  const t0=document.title; document.title='Ficha - '+r.n+' - GEO HORUS';
+  setTimeout(()=>{window.print(); document.title=t0;},50);
+}
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('.ficha[data-i]'); if(b) ficha(R[+b.dataset.i]);});
+
 /* ---------- lista de editais cadastrados ---------- */
 var openEd=()=>{};
 function initEdModal(){
@@ -459,12 +532,14 @@ function initEdModal(){
   const c=s=>ED.filter(e=>e.status===s).length;
   document.getElementById('ned').textContent=ED.length;
   document.getElementById('edm-sum').innerHTML=`<span><b>${ED.length}</b> cadastrados</span><span><b>${c('aberto')}</b> abertos com prazo</span><span><b>${c('continuo')}</b> em fluxo contínuo</span><span><b>${c('acompanhar')}</b> para acompanhar</span><span>Conferidos em <b>${dbr(atual)}</b></span>`;
-  const row=(e,isOld)=>{const n=R.filter(r=>r.ed.includes(e.id)).length; const d=document.createElement('article');d.className='er'+(isOld?' old':'');
+  const row=(e,isOld)=>{const n=R.filter(r=>r.ed.includes(e.id)).length; const d=document.createElement('article');d.className='er'+(isOld?' old':'');d._e=e;
     d.innerHTML=`<h3>${esc(e.nome)}</h3><span class="st ${e.status}">${isOld?'Encerrado':STL[e.status]}</span>
-    <div class="meta"><b>Prazo:</b> ${esc(e.prazo_txt)}<br><b>Valor:</b> ${esc(e.valor)}<br><b>Quem pode:</b> ${esc(e.quem)}<br><b>Onde:</b> ${esc(e.onde_txt)}</div>
-    <div class="acts">${!isOld&&isOpen(e)&&n?`<button class="btn" type="button">Ver ${fmt(n)} lugares no mapa</button>`:''}<a class="btn" href="${esc(e.link)}" target="_blank" rel="noopener">Fonte oficial</a></div>`;
-    const bt=d.querySelector('button'); if(bt) bt.onclick=()=>{st.ed=e.id;st.uf='ALL';st.types=new Set(['A','Q','T','I']);st.chosen=true;save();syncUI();segNow();setTab('c');M.hidden=true;render(true);};
+    <div class="meta"><b>Prazo:</b> ${esc(e.prazo_txt)}${isOld?'':' '+diasTag(e)}<br><b>Valor:</b> ${esc(e.valor)}<br><b>Quem pode:</b> ${esc(e.quem)}${pubTxt(e)||'<br>'}<b>Onde:</b> ${esc(e.onde_txt)}</div>
+    <div class="acts">${!isOld&&isOpen(e)&&n?`<button class="btn" type="button">Ver ${fmt(n)} lugares no mapa</button>`:''}<a class="btn" href="${esc(e.link)}" target="_blank" rel="noopener">Fonte oficial</a>${isOld?'':agenda(e)}</div>`;
+    const bi=d.querySelector('button.ics'); if(bi) bi.onclick=()=>ics(e);
+    const bt=d.querySelector('button:not(.ics)'); if(bt) bt.onclick=()=>{st.ed=e.id;st.uf='ALL';st.types=new Set(['A','Q','T','I']);st.chosen=true;save();syncUI();segNow();setTab('c');M.hidden=true;render(true);};
     return d;};
+  lst.before(quemBar('q2'));
   lst.innerHTML=''; [...ED].sort((a,b)=>ORD[a.status]-ORD[b.status]||(a.prazo||'9').localeCompare(b.prazo||'9')).forEach(e=>lst.appendChild(row(e,false)));
   if(old.length){const dt=document.createElement('details');dt.className='old';dt.innerHTML=`<summary>Encerrados recentemente (${old.length})</summary>`;old.forEach(e=>dt.appendChild(row(e,true)));lst.appendChild(dt);}
   openEd=()=>{M.hidden=false; setTimeout(()=>document.getElementById('edm-x').focus(),30);};

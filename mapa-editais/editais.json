@@ -12,6 +12,10 @@
    "prazo_txt": "os dois ciclos do edital fecharam (o 2º em 14/12/2026); acompanhar o resultado e a próxima rodada do Floresta Viva Caatinga",
    "valor": "R$ 27,6 milhões no ciclo; 50 a 100 ha por projeto",
    "quem": "Instituição sem fins lucrativos com 2 anos ou mais; órgãos públicos estaduais e federais",
+   "publico": [
+    "org",
+    "pub"
+   ],
    "onde_txt": "Só municípios da Caatinga com prioridade C4 ou C5 (lista oficial da FBDS), em AL, BA, CE, MG, PB, PE, PI, RN e SE",
    "onde": {
     "municipios_csv": "recaatingar_municipios_elegiveis.csv"
@@ -30,6 +34,9 @@
    "prazo_txt": "1ª etapa (registro) até 08/01/2027; proposta completa só para convidados",
    "valor": "€ 60 mil a € 200 mil por projeto, 1 a 2 anos",
    "quem": "Organização local sem fins lucrativos, 3 anos ou mais, receita média de € 60 mil a € 500 mil por ano; proposta em inglês",
+   "publico": [
+    "org"
+   ],
    "onde_txt": "Brasil todo (país elegível à ajuda oficial, lista OCDE); tema: soluções baseadas na natureza",
    "onde": {},
    "link": "https://iki-small-grants.de/funding/",
@@ -46,6 +53,9 @@
    "prazo_txt": "chamada anual; a última conferida (2024) fechou em 17/05/2024 e a próxima ainda não saiu",
    "valor": "até € 12.500 por projeto (edição 2024); o projeto termina no mesmo ano",
    "quem": "ONGs e instituições sem fins lucrativos do Nordeste",
+   "publico": [
+    "org"
+   ],
    "onde_txt": "Os nove estados do Nordeste",
    "onde": {
     "ufs": [
@@ -74,6 +84,7 @@
    "prazo_txt": "anunciado em abril/2026; edital ainda não publicado",
    "valor": "até R$ 100 milhões no programa",
    "quem": "a definir no edital",
+   "publico": [],
    "onde_txt": "Sergipe: Caatinga, manguezais e restingas",
    "onde": {
     "ufs": [
@@ -94,6 +105,9 @@
    "prazo_txt": "ciclo 2 encerrado em maio/2026; próximo ciclo sem data",
    "valor": "R$ 170 mil a R$ 2,8 milhões por proposta, em 6 anos (ciclo 2)",
    "quem": "Organização com CNPJ de 2 anos ou mais atuando no Pará",
+   "publico": [
+    "org"
+   ],
    "onde_txt": "Só Pará",
    "onde": {
     "ufs": [
@@ -114,6 +128,10 @@
    "prazo_txt": "sem chamada aberta; a última (Amazônia) fechou em 31/08/2026",
    "valor": "varia por chamada",
    "quem": "Organizações de base comunitária",
+   "publico": [
+    "org",
+    "com"
+   ],
    "onde_txt": "Cerrado, Caatinga e Amazônia",
    "onde": {
     "biomas": [
@@ -136,6 +154,10 @@
    "prazo_txt": "nenhuma chamada de restauração aberta em 24/11/2026",
    "valor": "varia por chamada",
    "quem": "Grupos e organizações comunitárias (aceita grupo sem CNPJ via organização parceira)",
+   "publico": [
+    "org",
+    "com"
+   ],
    "onde_txt": "Mata Atlântica",
    "onde": {
     "biomas": [
@@ -156,6 +178,9 @@
    "prazo_txt": "sem chamada aberta; novas chamadas dependem de novos aportes",
    "valor": "varia por chamada",
    "quem": "Organizações selecionadas pelos parceiros gestores de cada região",
+   "publico": [
+    "org"
+   ],
    "onde_txt": "Amazônia Legal",
    "onde": {
     "ufs": [
@@ -184,6 +209,9 @@
    "prazo_txt": "propostas até 02/12/2026 (fechado); acompanhar o resultado e uma nova rodada",
    "valor": "R$ 17,76 milhões, cerca de 7 projetos; mínimo 100 ha cada",
    "quem": "Associação, fundação ou cooperativa sem fins lucrativos com CNPJ de 2 anos ou mais",
+   "publico": [
+    "org"
+   ],
    "onde_txt": "44 municípios da Bahia nas bacias das usinas de Sobradinho e Itaparica (lista no regulamento)",
    "onde": {
     "so_lista": true
@@ -202,6 +230,9 @@
    "prazo_txt": "inscrição até 31/03/2027",
    "valor": "até R$ 8 mil por família (2 parcelas anuais de R$ 4 mil)",
    "quem": "Famílias de povos e comunidades tradicionais em florestas públicas federais em regularização (a família se inscreve, não a associação)",
+   "publico": [
+    "com"
+   ],
    "onde_txt": "Só Acre e Amazonas",
    "onde": {
     "ufs": [
@@ -223,6 +254,9 @@
    "prazo_txt": "minuta discutida no comitê gestor do fundo; edital ainda não lançado",
    "valor": "ainda não divulgado",
    "quem": "Apoio a coleções de sementes mantidas por povos indígenas, comunidades quilombolas, povos tradicionais e agricultores familiares (conferir no edital quando sair)",
+   "publico": [
+    "com"
+   ],
    "onde_txt": "Brasil todo",
    "onde": {},
    "link": "https://www.gov.br/mma/pt-br/assuntos/bioeconomia/patrimonio-genetico/reparticao-de-beneficios/fundo-nacional-para-a-reparticao-de-beneficios/comite-gestor-fnrb/22_RO_CGFNRB_Item5.MinutaEditalApoioonfarmSabereseSementes.pdf",
@@ -240,6 +274,9 @@
    "prazo_txt": "até 01/02/2027, 18h30 (Brasília)",
    "valor": "R$ 2 a 5 milhões por projeto (R$ 150,9 milhões no total); pelo menos 30% para instituições do Norte, Nordeste e Centro-Oeste",
    "quem": "Pesquisador doutor ligado a uma ICT, com outra instituição de pesquisa parceira e pelo menos um município (ou consórcio) com termo de anuência",
+   "publico": [
+    "pesq"
+   ],
    "onde_txt": "Brasil todo",
    "onde": {},
    "link": "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-27-2026/Chamada_27_2026___Vulnerabilidades.pdf",
@@ -257,6 +294,12 @@
    "prazo_txt": "inscrição até 31/01/2027",
    "valor": "11 prêmios em 9 categorias, R$ 110 mil no total",
    "quem": "Pessoa física ou jurídica que usa dados do MapBiomas em pesquisa, gestão, fiscalização ou projeto",
+   "publico": [
+    "pesq",
+    "org",
+    "pub",
+    "emp"
+   ],
    "onde_txt": "Brasil todo",
    "onde": {},
    "link": "https://brasil.mapbiomas.org/premio-mapbiomas/",
@@ -274,6 +317,10 @@
    "prazo_txt": "até 30/04/2027, 17h (Brasília)",
    "valor": "R$ 120 milhões de subvenção no total",
    "quem": "Empresa junto com cooperativa da agricultura familiar (CAF, 70% ou mais de agricultores familiares); foco em máquinas, beneficiamento e pesca artesanal",
+   "publico": [
+    "emp",
+    "org"
+   ],
    "onde_txt": "Brasil todo",
    "onde": {},
    "link": "https://www.finep.gov.br/e/chamada-publica/222684/1060720",
@@ -290,6 +337,9 @@
    "prazo_txt": "propostas de 10/12 a 23/12/2026, pelo SEI (peticionamento \"Edital IEF 05/2026 – RESTAMB\")",
    "valor": "até R$ 64,6 milhões em contrato de gestão de 5 anos",
    "quem": "Entidade privada sem fins lucrativos (precisa se qualificar como Organização Social em MG antes de assinar o contrato)",
+   "publico": [
+    "org"
+   ],
    "onde_txt": "Minas Gerais, só nos 77 municípios do Polo Mariana da bacia do Rio Doce (Tabela 01 do Termo de Referência): regularização ambiental, restauração e pagamento por serviços ambientais",
    "onde": {
     "municipios_csv": "ief05_polo_mariana_mg.csv"
@@ -308,6 +358,9 @@
    "prazo_txt": "prorrogada até 29/01/2027, às 16h59 (horário de Brasília); o prazo inicial era 30/12/2026",
    "valor": "R$ 225 milhões no total; R$ 5 a 10 mi (eixo I), R$ 10 a 20 mi (eixo II), até R$ 23 mi juntando os dois",
    "quem": "Entidade privada sem fins lucrativos com sede em MG ou ES e experiência com atingidos ou desenvolvimento territorial",
+   "publico": [
+    "org"
+   ],
    "onde_txt": "49 municípios do acordo do Rio Doce (38 em MG e 11 no ES); não é restauração: economia solidária, resiliência e empreendimentos produtivos",
    "onde": {
     "municipios_csv": "acordo_rio_doce_49.csv"
@@ -326,6 +379,9 @@
    "prazo_txt": "inscrições encerradas em 2026 ⚠️ (data exata não conferida no site do BNDES); vigiar nova rodada",
    "valor": "cerca de R$ 618 milhões para restaurar 12.500 ha ⚠️ (valores da imprensa)",
    "quem": "Organizações que executam restauração (ver regras no edital)",
+   "publico": [
+    "org"
+   ],
    "onde_txt": "Bacia do Rio Doce em MG e ES",
    "onde": {
     "so_lista": true
@@ -344,6 +400,9 @@
    "prazo_txt": "a edição 03/2025 fechou em 25/01/2026 e já tem resultado; o programa repete (houve também o Plantar Juntos Manguezal em 2024)",
    "valor": "R$ 20 milhões na edição 03/2025",
    "quem": "Organizações socioambientais sem fins lucrativos",
+   "publico": [
+    "org"
+   ],
    "onde_txt": "Pernambuco: recuperação da vegetação nativa",
    "onde": {
     "ufs": [
@@ -364,6 +423,10 @@
    "prazo_txt": "1ª edição (Cunha) em abril/2026; 2ª edição (Edital FF nº 060/2026) recebeu inscrições até 30/11/2026 ⚠️ (data pela imprensa); vigiar a próxima",
    "valor": "até R$ 36 mil por produtor e até R$ 250 mil por organização",
    "quem": "Produtor rural (agricultor familiar e pequeno proprietário, com CAR) e organizações da sociedade civil com 12 meses ou mais",
+   "publico": [
+    "prod",
+    "org"
+   ],
    "onde_txt": "São Paulo: Cunha, Campos do Jordão, Santo Antônio do Pinhal, São Bento do Sapucaí, São Luiz do Paraitinga, Bom Sucesso de Itararé e Itararé",
    "onde": {
     "municipios_csv": "psa_araucaria_sp.csv"
@@ -383,6 +446,9 @@
    "prazo_txt": "pré-proposta por e-mail fechou em 04/12/2026; proposta completa até 22/02/2027 só para quem foi convidado",
    "valor": "R$ 15 milhões no total",
    "quem": "Pesquisador de instituição de SP (consultar a FAPESP sobre elegibilidade); uma proposta por pesquisador",
+   "publico": [
+    "pesq"
+   ],
    "onde_txt": "Pesquisa em São Paulo (biodiversidade e serviços ecossistêmicos aplicados a políticas públicas)",
    "onde": {
     "ufs": [
@@ -403,6 +469,10 @@
    "prazo_txt": "1º ciclo fechou em 08/09/2026; o edital vale 36 meses e o Ibama vai abrir novos ciclos",
    "valor": "até R$ 62 mil por hectare; projeto de 4 a 10 anos, pode ser dividido em cotas de 1 ha",
    "quem": "Instituição sem fins lucrativos, cooperativa ou órgão público com 3 anos ou mais e 2 projetos iguais já concluídos",
+   "publico": [
+    "org",
+    "pub"
+   ],
    "onde_txt": "Brasil todo",
    "onde": {},
    "link": "https://www.gov.br/ibama/pt-br/servicos/conversao-multas-ambientais/arquivos/2026/20260716_Edital_22_SEI_27826658_sem_anexos.pdf",
@@ -419,6 +489,9 @@
    "prazo_txt": "propostas até 15/06/2026 (fechado); acompanhar o resultado e uma nova rodada",
    "valor": "até R$ 70,5 milhões, cerca de 30 projetos, execução em até 48 meses",
    "quem": "Associação, fundação privada ou cooperativa sem fins lucrativos com 2 anos ou mais de CNPJ e experiência em conservação ou recuperação de áreas",
+   "publico": [
+    "org"
+   ],
    "onde_txt": "Piauí: 23 municípios da bacia do Parnaíba (Anexo A do edital), com prioridade para a área da UHE Boa Esperança",
    "onde": {
     "municipios_csv": "floresta_viva_parnaiba_pi.csv"
@@ -437,6 +510,11 @@
    "prazo_txt": "cadastro da entidade no Convênios Web até 05/02/2027; envio do projeto até 26/02/2027",
    "valor": "R$ 28 milhões no total; de R$ 500 mil a R$ 2 milhões por projeto, com contrapartida mínima de 20%",
    "quem": "Instituição pública ou privada sem fins lucrativos sediada no Nordeste (ou norte de MG e ES); as privadas com 3 anos ou mais e experiência no tema. Projetos de pesquisa, inovação e difusão tecnológica em bioeconomia e uso sustentável dos recursos naturais",
+   "publico": [
+    "org",
+    "pub",
+    "pesq"
+   ],
    "onde_txt": "Estados do Nordeste e municípios do norte de Minas Gerais e do Espírito Santo da área do Banco do Nordeste",
    "onde": {
     "ufs": [
@@ -1213,5 +1291,6 @@
     "Sooretama"
    ]
   }
- }
+ },
+ "_publico": "Quem pode propor (filtro do mapa): org = associação, ONG, fundação ou cooperativa sem fins lucrativos; com = grupo comunitário ou família; pub = órgão público; prod = produtor rural; pesq = universidade ou pesquisador; emp = empresa. Lista vazia = ainda não definido no edital."
 }
