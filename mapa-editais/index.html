@@ -241,6 +241,25 @@ select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8p
 .mt b{font-family:var(--f-mono);font-weight:500}
 .updbadge{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font:500 11.5px var(--f-body);color:var(--muted);box-shadow:0 2px 10px rgba(0,0,0,.08)}
 .updbadge b{color:var(--ink);font-family:var(--f-mono);font-weight:500}
+.vised{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.1);font-size:12.5px;max-width:300px;width:max-content}
+.vised summary{cursor:pointer;padding:6px 10px;font-weight:600;list-style-position:inside}
+.vised summary b{font-family:var(--f-mono);font-weight:500;color:var(--st-open)}
+.vis-list{display:grid;gap:2px;padding:0 6px 4px;max-height:38vh;overflow:auto}
+.vis-list .ve{display:grid;text-align:left;border:0;background:none;border-radius:6px;padding:5px 6px;cursor:pointer;font:inherit;color:var(--ink);border-left:3px solid var(--line)}
+.vis-list .ve.open{border-left-color:var(--st-open)}
+.vis-list .ve:hover,.vis-list .ve:focus-visible{background:var(--accent-soft)}
+.vis-list .ve .nm{font-weight:600;font-size:12.5px}
+.vis-list .ve .mt2{font-family:var(--f-mono);font-size:10.5px;color:var(--muted)}
+.vis-list .ve.clr{font-size:11.5px;color:var(--muted);border-left-color:transparent}
+.vis-list .none{margin:4px 6px 6px;color:var(--muted)}
+.vised .vnote{margin:0;padding:0 12px 8px;font-size:10.5px;color:var(--muted)}
+.leaflet-tooltip.cl{background:rgba(255,255,255,.88);border:0;box-shadow:none;padding:0 4px;border-radius:3px;font:500 10.5px var(--f-body);color:#13262a;white-space:nowrap}
+.leaflet-tooltip.cl::before{display:none}
+.wamb{border:1px solid var(--line);border-radius:10px;padding:8px 12px 10px;margin:4px 0 0}
+.wamb legend{font-weight:600;font-size:13px;padding:0 4px}
+.wamb legend small{font-weight:400;color:var(--muted);font-size:11.5px}
+.wambg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 12px}
+@media (max-width:760px){.wambg{grid-template-columns:1fr 1fr}.vised{max-width:calc(100vw - 90px)}}
 .zoomhint{top:auto;bottom:max(90px,env(safe-area-inset-bottom,0px))}
 .seg{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .seg .now{flex:1;min-width:0;font-size:12px;color:var(--muted);line-height:1.35}
@@ -395,6 +414,7 @@ a.mt{text-decoration:none;display:inline-block}
         <a class="mt" id="btn-full" href="/mapa-editais/" target="_top" hidden>Tela cheia ↗</a>
       </div>
       <div class="updbadge" id="updbadge">Última atualização: <b id="upd2">…</b></div>
+      <details class="vised" id="vised" hidden><summary>Editais nesta área · <b id="vis-n"></b></summary><div class="vis-list" id="vis-list"></div><p class="vnote">Muda sozinho quando você move ou aproxima o mapa.</p></details>
     </div>
     <div class="zoomhint" id="zhint" hidden>Aproxime para ver as nascentes estimadas</div>
     <div class="stamp" aria-label="Autoria">
@@ -414,9 +434,9 @@ a.mt{text-decoration:none;display:inline-block}
       <div><div class="group-label">Estado</div><select id="w-uf" aria-label="Estado"><option>Carregando…</option></select></div>
       <div style="display:grid;gap:8px">
         <label class="chk"><input type="checkbox" id="w-open"><span>Só lugares com edital aberto agora</span></label>
-        <label class="chk"><input type="checkbox" id="w-amb"><span>Camadas ambientais<small>vegetação, rios, nascentes e UCs (mais pesado)</small></span></label>
       </div>
     </div>
+    <fieldset class="wamb"><legend>Informações ambientais <small>começam desligadas; ligue só o que precisar</small></legend><div class="wambg" id="w-amb"></div></fieldset>
     <div class="or">ou procure pelo nome</div>
     <form class="wsearch" id="w-form"><input id="w-q" class="search" type="search" placeholder="Ex.: Wassu Cocal, Xukuru, Muquém, Palmeira dos Índios" aria-label="Procurar pelo nome" autocomplete="off"><button class="btn" type="submit">Procurar</button></form>
     <div class="wfoot">
@@ -436,5 +456,5 @@ a.mt{text-decoration:none;display:inline-block}
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" integrity="sha512-BwHfrr4c9kmRkLw6iXFdzcdWV/PGkVgiIyIWLLlTSXzWQzxuSg4DiQUCpauz/EWjgk5TYQqX/kvn9pG1NpYfqg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="app-20261215b.js"></script>
+<script src="app-20261215c.js"></script>
 </body></html>
