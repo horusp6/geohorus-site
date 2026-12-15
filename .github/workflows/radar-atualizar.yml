@@ -50,7 +50,9 @@ jobs:
           arq = Path(sys.argv[1])
           novos = json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else []
           repo = os.environ["GITHUB_REPOSITORY"]
+          sem_men = lambda t: str(t).replace("@", "@\u200b")  # texto de fora não pode mencionar ninguém no GitHub
           for c in novos[:3]:
+              c = {k: sem_men(v) for k, v in c.items()}
               titulo = ("Edital para conferir: " + c["titulo"])[:200]
               corpo = (
                   "O robô do Radar viu esta chamada numa fonte oficial e ela ainda não está no mapa de editais.\n\n"
