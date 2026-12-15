@@ -1,0 +1,147 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="canonical" href="https://geohorus.com/leis-ambientais/">
+<title>Leis ambientais em mapa mental · GEO HORUS</title>
+<meta name="description" content="Mapa mental das leis ambientais do Brasil: filtre por tema, estado e esfera, busque por assunto (rios, fauna, reserva legal, queimadas) e veja as versões antigas de cada lei. Só fontes oficiais.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#F3F6F6;--card:#FFFFFF;--ink:#0B3439;--muted:#56706F;--line:#D5E0DF;--accent:#0B3439;--accent-soft:#E3EEEC;
+--vig:#1F7A4D;--vig-soft:#E2F1E7;--alt:#2E8C80;--rev:#A4532B;--rev-soft:#F7E9DF;--warn:#B87400;--hl:#F0A623;
+--f-head:"Archivo","Helvetica Neue",Arial,sans-serif;--f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.45 var(--f-body)}
+body{display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+a{color:var(--alt)}
+button,select,input{font:inherit;color:inherit}
+.topo{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--accent);color:#fff}
+.topo h1{font:800 17px/1.15 var(--f-head);margin:0;letter-spacing:.2px}
+.topo .marca{font:600 11px var(--f-mono);letter-spacing:1.5px;opacity:.75;text-transform:uppercase}
+.topo .data{margin-left:auto;font:500 12px var(--f-mono);opacity:.85;white-space:nowrap}
+.barra{background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;flex-direction:column;gap:8px}
+.linha{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.busca{flex:1 1 320px;position:relative}
+.busca input{width:100%;padding:9px 12px 9px 34px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.busca input:focus{outline:2px solid var(--alt);outline-offset:0;border-color:transparent}
+.busca svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);opacity:.55}
+select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.tog{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;user-select:none}
+.tog input{accent-color:var(--rev)}
+.filtros{display:contents}#btnFiltros{display:none}
+.resultado.min ul,.resultado.min .vazio{display:none}.resultado h3{cursor:default}
+.vistas{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.vistas button{border:0;background:#fff;padding:8px 12px;cursor:pointer}
+.vistas button[aria-pressed=true]{background:var(--accent);color:#fff}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+.chips .rot{font:600 11px var(--f-mono);text-transform:uppercase;letter-spacing:1px;color:var(--muted);align-self:center;white-space:nowrap;margin-right:2px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;white-space:nowrap;cursor:pointer;font-size:13px}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.palco{flex:1;display:flex;min-height:0;position:relative}
+#mapa{flex:1;min-width:0;position:relative;overflow:hidden;touch-action:none;cursor:grab;background:
+ radial-gradient(circle at 1px 1px,#d9e3e2 1px,transparent 0) 0 0/22px 22px}
+#mapa.arrastando{cursor:grabbing}
+#mapa svg{width:100%;height:100%;display:block}
+.zoom{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.zoom button{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font:600 18px var(--f-body)}
+.legenda{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;display:flex;flex-direction:column;gap:4px;z-index:2}
+.legenda span{display:flex;align-items:center;gap:7px}
+.sw{width:22px;height:12px;border-radius:3px;display:inline-block}
+.resultado{position:absolute;left:12px;top:12px;max-width:min(360px,calc(100% - 24px));max-height:45%;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 4px 18px rgba(11,52,57,.12);z-index:3}
+.resultado h3{margin:0;padding:9px 12px;font:600 13px var(--f-body);border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;gap:8px}
+.resultado h3 button{border:0;background:none;cursor:pointer;color:var(--muted)}
+.resultado ul{list-style:none;margin:0;padding:4px 0}
+.resultado li button{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 12px;cursor:pointer}
+.resultado li button:hover{background:var(--accent-soft)}
+.resultado .n{font-weight:600}.resultado .s{font-size:12px;color:var(--muted)}
+.ficha{width:400px;max-width:100%;background:#fff;border-left:1px solid var(--line);overflow:auto;padding:16px 18px 28px;position:relative}
+.ficha .fechar{position:absolute;right:10px;top:10px;border:0;background:var(--accent-soft);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:16px}
+.ficha h2{font:800 19px/1.2 var(--f-head);margin:2px 36px 4px 0}
+.ficha .num{font:500 13px var(--f-mono);color:var(--muted)}
+.selo{display:inline-block;padding:2px 9px;border-radius:999px;font:600 12px var(--f-body);margin:8px 6px 0 0}
+.selo.vig{background:var(--vig-soft);color:var(--vig)}.selo.alt{background:var(--accent-soft);color:var(--alt)}
+.selo.rev{background:var(--rev-soft);color:var(--rev)}.selo.esf{background:#EEF1F4;color:#3C4A5C}
+.ficha h4{font:600 11px var(--f-mono);text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin:18px 0 6px}
+.ficha p{margin:6px 0}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tags button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 9px;font-size:12px;cursor:pointer}
+.oficial{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:8px 12px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600}
+.conf{font-size:12px;color:var(--muted);margin-top:6px}
+.aviso{font-size:12px;background:#FFF6E2;border:1px solid #F1D9A6;color:#6B4A00;border-radius:8px;padding:7px 9px;margin-top:10px}
+.vers{border:1px solid var(--line);border-radius:10px;padding:8px 10px 4px;margin:8px 0}
+.vers b{font:600 13px var(--f-body)}
+.vt{border-left:4px solid var(--rev);background:var(--rev-soft);border-radius:0 8px 8px 0;padding:6px 9px;margin:7px 0;font-size:13px}
+.vt.atual{border-left-color:var(--vig);background:var(--vig-soft)}
+.vt .per{font:600 12px var(--f-mono)}.vt .qual{font-size:12px;color:var(--muted)}
+.vt:not(.atual) .tx{color:#6d4a37}
+.alts{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.alts li{position:relative;padding:3px 0 7px 14px;font-size:13px}
+.alts li::before{content:"";position:absolute;left:-6px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--alt);border:2px solid #fff}
+.alts li.sem::before{background:#9aa9a8}
+.alts .d{font:500 12px var(--f-mono);color:var(--muted)}
+.rels a{cursor:pointer}
+.lista{flex:1;overflow:auto;padding:14px 16px 40px}
+.lista h3{font:800 15px var(--f-head);margin:18px 0 8px}
+.cartao{background:#fff;border:1px solid var(--line);border-left:5px solid var(--vig);border-radius:10px;padding:10px 12px;margin:0 0 8px;cursor:pointer}
+.cartao.rev{border-left-color:var(--rev);border-left-style:dashed;background:#fffaf6}
+.cartao.sub{margin-left:22px}.cartao.sub2{margin-left:44px}
+.cartao .t{font-weight:600}.cartao .m{font-size:12px;color:var(--muted)}
+.vazio{padding:30px;color:var(--muted);text-align:center}
+.rodape{font-size:12px;color:var(--muted);padding:8px 16px;border-top:1px solid var(--line);background:#fff}
+/* nós do mapa */
+.no rect{stroke-width:1.5}
+.no text{font-family:var(--f-body);pointer-events:none}
+.no{cursor:pointer}.no:focus{outline:none}.no:focus rect.caixa{stroke:var(--hl);stroke-width:3}
+.no.apagado{opacity:.18}
+.no.achado rect.caixa{stroke:var(--hl);stroke-width:3}
+.no.sel rect.caixa{stroke:var(--ink);stroke-width:3}
+.lig{fill:none;stroke:#9fb4b2;stroke-width:1.6}
+.lig.rev{stroke:var(--rev);stroke-dasharray:5 4}
+.lig.apagado{opacity:.15}
+@media (max-width:760px){
+ .topo h1{font-size:15px}.topo .marca{display:none}
+ .ficha{position:absolute;left:0;right:0;bottom:0;width:auto;max-height:68%;border-left:0;border-top:1px solid var(--line);border-radius:14px 14px 0 0;box-shadow:0 -6px 24px rgba(11,52,57,.18);z-index:5}
+ .legenda{display:none}
+ .topo{padding:8px 12px}.topo .data{display:none}
+ .barra{padding:8px 12px;gap:6px}
+ .busca{flex-basis:100%}
+ #btnFiltros{display:inline-flex}
+ .filtros{display:none;width:100%;flex-wrap:wrap;gap:6px}.filtros.aberto{display:flex}
+ .filtros select{flex:1 1 45%}
+ .vistas{margin-left:auto}
+ .resultado h3{cursor:pointer}
+ .resultado{max-height:32%}
+ .rodape{font-size:11px;padding:6px 12px}
+}
+</style></head><body>
+<header class="topo"><div><div class="marca">GEO HORUS · protótipo</div><h1>Leis ambientais do Brasil em mapa mental</h1></div><div class="data" id="data"></div></header>
+<div class="barra">
+ <div class="linha">
+  <label class="busca"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+   <input id="q" type="search" placeholder="Buscar: rio, nascente, queimada, 12.651, reserva legal..." autocomplete="off" aria-label="Buscar por palavra, número ou assunto"></label>
+  <button class="tog" id="btnFiltros" aria-expanded="false" aria-controls="filtros">Filtros ▾</button>
+  <div class="filtros" id="filtros">
+  <select id="tema" aria-label="Tema"><option value="">Todos os temas</option></select>
+  <select id="esfera" aria-label="Esfera"><option value="">Todas as esferas</option><option value="federal">Federal</option><option value="estadual">Estadual</option><option value="municipal">Municipal</option></select>
+  <select id="uf" aria-label="Estado"><option value="">Todos os estados</option></select>
+  <label class="tog"><input type="checkbox" id="antigas" checked> Versões antigas</label>
+  </div>
+  <div class="vistas" role="group" aria-label="Modo de ver"><button id="vMapa" aria-pressed="true">Mapa mental</button><button id="vLista" aria-pressed="false">Lista</button></div>
+ </div>
+ <div class="chips" id="chips"><span class="rot">Assunto</span></div>
+</div>
+<main class="palco">
+ <div id="mapa" aria-label="Mapa mental das normas">
+  <svg id="svg"><g id="cena"></g></svg>
+  <div class="resultado" id="res" hidden></div>
+  <div class="legenda" aria-hidden="true">
+   <span><i class="sw" style="background:var(--vig-soft);border:2px solid var(--vig)"></i>Em vigor</span>
+   <span><i class="sw" style="background:#fff;border:2px solid var(--alt)"></i>Em vigor, com alterações</span>
+   <span><i class="sw" style="background:var(--rev-soft);border:2px dashed var(--rev)"></i>Versão antiga (revogada)</span>
+  </div>
+  <div class="zoom"><button id="zMais" aria-label="Aproximar">+</button><button id="zMenos" aria-label="Afastar">−</button><button id="zFit" aria-label="Enquadrar tudo" title="Enquadrar tudo">⤢</button></div>
+ </div>
+ <div class="lista" id="lista" hidden></div>
+ <aside class="ficha" id="ficha" hidden aria-live="polite"></aside>
+</main>
+<footer class="rodape" id="rodape">Só fontes oficiais (Planalto, órgãos e diários oficiais). Isto é um guia de consulta: leia sempre o texto oficial antes de citar ou aplicar. GEO HORUS · geohorus.com</footer>
+<script src="app-20261215.js"></script>
+</body></html>
