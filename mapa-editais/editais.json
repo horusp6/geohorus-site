@@ -617,6 +617,281 @@
    "link": "https://www.gov.br/pt-br/servicos/obter-certificado-de-ponto-ou-pontao-de-cultura",
    "fonte": "gov.br, serviço do Ministério da Cultura",
    "conferido": "2026-12-15"
+  },
+  {
+   "id": "bibcomunitaria",
+   "curto": "Biblioteca Comunitária é Cultura Viva",
+   "nome": "Edital Biblioteca Comunitária é Cultura Viva (Ministério da Cultura)",
+   "financiador": "Ministério da Cultura (Cultura Viva e Sistema Nacional de Bibliotecas Públicas)",
+   "fonte": "gov.br, Ministério da Cultura",
+   "link": "https://www.gov.br/cultura/pt-br/assuntos/editais/inscricoes-abertas/edital-biblioteca-comunitaria-e-cultura-viva1/edital-biblioteca-comunitaria-e-cultura-viva",
+   "status": "continuo",
+   "prazo": null,
+   "prazo_txt": "fluxo contínuo, de graça",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Bibliotecas comunitárias mantidas por OSC, associação, ONG, grupo de bairro ou coletivo cultural, com ou sem CNPJ, funcionando há 2 anos ou mais",
+   "valor": "não é dinheiro: dá a certificação dupla (Biblioteca Comunitária no SNBP e Ponto de Cultura), que abre a porta para editais da Cultura Viva",
+   "publico": [
+    "org",
+    "com"
+   ],
+   "tipos": [
+    "cultura"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "ecos53",
+   "curto": "Fundo Ecos 53 · TIs Xerente e Funil (TO)",
+   "nome": "Fundo Ecos, Edital 53º (7º/2026): pequenos projetos nas Terras Indígenas Xerente e Funil (TO)",
+   "financiador": "Fundo Ecos (ISPN)",
+   "fonte": "Fundo Ecos, página de editais",
+   "link": "https://fundoecos.org.br/editais/",
+   "status": "aberto",
+   "prazo": "2027-01-29",
+   "prazo_txt": "inscrições até 29/01/2027, 18h",
+   "onde": {
+    "ufs": [
+     "TO"
+    ],
+    "so_lista": true
+   },
+   "onde_txt": "Só organizações das Terras Indígenas Xerente e Funil, no Tocantins",
+   "quem": "Organizações indígenas das TIs Xerente e Funil",
+   "valor": "pequenos projetos ⚠️ valor no edital, não conferido",
+   "publico": [
+    "org"
+   ],
+   "tipos": [
+    "restauracao",
+    "renda"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "ecos54",
+   "curto": "Fundo Ecos 54 · TI Urubu Branco (MT)",
+   "nome": "Fundo Ecos, Edital 54º (8º/2026): pequenos projetos na Terra Indígena Urubu Branco (MT)",
+   "financiador": "Fundo Ecos (ISPN)",
+   "fonte": "Fundo Ecos, página de editais",
+   "link": "https://fundoecos.org.br/editais/",
+   "status": "aberto",
+   "prazo": "2027-01-29",
+   "prazo_txt": "inscrições até 29/01/2027, 18h",
+   "onde": {
+    "ufs": [
+     "MT"
+    ],
+    "so_lista": true
+   },
+   "onde_txt": "Só organizações da Terra Indígena Urubu Branco, em Mato Grosso",
+   "quem": "Organizações indígenas da TI Urubu Branco",
+   "valor": "pequenos projetos ⚠️ valor no edital, não conferido",
+   "publico": [
+    "org"
+   ],
+   "tipos": [
+    "restauracao",
+    "renda"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "bndesperiferias",
+   "curto": "BNDES Periferias",
+   "nome": "BNDES Periferias (chamada permanente, por ciclos)",
+   "financiador": "BNDES",
+   "fonte": "BNDES",
+   "link": "https://www.bndes.gov.br/wps/portal/site/home/onde-atuamos/social/bndes-periferias",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "o 6º ciclo fechou em 11/12/2026; a chamada abre de novo em ciclos, acompanhar o próximo",
+   "onde": {
+    "so_lista": true
+   },
+   "onde_txt": "Favelas e periferias urbanas do Brasil",
+   "quem": "Organizações da sociedade civil que atuam em favelas e periferias urbanas",
+   "valor": "ver o regulamento do próximo ciclo",
+   "publico": [
+    "org"
+   ],
+   "tipos": [
+    "social",
+    "renda"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "fundocasa",
+   "curto": "Chamadas do Fundo Casa",
+   "nome": "Fundo Casa Socioambiental: chamadas para grupos e organizações de base",
+   "financiador": "Fundo Casa Socioambiental (algumas com a Caixa)",
+   "fonte": "Fundo Casa, página de chamadas",
+   "link": "https://casa.org.br/chamadas/",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "todas as chamadas de 2026 estão encerradas; novas saem ao longo do ano, acompanhar",
+   "onde": {},
+   "onde_txt": "Brasil todo (cada chamada tem seu recorte: Amazônia, Nordeste, Mata Atlântica etc.)",
+   "quem": "Grupos comunitários, associações e organizações de base",
+   "valor": "nas últimas: até R$ 50 mil (Direitos Territoriais Amazônia e Nordeste) e até R$ 100 mil (Teia da Sociobiodiversidade, com a Caixa)",
+   "publico": [
+    "org",
+    "com"
+   ],
+   "tipos": [
+    "restauracao",
+    "social",
+    "renda"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "baobamarielle",
+   "curto": "Baobá · Marielle Franco (coletivo)",
+   "nome": "Fundo Baobá, Programa Marielle Franco · Apoio Coletivo (2ª edição)",
+   "financiador": "Fundo Baobá para Equidade Racial",
+   "fonte": "Fundo Baobá",
+   "link": "https://editais.baoba.org.br/programa-marielle-franco-2",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "inscrições fecharam em 26/10/2026; resultado em 11/01/2027; acompanhar a próxima edição",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Coletivos e organizações ligados a mulheres negras ⚠️ conferir regras no regulamento da próxima edição",
+   "valor": "R$ 300 mil na 2ª edição ⚠️ conferir no regulamento",
+   "publico": [
+    "org",
+    "com"
+   ],
+   "tipos": [
+    "social"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "petrobrascultural",
+   "curto": "Petrobras Cultural",
+   "nome": "Seleção Pública Petrobras Cultural",
+   "financiador": "Petrobras",
+   "fonte": "Petrobras, seleções públicas culturais",
+   "link": "https://petrobras.com.br/cultural/selecoes-publicas-culturais",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "a seleção de 2026 fechou em 31/07/2026; costuma abrir uma vez por ano",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Proponentes culturais (ver regulamento de cada ano)",
+   "valor": "ver regulamento",
+   "publico": [],
+   "tipos": [
+    "cultura"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "icvale",
+   "curto": "Instituto Cultural Vale",
+   "nome": "Chamada Instituto Cultural Vale",
+   "financiador": "Instituto Cultural Vale",
+   "fonte": "Instituto Cultural Vale",
+   "link": "https://institutoculturalvale.org/editais",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "a chamada de 2026 foi de 16/04 a 15/05/2026; acompanhar a de 2027",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Pessoas jurídicas, inclusive MEI",
+   "valor": "ver regulamento",
+   "publico": [
+    "org",
+    "emp"
+   ],
+   "tipos": [
+    "cultura"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "mdaquintais",
+   "curto": "MDA · Quintais Produtivos",
+   "nome": "MDA, Edital 01/2026: quintais produtivos e organização produtiva de mulheres rurais, urbanas e periurbanas",
+   "financiador": "Ministério do Desenvolvimento Agrário (MDA)",
+   "fonte": "gov.br, MDA, editais de chamamento 2026",
+   "link": "https://www.gov.br/mda/pt-br/acesso-a-informacao/participacao-social/Editais-de-chamamento-publico/2026/edital-de-chamamento-publico-no-01-2026-apoio-a-estruturacao-de-quintais-produtivos-e-organizacao-produtiva-de-mulheres-rurais-urbanas-e-periurbanas",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "edital de 2026 encerrado; acompanhar o de 2027",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Organizações da sociedade civil (ver edital)",
+   "valor": "ver edital",
+   "publico": [
+    "org"
+   ],
+   "tipos": [
+    "renda"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "mdasociobio",
+   "curto": "MDA · Sociobiodiversidade",
+   "nome": "MDA, Edital SFDT 02/2026: cadeias produtivas da sociobiodiversidade e plantas medicinais, aromáticas e condimentares",
+   "financiador": "Ministério do Desenvolvimento Agrário (MDA)",
+   "fonte": "gov.br, MDA, editais de chamamento 2026",
+   "link": "https://www.gov.br/mda/pt-br/acesso-a-informacao/participacao-social/Editais-de-chamamento-publico/2026/edital-sfdt-no-02-2026-estruturacao-e-fortalecimento-de-cadeias-produtivas-da-sociobiodiversidade-e-de-plantas-medicinais-aromaticas-e-condimentares",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "edital de 2026 encerrado; acompanhar o de 2027",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Organizações da sociedade civil (ver edital)",
+   "valor": "ver edital",
+   "publico": [
+    "org"
+   ],
+   "tipos": [
+    "renda",
+    "restauracao"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "prospera",
+   "curto": "Prospera Amazônia (MMA)",
+   "nome": "MMA, Edital 2/2026 Prospera Amazônia: redes para Núcleos de Desenvolvimento da Sociobioeconomia",
+   "financiador": "Ministério do Meio Ambiente, com Fundo Amazônia (BNDES)",
+   "fonte": "gov.br, MMA, editais do Prospera",
+   "link": "https://www.gov.br/mma/pt-br/composicao/sbc/dpeb/programa-nacional-de-sociobioeconomia-prospera/Editais",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "candidaturas foram de 03/08 a 01/12/2026; avaliação até 31/12/2026; acompanhar resultado e novas rodadas",
+   "onde": {
+    "ufs": [
+     "AC",
+     "AM",
+     "AP",
+     "MA",
+     "MT",
+     "PA",
+     "RO",
+     "RR",
+     "TO"
+    ]
+   },
+   "onde_txt": "Amazônia Legal, por territórios da sociobiodiversidade (lotes do edital)",
+   "quem": "Redes lideradas por OSC, OSCIP ou cooperativa",
+   "valor": "de R$ 15 milhões a R$ 35 milhões por lote, em até 48 meses",
+   "publico": [
+    "org"
+   ],
+   "tipos": [
+    "renda",
+    "restauracao"
+   ],
+   "conferido": "2026-12-15"
   }
  ],
  "listas": {
