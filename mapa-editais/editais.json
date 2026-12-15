@@ -297,10 +297,11 @@
    "prazo": "2027-01-31",
    "prazo_txt": "inscrição até 31/01/2027",
    "valor": "11 prêmios em 9 categorias, R$ 110 mil no total",
-   "quem": "Pessoa física ou jurídica que usa dados do MapBiomas em pesquisa, gestão, fiscalização ou projeto",
+   "quem": "Pessoa física ou jurídica que usa dados do MapBiomas em pesquisa, gestão, fiscalização ou projeto; prefeitura entra pela categoria Destaque em aplicações em políticas públicas",
    "publico": [
     "pesq",
     "org",
+    "pref",
     "pub",
     "emp"
    ],
@@ -475,16 +476,17 @@
    "prazo": null,
    "prazo_txt": "1º ciclo fechou em 08/09/2026; o edital vale 36 meses e o Ibama vai abrir novos ciclos",
    "valor": "até R$ 62 mil por hectare; projeto de 4 a 10 anos, pode ser dividido em cotas de 1 ha",
-   "quem": "Instituição sem fins lucrativos, cooperativa ou órgão público com 3 anos ou mais e 2 projetos iguais já concluídos",
+   "quem": "Instituição sem fins lucrativos, cooperativa ou órgão público de qualquer esfera, inclusive prefeitura (item 4.1-I-c), com 3 anos ou mais e 2 projetos iguais já concluídos",
    "publico": [
     "org",
+    "pref",
     "pub"
    ],
    "onde_txt": "Brasil todo",
    "onde": {},
    "link": "https://www.gov.br/ibama/pt-br/servicos/conversao-multas-ambientais/arquivos/2026/20260716_Edital_22_SEI_27826658_sem_anexos.pdf",
    "fonte": "Ibama",
-   "conferido": "2026-12-14"
+   "conferido": "2026-12-15"
   },
   {
    "id": "fvparnaiba",
@@ -516,9 +518,10 @@
    "prazo": "2027-02-26",
    "prazo_txt": "cadastro da entidade no Convênios Web até 05/02/2027; envio do projeto até 26/02/2027",
    "valor": "R$ 28 milhões no total; de R$ 500 mil a R$ 2 milhões por projeto, com contrapartida mínima de 20%",
-   "quem": "Instituição pública ou privada sem fins lucrativos sediada no Nordeste (ou norte de MG e ES); as privadas com 3 anos ou mais e experiência no tema. Projetos de pesquisa, inovação e difusão tecnológica em bioeconomia e uso sustentável dos recursos naturais",
+   "quem": "Instituição pública (inclusive prefeitura e autarquia municipal, item 4.1) ou privada sem fins lucrativos sediada no Nordeste (ou norte de MG e ES); as privadas com 3 anos ou mais e experiência no tema. Projetos de pesquisa, inovação e difusão tecnológica em bioeconomia e uso sustentável dos recursos naturais",
    "publico": [
     "org",
+    "pref",
     "pub",
     "pesq"
    ],
@@ -889,6 +892,338 @@
    ],
    "tipos": [
     "renda",
+    "restauracao"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "fepcaixa-ip26",
+   "curto": "CAIXA FEP: iluminação e cidade inteligente",
+   "nome": "Edital de Chamamento Público Contínuo nº 001/2026 – FEP/CAIXA: PPP de iluminação pública e transformação digital para cidades inteligentes",
+   "financiador": "CAIXA, Fundo de Apoio à Estruturação de Projetos de Concessões e PPP (FEP CAIXA, Lei 13.529/2017)",
+   "fonte": "CAIXA, Portal SIFEP, Chamamento Público",
+   "link": "https://www.concessoes.caixa.gov.br/sifep-portal/#/chamamentoPublico",
+   "status": "aberto",
+   "prazo": "2027-01-25",
+   "prazo_txt": "publicado em 04/11/2026; propostas até 25/01/2027",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Municípios e Distrito Federal",
+   "valor": "Não é repasse: o FEP CAIXA paga a estruturação do projeto de PPP (estudos e modelagem)",
+   "publico": [
+    "pref"
+   ],
+   "tipos": [
+    "cidade"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "carnavalba27",
+   "curto": "Carnaval da Bahia 2027 (municípios)",
+   "nome": "SUFOTUR/BA – Edital de Chamamento Público para convênios de cooperação técnica e financeira: Projeto Carnaval da Bahia 2027",
+   "financiador": "Governo da Bahia, Superintendência de Fomento ao Turismo (SUFOTUR)",
+   "fonte": "ba.gov.br/sufotur, página do Carnaval da Bahia 2027 e DOE-BA de 15/12/2026",
+   "link": "https://www.ba.gov.br/sufotur/carnaval-da-bahia-2027",
+   "status": "aberto",
+   "prazo": "2026-12-20",
+   "prazo_txt": "inscrições de 15 a 20/12/2026 (cronograma oficial); festa de 28/01 a 28/02/2027",
+   "onde": {
+    "ufs": [
+     "BA"
+    ]
+   },
+   "onde_txt": "Só municípios da Bahia (até 67 convênios)",
+   "quem": "Prefeituras da Bahia",
+   "valor": "ver edital (convênio por município)",
+   "publico": [
+    "pref"
+   ],
+   "tipos": [
+    "cultura",
+    "renda"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "fundoclima-urbano",
+   "curto": "Fundo Clima BNDES: cidades",
+   "nome": "BNDES Fundo Clima – Desenvolvimento Urbano Resiliente e Sustentável",
+   "financiador": "BNDES, Fundo Nacional sobre Mudança do Clima",
+   "fonte": "bndes.gov.br, página do produto",
+   "link": "https://www.bndes.gov.br/wps/portal/site/home/financiamento/produto/fundo-clima/fundo-clima-desenvolvimento-urbano-resiliente-sustentavel",
+   "status": "continuo",
+   "prazo": null,
+   "prazo_txt": "linha de financiamento permanente; pedido direto ao BNDES",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Pessoa jurídica de direito público (exceto União), como prefeituras, e de direito privado",
+   "valor": "Empréstimo (reembolsável), a partir de R$ 20 milhões: serve mais a municípios grandes ou consórcios",
+   "publico": [
+    "pref",
+    "pub",
+    "emp"
+   ],
+   "tipos": [
+    "restauracao",
+    "cidade"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "s2id-defesacivil",
+   "curto": "Defesa Civil: recursos pelo S2iD",
+   "nome": "Defesa Civil Nacional (MIDR) – pedido de recursos federais para resposta e recuperação de desastres pelo S2iD",
+   "financiador": "Ministério da Integração e do Desenvolvimento Regional, Defesa Civil Nacional",
+   "fonte": "gov.br/mdr, notícia sobre o uso do S2iD",
+   "link": "https://www.gov.br/mdr/pt-br/noticias/saiba-como-usar-o-s2id-para-agilizar-recursos-federais-em-situacoes-de-emergencia",
+   "status": "continuo",
+   "prazo": null,
+   "prazo_txt": "fluxo contínuo, depois do desastre e do reconhecimento federal",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Município (ou estado) com situação de emergência ou calamidade reconhecida pela União",
+   "valor": "conforme o plano de trabalho aprovado",
+   "publico": [
+    "pref",
+    "pub"
+   ],
+   "tipos": [
+    "cidade"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "paa-adesao",
+   "curto": "PAA: adesão do município",
+   "nome": "Programa de Aquisição de Alimentos (PAA) – adesão de estados, DF e municípios",
+   "financiador": "Ministério do Desenvolvimento e Assistência Social (MDS)",
+   "fonte": "gov.br, serviço Solicitar adesão ao PAA",
+   "link": "https://www.gov.br/pt-br/servicos/solicitar-adesao-ao-paa",
+   "status": "continuo",
+   "prazo": null,
+   "prazo_txt": "serviço permanente; as metas saem nas pactuações anuais do MDS",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Municípios, estados e DF aderidos ao Sisan",
+   "valor": "metas e limites definidos em cada pactuação",
+   "publico": [
+    "pref",
+    "pub"
+   ],
+   "tipos": [
+    "renda",
+    "social"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "mapa-turismo",
+   "curto": "Mapa do Turismo Brasileiro",
+   "nome": "Programa de Regionalização do Turismo – cadastro no Mapa do Turismo Brasileiro (SISMAPA)",
+   "financiador": "Ministério do Turismo",
+   "fonte": "gov.br/secom, notícia de 03/12/2026",
+   "link": "https://www.gov.br/secom/pt-br/acompanhe-a-secom/noticias/2026/12/mapa-do-turismo-alcanca-mais-de-3-mil-municipios-brasileiros",
+   "status": "continuo",
+   "prazo": null,
+   "prazo_txt": "cadastro e renovação contínuos pelo SISMAPA; vale 1 ano",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Município com órgão de turismo, orçamento para o setor e conselho municipal de turismo ativo",
+   "valor": "Não é repasse: orienta a distribuição de recursos do Ministério do Turismo",
+   "publico": [
+    "pref"
+   ],
+   "tipos": [
+    "renda"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "sinapir-adesao",
+   "curto": "Sinapir: adesão do município",
+   "nome": "Adesão ao Sistema Nacional de Promoção da Igualdade Racial (Sinapir)",
+   "financiador": "Ministério da Igualdade Racial",
+   "fonte": "gov.br/igualdaderacial, página do Sinapir",
+   "link": "https://www.gov.br/igualdaderacial/pt-br/assuntos/programas-e-projetos/sinapir",
+   "status": "continuo",
+   "prazo": null,
+   "prazo_txt": "adesão a qualquer tempo, cumpridos os requisitos",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Município ou estado com órgão e/ou conselho de promoção da igualdade racial",
+   "valor": "Sem repasse direto; dá prioridade nos recursos federais de igualdade racial",
+   "publico": [
+    "pref",
+    "pub"
+   ],
+   "tipos": [
+    "social"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "adaptacao-mcid",
+   "curto": "AdaptAÇÃO: urbanismo e clima",
+   "nome": "Projeto AdaptAÇÃO (Ministério das Cidades e UFRJ/Observatório das Metrópoles) – assessoria técnica a municípios para adaptar o planejamento urbano ao clima",
+   "financiador": "Ministério das Cidades (SNDUM)",
+   "fonte": "gov.br, serviço Projeto AdaptAÇÃO; MCID, editais de chamamento",
+   "link": "https://www.gov.br/pt-br/servicos/projeto-adaptacao-planejamento-urbano-para-futuro-sustentavel-apoio-tecnico-a-municipios-para-adaptacao-do-planejamento-urbano-as-mudancas-climaticas",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "1ª seleção (Edital SNDUM 03/2025) encerrada; o MCID anunciou 2ª seleção para mais 80 municípios ⚠️ chamada e prazo ainda não conferidos na fonte oficial",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Município sozinho, municípios associados ou consórcio público, com Plano Diretor atualizado",
+   "valor": "Assessoria técnica gratuita, sem repasse de dinheiro",
+   "publico": [
+    "pref"
+   ],
+   "tipos": [
+    "restauracao",
+    "cidade"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "pnab-ciclo2",
+   "curto": "Aldir Blanc (PNAB): repasses",
+   "nome": "Política Nacional Aldir Blanc de Fomento à Cultura (PNAB) – Ciclo 2, repasses fundo a fundo",
+   "financiador": "Ministério da Cultura",
+   "fonte": "gov.br/culturaviva, notícia sobre a aferição de 2026",
+   "link": "https://www.gov.br/culturaviva/pt-br/acesso-a-informacao/noticias-2026/prazo-para-afericao-da-execucao-dos-recursos-da-politica-nacional-aldir-blanc-em-2026-comeca-em-setembro",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "adesão ao Ciclo 2 encerrada; a próxima parcela depende de 60% dos recursos executados",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Municípios, estados e DF com Plano de Ação aprovado no Transferegov",
+   "valor": "repasse por ente, pelos critérios da lei",
+   "publico": [
+    "pref",
+    "pub"
+   ],
+   "tipos": [
+    "cultura"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "fnma-municipios",
+   "curto": "FNMA: chamadas para municípios",
+   "nome": "Fundo Nacional do Meio Ambiente (FNMA) – chamadas públicas para municípios",
+   "financiador": "Ministério do Meio Ambiente, FNMA",
+   "fonte": "gov.br/mma, página de editais do FNMA",
+   "link": "https://www.gov.br/mma/pt-br/composicao/secex/dfre/fundo-nacional-do-meio-ambiente/editais-e-termos-de-referencia-1/editais",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "editais de 2025 e 2026 encerrados; o FNMA tem aberto chamada para municípios todo ano",
+   "onde": {},
+   "onde_txt": "Brasil todo, com recorte próprio em cada edital",
+   "quem": "Municípios (os critérios mudam a cada edital)",
+   "valor": "ver edital",
+   "publico": [
+    "pref"
+   ],
+   "tipos": [
+    "restauracao"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "novopac-selecoes",
+   "curto": "Novo PAC Seleções: encostas e drenagem",
+   "nome": "Novo PAC Seleções – Prevenção a desastres (drenagem urbana, contenção de encostas) e resíduos sólidos",
+   "financiador": "Casa Civil e Ministério das Cidades",
+   "fonte": "gov.br/cidades, Novo PAC Seleções 2026",
+   "link": "https://www.gov.br/cidades/pt-br/novo-pac-selecoes-2026",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "rodadas em 2023, 2025 e 2026; nova rodada ainda não anunciada",
+   "onde": {},
+   "onde_txt": "Brasil todo; encostas só para municípios da lista de elegíveis ou com área de risco comprovada",
+   "quem": "Estados, DF, municípios e consórcios públicos",
+   "valor": "ver edital",
+   "publico": [
+    "pref",
+    "pub"
+   ],
+   "tipos": [
+    "cidade",
+    "restauracao"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "funasa-saneamento",
+   "curto": "Funasa: saneamento rural",
+   "nome": "Funasa – seleções de saneamento em áreas rurais, comunidades tradicionais e Melhorias Sanitárias Domiciliares",
+   "financiador": "Fundação Nacional de Saúde (Funasa)",
+   "fonte": "gov.br, serviço Fomentar ações de saneamento em áreas rurais",
+   "link": "https://www.gov.br/pt-br/servicos/fomentar-acoes-de-saneamento-basico-em-areas-rurais-e-comunidades-tradicionais",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "seleções em 2024 e 2025 pelo Transferegov; nenhuma de 2026 encontrada",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Estados, DF e municípios que representem comunidades rurais e tradicionais",
+   "valor": "ver edital",
+   "publico": [
+    "pref",
+    "pub"
+   ],
+   "tipos": [
+    "social",
+    "cidade"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "equipadh",
+   "curto": "EquipaDH+: equipamentos",
+   "nome": "Programa de Equipagem EquipaDH+ (Ministério dos Direitos Humanos e da Cidadania)",
+   "financiador": "Ministério dos Direitos Humanos e da Cidadania (MDHC)",
+   "fonte": "gov.br/mdh, página do EquipaDH",
+   "link": "https://www.gov.br/mdh/pt-br/programa-de-equipagem-equipadh",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "adesão de 2026 encerrada; edição 2027 ainda não anunciada",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Órgãos públicos municipais e estaduais, conselhos de direitos e conselhos tutelares",
+   "valor": "Doação de veículos e equipamentos de informática",
+   "publico": [
+    "pref",
+    "pub"
+   ],
+   "tipos": [
+    "social"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "bdmgmun27",
+   "curto": "BDMG Municípios 2027 (MG)",
+   "nome": "Edital BDMG Municípios 2027: crédito para prefeituras de Minas Gerais",
+   "financiador": "BDMG (Banco de Desenvolvimento de Minas Gerais)",
+   "fonte": "Agência Minas (Governo de MG), notícia de 03/11/2026",
+   "link": "https://www.bdmg.mg.gov.br/editalmunicipios/",
+   "status": "aberto",
+   "prazo": "2027-02-26",
+   "prazo_txt": "propostas até 26/02/2027, pelo site do BDMG",
+   "onde": {
+    "ufs": [
+     "MG"
+    ]
+   },
+   "onde_txt": "Só prefeituras de Minas Gerais",
+   "quem": "Prefeituras de Minas Gerais (o gestor se cadastra na plataforma do BDMG)",
+   "valor": "Empréstimo: R$ 500 milhões no total, até 10 anos para pagar, 18 meses de carência; financia soluções baseadas na natureza contra eventos climáticos, esgoto, escolas, saúde, energia solar, máquinas e projetos ⚠️ regras conferidas só na notícia oficial (o site do BDMG bloqueia acesso automático)",
+   "publico": [
+    "pref"
+   ],
+   "tipos": [
+    "cidade",
     "restauracao"
    ],
    "conferido": "2026-12-15"
@@ -1652,6 +1987,6 @@
    ]
   }
  },
- "_publico": "Quem pode propor (filtro do mapa): org = associação, ONG, fundação ou cooperativa sem fins lucrativos; com = grupo comunitário ou família; pub = órgão público; prod = produtor rural; pesq = universidade ou pesquisador; emp = empresa. Lista vazia = ainda não definido no edital.",
- "_tipos": "Tipo de edital (filtro do mapa, campo opcional 'tipos'): restauracao = restauração e meio ambiente; cultura = cultura; social = direitos e social; renda = renda e produção. Sem o campo = restauracao."
+ "_publico": "Quem pode propor (filtro do mapa): org = associação, ONG, fundação ou cooperativa sem fins lucrativos; com = grupo comunitário ou família; pref = prefeitura ou consórcio de municípios; pub = órgão público estadual ou federal; prod = produtor rural; pesq = universidade ou pesquisador; emp = empresa. Lista vazia = ainda não definido no edital.",
+ "_tipos": "Tipo de edital (filtro do mapa, campo opcional 'tipos'): restauracao = restauração e meio ambiente; cultura = cultura; social = direitos e social; renda = renda e produção; cidade = cidade e gestão pública (iluminação, defesa civil, saneamento, planejamento urbano). Sem o campo = restauracao."
 }
