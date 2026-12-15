@@ -1513,7 +1513,7 @@ details.mais[open] > summary::after { content: "–"; }
     h += '<details class="mais"><summary>Fontes e limites<\/summary><div class="bloco texto"><ul>' + R.fontes.map(function (f) { return '<li>' + esc(f) + '<\/li>'; }).join('') +
       '<li>Fundo do mapa: Esri World Imagery e World Imagery Wayback (datas antigas).<\/li><\/ul><p>Nuvem: na época de chuva pode passar semanas sem imagem limpa. Chuva de reanálise, não de pluviômetro. Alerta de queima desligado (não separou corte manual de mecanizado nos testes).<\/p>' +
       '<p class="sub">Gerado em ' + esc(R.gerado_em.replace('T', ' ')) + '.<\/p><\/div><\/details>';
-    $('#mais').innerHTML = h;
+    $('#mais').innerHTML = h + '<p class="sub" style="margin:18px 0 8px"><a href="/privacidade/">Privacidade e cookies<\/a><\/p>';
     $('#f-wa').addEventListener('submit', function (ev) { ev.preventDefault(); guardar('whatsapp', $('#wa-num').value.replace(/\D/g, '')); aviso('Número guardado neste aparelho.'); });
     var dv = $('#g-var');
     if (dv) dv.closest('details').addEventListener('toggle', function () { if (!dv.childNodes.length) grafVariedades(dv); });
