@@ -456,13 +456,20 @@
     return el('div', { class: 'relc', style: `--rc:${t.cor}` },
       el('div', { class: 'v' }, cap(verbo)),
       el('span', { class: 'alvo' }, linkNorma(o.id, `${nomeCurto(o)} · ${o.apelido}`)),
-      r.onde ? el('div', { class: 'onde' }, r.onde) : null,
+      r.onde ? el('div', { class: 'onde' }, r.onde, ' ', botaoArtigo(r)) : null,
       r.texto && !(r.derivada && r.texto === n.ementa) ? el('div', { class: 'tx' }, r.texto) : null,
       r.aviso ? el('div', { class: 'aviso' }, r.aviso) : null,
       el('details', { class: 'pq' }, el('summary', {}, 'Por que elas se ligam?'),
         el('p', {}, r.porque || t.porque || ''), r.porque && t.porque ? el('p', { class: 'regra' }, el('b', {}, 'Regra geral: '), t.porque) : null,
         t.porque_fonte ? el('div', { class: 'conf' }, 'Base: ', el('a', { href: t.porque_fonte.link, target: '_blank', rel: 'noopener' }, t.porque_fonte.onde + ' ↗')) : null),
       r.link ? el('div', { class: 'conf' }, el('a', { href: r.link, target: '_blank', rel: 'noopener' }, 'Ver no texto oficial ↗')) : null);
+  }
+  // "Lei 11.428, art. 35" -> abre o leitor no artigo, se o texto estiver na base
+  function botaoArtigo(r) {
+    const m = /art(?:s)?\.\s*(\d+)(?:º|o)?(-[A-Z])?/i.exec(r.onde || ''); if (!m || !D.textos) return null;
+    const alvo = [r.de, r.para].find((id) => D.textos[id] && porId[id] && (r.onde || '').includes(porId[id].numero.split('/')[0]));
+    if (!alvo) return null;
+    return el('button', { class: 'verart', onclick: () => abrirLeitor(alvo, m[1] + (m[2] || '')) }, `ler o art. ${m[1]}${m[2] || ''} →`);
   }
   function mesmoAssunto(n) {
     const ja = new Set([n.id, ...relDe(n.id).map((r) => outro(r, n.id))]);
@@ -494,6 +501,7 @@
       el('div', { class: 'corpo' },
         el('p', {}, n.ementa),
         el('a', { class: 'oficial', href: n.link, target: '_blank', rel: 'noopener' }, 'Abrir o texto oficial ↗'),
+        D.textos && D.textos[n.id] ? el('button', { class: 'lertudo', onclick: () => abrirLeitor(n.id) }, '📖 Ler a lei inteira aqui') : null,
         el('div', { class: 'conf' }, `Fonte: ${n.conferido ? n.conferido.onde : 'a conferir'} · conferido em ${n.conferido ? dataBR(n.conferido.quando) : '—'}`),
         n.pendente ? el('div', { class: 'aviso' }, '⚠️ ', n.pendente) : null,
         blocoEstudo(n),
@@ -546,6 +554,144 @@
   }
   function mostrarFicha() { const f = $('#ficha'); f.hidden = false; f.scrollTop = 0; $('#veu').hidden = !CEL(); }
   function fecharFicha() { st.sel = null; st.painel = null; $('#ficha').hidden = true; $('#veu').hidden = true; render(); }
+
+  // ---------- leitor: a lei inteira, com explicações para leigo ----------
+  const TEXTOS = {};
+  async function carregarTexto(id) {
+    if (TEXTOS[id]) return TEXTOS[id];
+    TEXTOS[id] = (window.__TEXTOS && window.__TEXTOS[id]) || await fetch('textos/' + id + '.json', { cache: 'no-cache' }).then((r) => r.json());
+    return TEXTOS[id];
+  }
+  const EXPL = {};
+  const nomeTipo = { art: 'Artigo', par: 'Parágrafo', inc: 'Inciso', ali: 'Alínea', ite: 'Item', pena: 'Pena', tit: 'Agrupamento', sec: 'Agrupamento' };
+  const chaveExpl = { art: 'art', par: 'par', inc: 'inc', ali: 'ali', ite: 'ite', pena: 'pena', tit: 'tit', sec: 'tit' };
+  let leigo = true; try { leigo = localStorage.getItem('geohorus-leis-leigo') !== '0'; } catch (e) { }
+  function mostrarPop(alvo, titulo, texto, fonte) {
+    const p = $('#pop');
+    p.replaceChildren(...[el('b', {}, titulo), texto, fonte ? el('span', { class: 'src' }, fonte) : null].filter(Boolean));
+    p.hidden = false;
+    const r = alvo.getBoundingClientRect(), w = p.offsetWidth, h = p.offsetHeight;
+    let x = Math.min(window.innerWidth - w - 12, Math.max(12, r.left)), y = r.bottom + 8;
+    if (y + h > window.innerHeight - 8) y = Math.max(8, r.top - h - 8);
+    p.style.left = x + 'px'; p.style.top = y + 'px';
+  }
+  const esconderPop = () => { $('#pop').hidden = true; };
+  function explicar(alvo, k) {
+    const e = EXPL[chaveExpl[k] || k]; if (!e) return;
+    const f = D.estrutura && D.estrutura.fonte ? 'Base: ' + D.estrutura.fonte.onde : '';
+    mostrarPop(alvo, `${e.nome}: ${e.curto.toLowerCase()}`, e.expl, f);
+  }
+  function ligarDica(no, fn) {
+    no.addEventListener('click', (ev) => { ev.stopPropagation(); fn(no); });
+    no.addEventListener('mouseenter', () => { if (matchMedia('(hover:hover)').matches) fn(no); });
+    no.addEventListener('mouseleave', () => { if (matchMedia('(hover:hover)').matches) esconderPop(); });
+  }
+  const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  // escreve o texto marcando termos definidos pela própria lei e o que foi buscado
+  function textoRico(txt, defs, busca) {
+    const partes = [];
+    const pats = [];
+    defs.forEach((d, i) => d.t.forEach((t) => { if (t.length >= 3) pats.push({ s: t, i }); }));
+    pats.sort((a, b) => b.s.length - a.s.length);
+    const marcas = [];
+    const usado = new Set();
+    pats.forEach((p) => {
+      if (usado.has(p.i)) return;
+      const m = new RegExp('(^|[^\\wÀ-ú])(' + escRe(p.s) + ')(?=$|[^\\wÀ-ú])', p.s === p.s.toUpperCase() ? '' : 'i').exec(txt);
+      if (m) { const ini = m.index + m[1].length, fim = ini + m[2].length; if (!marcas.some((x) => ini < x.fim && fim > x.ini)) { marcas.push({ ini, fim, i: p.i }); usado.add(p.i); } }
+    });
+    marcas.sort((a, b) => a.ini - b.ini);
+    let pos = 0;
+    const comBusca = (s) => {
+      if (!busca) return [s];
+      const out = []; const rx = new RegExp(escRe(busca), 'gi'); let m, last = 0;
+      const base = semAcento(s);
+      const q = semAcento(busca); let k = base.indexOf(q);
+      while (k >= 0) { out.push(s.slice(last, k), el('mark', {}, s.slice(k, k + q.length))); last = k + q.length; k = base.indexOf(q, last); }
+      out.push(s.slice(last)); return out;
+    };
+    marcas.forEach((mk) => {
+      partes.push(...comBusca(txt.slice(pos, mk.ini)));
+      const d = defs[mk.i];
+      const a = el('abbr', { class: 'def', tabindex: 0 }, ...comBusca(txt.slice(mk.ini, mk.fim)));
+      ligarDica(a, (no) => mostrarPop(no, d.t.join(' · '), d.d, `Definição da própria lei: ${d.onde}`));
+      partes.push(a); pos = mk.fim;
+    });
+    partes.push(...comBusca(txt.slice(pos)));
+    return partes;
+  }
+  const idArt = (r) => 'art-' + String(r).replace(/^Art\.\s?/i, '').replace(/[º°o\.]/g, '').replace(/\s/g, '').toUpperCase();
+  async function abrirLeitor(id, artigo) {
+    const n = porId[id]; if (!n) return;
+    const L = $('#leitor');
+    L.hidden = false; document.body.style.overflow = 'hidden';
+    L.replaceChildren(el('div', { class: 'lt' }, el('div', { class: 'lt-corpo' }, 'Carregando o texto…')));
+    let T;
+    try { T = await carregarTexto(id); } catch (e) { L.replaceChildren(el('div', { class: 'lt' }, el('div', { class: 'lt-corpo' }, 'Não foi possível carregar o texto. ', el('a', { href: n.link, target: '_blank', rel: 'noopener' }, 'Abrir no site oficial ↗')))); return; }
+    (D.estrutura ? D.estrutura.itens : []).forEach((x) => { EXPL[x.id] = x; });
+    let busca = '';
+    const corpo = el('div', { class: 'lt-corpo' + (leigo ? ' leigo' : '') });
+    const sumario = el('select', { 'aria-label': 'Ir para' }, el('option', { value: '' }, 'Ir para…'));
+    T.blocos.forEach((b, i) => { if (b.k === 'tit' || b.k === 'sec') sumario.append(el('option', { value: 'b' + i }, `${b.r}${b.x ? ' · ' + cortar(b.x, 60) : ''}`)); });
+    sumario.addEventListener('change', () => { const a = corpo.querySelector('#' + sumario.value); if (a) a.scrollIntoView({ block: 'start' }); });
+    const cont = el('span', { class: 'cont' });
+    const caixa = el('input', { type: 'search', placeholder: 'Buscar neste texto (ex.: nascente, 30 metros)', 'aria-label': 'Buscar no texto' });
+    let tb; caixa.addEventListener('input', () => { clearTimeout(tb); tb = setTimeout(() => { busca = caixa.value.trim(); desenhar(); const m = corpo.querySelector('mark'); if (m) { m.classList.add('atual'); m.scrollIntoView({ block: 'center' }); } }, 220); });
+    const prox = el('button', { class: 'nx', onclick: () => { const ms = [...corpo.querySelectorAll('mark')]; if (!ms.length) return; const k = ms.findIndex((m) => m.classList.contains('atual')); ms.forEach((m) => m.classList.remove('atual')); const nx = ms[(k + 1) % ms.length]; nx.classList.add('atual'); nx.scrollIntoView({ block: 'center' }); } }, 'Próximo ↓');
+    const chk = el('input', { type: 'checkbox' }); chk.checked = leigo;
+    chk.addEventListener('change', () => { leigo = chk.checked; try { localStorage.setItem('geohorus-leis-leigo', leigo ? '1' : '0'); } catch (e) { } corpo.classList.toggle('leigo', leigo); desenhar(); });
+    const topo = el('div', { class: 'lt-top', style: `--cor:${revogada(n) ? '#7A624B' : corTema(n)}` },
+      el('div', { class: 'l1' }, el('h3', {}, `${nomeCurto(n)} · ${n.apelido}`), el('button', { class: 'x', 'aria-label': 'Fechar texto', onclick: fecharLeitor }, '✕')),
+      el('div', { class: 'sub' }, T.cabecalho || ''),
+      el('div', { class: 'lt-ctl' }, caixa, prox, cont, sumario, el('label', { class: 'tog' }, chk, ' Explicar para leigo')));
+    function desenhar() {
+      const defs = T.definicoes || [];
+      const frag = [];
+      if (leigo) {
+        const ch = ['art', 'par', 'inc', 'ali', 'ite', 'tit', 'nota'].filter((k) => EXPL[k]).map((k) => { const b = el('button', {}, EXPL[k].nome); ligarDica(b, (no) => explicar(no, k)); return b; });
+        frag.push(el('div', { class: 'guia' }, el('b', {}, 'Como ler esta lei. '), 'A regra está no ', el('b', {}, 'artigo'), '; os ', el('b', {}, 'parágrafos'), ' completam ou abrem exceção; ', el('b', {}, 'incisos'), ', ', el('b', {}, 'alíneas'), ' e ', el('b', {}, 'itens'), ' são listas dentro dele. Passe o mouse ou toque nas etiquetas coloridas e nas palavras sublinhadas.',
+          revogada(n) ? el('p', { class: 'aviso' }, 'Esta norma foi revogada. O Planalto mostra o texto histórico, às vezes com a redação antiga e a nova em sequência.') : null,
+          el('div', { class: 'ch' }, ch)));
+      }
+      if (T.ementa) frag.push(el('p', { class: 'b' }, el('i', {}, T.ementa)));
+      let nivel = 0, nInc = 1, total = 0;
+      T.blocos.forEach((b, i) => {
+        if (b.k === 'art') { nivel = 0; nInc = 1; } else if (b.k === 'par') { nivel = 1; nInc = 2; } else if (b.k === 'inc') nivel = nInc; else if (b.k === 'ali') nivel = nInc + 1; else if (b.k === 'ite') nivel = nInc + 2; else if (b.k === 'pena') nivel = Math.max(nivel, 1);
+        if (b.k === 'tit' || b.k === 'sec') {
+          const tp = el('button', { class: 'tp tit' }, 'agrupamento'); ligarDica(tp, (no) => explicar(no, 'tit'));
+          frag.push(el('div', { class: 'b k-' + b.k, id: 'b' + i }, tp, b.r, b.x ? ' · ' + b.x : '')); return;
+        }
+        const kids = [];
+        if (b.k !== 'txt') {
+          const tp = el('button', { class: 'tp ' + b.k }, EXPL[b.k] ? EXPL[b.k].curto : nomeTipo[b.k]);
+          ligarDica(tp, (no) => explicar(no, b.k));
+          kids.push(tp, el('span', { class: 'rot' }, b.r), ' ');
+        }
+        const rico = textoRico(b.x, defs, busca);
+        if (busca && rico.some((x) => x && x.tagName === 'MARK')) total += rico.filter((x) => x && x.tagName === 'MARK').length;
+        kids.push(...rico);
+        if (b.notas && b.notas.length) {
+          const nt = el('span', { class: 'nt' }, b.notas.join(' · '));
+          if (leigo) ligarDica(nt, (no) => explicar(no, 'nota'));
+          kids.push(nt);
+        }
+        frag.push(el('div', { class: 'b k-' + b.k, id: b.k === 'art' ? idArt(b.r) : 'b' + i, style: `margin-left:${nivel * 22}px` }, kids));
+      });
+      frag.push(el('div', { class: 'fimtx' }, `Texto copiado do Planalto em ${dataBR(D.textos[id].baixado)}. ${T.fim || ''} `, el('a', { href: n.link, target: '_blank', rel: 'noopener' }, 'Ver no site oficial ↗')));
+      corpo.replaceChildren(...frag);
+      cont.textContent = busca ? `${total} ${total === 1 ? 'resultado' : 'resultados'}` : '';
+    }
+    desenhar();
+    L.replaceChildren(el('div', { class: 'lt', style: `--cor:${revogada(n) ? '#7A624B' : corTema(n)}` }, topo, corpo));
+    L.onclick = (e) => { if (e.target === L) fecharLeitor(); };
+    corpo.addEventListener('scroll', esconderPop);
+    if (artigo) {
+      const a = corpo.querySelector('#' + idArt(artigo));
+      if (a) { a.classList.add('alvo'); requestAnimationFrame(() => a.scrollIntoView({ block: 'start' })); }
+    }
+    caixa.focus({ preventScroll: true });
+  }
+  function fecharLeitor() { $('#leitor').hidden = true; esconderPop(); document.body.style.overflow = ''; }
 
   // ---------- "Quem vale mais?": como as normas se encaixam ----------
   function abrirHierarquia() {
@@ -601,7 +747,8 @@
     $('#btnEstudo').addEventListener('click', abrirEstudos);
     atualizarContador();
     $('#veu').addEventListener('click', fecharFicha);
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#ficha').hidden) fecharFicha(); });
+    document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (!$('#pop').hidden) esconderPop(); else if (!$('#leitor').hidden) fecharLeitor(); else if (!$('#ficha').hidden) fecharFicha(); });
+    document.addEventListener('click', (e) => { if (!e.target.closest('#pop')) esconderPop(); });
   }
   function marcarChips() { document.querySelectorAll('#chips .chip').forEach((c) => c.setAttribute('aria-pressed', st.assuntos.has(c.dataset.a))); }
   function marcarAssunto(a, so) {

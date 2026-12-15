@@ -13,3 +13,8 @@ Página planejada: geohorus.com/leis-ambientais/ . **Ainda não está no ar** (b
 Link direto: `?q=palavra`, `?assunto=rios,fauna`, `?tema=florestas`, `?esfera=estadual`, `?uf=AL`, `?antigas=0`, `?norma=F-052`, `?lista=1`.
 
 Responsável técnico: Paulo Santos Neto, geógrafo · GEO HORUS · geohorus.com
+
+## Novidades (15/12/2026, v2)
+- `textos/<ID>.json`: texto completo de cada norma (Planalto), estruturado em título/capítulo/seção/artigo/parágrafo/inciso/alínea/item, com as notas "(Redação dada...)" separadas e as definições da própria lei (para as dicas do modo leigo). Gerado de `_bruto/<ID>.txt` (baixado pelo PC do Paulo, porque o Planalto bloqueia a nuvem) com `estruturar.py` (fora do repositório). `_bruto/` é temporário.
+- `normas.json` ganhou: `relacoes` (ligações conferidas, com `porque`), `tipos_relacao` (cores e "por quê" geral), `hierarquia` (CF arts. 23, 24, 30 e perguntas comuns), `estrutura` (explicações para leigo, base LC 95/1998), `textos` (quais normas têm texto completo).
+- Meus estudos (lida / acompanhar / mudou desde a leitura) fica só no navegador (localStorage). Aviso por e-mail ou WhatsApp ainda não existe.

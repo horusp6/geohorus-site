@@ -2763,7 +2763,93 @@
     "nome": "(Redação dada pela Lei...), (Incluído pela Lei...)",
     "curto": "Nota de mudança",
     "expl": "Anotação do Planalto mostrando qual lei mudou ou acrescentou aquele trecho. “NR” no fim indica artigo com nova redação (LC 95, art. 12, III, d)."
+   },
+   {
+    "id": "pena",
+    "nome": "Pena",
+    "curto": "Punição",
+    "expl": "A punição prevista para o crime descrito logo acima."
+   },
+   {
+    "id": "def",
+    "nome": "Termo definido pela própria lei",
+    "curto": "Definição",
+    "expl": "Palavra que a própria lei define num artigo de definições. Toque nela para ver o que a lei diz que ela significa."
    }
   ]
+ },
+ "textos": {
+  "F-052": {
+   "baixado": "2026-12-15",
+   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+  },
+  "F-055": {
+   "baixado": "2026-12-15",
+   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+  },
+  "F-056": {
+   "baixado": "2026-12-15",
+   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+  },
+  "F-066": {
+   "baixado": "2026-12-15",
+   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+  },
+  "F-067": {
+   "baixado": "2026-12-15",
+   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+  },
+  "F-075": {
+   "baixado": "2026-12-15",
+   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+  },
+  "F-080": {
+   "baixado": "2026-12-15",
+   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+  },
+  "H-001": {
+   "baixado": "2026-12-15",
+   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+  },
+  "H-002": {
+   "baixado": "2026-12-15",
+   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+  },
+  "H-003": {
+   "baixado": "2026-12-15",
+   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+  },
+  "H-004": {
+   "baixado": "2026-12-15",
+   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+  },
+  "H-005": {
+   "baixado": "2026-12-15",
+   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+  },
+  "H-006": {
+   "baixado": "2026-12-15",
+   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+  },
+  "H-007": {
+   "baixado": "2026-12-15",
+   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+  },
+  "H-008": {
+   "baixado": "2026-12-15",
+   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+  },
+  "H-009": {
+   "baixado": "2026-12-15",
+   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+  },
+  "T-001": {
+   "baixado": "2026-12-15",
+   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+  },
+  "T-002": {
+   "baixado": "2026-12-15",
+   "fonte": "Planalto (texto compilado; trechos riscados retirados nas normas em vigor)"
+  }
  }
 }

@@ -148,6 +148,46 @@ select{padding:8px 12px;border:1px solid var(--line);border-radius:10px;backgrou
 .pq{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
 .pq>summary{cursor:pointer;font-weight:600;color:var(--accent);font-size:14.5px;min-height:32px;display:flex;align-items:center}
 .pq p{font-size:14.5px}.pq .regra{color:var(--muted);font-size:13.5px}
+.lertudo{display:inline-flex;align-items:center;gap:8px;margin:12px 0 0 8px;padding:11px 16px;border-radius:12px;background:#fff;border:2px solid var(--accent);color:var(--accent);font-weight:700;min-height:46px;cursor:pointer;font-size:15px}
+.verart{border:0;background:none;color:var(--alt);font-weight:600;cursor:pointer;padding:4px 0;font-size:14px;text-decoration:underline}
+.leitor{position:fixed;inset:0;z-index:50;background:rgba(16,41,44,.55);display:flex;justify-content:center}
+.lt{background:#FFFDF8;width:min(940px,100%);height:100%;display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,.3)}
+.lt-top{background:var(--cor,var(--accent));color:#fff;padding:12px 16px 12px;flex:none}
+.lt-top .l1{display:flex;align-items:center;gap:10px}
+.lt-top h3{margin:0;font:800 19px/1.2 var(--f-head);flex:1}
+.lt-top .sub{font:500 12.5px var(--f-mono);opacity:.85;margin-top:2px}
+.lt-top button.x{border:0;background:rgba(255,255,255,.2);color:#fff;width:42px;height:42px;border-radius:12px;font-size:18px;cursor:pointer;flex:none}
+.lt-ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.lt-ctl input[type=search]{flex:1 1 200px;padding:9px 12px;border-radius:10px;border:0;font-size:15px;min-height:42px}
+.lt-ctl select{flex:1 1 200px;max-width:100%;border:0;color:var(--ink);background:#fff}
+.lt-ctl .tog{background:rgba(255,255,255,.15);border-color:transparent;color:#fff}
+.lt-ctl .cont{font-size:13px;opacity:.9}
+.lt-ctl .nx{border:0;border-radius:10px;padding:8px 12px;min-height:42px;cursor:pointer;font-weight:600}
+.lt-corpo{overflow:auto;flex:1;padding:16px 22px 80px;font-size:16.5px;line-height:1.65;overscroll-behavior:contain}
+.guia{background:#F2F6F5;border:1px solid #D3E1DE;border-radius:14px;padding:12px 14px;margin-bottom:16px;font-size:15px}
+.guia b{font-family:var(--f-head)}
+.guia .ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ch button{border:1px solid #C9D9D6;background:#fff;border-radius:999px;padding:5px 11px;font-size:13.5px;cursor:pointer;min-height:34px}
+.b{margin:6px 0;position:relative}
+.b.k-tit{margin:26px 0 8px;font:800 17px/1.3 var(--f-head);color:var(--cor,var(--accent));border-bottom:2px solid currentColor;padding-bottom:4px}
+.b.k-sec{margin:18px 0 6px;font:700 15.5px var(--f-head);color:#334155}
+.b.k-art{margin-top:16px}
+.b.k-pena{font-weight:600;color:#7F1D1D}
+.rot{font-weight:700;white-space:nowrap}
+.k-art>.rot{font-family:var(--f-head);font-size:17px;color:var(--ink)}
+.tp{display:none;font:700 11px var(--f-body);text-transform:uppercase;letter-spacing:.3px;border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:2px;cursor:pointer;border:0}
+.leigo .tp{display:inline-block}
+.tp.art{background:#DDF0EC;color:#0F5E57}.tp.par{background:#EDE7FB;color:#5B3EA8}.tp.inc{background:#E7EEF9;color:#1E4E9A}.tp.ali{background:#FDF0DD;color:#8A4B06}.tp.ite{background:#F1F5F9;color:#475569}.tp.pena{background:#FDE2E2;color:#7F1D1D}.tp.tit{background:rgba(255,255,255,.6);color:inherit}
+.nt{display:block;font:500 12px var(--f-mono);color:#7A8886;margin-top:1px}
+abbr.def{text-decoration:underline dotted 2px;text-underline-offset:3px;text-decoration-color:#0F766E;cursor:help}
+.leitor mark{background:#FFE58A;border-radius:3px}
+.leitor mark.atual{background:#F0A623}
+.b.alvo{background:#FFF4DC;border-radius:8px;box-shadow:0 0 0 6px #FFF4DC}
+.pop{position:fixed;z-index:60;max-width:min(360px,calc(100vw - 24px));background:#10292C;color:#fff;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.pop b{display:block;font-family:var(--f-head);margin-bottom:2px}
+.pop .src{display:block;margin-top:6px;font-size:12px;opacity:.75}
+.fimtx{margin-top:24px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+@media (max-width:860px){.lt-corpo{padding:12px 14px 80px;font-size:16px}.lt-top h3{font-size:17px}}
 .veu{display:none}
 .rodape{max-width:1440px;margin:0 auto;font-size:13px;color:var(--muted);padding:14px 22px 28px}
 /* nós do mapa */
@@ -224,6 +264,8 @@ select{padding:8px 12px;border:1px solid var(--line);border-radius:10px;backgrou
  <div class="veu" id="veu" hidden></div>
  <aside class="ficha" id="ficha" hidden aria-live="polite"></aside>
 </main>
+<div class="leitor" id="leitor" hidden role="dialog" aria-modal="true" aria-label="Texto completo da lei"></div>
+<div class="pop" id="pop" hidden role="tooltip"></div>
 <footer class="rodape">Só fontes oficiais (Planalto, órgãos e diários oficiais). É um guia de consulta: leia sempre o texto oficial antes de citar ou aplicar. <span id="data"></span> · GEO HORUS · geohorus.com</footer>
 <script src="app-20261215b.js"></script>
 </body></html>
