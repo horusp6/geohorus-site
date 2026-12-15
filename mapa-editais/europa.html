@@ -80,6 +80,7 @@ h2{font:600 15px/1.3 var(--fh);margin:20px 0 8px}
 #map{position:absolute;inset:0;background:var(--sea)}
 .stamp{position:absolute;left:12px;bottom:34px;z-index:500;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:11px;color:var(--muted);line-height:1.35}
 .stamp b{color:var(--ink);letter-spacing:.2em;font-weight:600}
+.cta .credit{font-size:10.5px;color:var(--muted);opacity:.8}
 @media (max-width:760px){.app{display:flex;flex-direction:column;height:auto}.mapwrap{height:58vh;order:-1}.rail{border-right:0;overflow:visible}.cta{position:static}}
 </style>
 </head>
@@ -104,11 +105,11 @@ h2{font:600 15px/1.3 var(--fh);margin:20px 0 8px}
     <h2 data-t="links_tit"></h2>
     <div class="links" id="links"></div>
     <p class="note" style="margin-top:14px" id="fontes"></p>
-    <div class="cta"><span data-t="cta"></span><a class="btn s" id="cta" href="mailto:paulo@geohorus.com">paulo@geohorus.com</a></div>
+    <div class="cta"><span data-t="cta"></span><a class="btn s" id="cta" href="mailto:paulo@geohorus.com">paulo@geohorus.com</a><span class="credit" data-t="resp"></span></div>
   </aside>
   <div class="mapwrap">
     <div id="map" role="region" aria-label="Mapa"></div>
-    <div class="stamp"><b>GEO HORUS</b><br><span data-t="resp"></span></div>
+    <div class="stamp"><b>GEO HORUS</b></div>
   </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" integrity="sha512-BwHfrr4c9kmRkLw6iXFdzcdWV/PGkVgiIyIWLLlTSXzWQzxuSg4DiQUCpauz/EWjgk5TYQqX/kvn9pG1NpYfqg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
