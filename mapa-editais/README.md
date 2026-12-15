@@ -67,3 +67,11 @@ Responsável técnico: Paulo Santos Neto, geógrafo · GEO HORUS · geohorus.com
   - Assentamentos ainda sem contorno: o Acervo Fundiário do Incra está fora do ar e a cópia do Internet Archive não respondeu hoje.
 - Campo novo em `base.json`: 13º item de cada linha = chave do contorno (`ti:<n>`, `uc:<n>`, `tq:<COD_TQ>`) ou 0. Gerado por `ferramentas/poligonos.py` (explica tudo no topo; precisa de pyshp e shapely).
 - `?debug=1` deixa o mapa acessível ao teste automático (`window.__mapa`); não muda nada para quem visita.
+
+## 15/12/2026, noite: tipos de edital
+
+- Campo opcional `tipos` em `editais.json`: `restauracao`, `cultura`, `social`, `renda` (sem o campo = `restauracao`). Explicação em `_tipos`.
+- Pop-up inicial ganhou "Tipos de edital" (restauração vem marcado; os outros o usuário marca). A barra das listas de editais ganhou o seletor "Tipo" ao lado de "Quem vai propor?". Link direto: `?tipo=cultura,social`.
+- O filtro de tipo vale para tudo: "só lugares com edital aberto", caixa "Editais nesta área", pop-up do ponto, ficha e listas.
+- Editais novos: Fundo Brasil Territórios de Direitos (até 15/02/2027), Fundo Brasil Labora 2027 (até 05/02/2027) e Certificação de Ponto de Cultura (contínua). `coopmais` = renda; `fmais` = restauração + renda.
+- JS = `app-20261215e.js` (`app-20261215d.js` fica 1 dia por causa do cache; `15c` apagado).
