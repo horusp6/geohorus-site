@@ -2,7 +2,7 @@
 
 Página pública da GEO HORUS (rota planejada: geohorus.com/mapa-editais/). O Worker do site busca estes arquivos na branch `main` e serve cada um com o tipo certo.
 
-- `index.html` + `app-AAAAMMDD.js` (hoje `app-20261215b.js`): a página (Leaflet 1.9.4 pelo cdnjs). O Worker guarda .js por 24h e ignora `?v=`: ao mudar o código, renomeie o arquivo com a data e troque o `<script src>` no index.html.
+- `index.html` + `app-AAAAMMDD.js` (hoje `app-20261215c.js`): a página (Leaflet 1.9.4 pelo cdnjs). O Worker guarda .js por 24h e ignora `?v=`: ao mudar o código, renomeie o arquivo com a data e troque o `<script src>` no index.html.
 - `base.json`: contorno dos estados, biomas, semiárido, terras indígenas e as comunidades.
 - `editais.json`: editais e listas oficiais de municípios. **É o único arquivo da conferência de 15 em 15 dias.** Edital com prazo vencido some da página sozinho no dia seguinte ao prazo.
 - Ao abrir, um pop-up pergunta o que a pessoa quer ver (terras indígenas, quilombos, assentamentos, reservas/territórios tradicionais ou tudo), o estado, se quer só lugares com edital aberto e se quer as camadas ambientais. Nada de pontos é desenhado antes dessa escolha. A escolha fica salva no navegador.
@@ -45,3 +45,14 @@ Responsável técnico: Paulo Santos Neto, geógrafo · GEO HORUS · geohorus.com
 - **Ficha em PDF** no pop-up: abre a impressão do navegador com uma página A4 da comunidade (dados oficiais, editais abertos e por que servem, para acompanhar, fontes e contato da GEO HORUS). Não usa biblioteca de fora.
 - Listas novas em `listas`: `ief05_polo_mariana_mg.csv` (77 municípios, Tabela 01 do Termo de Referência do Edital IEF 05/2026), `acordo_rio_doce_49.csv` (38 MG + 11 ES, Portaria GM/MS 8.091/2025) e `floresta_viva_parnaiba_pi.csv` (23 municípios, Anexo A do Edital Funbio 03/2026). Restaura Rio Doce continua `so_lista` (a bacia inteira não tem lista oficial publicada).
 - O robô do Radar agora avisa (issue no GitHub, no máximo 3 por dia) quando uma fonte oficial publica chamada que ainda não está aqui. Nada entra sozinho: conferir e cadastrar à mão.
+
+## 15/12/2026, tarde (Paulo: mapa "muito denso" ao abrir)
+
+- Abre leve: só as comunidades (e o limite das TIs). Semiárido, estradas e tudo de ambiental começam desligados. A preferência salva mudou de chave (`gh-mapa-editais5`), então todo mundo começa leve.
+- Pop-up inicial: caixa "Informações ambientais" com cada camada para ligar sozinha (rios, nascentes, vegetação, pasto degradado, áreas embargadas, UCs, áreas prioritárias, semiárido, estradas).
+- Camadas novas, servidas direto pelos órgãos (só imagem, nada de dado pessoal):
+  - **Pasto degradado**: WMS do LAPIG/UFG, camada `pasture_vigor_col9_s100` (MapBiomas Coleção 9, vigor das pastagens), filtro `MSFILTER=year=2023`. Baixo vigor = degradado. Aparece do zoom 5 em diante.
+  - **Áreas embargadas**: ArcGIS do Ibama (PAMGIA), `01_Publicacoes_Bases/adm_embargos_ibama_a` e `adm_embargo_icmbio_a`, pedidas por `export` com cor própria (`dynamicLayers`). Do zoom 7 em diante. Não há clique nem popup: a camada tem nome e CPF/CNPJ de autuados, e o mapa não mostra isso.
+  - "Áreas degradadas" de forma geral: não há mapa oficial nacional aberto com esse nome; o PRODES (INPE/TerraBrasilis) não respondeu daqui. Ficou pasto degradado + embargos.
+- **Nomes das comunidades** no mapa a partir do zoom 9, sem sobrepor (lugar com edital aberto tem prioridade). Desliga na aba Camadas.
+- **Editais nesta área**: caixinha no mapa que junta os editais das comunidades visíveis e muda sozinha ao mover ou aproximar. Clicar num edital filtra as comunidades dele. Aberta no computador, fechada no celular.

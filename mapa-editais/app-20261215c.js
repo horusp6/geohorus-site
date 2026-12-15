@@ -87,9 +87,11 @@ const MUNS={}; R.forEach(r=>{const k=r.uf+'|'+r.m; (MUNS[k]=MUNS[k]||{m:r.m,uf:r
 const MUNL=Object.values(MUNS);
 R.forEach(r=>{r.ed=ED.filter(e=>serve(e,r.uf,r.m,r.b)).map(e=>e.id);r.open=r.ed.filter(id=>isOpen(EDB[id]));});
 document.getElementById('eyebrow').textContent=UFL.length+' estados · editais conferidos em '+dbr(atual);
-const st={uf:'ALL',types:new Set(['I','T']),q:'',ed:'',quem:'',ind:'none',chosen:false,fundo:'sat',lyr:{veg:false,rios:false,nasc:false,apcb:false,uc:false,ti:true,semi:true,rec:false}};
-try{const s=JSON.parse(localStorage.getItem('gh-mapa-editais4')||'null'); if(s){st.ind=s.ind||'none'; if(s.types&&s.types.length) st.types=new Set(s.types); if(s.lyr) Object.assign(st.lyr,s.lyr); if(s.uf&&(s.uf==='ALL'||UFI[s.uf])) st.uf=s.uf; if(s.ed==='*') st.ed='*'; if(s.fundo==='sat'||s.fundo==='mapa') st.fundo=s.fundo;}}catch(e){}
-const save=()=>{try{localStorage.setItem('gh-mapa-editais4',JSON.stringify({types:[...st.types],ind:st.ind,lyr:st.lyr,fundo:st.fundo,uf:st.uf,ed:st.ed==='*'?'*':''}))}catch(e){}};
+const st={uf:'ALL',types:new Set(['I','T']),q:'',ed:'',quem:'',ind:'none',chosen:false,fundo:'sat',lyr:{veg:false,rios:false,nasc:false,apcb:false,uc:false,ti:true,semi:false,rec:false,pasto:false,emb:false,estr:false,nomes:true}};
+/* chave nova (15/12): o mapa abre leve para todo mundo, só com as comunidades (pedido do Paulo) */
+const KEY='gh-mapa-editais5';
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s){st.ind=s.ind||'none'; if(s.types&&s.types.length) st.types=new Set(s.types); if(s.lyr) Object.assign(st.lyr,s.lyr); if(s.uf&&(s.uf==='ALL'||UFI[s.uf])) st.uf=s.uf; if(s.ed==='*') st.ed='*'; if(s.fundo==='sat'||s.fundo==='mapa') st.fundo=s.fundo;}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({types:[...st.types],ind:st.ind,lyr:st.lyr,fundo:st.fundo,uf:st.uf,ed:st.ed==='*'?'*':''}))}catch(e){}};
 
 /* ---------- mapa ---------- */
 const map=L.map('map',{zoomControl:false,attributionControl:false,minZoom:3,maxZoom:14,zoomSnap:.25,zoomDelta:.5});
@@ -102,9 +104,17 @@ const MAIN=L.canvas({padding:.3});
 map.createPane('sat').style.zIndex=200; const pl=map.createPane('rotulos'); pl.style.zIndex=640; pl.style.pointerEvents='none';
 const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/';
 const SAT=L.tileLayer(ESRI+'World_Imagery/MapServer/tile/{z}/{y}/{x}',{pane:'sat',maxZoom:19,maxNativeZoom:18,attribution:'Imagem: Esri, Maxar, Earthstar Geographics e comunidade de usuários do GIS'});
-const ROT=L.layerGroup([
-  L.tileLayer(ESRI+'Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{pane:'rotulos',maxZoom:19,maxNativeZoom:18,opacity:.75}),
-  L.tileLayer(ESRI+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{pane:'rotulos',maxZoom:19,maxNativeZoom:18,attribution:'Rótulos: Esri, HERE, Garmin, OpenStreetMap'})]);
+const ROT=L.tileLayer(ESRI+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{pane:'rotulos',maxZoom:19,maxNativeZoom:18,attribution:'Rótulos: Esri, HERE, Garmin, OpenStreetMap'});
+const ESTR=L.tileLayer(ESRI+'Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{pane:'rotulos',maxZoom:19,maxNativeZoom:18,opacity:.75});
+/* camadas de fora, servidas pelos órgãos (só imagem, sem dado pessoal): pasto degradado e embargos */
+map.createPane('ext').style.zIndex=315; map.getPane('ext').style.pointerEvents='none';
+const PASTO=L.tileLayer.wms('https://ows.lapig.iesa.ufg.br/ows',{pane:'ext',layers:'pasture_vigor_col9_s100',format:'image/png',transparent:true,MSFILTER:'year=2023',opacity:.75,minZoom:5,attribution:'Pastagem: MapBiomas/LAPIG-UFG (vigor 2023)'});
+const ArcExp=L.TileLayer.extend({getTileUrl(c){const t=this.getTileSize(), m=this._map, a=L.CRS.EPSG3857.project(m.unproject(c.scaleBy(t),c.z)), b=L.CRS.EPSG3857.project(m.unproject(c.add([1,1]).scaleBy(t),c.z));
+  return this._url+'/export?bbox='+[a.x,b.y,b.x,a.y].map(v=>v.toFixed(1)).join(',')+'&bboxSR=3857&imageSR=3857&size='+t.x+','+t.y+'&format=png32&transparent=true&f=image&dynamicLayers='+encodeURIComponent(this.options.dl);}});
+const dlCor=(f,o)=>JSON.stringify([{id:0,source:{type:'mapLayer',mapLayerId:0},drawingInfo:{renderer:{type:'simple',symbol:{type:'esriSFS',style:'esriSFSSolid',color:f,outline:{type:'esriSLS',style:'esriSLSSolid',color:o,width:.8}}}}}]);
+const IBAMA='https://pamgia.ibama.gov.br/server/rest/services/01_Publicacoes_Bases/';
+const EMB=L.layerGroup([new ArcExp(IBAMA+'adm_embargos_ibama_a/MapServer',{pane:'ext',minZoom:7,dl:dlCor([235,90,20,170],[150,30,0,255]),attribution:'Embargos: Ibama e ICMBio (PAMGIA)'}),
+  new ArcExp(IBAMA+'adm_embargo_icmbio_a/MapServer',{pane:'ext',minZoom:7,dl:dlCor([170,60,200,170],[100,20,130,255])})]);
 L.control.attribution({position:'bottomright',prefix:false}).addTo(map);
 const VEG={floresta:['Floresta (ombrófila / estacional)','--v-flo'],caatinga:['Caatinga (savana-estépica)','--v-caa'],cerrado:['Cerrado (savana)','--v-cer'],
   pioneira:['Mangue, restinga, várzea','--v-pio'],outra_nat:['Contato / refúgio','--v-out'],secundaria:['Vegetação secundária (em regeneração)','--v-sec'],
@@ -137,6 +147,7 @@ function drawBase(){
 function fundo(){
   const sat=st.fundo==='sat';
   [SAT,ROT].forEach(l=>sat?map.hasLayer(l)||l.addTo(map):map.removeLayer(l));
+  if(!sat) map.removeLayer(ESTR); else if(st.lyr.estr) map.hasLayer(ESTR)||ESTR.addTo(map);
   if(L_bio){sat?map.removeLayer(L_bio):map.hasLayer(L_bio)||L_bio.addTo(map);}
   document.documentElement.classList.toggle('fundo-sat',sat);
   document.querySelectorAll('[name=fundo]').forEach(i=>i.checked=i.value===st.fundo);
@@ -191,8 +202,11 @@ function ensureUF(u){
 function updHint(){
   if(Object.keys(LOADING).some(k=>!UFD[k])) return;
   const z=map.getZoom();
-  if(z<6) say('Aproxime ou escolha um estado para ver vegetação, rios e municípios');
+  const det=st.lyr.veg||st.lyr.rios||st.lyr.nasc||st.lyr.uc||st.lyr.apcb||st.ind!=='none';
+  if(z<6&&det) say('Aproxime ou escolha um estado para ver vegetação, rios e municípios');
+  else if(st.lyr.pasto&&z<5) say('Aproxime mais para ver as pastagens');
   else if(st.lyr.nasc&&z<9&&Object.values(UFD).some(d=>d.nasc)) say('Aproxime mais para ver as nascentes estimadas');
+  else if(st.lyr.emb&&z<7) say('Aproxime mais para ver as áreas embargadas');
   else say('');
 }
 function autoLoad(){
@@ -205,7 +219,7 @@ function autoLoad(){
 map.on('moveend',autoLoad);
 function syncStatic(){
   const tog=(l,on)=>{on?map.hasLayer(l)||l.addTo(map):map.removeLayer(l)};
-  tog(G.veg,st.lyr.veg); tog(G.rios,st.lyr.rios); tog(L_semi,st.lyr.semi); tog(G.rec,st.lyr.rec); tog(G.choro,st.ind!=='none');
+  tog(G.veg,st.lyr.veg); tog(G.rios,st.lyr.rios); tog(PASTO,st.lyr.pasto); tog(EMB,st.lyr.emb); tog(ESTR,st.lyr.estr&&st.fundo==='sat'); tog(L_semi,st.lyr.semi); tog(G.rec,st.lyr.rec); tog(G.choro,st.ind!=='none');
   G.choro.eachLayer(l=>l.setStyle(choroStyle));
 }
 map.on('zoomend',()=>{G.rios.eachLayer(l=>l.setStyle&&l.setStyle(rioStyle)); const want=st.lyr.nasc&&map.getZoom()>=9; if(want!==map.hasLayer(G.nasc)) order();});
@@ -224,6 +238,30 @@ function popup(r){
   <div class="warn">Cada edital tem regras próprias de quem pode propor e de área. Confira na aba Editais.${r.t==='I'?' Projeto em terra indígena começa pela consulta à organização do povo e passa pela FUNAI.':''}${r.ap?' O ponto está na sede do município; a comunidade fica em outro local.':''}</div>
   <div class="pacts"><button type="button" class="btn ficha" data-i="${r.i}">Ficha em PDF</button></div></div>`;
 }
+/* nomes das comunidades: só a partir do zoom 9 e só o que está na tela (no máximo 250, para não pesar) */
+const NOMES=L.layerGroup().addTo(map); let F_now=[];
+function curto(n){n=String(n).replace(/^Comunidade (Quilombola |Remanescente de Quilombo )?/i,'').replace(/^Território quilombola /i,'');return n.length>30?n.slice(0,29)+'…':n;}
+function rotulos(){NOMES.clearLayers(); if(!st.lyr.nomes||map.getZoom()<9) return; const b=map.getBounds().pad(.05); let n=0;
+  /* sem sobreposição: cada nome ocupa uma faixa de ~130 x 16 px; se já tem nome ali, este fica só no ponto (o nome aparece ao aproximar) */
+  const occ=new Set(), cell=(x,y)=>Math.floor(x/130)+':'+Math.floor(y/16);
+  const pri=[...F_now].sort((a,c)=>(c.open.length-a.open.length)||(a.t==='A')-(c.t==='A'));
+  for(const r of pri){ if(r.lat==null||!b.contains([r.lat,r.lon])) continue;
+    const pt=map.latLngToContainerPoint([r.lat,r.lon]), k1=cell(pt.x+6,pt.y-8), k2=cell(pt.x+136,pt.y-8), k3=cell(pt.x+6,pt.y+8), k4=cell(pt.x+136,pt.y+8);
+    if(occ.has(k1)||occ.has(k2)||occ.has(k3)||occ.has(k4)) continue; [k1,k2,k3,k4].forEach(k=>occ.add(k)); if(++n>250) break;
+    L.tooltip({permanent:true,direction:'right',offset:[5,0],className:'cl',interactive:false}).setLatLng([r.lat,r.lon]).setContent(esc(curto(r.n))).addTo(NOMES);} }
+/* editais que valem para o que está na tela: junta os editais das comunidades visíveis; muda sozinho ao mover o mapa */
+const VIS=document.getElementById('vised'), VISN=document.getElementById('vis-n'), VISL=document.getElementById('vis-list');
+if(VIS&&!matchMedia('(max-width:760px)').matches) VIS.open=true;
+function visEditais(){ if(!VIS) return; if(!st.chosen||!F_now.length){VIS.hidden=true;return;}
+  const b=map.getBounds(), cnt={}; let nv=0;
+  for(const r of F_now){ if(r.lat==null||!b.contains([r.lat,r.lon])) continue; nv++; r.ed.forEach(id=>cnt[id]=(cnt[id]||0)+1); }
+  const L2=Object.keys(cnt).map(id=>EDB[id]).filter(e=>e&&okQuem(e)).sort((a,b)=>ORD[a.status]-ORD[b.status]||(a.prazo||'9').localeCompare(b.prazo||'9'));
+  const ab=L2.filter(isOpen);
+  VIS.hidden=false; VISN.textContent=ab.length+(ab.length===1?' aberto':' abertos');
+  VISL.innerHTML=nv?(L2.length?L2.map(e=>`<button type="button" class="ve ${isOpen(e)?'open':''}" data-id="${esc(e.id)}"><span class="nm">${esc(e.curto)}</span><span class="mt2">${isOpen(e)?(e.prazo?'até '+dbr(e.prazo)+(falta(e)?' · '+falta(e):''):'fluxo contínuo'):'acompanhar'} · ${fmt(cnt[e.id])} lugar${cnt[e.id]===1?'':'es'}</span></button>`).join(''):'<p class="none">Nenhum edital cadastrado para esta área.</p>'):'<p class="none">Nenhuma comunidade na tela. Mova ou afaste o mapa.</p>';
+  if(st.ed) VISL.insertAdjacentHTML('afterbegin','<button type="button" class="ve clr" data-id="">← Mostrar comunidades de todos os editais</button>');
+  VISL.querySelectorAll('.ve').forEach(bt=>bt.onclick=()=>{st.ed=bt.dataset.id;save();syncUI();segNow();render(false);});}
+let tVis; map.on('moveend zoomend',()=>{clearTimeout(tVis);tVis=setTimeout(()=>{rotulos();visEditais();},120);});
 function order(){
   let op=null; if(I_pts) I_pts.eachLayer(m=>{if(!op&&m.isPopupOpen()) op=m;});
   [G.mun,G.apcb,G.uc,I_ti,G.nasc,I_pts].forEach(l=>l&&map.removeLayer(l));
@@ -248,14 +286,14 @@ function render(fit){
   legend();
   const C={A:css('--c-a'),Q:css('--c-q'),T:css('--c-t'),I:css('--c-i')};
   if(I_pts) map.removeLayer(I_pts); markers.clear();
-  const F=st.chosen?filtered():[]; I_pts=L.layerGroup();
+  const F=st.chosen?filtered():[]; F_now=F; I_pts=L.layerGroup();
   const T=toks(st.q), qc=T.join('');
   const z=map.getZoom(), sm=z<5?.55:z<6?.75:1;
   F.forEach(r=>{ if(r.lat==null) return;
     const m=L.circleMarker([r.lat,r.lon],{renderer:MAIN,radius:(r.t==='A'?3.4:r.t==='I'?4.2:4.6)*sm,color:css('--panel'),weight:.8,fillColor:C[r.t],fillOpacity:.95});
     m.bindPopup(()=>popup(r),{maxWidth:320}); m._ri=r.i; I_pts.addLayer(m); markers.set(r.i,m);
   });
-  order();
+  order(); rotulos(); visEditais();
   document.getElementById('count').textContent=fmt(F.length)+' de '+fmt(R.length);
   const list=document.getElementById('list'); list.innerHTML='';
   /* sugestões de lugar: estado e qualquer município do Brasil (lista do IBGE carregada só na 1ª busca) */
@@ -352,13 +390,17 @@ const LYRDEF=[
  {k:'nasc',nm:'Nascentes estimadas',ds:'Cabeceiras da rede BC250. Aparecem ao aproximar o mapa. Por enquanto em: '+DET+'.',ky:()=>`<span><i class="dot" style="background:var(--spring-ag)"></i>Em área agrícola</span><span><i class="dot" style="background:var(--spring-nat)"></i>Em vegetação nativa</span>`},
  {k:'apcb',nm:'Áreas prioritárias para a biodiversidade',ds:'MMA, 2ª atualização (2018). Em rosa, onde a ação principal indicada é recuperar áreas degradadas.',ky:()=>`<span><i class="bx" style="background:var(--ap-rec);opacity:.6"></i>Ação: recuperação</span><span><i class="bx" style="border:1.5px dashed var(--ap);background:none"></i>Outras ações</span>`},
  {k:'uc',nm:'Unidades de conservação',ds:'MMA/CNUC, agosto de 2025. Aparecem ao aproximar o mapa ou escolher um estado.',ky:()=>`<span><i class="bx" style="background:var(--uc-pi)"></i>Proteção integral</span><span><i class="bx" style="background:var(--uc-us)"></i>Uso sustentável</span>`},
+ {k:'pasto',nm:'Pasto degradado',ds:'Vigor das pastagens em 2023 (MapBiomas Coleção 9, LAPIG/UFG). Baixo vigor = pasto degradado. Vem do servidor do LAPIG e aparece ao aproximar o mapa.',ky:()=>`<span><i class="bx" style="background:#f16a6e"></i>Baixo vigor (degradado)</span><span><i class="bx" style="background:#f3b376"></i>Médio</span><span><i class="bx" style="background:#62af56"></i>Alto</span>`},
+ {k:'emb',nm:'Áreas embargadas',ds:'Embargos ambientais públicos do Ibama e do ICMBio (PAMGIA/Ibama). Mostra só a área, sem nome de ninguém. Aparece ao aproximar o mapa.',ky:()=>`<span><i class="bx" style="background:rgb(235,90,20)"></i>Ibama</span><span><i class="bx" style="background:rgb(170,60,200)"></i>ICMBio</span>`},
+ {k:'nomes',nm:'Nomes das comunidades',ds:'Rótulo pequeno ao lado de cada ponto, quando o mapa está aproximado.',ky:()=>''},
+ {k:'estr',nm:'Estradas',ds:'Rodovias e ruas por cima do satélite (Esri).',ky:()=>''},
  {k:'ti',nm:'Terras indígenas (limites)',ds:'FUNAI, 25/06/2025 (redistribuída pelo IPEA).',ky:()=>`<span><i class="bx" style="background:var(--ti-fill)"></i>Terra indígena</span>`},
  {k:'semi',nm:'Limite do semiárido',ds:'Delimitação SUDENE (2017).',ky:()=>`<span><i class="ln" style="border-top:2px dashed var(--semi)"></i>Semiárido</span>`}];
 if(!EDB.rec){const i=LYRDEF.findIndex(d=>d.k==='rec'); if(i>=0) LYRDEF.splice(i,1); st.lyr.rec=false;}
 const lyrBox=document.getElementById('lyrs');
 LYRDEF.forEach(d=>{const lab=document.createElement('label');lab.className='lyr';
   lab.innerHTML=`<input type="checkbox" id="ly-${d.k}"><span class="nm">${d.nm}</span><span class="ds">${d.ds}</span><span class="ky">${d.ky()}</span>`;
-  lab.querySelector('input').onchange=e=>{st.lyr[d.k]=e.target.checked;save();syncStatic();order();};lyrBox.appendChild(lab);});
+  lab.querySelector('input').onchange=e=>{st.lyr[d.k]=e.target.checked;save();syncStatic();order();rotulos();};lyrBox.appendChild(lab);});
 document.getElementById('fontes').textContent=B.fontes;
 document.getElementById('citar').textContent='GEO HORUS. Mapa de comunidades e editais de restauração. Responsável técnico: Paulo Santos Neto, geógrafo. Editais conferidos em '+dbr(atual)+'. Disponível em: https://geohorus.com/mapa-editais/. Acesso em: '+new Date().toLocaleDateString('pt-BR')+'.';
 const indSel=document.getElementById('ind');
@@ -383,6 +425,8 @@ function legend(){
   if(st.lyr.nasc&&map.getZoom()>=9&&Object.values(UFD).some(d=>d.nasc)) ex.push(it(dot('--spring-ag'),'Nascente em área agrícola'));
   if(st.lyr.uc&&any) ex.push(it(box('--uc-pi'),'UC integral'),it(box('--uc-us'),'UC sustentável'));
   if(st.lyr.ti&&st.types.has('I')) ex.push(it(box('--ti-fill'),'Limite de TI'));
+  if(st.lyr.pasto) ex.push(it('<i class="bx" style="background:#f16a6e"></i>','Pasto degradado'),it('<i class="bx" style="background:#f3b376"></i>','Pasto médio'),it('<i class="bx" style="background:#62af56"></i>','Pasto bom'));
+  if(st.lyr.emb) ex.push(it('<i class="bx" style="background:rgb(235,90,20)"></i>','Embargo Ibama'),it('<i class="bx" style="background:rgb(170,60,200)"></i>','Embargo ICMBio'));
   if(ex.length) rows.push(`<div class="row x">${ex.join('')}</div>`);
   document.getElementById('legend').innerHTML=rows.join('');
 }
@@ -478,12 +522,16 @@ function initWelcome(){
     go.disabled=!sel.size; go.textContent=sel.size?'Mostrar no mapa':'Escolha pelo menos um grupo';}
   wuf.innerHTML=''; [['ALL','Brasil (todos os estados)'],...UFL.map(u=>[u,UFI[u].nome+' ('+u+')'])].forEach(([k,l])=>{const o=document.createElement('option');o.value=k;o.textContent=l;wuf.appendChild(o);});
   const wopen=document.getElementById('w-open'), wamb=document.getElementById('w-amb');
-  function load(){ sel.clear(); st.types.forEach(k=>sel.add(k)); wuf.value=st.uf; wopen.checked=st.ed==='*'; wamb.checked=!!(st.lyr.veg||st.lyr.rios||st.lyr.uc); paint(); }
+  /* informações ambientais: cada uma liga sozinha; todas começam desligadas (Paulo, 15/12) */
+  const AMB=[['rios','Rios'],['nasc','Nascentes','aparecem ao aproximar'],['veg','Vegetação e uso da terra'],['pasto','Pasto degradado','MapBiomas/LAPIG 2023'],['emb','Áreas embargadas','Ibama e ICMBio'],['uc','Unidades de conservação'],['apcb','Áreas prioritárias','MMA 2018'],['semi','Limite do semiárido'],['estr','Estradas']];
+  wamb.innerHTML=AMB.map(([k,t,d])=>`<label class="chk"><input type="checkbox" data-k="${k}"><span>${t}${d?`<small>${d}</small>`:''}</span></label>`).join('');
+  const wins=[...wamb.querySelectorAll('input')];
+  function load(){ sel.clear(); st.types.forEach(k=>sel.add(k)); wuf.value=st.uf; wopen.checked=st.ed==='*'; wins.forEach(i=>i.checked=!!st.lyr[i.dataset.k]); paint(); }
   function apply(q){
     st.types=new Set(sel); st.uf=wuf.value; st.ed=wopen.checked?'*':(st.ed==='*'?'':st.ed);
-    ['veg','rios','uc'].forEach(k=>st.lyr[k]=wamb.checked); // nascentes ficam de fora: poluem o mapa (Paulo, 13/12)
+    wins.forEach(i=>st.lyr[i.dataset.k]=i.checked);
     st.q=q||''; document.getElementById('q').value=st.q; st.chosen=true;
-    save(); syncUI(); segNow(); syncStatic(); if(st.uf!=='ALL') ensureUF(st.uf);
+    save(); syncUI(); segNow(); fundo(); syncStatic(); if(st.uf!=='ALL') ensureUF(st.uf);
     close(); render(st.q?'q':true); }
   function open(){ load(); W.hidden=false; setTimeout(()=>{go.focus({preventScroll:true});const sh=W.querySelector('.sheet');if(sh)sh.scrollTop=0;},30); }
   function close(){ W.hidden=true; }
