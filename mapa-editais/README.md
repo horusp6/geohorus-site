@@ -117,3 +117,10 @@ Só o editais.json mudou (64 editais).
 - Contínuos: Mapa Cultural do Pará e do Ceará (os editais de cultura do Estado e das prefeituras aparecem lá; a API do Mapas Culturais, /api/opportunity/find, lista os abertos).
 - Acompanhar: editais da FAS com o Fundo Amazônia (AM).
 - Não achei edital estadual aberto em AC, RO, RR, AP e TO em 15/12/2026.
+
+## 15/12/2026, noite: MA, PB, RN e Centro-Oeste
+
+67 editais (inclui o bloco Norte do PR #19).
+- Abertos: Secma/MA prêmio de Pontos e Pontões de Cultura (até 28/12/2026); FCMS audiovisual MS 029 a 031/2026 (até 04/02/2027, conferido só no jornal A Crítica ⚠️).
+- Acompanhar: PSA Comunidades Tradicionais da Semad/GO.
+- PB e RN: os sites do governo não abriram nem da nuvem nem do Predator em 15/12/2026; nada conferido. MT e DF: nada estadual aberto achado.
