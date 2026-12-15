@@ -102,3 +102,10 @@ Responsável técnico: Paulo Santos Neto, geógrafo · GEO HORUS · geohorus.com
 - Nascentes estimadas continuam só em AL, PB, PE e SE (o ponto de início de drenagem do IBGE não está publicado no serviço).
 - Editais: Cultura Presente ao Vivo e a Cores (SECEC-RJ, até 29/01/2027), Reflorestar ES (acompanhar), BNDES Territórios da Restauração: Bacias Resilientes (acompanhar).
 - JS = `app-20261215g.js` (`f`, `e` e `d` ficam 1 dia).
+
+## 15/12/2026, noite: Sul (PR, SC, RS)
+
+Só o editais.json mudou (60 editais; JS continua app-20261215g.js).
+- Abertos: IAT/PR curso de coleta de sementes nativas para OSC (até 19/02/2027), Audiovisual RS editais 43 e 44/2026 (até 14/01/2027), BRDE Nexus (até 17/12/2026).
+- Acompanhar: PSA do Arroz RS (edital novo prometido em out/2026 ⚠️ não achado), Desenvolve RS Rural indígenas e quilombolas (última chamada 2025 ⚠️), SC Rural 2 (1ª etapa fechou 24/10/2026; fonte reproduzida no Agrolink ⚠️).
+- Não achado aberto: PIC/SC (só notícia de 2023), Profice/PR 2026-27 (a edição de 2025 abriu em novembro), LIC/RS (último edital de 2026 já tem resultado), TrilhaRS (fechou 15/12/2026).
