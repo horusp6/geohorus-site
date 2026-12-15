@@ -25,6 +25,14 @@ Responsável técnico: Paulo Santos Neto, geógrafo · GEO HORUS · geohorus.com
 
 - `europa.html` + `europa.js` + `europa.json` (98 KB): mapa simples dos 27 países da UE, cor = % da área terrestre protegida (Eurostat SDG_15_20, 2024; Natura 2000 + áreas nacionais), meta de 30% da UE. Clique no país mostra o número. Lista de chamadas vem de `../radar/internacional.json` (área `eu` ou `int`; prazo vencido some sozinho).
 - Contorno dos países: Eurostat/GISCO NUTS 2021 nível 0, 1:20 milhões (via eurostat/Nuts2json). Para atualizar o número de um país, trocar `prot` em `europa.json`.
+- 15/12/2026 (branch `claude/europa-melhorias`): o JS virou `europa-20261215.js` (`europa.js` velho fica 1 dia por causa do cache; depois pode apagar). Novidades:
+  - Cores divergentes com corte na meta de 30% (laranja abaixo, verde acima; classes 20/25/30/35).
+  - Projeção de áreas iguais ETRS89-LAEA (EPSG:3035), fórmulas elipsoidais de Snyder, conferida com pyproj (erro < 1 cm). Leaflet com CRS próprio; `enquadrar()` mede na projeção.
+  - Quadro de Açores, Madeira e Canárias (`ilhas` em `europa.json`, GISCO 1:10 milhões, LAEA própria centrada em 33N 22W).
+  - Clique no país: chamadas só daquele país (campo `paises` em `internacional.json`), programas Interreg (`interreg` em `europa.json`: Cohesion Open Data njgb-mwca + site de cada programa B/D), página do LIFE por país, pontos de contato do Horizonte e botão de compartilhar (`?pais=PT`).
+  - Países associados ao Horizonte Europa (`associados`, lista da CE v4.2 de 07/10/2026) em azul-acinzentado e clicáveis.
+  - Cartões das chamadas com valor, quem pode, financiador, dias que faltam, Google Agenda e .ics; `em_breve` com `abre` vencido vira "Aberta" sozinho.
+  - Camada de habitats/Natura 2000 da EEA: não feita, os serviços da EEA estavam fora do ar ("Temporary disruption") em 15/12.
 - `?lang=pt|en` e `?embed=1` (dentro do Radar some o cabeçalho). No Radar, a aba Mapa aparece em Brasil e Europa; América do Norte ainda não tem mapa.
 - Situação do plano nacional de restauração por país ficou de fora: não há lista oficial atualizada de quem entregou.
 

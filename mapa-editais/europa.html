@@ -35,12 +35,12 @@
 </style>
 <style>
 :root{--bg:#F3F6F6;--panel:#fff;--ink:#0B3439;--muted:#56706F;--line:#D5E0DF;--soft:#E3EEEC;--red:#D8262E;--sea:#D9E7EA;--other:#E4E8E6;
-  --g1:#EAF2DF;--g2:#C3DDA6;--g3:#8DBF7F;--g4:#4E9461;--g5:#1F5E3B;--st-open:#1F7A4D;--st-soon:#5B3E96;--st-watch:#8A6A1F;
+  --g1:#EAF2DF;--g2:#C3DDA6;--g3:#8DBF7F;--g4:#4E9461;--g5:#1F5E3B;--c1:#B4532A;--c2:#E08A4E;--c3:#F4CB93;--c4:#8CC492;--c5:#2E7D4F;--assoc:#BCC9DA;--st-open:#1F7A4D;--st-soon:#5B3E96;--st-watch:#8A6A1F;
   --fh:"Archivo","Helvetica Neue",Arial,sans-serif;--fb:"Inter",system-ui,sans-serif}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0A1A1C;--panel:#0F2427;--ink:#E2EEEC;--muted:#93AEAB;--line:#21393B;--soft:#163437;--sea:#0A1416;--other:#1A2A2B;
-  --g1:#22382A;--g2:#2F5A3B;--g3:#3F7D4E;--g4:#5FAA6E;--g5:#8FD39A;--st-open:#5CC98F;--st-soon:#B49BE6;--st-watch:#D9B25A;color-scheme:dark}}
+  --g1:#22382A;--g2:#2F5A3B;--g3:#3F7D4E;--g4:#5FAA6E;--g5:#8FD39A;--c1:#E8915A;--c2:#B86B3E;--c3:#6E4A2E;--c4:#2F6B45;--c5:#6CC08A;--assoc:#34485E;--st-open:#5CC98F;--st-soon:#B49BE6;--st-watch:#D9B25A;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#0A1A1C;--panel:#0F2427;--ink:#E2EEEC;--muted:#93AEAB;--line:#21393B;--soft:#163437;--sea:#0A1416;--other:#1A2A2B;
-  --g1:#22382A;--g2:#2F5A3B;--g3:#3F7D4E;--g4:#5FAA6E;--g5:#8FD39A;--st-open:#5CC98F;--st-soon:#B49BE6;--st-watch:#D9B25A;color-scheme:dark}
+  --g1:#22382A;--g2:#2F5A3B;--g3:#3F7D4E;--g4:#5FAA6E;--g5:#8FD39A;--c1:#E8915A;--c2:#B86B3E;--c3:#6E4A2E;--c4:#2F6B45;--c5:#6CC08A;--assoc:#34485E;--st-open:#5CC98F;--st-soon:#B49BE6;--st-watch:#D9B25A;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:14px/1.5 var(--fb)}
@@ -66,6 +66,25 @@ h2{font:600 15px/1.3 var(--fh);margin:20px 0 8px}
 .pais b.n{font:800 28px var(--fh);display:block;line-height:1.1}
 .bar{height:8px;background:var(--line);border-radius:4px;position:relative;margin:8px 0 4px}
 .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--g4);border-radius:4px}
+.ramp-extra{display:grid;gap:3px;font-size:11px;color:var(--muted);margin-top:4px}
+.ramp-extra .m30{padding-left:calc(60% - 5px);font-weight:600;color:var(--ink)}
+.ramp-extra .asl{display:flex;align-items:center;gap:5px}.ramp-extra .asl i{width:14px;height:10px;border-radius:2px;background:var(--assoc);display:inline-block}
+.pais .ph{display:flex;justify-content:space-between;align-items:center;gap:8px}.pais .ph h3{font:600 16px/1.25 var(--fh);margin:0}
+.pais h4{font:600 13px/1.3 var(--fh);margin:14px 0 4px}
+.pais .f{font-size:11px;opacity:.85}
+.pais .card{border-top-color:var(--line)}
+.prog{margin:4px 0 6px;padding-left:18px;font-size:12.5px}.prog li{margin:2px 0}.prog small{color:var(--muted)}
+.lk{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px}.lk.col{flex-direction:column}
+.btn.mini{min-height:28px;padding:4px 9px;font-size:11.5px;background:var(--panel);color:var(--ink);cursor:pointer}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.card .quando{font-size:11.5px;color:var(--muted);font-weight:600}
+.tag.pais-tag{background:var(--ink);color:var(--panel)}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:2px 0;font-size:12.5px}.card dt{color:var(--muted)}.card dd{margin:0}
+.card .acoes{display:flex;flex-wrap:wrap;gap:6px}.card button.btn{background:var(--panel);color:var(--ink);cursor:pointer}
+.ilhas{position:absolute;left:12px;top:12px;z-index:500;width:200px;height:132px;background:var(--sea);border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.ilhas #ilhas{position:absolute;inset:18px 0 0 0;background:var(--sea)}
+.ilhas span{position:absolute;left:7px;top:3px;z-index:600;font-size:10.5px;color:var(--muted);pointer-events:none}
+@media (max-width:760px){.ilhas{width:150px;height:104px}.ilhas span{font-size:9.5px}}
 .bar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
 .card{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:5px}
 .card h3{font:600 14.5px/1.3 var(--fh);margin:0}
@@ -95,6 +114,7 @@ h2{font:600 15px/1.3 var(--fh);margin:20px 0 8px}
     <p class="lede" data-t="lede"></p>
     <h2 data-t="ind"></h2>
     <div class="ramp" id="ramp"></div>
+    <div class="ramp-extra" id="ramp-extra"></div>
     <p class="note" data-t="ind_nota" style="margin-top:6px"></p>
     <div class="pais" id="pais"><span data-t="clique"></span></div>
     <h2 data-t="lei_tit"></h2>
@@ -109,10 +129,11 @@ h2{font:600 15px/1.3 var(--fh);margin:20px 0 8px}
   </aside>
   <div class="mapwrap">
     <div id="map" role="region" aria-label="Mapa"></div>
+    <div class="ilhas"><div id="ilhas" aria-hidden="true"></div><span id="ilhas-rot"></span></div>
     <div class="stamp"><b>GEO HORUS</b></div>
   </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" integrity="sha512-BwHfrr4c9kmRkLw6iXFdzcdWV/PGkVgiIyIWLLlTSXzWQzxuSg4DiQUCpauz/EWjgk5TYQqX/kvn9pG1NpYfqg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="europa.js?v=20261213"></script>
+<script src="europa-20261215.js"></script>
 </body>
 </html>
