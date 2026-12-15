@@ -62,7 +62,7 @@ try{const s=JSON.parse(localStorage.getItem('gh-mapa-editais4')||'null'); if(s){
 const save=()=>{try{localStorage.setItem('gh-mapa-editais4',JSON.stringify({types:[...st.types],ind:st.ind,lyr:st.lyr,fundo:st.fundo,uf:st.uf,ed:st.ed==='*'?'*':''}))}catch(e){}};
 
 /* ---------- mapa ---------- */
-const map=L.map('map',{zoomControl:false,attributionControl:false,minZoom:3,maxZoom:14});
+const map=L.map('map',{zoomControl:false,attributionControl:false,minZoom:3,maxZoom:14,zoomSnap:.25,zoomDelta:.5});
 L.control.zoom({position:'topright'}).addTo(map);
 L.control.scale({imperial:false,position:'bottomleft'}).addTo(map);
 const REN={};
@@ -214,6 +214,7 @@ function filtered(){
 const SYNW=new Set(Object.values(SYN).join(' ').split(' '));
 function rank(r,T0){ const T=T0.filter(w=>!SYNW.has(w)); const qc=T.join(''); if(!T.length) return 0; if(r.knc.startsWith(qc)||r.knc.replace(/^(ti|pa)/,'').startsWith(qc)) return 3; if(T.every(w=>r.kn.includes(w))) return 2; return 1; }
 function render(fit){
+  legend();
   const C={A:css('--c-a'),Q:css('--c-q'),T:css('--c-t'),I:css('--c-i')};
   if(I_pts) map.removeLayer(I_pts); markers.clear();
   const F=st.chosen?filtered():[]; I_pts=L.layerGroup();
@@ -227,8 +228,9 @@ function render(fit){
   document.getElementById('count').textContent=fmt(F.length)+' de '+fmt(R.length);
   const list=document.getElementById('list'); list.innerHTML='';
   /* sugestões de lugar: estado e qualquer município do Brasil (lista do IBGE carregada só na 1ª busca) */
+  let late=[];
   if(T.length&&qc.length>=2){
-    const box=document.createElement('div');box.className='sugg';
+    const box=document.createElement('div');box.className='sugg'; late=[];
     const add=(t1,t2,go)=>{const b=document.createElement('button');b.className='item';b.type='button';b.innerHTML=`<div class="t1">${t1}</div><div class="t2">${t2}</div>`;b.onclick=go;box.appendChild(b);};
     UFL.filter(u=>u.toLowerCase()===qc||sNorm(UFI[u].nome).replace(/ /g,'').startsWith(qc)).slice(0,2).forEach(u=>{
       const n=R.filter(r=>r.uf===u).length;
@@ -238,6 +240,7 @@ function render(fit){
         GAZ.filter(x=>(st.uf==='ALL'||x.uf===st.uf)&&(x.kc.includes(qc)||T.every(w=>x.k.includes(w))))
           .sort((a,b)=>(b.kc.startsWith(qc))-(a.kc.startsWith(qc))||((MUNS[b.uf+'|'+b.m]||{rows:[]}).rows.length-(MUNS[a.uf+'|'+a.m]||{rows:[]}).rows.length))
           .slice(0,5).forEach(x=>{const mu=MUNS[x.uf+'|'+x.m]||null;
+            if(!mu&&F.length){late.push(x);return;} /* município sem comunidade vai para o fim da lista, quando há comunidades achadas */
             add(`Ir para ${esc(x.m)}/${x.uf}`,`Município · ${mu?fmt(mu.rows.length)+(mu.rows.length===1?' comunidade ou território no mapa':' comunidades e territórios no mapa'):'nenhuma comunidade no mapa; mostra o lugar'}`,()=>goPlace(x,mu));});
       } else carregarGaz();
     }
@@ -250,6 +253,9 @@ function render(fit){
     b.onclick=()=>{if(r.lat==null) return; map.flyTo([r.lat,r.lon],Math.max(map.getZoom(),10),{duration:.6}); setTimeout(()=>{const m=markers.get(r.i); m&&m.openPopup();},800);
       if(matchMedia('(max-width:760px)').matches) document.getElementById('map').scrollIntoView({behavior:'smooth'});};
     list.appendChild(b);});
+  if(late.length){const lb=document.createElement('div');lb.className='sugg';
+    late.forEach(x=>{const b=document.createElement('button');b.className='item';b.type='button';b.innerHTML=`<div class="t1">Ir para ${esc(x.m)}/${x.uf}</div><div class="t2">Município · nenhuma comunidade no mapa; mostra o lugar</div>`;b.onclick=()=>goPlace(x,null);lb.appendChild(b);});
+    list.appendChild(lb);}
   if(sorted.length>200){const d=document.createElement('div');d.className='more';d.textContent=`Mostrando 200 de ${fmt(sorted.length)}. Filtre por estado, tipo ou busca para ver o restante.`;list.appendChild(d);}
   if(!sorted.length&&st.chosen){const d=document.createElement('div');d.className='more';
     const wide=T.length?R.filter(r=>hit(r,T)):[];
@@ -261,7 +267,7 @@ function render(fit){
   if(fit===undefined) fit=false;
   if(fit==='q'){ const ll=F.filter(r=>r.lat!=null).map(r=>[r.lat,r.lon]); if(ll.length&&ll.length<=3000) map.fitBounds(ll,{padding:[40,40],maxZoom:11}); }
   else if(fit){ if(st.uf!=='ALL'){const [w,s,e,n]=UFI[st.uf].bbox;map.fitBounds([[s,w],[n,e]],{padding:[20,20]});}
-    else {const ll=F.filter(r=>r.lat!=null).map(r=>[r.lat,r.lon]); if(ll.length) map.fitBounds(ll,{padding:[30,30],maxZoom:11});}}
+    else fitBR();}
 }
 let lastZ=null; const zc=z=>z<5?0:z<6?1:2; map.on('zoomend',()=>{const z=map.getZoom(); if(zc(z)!==zc(lastZ)) render(false); lastZ=z;});
 let GAZ=null, GAZ_P=null;
@@ -323,7 +329,8 @@ function drawRamp(){
 function legend(){
   const it=(sw,t)=>`<span class="li">${sw}${t}</span>`;
   const dot=v=>`<span class="dot" style="background:var(${v})"></span>`, box=(v,x='')=>`<i class="bx" style="background:var(${v});${x}"></i>`;
-  const rows=[`<div class="row">${it(dot('--c-a'),'Assentamento')}${it(dot('--c-q'),'Quilombo')}${it(dot('--c-t'),'Território trad.')}${it(dot('--c-i'),'Terra indígena')}</div>`];
+  const TY=[['A','--c-a','Assentamento'],['Q','--c-q','Quilombo'],['T','--c-t','Território trad.'],['I','--c-i','Terra indígena']].filter(([t])=>!st.chosen||st.types.has(t));
+  const rows=[`<div class="row">${TY.map(([,v,t])=>it(dot(v),t)).join('')}</div>`];
   if(st.ind!=='none'){const I=IND[st.ind]; rows.push(`<div class="row x" style="font-weight:600">${I.label}</div><div class="ramp x">${I.ramp.map((t,i)=>`<span><i style="background:var(${t})"></i>${I.lab[i]}</span>`).join('')}</div>`);}
   const ex=[]; const any=Object.keys(UFD).length>0;
   if(st.lyr.rec&&any) ex.push(it(box('--rec-line','opacity:.35;border-color:var(--rec-line)'),'Município do Recaatingar'));
@@ -361,7 +368,9 @@ const labels=L.layerGroup().addTo(map);
 UFL.forEach(u=>L.tooltip({permanent:true,direction:'center',className:'uf',interactive:false}).setLatLng([UFI[u].label[1],UFI[u].label[0]]).setContent(u).addTo(labels));
 
 function rebuildAll(){drawBase();Object.values(G).forEach(g=>g.clearLayers());Object.keys(UFD).forEach(addUF);syncStatic();render(false);}
-map.fitBounds(B.inicio?[[B.inicio[1],B.inicio[0]],[B.inicio[3],B.inicio[2]]]:[[-33.8,-74],[5.3,-34.8]]);
+/* Brasil inteiro: caixa do país (não a nuvem de pontos), com zoom fracionado para o país encher a tela */
+function fitBR(){map.invalidateSize();map.fitBounds(B.inicio?[[B.inicio[1],B.inicio[0]],[B.inicio[3],B.inicio[2]]]:[[-33.8,-74],[5.3,-34.8]],{padding:[10,10]});}
+fitBR(); addEventListener('load',()=>{if(!st.q&&st.uf==='ALL')fitBR();},{once:true});
 lastZ=map.getZoom();
 syncUI(); drawRamp(); drawBase(); syncStatic(); render(false); autoLoad();
 initWelcome(); initEdModal(); segNow(); fromURL();
@@ -429,7 +438,7 @@ function initWelcome(){
     st.q=q||''; document.getElementById('q').value=st.q; st.chosen=true;
     save(); syncUI(); segNow(); syncStatic(); if(st.uf!=='ALL') ensureUF(st.uf);
     close(); render(st.q?'q':true); }
-  function open(){ load(); W.hidden=false; setTimeout(()=>go.focus(),30); }
+  function open(){ load(); W.hidden=false; setTimeout(()=>{go.focus({preventScroll:true});const sh=W.querySelector('.sheet');if(sh)sh.scrollTop=0;},30); }
   function close(){ W.hidden=true; }
   go.onclick=()=>apply('');
   document.getElementById('w-form').onsubmit=e=>{e.preventDefault(); const q=document.getElementById('w-q').value.trim(); if(!q) return;
@@ -439,7 +448,7 @@ function initWelcome(){
   W.addEventListener('click',e=>{if(e.target===W&&sel.size) apply('');});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!W.hidden&&sel.size) apply('');});
   ['btn-ver','btn-ver2'].forEach(id=>document.getElementById(id).onclick=open);
-  load(); go.focus();
+  load(); go.focus({preventScroll:true}); {const sh=W.querySelector('.sheet');if(sh)sh.scrollTop=0;}
 }
 
 /* ---------- lista de editais cadastrados ---------- */
