@@ -1200,6 +1200,33 @@
     "social"
    ],
    "conferido": "2026-12-15"
+  },
+  {
+   "id": "bdmgmun27",
+   "curto": "BDMG Municípios 2027 (MG)",
+   "nome": "Edital BDMG Municípios 2027: crédito para prefeituras de Minas Gerais",
+   "financiador": "BDMG (Banco de Desenvolvimento de Minas Gerais)",
+   "fonte": "Agência Minas (Governo de MG), notícia de 03/11/2026",
+   "link": "https://www.bdmg.mg.gov.br/editalmunicipios/",
+   "status": "aberto",
+   "prazo": "2027-02-26",
+   "prazo_txt": "propostas até 26/02/2027, pelo site do BDMG",
+   "onde": {
+    "ufs": [
+     "MG"
+    ]
+   },
+   "onde_txt": "Só prefeituras de Minas Gerais",
+   "quem": "Prefeituras de Minas Gerais (o gestor se cadastra na plataforma do BDMG)",
+   "valor": "Empréstimo: R$ 500 milhões no total, até 10 anos para pagar, 18 meses de carência; financia soluções baseadas na natureza contra eventos climáticos, esgoto, escolas, saúde, energia solar, máquinas e projetos ⚠️ regras conferidas só na notícia oficial (o site do BDMG bloqueia acesso automático)",
+   "publico": [
+    "pref"
+   ],
+   "tipos": [
+    "cidade",
+    "restauracao"
+   ],
+   "conferido": "2026-12-15"
   }
  ],
  "listas": {
