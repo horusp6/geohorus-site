@@ -76,7 +76,7 @@ const TYPES=[{k:'A',label:'Assentamentos (Incra)',cls:'a'},{k:'Q',label:'Quilomb
 const TNAME={A:'Assentamento da reforma agrária',Q:'Comunidade quilombola certificada',T:'Território tradicional reconhecido',I:'Terra indígena'};
 const UFI=B.ufs, UFL=Object.keys(UFI).sort((a,b)=>UFI[a].nome.localeCompare(UFI[b].nome,'pt'));
 const ETN={}; (B.ti.features||[]).forEach(f=>{const p=f.properties; if(p.e) ETN[sNorm(p.n)]=p.e;});
-const R=B.rows.map((r,i)=>({i,t:r[0],uf:r[1],n:r[2],m:r[3],s:r[4],fam:r[5],area:r[6],b:r[7],sa:r[8],lon:r[9],lat:r[10],ap:r[11]}));
+const R=B.rows.map((r,i)=>({i,t:r[0],uf:r[1],n:r[2],m:r[3],s:r[4],fam:r[5],area:r[6],b:r[7],sa:r[8],lon:r[9],lat:r[10],ap:r[11],pg:r[12]||''}));
 R.forEach(r=>{ r.e=r.t==='I'?ETN[sNorm(r.n.replace(/^TI /,''))]||null:null;
   r.kn=sNorm(r.n); r.knc=r.kn.replace(/ /g,'');
   r.key=[r.kn,sNorm(r.m),r.uf.toLowerCase(),sNorm(UFI[r.uf]?UFI[r.uf].nome:''),sNorm(r.e||''),sNorm(r.s),SYN[r.t]].join(' ');
@@ -224,6 +224,34 @@ function syncStatic(){
 }
 map.on('zoomend',()=>{G.rios.eachLayer(l=>l.setStyle&&l.setStyle(rioStyle)); const want=st.lyr.nasc&&map.getZoom()>=9; if(want!==map.hasLayer(G.nasc)) order();});
 
+/* contorno oficial do território da comunidade (quando existe): TI = FUNAI, RESEX/RDS = MMA/CNUC, quilombo = IBGE Censo 2022 */
+map.createPane('terr').style.zIndex=450;
+const TERR=L.layerGroup().addTo(map); let TERR_I=null, TQP=null;
+const TQS={TITULADO:'titulado',RTID:'RTID publicado',DECRETO:'decreto publicado',PORTARIA:'portaria publicada','ESTUDO TÉCNICO':'em estudo técnico',DELIMITADO:'delimitado'};
+const TFONTE={ti:'FUNAI (25/06/2025)',uc:'MMA/CNUC (08/2025)',tq:'IBGE, Censo 2022, territórios quilombolas oficialmente delimitados'};
+function geoTerr(r){ const [k,v]=r.pg.split(':');
+  if(k==='ti') return Promise.resolve(B.ti.features[+v]?{f:B.ti.features[+v],nome:'TI '+B.ti.features[+v].properties.n}:null);
+  if(k==='uc') return ensureUF(r.uf).then(()=>{const f=UFD[r.uf]&&UFD[r.uf].uc&&UFD[r.uf].uc.features[+v]; return f?{f,nome:String(f.properties.name_conservation_unit||'').toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase())}:null;});
+  if(k==='tq'){ TQP=TQP||fetch('territorios.json').then(x=>x.json()).then(d=>{const o={};d.features.forEach(f=>o[f.properties.cod]=f);return o;}).catch(e=>{TQP=null;throw e;});
+    return TQP.then(o=>o[v]?{f:o[v],nome:'Território quilombola '+o[v].properties.n,st:o[v].properties.s}:null); }
+  return Promise.resolve(null); }
+function hideTerr(){TERR.clearLayers(); TERR_I=null; document.querySelectorAll('.btn.terr').forEach(b=>{b.classList.remove('on');b.textContent='Mostrar o território no mapa';});}
+function showTerr(r,btn){
+  if(TERR_I===r.i){hideTerr();return;}
+  if(btn){btn.disabled=true;btn.textContent='Carregando…';}
+  geoTerr(r).then(g=>{ if(btn) btn.disabled=false;
+    if(!g){ if(btn) btn.textContent='Contorno não encontrado'; return; }
+    hideTerr(); TERR_I=r.i; const k=r.pg.split(':')[0];
+    const lay=L.geoJSON(g.f,{pane:'terr',interactive:false,style:{color:'#ffd23f',weight:3,opacity:1,fillColor:'#ffd23f',fillOpacity:.12}});
+    const halo=L.geoJSON(g.f,{pane:'terr',interactive:false,style:{color:'#13262a',weight:6,opacity:.55,fill:false}});
+    TERR.addLayer(halo); TERR.addLayer(lay);
+    const c=lay.getBounds().getCenter();
+    TERR.addLayer(L.tooltip({permanent:true,direction:'top',className:'tl',interactive:false,pane:'terr'}).setLatLng(c).setContent(esc(g.nome)+(g.st?' · '+esc(TQS[g.st]||g.st):'')+'<br><small>Contorno: '+esc(TFONTE[k])+'</small>'));
+    map.closePopup(); map.fitBounds(lay.getBounds(),{padding:[50,50],maxZoom:14});
+    if(btn){btn.classList.add('on');btn.textContent='Esconder o território';}
+  }).catch(e=>{console.error(e); if(btn){btn.disabled=false;btn.textContent='Não deu para carregar agora';}});
+}
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('.btn.terr[data-i]'); if(b) showTerr(R[+b.dataset.i],b);});
 let I_pts; const markers=new Map();
 function popup(r){
   const open=r.open.filter(id=>okQuem(EDB[id])).map(id=>{const e=EDB[id];return `<div class="oe"><span class="tag ${e.status==='aberto'?'open':'cont'}">${esc(e.curto)}${e.prazo?' · até '+dbr(e.prazo):''}</span> ${diasTag(e)}<div class="why">Por que aparece: ${esc(porque(e,r))}.</div></div>`;}).join('');
@@ -236,18 +264,19 @@ function popup(r){
   <div class="k">Editais abertos que podem servir${st.quem?' · para '+esc(PUBN[st.quem].toLowerCase()):''}</div><div class="v">${open||'Nenhum aberto agora para este lugar.'}</div>
   ${watch?`<div class="k">Para acompanhar</div><div class="v">${watch}</div>`:''}
   <div class="warn">Cada edital tem regras próprias de quem pode propor e de área. Confira na aba Editais.${r.t==='I'?' Projeto em terra indígena começa pela consulta à organização do povo e passa pela FUNAI.':''}${r.ap?' O ponto está na sede do município; a comunidade fica em outro local.':''}</div>
-  <div class="pacts"><button type="button" class="btn ficha" data-i="${r.i}">Ficha em PDF</button></div></div>`;
+  <div class="pacts">${r.pg?`<button type="button" class="btn terr${TERR_I===r.i?' on':''}" data-i="${r.i}">${TERR_I===r.i?'Esconder o território':'Mostrar o território no mapa'}</button> `:''}<button type="button" class="btn ficha" data-i="${r.i}">Ficha em PDF</button></div></div>`;
 }
-/* nomes das comunidades: só a partir do zoom 9 e só o que está na tela (no máximo 250, para não pesar) */
+/* nomes das comunidades: a partir do zoom 7 (estado na tela), só o que está na tela, sem sobrepor (no máximo 250, para não pesar) */
 const NOMES=L.layerGroup().addTo(map); let F_now=[];
 function curto(n){n=String(n).replace(/^Comunidade (Quilombola |Remanescente de Quilombo )?/i,'').replace(/^Território quilombola /i,'');return n.length>30?n.slice(0,29)+'…':n;}
-function rotulos(){NOMES.clearLayers(); if(!st.lyr.nomes||map.getZoom()<9) return; const b=map.getBounds().pad(.05); let n=0;
-  /* sem sobreposição: cada nome ocupa uma faixa de ~130 x 16 px; se já tem nome ali, este fica só no ponto (o nome aparece ao aproximar) */
-  const occ=new Set(), cell=(x,y)=>Math.floor(x/130)+':'+Math.floor(y/16);
+function rotulos(){NOMES.clearLayers(); if(!st.lyr.nomes||map.getZoom()<7) return; const b=map.getBounds().pad(.05); let n=0;
+  /* sem sobreposição: cada nome ocupa a largura do texto (~6 px por letra) x 15 px; se já tem nome ali, este fica só no ponto (aparece ao aproximar) */
+  const occ=new Set(), W=12, H=15;
   const pri=[...F_now].sort((a,c)=>(c.open.length-a.open.length)||(a.t==='A')-(c.t==='A'));
   for(const r of pri){ if(r.lat==null||!b.contains([r.lat,r.lon])) continue;
-    const pt=map.latLngToContainerPoint([r.lat,r.lon]), k1=cell(pt.x+6,pt.y-8), k2=cell(pt.x+136,pt.y-8), k3=cell(pt.x+6,pt.y+8), k4=cell(pt.x+136,pt.y+8);
-    if(occ.has(k1)||occ.has(k2)||occ.has(k3)||occ.has(k4)) continue; [k1,k2,k3,k4].forEach(k=>occ.add(k)); if(++n>250) break;
+    const pt=map.latLngToContainerPoint([r.lat,r.lon]), w=curto(r.n).length*6+14, x0=Math.floor((pt.x+3)/W), x1=Math.floor((pt.x+3+w)/W), y0=Math.floor((pt.y-8)/H), y1=Math.floor((pt.y+7)/H);
+    const ks=[]; for(let x=x0;x<=x1;x++) for(let y=y0;y<=y1;y++) ks.push(x+':'+y);
+    if(ks.some(k=>occ.has(k))) continue; ks.forEach(k=>occ.add(k)); if(++n>250) break;
     L.tooltip({permanent:true,direction:'right',offset:[5,0],className:'cl',interactive:false}).setLatLng([r.lat,r.lon]).setContent(esc(curto(r.n))).addTo(NOMES);} }
 /* editais que valem para o que está na tela: junta os editais das comunidades visíveis; muda sozinho ao mover o mapa */
 const VIS=document.getElementById('vised'), VISN=document.getElementById('vis-n'), VISL=document.getElementById('vis-list');
@@ -291,7 +320,7 @@ function render(fit){
   const z=map.getZoom(), sm=z<5?.55:z<6?.75:1;
   F.forEach(r=>{ if(r.lat==null) return;
     const m=L.circleMarker([r.lat,r.lon],{renderer:MAIN,radius:(r.t==='A'?3.4:r.t==='I'?4.2:4.6)*sm,color:css('--panel'),weight:.8,fillColor:C[r.t],fillOpacity:.95});
-    m.bindPopup(()=>popup(r),{maxWidth:320}); m._ri=r.i; I_pts.addLayer(m); markers.set(r.i,m);
+    m.bindPopup(()=>popup(r),{maxWidth:320,autoPanPaddingTopLeft:L.point(12,90)}); m._ri=r.i; I_pts.addLayer(m); markers.set(r.i,m);
   });
   order(); rotulos(); visEditais();
   document.getElementById('count').textContent=fmt(F.length)+' de '+fmt(R.length);
@@ -571,6 +600,7 @@ function ficha(r){ if(!r) return;
   setTimeout(()=>{window.print(); document.title=t0;},50);
 }
 document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('.ficha[data-i]'); if(b) ficha(R[+b.dataset.i]);});
+if(new URLSearchParams(location.search).has('debug')) window.__mapa={map,R,NOMES,TERR,showTerr,get F(){return F_now;},get M(){return markers;}}; // só para teste automático
 
 /* ---------- lista de editais cadastrados ---------- */
 var openEd=()=>{};

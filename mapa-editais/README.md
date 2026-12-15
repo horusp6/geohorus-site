@@ -2,7 +2,7 @@
 
 Página pública da GEO HORUS (rota planejada: geohorus.com/mapa-editais/). O Worker do site busca estes arquivos na branch `main` e serve cada um com o tipo certo.
 
-- `index.html` + `app-AAAAMMDD.js` (hoje `app-20261215c.js`): a página (Leaflet 1.9.4 pelo cdnjs). O Worker guarda .js por 24h e ignora `?v=`: ao mudar o código, renomeie o arquivo com a data e troque o `<script src>` no index.html.
+- `index.html` + `app-AAAAMMDD.js` (hoje `app-20261215d.js`): a página (Leaflet 1.9.4 pelo cdnjs). O Worker guarda .js por 24h e ignora `?v=`: ao mudar o código, renomeie o arquivo com a data e troque o `<script src>` no index.html.
 - `base.json`: contorno dos estados, biomas, semiárido, terras indígenas e as comunidades.
 - `editais.json`: editais e listas oficiais de municípios. **É o único arquivo da conferência de 15 em 15 dias.** Edital com prazo vencido some da página sozinho no dia seguinte ao prazo.
 - Ao abrir, um pop-up pergunta o que a pessoa quer ver (terras indígenas, quilombos, assentamentos, reservas/territórios tradicionais ou tudo), o estado, se quer só lugares com edital aberto e se quer as camadas ambientais. Nada de pontos é desenhado antes dessa escolha. A escolha fica salva no navegador.
@@ -56,3 +56,14 @@ Responsável técnico: Paulo Santos Neto, geógrafo · GEO HORUS · geohorus.com
   - "Áreas degradadas" de forma geral: não há mapa oficial nacional aberto com esse nome; o PRODES (INPE/TerraBrasilis) não respondeu daqui. Ficou pasto degradado + embargos.
 - **Nomes das comunidades** no mapa a partir do zoom 9, sem sobrepor (lugar com edital aberto tem prioridade). Desliga na aba Camadas.
 - **Editais nesta área**: caixinha no mapa que junta os editais das comunidades visíveis e muda sozinha ao mover ou aproximar. Clicar num edital filtra as comunidades dele. Aberta no computador, fechada no celular.
+
+## 15/12/2026, fim da tarde (Paulo: faltam os rótulos; mostrar o polígono do território)
+
+- **Nomes das comunidades** agora aparecem a partir do zoom 7 (estado inteiro na tela). A regra de não sobrepor usa a largura real de cada nome, então cabem mais rótulos.
+- **"Mostrar o território no mapa"**: botão no pop-up da comunidade quando existe contorno oficial. Desenha o limite em amarelo, aproxima o mapa e mostra de onde veio o contorno. Clicar de novo esconde.
+  - Terras indígenas (637): contorno da FUNAI que já estava em `base.json` (`ti`).
+  - RESEX e RDS (147 de 195): contorno da UC no `uf/<UF>.json` (MMA/CNUC).
+  - Quilombos (512 comunidades certificadas + 58 territórios): IBGE, Censo 2022, Territórios Quilombolas oficialmente delimitados (2ª apuração, 22/12/2023), em `territorios.json` (495 territórios, simplificados a ~50 m, baixado só no 1º clique). O ponto da comunidade cai dentro do território (ou tem o mesmo nome no mesmo estado).
+  - Assentamentos ainda sem contorno: o Acervo Fundiário do Incra está fora do ar e a cópia do Internet Archive não respondeu hoje.
+- Campo novo em `base.json`: 13º item de cada linha = chave do contorno (`ti:<n>`, `uc:<n>`, `tq:<COD_TQ>`) ou 0. Gerado por `ferramentas/poligonos.py` (explica tudo no topo; precisa de pyshp e shapely).
+- `?debug=1` deixa o mapa acessível ao teste automático (`window.__mapa`); não muda nada para quem visita.
