@@ -34,7 +34,7 @@ const isOpen=e=>e.status==='aberto'||e.status==='continuo';
 const PUB=[['org','Associação, ONG ou cooperativa'],['com','Grupo comunitário ou família'],['pref','Prefeitura ou consórcio de municípios'],['pub','Órgão público estadual ou federal'],['prod','Produtor rural'],['pesq','Universidade ou pesquisador'],['emp','Empresa']];
 const PUBN=Object.fromEntries(PUB);
 /* tipo de edital (campo "tipos"; sem o campo = restauração). Pedido do Paulo, 15/12: escolher restauração x cultura, social, renda na tela inicial */
-const TIP=[['restauracao','Restauração e meio ambiente'],['cultura','Cultura'],['social','Direitos e social'],['renda','Renda e produção']];
+const TIP=[['restauracao','Restauração e meio ambiente'],['cultura','Cultura'],['social','Direitos e social'],['renda','Renda e produção'],['cidade','Cidade e gestão pública']];
 const TIPN=Object.fromEntries(TIP);
 const tiposDe=e=>(e.tipos&&e.tipos.length?e.tipos:['restauracao']).filter(k=>TIPN[k]);
 const okTipo=e=>tiposDe(e).some(k=>st.tt.has(k));
@@ -393,7 +393,7 @@ function goPlace(x,mu){ setTimeout(()=>prefPop(x),700); if(mu&&mu.rows.some(r=>r
   if(st.uf!=='ALL'&&st.uf!==x.uf){st.uf=x.uf;syncUI();} ensureUF(x.uf);
   map.flyTo([x.lat,x.lon],11,{duration:.6}); say(`${x.m}/${x.uf}: sede do município`); setTimeout(()=>say(''),4000);
   if(matchMedia('(max-width:760px)').matches) document.getElementById('map').scrollIntoView({behavior:'smooth'}); }
-function prefPop(x){ if(x.lat==null) return; L.popup({maxWidth:320,autoPan:true}).setLatLng([x.lat,x.lon])
+function prefPop(x){ if(x.lat==null) return; L.popup({maxWidth:320,autoPan:true,autoPanPaddingTopLeft:[20,80]}).setLatLng([x.lat,x.lon])
   .setContent(`<div class="pp"><h3>Prefeitura de ${esc(x.m)} / ${x.uf}</h3>${prefHtml(x.uf,x.m,biomaMun(x.uf,x.m))}</div>`).openOn(map); }
 function goMun(x){ if(st.uf!=='ALL'&&st.uf!==x.uf){st.uf=x.uf;syncUI();}
   ensureUF(x.uf); const ll=x.rows.filter(r=>r.lat!=null).map(r=>[r.lat,r.lon]);
@@ -579,7 +579,7 @@ function initWelcome(){
     go.disabled=!sel.size; go.textContent=sel.size?'Mostrar no mapa':'Escolha pelo menos um grupo';}
   wuf.innerHTML=''; [['ALL','Brasil (todos os estados)'],...UFL.map(u=>[u,UFI[u].nome+' ('+u+')'])].forEach(([k,l])=>{const o=document.createElement('option');o.value=k;o.textContent=l;wuf.appendChild(o);});
   const wopen=document.getElementById('w-open'), wamb=document.getElementById('w-amb'), wtip=document.getElementById('w-tip');
-  const TIPD={restauracao:'restauração, clima, PSA, água',cultura:'pontos de cultura, patrimônio, festas',social:'direitos, território, mulheres, juventude',renda:'cooperativas, produção, trabalho'};
+  const TIPD={restauracao:'restauração, clima, PSA, água',cultura:'pontos de cultura, patrimônio, festas',social:'direitos, território, mulheres, juventude',renda:'cooperativas, produção, trabalho',cidade:'para prefeituras: iluminação, defesa civil, saneamento'};
   const nTip=k=>ED.filter(e=>tiposDe(e).includes(k)).length;
   wtip.innerHTML=TIP.map(([k,t])=>`<label class="chk"><input type="checkbox" data-k="${k}"><span>${t}<small>${nTip(k)} ${nTip(k)===1?'edital':'editais'} · ${TIPD[k]}</small></span></label>`).join('');
   const wtins=[...wtip.querySelectorAll('input')];
@@ -589,6 +589,7 @@ function initWelcome(){
   wamb.innerHTML=AMB.map(([k,t,d])=>`<label class="chk"><input type="checkbox" data-k="${k}"><span>${t}${d?`<small>${d}</small>`:''}</span></label>`).join('');
   const wins=[...wamb.querySelectorAll('input')];
   const wquem=document.getElementById('w-quem');
+  if(wquem) wquem.onchange=()=>{ if(wquem.value==='pref'){const c=wtins.find(i=>i.dataset.k==='cidade'); if(c) c.checked=true;} };
   if(wquem) wquem.innerHTML='<option value="">Qualquer um</option>'+PUB.map(([k,t])=>`<option value="${k}">${esc(t)}</option>`).join('');
   function load(){ sel.clear(); st.types.forEach(k=>sel.add(k)); wuf.value=st.uf; wopen.checked=st.ed==='*'; wins.forEach(i=>i.checked=!!st.lyr[i.dataset.k]); wtins.forEach(i=>i.checked=st.tt.has(i.dataset.k)); if(wquem) wquem.value=st.quem; paint(); }
   function apply(q){
