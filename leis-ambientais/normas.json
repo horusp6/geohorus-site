@@ -1,361 +1,1444 @@
 {
-  "atualizado": "2026-12-15",
-  "versao": "prototipo-1",
-  "aviso": "Protótipo: Código Florestal, Mata Atlântica e algumas normas de fauna, fogo, água e crimes. Lista-mãe das normas em vigor: base de legislação da GEO HORUS (planilha 10 - BIBLIOGRAFIA DE REFERENCIA, IMHOTEP, 15/12/2026). Versões antigas e textos anteriores: conferidos no Planalto em 15/12/2026 (THOTH). Sempre leia o texto oficial antes de citar.",
-  "temas": [
-    {"id": "florestas", "nome": "Florestas e vegetação nativa"},
-    {"id": "mata-atlantica", "nome": "Mata Atlântica"},
-    {"id": "fauna", "nome": "Fauna"},
-    {"id": "fogo", "nome": "Fogo e queimadas"},
-    {"id": "agua", "nome": "Água e rios"},
-    {"id": "crimes", "nome": "Crimes e infrações"}
-  ],
-  "assuntos": [
-    {"id": "rios", "nome": "Rios e cursos d'água", "sin": ["rio", "rios", "riacho", "corrego", "curso d'agua", "cursos d'agua", "mata ciliar", "faixa marginal", "margem"]},
-    {"id": "nascentes", "nome": "Nascentes", "sin": ["nascente", "olho d'agua", "olhos d'agua"]},
-    {"id": "app", "nome": "APP", "sin": ["app", "area de preservacao permanente", "preservacao permanente", "topo de morro", "encosta"]},
-    {"id": "reserva-legal", "nome": "Reserva legal", "sin": ["reserva legal", "rl", "compensacao de reserva legal", "cra", "cota de reserva ambiental"]},
-    {"id": "fauna", "nome": "Fauna", "sin": ["fauna", "animal", "animais", "caca", "bicho", "bichos", "silvestre"]},
-    {"id": "flora", "nome": "Vegetação e desmatamento", "sin": ["flora", "vegetacao", "vegetacao nativa", "floresta", "florestas", "desmatamento", "supressao", "corte de vegetacao"]},
-    {"id": "fogo", "nome": "Fogo e queimadas", "sin": ["fogo", "queimada", "queimadas", "incendio", "incendios", "queima controlada", "manejo do fogo"]},
-    {"id": "car", "nome": "CAR", "sin": ["car", "cadastro ambiental rural", "sicar"]},
-    {"id": "pra", "nome": "PRA e área consolidada", "sin": ["pra", "programa de regularizacao ambiental", "regularizacao ambiental", "area consolidada", "area rural consolidada", "22/07/2008", "2008"]},
-    {"id": "mata-atlantica", "nome": "Mata Atlântica", "sin": ["mata atlantica", "estagio sucessional", "estagios sucessionais", "regeneracao"]},
-    {"id": "agua", "nome": "Água e outorga", "sin": ["agua", "recursos hidricos", "outorga", "bacia", "bacia hidrografica"]},
-    {"id": "crimes", "nome": "Crimes, multas e embargos", "sin": ["crime", "crimes", "infracao", "infracoes", "multa", "embargo", "pena"]},
-    {"id": "restauracao", "nome": "Restauração e recomposição", "sin": ["restauracao", "recomposicao", "recuperacao", "prad", "regeneracao natural"]},
-    {"id": "urbano", "nome": "Área urbana", "sin": ["urbana", "urbano", "cidade", "area urbana consolidada", "reurb"]}
-  ],
-  "normas": [
+ "atualizado": "2026-12-15",
+ "versao": "prototipo-1",
+ "aviso": "Protótipo: Código Florestal, Mata Atlântica e algumas normas de fauna, fogo, água e crimes. Lista-mãe das normas em vigor: base de legislação da GEO HORUS (planilha 10 - BIBLIOGRAFIA DE REFERENCIA, IMHOTEP, 15/12/2026). Versões antigas e textos anteriores: conferidos no Planalto em 15/12/2026 (THOTH). Sempre leia o texto oficial antes de citar.",
+ "temas": [
+  {
+   "id": "florestas",
+   "nome": "Florestas e vegetação nativa",
+   "cor": "#2F7D4F"
+  },
+  {
+   "id": "mata-atlantica",
+   "nome": "Mata Atlântica",
+   "cor": "#0F766E"
+  },
+  {
+   "id": "fauna",
+   "nome": "Fauna",
+   "cor": "#A0632A"
+  },
+  {
+   "id": "fogo",
+   "nome": "Fogo e queimadas",
+   "cor": "#C2412D"
+  },
+  {
+   "id": "agua",
+   "nome": "Água e rios",
+   "cor": "#2563A8"
+  },
+  {
+   "id": "crimes",
+   "nome": "Crimes e infrações",
+   "cor": "#5B4B8A"
+  }
+ ],
+ "assuntos": [
+  {
+   "id": "rios",
+   "nome": "Rios e cursos d'água",
+   "sin": [
+    "rio",
+    "rios",
+    "riacho",
+    "corrego",
+    "curso d'agua",
+    "cursos d'agua",
+    "mata ciliar",
+    "faixa marginal",
+    "margem"
+   ]
+  },
+  {
+   "id": "nascentes",
+   "nome": "Nascentes",
+   "sin": [
+    "nascente",
+    "olho d'agua",
+    "olhos d'agua"
+   ]
+  },
+  {
+   "id": "app",
+   "nome": "APP",
+   "sin": [
+    "app",
+    "area de preservacao permanente",
+    "preservacao permanente",
+    "topo de morro",
+    "encosta"
+   ]
+  },
+  {
+   "id": "reserva-legal",
+   "nome": "Reserva legal",
+   "sin": [
+    "reserva legal",
+    "rl",
+    "compensacao de reserva legal",
+    "cra",
+    "cota de reserva ambiental"
+   ]
+  },
+  {
+   "id": "fauna",
+   "nome": "Fauna",
+   "sin": [
+    "fauna",
+    "animal",
+    "animais",
+    "caca",
+    "bicho",
+    "bichos",
+    "silvestre"
+   ]
+  },
+  {
+   "id": "flora",
+   "nome": "Vegetação e desmatamento",
+   "sin": [
+    "flora",
+    "vegetacao",
+    "vegetacao nativa",
+    "floresta",
+    "florestas",
+    "desmatamento",
+    "supressao",
+    "corte de vegetacao"
+   ]
+  },
+  {
+   "id": "fogo",
+   "nome": "Fogo e queimadas",
+   "sin": [
+    "fogo",
+    "queimada",
+    "queimadas",
+    "incendio",
+    "incendios",
+    "queima controlada",
+    "manejo do fogo"
+   ]
+  },
+  {
+   "id": "car",
+   "nome": "CAR",
+   "sin": [
+    "car",
+    "cadastro ambiental rural",
+    "sicar"
+   ]
+  },
+  {
+   "id": "pra",
+   "nome": "PRA e área consolidada",
+   "sin": [
+    "pra",
+    "programa de regularizacao ambiental",
+    "regularizacao ambiental",
+    "area consolidada",
+    "area rural consolidada",
+    "22/07/2008",
+    "2008"
+   ]
+  },
+  {
+   "id": "mata-atlantica",
+   "nome": "Mata Atlântica",
+   "sin": [
+    "mata atlantica",
+    "estagio sucessional",
+    "estagios sucessionais",
+    "regeneracao"
+   ]
+  },
+  {
+   "id": "agua",
+   "nome": "Água e outorga",
+   "sin": [
+    "agua",
+    "recursos hidricos",
+    "outorga",
+    "bacia",
+    "bacia hidrografica"
+   ]
+  },
+  {
+   "id": "crimes",
+   "nome": "Crimes, multas e embargos",
+   "sin": [
+    "crime",
+    "crimes",
+    "infracao",
+    "infracoes",
+    "multa",
+    "embargo",
+    "pena"
+   ]
+  },
+  {
+   "id": "restauracao",
+   "nome": "Restauração e recomposição",
+   "sin": [
+    "restauracao",
+    "recomposicao",
+    "recuperacao",
+    "prad",
+    "regeneracao natural"
+   ]
+  },
+  {
+   "id": "urbano",
+   "nome": "Área urbana",
+   "sin": [
+    "urbana",
+    "urbano",
+    "cidade",
+    "area urbana consolidada",
+    "reurb"
+   ]
+  }
+ ],
+ "normas": [
+  {
+   "id": "F-052",
+   "pai": "tema:florestas",
+   "rel": "lei principal",
+   "apelido": "Código Florestal (Lei de Proteção da Vegetação Nativa)",
+   "tipo": "Lei",
+   "numero": "12.651",
+   "data": "2012-05-25",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "orgao": "Congresso Nacional / Presidência da República",
+   "ementa": "Dispõe sobre a proteção da vegetação nativa: APP, reserva legal, área rural consolidada (22/07/2008), CAR, PRA, uso do fogo, CRA e regras de transição. Revogou a Lei 4.771/1965, a Lei 7.754/1989 e a MP 2.166-67/2001 (art. 83).",
+   "situacao": "vigente-alterada",
+   "assuntos": [
+    "app",
+    "rios",
+    "nascentes",
+    "reserva-legal",
+    "flora",
+    "car",
+    "pra",
+    "fogo",
+    "restauracao",
+    "urbano"
+   ],
+   "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   },
+   "alteracoes": [
     {
-      "id": "F-052", "pai": "tema:florestas", "rel": "lei principal",
-      "apelido": "Código Florestal (Lei de Proteção da Vegetação Nativa)",
-      "tipo": "Lei", "numero": "12.651", "data": "2012-05-25",
-      "esfera": "federal", "uf": ["BR"], "orgao": "Congresso Nacional / Presidência da República",
-      "ementa": "Dispõe sobre a proteção da vegetação nativa: APP, reserva legal, área rural consolidada (22/07/2008), CAR, PRA, uso do fogo, CRA e regras de transição. Revogou a Lei 4.771/1965, a Lei 7.754/1989 e a MP 2.166-67/2001 (art. 83).",
-      "situacao": "vigente-alterada",
-      "assuntos": ["app", "rios", "nascentes", "reserva-legal", "flora", "car", "pra", "fogo", "restauracao", "urbano"],
-      "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm",
-      "conferido": {"quando": "2026-12-15", "onde": "Planalto"},
-      "alteracoes": [
-        {"norma": "MP 571/2012", "data": "2012-05-25", "o_que": "Primeiras mudanças no mesmo dia da lei (convertida na Lei 12.727/2012).", "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/Mpv/571.htm"},
-        {"norma": "Lei 12.727/2012", "data": "2012-10-17", "o_que": "Grande reforma da lei: APP de rio só para cursos perenes e intermitentes, nascentes perenes, reserva legal (art. 12) e outras.", "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/L12727.htm"},
-        {"norma": "Lei 13.295/2016", "data": "2016-06-14", "o_que": "Prazo do CAR até 31/12/2017 e crédito agrícola só com CAR (art. 78-A).", "link": "https://www.planalto.gov.br/ccivil_03/_Ato2015-2018/2016/Lei/L13295.htm"},
-        {"norma": "Lei 13.335/2016", "data": "2016-09-14", "o_que": "Prazos de inscrição no CAR e adesão ao PRA (conversão da MP 724/2016).", "link": "https://www.planalto.gov.br/ccivil_03/_Ato2015-2018/2016/Lei/L13335.htm"},
-        {"norma": "Lei 13.465/2017", "data": "2017-07-11", "o_que": "Regularização fundiária de núcleos urbanos informais em APP (Reurb).", "link": "https://www.planalto.gov.br/ccivil_03/_Ato2015-2018/2017/Lei/L13465.htm"},
-        {"norma": "MP 867/2018", "data": "2018-12-26", "o_que": "Prorrogava o prazo de adesão ao PRA. Vigência encerrada (não virou lei).", "link": "https://www.planalto.gov.br/ccivil_03/_Ato2015-2018/2018/Mpv/mpv867.htm", "status": "sem-efeito"},
-        {"norma": "Lei 13.887/2019", "data": "2019-10-17", "o_que": "CAR obrigatório e por prazo indeterminado (conversão da MP 884/2019).", "link": "https://www.planalto.gov.br/ccivil_03/_Ato2019-2022/2019/Lei/L13887.htm"},
-        {"norma": "Lei 14.285/2021", "data": "2021-12-29", "o_que": "APP de curso d'água em área urbana consolidada e o que conta como área urbana consolidada.", "link": "https://www.planalto.gov.br/ccivil_03/_Ato2019-2022/2021/Lei/L14285.htm"},
-        {"norma": "Lei 14.406/2022", "data": "2022-07-12", "o_que": "Aviação agrícola no combate a incêndios florestais.", "link": "https://www.planalto.gov.br/ccivil_03/_Ato2019-2022/2022/Lei/L14406.htm"},
-        {"norma": "Lei 14.595/2023", "data": "2023-06-05", "o_que": "Prazos e condições de adesão ao PRA (conversão da MP 1.150/2022).", "link": "https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2023/Lei/L14595.htm"},
-        {"norma": "Lei 14.653/2023", "data": "2023-08-23", "o_que": "Permite intervenções para recuperar e proteger nascentes.", "link": "https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2023/Lei/L14653.htm"},
-        {"norma": "Lei 14.932/2024", "data": "2024-07-23", "o_que": "CAR pode ser usado para apurar a área tributável do ITR (art. 29, § 5º).", "link": "https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2024/Lei/L14932.htm"},
-        {"norma": "Lei 14.944/2024", "data": "2024-07-31", "o_que": "Planos de manejo integrado do fogo (art. 39).", "link": "https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2024/Lei/L14944.htm"},
-        {"norma": "Lei 15.042/2024", "data": "2024-12-11", "o_que": "Ajustes ligados ao mercado de carbono (SBCE).", "link": "https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2024/Lei/L15042.htm"},
-        {"norma": "STF: ADC 42 e ADIs 4901, 4902, 4903 e 4937", "data": "2018-02-28", "o_que": "Julgamento da constitucionalidade do Código Florestal (data e números da base GEO HORUS).", "link": "https://portal.stf.jus.br/"}
-      ],
-      "versoes": [
-        {
-          "dispositivo": "APP de rio: largura da faixa nas margens",
-          "assuntos": ["rios", "app"],
-          "textos": [
-            {"de": "1965", "ate": "1986", "norma": "Lei 4.771/1965, art. 2º, a (texto original)", "texto": "5 m para rios com menos de 10 m de largura; metade da largura para rios de 10 a 200 m; 100 m para rios com mais de 200 m.", "link": "https://www.planalto.gov.br/ccivil_03/leis/l4771.htm"},
-            {"de": "1986", "ate": "1989", "norma": "Lei 7.511/1986", "texto": "30 m para rios com menos de 10 m; 50 m de 10 a 50 m; 100 m de 50 a 100 m; 150 m de 100 a 200 m; igual à largura para rios com mais de 200 m.", "link": "https://www.planalto.gov.br/ccivil_03/leis/L7511.htm"},
-            {"de": "1989", "ate": "2012", "norma": "Lei 7.803/1989", "texto": "Medida desde o nível mais alto do rio: 30 m (menos de 10 m); 50 m (10 a 50 m); 100 m (50 a 200 m); 200 m (200 a 600 m); 500 m (mais de 600 m).", "link": "https://www.planalto.gov.br/ccivil_03/leis/L7803.htm"},
-            {"de": "mai/2012", "ate": "out/2012", "norma": "Lei 12.651/2012, art. 4º, I (texto original)", "texto": "Qualquer curso d'água natural, medida desde a borda da calha do leito regular: 30, 50, 100, 200 e 500 m pelas mesmas classes de largura.", "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm"},
-            {"de": "out/2012", "ate": "hoje", "norma": "Lei 12.651/2012, art. 4º, I (redação da Lei 12.727/2012)", "texto": "Só cursos d'água perenes e intermitentes (excluídos os efêmeros), desde a borda da calha do leito regular: 30 m (menos de 10 m); 50 m (10 a 50 m); 100 m (50 a 200 m); 200 m (200 a 600 m); 500 m (mais de 600 m).", "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm", "atual": true}
-          ]
-        },
-        {
-          "dispositivo": "APP de nascente",
-          "assuntos": ["nascentes", "app"],
-          "textos": [
-            {"de": "1965", "ate": "1989", "norma": "Lei 4.771/1965, art. 2º, c (texto original)", "texto": "Nas nascentes, mesmo nos chamados olhos d'água, seja qual for a situação topográfica (sem raio definido).", "link": "https://www.planalto.gov.br/ccivil_03/leis/l4771.htm"},
-            {"de": "1989", "ate": "2012", "norma": "Lei 7.803/1989", "texto": "Nas nascentes, ainda que intermitentes, e nos olhos d'água, num raio mínimo de 50 m.", "link": "https://www.planalto.gov.br/ccivil_03/leis/L7803.htm"},
-            {"de": "mai/2012", "ate": "mai/2012", "norma": "Lei 12.651/2012, art. 4º, IV (texto original)", "texto": "Entorno das nascentes e olhos d'água, qualquer que seja a situação topográfica, raio mínimo de 50 m.", "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm"},
-            {"de": "mai/2012", "ate": "hoje", "norma": "Lei 12.651/2012, art. 4º, IV (redação da MP 571/2012, mantida pela Lei 12.727/2012)", "texto": "Entorno das nascentes e olhos d'água PERENES, qualquer que seja a situação topográfica, raio mínimo de 50 m.", "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm", "atual": true}
-          ]
-        },
-        {
-          "dispositivo": "Prazo para inscrever o imóvel no CAR",
-          "assuntos": ["car"],
-          "textos": [
-            {"de": "2012", "ate": "2016", "norma": "Lei 12.651/2012, art. 29, § 3º (texto original)", "texto": "Inscrição em até 1 ano depois da implantação do CAR, prorrogável uma única vez por igual período.", "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm"},
-            {"de": "2016", "ate": "2019", "norma": "Lei 13.295/2016", "texto": "Inscrição até 31/12/2017, prorrogável por mais 1 ano.", "link": "https://www.planalto.gov.br/ccivil_03/_Ato2015-2018/2016/Lei/L13295.htm"},
-            {"de": "jun/2019", "ate": "out/2019", "norma": "MP 884/2019", "texto": "Inscrição obrigatória para todos os imóveis rurais (o prazo sai do texto).", "link": "https://www.planalto.gov.br/ccivil_03/_Ato2019-2022/2019/Mpv/mpv884.htm"},
-            {"de": "out/2019", "ate": "hoje", "norma": "Lei 13.887/2019", "texto": "Inscrição obrigatória e por prazo indeterminado para todas as propriedades e posses rurais.", "link": "https://www.planalto.gov.br/ccivil_03/_Ato2019-2022/2019/Lei/L13887.htm", "atual": true}
-          ]
-        }
-      ]
+     "norma": "MP 571/2012",
+     "data": "2012-05-25",
+     "o_que": "Primeiras mudanças no mesmo dia da lei (convertida na Lei 12.727/2012).",
+     "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/Mpv/571.htm"
     },
     {
-      "id": "F-055", "pai": "F-052", "rel": "regulamenta",
-      "apelido": "Decreto do CAR e do SICAR",
-      "tipo": "Decreto", "numero": "7.830", "data": "2012-10-17",
-      "esfera": "federal", "uf": ["BR"], "orgao": "Presidência da República",
-      "ementa": "Sistema de Cadastro Ambiental Rural (SICAR), Cadastro Ambiental Rural (CAR) e normas gerais dos Programas de Regularização Ambiental (PRA) da Lei 12.651/2012.",
-      "situacao": "vigente", "assuntos": ["car", "pra"],
-      "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/decreto/d7830.htm",
-      "conferido": {"quando": "2026-12-15", "onde": "Planalto"}
+     "norma": "Lei 12.727/2012",
+     "data": "2012-10-17",
+     "o_que": "Grande reforma da lei: APP de rio só para cursos perenes e intermitentes, nascentes perenes, reserva legal (art. 12) e outras.",
+     "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/L12727.htm"
     },
     {
-      "id": "F-056", "pai": "F-052", "rel": "regulamenta",
-      "apelido": "Decreto do PRA (normas complementares)",
-      "tipo": "Decreto", "numero": "8.235", "data": "2014-05-05",
-      "esfera": "federal", "uf": ["BR"], "orgao": "Presidência da República",
-      "ementa": "Normas gerais complementares aos PRAs dos estados e do DF; institui o Programa Mais Ambiente Brasil.",
-      "situacao": "vigente", "assuntos": ["pra", "restauracao"],
-      "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/decreto/d8235.htm",
-      "conferido": {"quando": "2026-12-15", "onde": "Planalto"}
+     "norma": "Lei 13.295/2016",
+     "data": "2016-06-14",
+     "o_que": "Prazo do CAR até 31/12/2017 e crédito agrícola só com CAR (art. 78-A).",
+     "link": "https://www.planalto.gov.br/ccivil_03/_Ato2015-2018/2016/Lei/L13295.htm"
     },
     {
-      "id": "AL-093", "pai": "F-052", "rel": "aplica em Alagoas",
-      "apelido": "CAR e PRA de Alagoas",
-      "tipo": "Instrução Normativa IMA/AL", "numero": "02/2023", "data": "2023-08-30",
-      "esfera": "estadual", "uf": ["AL"], "orgao": "IMA/AL",
-      "ementa": "CAR em Alagoas e institui o PRA estadual (procedimentos gerais); recurso em 2ª instância ao CEPRAM (art. 53).",
-      "situacao": "vigente", "assuntos": ["car", "pra"],
-      "link": "https://www2.ima.al.gov.br/wp-content/uploads/2025/10/Instrucao-Normativa-No-02.2023-Dispoe-sobre-Cadastro-Ambiental-Rural-CAR-1.pdf",
-      "conferido": {"quando": "2026-12-15", "onde": "IMA/AL (base GEO HORUS)"}
+     "norma": "Lei 13.335/2016",
+     "data": "2016-09-14",
+     "o_que": "Prazos de inscrição no CAR e adesão ao PRA (conversão da MP 724/2016).",
+     "link": "https://www.planalto.gov.br/ccivil_03/_Ato2015-2018/2016/Lei/L13335.htm"
     },
     {
-      "id": "PE-105", "pai": "F-052", "rel": "aplica em Pernambuco",
-      "apelido": "CAR e PRA de Pernambuco",
-      "tipo": "Decreto estadual (PE)", "numero": "44.535", "data": "2017-06-05",
-      "esfera": "estadual", "uf": ["PE"], "orgao": "Governo de Pernambuco",
-      "ementa": "CAR e PRA do Estado de Pernambuco.",
-      "situacao": "vigente", "assuntos": ["car", "pra"],
-      "link": "https://legis.alepe.pe.gov.br/",
-      "conferido": {"quando": "2026-12-15", "onde": "Alepe (base GEO HORUS)"}
+     "norma": "Lei 13.465/2017",
+     "data": "2017-07-11",
+     "o_que": "Regularização fundiária de núcleos urbanos informais em APP (Reurb).",
+     "link": "https://www.planalto.gov.br/ccivil_03/_Ato2015-2018/2017/Lei/L13465.htm"
     },
     {
-      "id": "H-002", "pai": "F-052", "rel": "versão antiga",
-      "apelido": "Código Florestal de 1965",
-      "tipo": "Lei", "numero": "4.771", "data": "1965-09-15",
-      "esfera": "federal", "uf": ["BR"], "orgao": "Congresso Nacional / Presidência da República",
-      "ementa": "Instituía o novo Código Florestal: APP (art. 2º), reserva legal (art. 16, depois com a MP 2.166-67/2001), exploração florestal.",
-      "situacao": "revogada", "revogada_por": {"id": "F-052", "texto": "Lei 12.651/2012, art. 83", "data": "2012-05-25"},
-      "assuntos": ["app", "rios", "nascentes", "reserva-legal", "flora"],
-      "link": "https://www.planalto.gov.br/ccivil_03/leis/l4771.htm",
-      "conferido": {"quando": "2026-12-15", "onde": "Planalto"},
-      "alteracoes": [
-        {"norma": "Lei 5.870/1973", "data": "1973-03-26", "o_que": "Acrescenta a alínea q ao art. 26 (contravenção ligada a madeira de lei).", "link": "https://www.planalto.gov.br/ccivil_03/leis/1970-1979/L5870.htm"},
-        {"norma": "Lei 6.535/1978", "data": "1978-06-15", "o_que": "APP nas áreas metropolitanas (alínea i do art. 2º).", "link": "https://www.planalto.gov.br/ccivil_03/leis/L6535.htm"},
-        {"norma": "Lei 7.511/1986", "data": "1986-07-07", "o_que": "Aumenta a APP de rio (mínimo de 5 m para 30 m).", "link": "https://www.planalto.gov.br/ccivil_03/leis/L7511.htm"},
-        {"norma": "Lei 7.803/1989", "data": "1989-07-18", "o_que": "Nova redação do art. 2º (APP de rio desde o nível mais alto, nascente com raio de 50 m, bordas de tabuleiro).", "link": "https://www.planalto.gov.br/ccivil_03/leis/L7803.htm"},
-        {"norma": "Lei 7.875/1989", "data": "1989-11-13", "o_que": "Receita de ingressos dos parques nacionais (art. 5º).", "link": "https://www.planalto.gov.br/ccivil_03/leis/1989_1994/L7875.htm"},
-        {"norma": "MP 2.166-67/2001", "data": "2001-08-24", "o_que": "Reescreve reserva legal (art. 16) e APP (art. 4º), entre outros.", "link": "https://www.planalto.gov.br/ccivil_03/MPV/2166-67.htm"},
-        {"norma": "Lei 11.284/2006", "data": "2006-03-02", "o_que": "Gestão de florestas públicas e criação do Serviço Florestal Brasileiro.", "link": "https://www.planalto.gov.br/ccivil_03/_Ato2004-2006/2006/Lei/L11284.htm"},
-        {"norma": "Lei 11.934/2009", "data": "2009-05-05", "o_que": "Lei dos campos elétricos e magnéticos; muda um dispositivo da Lei 4.771.", "link": "https://www.planalto.gov.br/ccivil_03/_Ato2007-2010/2009/Lei/L11934.htm"}
-      ]
+     "norma": "MP 867/2018",
+     "data": "2018-12-26",
+     "o_que": "Prorrogava o prazo de adesão ao PRA. Vigência encerrada (não virou lei).",
+     "link": "https://www.planalto.gov.br/ccivil_03/_Ato2015-2018/2018/Mpv/mpv867.htm",
+     "status": "sem-efeito"
     },
     {
-      "id": "H-001", "pai": "H-002", "rel": "versão antiga",
-      "apelido": "Código Florestal de 1934",
-      "tipo": "Decreto", "numero": "23.793", "data": "1934-01-23",
-      "esfera": "federal", "uf": ["BR"], "orgao": "Governo Provisório",
-      "ementa": "Aprovava o primeiro Código Florestal do Brasil.",
-      "situacao": "revogada", "revogada_por": {"id": "H-002", "texto": "Lei 4.771/1965", "data": "1965-09-15"},
-      "assuntos": ["flora"],
-      "link": "https://www.planalto.gov.br/ccivil_03/decreto/1930-1949/d23793.htm",
-      "conferido": {"quando": "2026-12-15", "onde": "Planalto"}
+     "norma": "Lei 13.887/2019",
+     "data": "2019-10-17",
+     "o_que": "CAR obrigatório e por prazo indeterminado (conversão da MP 884/2019).",
+     "link": "https://www.planalto.gov.br/ccivil_03/_Ato2019-2022/2019/Lei/L13887.htm"
     },
     {
-      "id": "H-005", "pai": "H-002", "rel": "alterou (revogada)",
-      "apelido": "Lei que aumentou a APP de rio em 1986",
-      "tipo": "Lei", "numero": "7.511", "data": "1986-07-07",
-      "esfera": "federal", "uf": ["BR"], "orgao": "Congresso Nacional / Presidência da República",
-      "ementa": "Alterava a alínea a do art. 2º da Lei 4.771/1965 (largura da APP de rio).",
-      "situacao": "revogada", "revogada_por": {"id": "H-007", "texto": "Lei 7.803/1989", "data": "1989-07-18"},
-      "assuntos": ["rios", "app"],
-      "link": "https://www.planalto.gov.br/ccivil_03/leis/L7511.htm",
-      "conferido": {"quando": "2026-12-15", "onde": "Planalto"}
+     "norma": "Lei 14.285/2021",
+     "data": "2021-12-29",
+     "o_que": "APP de curso d'água em área urbana consolidada e o que conta como área urbana consolidada.",
+     "link": "https://www.planalto.gov.br/ccivil_03/_Ato2019-2022/2021/Lei/L14285.htm"
     },
     {
-      "id": "H-007", "pai": "H-002", "rel": "alterou (revogada)",
-      "apelido": "Reforma das APPs de 1989",
-      "tipo": "Lei", "numero": "7.803", "data": "1989-07-18",
-      "esfera": "federal", "uf": ["BR"], "orgao": "Congresso Nacional / Presidência da República",
-      "ementa": "Alterava a Lei 4.771/1965 (APP de rio desde o nível mais alto, nascente com raio de 50 m, bordas de tabuleiro, altitude acima de 1.800 m) e revogava as Leis 6.535/1978 e 7.511/1986. Essas regras caíram junto com a Lei 4.771 e suas alterações em 2012.",
-      "situacao": "revogada", "revogada_por": {"id": "F-052", "texto": "Lei 12.651/2012, art. 83 (revoga a Lei 4.771 e suas alterações posteriores)", "data": "2012-05-25"},
-      "assuntos": ["rios", "nascentes", "app"],
-      "link": "https://www.planalto.gov.br/ccivil_03/leis/L7803.htm",
-      "conferido": {"quando": "2026-12-15", "onde": "Planalto"}
+     "norma": "Lei 14.406/2022",
+     "data": "2022-07-12",
+     "o_que": "Aviação agrícola no combate a incêndios florestais.",
+     "link": "https://www.planalto.gov.br/ccivil_03/_Ato2019-2022/2022/Lei/L14406.htm"
     },
     {
-      "id": "H-006", "pai": "H-002", "rel": "alterou (revogada)",
-      "apelido": "APP em áreas metropolitanas (1978)",
-      "tipo": "Lei", "numero": "6.535", "data": "1978-06-15",
-      "esfera": "federal", "uf": ["BR"], "orgao": "Congresso Nacional / Presidência da República",
-      "ementa": "Acrescentava ao art. 2º da Lei 4.771/1965 as áreas metropolitanas definidas em lei.",
-      "situacao": "revogada", "revogada_por": {"id": "H-007", "texto": "Lei 7.803/1989", "data": "1989-07-18"},
-      "assuntos": ["app", "urbano"],
-      "link": "https://www.planalto.gov.br/ccivil_03/leis/L6535.htm",
-      "conferido": {"quando": "2026-12-15", "onde": "Planalto"}
+     "norma": "Lei 14.595/2023",
+     "data": "2023-06-05",
+     "o_que": "Prazos e condições de adesão ao PRA (conversão da MP 1.150/2022).",
+     "link": "https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2023/Lei/L14595.htm"
     },
     {
-      "id": "H-003", "pai": "H-002", "rel": "alterou (revogada)",
-      "apelido": "MP que reescreveu reserva legal e APP (2001)",
-      "tipo": "Medida Provisória", "numero": "2.166-67", "data": "2001-08-24",
-      "esfera": "federal", "uf": ["BR"], "orgao": "Presidência da República",
-      "ementa": "Alterava os arts. 1º, 4º, 14, 16 e 44 da Lei 4.771/1965 (reserva legal, supressão em APP) e o art. 10 da Lei 9.393/1996 (ITR).",
-      "situacao": "revogada", "revogada_por": {"id": "F-052", "texto": "Lei 12.651/2012, art. 83", "data": "2012-05-25"},
-      "assuntos": ["reserva-legal", "app", "flora"],
-      "link": "https://www.planalto.gov.br/ccivil_03/MPV/2166-67.htm",
-      "conferido": {"quando": "2026-12-15", "onde": "Planalto"}
+     "norma": "Lei 14.653/2023",
+     "data": "2023-08-23",
+     "o_que": "Permite intervenções para recuperar e proteger nascentes.",
+     "link": "https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2023/Lei/L14653.htm"
     },
     {
-      "id": "H-004", "pai": "F-052", "rel": "versão antiga",
-      "apelido": "Lei das florestas nas nascentes (1989)",
-      "tipo": "Lei", "numero": "7.754", "data": "1989-04-14",
-      "esfera": "federal", "uf": ["BR"], "orgao": "Congresso Nacional / Presidência da República",
-      "ementa": "Medidas para proteção das florestas existentes nas nascentes dos rios.",
-      "situacao": "revogada", "revogada_por": {"id": "F-052", "texto": "Lei 12.651/2012, art. 83", "data": "2012-05-25"},
-      "assuntos": ["nascentes", "rios", "app"],
-      "link": "https://www.planalto.gov.br/ccivil_03/leis/l7754.htm",
-      "conferido": {"quando": "2026-12-15", "onde": "Planalto"}
+     "norma": "Lei 14.932/2024",
+     "data": "2024-07-23",
+     "o_que": "CAR pode ser usado para apurar a área tributável do ITR (art. 29, § 5º).",
+     "link": "https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2024/Lei/L14932.htm"
     },
     {
-      "id": "F-066", "pai": "tema:mata-atlantica", "rel": "lei principal",
-      "apelido": "Lei da Mata Atlântica",
-      "tipo": "Lei", "numero": "11.428", "data": "2006-12-22",
-      "esfera": "federal", "uf": ["BR"], "orgao": "Congresso Nacional / Presidência da República",
-      "ementa": "Utilização e proteção da vegetação nativa do Bioma Mata Atlântica: regime de corte e supressão conforme o estágio de regeneração (primária, secundária inicial, média e avançada).",
-      "situacao": "vigente-alterada",
-      "assuntos": ["mata-atlantica", "flora", "restauracao", "reserva-legal"],
-      "link": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11428.htm",
-      "conferido": {"quando": "2026-12-15", "onde": "Planalto"},
-      "alteracoes": [
-        {"norma": "Lei 12.651/2012", "data": "2012-05-25", "o_que": "Nova redação do art. 35 (áreas de Mata Atlântica contam para a reserva legal; excedente para compensação ou CRA).", "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm"},
-        {"norma": "Lei 15.190/2025", "data": "2025-08-08", "o_que": "Revoga o § 1º do art. 14 (autorização do órgão estadual com anuência prévia para supressão).", "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15190.htm"}
-      ]
+     "norma": "Lei 14.944/2024",
+     "data": "2024-07-31",
+     "o_que": "Planos de manejo integrado do fogo (art. 39).",
+     "link": "https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2024/Lei/L14944.htm"
     },
     {
-      "id": "F-067", "pai": "F-066", "rel": "regulamenta",
-      "apelido": "Regulamento da Lei da Mata Atlântica",
-      "tipo": "Decreto", "numero": "6.660", "data": "2008-11-21",
-      "esfera": "federal", "uf": ["BR"], "orgao": "Presidência da República",
-      "ementa": "Regulamenta a Lei 11.428/2006: mapa do IBGE do bioma, formações florestais e ecossistemas associados, autorizações de corte e supressão.",
-      "situacao": "vigente", "assuntos": ["mata-atlantica", "flora"],
-      "link": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/decreto/d6660.htm",
-      "conferido": {"quando": "2026-12-15", "onde": "Planalto"}
+     "norma": "Lei 15.042/2024",
+     "data": "2024-12-11",
+     "o_que": "Ajustes ligados ao mercado de carbono (SBCE).",
+     "link": "https://www.planalto.gov.br/ccivil_03/_Ato2023-2026/2024/Lei/L15042.htm"
     },
     {
-      "id": "H-008", "pai": "F-067", "rel": "versão antiga",
-      "apelido": "Decreto da Mata Atlântica de 1993",
-      "tipo": "Decreto", "numero": "750", "data": "1993-02-10",
-      "esfera": "federal", "uf": ["BR"], "orgao": "Presidência da República",
-      "ementa": "Proibia o corte, a exploração e a supressão de vegetação primária ou nos estágios avançado e médio de regeneração da Mata Atlântica, com exceções.",
-      "situacao": "revogada", "revogada_por": {"id": "F-067", "texto": "Decreto 6.660/2008", "data": "2008-11-21"},
-      "assuntos": ["mata-atlantica", "flora"],
-      "link": "https://www.planalto.gov.br/ccivil_03/decreto/1990-1994/d750.htm",
-      "conferido": {"quando": "2026-12-15", "onde": "Planalto"}
-    },
-    {
-      "id": "H-009", "pai": "H-008", "rel": "versão antiga",
-      "apelido": "Decreto da Mata Atlântica de 1990",
-      "tipo": "Decreto", "numero": "99.547", "data": "1990-09-25",
-      "esfera": "federal", "uf": ["BR"], "orgao": "Presidência da República",
-      "ementa": "Proibia, por prazo indeterminado, o corte e a exploração da vegetação nativa da Mata Atlântica.",
-      "situacao": "revogada", "revogada_por": {"id": "H-008", "texto": "Decreto 750/1993", "data": "1993-02-10"},
-      "assuntos": ["mata-atlantica", "flora"],
-      "link": "https://www.planalto.gov.br/ccivil_03/decreto/1990-1994/d99547.htm",
-      "conferido": {"quando": "2026-12-15", "onde": "Planalto"}
-    },
-    {
-      "id": "F-068", "pai": "F-066", "rel": "parâmetros técnicos",
-      "apelido": "Estágios de sucessão da Mata Atlântica (parâmetros gerais)",
-      "tipo": "Resolução CONAMA", "numero": "10/1993", "data": "1993",
-      "esfera": "federal", "uf": ["BR"], "orgao": "CONAMA",
-      "ementa": "Parâmetros básicos para análise dos estágios de sucessão da Mata Atlântica.",
-      "situacao": "vigente", "assuntos": ["mata-atlantica", "restauracao"],
-      "link": "https://snif.florestal.gov.br/pt-br/legislacao-florestal/461-resolucoes-do-conselho-nacional-do-meio-ambiente",
-      "conferido": {"quando": "2026-12-15", "onde": "SNIF/SFB (base GEO HORUS)"}
-    },
-    {
-      "id": "F-069", "pai": "F-066", "rel": "parâmetros técnicos",
-      "apelido": "Convalida as resoluções estaduais de estágios",
-      "tipo": "Resolução CONAMA", "numero": "388/2007", "data": "2007",
-      "esfera": "federal", "uf": ["BR"], "orgao": "CONAMA",
-      "ementa": "Convalida as resoluções que definem a vegetação primária e secundária nos estágios de regeneração da Mata Atlântica em cada estado, para fins da Lei 11.428/2006.",
-      "situacao": "vigente", "assuntos": ["mata-atlantica"],
-      "link": "https://snif.florestal.gov.br/pt-br/legislacao-florestal/461-resolucoes-do-conselho-nacional-do-meio-ambiente",
-      "conferido": {"quando": "2026-12-15", "onde": "SNIF/SFB (base GEO HORUS)"}
-    },
-    {
-      "id": "AL-100", "pai": "F-066", "rel": "parâmetros para Alagoas",
-      "apelido": "Estágios da Mata Atlântica em Alagoas",
-      "tipo": "Resolução CONAMA", "numero": "28/1994", "data": "1994-12-30",
-      "esfera": "federal", "uf": ["AL"], "orgao": "CONAMA",
-      "ementa": "Define vegetação primária e secundária nos estágios inicial, médio e avançado de regeneração da Mata Atlântica em Alagoas.",
-      "situacao": "vigente", "assuntos": ["mata-atlantica", "restauracao"],
-      "link": "https://snif.florestal.gov.br/pt-br/legislacao-florestal/461-resolucoes-do-conselho-nacional-do-meio-ambiente",
-      "conferido": {"quando": "2026-12-15", "onde": "SNIF/SFB (base GEO HORUS)"}
-    },
-    {
-      "id": "PE-110", "pai": "F-066", "rel": "parâmetros para Pernambuco",
-      "apelido": "Estágios da Mata Atlântica em Pernambuco",
-      "tipo": "Resolução CONAMA", "numero": "31/1994", "data": "1994-12-30",
-      "esfera": "federal", "uf": ["PE"], "orgao": "CONAMA",
-      "ementa": "Define vegetação primária e secundária nos estágios de regeneração da Mata Atlântica em Pernambuco.",
-      "situacao": "vigente", "assuntos": ["mata-atlantica", "restauracao"],
-      "link": "https://snif.florestal.gov.br/pt-br/legislacao-florestal/461-resolucoes-do-conselho-nacional-do-meio-ambiente",
-      "conferido": {"quando": "2026-12-15", "onde": "SNIF/SFB (base GEO HORUS)"}
-    },
-    {
-      "id": "T-001", "pai": "tema:fauna", "rel": "lei principal",
-      "apelido": "Lei de Proteção à Fauna",
-      "tipo": "Lei", "numero": "5.197", "data": "1967-01-03",
-      "esfera": "federal", "uf": ["BR"], "orgao": "Presidência da República",
-      "ementa": "Proteção à fauna silvestre: animais de quaisquer espécies que vivem naturalmente fora do cativeiro, seus ninhos, abrigos e criadouros naturais.",
-      "situacao": "vigente-alterada", "assuntos": ["fauna"],
-      "link": "https://www.planalto.gov.br/ccivil_03/leis/l5197.htm",
-      "conferido": {"quando": "2026-12-15", "onde": "Planalto"},
-      "pendente": "Alterações ainda não listadas aqui; o Planalto tem o texto compilado."
-    },
-    {
-      "id": "T-002", "pai": "tema:fogo", "rel": "lei principal",
-      "apelido": "Política Nacional de Manejo Integrado do Fogo",
-      "tipo": "Lei", "numero": "14.944", "data": "2024-07-31",
-      "esfera": "federal", "uf": ["BR"], "orgao": "Congresso Nacional / Presidência da República",
-      "ementa": "Institui a Política Nacional de Manejo Integrado do Fogo e altera as Leis 7.735/1989, 12.651/2012 (Código Florestal, art. 39) e 9.605/1998 (Crimes Ambientais, art. 41).",
-      "situacao": "vigente", "assuntos": ["fogo", "flora"],
-      "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14944.htm",
-      "conferido": {"quando": "2026-12-15", "onde": "Planalto"}
-    },
-    {
-      "id": "F-080", "pai": "tema:agua", "rel": "lei principal",
-      "apelido": "Lei das Águas (Política Nacional de Recursos Hídricos)",
-      "tipo": "Lei", "numero": "9.433", "data": "1997-01-08",
-      "esfera": "federal", "uf": ["BR"], "orgao": "Congresso Nacional / Presidência da República",
-      "ementa": "Institui a Política Nacional de Recursos Hídricos e o Sistema Nacional de Gerenciamento de Recursos Hídricos; outorga de direito de uso da água.",
-      "situacao": "vigente", "assuntos": ["agua", "rios"],
-      "link": "https://www.planalto.gov.br/ccivil_03/leis/l9433.htm",
-      "conferido": {"quando": "2026-12-15", "onde": "Planalto"}
-    },
-    {
-      "id": "F-075", "pai": "tema:crimes", "rel": "lei principal",
-      "apelido": "Lei de Crimes Ambientais",
-      "tipo": "Lei", "numero": "9.605", "data": "1998-02-12",
-      "esfera": "federal", "uf": ["BR"], "orgao": "Congresso Nacional / Presidência da República",
-      "ementa": "Sanções penais e administrativas de condutas lesivas ao meio ambiente: crimes contra a fauna (a partir do art. 29, inclusive fauna aquática de rios e lagos no art. 33), contra a flora (a partir do art. 38, inclusive incêndio no art. 41) e outros.",
-      "situacao": "vigente-alterada", "assuntos": ["crimes", "fauna", "flora", "fogo", "rios"],
-      "link": "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm",
-      "conferido": {"quando": "2026-12-15", "onde": "Planalto"},
-      "alteracoes": [
-        {"norma": "Lei 14.944/2024", "data": "2024-07-31", "o_que": "Nova redação do art. 41 (incêndio em qualquer vegetação, não só mata ou floresta).", "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14944.htm"}
-      ],
-      "pendente": "Outras alterações ainda não listadas aqui.",
-      "versoes": [
-        {
-          "dispositivo": "Crime de incêndio (art. 41)",
-          "assuntos": ["fogo", "crimes"],
-          "textos": [
-            {"de": "1998", "ate": "2024", "norma": "Lei 9.605/1998, art. 41 (texto original)", "texto": "Provocar incêndio em mata ou floresta. Pena: reclusão de 2 a 4 anos, e multa.", "link": "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm"},
-            {"de": "2024", "ate": "hoje", "norma": "Lei 9.605/1998, art. 41 (redação da Lei 14.944/2024)", "texto": "Provocar incêndio em floresta ou em demais formas de vegetação. Pena: reclusão de 2 a 4 anos, e multa.", "link": "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm", "atual": true}
-          ]
-        }
-      ]
+     "norma": "STF: ADC 42 e ADIs 4901, 4902, 4903 e 4937",
+     "data": "2018-02-28",
+     "o_que": "Julgamento da constitucionalidade do Código Florestal (data e números da base GEO HORUS).",
+     "link": "https://portal.stf.jus.br/"
     }
+   ],
+   "versoes": [
+    {
+     "dispositivo": "APP de rio: largura da faixa nas margens",
+     "assuntos": [
+      "rios",
+      "app"
+     ],
+     "textos": [
+      {
+       "de": "1965",
+       "ate": "1986",
+       "norma": "Lei 4.771/1965, art. 2º, a (texto original)",
+       "texto": "5 m para rios com menos de 10 m de largura; metade da largura para rios de 10 a 200 m; 100 m para rios com mais de 200 m.",
+       "link": "https://www.planalto.gov.br/ccivil_03/leis/l4771.htm"
+      },
+      {
+       "de": "1986",
+       "ate": "1989",
+       "norma": "Lei 7.511/1986",
+       "texto": "30 m para rios com menos de 10 m; 50 m de 10 a 50 m; 100 m de 50 a 100 m; 150 m de 100 a 200 m; igual à largura para rios com mais de 200 m.",
+       "link": "https://www.planalto.gov.br/ccivil_03/leis/L7511.htm"
+      },
+      {
+       "de": "1989",
+       "ate": "2012",
+       "norma": "Lei 7.803/1989",
+       "texto": "Medida desde o nível mais alto do rio: 30 m (menos de 10 m); 50 m (10 a 50 m); 100 m (50 a 200 m); 200 m (200 a 600 m); 500 m (mais de 600 m).",
+       "link": "https://www.planalto.gov.br/ccivil_03/leis/L7803.htm"
+      },
+      {
+       "de": "mai/2012",
+       "ate": "out/2012",
+       "norma": "Lei 12.651/2012, art. 4º, I (texto original)",
+       "texto": "Qualquer curso d'água natural, medida desde a borda da calha do leito regular: 30, 50, 100, 200 e 500 m pelas mesmas classes de largura.",
+       "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm"
+      },
+      {
+       "de": "out/2012",
+       "ate": "hoje",
+       "norma": "Lei 12.651/2012, art. 4º, I (redação da Lei 12.727/2012)",
+       "texto": "Só cursos d'água perenes e intermitentes (excluídos os efêmeros), desde a borda da calha do leito regular: 30 m (menos de 10 m); 50 m (10 a 50 m); 100 m (50 a 200 m); 200 m (200 a 600 m); 500 m (mais de 600 m).",
+       "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm",
+       "atual": true
+      }
+     ]
+    },
+    {
+     "dispositivo": "APP de nascente",
+     "assuntos": [
+      "nascentes",
+      "app"
+     ],
+     "textos": [
+      {
+       "de": "1965",
+       "ate": "1989",
+       "norma": "Lei 4.771/1965, art. 2º, c (texto original)",
+       "texto": "Nas nascentes, mesmo nos chamados olhos d'água, seja qual for a situação topográfica (sem raio definido).",
+       "link": "https://www.planalto.gov.br/ccivil_03/leis/l4771.htm"
+      },
+      {
+       "de": "1989",
+       "ate": "2012",
+       "norma": "Lei 7.803/1989",
+       "texto": "Nas nascentes, ainda que intermitentes, e nos olhos d'água, num raio mínimo de 50 m.",
+       "link": "https://www.planalto.gov.br/ccivil_03/leis/L7803.htm"
+      },
+      {
+       "de": "mai/2012",
+       "ate": "mai/2012",
+       "norma": "Lei 12.651/2012, art. 4º, IV (texto original)",
+       "texto": "Entorno das nascentes e olhos d'água, qualquer que seja a situação topográfica, raio mínimo de 50 m.",
+       "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm"
+      },
+      {
+       "de": "mai/2012",
+       "ate": "hoje",
+       "norma": "Lei 12.651/2012, art. 4º, IV (redação da MP 571/2012, mantida pela Lei 12.727/2012)",
+       "texto": "Entorno das nascentes e olhos d'água PERENES, qualquer que seja a situação topográfica, raio mínimo de 50 m.",
+       "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm",
+       "atual": true
+      }
+     ]
+    },
+    {
+     "dispositivo": "Prazo para inscrever o imóvel no CAR",
+     "assuntos": [
+      "car"
+     ],
+     "textos": [
+      {
+       "de": "2012",
+       "ate": "2016",
+       "norma": "Lei 12.651/2012, art. 29, § 3º (texto original)",
+       "texto": "Inscrição em até 1 ano depois da implantação do CAR, prorrogável uma única vez por igual período.",
+       "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm"
+      },
+      {
+       "de": "2016",
+       "ate": "2019",
+       "norma": "Lei 13.295/2016",
+       "texto": "Inscrição até 31/12/2017, prorrogável por mais 1 ano.",
+       "link": "https://www.planalto.gov.br/ccivil_03/_Ato2015-2018/2016/Lei/L13295.htm"
+      },
+      {
+       "de": "jun/2019",
+       "ate": "out/2019",
+       "norma": "MP 884/2019",
+       "texto": "Inscrição obrigatória para todos os imóveis rurais (o prazo sai do texto).",
+       "link": "https://www.planalto.gov.br/ccivil_03/_Ato2019-2022/2019/Mpv/mpv884.htm"
+      },
+      {
+       "de": "out/2019",
+       "ate": "hoje",
+       "norma": "Lei 13.887/2019",
+       "texto": "Inscrição obrigatória e por prazo indeterminado para todas as propriedades e posses rurais.",
+       "link": "https://www.planalto.gov.br/ccivil_03/_Ato2019-2022/2019/Lei/L13887.htm",
+       "atual": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F-055",
+   "pai": "F-052",
+   "rel": "regulamenta",
+   "apelido": "Decreto do CAR e do SICAR",
+   "tipo": "Decreto",
+   "numero": "7.830",
+   "data": "2012-10-17",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "orgao": "Presidência da República",
+   "ementa": "Sistema de Cadastro Ambiental Rural (SICAR), Cadastro Ambiental Rural (CAR) e normas gerais dos Programas de Regularização Ambiental (PRA) da Lei 12.651/2012.",
+   "situacao": "vigente",
+   "assuntos": [
+    "car",
+    "pra"
+   ],
+   "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/decreto/d7830.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   }
+  },
+  {
+   "id": "F-056",
+   "pai": "F-052",
+   "rel": "regulamenta",
+   "apelido": "Decreto do PRA (normas complementares)",
+   "tipo": "Decreto",
+   "numero": "8.235",
+   "data": "2014-05-05",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "orgao": "Presidência da República",
+   "ementa": "Normas gerais complementares aos PRAs dos estados e do DF; institui o Programa Mais Ambiente Brasil.",
+   "situacao": "vigente",
+   "assuntos": [
+    "pra",
+    "restauracao"
+   ],
+   "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/decreto/d8235.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   }
+  },
+  {
+   "id": "AL-093",
+   "pai": "F-052",
+   "rel": "aplica em Alagoas",
+   "apelido": "CAR e PRA de Alagoas",
+   "tipo": "Instrução Normativa IMA/AL",
+   "numero": "02/2023",
+   "data": "2023-08-30",
+   "esfera": "estadual",
+   "uf": [
+    "AL"
+   ],
+   "orgao": "IMA/AL",
+   "ementa": "CAR em Alagoas e institui o PRA estadual (procedimentos gerais); recurso em 2ª instância ao CEPRAM (art. 53).",
+   "situacao": "vigente",
+   "assuntos": [
+    "car",
+    "pra"
+   ],
+   "link": "https://www2.ima.al.gov.br/wp-content/uploads/2025/10/Instrucao-Normativa-No-02.2023-Dispoe-sobre-Cadastro-Ambiental-Rural-CAR-1.pdf",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "IMA/AL (base GEO HORUS)"
+   }
+  },
+  {
+   "id": "PE-105",
+   "pai": "F-052",
+   "rel": "aplica em Pernambuco",
+   "apelido": "CAR e PRA de Pernambuco",
+   "tipo": "Decreto estadual (PE)",
+   "numero": "44.535",
+   "data": "2017-06-05",
+   "esfera": "estadual",
+   "uf": [
+    "PE"
+   ],
+   "orgao": "Governo de Pernambuco",
+   "ementa": "CAR e PRA do Estado de Pernambuco.",
+   "situacao": "vigente",
+   "assuntos": [
+    "car",
+    "pra"
+   ],
+   "link": "https://legis.alepe.pe.gov.br/",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Alepe (base GEO HORUS)"
+   }
+  },
+  {
+   "id": "H-002",
+   "pai": "F-052",
+   "rel": "versão antiga",
+   "apelido": "Código Florestal de 1965",
+   "tipo": "Lei",
+   "numero": "4.771",
+   "data": "1965-09-15",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "orgao": "Congresso Nacional / Presidência da República",
+   "ementa": "Instituía o novo Código Florestal: APP (art. 2º), reserva legal (art. 16, depois com a MP 2.166-67/2001), exploração florestal.",
+   "situacao": "revogada",
+   "revogada_por": {
+    "id": "F-052",
+    "texto": "Lei 12.651/2012, art. 83",
+    "data": "2012-05-25"
+   },
+   "assuntos": [
+    "app",
+    "rios",
+    "nascentes",
+    "reserva-legal",
+    "flora"
+   ],
+   "link": "https://www.planalto.gov.br/ccivil_03/leis/l4771.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   },
+   "alteracoes": [
+    {
+     "norma": "Lei 5.870/1973",
+     "data": "1973-03-26",
+     "o_que": "Acrescenta a alínea q ao art. 26 (contravenção ligada a madeira de lei).",
+     "link": "https://www.planalto.gov.br/ccivil_03/leis/1970-1979/L5870.htm"
+    },
+    {
+     "norma": "Lei 6.535/1978",
+     "data": "1978-06-15",
+     "o_que": "APP nas áreas metropolitanas (alínea i do art. 2º).",
+     "link": "https://www.planalto.gov.br/ccivil_03/leis/L6535.htm"
+    },
+    {
+     "norma": "Lei 7.511/1986",
+     "data": "1986-07-07",
+     "o_que": "Aumenta a APP de rio (mínimo de 5 m para 30 m).",
+     "link": "https://www.planalto.gov.br/ccivil_03/leis/L7511.htm"
+    },
+    {
+     "norma": "Lei 7.803/1989",
+     "data": "1989-07-18",
+     "o_que": "Nova redação do art. 2º (APP de rio desde o nível mais alto, nascente com raio de 50 m, bordas de tabuleiro).",
+     "link": "https://www.planalto.gov.br/ccivil_03/leis/L7803.htm"
+    },
+    {
+     "norma": "Lei 7.875/1989",
+     "data": "1989-11-13",
+     "o_que": "Receita de ingressos dos parques nacionais (art. 5º).",
+     "link": "https://www.planalto.gov.br/ccivil_03/leis/1989_1994/L7875.htm"
+    },
+    {
+     "norma": "MP 2.166-67/2001",
+     "data": "2001-08-24",
+     "o_que": "Reescreve reserva legal (art. 16) e APP (art. 4º), entre outros.",
+     "link": "https://www.planalto.gov.br/ccivil_03/MPV/2166-67.htm"
+    },
+    {
+     "norma": "Lei 11.284/2006",
+     "data": "2006-03-02",
+     "o_que": "Gestão de florestas públicas e criação do Serviço Florestal Brasileiro.",
+     "link": "https://www.planalto.gov.br/ccivil_03/_Ato2004-2006/2006/Lei/L11284.htm"
+    },
+    {
+     "norma": "Lei 11.934/2009",
+     "data": "2009-05-05",
+     "o_que": "Lei dos campos elétricos e magnéticos; muda um dispositivo da Lei 4.771.",
+     "link": "https://www.planalto.gov.br/ccivil_03/_Ato2007-2010/2009/Lei/L11934.htm"
+    }
+   ]
+  },
+  {
+   "id": "H-001",
+   "pai": "H-002",
+   "rel": "versão antiga",
+   "apelido": "Código Florestal de 1934",
+   "tipo": "Decreto",
+   "numero": "23.793",
+   "data": "1934-01-23",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "orgao": "Governo Provisório",
+   "ementa": "Aprovava o primeiro Código Florestal do Brasil.",
+   "situacao": "revogada",
+   "revogada_por": {
+    "id": "H-002",
+    "texto": "Lei 4.771/1965",
+    "data": "1965-09-15"
+   },
+   "assuntos": [
+    "flora"
+   ],
+   "link": "https://www.planalto.gov.br/ccivil_03/decreto/1930-1949/d23793.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   }
+  },
+  {
+   "id": "H-005",
+   "pai": "H-002",
+   "rel": "alterou (revogada)",
+   "apelido": "Lei que aumentou a APP de rio em 1986",
+   "tipo": "Lei",
+   "numero": "7.511",
+   "data": "1986-07-07",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "orgao": "Congresso Nacional / Presidência da República",
+   "ementa": "Alterava a alínea a do art. 2º da Lei 4.771/1965 (largura da APP de rio).",
+   "situacao": "revogada",
+   "revogada_por": {
+    "id": "H-007",
+    "texto": "Lei 7.803/1989",
+    "data": "1989-07-18"
+   },
+   "assuntos": [
+    "rios",
+    "app"
+   ],
+   "link": "https://www.planalto.gov.br/ccivil_03/leis/L7511.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   }
+  },
+  {
+   "id": "H-007",
+   "pai": "H-002",
+   "rel": "alterou (revogada)",
+   "apelido": "Reforma das APPs de 1989",
+   "tipo": "Lei",
+   "numero": "7.803",
+   "data": "1989-07-18",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "orgao": "Congresso Nacional / Presidência da República",
+   "ementa": "Alterava a Lei 4.771/1965 (APP de rio desde o nível mais alto, nascente com raio de 50 m, bordas de tabuleiro, altitude acima de 1.800 m) e revogava as Leis 6.535/1978 e 7.511/1986. Essas regras caíram junto com a Lei 4.771 e suas alterações em 2012.",
+   "situacao": "revogada",
+   "revogada_por": {
+    "id": "F-052",
+    "texto": "Lei 12.651/2012, art. 83 (revoga a Lei 4.771 e suas alterações posteriores)",
+    "data": "2012-05-25"
+   },
+   "assuntos": [
+    "rios",
+    "nascentes",
+    "app"
+   ],
+   "link": "https://www.planalto.gov.br/ccivil_03/leis/L7803.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   }
+  },
+  {
+   "id": "H-006",
+   "pai": "H-002",
+   "rel": "alterou (revogada)",
+   "apelido": "APP em áreas metropolitanas (1978)",
+   "tipo": "Lei",
+   "numero": "6.535",
+   "data": "1978-06-15",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "orgao": "Congresso Nacional / Presidência da República",
+   "ementa": "Acrescentava ao art. 2º da Lei 4.771/1965 as áreas metropolitanas definidas em lei.",
+   "situacao": "revogada",
+   "revogada_por": {
+    "id": "H-007",
+    "texto": "Lei 7.803/1989",
+    "data": "1989-07-18"
+   },
+   "assuntos": [
+    "app",
+    "urbano"
+   ],
+   "link": "https://www.planalto.gov.br/ccivil_03/leis/L6535.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   }
+  },
+  {
+   "id": "H-003",
+   "pai": "H-002",
+   "rel": "alterou (revogada)",
+   "apelido": "MP que reescreveu reserva legal e APP (2001)",
+   "tipo": "Medida Provisória",
+   "numero": "2.166-67",
+   "data": "2001-08-24",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "orgao": "Presidência da República",
+   "ementa": "Alterava os arts. 1º, 4º, 14, 16 e 44 da Lei 4.771/1965 (reserva legal, supressão em APP) e o art. 10 da Lei 9.393/1996 (ITR).",
+   "situacao": "revogada",
+   "revogada_por": {
+    "id": "F-052",
+    "texto": "Lei 12.651/2012, art. 83",
+    "data": "2012-05-25"
+   },
+   "assuntos": [
+    "reserva-legal",
+    "app",
+    "flora"
+   ],
+   "link": "https://www.planalto.gov.br/ccivil_03/MPV/2166-67.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   }
+  },
+  {
+   "id": "H-004",
+   "pai": "F-052",
+   "rel": "versão antiga",
+   "apelido": "Lei das florestas nas nascentes (1989)",
+   "tipo": "Lei",
+   "numero": "7.754",
+   "data": "1989-04-14",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "orgao": "Congresso Nacional / Presidência da República",
+   "ementa": "Medidas para proteção das florestas existentes nas nascentes dos rios.",
+   "situacao": "revogada",
+   "revogada_por": {
+    "id": "F-052",
+    "texto": "Lei 12.651/2012, art. 83",
+    "data": "2012-05-25"
+   },
+   "assuntos": [
+    "nascentes",
+    "rios",
+    "app"
+   ],
+   "link": "https://www.planalto.gov.br/ccivil_03/leis/l7754.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   }
+  },
+  {
+   "id": "F-066",
+   "pai": "tema:mata-atlantica",
+   "rel": "lei principal",
+   "apelido": "Lei da Mata Atlântica",
+   "tipo": "Lei",
+   "numero": "11.428",
+   "data": "2006-12-22",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "orgao": "Congresso Nacional / Presidência da República",
+   "ementa": "Utilização e proteção da vegetação nativa do Bioma Mata Atlântica: regime de corte e supressão conforme o estágio de regeneração (primária, secundária inicial, média e avançada).",
+   "situacao": "vigente-alterada",
+   "assuntos": [
+    "mata-atlantica",
+    "flora",
+    "restauracao",
+    "reserva-legal"
+   ],
+   "link": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11428.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   },
+   "alteracoes": [
+    {
+     "norma": "Lei 12.651/2012",
+     "data": "2012-05-25",
+     "o_que": "Nova redação do art. 35 (áreas de Mata Atlântica contam para a reserva legal; excedente para compensação ou CRA).",
+     "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm"
+    },
+    {
+     "norma": "Lei 15.190/2025",
+     "data": "2025-08-08",
+     "o_que": "Revoga o § 1º do art. 14 (autorização do órgão estadual com anuência prévia para supressão).",
+     "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15190.htm"
+    }
+   ]
+  },
+  {
+   "id": "F-067",
+   "pai": "F-066",
+   "rel": "regulamenta",
+   "apelido": "Regulamento da Lei da Mata Atlântica",
+   "tipo": "Decreto",
+   "numero": "6.660",
+   "data": "2008-11-21",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "orgao": "Presidência da República",
+   "ementa": "Regulamenta a Lei 11.428/2006: mapa do IBGE do bioma, formações florestais e ecossistemas associados, autorizações de corte e supressão.",
+   "situacao": "vigente",
+   "assuntos": [
+    "mata-atlantica",
+    "flora"
+   ],
+   "link": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/decreto/d6660.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   }
+  },
+  {
+   "id": "H-008",
+   "pai": "F-067",
+   "rel": "versão antiga",
+   "apelido": "Decreto da Mata Atlântica de 1993",
+   "tipo": "Decreto",
+   "numero": "750",
+   "data": "1993-02-10",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "orgao": "Presidência da República",
+   "ementa": "Proibia o corte, a exploração e a supressão de vegetação primária ou nos estágios avançado e médio de regeneração da Mata Atlântica, com exceções.",
+   "situacao": "revogada",
+   "revogada_por": {
+    "id": "F-067",
+    "texto": "Decreto 6.660/2008",
+    "data": "2008-11-21"
+   },
+   "assuntos": [
+    "mata-atlantica",
+    "flora"
+   ],
+   "link": "https://www.planalto.gov.br/ccivil_03/decreto/1990-1994/d750.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   }
+  },
+  {
+   "id": "H-009",
+   "pai": "H-008",
+   "rel": "versão antiga",
+   "apelido": "Decreto da Mata Atlântica de 1990",
+   "tipo": "Decreto",
+   "numero": "99.547",
+   "data": "1990-09-25",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "orgao": "Presidência da República",
+   "ementa": "Proibia, por prazo indeterminado, o corte e a exploração da vegetação nativa da Mata Atlântica.",
+   "situacao": "revogada",
+   "revogada_por": {
+    "id": "H-008",
+    "texto": "Decreto 750/1993",
+    "data": "1993-02-10"
+   },
+   "assuntos": [
+    "mata-atlantica",
+    "flora"
+   ],
+   "link": "https://www.planalto.gov.br/ccivil_03/decreto/1990-1994/d99547.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   }
+  },
+  {
+   "id": "F-068",
+   "pai": "F-066",
+   "rel": "parâmetros técnicos",
+   "apelido": "Estágios de sucessão da Mata Atlântica (parâmetros gerais)",
+   "tipo": "Resolução CONAMA",
+   "numero": "10/1993",
+   "data": "1993",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "orgao": "CONAMA",
+   "ementa": "Parâmetros básicos para análise dos estágios de sucessão da Mata Atlântica.",
+   "situacao": "vigente",
+   "assuntos": [
+    "mata-atlantica",
+    "restauracao"
+   ],
+   "link": "https://snif.florestal.gov.br/pt-br/legislacao-florestal/461-resolucoes-do-conselho-nacional-do-meio-ambiente",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "SNIF/SFB (base GEO HORUS)"
+   }
+  },
+  {
+   "id": "F-069",
+   "pai": "F-066",
+   "rel": "parâmetros técnicos",
+   "apelido": "Convalida as resoluções estaduais de estágios",
+   "tipo": "Resolução CONAMA",
+   "numero": "388/2007",
+   "data": "2007",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "orgao": "CONAMA",
+   "ementa": "Convalida as resoluções que definem a vegetação primária e secundária nos estágios de regeneração da Mata Atlântica em cada estado, para fins da Lei 11.428/2006.",
+   "situacao": "vigente",
+   "assuntos": [
+    "mata-atlantica"
+   ],
+   "link": "https://snif.florestal.gov.br/pt-br/legislacao-florestal/461-resolucoes-do-conselho-nacional-do-meio-ambiente",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "SNIF/SFB (base GEO HORUS)"
+   }
+  },
+  {
+   "id": "AL-100",
+   "pai": "F-066",
+   "rel": "parâmetros para Alagoas",
+   "apelido": "Estágios da Mata Atlântica em Alagoas",
+   "tipo": "Resolução CONAMA",
+   "numero": "28/1994",
+   "data": "1994-12-30",
+   "esfera": "federal",
+   "uf": [
+    "AL"
+   ],
+   "orgao": "CONAMA",
+   "ementa": "Define vegetação primária e secundária nos estágios inicial, médio e avançado de regeneração da Mata Atlântica em Alagoas.",
+   "situacao": "vigente",
+   "assuntos": [
+    "mata-atlantica",
+    "restauracao"
+   ],
+   "link": "https://snif.florestal.gov.br/pt-br/legislacao-florestal/461-resolucoes-do-conselho-nacional-do-meio-ambiente",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "SNIF/SFB (base GEO HORUS)"
+   }
+  },
+  {
+   "id": "PE-110",
+   "pai": "F-066",
+   "rel": "parâmetros para Pernambuco",
+   "apelido": "Estágios da Mata Atlântica em Pernambuco",
+   "tipo": "Resolução CONAMA",
+   "numero": "31/1994",
+   "data": "1994-12-30",
+   "esfera": "federal",
+   "uf": [
+    "PE"
+   ],
+   "orgao": "CONAMA",
+   "ementa": "Define vegetação primária e secundária nos estágios de regeneração da Mata Atlântica em Pernambuco.",
+   "situacao": "vigente",
+   "assuntos": [
+    "mata-atlantica",
+    "restauracao"
+   ],
+   "link": "https://snif.florestal.gov.br/pt-br/legislacao-florestal/461-resolucoes-do-conselho-nacional-do-meio-ambiente",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "SNIF/SFB (base GEO HORUS)"
+   }
+  },
+  {
+   "id": "T-001",
+   "pai": "tema:fauna",
+   "rel": "lei principal",
+   "apelido": "Lei de Proteção à Fauna",
+   "tipo": "Lei",
+   "numero": "5.197",
+   "data": "1967-01-03",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "orgao": "Presidência da República",
+   "ementa": "Proteção à fauna silvestre: animais de quaisquer espécies que vivem naturalmente fora do cativeiro, seus ninhos, abrigos e criadouros naturais.",
+   "situacao": "vigente-alterada",
+   "assuntos": [
+    "fauna"
+   ],
+   "link": "https://www.planalto.gov.br/ccivil_03/leis/l5197.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   },
+   "pendente": "Alterações ainda não listadas aqui; o Planalto tem o texto compilado."
+  },
+  {
+   "id": "T-002",
+   "pai": "tema:fogo",
+   "rel": "lei principal",
+   "apelido": "Política Nacional de Manejo Integrado do Fogo",
+   "tipo": "Lei",
+   "numero": "14.944",
+   "data": "2024-07-31",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "orgao": "Congresso Nacional / Presidência da República",
+   "ementa": "Institui a Política Nacional de Manejo Integrado do Fogo e altera as Leis 7.735/1989, 12.651/2012 (Código Florestal, art. 39) e 9.605/1998 (Crimes Ambientais, art. 41).",
+   "situacao": "vigente",
+   "assuntos": [
+    "fogo",
+    "flora"
+   ],
+   "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14944.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   }
+  },
+  {
+   "id": "F-080",
+   "pai": "tema:agua",
+   "rel": "lei principal",
+   "apelido": "Lei das Águas (Política Nacional de Recursos Hídricos)",
+   "tipo": "Lei",
+   "numero": "9.433",
+   "data": "1997-01-08",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "orgao": "Congresso Nacional / Presidência da República",
+   "ementa": "Institui a Política Nacional de Recursos Hídricos e o Sistema Nacional de Gerenciamento de Recursos Hídricos; outorga de direito de uso da água.",
+   "situacao": "vigente",
+   "assuntos": [
+    "agua",
+    "rios"
+   ],
+   "link": "https://www.planalto.gov.br/ccivil_03/leis/l9433.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   }
+  },
+  {
+   "id": "F-075",
+   "pai": "tema:crimes",
+   "rel": "lei principal",
+   "apelido": "Lei de Crimes Ambientais",
+   "tipo": "Lei",
+   "numero": "9.605",
+   "data": "1998-02-12",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "orgao": "Congresso Nacional / Presidência da República",
+   "ementa": "Sanções penais e administrativas de condutas lesivas ao meio ambiente: crimes contra a fauna (a partir do art. 29, inclusive fauna aquática de rios e lagos no art. 33), contra a flora (a partir do art. 38, inclusive incêndio no art. 41) e outros.",
+   "situacao": "vigente-alterada",
+   "assuntos": [
+    "crimes",
+    "fauna",
+    "flora",
+    "fogo",
+    "rios"
+   ],
+   "link": "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   },
+   "alteracoes": [
+    {
+     "norma": "Lei 14.944/2024",
+     "data": "2024-07-31",
+     "o_que": "Nova redação do art. 41 (incêndio em qualquer vegetação, não só mata ou floresta).",
+     "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14944.htm"
+    }
+   ],
+   "pendente": "Outras alterações ainda não listadas aqui.",
+   "versoes": [
+    {
+     "dispositivo": "Crime de incêndio (art. 41)",
+     "assuntos": [
+      "fogo",
+      "crimes"
+     ],
+     "textos": [
+      {
+       "de": "1998",
+       "ate": "2024",
+       "norma": "Lei 9.605/1998, art. 41 (texto original)",
+       "texto": "Provocar incêndio em mata ou floresta. Pena: reclusão de 2 a 4 anos, e multa.",
+       "link": "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm"
+      },
+      {
+       "de": "2024",
+       "ate": "hoje",
+       "norma": "Lei 9.605/1998, art. 41 (redação da Lei 14.944/2024)",
+       "texto": "Provocar incêndio em floresta ou em demais formas de vegetação. Pena: reclusão de 2 a 4 anos, e multa.",
+       "link": "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm",
+       "atual": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "relacoes": [
+  {
+   "de": "F-052",
+   "para": "F-066",
+   "tipo": "altera",
+   "onde": "Lei 12.651, art. 81",
+   "texto": "O Código Florestal deu nova redação ao art. 35 da Lei da Mata Atlântica.",
+   "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   }
+  },
+  {
+   "de": "F-066",
+   "para": "F-052",
+   "tipo": "sobrepoe",
+   "onde": "Lei 11.428, art. 35",
+   "texto": "Em área de Mata Atlântica valem as duas leis ao mesmo tempo. A Mata Atlântica conservada pode, a critério do proprietário, contar como Reserva Legal do Código Florestal, e o excedente pode virar compensação ou Cota de Reserva Ambiental (CRA). APP não entra na Reserva Legal, salvo casos previstos em lei.",
+   "link": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11428.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   }
+  },
+  {
+   "de": "F-066",
+   "para": "F-075",
+   "tipo": "altera",
+   "onde": "Lei 11.428, art. 43",
+   "texto": "A Lei da Mata Atlântica acrescentou o art. 38-A à Lei de Crimes Ambientais: destruir ou danificar Mata Atlântica primária ou em estágio médio ou avançado de regeneração (detenção de 1 a 3 anos, ou multa).",
+   "link": "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   }
+  },
+  {
+   "de": "F-066",
+   "para": "F-075",
+   "tipo": "pune",
+   "onde": "Lei 11.428, art. 42",
+   "texto": "Quem descumpre a Lei da Mata Atlântica fica sujeito às sanções da Lei 9.605/1998.",
+   "link": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11428.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   }
+  },
+  {
+   "de": "F-052",
+   "para": "F-075",
+   "tipo": "sobrepoe",
+   "onde": "Lei 12.651, art. 59 § 8º e art. 60",
+   "texto": "Assinado o termo de compromisso do PRA, ficam suspensos os crimes dos arts. 38, 39 e 48 da Lei 9.605 enquanto o termo for cumprido, e o financiamento da atividade não pode ser negado por eles (§ 8º incluído pela Lei 14.595/2023).",
+   "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   }
+  },
+  {
+   "de": "F-075",
+   "para": "F-052",
+   "tipo": "pune",
+   "onde": "Lei 9.605, arts. 38, 39 e 48",
+   "texto": "Crime destruir floresta de preservação permanente (art. 38), cortar árvores nela sem permissão (art. 39) e impedir a regeneração natural da vegetação (art. 48). As APPs são definidas pelo Código Florestal.",
+   "link": "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   }
+  },
+  {
+   "de": "T-002",
+   "para": "F-052",
+   "tipo": "altera",
+   "onde": "Lei 14.944, art. 50",
+   "texto": "A Lei do Manejo Integrado do Fogo mudou o art. 39 do Código Florestal (planos de manejo integrado do fogo).",
+   "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14944.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   }
+  },
+  {
+   "de": "T-002",
+   "para": "F-075",
+   "tipo": "altera",
+   "onde": "Lei 14.944, art. 51",
+   "texto": "Mudou o art. 41 da Lei de Crimes Ambientais (crime de incêndio em floresta ou demais formas de vegetação).",
+   "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14944.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   }
+  },
+  {
+   "de": "F-052",
+   "para": "F-080",
+   "tipo": "remete",
+   "onde": "Lei 12.651, art. 41, II, d",
+   "texto": "Parte do dinheiro da cobrança pelo uso da água (Lei 9.433) pode ir para manter ou recuperar APP e Reserva Legal na mesma bacia.",
+   "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   }
+  },
+  {
+   "de": "F-056",
+   "para": "F-055",
+   "tipo": "complementa",
+   "onde": "Decreto 8.235, ementa",
+   "texto": "Normas gerais complementares aos PRAs de que trata o Decreto 7.830/2012.",
+   "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/decreto/d8235.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   }
+  },
+  {
+   "de": "F-067",
+   "para": "H-002",
+   "tipo": "remete",
+   "onde": "Decreto 6.660, art. 1º, § 2º",
+   "texto": "O decreto ainda cita a Lei 4.771/1965 (Código Florestal antigo), revogada em 2012 pela Lei 12.651. Na prática, ler como referência ao Código Florestal atual.",
+   "link": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/decreto/d6660.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   },
+   "aviso": "Leitura de que a referência passa ao Código Florestal atual é interpretação, não está escrita no decreto."
+  },
+  {
+   "de": "F-068",
+   "para": "F-066",
+   "tipo": "complementa",
+   "onde": "Lei 11.428, art. 4º",
+   "texto": "A lei manda o CONAMA definir os estágios de regeneração da Mata Atlântica. Esta resolução traz os parâmetros básicos.",
+   "link": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11428.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   }
+  },
+  {
+   "de": "F-069",
+   "para": "AL-100",
+   "tipo": "complementa",
+   "onde": "Resolução CONAMA 388/2007",
+   "texto": "Convalida as resoluções estaduais de estágios da Mata Atlântica para fins da Lei 11.428.",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "ementa na base GEO HORUS"
+   },
+   "aviso": "⚠️ Lista exata das resoluções convalidadas não conferida no texto da 388."
+  },
+  {
+   "de": "F-069",
+   "para": "PE-110",
+   "tipo": "complementa",
+   "onde": "Resolução CONAMA 388/2007",
+   "texto": "Convalida as resoluções estaduais de estágios da Mata Atlântica para fins da Lei 11.428.",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "ementa na base GEO HORUS"
+   },
+   "aviso": "⚠️ Lista exata das resoluções convalidadas não conferida no texto da 388."
+  },
+  {
+   "de": "F-075",
+   "para": "T-001",
+   "tipo": "pune",
+   "onde": "Lei 9.605, art. 29",
+   "texto": "Crime matar, perseguir, caçar ou apanhar fauna silvestre sem autorização. A proteção da fauna em si está na Lei 5.197/1967.",
+   "link": "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   }
+  }
+ ],
+ "tipos_relacao": [
+  {
+   "id": "regulamenta",
+   "nome": "Regulamenta",
+   "cor": "#2563A8",
+   "ida": "regulamenta",
+   "volta": "é regulamentada por"
+  },
+  {
+   "id": "complementa",
+   "nome": "Complementa / aplica",
+   "cor": "#0E7490",
+   "ida": "complementa",
+   "volta": "é complementada por"
+  },
+  {
+   "id": "altera",
+   "nome": "Altera o texto",
+   "cor": "#D97706",
+   "ida": "altera",
+   "volta": "foi alterada por"
+  },
+  {
+   "id": "revoga",
+   "nome": "Revoga",
+   "cor": "#8A6F55",
+   "ida": "revoga",
+   "volta": "foi revogada por"
+  },
+  {
+   "id": "sobrepoe",
+   "nome": "Valem juntas (sobreposição)",
+   "cor": "#C026D3",
+   "ida": "se sobrepõe a",
+   "volta": "se sobrepõe a"
+  },
+  {
+   "id": "pune",
+   "nome": "Crime ou sanção",
+   "cor": "#B91C1C",
+   "ida": "prevê crime ligado a",
+   "volta": "tem crime previsto em"
+  },
+  {
+   "id": "remete",
+   "nome": "Cita / usa",
+   "cor": "#64748B",
+   "ida": "cita",
+   "volta": "é citada por"
+  }
+ ],
+ "hierarquia": {
+  "link": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+  "conferido": {
+   "quando": "2026-12-15",
+   "onde": "Planalto"
+  },
+  "itens": [
+   {
+    "onde": "CF, art. 24, VI",
+    "texto": "União, estados e DF legislam juntos (competência concorrente) sobre florestas, caça, pesca, fauna, conservação da natureza, defesa do solo e dos recursos naturais, proteção do meio ambiente e controle da poluição."
+   },
+   {
+    "onde": "CF, art. 24, § 1º e § 2º",
+    "texto": "Nessa matéria a União faz as normas gerais; os estados suplementam."
+   },
+   {
+    "onde": "CF, art. 24, § 3º e § 4º",
+    "texto": "Sem lei federal geral, o estado legisla de forma plena. Se depois vier a lei federal geral, a lei estadual fica suspensa no que for contrário a ela."
+   },
+   {
+    "onde": "CF, art. 30, I e II",
+    "texto": "O município legisla sobre assuntos de interesse local e suplementa a lei federal e a estadual no que couber."
+   },
+   {
+    "onde": "CF, art. 23, VI e VII",
+    "texto": "Proteger o meio ambiente e preservar florestas, fauna e flora é tarefa comum da União, dos estados, do DF e dos municípios."
+   }
   ]
+ }
 }
