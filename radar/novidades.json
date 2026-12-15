@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-14T01:04Z",
+ "atualizado": "2026-12-15T06:47Z",
  "_aviso": "Gerado pelo robô radar/scripts/atualizar_radar.py. Não editar à mão: para tirar um item, use 'ocultar' em fontes.json.",
  "temas": {
   "restauracao": "Restauração",
@@ -18,6 +18,45 @@
   "desmatamento": "Deforestation and fire"
  },
  "noticias": [
+  {
+   "titulo": "Many Shades of Lake Magadi",
+   "link": "https://science.nasa.gov/earth/earth-observatory/many-shades-of-lake-magadi/",
+   "data": "2026-12-15",
+   "fonte": "nasa-earth",
+   "fonte_nome": "NASA Earth",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "na"
+  },
+  {
+   "titulo": "Fazendeiros são multados em R$108,8 milhões por queimadas e entram na mira do MPF no Pará",
+   "link": "https://oeco.org.br/salada-verde/fazendeiros-sao-multados-em-r1088-milhoes-por-queimadas-e-entram-na-mira-do-mpf-no-para/",
+   "data": "2026-12-14",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Mapping vulnerable communities: new global data by age and sex",
+   "link": "https://joint-research-centre.ec.europa.eu/jrc-news-and-updates/mapping-vulnerable-communities-new-global-data-age-and-sex-2026-12-14_en",
+   "data": "2026-12-13",
+   "fonte": "jrc",
+   "fonte_nome": "EU Joint Research Centre",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu"
+  },
   {
    "titulo": "Área queimada no Pará em novembro é maior para o mês de série histórica iniciada em 2019; estado concentra metade do fogo no Brasil",
    "link": "https://brasil.mapbiomas.org/area-queimada-no-para-em-novembro-e-maior-para-o-mes-de-serie-historica-iniciada-em-2019-estado-concentra-metade-do-fogo-no-brasil/",
@@ -682,19 +721,6 @@
    "regiao": false,
    "chamada": false,
    "area": "br"
-  },
-  {
-   "titulo": "Observatório do Código Florestal participa de evento do GEDA/UFMG e fala sobre desafios da implementação da lei",
-   "link": "https://observatorioflorestal.org.br/observatorio-do-codigo-florestal-participa-de-evento-do-geda-ufmg-e-fala-sobre-desafios-da-implementacao-da-lei/",
-   "data": "2026-10-15",
-   "fonte": "ocf",
-   "fonte_nome": "Observatório do Código Florestal",
-   "temas": [
-    "car"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "br"
   }
  ],
  "videos": [
@@ -994,7 +1020,7 @@
   },
   {
    "fonte": "ocf",
-   "itens": 6
+   "itens": 5
   },
   {
    "fonte": "pacto",
@@ -1006,7 +1032,7 @@
   },
   {
    "fonte": "oeco",
-   "itens": 3
+   "itens": 4
   },
   {
    "fonte": "esa",
@@ -1018,7 +1044,7 @@
   },
   {
    "fonte": "jrc",
-   "itens": 2
+   "itens": 3
   },
   {
    "fonte": "ec-ri",
@@ -1030,7 +1056,7 @@
   },
   {
    "fonte": "nasa-earth",
-   "itens": 3
+   "itens": 2
   },
   {
    "fonte": "nasa",
