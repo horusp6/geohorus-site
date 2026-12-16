@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-16T04:24Z",
+ "atualizado": "2026-12-16T19:29Z",
  "_aviso": "Gerado pelo robô radar/scripts/atualizar_radar.py. Não editar à mão: para tirar um item, use 'ocultar' em fontes.json.",
  "temas": {
   "restauracao": "Restauração",
@@ -18,6 +18,45 @@
   "desmatamento": "Deforestation and fire"
  },
  "noticias": [
+  {
+   "titulo": "MapBiomas lança primeira coleção (beta) de mapas anuais de carbono da vegetação",
+   "link": "https://brasil.mapbiomas.org/mapbiomas-lanca-primeira-colecao-beta-de-mapas-anuais-de-carbono-da-vegetacao/",
+   "data": "2026-12-16",
+   "fonte": "mapbiomas",
+   "fonte_nome": "MapBiomas",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Em quatro décadas, a maioria dos 58 massacres no campo ficou impune no Brasil, aponta estudo",
+   "link": "https://oeco.org.br/noticias/em-quatro-decadas-a-maioria-dos-58-massacres-no-campo-ficou-impune-no-brasil-aponta-estudo/",
+   "data": "2026-12-16",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "DIVULGAÇÃO: Edital com R$ 3 milhões em apoio a cinco jovens cientistas",
+   "link": "https://www.fapeal.br/2026/12/serrapilheira-jovens-cientistas/",
+   "data": "2026-12-16",
+   "fonte": "fapeal",
+   "fonte_nome": "FAPEAL",
+   "temas": [
+    "editais"
+   ],
+   "regiao": true,
+   "chamada": true,
+   "area": "br"
+  },
   {
    "titulo": "following Copernicus Sentinel-3A unavailability notice for IP Manoeuvre #168 planned on 16/12/2026 [DOY 350]",
    "link": "https://dataspace.copernicus.eu/news/2026-12-15-following-copernicus-sentinel-3a-unavailability-notice-ip-manoeuvre-168-planned",
@@ -141,6 +180,19 @@
    "data": "2026-12-14",
    "fonte": "oeco",
    "fonte_nome": "((o))eco",
+   "temas": [
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "1º Congresso Nacional do Fogo será realizado em junho de 2027 no Rio de Janeiro",
+   "link": "https://www.gov.br/ibama/pt-br/assuntos/noticias/2026/1o-congresso-nacional-do-fogo-sera-realizado-em-junho-de-2027-no-rio-de-janeiro",
+   "data": "2026-12-14",
+   "fonte": "ibama",
+   "fonte_nome": "Ibama",
    "temas": [
     "desmatamento"
    ],
@@ -816,6 +868,13 @@
  ],
  "editais_para_conferir": [
   {
+   "titulo": "DIVULGAÇÃO: Edital com R$ 3 milhões em apoio a cinco jovens cientistas",
+   "link": "https://www.fapeal.br/2026/12/serrapilheira-jovens-cientistas/",
+   "data": "2026-12-16",
+   "fonte_nome": "FAPEAL",
+   "visto_em": "2026-12-16"
+  },
+  {
    "titulo": "Edital Nº 06/2026 – PNAGEI Centelha 3 Alagoas – Fapeal/Secti-AL/Sebrae-AL",
    "link": "https://www.fapeal.br/2026/11/edital-centelha-3-al/",
    "data": "2026-11-12",
@@ -825,9 +884,23 @@
  ],
  "videos": [
   {
+   "titulo": "Explore Aram Chaos on Mars with Mars Express",
+   "link": "https://www.youtube.com/watch?v=Q4gZugJKY0o",
+   "data": "2026-12-16",
+   "fonte": "yt-esa",
+   "fonte_nome": "European Space Agency",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu",
+   "video_id": "Q4gZugJKY0o"
+  },
+  {
    "titulo": "Conexões entre território e atmosfera | MapBiomas Atmosfera",
    "link": "https://www.youtube.com/watch?v=w0RmoOsBeRU",
-   "data": "2026-12-11",
+   "data": "2026-12-16",
    "fonte": "yt-mapbiomas",
    "fonte_nome": "MapBiomas Brasil",
    "temas": [
@@ -837,6 +910,35 @@
    "chamada": false,
    "area": "br",
    "video_id": "w0RmoOsBeRU"
+  },
+  {
+   "titulo": "Onde comprar e mais | Pasto Certo",
+   "link": "https://www.youtube.com/watch?v=ZS7spu4jQUU",
+   "data": "2026-12-15",
+   "fonte": "yt-embrapa",
+   "fonte_nome": "Embrapa",
+   "temas": [
+    "restauracao"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br",
+   "video_id": "ZS7spu4jQUU"
+  },
+  {
+   "titulo": "Coleção 2 MapBiomas Atmosfera - Monitoramento da Qualidade do Ar, Queimadas e Saúde na Amazônia",
+   "link": "https://www.youtube.com/watch?v=gaVqediTz48",
+   "data": "2026-12-15",
+   "fonte": "yt-mapbiomas",
+   "fonte_nome": "MapBiomas Brasil",
+   "temas": [
+    "geo",
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br",
+   "video_id": "gaVqediTz48"
   },
   {
    "titulo": "O que é a Integração Lavoura-Pecuária-Floresta (ILPF)? | Tem Ciência no Prato",
@@ -1107,8 +1209,12 @@
    "itens": 8
   },
   {
-   "fonte": "fapeal",
+   "fonte": "ibama",
    "itens": 1
+  },
+  {
+   "fonte": "fapeal",
+   "itens": 2
   },
   {
    "fonte": "funbio",
@@ -1128,7 +1234,7 @@
   },
   {
    "fonte": "oeco",
-   "itens": 5
+   "itens": 4
   },
   {
    "fonte": "esa",
@@ -1175,38 +1281,33 @@
    "itens": 0
   },
   {
+   "fonte": "yt-mapbiomas",
+   "itens": 8
+  },
+  {
    "fonte": "yt-qgisbrasil",
    "itens": 0
+  },
+  {
+   "fonte": "yt-embrapa",
+   "itens": 1
+  },
+  {
+   "fonte": "yt-ibge",
+   "itens": 0
+  },
+  {
+   "fonte": "yt-wri",
+   "itens": 2
+  },
+  {
+   "fonte": "yt-esa",
+   "itens": 1
   },
   {
    "fonte": "yt-nasa",
    "itens": 0
   }
  ],
- "fontes_erro": [
-  {
-   "fonte": "ibama",
-   "motivo": "URLError: <urlopen error [Errno 101] Network is unreachable>"
-  },
-  {
-   "fonte": "yt-mapbiomas",
-   "motivo": "HTTPError: HTTP Error 503: Service Unavailable"
-  },
-  {
-   "fonte": "yt-embrapa",
-   "motivo": "HTTPError: HTTP Error 503: Service Unavailable"
-  },
-  {
-   "fonte": "yt-ibge",
-   "motivo": "HTTPError: HTTP Error 503: Service Unavailable"
-  },
-  {
-   "fonte": "yt-wri",
-   "motivo": "HTTPError: HTTP Error 503: Service Unavailable"
-  },
-  {
-   "fonte": "yt-esa",
-   "motivo": "HTTPError: HTTP Error 503: Service Unavailable"
-  }
- ]
+ "fontes_erro": []
 }
