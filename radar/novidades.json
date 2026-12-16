@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-15T06:47Z",
+ "atualizado": "2026-12-16T04:24Z",
  "_aviso": "Gerado pelo robô radar/scripts/atualizar_radar.py. Não editar à mão: para tirar um item, use 'ocultar' em fontes.json.",
  "temas": {
   "restauracao": "Restauração",
@@ -19,6 +19,58 @@
  },
  "noticias": [
   {
+   "titulo": "following Copernicus Sentinel-3A unavailability notice for IP Manoeuvre #168 planned on 16/12/2026 [DOY 350]",
+   "link": "https://dataspace.copernicus.eu/news/2026-12-15-following-copernicus-sentinel-3a-unavailability-notice-ip-manoeuvre-168-planned",
+   "data": "2026-12-15",
+   "fonte": "cdse",
+   "fonte_nome": "Copernicus Data Space",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu"
+  },
+  {
+   "titulo": "Região Norte passa de 100 dias sob ondas de calor em 2024, o maior total desde 1985",
+   "link": "https://brasil.mapbiomas.org/regiao-norte-passa-de-100-dias-sob-ondas-de-calor-em-2024-o-maior-total-desde-1985/",
+   "data": "2026-12-15",
+   "fonte": "mapbiomas",
+   "fonte_nome": "MapBiomas",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "O problema é que o Brasil ainda precisa de Marina Silva",
+   "link": "https://oeco.org.br/analises/o-problema-e-que-o-brasil-ainda-precisa-de-marina-silva/",
+   "data": "2026-12-15",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "NOAA academic partnership program honors the legacy of Congressman José E. Serrano",
+   "link": "https://www.noaa.gov/office-education/epp-msi/news/noaa-academic-partnership-program-honors-legacy-of-congressman-jos-e-serrano",
+   "data": "2026-12-15",
+   "fonte": "noaa",
+   "fonte_nome": "NOAA",
+   "temas": [
+    "restauracao"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "na"
+  },
+  {
    "titulo": "Many Shades of Lake Magadi",
    "link": "https://science.nasa.gov/earth/earth-observatory/many-shades-of-lake-magadi/",
    "data": "2026-12-15",
@@ -26,6 +78,58 @@
    "fonte_nome": "NASA Earth",
    "temas": [
     "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "na"
+  },
+  {
+   "titulo": "Great Egret at NASA Kennedy",
+   "link": "https://www.nasa.gov/image-article/great-egret-at-nasa-kennedy/",
+   "data": "2026-12-15",
+   "fonte": "nasa-earth",
+   "fonte_nome": "NASA Earth",
+   "temas": [
+    "restauracao"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "na"
+  },
+  {
+   "titulo": "Copernicus Sentinel-3B unavailability notice for IP Manoeuvre #170 planned on 16/12/2026 [DOY 350]",
+   "link": "https://dataspace.copernicus.eu/news/2026-12-15-copernicus-sentinel-3b-unavailability-notice-ip-manoeuvre-170-planned-16122026-doy",
+   "data": "2026-12-15",
+   "fonte": "cdse",
+   "fonte_nome": "Copernicus Data Space",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu"
+  },
+  {
+   "titulo": "Conama abre consulta pública para ampliar transparência do licenciamento ambiental",
+   "link": "https://oeco.org.br/salada-verde/conama-abre-consulta-publica-para-ampliar-transparencia-do-licenciamento-ambiental/",
+   "data": "2026-12-15",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "terra"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Canada invests in critical minerals recovery from historic mine sites in New Brunswick",
+   "link": "https://www.canada.ca/en/natural-resources-canada/news/2026/12/canada-invests-in-critical-minerals-recovery-from-historic-mine-sites-in-new-brunswick.html",
+   "data": "2026-12-15",
+   "fonte": "nrcan",
+   "fonte_nome": "Natural Resources Canada",
+   "temas": [
+    "restauracao"
    ],
    "regiao": false,
    "chamada": false,
@@ -708,19 +812,15 @@
    "regiao": false,
    "chamada": false,
    "area": "br"
-  },
+  }
+ ],
+ "editais_para_conferir": [
   {
-   "titulo": "Como se posicionam os partidos dos candidatos à Presidência em relação ao Código Florestal",
-   "link": "https://observatorioflorestal.org.br/como-se-posicionam-os-partidos-dos-candidatos-a-presidencia-em-relacao-ao-codigo-florestal/",
-   "data": "2026-10-16",
-   "fonte": "ocf",
-   "fonte_nome": "Observatório do Código Florestal",
-   "temas": [
-    "car"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "br"
+   "titulo": "Edital Nº 06/2026 – PNAGEI Centelha 3 Alagoas – Fapeal/Secti-AL/Sebrae-AL",
+   "link": "https://www.fapeal.br/2026/11/edital-centelha-3-al/",
+   "data": "2026-11-12",
+   "fonte_nome": "FAPEAL",
+   "visto_em": "2026-12-16"
   }
  ],
  "videos": [
@@ -1007,10 +1107,6 @@
    "itens": 8
   },
   {
-   "fonte": "ibama",
-   "itens": 0
-  },
-  {
    "fonte": "fapeal",
    "itens": 1
   },
@@ -1020,7 +1116,7 @@
   },
   {
    "fonte": "ocf",
-   "itens": 5
+   "itens": 4
   },
   {
    "fonte": "pacto",
@@ -1032,7 +1128,7 @@
   },
   {
    "fonte": "oeco",
-   "itens": 4
+   "itens": 5
   },
   {
    "fonte": "esa",
@@ -1056,7 +1152,7 @@
   },
   {
    "fonte": "nasa-earth",
-   "itens": 2
+   "itens": 3
   },
   {
    "fonte": "nasa",
@@ -1064,11 +1160,11 @@
   },
   {
    "fonte": "noaa",
-   "itens": 3
+   "itens": 4
   },
   {
    "fonte": "nrcan",
-   "itens": 0
+   "itens": 1
   },
   {
    "fonte": "cfs",
@@ -1079,27 +1175,7 @@
    "itens": 0
   },
   {
-   "fonte": "yt-mapbiomas",
-   "itens": 8
-  },
-  {
    "fonte": "yt-qgisbrasil",
-   "itens": 0
-  },
-  {
-   "fonte": "yt-embrapa",
-   "itens": 2
-  },
-  {
-   "fonte": "yt-ibge",
-   "itens": 0
-  },
-  {
-   "fonte": "yt-wri",
-   "itens": 2
-  },
-  {
-   "fonte": "yt-esa",
    "itens": 0
   },
   {
@@ -1107,5 +1183,30 @@
    "itens": 0
   }
  ],
- "fontes_erro": []
+ "fontes_erro": [
+  {
+   "fonte": "ibama",
+   "motivo": "URLError: <urlopen error [Errno 101] Network is unreachable>"
+  },
+  {
+   "fonte": "yt-mapbiomas",
+   "motivo": "HTTPError: HTTP Error 503: Service Unavailable"
+  },
+  {
+   "fonte": "yt-embrapa",
+   "motivo": "HTTPError: HTTP Error 503: Service Unavailable"
+  },
+  {
+   "fonte": "yt-ibge",
+   "motivo": "HTTPError: HTTP Error 503: Service Unavailable"
+  },
+  {
+   "fonte": "yt-wri",
+   "motivo": "HTTPError: HTTP Error 503: Service Unavailable"
+  },
+  {
+   "fonte": "yt-esa",
+   "motivo": "HTTPError: HTTP Error 503: Service Unavailable"
+  }
+ ]
 }
