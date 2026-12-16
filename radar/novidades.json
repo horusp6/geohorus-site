@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-15T06:47Z",
+ "atualizado": "2026-12-16T19:29Z",
  "_aviso": "Gerado pelo robô radar/scripts/atualizar_radar.py. Não editar à mão: para tirar um item, use 'ocultar' em fontes.json.",
  "temas": {
   "restauracao": "Restauração",
@@ -19,6 +19,97 @@
  },
  "noticias": [
   {
+   "titulo": "MapBiomas lança primeira coleção (beta) de mapas anuais de carbono da vegetação",
+   "link": "https://brasil.mapbiomas.org/mapbiomas-lanca-primeira-colecao-beta-de-mapas-anuais-de-carbono-da-vegetacao/",
+   "data": "2026-12-16",
+   "fonte": "mapbiomas",
+   "fonte_nome": "MapBiomas",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Em quatro décadas, a maioria dos 58 massacres no campo ficou impune no Brasil, aponta estudo",
+   "link": "https://oeco.org.br/noticias/em-quatro-decadas-a-maioria-dos-58-massacres-no-campo-ficou-impune-no-brasil-aponta-estudo/",
+   "data": "2026-12-16",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "DIVULGAÇÃO: Edital com R$ 3 milhões em apoio a cinco jovens cientistas",
+   "link": "https://www.fapeal.br/2026/12/serrapilheira-jovens-cientistas/",
+   "data": "2026-12-16",
+   "fonte": "fapeal",
+   "fonte_nome": "FAPEAL",
+   "temas": [
+    "editais"
+   ],
+   "regiao": true,
+   "chamada": true,
+   "area": "br"
+  },
+  {
+   "titulo": "following Copernicus Sentinel-3A unavailability notice for IP Manoeuvre #168 planned on 16/12/2026 [DOY 350]",
+   "link": "https://dataspace.copernicus.eu/news/2026-12-15-following-copernicus-sentinel-3a-unavailability-notice-ip-manoeuvre-168-planned",
+   "data": "2026-12-15",
+   "fonte": "cdse",
+   "fonte_nome": "Copernicus Data Space",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu"
+  },
+  {
+   "titulo": "Região Norte passa de 100 dias sob ondas de calor em 2024, o maior total desde 1985",
+   "link": "https://brasil.mapbiomas.org/regiao-norte-passa-de-100-dias-sob-ondas-de-calor-em-2024-o-maior-total-desde-1985/",
+   "data": "2026-12-15",
+   "fonte": "mapbiomas",
+   "fonte_nome": "MapBiomas",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "O problema é que o Brasil ainda precisa de Marina Silva",
+   "link": "https://oeco.org.br/analises/o-problema-e-que-o-brasil-ainda-precisa-de-marina-silva/",
+   "data": "2026-12-15",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "NOAA academic partnership program honors the legacy of Congressman José E. Serrano",
+   "link": "https://www.noaa.gov/office-education/epp-msi/news/noaa-academic-partnership-program-honors-legacy-of-congressman-jos-e-serrano",
+   "data": "2026-12-15",
+   "fonte": "noaa",
+   "fonte_nome": "NOAA",
+   "temas": [
+    "restauracao"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "na"
+  },
+  {
    "titulo": "Many Shades of Lake Magadi",
    "link": "https://science.nasa.gov/earth/earth-observatory/many-shades-of-lake-magadi/",
    "data": "2026-12-15",
@@ -32,11 +123,76 @@
    "area": "na"
   },
   {
+   "titulo": "Great Egret at NASA Kennedy",
+   "link": "https://www.nasa.gov/image-article/great-egret-at-nasa-kennedy/",
+   "data": "2026-12-15",
+   "fonte": "nasa-earth",
+   "fonte_nome": "NASA Earth",
+   "temas": [
+    "restauracao"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "na"
+  },
+  {
+   "titulo": "Copernicus Sentinel-3B unavailability notice for IP Manoeuvre #170 planned on 16/12/2026 [DOY 350]",
+   "link": "https://dataspace.copernicus.eu/news/2026-12-15-copernicus-sentinel-3b-unavailability-notice-ip-manoeuvre-170-planned-16122026-doy",
+   "data": "2026-12-15",
+   "fonte": "cdse",
+   "fonte_nome": "Copernicus Data Space",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu"
+  },
+  {
+   "titulo": "Conama abre consulta pública para ampliar transparência do licenciamento ambiental",
+   "link": "https://oeco.org.br/salada-verde/conama-abre-consulta-publica-para-ampliar-transparencia-do-licenciamento-ambiental/",
+   "data": "2026-12-15",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "terra"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Canada invests in critical minerals recovery from historic mine sites in New Brunswick",
+   "link": "https://www.canada.ca/en/natural-resources-canada/news/2026/12/canada-invests-in-critical-minerals-recovery-from-historic-mine-sites-in-new-brunswick.html",
+   "data": "2026-12-15",
+   "fonte": "nrcan",
+   "fonte_nome": "Natural Resources Canada",
+   "temas": [
+    "restauracao"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "na"
+  },
+  {
    "titulo": "Fazendeiros são multados em R$108,8 milhões por queimadas e entram na mira do MPF no Pará",
    "link": "https://oeco.org.br/salada-verde/fazendeiros-sao-multados-em-r1088-milhoes-por-queimadas-e-entram-na-mira-do-mpf-no-para/",
    "data": "2026-12-14",
    "fonte": "oeco",
    "fonte_nome": "((o))eco",
+   "temas": [
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "1º Congresso Nacional do Fogo será realizado em junho de 2027 no Rio de Janeiro",
+   "link": "https://www.gov.br/ibama/pt-br/assuntos/noticias/2026/1o-congresso-nacional-do-fogo-sera-realizado-em-junho-de-2027-no-rio-de-janeiro",
+   "data": "2026-12-14",
+   "fonte": "ibama",
+   "fonte_nome": "Ibama",
    "temas": [
     "desmatamento"
    ],
@@ -708,26 +864,43 @@
    "regiao": false,
    "chamada": false,
    "area": "br"
+  }
+ ],
+ "editais_para_conferir": [
+  {
+   "titulo": "DIVULGAÇÃO: Edital com R$ 3 milhões em apoio a cinco jovens cientistas",
+   "link": "https://www.fapeal.br/2026/12/serrapilheira-jovens-cientistas/",
+   "data": "2026-12-16",
+   "fonte_nome": "FAPEAL",
+   "visto_em": "2026-12-16"
   },
   {
-   "titulo": "Como se posicionam os partidos dos candidatos à Presidência em relação ao Código Florestal",
-   "link": "https://observatorioflorestal.org.br/como-se-posicionam-os-partidos-dos-candidatos-a-presidencia-em-relacao-ao-codigo-florestal/",
-   "data": "2026-10-16",
-   "fonte": "ocf",
-   "fonte_nome": "Observatório do Código Florestal",
-   "temas": [
-    "car"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "br"
+   "titulo": "Edital Nº 06/2026 – PNAGEI Centelha 3 Alagoas – Fapeal/Secti-AL/Sebrae-AL",
+   "link": "https://www.fapeal.br/2026/11/edital-centelha-3-al/",
+   "data": "2026-11-12",
+   "fonte_nome": "FAPEAL",
+   "visto_em": "2026-12-16"
   }
  ],
  "videos": [
   {
+   "titulo": "Explore Aram Chaos on Mars with Mars Express",
+   "link": "https://www.youtube.com/watch?v=Q4gZugJKY0o",
+   "data": "2026-12-16",
+   "fonte": "yt-esa",
+   "fonte_nome": "European Space Agency",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu",
+   "video_id": "Q4gZugJKY0o"
+  },
+  {
    "titulo": "Conexões entre território e atmosfera | MapBiomas Atmosfera",
    "link": "https://www.youtube.com/watch?v=w0RmoOsBeRU",
-   "data": "2026-12-11",
+   "data": "2026-12-16",
    "fonte": "yt-mapbiomas",
    "fonte_nome": "MapBiomas Brasil",
    "temas": [
@@ -737,6 +910,35 @@
    "chamada": false,
    "area": "br",
    "video_id": "w0RmoOsBeRU"
+  },
+  {
+   "titulo": "Onde comprar e mais | Pasto Certo",
+   "link": "https://www.youtube.com/watch?v=ZS7spu4jQUU",
+   "data": "2026-12-15",
+   "fonte": "yt-embrapa",
+   "fonte_nome": "Embrapa",
+   "temas": [
+    "restauracao"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br",
+   "video_id": "ZS7spu4jQUU"
+  },
+  {
+   "titulo": "Coleção 2 MapBiomas Atmosfera - Monitoramento da Qualidade do Ar, Queimadas e Saúde na Amazônia",
+   "link": "https://www.youtube.com/watch?v=gaVqediTz48",
+   "data": "2026-12-15",
+   "fonte": "yt-mapbiomas",
+   "fonte_nome": "MapBiomas Brasil",
+   "temas": [
+    "geo",
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br",
+   "video_id": "gaVqediTz48"
   },
   {
    "titulo": "O que é a Integração Lavoura-Pecuária-Floresta (ILPF)? | Tem Ciência no Prato",
@@ -1008,11 +1210,11 @@
   },
   {
    "fonte": "ibama",
-   "itens": 0
+   "itens": 1
   },
   {
    "fonte": "fapeal",
-   "itens": 1
+   "itens": 2
   },
   {
    "fonte": "funbio",
@@ -1020,7 +1222,7 @@
   },
   {
    "fonte": "ocf",
-   "itens": 5
+   "itens": 4
   },
   {
    "fonte": "pacto",
@@ -1056,7 +1258,7 @@
   },
   {
    "fonte": "nasa-earth",
-   "itens": 2
+   "itens": 3
   },
   {
    "fonte": "nasa",
@@ -1064,11 +1266,11 @@
   },
   {
    "fonte": "noaa",
-   "itens": 3
+   "itens": 4
   },
   {
    "fonte": "nrcan",
-   "itens": 0
+   "itens": 1
   },
   {
    "fonte": "cfs",
@@ -1088,7 +1290,7 @@
   },
   {
    "fonte": "yt-embrapa",
-   "itens": 2
+   "itens": 1
   },
   {
    "fonte": "yt-ibge",
@@ -1100,7 +1302,7 @@
   },
   {
    "fonte": "yt-esa",
-   "itens": 0
+   "itens": 1
   },
   {
    "fonte": "yt-nasa",

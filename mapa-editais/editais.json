@@ -1227,6 +1227,239 @@
     "restauracao"
    ],
    "conferido": "2026-12-15"
+  },
+  {
+   "id": "rjculturapresente",
+   "curto": "Cultura Presente ao Vivo e a Cores (RJ)",
+   "nome": "SECEC-RJ, edital Cultura Presente ao Vivo e a Cores: apresentações artísticas gratuitas em municípios fluminenses",
+   "financiador": "Secretaria de Estado de Cultura e Economia Criativa do RJ",
+   "fonte": "SECEC-RJ, página do edital",
+   "link": "http://cultura.rj.gov.br/cultura-presente-ao-vivo-e-a-cores/",
+   "status": "aberto",
+   "prazo": "2027-01-29",
+   "prazo_txt": "inscrições de 09/12/2026 a 29/01/2027, 18h, pela plataforma Desenvolve Cultura",
+   "onde": {
+    "ufs": [
+     "RJ"
+    ]
+   },
+   "onde_txt": "Só o estado do Rio de Janeiro (vagas divididas por região)",
+   "quem": "Artistas, pessoa física, do RJ: categoria A para quem nunca ganhou edital da Secretaria, categoria B para quem já ganhou",
+   "valor": "R$ 10 mil por projeto, em parcela única; 600 vagas, R$ 6 milhões no total",
+   "publico": [],
+   "tipos": [
+    "cultura"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "esreflorestar",
+   "curto": "Reflorestar (ES)",
+   "nome": "Programa Reflorestar, Espírito Santo: pagamento por serviços ambientais e apoio à restauração",
+   "financiador": "Seama/ES, com recursos do Fundágua",
+   "fonte": "Seama/ES, notícia oficial de 08/04/2025",
+   "link": "https://seama.es.gov.br/Noticia/seama-lanca-novo-ciclo-e-o-edital-do-programa-reflorestar",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "o último ciclo com edital achado é o de 2025 (lançado em 07/04/2025); acompanhar o próximo ⚠️ não achei edital de 2026",
+   "onde": {
+    "ufs": [
+     "ES"
+    ]
+   },
+   "onde_txt": "Só o Espírito Santo",
+   "quem": "Produtores rurais do ES com CAR, em área não desmatada depois de 22/07/2008 e sem apoio anterior para restaurar",
+   "valor": "no ciclo de 2025: 700 produtores e R$ 17 milhões em PSA",
+   "publico": [
+    "prod"
+   ],
+   "tipos": [
+    "restauracao",
+    "renda"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "bndesbacias",
+   "curto": "BNDES Territórios da Restauração: Bacias Resilientes",
+   "nome": "BNDES Territórios da Restauração: Bacias Resilientes (chamada pública)",
+   "financiador": "BNDES Fundo Socioambiental e parceiros",
+   "fonte": "BNDES, página da chamada",
+   "link": "https://www.bndes.gov.br/wps/portal/site/home/onde-atuamos/meio-ambiente/bndes-territorios-da-restauracao-bacias-resilientes",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "propostas foram de 11/06 a 13/10/2026, 17h; acompanhar resultado e novas rodadas",
+   "onde": {
+    "so_lista": true
+   },
+   "onde_txt": "Bacias que abastecem grandes centros urbanos e regiões metropolitanas (ver a chamada)",
+   "quem": "Redes de organizações sem fins lucrativos, com uma organização líder",
+   "valor": "R$ 15 a 20 milhões por projeto, até 48 meses, contrapartida de 50%; até R$ 120 milhões no total",
+   "publico": [
+    "org"
+   ],
+   "tipos": [
+    "restauracao"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "iatsementes",
+   "curto": "Curso de coleta de sementes nativas (IAT/PR)",
+   "nome": "IAT/PR, chamamento público para OSC elaborar e dar curso teórico-prático de coleta e beneficiamento de sementes florestais nativas, para agricultores familiares e comunidades tradicionais",
+   "financiador": "Instituto Água e Terra (IAT/Sedest-PR), recursos do acordo judicial da Repar (Petrobras)",
+   "fonte": "IAT/PR, edital em PDF e notícia da AEN de 03/12/2026",
+   "link": "https://www.iat.pr.gov.br/sites/agua-terra/files/documento/2026-12/Edital_IAT_Chamamento_PublicoCapacitacao_coleta_de_sementes_final.pdf",
+   "status": "aberto",
+   "prazo": "2027-02-19",
+   "prazo_txt": "propostas de 08/12/2026 até 19/02/2027, 17h, pelo e-Protocolo",
+   "onde": {
+    "ufs": [
+     "PR"
+    ]
+   },
+   "onde_txt": "Paraná: cursos nos territórios dos escritórios regionais do IAT de Paranaguá, Guarapuava, Toledo e Campo Mourão",
+   "quem": "Organizações da sociedade civil (OSC), com experiência em extensão rural e coleta de sementes",
+   "valor": "até R$ 319.093,00 (uma parceria)",
+   "publico": [
+    "org"
+   ],
+   "tipos": [
+    "restauracao"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "rsaudiovisual27",
+   "curto": "Audiovisual RS: editais 43 e 44/2026",
+   "nome": "Sedac/Iecine RS, Editais 43/2026 (distribuição de longa-metragem) e 44/2026 (produção e complementação de longa-metragem), Arranjos Regionais com o FSA",
+   "financiador": "Secretaria da Cultura do RS (Sedac), Fundo de Apoio à Cultura e Fundo Setorial do Audiovisual",
+   "fonte": "Governo do RS, notícia oficial de 21/10/2026",
+   "link": "https://estado.rs.gov.br/governo-do-estado-lanca-editais-para-setor-audiovisual-com-investimento-de-r-19-6-milhoes",
+   "status": "aberto",
+   "prazo": "2027-01-14",
+   "prazo_txt": "inscrições até 14/01/2027, 16h59, pelo Pró-Cultura RS",
+   "onde": {
+    "ufs": [
+     "RS"
+    ]
+   },
+   "onde_txt": "Só o Rio Grande do Sul",
+   "quem": "Empresas produtoras ou distribuidoras independentes com registro no Cadastro Estadual de Produtor Cultural (CEPC); no 44, registradas na Ancine (não vale MEI)",
+   "valor": "R$ 19,6 milhões no total: 4 x R$ 250 mil (distribuição) e 12 projetos de produção (R$ 250 mil a R$ 2,94 milhões)",
+   "publico": [
+    "emp"
+   ],
+   "tipos": [
+    "cultura"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "brdenexus",
+   "curto": "Nexus: desafios de inovação no agro (BRDE/PR)",
+   "nome": "BRDE Labs e Governo do PR, programa Nexus: 16 desafios do setor produtivo para soluções de inovação no agro",
+   "financiador": "BRDE, Seti, Secretaria da Inovação e Fundação Araucária (PR)",
+   "fonte": "AEN Paraná, notícia oficial de 09/12/2026",
+   "link": "https://www.parana.pr.gov.br/aen/Noticia/Programa-de-inovacao-no-agro-com-R-20-milhoes-recebe-inscricoes-ate-17-de-dezembro",
+   "status": "aberto",
+   "prazo": "2026-12-17",
+   "prazo_txt": "inscrições até 17/12/2026, pelo site brdelabs.com.br/desafios-nexus",
+   "onde": {
+    "ufs": [
+     "PR"
+    ]
+   },
+   "onde_txt": "Instituições de pesquisa (ICTs) do Paraná; startups de base científica de todo o Brasil",
+   "quem": "ICTs do Paraná e startups de base científica e tecnológica",
+   "valor": "R$ 20 milhões no programa",
+   "publico": [
+    "pesq",
+    "emp"
+   ],
+   "tipos": [
+    "renda"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "rspsaarroz",
+   "curto": "PSA do Arroz (RS)",
+   "nome": "Sema/RS, Programa de Pagamento por Serviços Ambientais do Arroz (Pepsa), para lavouras com Selo Ambiental Ouro ou Prata do Irga",
+   "financiador": "Secretaria do Meio Ambiente e Infraestrutura do RS (Sema)",
+   "fonte": "Governo do RS, notícias oficiais de 02/12/2025 e 07/10/2026",
+   "link": "https://estado.rs.gov.br/governo-do-estado-aperfeicoa-programa-de-pagamento-por-servicos-ambientais-voltado-a-producao-de-arroz",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "o edital 01/2025 fechou em 05/01/2026; em 07/10/2026 o Estado e o MP fizeram acordo para publicar edital atualizado em até 30 dias ⚠️ não achei o edital novo publicado",
+   "onde": {
+    "ufs": [
+     "RS"
+    ]
+   },
+   "onde_txt": "Só o Rio Grande do Sul",
+   "quem": "Produtores de arroz com Selo Ambiental Ouro ou Prata do Irga",
+   "valor": "edital de 2025: R$ 6 milhões ⚠️ valor do novo edital não publicado",
+   "publico": [
+    "prod"
+   ],
+   "tipos": [
+    "renda"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "rsdesenvolvecomunidades",
+   "curto": "Desenvolve RS Rural: indígenas e quilombolas",
+   "nome": "SDR/RS, Programa Desenvolve RS Rural: apoio a projetos produtivos de comunidades indígenas e quilombolas (Feaper)",
+   "financiador": "Secretaria de Desenvolvimento Rural do RS (SDR), Feaper, com a Emater/RS-Ascar",
+   "fonte": "Governo do RS, notícias oficiais de 17/11/2025, 09/12/2025 e 22/04/2026",
+   "link": "https://www.estado.rs.gov.br/governo-leite-investira-r-2-milhoes-em-projetos-produtivos-em-comunidades-quilombolas-e-indigenas",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "a chamada de 2025 recebeu inscrições até 17/12/2025, nos escritórios da Emater ⚠️ não achei chamada nova em 2026",
+   "onde": {
+    "ufs": [
+     "RS"
+    ]
+   },
+   "onde_txt": "Só o Rio Grande do Sul",
+   "quem": "Famílias de comunidades indígenas (reconhecidas pelo Cepi) e quilombolas, com CAF ou DAP",
+   "valor": "em 2025: R$ 2 milhões; R$ 7 mil a R$ 10 mil por família, com bônus de adimplência de 80%",
+   "publico": [
+    "com"
+   ],
+   "tipos": [
+    "renda"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "scrural2",
+   "curto": "SC Rural 2 (SC)",
+   "nome": "Secretaria da Agricultura de SC, Programa SC Rural 2: apoio a projetos de agricultores familiares e pescadores (Edital de Chamada Pública 01/2026, manifestações de interesse)",
+   "financiador": "Governo de Santa Catarina (Secretaria da Agricultura)",
+   "fonte": "Nota da Secretaria da Agricultura de SC de 07/10/2026, reproduzida pelo Agrolink ⚠️ não abri a página oficial",
+   "link": "https://www.agrolink.com.br/noticias/agricultores-e-pescadores-podem-apresentar-projetos-para-receber-apoio-do-sc-rural-2_519588.html",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "a 1ª etapa recebeu propostas até 24/10/2026; acompanhar as próximas etapas",
+   "onde": {
+    "ufs": [
+     "SC"
+    ]
+   },
+   "onde_txt": "Só Santa Catarina",
+   "quem": "Agricultores familiares e pescadores artesanais, em grupo ou organização, com contrapartida",
+   "valor": "1ª etapa: R$ 21,9 milhões em apoio direto",
+   "publico": [
+    "prod",
+    "org"
+   ],
+   "tipos": [
+    "renda"
+   ],
+   "conferido": "2026-12-15"
   }
  ],
  "listas": {
