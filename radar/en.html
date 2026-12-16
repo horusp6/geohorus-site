@@ -6,7 +6,7 @@
 <base href="/radar/">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- Segurança: a página só roda o próprio radar.js; imagens só daqui, das capas do YouTube e do jsDelivr (repositório do site); moldura só do próprio geohorus.com (mapa). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com https://cdn.jsdelivr.net; frame-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com https://cdn.jsdelivr.net; frame-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'; frame-ancestors 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>GEO HORUS Radar · funding calls, news, video lessons and free courses on restoration and geospatial work</title>
 <meta name="description" content="Open funding calls in Europe and North America, news from official sources, video lessons and free courses on environment, restoration and geospatial work. Updated every day by GEO HORUS.">
@@ -113,6 +113,8 @@ footer p{margin:0 0 6px}
 .regioes .rot{font-size:13px;color:var(--muted);align-self:center;margin-right:4px}
 #area-nota{font-size:13px;color:var(--muted);margin:10px 0 0}
 .tag.soon{background:#EDE7F6;color:#5B3E96}
+.card p.como{margin:0;font-size:13px;color:var(--muted)}
+.meta.aviso{color:#8A5A00}
 .card p.txt{margin:0;font-size:14px}
 .mapa-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
 .mapa-card img{width:100%;height:100%;object-fit:cover;background:var(--soft);min-height:180px}
@@ -141,7 +143,7 @@ footer p{margin:0 0 6px}
 <main class="wrap">
   <div class="hero">
     <h1>Radar GEO HORUS</h1>
-    <p data-t="sub">Open funding calls, news from official sources, video lessons and free courses on the environment, restoration and geospatial work. One place, with a link to every source.</p>
+    <p data-t="sub">Open funding calls, news from official sources, video lessons, free courses and where to download open data on the environment, restoration and geospatial work. One place, with a link to every source.</p>
     <div class="regioes" role="group" aria-label="Região">
       <span class="rot" data-t="ver">Show opportunities in:</span>
       <button type="button" data-area="br" aria-pressed="true" data-t="area_br">Brazil</button>
@@ -168,6 +170,7 @@ footer p{margin:0 0 6px}
     <button role="tab" id="t-noticias" aria-controls="p-noticias" data-aba="noticias"><span data-t="aba_noticias">News</span><span class="n" id="n-noticias"></span></button>
     <button role="tab" id="t-videos" aria-controls="p-videos" data-aba="videos"><span data-t="aba_videos">Video lessons</span><span class="n" id="n-videos"></span></button>
     <button role="tab" id="t-cursos" aria-controls="p-cursos" data-aba="cursos"><span data-t="aba_cursos">Free courses</span><span class="n" id="n-cursos"></span></button>
+    <button role="tab" id="t-dados" aria-controls="p-dados" data-aba="dados"><span data-t="aba_dados">Data and tools</span><span class="n" id="n-dados"></span></button>
   </div>
 
   <section class="painel" role="tabpanel" id="p-editais" aria-labelledby="t-editais">
@@ -212,6 +215,13 @@ footer p{margin:0 0 6px}
     <div class="grade" id="cur-lista"></div>
   </section>
 
+  <section class="painel" role="tabpanel" id="p-dados" aria-labelledby="t-dados" hidden>
+    <p class="nota" id="dad-nota"></p>
+    <div class="filtros" id="dad-paises" aria-label="País"></div>
+    <div class="filtros" id="dad-filtros" aria-label="Tema"></div>
+    <div class="grade" id="dad-lista"></div>
+  </section>
+
   <div class="chamada">
     <p id="cta-txt"><strong>Working on a project in Brazil?</strong> GEO HORUS does satellite mapping, land and environmental data and field surveys in Northeast Brazil.</p>
     <a class="btn" id="cta-btn" href="mailto:paulo@geohorus.com" rel="noopener" target="_blank">Email GEO HORUS</a>
@@ -221,7 +231,7 @@ footer p{margin:0 0 6px}
 <footer><div class="wrap">
   <p data-t="rodape">News and videos come from a closed list of official sources, read every day by a robot. We show only the title, date and link. The content belongs to each source.</p>
   <p id="fontes"></p>
-  <p>GEO HORUS · Paulo Santos Neto, <span data-t="geografo">geographer</span> · <a href="/">geohorus.com</a> · <a href="mailto:paulo@geohorus.com">paulo@geohorus.com</a></p>
+  <p>GEO HORUS · Paulo Santos Neto, <span data-t="geografo">geographer</span> · <a href="/">geohorus.com</a> · <a href="mailto:paulo@geohorus.com">paulo@geohorus.com</a> · <a href="/privacidade/">Privacidade</a></p>
 </div></footer>
 <script src="radar.js" defer></script>
 </body>

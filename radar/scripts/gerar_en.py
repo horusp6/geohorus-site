@@ -29,8 +29,8 @@ troca('<meta property="og:image"', '<meta property="og:url" content="https://geo
 troca("base-uri 'none'", "base-uri 'self'")
 troca('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="/radar/">')
 for a, b in [(">Início<", ">Home<"), (">Mapa de editais<", ">Brazil funding map<"),
-             ("Editais abertos de restauração, notícias de fontes oficiais, videoaulas e cursos gratuitos de meio ambiente e geoprocessamento. Tudo num lugar, com link para a fonte.",
-              "Open funding calls, news from official sources, video lessons and free courses on the environment, restoration and geospatial work. One place, with a link to every source."),
+             ("Editais abertos de restauração, notícias de fontes oficiais, videoaulas, cursos gratuitos e onde baixar dados abertos de meio ambiente e geoprocessamento. Tudo num lugar, com link para a fonte.",
+              "Open funding calls, news from official sources, video lessons, free courses and where to download open data on the environment, restoration and geospatial work. One place, with a link to every source."),
              (">Ver oportunidades de:<", ">Show opportunities in:<"), (">Brasil<", ">Brazil<"), (">Europa<", ">Europe<"),
              (">América do Norte<", ">North America<"), (">carregando…<", ">loading…<"),
              ('aria-pressed="true" lang="pt-BR">PT', 'aria-pressed="false" lang="pt-BR">PT'),

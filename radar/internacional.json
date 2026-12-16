@@ -1,6 +1,6 @@
 {
- "_como_editar": "Chamadas de financiamento da Europa (eu) e da América do Norte (na) para o Radar. Lista CURTA, conferida na fonte oficial; mais simples que a do Brasil. status: aberto (com prazo), em_breve (data de abertura já publicada), continuo (fluxo contínuo), acompanhar (fechou ou ainda sem data). Chamada aberta com prazo vencido some sozinha da página. Todo texto tem versão pt e en (o en passa no Humanizer). Conferência: rotina quinzenal do mapa de editais.",
- "atualizado": "2026-12-13",
+ "_como_editar": "Chamadas de financiamento da Europa (eu) e da América do Norte (na) para o Radar. Lista CURTA, conferida na fonte oficial; mais simples que a do Brasil. status: aberto (com prazo), em_breve (data de abertura já publicada), continuo (fluxo contínuo), acompanhar (fechou ou ainda sem data). Chamada aberta com prazo vencido some sozinha da página. Todo texto tem versão pt e en (o en passa no Humanizer). Conferência: rotina quinzenal do mapa de editais. paises (opcional): lista de códigos de país (ex.: [\"PT\"]) quando a chamada é só para um país; o mapa da Europa mostra ela no quadro desse país.",
+ "atualizado": "2026-12-15",
  "chamadas": [
   {
    "id": "he-nature-2027-02",
@@ -101,6 +101,41 @@
    "link": "https://www.horizon-europe.gouv.fr/integrating-remote-sensing-and-situ-observations-biodiversity-towards-fully-interoperable-41757",
    "fonte": "Ministério da Pesquisa da França (ponto de contato do Horizonte Europa)",
    "conferido": "2026-12-13"
+  },
+  {
+   "id": "pt-eea-grants-transicao-verde-1",
+   "area": "eu",
+   "paises": [
+    "PT"
+   ],
+   "status": "em_breve",
+   "nome": {
+    "pt": "EEA Grants Portugal, Programa Transição Verde: 1º aviso de restauro na Rede Natura 2000",
+    "en": "EEA Grants Portugal, Green Transition Programme: first call for Natura 2000 restoration"
+   },
+   "financiador": {
+    "pt": "EEA Grants (Noruega, Islândia e Liechtenstein), gerido pela Agência para o Clima de Portugal",
+    "en": "EEA Grants (Norway, Iceland and Liechtenstein), managed by Portugal's Climate Agency"
+   },
+   "prazo_txt": {
+    "pt": "Abertura prevista para o 1º trimestre de 2027 (ainda sem data)",
+    "en": "Expected to open in the first quarter of 2027 (no date yet)"
+   },
+   "valor": {
+    "pt": "9,5 milhões de euros no aviso; de 400 mil a 800 mil euros por projeto, até 90% das despesas elegíveis",
+    "en": "EUR 9.5 million in this call; EUR 400,000 to 800,000 per project, up to 90% of eligible costs"
+   },
+   "quem": {
+    "pt": "Entidades públicas, municípios, ensino superior e investigação e ONG de ambiente (de Portugal)",
+    "en": "Public bodies, municipalities, universities and research centres, and environmental NGOs (in Portugal)"
+   },
+   "texto": {
+    "pt": "Restauro de ecossistemas terrestres, costeiros e de água doce, polinizadores selvagens e floresta autóctone, com controlo de invasoras, em áreas Natura 2000 de todo o país, Açores e Madeira incluídos.",
+    "en": "Restoring land, coastal and freshwater ecosystems, wild pollinators and native forest, including invasive species control, in Natura 2000 sites across the country, the Azores and Madeira included."
+   },
+   "link": "https://portugal.gov.pt/gc25/comunicacao/comunicados/lancado-programa-transicao-verde-que-mobiliza-30-milhoes-de-euros-e-tem-como-prioridade-o-restauro-da-natureza",
+   "fonte": "Governo de Portugal, comunicado do Ministério do Ambiente e Energia de 04/12/2026",
+   "conferido": "2026-12-15"
   },
   {
    "id": "life-2027",

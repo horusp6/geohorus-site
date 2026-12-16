@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-13",
+ "atualizado": "2026-12-15",
  "_como_atualizar": "Edite só este arquivo. status: aberto | continuo | acompanhar. 'onde' define em que comunidades o edital aparece: ufs (lista), biomas (lista), municipios_csv (arquivo uf;municipio); vazio {} = Brasil todo; so_lista=true = aparece só na aba Editais. Tudo junto precisa bater. Confira na fonte oficial e troque 'conferido'.",
  "editais": [
   {
@@ -7,18 +7,22 @@
    "nome": "Recaatingar · Floresta Viva Caatinga (Edital 001/2026, 2º ciclo)",
    "curto": "Recaatingar",
    "financiador": "BNDES, BNB e MMA, gestão FBDS",
-   "status": "aberto",
-   "prazo": "2026-12-14",
-   "prazo_txt": "até 14/12/2026, 18h (Brasília)",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "os dois ciclos do edital fecharam (o 2º em 14/12/2026); acompanhar o resultado e a próxima rodada do Floresta Viva Caatinga",
    "valor": "R$ 27,6 milhões no ciclo; 50 a 100 ha por projeto",
    "quem": "Instituição sem fins lucrativos com 2 anos ou mais; órgãos públicos estaduais e federais",
+   "publico": [
+    "org",
+    "pub"
+   ],
    "onde_txt": "Só municípios da Caatinga com prioridade C4 ou C5 (lista oficial da FBDS), em AL, BA, CE, MG, PB, PE, PI, RN e SE",
    "onde": {
     "municipios_csv": "recaatingar_municipios_elegiveis.csv"
    },
    "link": "https://floresta-viva.fbds.org.br/apoio-a-recuperacao-socioprodutiva-de-terras-degradadas-do-bioma-caatinga",
    "fonte": "FBDS",
-   "conferido": "2026-12-13"
+   "conferido": "2026-12-15"
   },
   {
    "id": "iki",
@@ -30,6 +34,9 @@
    "prazo_txt": "1ª etapa (registro) até 08/01/2027; proposta completa só para convidados",
    "valor": "€ 60 mil a € 200 mil por projeto, 1 a 2 anos",
    "quem": "Organização local sem fins lucrativos, 3 anos ou mais, receita média de € 60 mil a € 500 mil por ano; proposta em inglês",
+   "publico": [
+    "org"
+   ],
    "onde_txt": "Brasil todo (país elegível à ajuda oficial, lista OCDE); tema: soluções baseadas na natureza",
    "onde": {},
    "link": "https://iki-small-grants.de/funding/",
@@ -46,6 +53,9 @@
    "prazo_txt": "chamada anual; a última conferida (2024) fechou em 17/05/2024 e a próxima ainda não saiu",
    "valor": "até € 12.500 por projeto (edição 2024); o projeto termina no mesmo ano",
    "quem": "ONGs e instituições sem fins lucrativos do Nordeste",
+   "publico": [
+    "org"
+   ],
    "onde_txt": "Os nove estados do Nordeste",
    "onde": {
     "ufs": [
@@ -74,6 +84,7 @@
    "prazo_txt": "anunciado em abril/2026; edital ainda não publicado",
    "valor": "até R$ 100 milhões no programa",
    "quem": "a definir no edital",
+   "publico": [],
    "onde_txt": "Sergipe: Caatinga, manguezais e restingas",
    "onde": {
     "ufs": [
@@ -94,6 +105,9 @@
    "prazo_txt": "ciclo 2 encerrado em maio/2026; próximo ciclo sem data",
    "valor": "R$ 170 mil a R$ 2,8 milhões por proposta, em 6 anos (ciclo 2)",
    "quem": "Organização com CNPJ de 2 anos ou mais atuando no Pará",
+   "publico": [
+    "org"
+   ],
    "onde_txt": "Só Pará",
    "onde": {
     "ufs": [
@@ -114,6 +128,10 @@
    "prazo_txt": "sem chamada aberta; a última (Amazônia) fechou em 31/08/2026",
    "valor": "varia por chamada",
    "quem": "Organizações de base comunitária",
+   "publico": [
+    "org",
+    "com"
+   ],
    "onde_txt": "Cerrado, Caatinga e Amazônia",
    "onde": {
     "biomas": [
@@ -136,6 +154,10 @@
    "prazo_txt": "nenhuma chamada de restauração aberta em 24/11/2026",
    "valor": "varia por chamada",
    "quem": "Grupos e organizações comunitárias (aceita grupo sem CNPJ via organização parceira)",
+   "publico": [
+    "org",
+    "com"
+   ],
    "onde_txt": "Mata Atlântica",
    "onde": {
     "biomas": [
@@ -156,6 +178,9 @@
    "prazo_txt": "sem chamada aberta; novas chamadas dependem de novos aportes",
    "valor": "varia por chamada",
    "quem": "Organizações selecionadas pelos parceiros gestores de cada região",
+   "publico": [
+    "org"
+   ],
    "onde_txt": "Amazônia Legal",
    "onde": {
     "ufs": [
@@ -179,18 +204,21 @@
    "nome": "Floresta Viva Águas do São Francisco (Edital 04/2026)",
    "curto": "Floresta Viva São Francisco",
    "financiador": "Funbio, BNDES e AXIA Energia",
-   "status": "aberto",
-   "prazo": "2026-12-02",
-   "prazo_txt": "até 02/12/2026, 19h (Brasília)",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "propostas até 02/12/2026 (fechado); acompanhar o resultado e uma nova rodada",
    "valor": "R$ 17,76 milhões, cerca de 7 projetos; mínimo 100 ha cada",
    "quem": "Associação, fundação ou cooperativa sem fins lucrativos com CNPJ de 2 anos ou mais",
+   "publico": [
+    "org"
+   ],
    "onde_txt": "44 municípios da Bahia nas bacias das usinas de Sobradinho e Itaparica (lista no regulamento)",
    "onde": {
     "so_lista": true
    },
    "link": "https://chamadas.funbio.org.br/floresta-viva-sao-francisco",
    "fonte": "Funbio",
-   "conferido": "2026-11-28"
+   "conferido": "2026-12-15"
   },
   {
    "id": "fmais",
@@ -202,6 +230,9 @@
    "prazo_txt": "inscrição até 31/03/2027",
    "valor": "até R$ 8 mil por família (2 parcelas anuais de R$ 4 mil)",
    "quem": "Famílias de povos e comunidades tradicionais em florestas públicas federais em regularização (a família se inscreve, não a associação)",
+   "publico": [
+    "com"
+   ],
    "onde_txt": "Só Acre e Amazonas",
    "onde": {
     "ufs": [
@@ -211,7 +242,11 @@
    },
    "link": "https://www.florestamaisamazonia.org.br/editais/edital-de-psa-para-conservacao-da-vegetacao-nativa-em-territorios-coletivos/",
    "fonte": "Floresta+ Amazônia",
-   "conferido": "2026-12-13"
+   "conferido": "2026-12-13",
+   "tipos": [
+    "restauracao",
+    "renda"
+   ]
   },
   {
    "id": "fnrb",
@@ -223,6 +258,9 @@
    "prazo_txt": "minuta discutida no comitê gestor do fundo; edital ainda não lançado",
    "valor": "ainda não divulgado",
    "quem": "Apoio a coleções de sementes mantidas por povos indígenas, comunidades quilombolas, povos tradicionais e agricultores familiares (conferir no edital quando sair)",
+   "publico": [
+    "com"
+   ],
    "onde_txt": "Brasil todo",
    "onde": {},
    "link": "https://www.gov.br/mma/pt-br/assuntos/bioeconomia/patrimonio-genetico/reparticao-de-beneficios/fundo-nacional-para-a-reparticao-de-beneficios/comite-gestor-fnrb/22_RO_CGFNRB_Item5.MinutaEditalApoioonfarmSabereseSementes.pdf",
@@ -240,6 +278,9 @@
    "prazo_txt": "até 01/02/2027, 18h30 (Brasília)",
    "valor": "R$ 2 a 5 milhões por projeto (R$ 150,9 milhões no total); pelo menos 30% para instituições do Norte, Nordeste e Centro-Oeste",
    "quem": "Pesquisador doutor ligado a uma ICT, com outra instituição de pesquisa parceira e pelo menos um município (ou consórcio) com termo de anuência",
+   "publico": [
+    "pesq"
+   ],
    "onde_txt": "Brasil todo",
    "onde": {},
    "link": "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-27-2026/Chamada_27_2026___Vulnerabilidades.pdf",
@@ -256,7 +297,14 @@
    "prazo": "2027-01-31",
    "prazo_txt": "inscrição até 31/01/2027",
    "valor": "11 prêmios em 9 categorias, R$ 110 mil no total",
-   "quem": "Pessoa física ou jurídica que usa dados do MapBiomas em pesquisa, gestão, fiscalização ou projeto",
+   "quem": "Pessoa física ou jurídica que usa dados do MapBiomas em pesquisa, gestão, fiscalização ou projeto; prefeitura entra pela categoria Destaque em aplicações em políticas públicas",
+   "publico": [
+    "pesq",
+    "org",
+    "pref",
+    "pub",
+    "emp"
+   ],
    "onde_txt": "Brasil todo",
    "onde": {},
    "link": "https://brasil.mapbiomas.org/premio-mapbiomas/",
@@ -274,11 +322,1144 @@
    "prazo_txt": "até 30/04/2027, 17h (Brasília)",
    "valor": "R$ 120 milhões de subvenção no total",
    "quem": "Empresa junto com cooperativa da agricultura familiar (CAF, 70% ou mais de agricultores familiares); foco em máquinas, beneficiamento e pesca artesanal",
+   "publico": [
+    "emp",
+    "org"
+   ],
    "onde_txt": "Brasil todo",
    "onde": {},
    "link": "https://www.finep.gov.br/e/chamada-publica/222684/1060720",
    "fonte": "Finep",
-   "conferido": "2026-12-13"
+   "conferido": "2026-12-13",
+   "tipos": [
+    "renda"
+   ]
+  },
+  {
+   "id": "ief05riodoce",
+   "nome": "Edital IEF nº 05/2026 · Projeto Rio Doce Mais Vida, Polo Mariana (MG)",
+   "curto": "Rio Doce Mais Vida (IEF-MG)",
+   "financiador": "IEF-MG (Governo de Minas), com recursos do Acordo de Reparação do Rio Doce",
+   "status": "aberto",
+   "prazo": "2026-12-23",
+   "prazo_txt": "propostas de 10/12 a 23/12/2026, pelo SEI (peticionamento \"Edital IEF 05/2026 – RESTAMB\")",
+   "valor": "até R$ 64,6 milhões em contrato de gestão de 5 anos",
+   "quem": "Entidade privada sem fins lucrativos (precisa se qualificar como Organização Social em MG antes de assinar o contrato)",
+   "publico": [
+    "org"
+   ],
+   "onde_txt": "Minas Gerais, só nos 77 municípios do Polo Mariana da bacia do Rio Doce (Tabela 01 do Termo de Referência): regularização ambiental, restauração e pagamento por serviços ambientais",
+   "onde": {
+    "municipios_csv": "ief05_polo_mariana_mg.csv"
+   },
+   "link": "https://www.ief.mg.gov.br/edital-ief-05/2026-polo-mariana-projeto-rio-doce-mais-vida",
+   "fonte": "IEF-MG (página do edital e Anexo I, Termo de Referência)",
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "riodocepart",
+   "nome": "Chamada Rio Doce Participativo · projetos estruturantes para o desenvolvimento territorial (Fundo Rio Doce)",
+   "curto": "Rio Doce Participativo (BNDES)",
+   "financiador": "BNDES (Fundo Rio Doce)",
+   "status": "aberto",
+   "prazo": "2027-01-29",
+   "prazo_txt": "prorrogada até 29/01/2027, às 16h59 (horário de Brasília); o prazo inicial era 30/12/2026",
+   "valor": "R$ 225 milhões no total; R$ 5 a 10 mi (eixo I), R$ 10 a 20 mi (eixo II), até R$ 23 mi juntando os dois",
+   "quem": "Entidade privada sem fins lucrativos com sede em MG ou ES e experiência com atingidos ou desenvolvimento territorial",
+   "publico": [
+    "org"
+   ],
+   "onde_txt": "49 municípios do acordo do Rio Doce (38 em MG e 11 no ES); não é restauração: economia solidária, resiliência e empreendimentos produtivos",
+   "onde": {
+    "municipios_csv": "acordo_rio_doce_49.csv"
+   },
+   "link": "https://www.bndes.gov.br/wps/portal/site/home/transparencia/fundos-governamentais/fundo-rio-doce/chamada-rio-doce-participativo",
+   "fonte": "BNDES (prorrogação conferida na página da chamada em 14/12/2026); Estado de Minas (out/2026); Aedas (02/12/2026); lista dos 49 municípios: Portaria GM/MS nº 8.091/2025, art. 7º, citada pela AgSUS (programa de saúde do mesmo acordo)",
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "restriodoce",
+   "nome": "Edital Restaura Rio Doce",
+   "curto": "Restaura Rio Doce",
+   "financiador": "BNDES e MMA (Fundo Rio Doce)",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "inscrições encerradas em 2026 ⚠️ (data exata não conferida no site do BNDES); vigiar nova rodada",
+   "valor": "cerca de R$ 618 milhões para restaurar 12.500 ha ⚠️ (valores da imprensa)",
+   "quem": "Organizações que executam restauração (ver regras no edital)",
+   "publico": [
+    "org"
+   ],
+   "onde_txt": "Bacia do Rio Doce em MG e ES",
+   "onde": {
+    "so_lista": true
+   },
+   "link": "https://www.bndes.gov.br/restaurariodoce",
+   "fonte": "BNDES (página não abriu daqui; dados pela imprensa)",
+   "conferido": "2026-12-14"
+  },
+  {
+   "id": "plantarjuntos",
+   "nome": "Plantar Juntos · Organizações Socioambientais (Edital Semas-PE nº 03/2025)",
+   "curto": "Plantar Juntos (Semas-PE)",
+   "financiador": "Governo de Pernambuco (Semas)",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "a edição 03/2025 fechou em 25/01/2026 e já tem resultado; o programa repete (houve também o Plantar Juntos Manguezal em 2024)",
+   "valor": "R$ 20 milhões na edição 03/2025",
+   "quem": "Organizações socioambientais sem fins lucrativos",
+   "publico": [
+    "org"
+   ],
+   "onde_txt": "Pernambuco: recuperação da vegetação nativa",
+   "onde": {
+    "ufs": [
+     "PE"
+    ]
+   },
+   "link": "https://semas.pe.gov.br/edital-plantar-juntos-organizacoes-socioambientais-recuperacao-da-vegetacao-nativa-edital-semas-03-2025/",
+   "fonte": "Semas-PE",
+   "conferido": "2026-12-14"
+  },
+  {
+   "id": "psaaraucaria",
+   "nome": "PSA Araucária · Programa Pró-Araucária (Fundação Florestal, SP)",
+   "curto": "PSA Araucária (SP)",
+   "financiador": "Fundação Florestal e Semil (Governo de SP), recursos do FECOP",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "1ª edição (Cunha) em abril/2026; 2ª edição (Edital FF nº 060/2026) recebeu inscrições até 30/11/2026 ⚠️ (data pela imprensa); vigiar a próxima",
+   "valor": "até R$ 36 mil por produtor e até R$ 250 mil por organização",
+   "quem": "Produtor rural (agricultor familiar e pequeno proprietário, com CAR) e organizações da sociedade civil com 12 meses ou mais",
+   "publico": [
+    "prod",
+    "org"
+   ],
+   "onde_txt": "São Paulo: Cunha, Campos do Jordão, Santo Antônio do Pinhal, São Bento do Sapucaí, São Luiz do Paraitinga, Bom Sucesso de Itararé e Itararé",
+   "onde": {
+    "municipios_csv": "psa_araucaria_sp.csv"
+   },
+   "link": "https://semil.sp.gov.br/2026/04/governo-de-sp-vai-pagar-ate-r-36-mil-por-produtor-para-salvar-araucaria-da-extincao/",
+   "fonte": "Semil-SP (22/04/2026); Brasil Inovador (26/10/2026)",
+   "conferido": "2026-12-14"
+  },
+  {
+   "id": "biotafapesp",
+   "nome": "Chamada BIOTA-FAPESP Síntese e Transformação",
+   "curto": "BIOTA-FAPESP",
+   "mapa": false,
+   "financiador": "FAPESP",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "pré-proposta por e-mail fechou em 04/12/2026; proposta completa até 22/02/2027 só para quem foi convidado",
+   "valor": "R$ 15 milhões no total",
+   "quem": "Pesquisador de instituição de SP (consultar a FAPESP sobre elegibilidade); uma proposta por pesquisador",
+   "publico": [
+    "pesq"
+   ],
+   "onde_txt": "Pesquisa em São Paulo (biodiversidade e serviços ecossistêmicos aplicados a políticas públicas)",
+   "onde": {
+    "ufs": [
+     "SP"
+    ]
+   },
+   "link": "https://fapesp.br/18456",
+   "fonte": "Agência FAPESP (04/11/2026)",
+   "conferido": "2026-12-14"
+  },
+  {
+   "id": "reverdear",
+   "nome": "Programa ReVerdeAr · conversão de multas em recuperação da vegetação nativa (Edital Ibama nº 22/2026)",
+   "curto": "ReVerdeAr (Ibama)",
+   "financiador": "Ibama (pago por autuados que convertem multas)",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "1º ciclo fechou em 08/09/2026; o edital vale 36 meses e o Ibama vai abrir novos ciclos",
+   "valor": "até R$ 62 mil por hectare; projeto de 4 a 10 anos, pode ser dividido em cotas de 1 ha",
+   "quem": "Instituição sem fins lucrativos, cooperativa ou órgão público de qualquer esfera, inclusive prefeitura (item 4.1-I-c), com 3 anos ou mais e 2 projetos iguais já concluídos",
+   "publico": [
+    "org",
+    "pref",
+    "pub"
+   ],
+   "onde_txt": "Brasil todo",
+   "onde": {},
+   "link": "https://www.gov.br/ibama/pt-br/servicos/conversao-multas-ambientais/arquivos/2026/20260716_Edital_22_SEI_27826658_sem_anexos.pdf",
+   "fonte": "Ibama",
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "fvparnaiba",
+   "nome": "Floresta Viva · Bacia do Rio Parnaíba, Piauí (Edital Funbio 03/2026)",
+   "curto": "Floresta Viva Parnaíba (PI)",
+   "financiador": "BNDES (Floresta Viva) e Governo do Piauí, gestão Funbio, recursos da revitalização do Rio Parnaíba",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "propostas até 15/06/2026 (fechado); acompanhar o resultado e uma nova rodada",
+   "valor": "até R$ 70,5 milhões, cerca de 30 projetos, execução em até 48 meses",
+   "quem": "Associação, fundação privada ou cooperativa sem fins lucrativos com 2 anos ou mais de CNPJ e experiência em conservação ou recuperação de áreas",
+   "publico": [
+    "org"
+   ],
+   "onde_txt": "Piauí: 23 municípios da bacia do Parnaíba (Anexo A do edital), com prioridade para a área da UHE Boa Esperança",
+   "onde": {
+    "municipios_csv": "floresta_viva_parnaiba_pi.csv"
+   },
+   "link": "https://funpec.br/wp-content/uploads/2026/04/Edital-FV-Bacia-do-Rio-Parnaiba.pdf",
+   "fonte": "Funbio (Edital 03/2026, 15/04/2026); Agência BNDES (12/11/2025)",
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "fundeci0126",
+   "nome": "Edital Fundeci 01/2026 · Bioeconomia e Recursos Naturais (Banco do Nordeste)",
+   "curto": "Fundeci Bioeconomia (BNB)",
+   "financiador": "Banco do Nordeste (Fundeci), recurso não reembolsável",
+   "status": "aberto",
+   "prazo": "2027-02-26",
+   "prazo_txt": "cadastro da entidade no Convênios Web até 05/02/2027; envio do projeto até 26/02/2027",
+   "valor": "R$ 28 milhões no total; de R$ 500 mil a R$ 2 milhões por projeto, com contrapartida mínima de 20%",
+   "quem": "Instituição pública (inclusive prefeitura e autarquia municipal, item 4.1) ou privada sem fins lucrativos sediada no Nordeste (ou norte de MG e ES); as privadas com 3 anos ou mais e experiência no tema. Projetos de pesquisa, inovação e difusão tecnológica em bioeconomia e uso sustentável dos recursos naturais",
+   "publico": [
+    "org",
+    "pref",
+    "pub",
+    "pesq"
+   ],
+   "onde_txt": "Estados do Nordeste e municípios do norte de Minas Gerais e do Espírito Santo da área do Banco do Nordeste",
+   "onde": {
+    "ufs": [
+     "AL",
+     "BA",
+     "CE",
+     "MA",
+     "PB",
+     "PE",
+     "PI",
+     "RN",
+     "SE"
+    ]
+   },
+   "link": "https://www.bnb.gov.br/fundeci/editais",
+   "fonte": "Banco do Nordeste (página do edital e PDF, 11/12/2026)",
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "fbterritorios27",
+   "nome": "Fundo Brasil · Territórios de Direitos: Democracia, Direitos Humanos e Justiça Climática",
+   "curto": "Territórios de Direitos (Fundo Brasil)",
+   "tipos": [
+    "social",
+    "restauracao"
+   ],
+   "financiador": "Fundo Brasil de Direitos Humanos, com Forest, People, Climate e IKEA Foundation",
+   "status": "aberto",
+   "prazo": "2027-02-15",
+   "prazo_txt": "propostas de 14/12/2026 a 15/02/2027, 18h (Brasília), pelo Portal de Projetos; sem prorrogação",
+   "valor": "até R$ 100 mil por projeto de até 12 meses; R$ 6 milhões no total, pelo menos 60 projetos em 4 eixos (um deles para povos e comunidades tradicionais)",
+   "quem": "Organizações, grupos e coletivos sem fins lucrativos, mesmo sem CNPJ (grupo informal precisa de uma parceira fiscal só na hora do contrato); um projeto por proponente",
+   "publico": [
+    "org",
+    "com"
+   ],
+   "onde_txt": "Amazônia, Cerrado, Caatinga ou Mata Atlântica (a proposta precisa mostrar a ligação com o bioma; a sede sozinha não basta)",
+   "onde": {
+    "biomas": [
+     "Amazônia",
+     "Cerrado",
+     "Caatinga",
+     "Mata Atlântica"
+    ]
+   },
+   "link": "https://www.fundobrasil.org.br/edital/territorios-de-direitos-democracia-direitos-humanos-e-justica-climatica/",
+   "fonte": "Fundo Brasil (página do edital)",
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "labora27",
+   "nome": "Fundo Brasil · Labora: Fortalecendo Trabalhadores Informais na Luta por Direitos 2027",
+   "curto": "Labora 2027 (Fundo Brasil)",
+   "tipos": [
+    "social",
+    "renda"
+   ],
+   "financiador": "Fundo Brasil de Direitos Humanos (Labora | Trabalho Digno)",
+   "status": "aberto",
+   "prazo": "2027-02-05",
+   "prazo_txt": "inscrição de 01/12/2026 a 05/02/2027, 18h (Brasília)",
+   "valor": "R$ 1,5 milhão no total: 20 apoios de R$ 50 mil (Eixo 1; mais R$ 5 mil com parceira fiscal) e 5 de R$ 100 mil (Eixo 2)",
+   "quem": "Grupos, coletivos, sindicatos, movimentos e organizações sem fins lucrativos de trabalhadores informais, mesmo sem CNPJ (com parceira fiscal); não vale governo, empresa nem MEI",
+   "publico": [
+    "org",
+    "com"
+   ],
+   "onde_txt": "Brasil todo",
+   "onde": {},
+   "link": "https://www.fundobrasil.org.br/edital/edital-fortalecendo-trabalhadores-informais-na-luta-por-direitos-2027/",
+   "fonte": "Fundo Brasil (página do edital)",
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "culturaviva",
+   "nome": "Certificação de Ponto ou Pontão de Cultura (Política Nacional de Cultura Viva)",
+   "curto": "Ponto de Cultura (certificação)",
+   "tipos": [
+    "cultura"
+   ],
+   "financiador": "Ministério da Cultura (Cultura Viva)",
+   "status": "continuo",
+   "prazo": null,
+   "prazo_txt": "fluxo contínuo, de graça; a análise leva até 3 meses",
+   "valor": "não é dinheiro: é o reconhecimento como Ponto de Cultura, que abre a porta para editais e prêmios da Cultura Viva",
+   "quem": "Coletivos culturais, grupos e organizações da sociedade civil com atuação cultural na comunidade",
+   "publico": [
+    "com",
+    "org"
+   ],
+   "onde_txt": "Brasil todo",
+   "onde": {},
+   "link": "https://www.gov.br/pt-br/servicos/obter-certificado-de-ponto-ou-pontao-de-cultura",
+   "fonte": "gov.br, serviço do Ministério da Cultura",
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "bibcomunitaria",
+   "curto": "Biblioteca Comunitária é Cultura Viva",
+   "nome": "Edital Biblioteca Comunitária é Cultura Viva (Ministério da Cultura)",
+   "financiador": "Ministério da Cultura (Cultura Viva e Sistema Nacional de Bibliotecas Públicas)",
+   "fonte": "gov.br, Ministério da Cultura",
+   "link": "https://www.gov.br/cultura/pt-br/assuntos/editais/inscricoes-abertas/edital-biblioteca-comunitaria-e-cultura-viva1/edital-biblioteca-comunitaria-e-cultura-viva",
+   "status": "continuo",
+   "prazo": null,
+   "prazo_txt": "fluxo contínuo, de graça",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Bibliotecas comunitárias mantidas por OSC, associação, ONG, grupo de bairro ou coletivo cultural, com ou sem CNPJ, funcionando há 2 anos ou mais",
+   "valor": "não é dinheiro: dá a certificação dupla (Biblioteca Comunitária no SNBP e Ponto de Cultura), que abre a porta para editais da Cultura Viva",
+   "publico": [
+    "org",
+    "com"
+   ],
+   "tipos": [
+    "cultura"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "ecos53",
+   "curto": "Fundo Ecos 53 · TIs Xerente e Funil (TO)",
+   "nome": "Fundo Ecos, Edital 53º (7º/2026): pequenos projetos nas Terras Indígenas Xerente e Funil (TO)",
+   "financiador": "Fundo Ecos (ISPN)",
+   "fonte": "Fundo Ecos, página de editais",
+   "link": "https://fundoecos.org.br/editais/",
+   "status": "aberto",
+   "prazo": "2027-01-29",
+   "prazo_txt": "inscrições até 29/01/2027, 18h",
+   "onde": {
+    "ufs": [
+     "TO"
+    ],
+    "so_lista": true
+   },
+   "onde_txt": "Só organizações das Terras Indígenas Xerente e Funil, no Tocantins",
+   "quem": "Organizações indígenas das TIs Xerente e Funil",
+   "valor": "pequenos projetos ⚠️ valor no edital, não conferido",
+   "publico": [
+    "org"
+   ],
+   "tipos": [
+    "restauracao",
+    "renda"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "ecos54",
+   "curto": "Fundo Ecos 54 · TI Urubu Branco (MT)",
+   "nome": "Fundo Ecos, Edital 54º (8º/2026): pequenos projetos na Terra Indígena Urubu Branco (MT)",
+   "financiador": "Fundo Ecos (ISPN)",
+   "fonte": "Fundo Ecos, página de editais",
+   "link": "https://fundoecos.org.br/editais/",
+   "status": "aberto",
+   "prazo": "2027-01-29",
+   "prazo_txt": "inscrições até 29/01/2027, 18h",
+   "onde": {
+    "ufs": [
+     "MT"
+    ],
+    "so_lista": true
+   },
+   "onde_txt": "Só organizações da Terra Indígena Urubu Branco, em Mato Grosso",
+   "quem": "Organizações indígenas da TI Urubu Branco",
+   "valor": "pequenos projetos ⚠️ valor no edital, não conferido",
+   "publico": [
+    "org"
+   ],
+   "tipos": [
+    "restauracao",
+    "renda"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "bndesperiferias",
+   "curto": "BNDES Periferias",
+   "nome": "BNDES Periferias (chamada permanente, por ciclos)",
+   "financiador": "BNDES",
+   "fonte": "BNDES",
+   "link": "https://www.bndes.gov.br/wps/portal/site/home/onde-atuamos/social/bndes-periferias",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "o 6º ciclo fechou em 11/12/2026; a chamada abre de novo em ciclos, acompanhar o próximo",
+   "onde": {
+    "so_lista": true
+   },
+   "onde_txt": "Favelas e periferias urbanas do Brasil",
+   "quem": "Organizações da sociedade civil que atuam em favelas e periferias urbanas",
+   "valor": "ver o regulamento do próximo ciclo",
+   "publico": [
+    "org"
+   ],
+   "tipos": [
+    "social",
+    "renda"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "fundocasa",
+   "curto": "Chamadas do Fundo Casa",
+   "nome": "Fundo Casa Socioambiental: chamadas para grupos e organizações de base",
+   "financiador": "Fundo Casa Socioambiental (algumas com a Caixa)",
+   "fonte": "Fundo Casa, página de chamadas",
+   "link": "https://casa.org.br/chamadas/",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "todas as chamadas de 2026 estão encerradas; novas saem ao longo do ano, acompanhar",
+   "onde": {},
+   "onde_txt": "Brasil todo (cada chamada tem seu recorte: Amazônia, Nordeste, Mata Atlântica etc.)",
+   "quem": "Grupos comunitários, associações e organizações de base",
+   "valor": "nas últimas: até R$ 50 mil (Direitos Territoriais Amazônia e Nordeste) e até R$ 100 mil (Teia da Sociobiodiversidade, com a Caixa)",
+   "publico": [
+    "org",
+    "com"
+   ],
+   "tipos": [
+    "restauracao",
+    "social",
+    "renda"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "baobamarielle",
+   "curto": "Baobá · Marielle Franco (coletivo)",
+   "nome": "Fundo Baobá, Programa Marielle Franco · Apoio Coletivo (2ª edição)",
+   "financiador": "Fundo Baobá para Equidade Racial",
+   "fonte": "Fundo Baobá",
+   "link": "https://editais.baoba.org.br/programa-marielle-franco-2",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "inscrições fecharam em 26/10/2026; resultado em 11/01/2027; acompanhar a próxima edição",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Coletivos e organizações ligados a mulheres negras ⚠️ conferir regras no regulamento da próxima edição",
+   "valor": "R$ 300 mil na 2ª edição ⚠️ conferir no regulamento",
+   "publico": [
+    "org",
+    "com"
+   ],
+   "tipos": [
+    "social"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "petrobrascultural",
+   "curto": "Petrobras Cultural",
+   "nome": "Seleção Pública Petrobras Cultural",
+   "financiador": "Petrobras",
+   "fonte": "Petrobras, seleções públicas culturais",
+   "link": "https://petrobras.com.br/cultural/selecoes-publicas-culturais",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "a seleção de 2026 fechou em 31/07/2026; costuma abrir uma vez por ano",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Proponentes culturais (ver regulamento de cada ano)",
+   "valor": "ver regulamento",
+   "publico": [],
+   "tipos": [
+    "cultura"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "icvale",
+   "curto": "Instituto Cultural Vale",
+   "nome": "Chamada Instituto Cultural Vale",
+   "financiador": "Instituto Cultural Vale",
+   "fonte": "Instituto Cultural Vale",
+   "link": "https://institutoculturalvale.org/editais",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "a chamada de 2026 foi de 16/04 a 15/05/2026; acompanhar a de 2027",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Pessoas jurídicas, inclusive MEI",
+   "valor": "ver regulamento",
+   "publico": [
+    "org",
+    "emp"
+   ],
+   "tipos": [
+    "cultura"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "mdaquintais",
+   "curto": "MDA · Quintais Produtivos",
+   "nome": "MDA, Edital 01/2026: quintais produtivos e organização produtiva de mulheres rurais, urbanas e periurbanas",
+   "financiador": "Ministério do Desenvolvimento Agrário (MDA)",
+   "fonte": "gov.br, MDA, editais de chamamento 2026",
+   "link": "https://www.gov.br/mda/pt-br/acesso-a-informacao/participacao-social/Editais-de-chamamento-publico/2026/edital-de-chamamento-publico-no-01-2026-apoio-a-estruturacao-de-quintais-produtivos-e-organizacao-produtiva-de-mulheres-rurais-urbanas-e-periurbanas",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "edital de 2026 encerrado; acompanhar o de 2027",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Organizações da sociedade civil (ver edital)",
+   "valor": "ver edital",
+   "publico": [
+    "org"
+   ],
+   "tipos": [
+    "renda"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "mdasociobio",
+   "curto": "MDA · Sociobiodiversidade",
+   "nome": "MDA, Edital SFDT 02/2026: cadeias produtivas da sociobiodiversidade e plantas medicinais, aromáticas e condimentares",
+   "financiador": "Ministério do Desenvolvimento Agrário (MDA)",
+   "fonte": "gov.br, MDA, editais de chamamento 2026",
+   "link": "https://www.gov.br/mda/pt-br/acesso-a-informacao/participacao-social/Editais-de-chamamento-publico/2026/edital-sfdt-no-02-2026-estruturacao-e-fortalecimento-de-cadeias-produtivas-da-sociobiodiversidade-e-de-plantas-medicinais-aromaticas-e-condimentares",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "edital de 2026 encerrado; acompanhar o de 2027",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Organizações da sociedade civil (ver edital)",
+   "valor": "ver edital",
+   "publico": [
+    "org"
+   ],
+   "tipos": [
+    "renda",
+    "restauracao"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "prospera",
+   "curto": "Prospera Amazônia (MMA)",
+   "nome": "MMA, Edital 2/2026 Prospera Amazônia: redes para Núcleos de Desenvolvimento da Sociobioeconomia",
+   "financiador": "Ministério do Meio Ambiente, com Fundo Amazônia (BNDES)",
+   "fonte": "gov.br, MMA, editais do Prospera",
+   "link": "https://www.gov.br/mma/pt-br/composicao/sbc/dpeb/programa-nacional-de-sociobioeconomia-prospera/Editais",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "candidaturas foram de 03/08 a 01/12/2026; avaliação até 31/12/2026; acompanhar resultado e novas rodadas",
+   "onde": {
+    "ufs": [
+     "AC",
+     "AM",
+     "AP",
+     "MA",
+     "MT",
+     "PA",
+     "RO",
+     "RR",
+     "TO"
+    ]
+   },
+   "onde_txt": "Amazônia Legal, por territórios da sociobiodiversidade (lotes do edital)",
+   "quem": "Redes lideradas por OSC, OSCIP ou cooperativa",
+   "valor": "de R$ 15 milhões a R$ 35 milhões por lote, em até 48 meses",
+   "publico": [
+    "org"
+   ],
+   "tipos": [
+    "renda",
+    "restauracao"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "fepcaixa-ip26",
+   "curto": "CAIXA FEP: iluminação e cidade inteligente",
+   "nome": "Edital de Chamamento Público Contínuo nº 001/2026 – FEP/CAIXA: PPP de iluminação pública e transformação digital para cidades inteligentes",
+   "financiador": "CAIXA, Fundo de Apoio à Estruturação de Projetos de Concessões e PPP (FEP CAIXA, Lei 13.529/2017)",
+   "fonte": "CAIXA, Portal SIFEP, Chamamento Público",
+   "link": "https://www.concessoes.caixa.gov.br/sifep-portal/#/chamamentoPublico",
+   "status": "aberto",
+   "prazo": "2027-01-25",
+   "prazo_txt": "publicado em 04/11/2026; propostas até 25/01/2027",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Municípios e Distrito Federal",
+   "valor": "Não é repasse: o FEP CAIXA paga a estruturação do projeto de PPP (estudos e modelagem)",
+   "publico": [
+    "pref"
+   ],
+   "tipos": [
+    "cidade"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "carnavalba27",
+   "curto": "Carnaval da Bahia 2027 (municípios)",
+   "nome": "SUFOTUR/BA – Edital de Chamamento Público para convênios de cooperação técnica e financeira: Projeto Carnaval da Bahia 2027",
+   "financiador": "Governo da Bahia, Superintendência de Fomento ao Turismo (SUFOTUR)",
+   "fonte": "ba.gov.br/sufotur, página do Carnaval da Bahia 2027 e DOE-BA de 15/12/2026",
+   "link": "https://www.ba.gov.br/sufotur/carnaval-da-bahia-2027",
+   "status": "aberto",
+   "prazo": "2026-12-20",
+   "prazo_txt": "inscrições de 15 a 20/12/2026 (cronograma oficial); festa de 28/01 a 28/02/2027",
+   "onde": {
+    "ufs": [
+     "BA"
+    ]
+   },
+   "onde_txt": "Só municípios da Bahia (até 67 convênios)",
+   "quem": "Prefeituras da Bahia",
+   "valor": "ver edital (convênio por município)",
+   "publico": [
+    "pref"
+   ],
+   "tipos": [
+    "cultura",
+    "renda"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "fundoclima-urbano",
+   "curto": "Fundo Clima BNDES: cidades",
+   "nome": "BNDES Fundo Clima – Desenvolvimento Urbano Resiliente e Sustentável",
+   "financiador": "BNDES, Fundo Nacional sobre Mudança do Clima",
+   "fonte": "bndes.gov.br, página do produto",
+   "link": "https://www.bndes.gov.br/wps/portal/site/home/financiamento/produto/fundo-clima/fundo-clima-desenvolvimento-urbano-resiliente-sustentavel",
+   "status": "continuo",
+   "prazo": null,
+   "prazo_txt": "linha de financiamento permanente; pedido direto ao BNDES",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Pessoa jurídica de direito público (exceto União), como prefeituras, e de direito privado",
+   "valor": "Empréstimo (reembolsável), a partir de R$ 20 milhões: serve mais a municípios grandes ou consórcios",
+   "publico": [
+    "pref",
+    "pub",
+    "emp"
+   ],
+   "tipos": [
+    "restauracao",
+    "cidade"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "s2id-defesacivil",
+   "curto": "Defesa Civil: recursos pelo S2iD",
+   "nome": "Defesa Civil Nacional (MIDR) – pedido de recursos federais para resposta e recuperação de desastres pelo S2iD",
+   "financiador": "Ministério da Integração e do Desenvolvimento Regional, Defesa Civil Nacional",
+   "fonte": "gov.br/mdr, notícia sobre o uso do S2iD",
+   "link": "https://www.gov.br/mdr/pt-br/noticias/saiba-como-usar-o-s2id-para-agilizar-recursos-federais-em-situacoes-de-emergencia",
+   "status": "continuo",
+   "prazo": null,
+   "prazo_txt": "fluxo contínuo, depois do desastre e do reconhecimento federal",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Município (ou estado) com situação de emergência ou calamidade reconhecida pela União",
+   "valor": "conforme o plano de trabalho aprovado",
+   "publico": [
+    "pref",
+    "pub"
+   ],
+   "tipos": [
+    "cidade"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "paa-adesao",
+   "curto": "PAA: adesão do município",
+   "nome": "Programa de Aquisição de Alimentos (PAA) – adesão de estados, DF e municípios",
+   "financiador": "Ministério do Desenvolvimento e Assistência Social (MDS)",
+   "fonte": "gov.br, serviço Solicitar adesão ao PAA",
+   "link": "https://www.gov.br/pt-br/servicos/solicitar-adesao-ao-paa",
+   "status": "continuo",
+   "prazo": null,
+   "prazo_txt": "serviço permanente; as metas saem nas pactuações anuais do MDS",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Municípios, estados e DF aderidos ao Sisan",
+   "valor": "metas e limites definidos em cada pactuação",
+   "publico": [
+    "pref",
+    "pub"
+   ],
+   "tipos": [
+    "renda",
+    "social"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "mapa-turismo",
+   "curto": "Mapa do Turismo Brasileiro",
+   "nome": "Programa de Regionalização do Turismo – cadastro no Mapa do Turismo Brasileiro (SISMAPA)",
+   "financiador": "Ministério do Turismo",
+   "fonte": "gov.br/secom, notícia de 03/12/2026",
+   "link": "https://www.gov.br/secom/pt-br/acompanhe-a-secom/noticias/2026/12/mapa-do-turismo-alcanca-mais-de-3-mil-municipios-brasileiros",
+   "status": "continuo",
+   "prazo": null,
+   "prazo_txt": "cadastro e renovação contínuos pelo SISMAPA; vale 1 ano",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Município com órgão de turismo, orçamento para o setor e conselho municipal de turismo ativo",
+   "valor": "Não é repasse: orienta a distribuição de recursos do Ministério do Turismo",
+   "publico": [
+    "pref"
+   ],
+   "tipos": [
+    "renda"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "sinapir-adesao",
+   "curto": "Sinapir: adesão do município",
+   "nome": "Adesão ao Sistema Nacional de Promoção da Igualdade Racial (Sinapir)",
+   "financiador": "Ministério da Igualdade Racial",
+   "fonte": "gov.br/igualdaderacial, página do Sinapir",
+   "link": "https://www.gov.br/igualdaderacial/pt-br/assuntos/programas-e-projetos/sinapir",
+   "status": "continuo",
+   "prazo": null,
+   "prazo_txt": "adesão a qualquer tempo, cumpridos os requisitos",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Município ou estado com órgão e/ou conselho de promoção da igualdade racial",
+   "valor": "Sem repasse direto; dá prioridade nos recursos federais de igualdade racial",
+   "publico": [
+    "pref",
+    "pub"
+   ],
+   "tipos": [
+    "social"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "adaptacao-mcid",
+   "curto": "AdaptAÇÃO: urbanismo e clima",
+   "nome": "Projeto AdaptAÇÃO (Ministério das Cidades e UFRJ/Observatório das Metrópoles) – assessoria técnica a municípios para adaptar o planejamento urbano ao clima",
+   "financiador": "Ministério das Cidades (SNDUM)",
+   "fonte": "gov.br, serviço Projeto AdaptAÇÃO; MCID, editais de chamamento",
+   "link": "https://www.gov.br/pt-br/servicos/projeto-adaptacao-planejamento-urbano-para-futuro-sustentavel-apoio-tecnico-a-municipios-para-adaptacao-do-planejamento-urbano-as-mudancas-climaticas",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "1ª seleção (Edital SNDUM 03/2025) encerrada; o MCID anunciou 2ª seleção para mais 80 municípios ⚠️ chamada e prazo ainda não conferidos na fonte oficial",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Município sozinho, municípios associados ou consórcio público, com Plano Diretor atualizado",
+   "valor": "Assessoria técnica gratuita, sem repasse de dinheiro",
+   "publico": [
+    "pref"
+   ],
+   "tipos": [
+    "restauracao",
+    "cidade"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "pnab-ciclo2",
+   "curto": "Aldir Blanc (PNAB): repasses",
+   "nome": "Política Nacional Aldir Blanc de Fomento à Cultura (PNAB) – Ciclo 2, repasses fundo a fundo",
+   "financiador": "Ministério da Cultura",
+   "fonte": "gov.br/culturaviva, notícia sobre a aferição de 2026",
+   "link": "https://www.gov.br/culturaviva/pt-br/acesso-a-informacao/noticias-2026/prazo-para-afericao-da-execucao-dos-recursos-da-politica-nacional-aldir-blanc-em-2026-comeca-em-setembro",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "adesão ao Ciclo 2 encerrada; a próxima parcela depende de 60% dos recursos executados",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Municípios, estados e DF com Plano de Ação aprovado no Transferegov",
+   "valor": "repasse por ente, pelos critérios da lei",
+   "publico": [
+    "pref",
+    "pub"
+   ],
+   "tipos": [
+    "cultura"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "fnma-municipios",
+   "curto": "FNMA: chamadas para municípios",
+   "nome": "Fundo Nacional do Meio Ambiente (FNMA) – chamadas públicas para municípios",
+   "financiador": "Ministério do Meio Ambiente, FNMA",
+   "fonte": "gov.br/mma, página de editais do FNMA",
+   "link": "https://www.gov.br/mma/pt-br/composicao/secex/dfre/fundo-nacional-do-meio-ambiente/editais-e-termos-de-referencia-1/editais",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "editais de 2025 e 2026 encerrados; o FNMA tem aberto chamada para municípios todo ano",
+   "onde": {},
+   "onde_txt": "Brasil todo, com recorte próprio em cada edital",
+   "quem": "Municípios (os critérios mudam a cada edital)",
+   "valor": "ver edital",
+   "publico": [
+    "pref"
+   ],
+   "tipos": [
+    "restauracao"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "novopac-selecoes",
+   "curto": "Novo PAC Seleções: encostas e drenagem",
+   "nome": "Novo PAC Seleções – Prevenção a desastres (drenagem urbana, contenção de encostas) e resíduos sólidos",
+   "financiador": "Casa Civil e Ministério das Cidades",
+   "fonte": "gov.br/cidades, Novo PAC Seleções 2026",
+   "link": "https://www.gov.br/cidades/pt-br/novo-pac-selecoes-2026",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "rodadas em 2023, 2025 e 2026; nova rodada ainda não anunciada",
+   "onde": {},
+   "onde_txt": "Brasil todo; encostas só para municípios da lista de elegíveis ou com área de risco comprovada",
+   "quem": "Estados, DF, municípios e consórcios públicos",
+   "valor": "ver edital",
+   "publico": [
+    "pref",
+    "pub"
+   ],
+   "tipos": [
+    "cidade",
+    "restauracao"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "funasa-saneamento",
+   "curto": "Funasa: saneamento rural",
+   "nome": "Funasa – seleções de saneamento em áreas rurais, comunidades tradicionais e Melhorias Sanitárias Domiciliares",
+   "financiador": "Fundação Nacional de Saúde (Funasa)",
+   "fonte": "gov.br, serviço Fomentar ações de saneamento em áreas rurais",
+   "link": "https://www.gov.br/pt-br/servicos/fomentar-acoes-de-saneamento-basico-em-areas-rurais-e-comunidades-tradicionais",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "seleções em 2024 e 2025 pelo Transferegov; nenhuma de 2026 encontrada",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Estados, DF e municípios que representem comunidades rurais e tradicionais",
+   "valor": "ver edital",
+   "publico": [
+    "pref",
+    "pub"
+   ],
+   "tipos": [
+    "social",
+    "cidade"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "equipadh",
+   "curto": "EquipaDH+: equipamentos",
+   "nome": "Programa de Equipagem EquipaDH+ (Ministério dos Direitos Humanos e da Cidadania)",
+   "financiador": "Ministério dos Direitos Humanos e da Cidadania (MDHC)",
+   "fonte": "gov.br/mdh, página do EquipaDH",
+   "link": "https://www.gov.br/mdh/pt-br/programa-de-equipagem-equipadh",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "adesão de 2026 encerrada; edição 2027 ainda não anunciada",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Órgãos públicos municipais e estaduais, conselhos de direitos e conselhos tutelares",
+   "valor": "Doação de veículos e equipamentos de informática",
+   "publico": [
+    "pref",
+    "pub"
+   ],
+   "tipos": [
+    "social"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "bdmgmun27",
+   "curto": "BDMG Municípios 2027 (MG)",
+   "nome": "Edital BDMG Municípios 2027: crédito para prefeituras de Minas Gerais",
+   "financiador": "BDMG (Banco de Desenvolvimento de Minas Gerais)",
+   "fonte": "Agência Minas (Governo de MG), notícia de 03/11/2026",
+   "link": "https://www.bdmg.mg.gov.br/editalmunicipios/",
+   "status": "aberto",
+   "prazo": "2027-02-26",
+   "prazo_txt": "propostas até 26/02/2027, pelo site do BDMG",
+   "onde": {
+    "ufs": [
+     "MG"
+    ]
+   },
+   "onde_txt": "Só prefeituras de Minas Gerais",
+   "quem": "Prefeituras de Minas Gerais (o gestor se cadastra na plataforma do BDMG)",
+   "valor": "Empréstimo: R$ 500 milhões no total, até 10 anos para pagar, 18 meses de carência; financia soluções baseadas na natureza contra eventos climáticos, esgoto, escolas, saúde, energia solar, máquinas e projetos ⚠️ regras conferidas só na notícia oficial (o site do BDMG bloqueia acesso automático)",
+   "publico": [
+    "pref"
+   ],
+   "tipos": [
+    "cidade",
+    "restauracao"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "rjculturapresente",
+   "curto": "Cultura Presente ao Vivo e a Cores (RJ)",
+   "nome": "SECEC-RJ, edital Cultura Presente ao Vivo e a Cores: apresentações artísticas gratuitas em municípios fluminenses",
+   "financiador": "Secretaria de Estado de Cultura e Economia Criativa do RJ",
+   "fonte": "SECEC-RJ, página do edital",
+   "link": "http://cultura.rj.gov.br/cultura-presente-ao-vivo-e-a-cores/",
+   "status": "aberto",
+   "prazo": "2027-01-29",
+   "prazo_txt": "inscrições de 09/12/2026 a 29/01/2027, 18h, pela plataforma Desenvolve Cultura",
+   "onde": {
+    "ufs": [
+     "RJ"
+    ]
+   },
+   "onde_txt": "Só o estado do Rio de Janeiro (vagas divididas por região)",
+   "quem": "Artistas, pessoa física, do RJ: categoria A para quem nunca ganhou edital da Secretaria, categoria B para quem já ganhou",
+   "valor": "R$ 10 mil por projeto, em parcela única; 600 vagas, R$ 6 milhões no total",
+   "publico": [],
+   "tipos": [
+    "cultura"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "esreflorestar",
+   "curto": "Reflorestar (ES)",
+   "nome": "Programa Reflorestar, Espírito Santo: pagamento por serviços ambientais e apoio à restauração",
+   "financiador": "Seama/ES, com recursos do Fundágua",
+   "fonte": "Seama/ES, notícia oficial de 08/04/2025",
+   "link": "https://seama.es.gov.br/Noticia/seama-lanca-novo-ciclo-e-o-edital-do-programa-reflorestar",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "o último ciclo com edital achado é o de 2025 (lançado em 07/04/2025); acompanhar o próximo ⚠️ não achei edital de 2026",
+   "onde": {
+    "ufs": [
+     "ES"
+    ]
+   },
+   "onde_txt": "Só o Espírito Santo",
+   "quem": "Produtores rurais do ES com CAR, em área não desmatada depois de 22/07/2008 e sem apoio anterior para restaurar",
+   "valor": "no ciclo de 2025: 700 produtores e R$ 17 milhões em PSA",
+   "publico": [
+    "prod"
+   ],
+   "tipos": [
+    "restauracao",
+    "renda"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "bndesbacias",
+   "curto": "BNDES Territórios da Restauração: Bacias Resilientes",
+   "nome": "BNDES Territórios da Restauração: Bacias Resilientes (chamada pública)",
+   "financiador": "BNDES Fundo Socioambiental e parceiros",
+   "fonte": "BNDES, página da chamada",
+   "link": "https://www.bndes.gov.br/wps/portal/site/home/onde-atuamos/meio-ambiente/bndes-territorios-da-restauracao-bacias-resilientes",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "propostas foram de 11/06 a 13/10/2026, 17h; acompanhar resultado e novas rodadas",
+   "onde": {
+    "so_lista": true
+   },
+   "onde_txt": "Bacias que abastecem grandes centros urbanos e regiões metropolitanas (ver a chamada)",
+   "quem": "Redes de organizações sem fins lucrativos, com uma organização líder",
+   "valor": "R$ 15 a 20 milhões por projeto, até 48 meses, contrapartida de 50%; até R$ 120 milhões no total",
+   "publico": [
+    "org"
+   ],
+   "tipos": [
+    "restauracao"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "iatsementes",
+   "curto": "Curso de coleta de sementes nativas (IAT/PR)",
+   "nome": "IAT/PR, chamamento público para OSC elaborar e dar curso teórico-prático de coleta e beneficiamento de sementes florestais nativas, para agricultores familiares e comunidades tradicionais",
+   "financiador": "Instituto Água e Terra (IAT/Sedest-PR), recursos do acordo judicial da Repar (Petrobras)",
+   "fonte": "IAT/PR, edital em PDF e notícia da AEN de 03/12/2026",
+   "link": "https://www.iat.pr.gov.br/sites/agua-terra/files/documento/2026-12/Edital_IAT_Chamamento_PublicoCapacitacao_coleta_de_sementes_final.pdf",
+   "status": "aberto",
+   "prazo": "2027-02-19",
+   "prazo_txt": "propostas de 08/12/2026 até 19/02/2027, 17h, pelo e-Protocolo",
+   "onde": {
+    "ufs": [
+     "PR"
+    ]
+   },
+   "onde_txt": "Paraná: cursos nos territórios dos escritórios regionais do IAT de Paranaguá, Guarapuava, Toledo e Campo Mourão",
+   "quem": "Organizações da sociedade civil (OSC), com experiência em extensão rural e coleta de sementes",
+   "valor": "até R$ 319.093,00 (uma parceria)",
+   "publico": [
+    "org"
+   ],
+   "tipos": [
+    "restauracao"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "rsaudiovisual27",
+   "curto": "Audiovisual RS: editais 43 e 44/2026",
+   "nome": "Sedac/Iecine RS, Editais 43/2026 (distribuição de longa-metragem) e 44/2026 (produção e complementação de longa-metragem), Arranjos Regionais com o FSA",
+   "financiador": "Secretaria da Cultura do RS (Sedac), Fundo de Apoio à Cultura e Fundo Setorial do Audiovisual",
+   "fonte": "Governo do RS, notícia oficial de 21/10/2026",
+   "link": "https://estado.rs.gov.br/governo-do-estado-lanca-editais-para-setor-audiovisual-com-investimento-de-r-19-6-milhoes",
+   "status": "aberto",
+   "prazo": "2027-01-14",
+   "prazo_txt": "inscrições até 14/01/2027, 16h59, pelo Pró-Cultura RS",
+   "onde": {
+    "ufs": [
+     "RS"
+    ]
+   },
+   "onde_txt": "Só o Rio Grande do Sul",
+   "quem": "Empresas produtoras ou distribuidoras independentes com registro no Cadastro Estadual de Produtor Cultural (CEPC); no 44, registradas na Ancine (não vale MEI)",
+   "valor": "R$ 19,6 milhões no total: 4 x R$ 250 mil (distribuição) e 12 projetos de produção (R$ 250 mil a R$ 2,94 milhões)",
+   "publico": [
+    "emp"
+   ],
+   "tipos": [
+    "cultura"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "brdenexus",
+   "curto": "Nexus: desafios de inovação no agro (BRDE/PR)",
+   "nome": "BRDE Labs e Governo do PR, programa Nexus: 16 desafios do setor produtivo para soluções de inovação no agro",
+   "financiador": "BRDE, Seti, Secretaria da Inovação e Fundação Araucária (PR)",
+   "fonte": "AEN Paraná, notícia oficial de 09/12/2026",
+   "link": "https://www.parana.pr.gov.br/aen/Noticia/Programa-de-inovacao-no-agro-com-R-20-milhoes-recebe-inscricoes-ate-17-de-dezembro",
+   "status": "aberto",
+   "prazo": "2026-12-17",
+   "prazo_txt": "inscrições até 17/12/2026, pelo site brdelabs.com.br/desafios-nexus",
+   "onde": {
+    "ufs": [
+     "PR"
+    ]
+   },
+   "onde_txt": "Instituições de pesquisa (ICTs) do Paraná; startups de base científica de todo o Brasil",
+   "quem": "ICTs do Paraná e startups de base científica e tecnológica",
+   "valor": "R$ 20 milhões no programa",
+   "publico": [
+    "pesq",
+    "emp"
+   ],
+   "tipos": [
+    "renda"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "rspsaarroz",
+   "curto": "PSA do Arroz (RS)",
+   "nome": "Sema/RS, Programa de Pagamento por Serviços Ambientais do Arroz (Pepsa), para lavouras com Selo Ambiental Ouro ou Prata do Irga",
+   "financiador": "Secretaria do Meio Ambiente e Infraestrutura do RS (Sema)",
+   "fonte": "Governo do RS, notícias oficiais de 02/12/2025 e 07/10/2026",
+   "link": "https://estado.rs.gov.br/governo-do-estado-aperfeicoa-programa-de-pagamento-por-servicos-ambientais-voltado-a-producao-de-arroz",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "o edital 01/2025 fechou em 05/01/2026; em 07/10/2026 o Estado e o MP fizeram acordo para publicar edital atualizado em até 30 dias ⚠️ não achei o edital novo publicado",
+   "onde": {
+    "ufs": [
+     "RS"
+    ]
+   },
+   "onde_txt": "Só o Rio Grande do Sul",
+   "quem": "Produtores de arroz com Selo Ambiental Ouro ou Prata do Irga",
+   "valor": "edital de 2025: R$ 6 milhões ⚠️ valor do novo edital não publicado",
+   "publico": [
+    "prod"
+   ],
+   "tipos": [
+    "renda"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "rsdesenvolvecomunidades",
+   "curto": "Desenvolve RS Rural: indígenas e quilombolas",
+   "nome": "SDR/RS, Programa Desenvolve RS Rural: apoio a projetos produtivos de comunidades indígenas e quilombolas (Feaper)",
+   "financiador": "Secretaria de Desenvolvimento Rural do RS (SDR), Feaper, com a Emater/RS-Ascar",
+   "fonte": "Governo do RS, notícias oficiais de 17/11/2025, 09/12/2025 e 22/04/2026",
+   "link": "https://www.estado.rs.gov.br/governo-leite-investira-r-2-milhoes-em-projetos-produtivos-em-comunidades-quilombolas-e-indigenas",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "a chamada de 2025 recebeu inscrições até 17/12/2025, nos escritórios da Emater ⚠️ não achei chamada nova em 2026",
+   "onde": {
+    "ufs": [
+     "RS"
+    ]
+   },
+   "onde_txt": "Só o Rio Grande do Sul",
+   "quem": "Famílias de comunidades indígenas (reconhecidas pelo Cepi) e quilombolas, com CAF ou DAP",
+   "valor": "em 2025: R$ 2 milhões; R$ 7 mil a R$ 10 mil por família, com bônus de adimplência de 80%",
+   "publico": [
+    "com"
+   ],
+   "tipos": [
+    "renda"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "scrural2",
+   "curto": "SC Rural 2 (SC)",
+   "nome": "Secretaria da Agricultura de SC, Programa SC Rural 2: apoio a projetos de agricultores familiares e pescadores (Edital de Chamada Pública 01/2026, manifestações de interesse)",
+   "financiador": "Governo de Santa Catarina (Secretaria da Agricultura)",
+   "fonte": "Nota da Secretaria da Agricultura de SC de 07/10/2026, reproduzida pelo Agrolink ⚠️ não abri a página oficial",
+   "link": "https://www.agrolink.com.br/noticias/agricultores-e-pescadores-podem-apresentar-projetos-para-receber-apoio-do-sc-rural-2_519588.html",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "a 1ª etapa recebeu propostas até 24/10/2026; acompanhar as próximas etapas",
+   "onde": {
+    "ufs": [
+     "SC"
+    ]
+   },
+   "onde_txt": "Só Santa Catarina",
+   "quem": "Agricultores familiares e pescadores artesanais, em grupo ou organização, com contrapartida",
+   "valor": "1ª etapa: R$ 21,9 milhões em apoio direto",
+   "publico": [
+    "prod",
+    "org"
+   ],
+   "tipos": [
+    "renda"
+   ],
+   "conferido": "2026-12-15"
   }
  ],
  "listas": {
@@ -863,6 +2044,182 @@
     "Vera Cruz",
     "Várzea"
    ]
+  },
+  "psa_araucaria_sp.csv": {
+   "SP": [
+    "Cunha",
+    "Campos do Jordão",
+    "Santo Antônio do Pinhal",
+    "São Bento do Sapucaí",
+    "São Luiz do Paraitinga",
+    "Bom Sucesso de Itararé",
+    "Itararé"
+   ]
+  },
+  "floresta_viva_parnaiba_pi.csv": {
+   "PI": [
+    "Amarante",
+    "Antônio Almeida",
+    "Buriti dos Lopes",
+    "Campo Largo do Piauí",
+    "Floriano",
+    "Guadalupe",
+    "Ilha Grande",
+    "Jerumenha",
+    "Joaquim Pires",
+    "Joca Marques",
+    "Luzilândia",
+    "Madeiro",
+    "Matias Olímpio",
+    "Miguel Alves",
+    "Murici dos Portelas",
+    "Nazária",
+    "Palmeirais",
+    "Parnaíba",
+    "Porto",
+    "Porto Alegre do Piauí",
+    "Teresina",
+    "União",
+    "Uruçuí"
+   ]
+  },
+  "ief05_polo_mariana_mg.csv": {
+   "MG": [
+    "Abre Campo",
+    "Acaiaca",
+    "Alto Jequitibá",
+    "Alto Rio Doce",
+    "Amparo do Serra",
+    "Araponga",
+    "Barra Longa",
+    "Brás Pires",
+    "Cajuri",
+    "Canaã",
+    "Capela Nova",
+    "Caputira",
+    "Caranaíba",
+    "Carandaí",
+    "Catas Altas da Noruega",
+    "Chalé",
+    "Cipotânea",
+    "Coimbra",
+    "Conselheiro Lafaiete",
+    "Cristiano Otoni",
+    "Desterro do Melo",
+    "Diogo de Vasconcelos",
+    "Divinésia",
+    "Dom Silvério",
+    "Dores do Turvo",
+    "Durandé",
+    "Ervália",
+    "Guaraciaba",
+    "Itaverava",
+    "Jequeri",
+    "Lajinha",
+    "Lamim",
+    "Luisburgo",
+    "Manhuaçu",
+    "Manhumirim",
+    "Mariana",
+    "Martins Soares",
+    "Matipó",
+    "Mercês",
+    "Oratórios",
+    "Ouro Branco",
+    "Ouro Preto",
+    "Paula Cândido",
+    "Pedra Bonita",
+    "Pedra do Anta",
+    "Piedade de Ponte Nova",
+    "Piranga",
+    "Ponte Nova",
+    "Porto Firme",
+    "Presidente Bernardes",
+    "Raul Soares",
+    "Reduto",
+    "Ressaquinha",
+    "Rio Casca",
+    "Rio Doce",
+    "Rio Espera",
+    "Santa Cruz do Escalvado",
+    "Santa Margarida",
+    "Santana do Manhuaçu",
+    "Santana dos Montes",
+    "Santo Antônio do Grama",
+    "São Geraldo",
+    "São João do Manhuaçu",
+    "São José do Mantimento",
+    "São Miguel do Anta",
+    "São Pedro dos Ferros",
+    "Sem-Peixe",
+    "Senador Firmino",
+    "Senhora de Oliveira",
+    "Senhora dos Remédios",
+    "Sericita",
+    "Simonésia",
+    "Teixeiras",
+    "Ubá",
+    "Urucânia",
+    "Vermelho Novo",
+    "Viçosa"
+   ]
+  },
+  "acordo_rio_doce_49.csv": {
+   "MG": [
+    "Aimorés",
+    "Alpercata",
+    "Barra Longa",
+    "Belo Oriente",
+    "Bom Jesus do Galho",
+    "Bugre",
+    "Caratinga",
+    "Conselheiro Pena",
+    "Coronel Fabriciano",
+    "Córrego Novo",
+    "Dionísio",
+    "Fernandes Tourinho",
+    "Galiléia",
+    "Governador Valadares",
+    "Iapu",
+    "Ipaba",
+    "Ipatinga",
+    "Itueta",
+    "Mariana",
+    "Marliéria",
+    "Naque",
+    "Ouro Preto",
+    "Periquito",
+    "Pingo-d'Água",
+    "Ponte Nova",
+    "Raul Soares",
+    "Resplendor",
+    "Rio Casca",
+    "Rio Doce",
+    "Santa Cruz do Escalvado",
+    "Santana do Paraíso",
+    "São Domingos do Prata",
+    "São José do Goiabal",
+    "São Pedro dos Ferros",
+    "Sem-Peixe",
+    "Sobrália",
+    "Timóteo",
+    "Tumiritinga"
+   ],
+   "ES": [
+    "Anchieta",
+    "Aracruz",
+    "Baixo Guandu",
+    "Colatina",
+    "Conceição da Barra",
+    "Fundão",
+    "Linhares",
+    "Marilândia",
+    "São Mateus",
+    "Serra",
+    "Sooretama"
+   ]
   }
- }
+ },
+ "_publico": "Quem pode propor (filtro do mapa): org = associação, ONG, fundação ou cooperativa sem fins lucrativos; com = grupo comunitário ou família; pref = prefeitura ou consórcio de municípios; pub = órgão público estadual ou federal; prod = produtor rural; pesq = universidade ou pesquisador; emp = empresa. Lista vazia = ainda não definido no edital.",
+ "_tipos": "Tipo de edital (filtro do mapa, campo opcional 'tipos'): restauracao = restauração e meio ambiente; cultura = cultura; social = direitos e social; renda = renda e produção; cidade = cidade e gestão pública (iluminação, defesa civil, saneamento, planejamento urbano). Sem o campo = restauracao."
 }

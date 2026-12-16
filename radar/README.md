@@ -1,6 +1,6 @@
 # Radar GEO HORUS
 
-Página pública (rota planejada: geohorus.com/radar/) com quatro abas: **Editais**, **Notícias**, **Videoaulas** e **Cursos grátis**.
+Página pública (geohorus.com/radar/) com as abas **Editais**, **Mapa**, **Notícias**, **Videoaulas**, **Cursos grátis** e **Dados e ferramentas**.
 
 | Arquivo | O que é | Quem mexe |
 |---|---|---|
@@ -10,6 +10,7 @@ Página pública (rota planejada: geohorus.com/radar/) com quatro abas: **Editai
 | `novidades.json` | notícias e vídeos encontrados | **só o robô** |
 | `internacional.json` | chamadas de financiamento da **Europa** e da **América do Norte**, lista curta com texto em pt e en, conferida na fonte oficial | à mão, de 15 em 15 dias (rotina do mapa de editais) |
 | `cursos.json` | cursos GRATUITOS de governo, órgão público, universidade ou organismo internacional (nada de concorrente privado); texto curto próprio + link oficial | à mão |
+| `dados.json` | aba **Dados e ferramentas**: programas de SIG grátis e onde baixar dado aberto oficial, Brasil e Europa (`areas`, `tema`, `pais`). `conferido: null` aparece com ⚠️; `status: em_breve` aparece sem link. Lista-mãe = base GEO HORUS de fontes; aqui só o recorte "onde baixar" | gerado por `scripts/gera_dados.py` (15/12/2026; +5 itens de Cidades e Censo em 16/12) |
 | `scripts/atualizar_radar.py` | o robô: lê as fontes, filtra por tema e grava `novidades.json` | código |
 
 ## Idioma e região (13/12/2026)
@@ -31,6 +32,14 @@ Página pública (rota planejada: geohorus.com/radar/) com quatro abas: **Editai
 - Notícia fica 60 dias; vídeo, 180 dias. No máximo 8 itens novos por fonte por rodada.
 - Fonte fora do ar não derruba as outras; se nenhuma responder, o arquivo não muda.
 
+## Aviso de edital novo (15/12/2026)
+Quando uma fonte publica uma chamada (edital, prêmio, chamamento no título) do Brasil que ainda não está em
+`mapa-editais/editais.json`, o robô a coloca em `editais_para_conferir` dentro de `novidades.json` (fica 45 dias).
+Se a chamada é dos últimos 7 dias, o workflow abre um aviso (issue) no GitHub, no máximo 3 por rodada; o GitHub
+manda e-mail ao dono do repositório. **Nada entra no mapa sozinho**: uma pessoa confere na fonte oficial e cadastra
+à mão, ou fecha o aviso. O robô também lê RSS 1.0 (RDF), formato do gov.br; por isso o Ibama passou a usar o feed
+geral `gov.br/ibama/pt-br/RSS` (fotos e arquivos são ignorados).
+
 ## Tirar um item do ar
 Cole o link dele na lista `ocultar` de `fontes.json`. Na próxima rodada ele some (ou rode o robô na hora).
 
@@ -43,3 +52,9 @@ Abrir http://localhost:8000/radar/
 
 ## Publicar
 Precisa do OK do Paulo. Depois do merge na main, falta a rota `/radar/*` no Worker da Cloudflare (igual à de `/passeio-3d/*`).
+
+## Aba Dados e ferramentas (15/12/2026)
+- Pedido do Paulo: ferramentas GIS gratuitas e bases de dados abertas, uma versão Brasil e outra Europa.
+- Link direto: `geohorus.com/radar/#dados` (Brasil) e `geohorus.com/radar/?r=eu#dados` (Europa). América do Norte não tem a aba.
+- Filtro por tema; na Europa também por país (União Europeia, Mundo todo, Portugal, Espanha).
+- Regra: só link oficial (governo, universidade, organismo internacional, agência espacial, projeto aberto reconhecido). Link que não abriu da nossa verificação fica com ⚠️ até alguém conferir e pôr a data em `conferido`.

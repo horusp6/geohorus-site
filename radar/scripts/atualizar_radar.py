@@ -38,7 +38,11 @@ NS = {
     "atom": "http://www.w3.org/2005/Atom",
     "yt": "http://www.youtube.com/xml/schemas/2015",
     "media": "http://search.yahoo.com/mrss/",
+    "rss1": "http://purl.org/rss/1.0/",
+    "dc": "http://purl.org/dc/elements/1.1/",
 }
+DIAS_CANDIDATO = 45            # edital "para conferir" sai da lista depois disso
+MAX_AVISOS = 3                 # no máximo 3 avisos (issues) por rodada, para nunca virar spam
 
 
 # ---------------------------------------------------------------- utilidades
@@ -125,7 +129,17 @@ def ler_feed(dados):
                 "data": ler_data(texto(it, "pubDate")),
                 "apoio": texto(it, "description") + " " + cats,
             })
-    else:  # Atom (gov.br e YouTube)
+    elif raiz.find("rss1:item", NS) is not None:  # RSS 1.0 / RDF (ex.: notícias do Ibama no gov.br)
+        for it in raiz.findall("rss1:item", NS):
+            if texto(it, "dc:type").strip() in ("Image", "File", "Folder"):  # gov.br mistura fotos e arquivos com as notícias
+                continue
+            itens.append({
+                "titulo": texto(it, "rss1:title"),
+                "link": texto(it, "rss1:link") or it.get("{http://www.w3.org/1999/02/22-rdf-syntax-ns#}about", ""),
+                "data": ler_data(texto(it, "dc:date")),
+                "apoio": texto(it, "rss1:description") + " " + texto(it, "dc:subject"),
+            })
+    else:  # Atom (YouTube e outros)
         for en in raiz.findall("atom:entry", NS):
             link = ""
             for l in en.findall("atom:link", NS):
@@ -231,9 +245,36 @@ def juntar(novos, antigos, dias, agora, ocultar, maximo):
     return sorted(lista, key=lambda x: (x["data"], x["titulo"]), reverse=True)
 
 
+def editais_para_conferir(noticias, antigos, editais, agora):
+    """Chamadas do Brasil que apareceram nas fontes e ainda NÃO estão no editais.json do mapa.
+    Só sugere: nada entra no mapa sem a conferência de uma pessoa na fonte oficial."""
+    conhecidos_links = {e.get("link", "") for e in editais}
+    nomes = [normalizar(e.get("curto", "")).split(" (")[0].strip() for e in editais]
+    nomes = [n for n in nomes if len(n) >= 6]
+    limite = (agora - dt.timedelta(days=DIAS_CANDIDATO)).strftime("%Y-%m-%d")
+    hoje = agora.strftime("%Y-%m-%d")
+    recente = (agora - dt.timedelta(days=7)).strftime("%Y-%m-%d")
+    vistos = {c["link"]: c for c in antigos if c.get("visto_em", "") >= limite}
+    novos = []
+    for n in noticias:
+        if not n.get("chamada") or n.get("area", "br") != "br" or n["link"] in conhecidos_links:
+            continue
+        t = normalizar(n["titulo"])
+        if any(nm in t for nm in nomes):
+            continue
+        if n["link"] not in vistos:
+            c = {"titulo": n["titulo"], "link": n["link"], "data": n["data"], "fonte_nome": n["fonte_nome"], "visto_em": hoje}
+            vistos[n["link"]] = c
+            if n["data"] >= recente:  # só avisa o que é recente; item velho entra na lista sem aviso
+                novos.append(c)
+    lista = sorted(vistos.values(), key=lambda c: (c["visto_em"], c["data"]), reverse=True)
+    return lista, novos
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pasta", default=str(Path(__file__).resolve().parents[1]), help="pasta com fontes.json (padrão: radar/)")
+    ap.add_argument("--novos", help="grava aqui (JSON) os editais para conferir que apareceram nesta rodada, para o aviso do GitHub")
     args = ap.parse_args()
     pasta = Path(args.pasta)
 
@@ -252,18 +293,27 @@ def main():
         print("Nenhuma fonte respondeu; novidades.json não foi alterado.", file=sys.stderr)
         return 1
 
+    noticias_final = juntar(noticias, antigo.get("noticias", []), DIAS_NOTICIA, agora, ocultar, MAX_NOTICIAS)
+    arq_ed = pasta.parent / "mapa-editais" / "editais.json"
+    editais = json.loads(arq_ed.read_text(encoding="utf-8")).get("editais", []) if arq_ed.exists() else []
+    conferir, novos_conf = editais_para_conferir(noticias_final, antigo.get("editais_para_conferir", []), editais, agora)
+    if args.novos:
+        Path(args.novos).write_text(json.dumps(novos_conf[:MAX_AVISOS], ensure_ascii=False), encoding="utf-8")
+
     saida = {
         "atualizado": agora.strftime("%Y-%m-%dT%H:%MZ"),
         "_aviso": "Gerado pelo robô radar/scripts/atualizar_radar.py. Não editar à mão: para tirar um item, use 'ocultar' em fontes.json.",
         "temas": {k: v["rotulo"] for k, v in cfg["temas"].items()},
         "temas_en": {k: v.get("rotulo_en", v["rotulo"]) for k, v in cfg["temas"].items()},
-        "noticias": juntar(noticias, antigo.get("noticias", []), DIAS_NOTICIA, agora, ocultar, MAX_NOTICIAS),
+        "noticias": noticias_final,
+        # chamadas vistas nas fontes que ainda não estão no mapa: só para a GEO HORUS conferir, nunca entram sozinhas
+        "editais_para_conferir": conferir,
         "videos": juntar(videos, antigo.get("videos", []), DIAS_VIDEO, agora, ocultar, MAX_VIDEOS),
         "fontes_ok": rel["ok"],
         "fontes_erro": rel["erro"],
     }
     arq.write_text(json.dumps(saida, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"{len(saida['noticias'])} notícias, {len(saida['videos'])} vídeos; fontes com erro: {[e['fonte'] for e in rel['erro']]}")
+    print(f"{len(saida['noticias'])} notícias, {len(saida['videos'])} vídeos, {len(conferir)} editais para conferir ({len(novos_conf)} novos); fontes com erro: {[e['fonte'] for e in rel['erro']]}")
     return 0
 
 
