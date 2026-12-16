@@ -1,6 +1,6 @@
 {
- "_como_editar": "Ferramentas GIS gratuitas e onde baixar dados abertos (aba 'Dados e ferramentas' do Radar). Lista-mãe = FONTES VIVAS da SESHAT (Drive, DIVULGAÇÃO OFICIAL); aqui fica só o recorte 'onde baixar'. Só link oficial (governo, universidade, organismo internacional, agência espacial ou projeto aberto reconhecido). 'conferido' = data em que o link abriu; null = não conferido (a página mostra ⚠️). 'areas' = br/eu; 'pais' (Europa) = ue/pt/es. status 'em_breve' = sem link ainda. Gerado por scripts/gera_dados.py da thread do THOTH; textos finais passam pela SESHAT.",
- "atualizado": "2026-12-15",
+ "_como_editar": "Ferramentas GIS gratuitas e onde baixar dados abertos (aba 'Dados e ferramentas' do Radar). Lista-mãe = base GEO HORUS de fontes; aqui fica só o recorte 'onde baixar'. Só link oficial (governo, universidade, organismo internacional, agência espacial ou projeto aberto reconhecido). 'conferido' = data em que o link abriu; null = não conferido (a página mostra ⚠️). 'areas' = br/eu; 'pais' (Europa) = ue/pt/es. status 'em_breve' = sem link ainda. Gerado por scripts/gera_dados.py.",
+ "atualizado": "2026-12-16",
  "temas": {
   "programas": [
    "Programas grátis",
@@ -41,6 +41,10 @@
   "fundiario": [
    "CAR e imóveis rurais",
    "Rural land registry"
+  ],
+  "cidade": [
+   "Cidades e Censo",
+   "Cities and census"
   ],
   "clima": [
    "Clima",
@@ -995,6 +999,94 @@
    "conferido": null,
    "texto_en": "Embargoed areas and environmental fines as open data.",
    "como_en": "Ibama open data portal."
+  },
+  {
+   "id": "ibge-pgi-entorno",
+   "tipo": "dados",
+   "tema": "cidade",
+   "areas": [
+    "br"
+   ],
+   "nome": "Censo 2022: infraestrutura da rua por face de quadra",
+   "quem": "IBGE (Plataforma Geográfica Interativa)",
+   "texto": "Mapa do entorno dos domicílios rua a rua, por face de quadra: calçada, rampa, obstáculo na calçada, iluminação, pavimentação, bueiro, arborização, ponto de ônibus, ciclovia e capacidade da via. Bom para plano diretor, arborização urbana e diagnóstico de bairro.",
+   "como": "Abra o mapa interativo e escolha o tema no Sumário. A mesma plataforma reúne outros produtos do IBGE (Atlas de Saneamento, áreas urbanizadas, população em área de risco).",
+   "link": "https://www.ibge.gov.br/apps/PUED/2022/#/home/",
+   "conferido": "2026-12-16",
+   "aviso": "Por face de quadra, só consulta no mapa (sem download). Para baixar, use a versão por setor censitário.",
+   "nome_en": "2022 Census: street infrastructure by block face",
+   "quem_en": "IBGE (Interactive Geographic Platform)",
+   "texto_en": "Street-by-street map of the surroundings of homes, by block face: sidewalks, ramps, lighting, paving, storm drains, street trees, bus stops, bike lanes.",
+   "como_en": "Open the interactive map and pick a theme in the side menu.",
+   "aviso_en": "Block-face data is view-only on the map; downloads are by census tract."
+  },
+  {
+   "id": "ibge-entorno-setores",
+   "tipo": "dados",
+   "tema": "cidade",
+   "areas": [
+    "br"
+   ],
+   "nome": "Censo 2022: entorno dos domicílios por setor (download)",
+   "quem": "IBGE",
+   "texto": "Os mesmos itens do entorno (calçada, arborização, iluminação, bueiro etc.) em percentual por setor censitário, com a malha já junta: um GeoPackage do Brasil inteiro, mais tabelas por setor, bairro e município.",
+   "como": "Pasta do Censo 2022 no servidor do IBGE: o GeoPackage nacional tem cerca de 350 MB; para um só município, recorte no QGIS.",
+   "link": "https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Dados_percentuais_das_Caracteristicas_urbanisticas_do_entorno_dos_domicilios/",
+   "conferido": "2026-12-16",
+   "nome_en": "2022 Census: surroundings of homes by census tract (download)",
+   "texto_en": "Same street-infrastructure items as percentages per census tract, with geometry: one national GeoPackage plus tables by tract, neighbourhood and municipality.",
+   "como_en": "IBGE census folder; the national GeoPackage is about 350 MB, clip it in QGIS."
+  },
+  {
+   "id": "ibge-faces-logradouros",
+   "tipo": "dados",
+   "tema": "cidade",
+   "areas": [
+    "br"
+   ],
+   "nome": "Base de Faces de Logradouros",
+   "quem": "IBGE",
+   "texto": "As faces de quadra e os nomes de rua de todas as cidades do país, usadas no Censo 2022. Serve de base de arruamento quando a prefeitura não tem.",
+   "como": "Baixe por estado e município em shapefile ou JSON (edição 2022, resultados preliminares).",
+   "link": "https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais/28971-base-de-facesde-logradouros-do-brasil.html",
+   "conferido": "2026-12-16",
+   "nome_en": "Street block-face base",
+   "texto_en": "Block faces and street names for every Brazilian city, used in the 2022 Census.",
+   "como_en": "Download by state and municipality as shapefile or JSON."
+  },
+  {
+   "id": "ibge-cnefe",
+   "tipo": "dados",
+   "tema": "cidade",
+   "areas": [
+    "br"
+   ],
+   "nome": "CNEFE 2022: endereços com coordenadas",
+   "quem": "IBGE",
+   "texto": "Cadastro de endereços do Censo 2022 com coordenada de cada endereço e a espécie (domicílio, estabelecimento de saúde, ensino, religioso, agropecuário). Bom para mapear escolas, postos de saúde e templos de um município.",
+   "como": "Pasta Coordenadas_enderecos, um arquivo por município ou estado.",
+   "link": "https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/",
+   "conferido": "2026-12-16",
+   "nome_en": "CNEFE 2022: geocoded addresses",
+   "texto_en": "2022 Census address register with coordinates and address type (home, health, school, religious, farm).",
+   "como_en": "Coordenadas_enderecos folder, one file per municipality or state."
+  },
+  {
+   "id": "ibge-setores-atributos",
+   "tipo": "dados",
+   "tema": "cidade",
+   "areas": [
+    "br"
+   ],
+   "nome": "Censo 2022: setores censitários com dados",
+   "quem": "IBGE",
+   "texto": "Malha de setores, bairros e distritos do Censo 2022 já com população, domicílios e outros resultados no atributo. Abre direto no QGIS para fazer mapa temático.",
+   "como": "Pasta malha_com_atributos (setores, bairros, distritos), com dicionário de dados.",
+   "link": "https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/malha_com_atributos/",
+   "conferido": "2026-12-16",
+   "nome_en": "2022 Census tracts with attributes",
+   "texto_en": "Census tracts, neighbourhoods and districts with population and household results already joined.",
+   "como_en": "malha_com_atributos folder, with a data dictionary."
   },
   {
    "id": "inmet",

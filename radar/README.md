@@ -10,7 +10,7 @@ Página pública (geohorus.com/radar/) com as abas **Editais**, **Mapa**, **Not�
 | `novidades.json` | notícias e vídeos encontrados | **só o robô** |
 | `internacional.json` | chamadas de financiamento da **Europa** e da **América do Norte**, lista curta com texto em pt e en, conferida na fonte oficial | à mão, de 15 em 15 dias (rotina do mapa de editais) |
 | `cursos.json` | cursos GRATUITOS de governo, órgão público, universidade ou organismo internacional (nada de concorrente privado); texto curto próprio + link oficial | à mão |
-| `dados.json` | aba **Dados e ferramentas**: programas de SIG grátis e onde baixar dado aberto oficial, Brasil e Europa (`areas`, `tema`, `pais`). `conferido: null` aparece com ⚠️; `status: em_breve` aparece sem link. Lista-mãe = FONTES VIVAS da SESHAT (Drive); aqui só o recorte "onde baixar" | à mão (gerado por script da thread do THOTH em 15/12/2026) |
+| `dados.json` | aba **Dados e ferramentas**: programas de SIG grátis e onde baixar dado aberto oficial, Brasil e Europa (`areas`, `tema`, `pais`). `conferido: null` aparece com ⚠️; `status: em_breve` aparece sem link. Lista-mãe = base GEO HORUS de fontes; aqui só o recorte "onde baixar" | gerado por `scripts/gera_dados.py` (15/12/2026; +5 itens de Cidades e Censo em 16/12) |
 | `scripts/atualizar_radar.py` | o robô: lê as fontes, filtra por tema e grava `novidades.json` | código |
 
 ## Idioma e região (13/12/2026)
@@ -54,7 +54,7 @@ Abrir http://localhost:8000/radar/
 Precisa do OK do Paulo. Depois do merge na main, falta a rota `/radar/*` no Worker da Cloudflare (igual à de `/passeio-3d/*`).
 
 ## Aba Dados e ferramentas (15/12/2026)
-- Pedido do Paulo: ferramentas GIS gratuitas e bases de dados abertas, uma versão Brasil e outra Europa, feita com a SESHAT.
+- Pedido do Paulo: ferramentas GIS gratuitas e bases de dados abertas, uma versão Brasil e outra Europa.
 - Link direto: `geohorus.com/radar/#dados` (Brasil) e `geohorus.com/radar/?r=eu#dados` (Europa). América do Norte não tem a aba.
 - Filtro por tema; na Europa também por país (União Europeia, Mundo todo, Portugal, Espanha).
 - Regra: só link oficial (governo, universidade, organismo internacional, agência espacial, projeto aberto reconhecido). Link que não abriu da nossa verificação fica com ⚠️ até alguém conferir e pôr a data em `conferido`.

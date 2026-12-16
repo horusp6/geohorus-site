@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Gera radar/dados.json (lista de ferramentas GIS gratuitas e de onde baixar dados abertos).
-# Base: FONTES VIVAS da Seshat (14/12), guia COMO_BAIXAR_DADOS_OFICIAIS do curso, fontes testadas no plugin.
+# Base: lista de fontes da GEO HORUS, guia de dados oficiais do curso e fontes testadas no plugin.
 import json, sys
 H = "2026-12-15"
 N = None  # não conferido (aparece com ⚠️)
@@ -267,6 +267,39 @@ L += [
     "Portal de dados abertos do Ibama.","https://dadosabertos.ibama.gov.br/",N,
     texto_en="Embargoed areas and environmental fines as open data.", como_en="Ibama open data portal."),
 ]
+# ---------------- CIDADES E CENSO (entrou em 16/12/2026, post do IBGE) ----------------
+H2 = "2026-12-16"
+FTP22 = "https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/"
+L += [
+ it("ibge-pgi-entorno","dados","cidade",BR,"Censo 2022: infraestrutura da rua por face de quadra","IBGE (Plataforma Geográfica Interativa)",
+    "Mapa do entorno dos domicílios rua a rua, por face de quadra: calçada, rampa, obstáculo na calçada, iluminação, pavimentação, bueiro, arborização, ponto de ônibus, ciclovia e capacidade da via. Bom para plano diretor, arborização urbana e diagnóstico de bairro.",
+    "Abra o mapa interativo e escolha o tema no Sumário. A mesma plataforma reúne outros produtos do IBGE (Atlas de Saneamento, áreas urbanizadas, população em área de risco).","https://www.ibge.gov.br/apps/PUED/2022/#/home/",H2,
+    nome_en="2022 Census: street infrastructure by block face", quem_en="IBGE (Interactive Geographic Platform)",
+    texto_en="Street-by-street map of the surroundings of homes, by block face: sidewalks, ramps, lighting, paving, storm drains, street trees, bus stops, bike lanes.",
+    como_en="Open the interactive map and pick a theme in the side menu.",
+    aviso="Por face de quadra, só consulta no mapa (sem download). Para baixar, use a versão por setor censitário.", aviso_en="Block-face data is view-only on the map; downloads are by census tract."),
+ it("ibge-entorno-setores","dados","cidade",BR,"Censo 2022: entorno dos domicílios por setor (download)","IBGE",
+    "Os mesmos itens do entorno (calçada, arborização, iluminação, bueiro etc.) em percentual por setor censitário, com a malha já junta: um GeoPackage do Brasil inteiro, mais tabelas por setor, bairro e município.",
+    "Pasta do Censo 2022 no servidor do IBGE: o GeoPackage nacional tem cerca de 350 MB; para um só município, recorte no QGIS.",FTP22+"Dados_percentuais_das_Caracteristicas_urbanisticas_do_entorno_dos_domicilios/",H2,
+    nome_en="2022 Census: surroundings of homes by census tract (download)",
+    texto_en="Same street-infrastructure items as percentages per census tract, with geometry: one national GeoPackage plus tables by tract, neighbourhood and municipality.",
+    como_en="IBGE census folder; the national GeoPackage is about 350 MB, clip it in QGIS."),
+ it("ibge-faces-logradouros","dados","cidade",BR,"Base de Faces de Logradouros","IBGE",
+    "As faces de quadra e os nomes de rua de todas as cidades do país, usadas no Censo 2022. Serve de base de arruamento quando a prefeitura não tem.",
+    "Baixe por estado e município em shapefile ou JSON (edição 2022, resultados preliminares).","https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais/28971-base-de-facesde-logradouros-do-brasil.html",H2,
+    nome_en="Street block-face base", texto_en="Block faces and street names for every Brazilian city, used in the 2022 Census.",
+    como_en="Download by state and municipality as shapefile or JSON."),
+ it("ibge-cnefe","dados","cidade",BR,"CNEFE 2022: endereços com coordenadas","IBGE",
+    "Cadastro de endereços do Censo 2022 com coordenada de cada endereço e a espécie (domicílio, estabelecimento de saúde, ensino, religioso, agropecuário). Bom para mapear escolas, postos de saúde e templos de um município.",
+    "Pasta Coordenadas_enderecos, um arquivo por município ou estado.","https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/",H2,
+    nome_en="CNEFE 2022: geocoded addresses", texto_en="2022 Census address register with coordinates and address type (home, health, school, religious, farm).",
+    como_en="Coordenadas_enderecos folder, one file per municipality or state."),
+ it("ibge-setores-atributos","dados","cidade",BR,"Censo 2022: setores censitários com dados","IBGE",
+    "Malha de setores, bairros e distritos do Censo 2022 já com população, domicílios e outros resultados no atributo. Abre direto no QGIS para fazer mapa temático.",
+    "Pasta malha_com_atributos (setores, bairros, distritos), com dicionário de dados.",FTP22+"Agregados_por_Setores_Censitarios/malha_com_atributos/",H2,
+    nome_en="2022 Census tracts with attributes", texto_en="Census tracts, neighbourhoods and districts with population and household results already joined.",
+    como_en="malha_com_atributos folder, with a data dictionary."),
+]
 # ---------------- CLIMA ----------------
 L += [
  it("inmet","dados","clima",BR,"INMET: BDMEP","Instituto Nacional de Meteorologia",
@@ -306,10 +339,10 @@ TEMAS = {
  "imagens":["Imagens de satélite","Satellite imagery"], "relevo":["Relevo","Elevation"],
  "cobertura":["Vegetação e uso da terra","Land cover"], "fogo":["Fogo e desastres","Fire and disasters"],
  "agua":["Água","Water"], "solo":["Solo e geologia","Soil and geology"], "protegidas":["Áreas protegidas e territórios","Protected areas"],
- "fundiario":["CAR e imóveis rurais","Rural land registry"], "clima":["Clima","Climate"], "especies":["Espécies","Species"]}
+ "fundiario":["CAR e imóveis rurais","Rural land registry"], "cidade":["Cidades e Censo","Cities and census"], "clima":["Clima","Climate"], "especies":["Espécies","Species"]}
 PAISES = {"ue":["União Europeia","European Union"], "mundo":["Mundo todo","Worldwide"], "pt":["Portugal","Portugal"], "es":["Espanha","Spain"]}
 saida = {
- "_como_editar": "Ferramentas GIS gratuitas e onde baixar dados abertos (aba 'Dados e ferramentas' do Radar). Lista-mãe = FONTES VIVAS da SESHAT (Drive, DIVULGAÇÃO OFICIAL); aqui fica só o recorte 'onde baixar'. Só link oficial (governo, universidade, organismo internacional, agência espacial ou projeto aberto reconhecido). 'conferido' = data em que o link abriu; null = não conferido (a página mostra ⚠️). 'areas' = br/eu; 'pais' (Europa) = ue/pt/es. status 'em_breve' = sem link ainda. Gerado por scripts/gera_dados.py da thread do THOTH; textos finais passam pela SESHAT.",
- "atualizado": H, "temas": TEMAS, "paises": PAISES, "itens": L}
+ "_como_editar": "Ferramentas GIS gratuitas e onde baixar dados abertos (aba 'Dados e ferramentas' do Radar). Lista-mãe = base GEO HORUS de fontes; aqui fica só o recorte 'onde baixar'. Só link oficial (governo, universidade, organismo internacional, agência espacial ou projeto aberto reconhecido). 'conferido' = data em que o link abriu; null = não conferido (a página mostra ⚠️). 'areas' = br/eu; 'pais' (Europa) = ue/pt/es. status 'em_breve' = sem link ainda. Gerado por scripts/gera_dados.py.",
+ "atualizado": H2, "temas": TEMAS, "paises": PAISES, "itens": L}
 json.dump(saida, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(len(L), "itens;", sum(1 for x in L if "br" in x["areas"]), "BR;", sum(1 for x in L if "eu" in x["areas"]), "EU;", sum(1 for x in L if x["conferido"] is None and x.get("status")!="em_breve"), "sem conferir")
