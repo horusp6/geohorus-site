@@ -213,7 +213,7 @@
    "texto": "Processa grátis, on-line, o arquivo do seu receptor GNSS e devolve a coordenada em SIRGAS 2000. Básico para georreferenciamento.",
    "como": "Envie o arquivo RINEX na página do IBGE-PPP.",
    "link": "https://www.ibge.gov.br/geociencias/informacoes-sobre-posicionamento-geodesico/servicos-para-posicionamento-geodesico/16334-servico-online-para-pos-processamento-de-dados-gnss-ibge-ppp.html",
-   "conferido": null,
+   "conferido": "2026-12-16",
    "texto_en": "Free online processing of your GNSS receiver file, returning SIRGAS 2000 coordinates.",
    "como_en": "Upload the RINEX file on the IBGE-PPP page."
   },
@@ -245,11 +245,9 @@
    "texto": "Malha municipal do ano, Base Cartográfica Contínua 1:250.000 (rios, estradas, localidades), solos, geologia, vegetação e relevo do BDiA.",
    "como": "Página de downloads (pasta por tema). Formatos: shapefile e GeoPackage.",
    "link": "https://www.ibge.gov.br/geociencias/downloads-geociencias.html",
-   "conferido": null,
-   "aviso": "Arquivos baixados do servidor do IBGE em 23/11/2026; a página não abriu da nossa verificação em 15/12.",
+   "conferido": "2026-12-16",
    "texto_en": "Municipal boundaries, 1:250,000 base map (rivers, roads, places), and soil, geology and vegetation maps.",
-   "como_en": "Downloads page, one folder per theme. Shapefile and GeoPackage.",
-   "aviso_en": "Files downloaded from IBGE on 23/11/2026; the page itself was not reachable from our check on 15/12."
+   "como_en": "Downloads page, one folder per theme. Shapefile and GeoPackage."
   },
   {
    "id": "inde",
