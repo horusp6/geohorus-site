@@ -3,6 +3,7 @@
    - internacional.json            (chamadas da Europa e da América do Norte, lista curta conferida à mão)
    - novidades.json                (notícias e vídeos, gerado todo dia pelo robô scripts/atualizar_radar.py; campo "area")
    - cursos.json                   (cursos gratuitos públicos, conferidos à mão; campo "areas")
+   - dados.json                    (ferramentas GIS grátis e onde baixar dados abertos; campos "areas", "tema", "pais")
    Idioma e região: ?lang=pt|en e ?r=br|eu|na no endereço (para mandar o link certo no LinkedIn),
    senão a última escolha da pessoa, senão o idioma e o fuso do navegador.
    Segurança: todo texto vem de fora, então entra na página só por textContent (nunca innerHTML),
@@ -19,7 +20,7 @@ const T = {
   pt: {
     titulo: 'Radar GEO HORUS · editais, notícias e videoaulas de restauração, CAR e geoprocessamento',
     nav_inicio: 'Início', nav_mapa: 'Mapa de editais',
-    sub: 'Editais abertos de restauração, notícias de fontes oficiais, videoaulas e cursos gratuitos de meio ambiente e geoprocessamento. Tudo num lugar, com link para a fonte.',
+    sub: 'Editais abertos de restauração, notícias de fontes oficiais, videoaulas, cursos gratuitos e onde baixar dados abertos de meio ambiente e geoprocessamento. Tudo num lugar, com link para a fonte.',
     ver: 'Ver oportunidades de:', area_br: 'Brasil', area_eu: 'Europa', area_na: 'América do Norte',
     nota_fora: 'Lista curta de chamadas e cursos, conferida na fonte oficial. Os títulos das notícias e dos vídeos ficam no idioma de cada fonte.',
     aba_mapa: 'Mapa', mapa_tit: 'Mapa de comunidades e editais de restauração',
@@ -31,7 +32,7 @@ const T = {
     aba_mapa_eu: 'Mapa', mapa_tit_eu: 'Europa: áreas protegidas e chamadas de restauração',
     mapa_txt_eu: 'Quanto de cada país da União Europeia já é área protegida (Natura 2000 e áreas nacionais) e as chamadas abertas que financiam restauração. Versão simples, só com dado oficial.',
     mapa_num_eu: (e) => ['27 países da UE', 'área protegida: Eurostat 2024', e === 1 ? '1 chamada aberta agora' : `${e} chamadas abertas agora`],
-    aba_editais: 'Editais', aba_noticias: 'Notícias', aba_videos: 'Videoaulas', aba_cursos: 'Cursos grátis',
+    aba_editais: 'Editais', aba_noticias: 'Notícias', aba_videos: 'Videoaulas', aba_cursos: 'Cursos grátis', aba_dados: 'Dados e ferramentas',
     carregando: 'carregando…', atualizado: 'Atualizado em ', sem_robo: 'sem conexão com o robô agora',
     ed_nota_br: 'Editais conferidos pela GEO HORUS na fonte oficial. Edital com prazo vencido sai da lista sozinho. Leia sempre o edital oficial antes de montar uma proposta.',
     ed_nota_fora: 'Chamadas de financiamento conferidas pela GEO HORUS na fonte oficial. A lista é curta e não cobre tudo: leia sempre a página oficial antes de montar uma proposta.',
@@ -54,6 +55,11 @@ const T = {
     sem_videos: 'Nenhum vídeo novo nos últimos meses.',
     sem_videos_fora: 'Nenhum vídeo de satélite ou meio ambiente nos canais oficiais desta região nas últimas semanas. Veja a aba Cursos grátis.',
     cur_todos: 'Todos', cur_br: 'Brasil · público', cur_int: 'Internacional', cur_ong: 'Sem fins lucrativos',
+    dados_nota: 'Programas de SIG gratuitos e onde baixar dados abertos oficiais: limites, imagens de satélite, relevo, vegetação, água, solo, áreas protegidas e mais. Cada link leva ao site oficial de quem produz o dado.',
+    dados_nota_eu: 'Programas de SIG gratuitos e onde baixar dados abertos oficiais da Europa, com destaque para Portugal e Espanha. Cada link leva ao site oficial de quem produz o dado.',
+    dados_todos: 'Todos', dados_tudo_pais: 'Todos os países', ver_dados: 'Abrir o site oficial', em_breve: 'Em breve',
+    nao_conferido: '⚠️ Link ainda não conferido pela GEO HORUS', sem_dados: 'Lista em breve.', erro_dados: 'Não deu para carregar a lista agora.',
+    tipo_ferramenta: 'Programa', tipo_dados: 'Dados',
     ver_cursos: 'Ver os cursos', sem_cursos: 'Cursos em breve.', erro_cursos: 'Não deu para carregar os cursos agora.',
     cta_br: ['Achou um edital ou tem um problema com CAR, georreferenciamento ou licença?', ' A GEO HORUS ajuda a montar o mapa, a proposta e a documentação.'],
     cta_fora: ['Achou uma chamada lá fora e precisa de mapa ou dado do Brasil?', ' A GEO HORUS faz o mapa, a análise por satélite e o levantamento de campo no Nordeste.'],
@@ -62,7 +68,7 @@ const T = {
   en: {
     titulo: 'GEO HORUS Radar · funding calls, news, video lessons and free courses on restoration and geospatial work',
     nav_inicio: 'Home', nav_mapa: 'Brazil funding map',
-    sub: 'Open funding calls, news from official sources, video lessons and free courses on the environment, restoration and geospatial work. One place, with a link to every source.',
+    sub: 'Open funding calls, news from official sources, video lessons, free courses and where to download open data on the environment, restoration and geospatial work. One place, with a link to every source.',
     ver: 'Show opportunities in:', area_br: 'Brazil', area_eu: 'Europe', area_na: 'North America',
     nota_br_en: 'Brazilian listings come from Brazilian sources and stay in Portuguese.',
     nota_fora: 'A short list of calls and courses, checked at the official source. News and video titles stay in each source’s language.',
@@ -75,7 +81,7 @@ const T = {
     aba_mapa_eu: 'Map', mapa_tit_eu: 'Europe: protected land and restoration funding',
     mapa_txt_eu: 'How much of each EU country is already protected (Natura 2000 plus national areas) and which restoration funding calls are open. A simple version, official data only.',
     mapa_num_eu: (e) => ['27 EU countries', 'protected land: Eurostat 2024', e === 1 ? '1 call open now' : `${e} calls open now`],
-    aba_editais: 'Funding calls', aba_noticias: 'News', aba_videos: 'Video lessons', aba_cursos: 'Free courses',
+    aba_editais: 'Funding calls', aba_noticias: 'News', aba_videos: 'Video lessons', aba_cursos: 'Free courses', aba_dados: 'Data and tools',
     carregando: 'loading…', atualizado: 'Updated ', sem_robo: 'the update robot is offline right now',
     ed_nota_br: 'Brazilian calls checked by GEO HORUS at the official source, shown as published (in Portuguese). Calls drop off the list when the deadline passes.',
     ed_nota_fora: 'Funding calls checked by GEO HORUS at the official source. The list is short and not complete, so always read the official page before you write a proposal.',
@@ -98,6 +104,11 @@ const T = {
     sem_videos: 'No new videos in recent months.',
     sem_videos_fora: 'No satellite or environment videos from this region’s official channels in recent weeks. See the Free courses tab.',
     cur_todos: 'All', cur_br: 'Brazil · public', cur_int: 'International', cur_ong: 'Non-profit',
+    dados_nota: 'Free GIS software and where to download official open data: boundaries, satellite imagery, elevation, land cover, water, soil, protected areas and more. Every link goes to the official source.',
+    dados_nota_eu: 'Free GIS software and where to download official open data in Europe, with a focus on Portugal and Spain. Every link goes to the official source.',
+    dados_todos: 'All', dados_tudo_pais: 'All countries', ver_dados: 'Open the official site', em_breve: 'Coming soon',
+    nao_conferido: '⚠️ Link not yet checked by GEO HORUS', sem_dados: 'List coming soon.', erro_dados: 'The list could not load right now.',
+    tipo_ferramenta: 'Software', tipo_dados: 'Data',
     ver_cursos: 'See the courses', sem_cursos: 'Courses coming soon.', erro_cursos: 'The courses could not load right now.',
     cta_br: ['Working on a project in Brazil?', ' GEO HORUS does satellite mapping, land and environmental data and field surveys in Northeast Brazil.'],
     cta_fora: ['Working on a project in Brazil?', ' GEO HORUS does satellite mapping, land and environmental data and field surveys in Northeast Brazil.'],
@@ -169,9 +180,10 @@ function vazio(alvo, msg) { alvo.replaceChildren(el('div', { class: 'vazio' }, m
 function daArea(it) { const a = it.area || 'br'; return a === area || (a === 'int' && area !== 'br'); }
 
 /* ---------- abas (com #endereço para poder mandar o link de uma aba) ---------- */
-const ABAS = ['editais', 'mapa', 'noticias', 'videos', 'cursos'];
+const ABAS = ['editais', 'mapa', 'noticias', 'videos', 'cursos', 'dados'];
 const temMapa = () => area === 'br' || area === 'eu'; // Brasil: mapa de comunidades; Europa: mapa simples por país. América do Norte ainda não tem.
-const abasDaArea = () => ABAS.filter((a) => a !== 'mapa' || temMapa());
+const temDados = () => area === 'br' || area === 'eu'; // Dados e ferramentas: Brasil e Europa (América do Norte ainda não tem)
+const abasDaArea = () => ABAS.filter((a) => (a !== 'mapa' || temMapa()) && (a !== 'dados' || temDados()));
 function abrir(aba) {
   if (!abasDaArea().includes(aba)) aba = 'editais';
   for (const a of ABAS) {
@@ -180,6 +192,7 @@ function abrir(aba) {
     $('p-' + a).hidden = a !== aba;
   }
   $('t-mapa').hidden = !temMapa();
+  $('t-dados').hidden = !temDados();
   $('t-mapa').firstElementChild.textContent = t(area === 'eu' ? 'aba_mapa_eu' : 'aba_mapa');
   if (aba === 'mapa') mapa();
 }
@@ -398,6 +411,64 @@ async function cursos() {
   }
 }
 
+/* ---------- Dados e ferramentas (lista conferida à mão em dados.json) ----------
+   Ferramentas GIS gratuitas e onde baixar dado aberto oficial. Filtro por tema e, na Europa, por país.
+   Link não conferido aparece com aviso; item "em_breve" aparece sem link. */
+async function dados() {
+  const alvo = $('dad-lista');
+  const box = $('dad-filtros');
+  const boxPais = $('dad-paises');
+  $('dad-nota').textContent = t(area === 'eu' ? 'dados_nota_eu' : 'dados_nota');
+  if (!temDados()) { box.replaceChildren(); boxPais.replaceChildren(); alvo.replaceChildren(); $('n-dados').textContent = ''; return; }
+  try {
+    const D = await lerJson('dados.json');
+    const nomeTema = (k) => ((D.temas || {})[k] || [k, k])[lang === 'en' ? 1 : 0];
+    const nomePais = (k) => ((D.paises || {})[k] || [k, k])[lang === 'en' ? 1 : 0];
+    const lista = (D.itens || []).filter((x) => (x.areas || ['br']).includes(area));
+    $('n-dados').textContent = lista.length || '';
+    if (!lista.length) { box.replaceChildren(); boxPais.replaceChildren(); return vazio(alvo, t('sem_dados')); }
+    const cards = lista.map((x) => {
+      const meta = el('div', { class: 'meta' },
+        el('span', { class: 'tag ' + (x.tipo === 'ferramenta' ? 'int' : 'gov') }, nomeTema(x.tema)),
+        area === 'eu' && x.pais ? el('span', { class: 'tag' }, nomePais(x.pais)) : null,
+        el('span', {}, campo(x, 'quem')));
+      const acoes = x.status === 'em_breve' || !linkOk(x.link)
+        ? el('div', { class: 'acoes' }, el('span', { class: 'tag soon' }, t('em_breve')))
+        : el('div', { class: 'acoes' }, aExterno(x.link, t('ver_dados'), 'btn cheio'));
+      const rodape = x.status === 'em_breve' ? null
+        : x.conferido ? el('div', { class: 'meta' }, t('conferido') + data(x.conferido))
+        : el('div', { class: 'meta aviso' }, t('nao_conferido'));
+      return el('article', { class: 'card', 'data-tema': x.tema, 'data-pais': x.pais || '' }, meta,
+        el('h3', {}, campo(x, 'nome')), el('p', { class: 'txt' }, campo(x, 'texto')),
+        campo(x, 'como') ? el('p', { class: 'como' }, campo(x, 'como')) : null,
+        campo(x, 'aviso') ? el('div', { class: 'meta aviso' }, '⚠️ ' + campo(x, 'aviso')) : null,
+        rodape, acoes);
+    });
+    alvo.replaceChildren(...cards);
+    // filtros: tema (sempre) e país (só Europa); os dois se somam
+    let fTema = '', fPais = '';
+    const aplicar = () => { for (const c of cards) c.hidden = !((fTema === '' || c.dataset.tema === fTema) && (fPais === '' || c.dataset.pais === fPais)); };
+    const temas = Object.keys(D.temas || {}).filter((k) => lista.some((x) => x.tema === k));
+    const botoes = (alvoBox, ops, cb) => {
+      alvoBox.replaceChildren(...ops.map(([k, rot], i) => el('button', { type: 'button', 'data-f': k, 'aria-pressed': String(i === 0) }, rot)));
+      alvoBox.onclick = (ev) => {
+        const b = ev.target.closest('button[data-f]');
+        if (!b) return;
+        for (const y of alvoBox.children) y.setAttribute('aria-pressed', String(y === b));
+        cb(b.dataset.f); aplicar();
+      };
+    };
+    botoes(box, [['', t('dados_todos')], ...temas.map((k) => [k, nomeTema(k)])], (v) => { fTema = v; });
+    if (area === 'eu') {
+      const paises = Object.keys(D.paises || {}).filter((k) => lista.some((x) => x.pais === k));
+      botoes(boxPais, [['', t('dados_tudo_pais')], ...paises.map((k) => [k, nomePais(k)])], (v) => { fPais = v; });
+    } else boxPais.replaceChildren();
+  } catch (err) {
+    box.replaceChildren(); boxPais.replaceChildren();
+    vazio(alvo, t('erro_dados'));
+  }
+}
+
 /* ---------- Mapa: nada pesado até a pessoa abrir a aba ----------
    Brasil: /mapa-editais/?embed=1 (comunidades, base de 3 MB). Europa: /mapa-editais/europa.html?embed=1 (~120 KB).
    No computador a aba põe o mapa numa moldura (iframe). No celular mostra o cartão e o botão abre o mapa em tela cheia. */
@@ -457,5 +528,6 @@ function tudo() {
   editais();
   novidades();
   cursos();
+  dados();
 }
 tudo();
