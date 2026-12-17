@@ -1,0 +1,31 @@
+# Worker separado do site: só cuida do alerta de editais.
+# Publicar SÓ pelo Predator (regra do Paulo). Passo a passo no README desta pasta.
+name = "geohorus-alertas"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Atende só /api/alertas/* no domínio do site; o resto continua no Worker geohorus-site.
+routes = [
+  { pattern = "geohorus.com/api/alertas/*", zone_name = "geohorus.com" }
+]
+
+# Todo dia às 12:17 UTC (9:17 em Brasília). Cada pessoa recebe no máximo 1 e-mail por semana no plano grátis.
+[triggers]
+crons = ["17 12 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "geohorus-alertas"
+database_id = "COLAR_AQUI_O_ID_DO_D1"   # aparece ao criar o banco: wrangler d1 create geohorus-alertas
+
+[vars]
+SITE = "https://geohorus.com"
+EDITAIS_URL = "https://raw.githubusercontent.com/horusp6/geohorus-site/main/mapa-editais/editais.json"
+REMETENTE = "alertas@geohorus.com"
+REMETENTE_NOME = "GEO HORUS · Alerta de editais"
+LIMITE_DIA = "280"          # Brevo grátis = 300 e-mails/dia; sobra margem para as confirmações
+ACEITE_VERSAO = "2026-12-17"
+
+# Segredos (NUNCA neste arquivo). O Paulo cola no painel do Cloudflare ou com:
+#   wrangler secret put BREVO_KEY
+#   wrangler secret put TURNSTILE_SECRET
