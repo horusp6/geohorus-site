@@ -446,6 +446,23 @@ const edlist=document.getElementById('edlist');
   edlist.appendChild(d);
 });
 edlist.before(quemBar('q1',true));
+/* ---------- Dinheiro no estado: fontes permanentes (estados.json) ---------- */
+let DIN=null, dinLoading=false;
+const DINT=[['credito','Crédito (empréstimo)'],['pesquisa','Pesquisa e extensão'],['prefeitura','Para a prefeitura'],['psa','Pagamento por serviços ambientais'],['cultura','Cultura']];
+function renderDin(){
+  const box=document.getElementById('dinest'); if(!box) return;
+  if(st.uf==='ALL'){box.innerHTML='<p class="dinhint">Escolha um estado para ver também os bancos, fundos e programas permanentes dele (crédito, pesquisa, ICMS Ecológico).</p>';return;}
+  if(!DIN){ if(!dinLoading){dinLoading=true;fetch('estados.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{DIN=j||{ufs:{}};renderDin();}).catch(()=>{DIN={ufs:{}};});} box.innerHTML='';return; }
+  const L=(DIN.ufs||{})[st.uf]||[]; const nome=UFI[st.uf]?UFI[st.uf].nome:st.uf;
+  if(!L.length){box.innerHTML='';return;}
+  let h=`<details class="din"><summary>Dinheiro em ${esc(nome)}: fontes permanentes <small>(${L.length})</small></summary>`;
+  DINT.forEach(([k,lab])=>{const it=L.filter(x=>x.t===k); if(!it.length) return;
+    h+=`<h4>${lab}</h4><ul>`+it.map(x=>`<li>${x.l?`<a href="${esc(x.l)}" target="_blank" rel="noopener">${esc(x.n)}</a>`:`<b>${esc(x.n)}</b>`}<br>${esc(x.d)}${x.fonte?`<br><span class="src2">Fonte: ${esc(x.fonte)}</span>`:''}${x.conferir?(x.l?'<br><span class="warn">⚠️ o site não abriu para nós em 17/12; confira o endereço</span>':'<br><span class="warn">⚠️ não achamos o site oficial; procure pelo nome</span>'):''}</li>`).join('')+'</ul>';});
+  h+=`<p class="nt">Não são editais com prazo: são fontes fixas do estado. As regras mudam; confira no site oficial. Atualizado em ${dbr(DIN.atualizado)}.</p></details>`;
+  box.innerHTML=h;
+}
+renderDin();
+
 
 /* ---------- aba camadas ---------- */
 const DET=UFL.filter(u=>(UFI[u].camadas||[]).includes('rios')).join(', ')||'nenhum';
@@ -510,7 +527,7 @@ const eBox=document.getElementById('edchips');
 [['','Qualquer'],['*','Algum aberto agora'],...ED.filter(isOpen).filter(e=>R.some(r=>r.ed.includes(e.id))).map(e=>[e.id,e.curto])].forEach(([k,l])=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=l;b.dataset.k=k;b.onclick=()=>{st.ed=k;save();syncUI();segNow();render(false)};eBox.appendChild(b);});
 document.getElementById('q').addEventListener('focus',carregarGaz,{once:true});
 let tmr;document.getElementById('q').oninput=e=>{clearTimeout(tmr);tmr=setTimeout(()=>{st.q=e.target.value;render(st.q.trim()?'q':false)},250)};
-function syncUI(){
+function syncUI(){ try{renderDin();}catch(e){console.error(e);}
   ufSel.value=st.uf;
   eBox.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===st.ed));
   TYPES.forEach(t=>document.getElementById('t-'+t.k).checked=st.types.has(t.k));

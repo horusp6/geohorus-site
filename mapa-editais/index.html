@@ -290,6 +290,19 @@ select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8p
 .wfoot .upd{font-size:11.5px;color:var(--muted)}
 .wfoot .upd b{font-family:var(--f-mono);font-weight:500;color:var(--ink)}
 .bigbtn{border:0;background:var(--accent);color:var(--accent-ink);border-radius:8px;padding:10px 18px;font:600 14px var(--f-body);cursor:pointer}
+/* dinheiro no estado */
+#dinest{padding-block:12px 0}
+.din{border:1px solid var(--line);border-radius:10px;background:var(--accent-soft);padding:10px 12px}
+.din summary{cursor:pointer;font-weight:700;font-size:13.5px}
+.din summary small{font-weight:500;color:var(--muted)}
+.din h4{margin:10px 0 4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.din ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.din li{font-size:12.5px;line-height:1.4}
+.din li a{font-weight:600;color:var(--ink)}
+.din .warn{font-size:11px;color:#a15c00}
+.din .src2{font-size:10.5px;color:var(--muted)}
+.din p.nt{margin:8px 0 0;font-size:11.5px;color:var(--muted)}
+.dinhint{font-size:12.5px;color:var(--muted);margin:0}
 .bigbtn[disabled]{opacity:.55;cursor:wait}
 /* alerta por e-mail e ajuda */
 .alform{display:grid;gap:12px}
@@ -391,6 +404,7 @@ a.mt{text-decoration:none;display:inline-block}
     </section>
     <section class="panel" id="p-e" role="tabpanel" aria-labelledby="tab-e" hidden>
       <div class="scroll">
+        <div class="pad" id="dinest"></div>
         <div class="pad note" style="padding-block:12px 0" id="ednote"></div>
         <div class="eds pad" id="edlist"></div>
       </div>
@@ -499,5 +513,5 @@ a.mt{text-decoration:none;display:inline-block}
   </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" integrity="sha512-BwHfrr4c9kmRkLw6iXFdzcdWV/PGkVgiIyIWLLlTSXzWQzxuSg4DiQUCpauz/EWjgk5TYQqX/kvn9pG1NpYfqg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="app-20261217.js"></script>
+<script src="app-20261217b.js"></script>
 </body></html>
