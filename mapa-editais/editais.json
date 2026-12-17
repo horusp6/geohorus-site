@@ -1460,6 +1460,204 @@
     "renda"
    ],
    "conferido": "2026-12-15"
+  },
+  {
+   "id": "amabio2",
+   "curto": "Amabio 2: bioeconomia na Amazônia (Banco da Amazônia)",
+   "nome": "Banco da Amazônia, Edital Amabio 002/2026: seleção pública de projetos de bioeconomia na Amazônia Legal (recursos não reembolsáveis)",
+   "financiador": "Banco da Amazônia, com Expertise France/AFD e Fundação Certi",
+   "fonte": "Banco da Amazônia, edital 002/2026 em PDF (página do Programa Amabio)",
+   "link": "https://www.bancoamazonia.com.br/programa-amabio",
+   "status": "aberto",
+   "prazo": "2026-12-18",
+   "prazo_txt": "inscrições de 10/11 a 18/12/2026, 23h59, na página do Programa Amabio",
+   "onde": {
+    "ufs": [
+     "AC",
+     "AM",
+     "AP",
+     "MA",
+     "MT",
+     "PA",
+     "RO",
+     "RR",
+     "TO"
+    ]
+   },
+   "onde_txt": "Amazônia Legal (AC, AM, AP, MA, MT, PA, RO, RR, TO): CNPJ com sede num desses estados e projeto executado na região",
+   "quem": "Micro e pequenas empresas, startups, associações e cooperativas, constituídas até 31/12/2025, com receita bruta até R$ 4,8 milhões e tração em 2025 (receita acima de R$ 100 mil ou captação acima de R$ 200 mil)",
+   "valor": "até R$ 300 mil por projeto; R$ 7,5 milhões no total (cerca de 25 projetos)",
+   "publico": [
+    "org",
+    "emp"
+   ],
+   "tipos": [
+    "renda"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "mapacultural-pa",
+   "curto": "Editais de cultura no Mapa Cultural do Pará",
+   "nome": "Mapa Cultural do Pará: editais de cultura abertos do Estado e de prefeituras paraenses (PNAB, Cultura Viva e outros)",
+   "financiador": "Secult/PA e secretarias municipais de cultura do Pará",
+   "fonte": "Mapa Cultural do Pará, página de oportunidades (consultada em 15/12/2026)",
+   "link": "https://mapacultural.pa.gov.br/oportunidades/",
+   "status": "continuo",
+   "prazo": null,
+   "prazo_txt": "cada edital tem seu prazo; em 15/12/2026 estavam abertos, até 23/12/2026, os editais 004/2026 (Pontos e Pontões de Cultura) e 005/2026 (Bolsas Cultura Viva a mestras e mestres das culturas tradicionais) da Prefeitura de Marabá",
+   "onde": {
+    "ufs": [
+     "PA"
+    ]
+   },
+   "onde_txt": "Pará (cada edital diz o município ou se vale para o estado todo)",
+   "quem": "Agentes culturais, grupos, mestres e mestras, pontos de cultura e organizações, conforme cada edital",
+   "valor": "varia por edital",
+   "publico": [
+    "com",
+    "org"
+   ],
+   "tipos": [
+    "cultura"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "mapacultural-ce",
+   "curto": "Editais de cultura no Mapa Cultural do Ceará",
+   "nome": "Mapa Cultural do Ceará: editais de cultura abertos da Secult/CE e de prefeituras cearenses",
+   "financiador": "Secult/CE e secretarias municipais de cultura do Ceará",
+   "fonte": "Mapa Cultural do Ceará (consultado em 15/12/2026)",
+   "link": "https://mapacultural.secult.ce.gov.br/",
+   "status": "continuo",
+   "prazo": null,
+   "prazo_txt": "cada edital tem seu prazo; em 15/12/2026 havia mais de 20 chamadas abertas, a maioria municipal (pontos de cultura, prêmios de cultura popular e de mestres, festival da cultura popular 2027)",
+   "onde": {
+    "ufs": [
+     "CE"
+    ]
+   },
+   "onde_txt": "Ceará (cada edital diz o município ou se vale para o estado todo)",
+   "quem": "Agentes culturais, grupos, mestres e mestras, pontos de cultura e organizações, conforme cada edital",
+   "valor": "varia por edital",
+   "publico": [
+    "com",
+    "org"
+   ],
+   "tipos": [
+    "cultura"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "fasterritorio",
+   "curto": "Editais da FAS com o Fundo Amazônia (AM)",
+   "nome": "Fundação Amazônia Sustentável (FAS), editais com apoio do Fundo Amazônia/BNDES, como o 05/2026 Soluções que Vêm do Território (projetos de povos e organizações indígenas do Amazonas)",
+   "financiador": "FAS, com recursos do Fundo Amazônia (BNDES)",
+   "fonte": "FAS, Edital 05/2026 em PDF; Portal Amazônia, 25/09/2026",
+   "link": "https://fas-amazonia.org/wp-content/uploads/2026/08/Edital-05.2026-Solucoes-que-Vem-do-Territorio.pdf",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "o Edital 05/2026 fechou em 28/09/2026; a FAS abre editais desse tipo ao longo do ano: acompanhar o próximo",
+   "onde": {
+    "ufs": [
+     "AM"
+    ]
+   },
+   "onde_txt": "Territórios indígenas do Amazonas (no edital 05/2026)",
+   "quem": "Povos e organizações indígenas do Amazonas",
+   "valor": "no 05/2026: até R$ 250 mil por projeto, até 5 projetos, 12 meses",
+   "publico": [
+    "com",
+    "org"
+   ],
+   "tipos": [
+    "renda",
+    "restauracao"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "msaudiovisual27",
+   "curto": "Audiovisual MS: editais 029 a 031/2026 (FCMS)",
+   "nome": "Fundação de Cultura de MS, Editais 029/2026 (telefilmes), 030/2026 (longas de ficção) e 031/2026 (distribuição em cinemas), com o Fundo Setorial do Audiovisual",
+   "financiador": "Fundação de Cultura de Mato Grosso do Sul (FCMS) e Fundo Setorial do Audiovisual",
+   "fonte": "Jornal A Crítica (Campo Grande), 02/12/2026, citando os editais publicados no Diário Oficial de MS ⚠️ não abri o edital no site da FCMS",
+   "link": "https://acritica.net/cultura/ms-editais-7-milhoes-filmes-telefilmes-longa-1-2-milhao-inscricoes/",
+   "status": "aberto",
+   "prazo": "2027-02-04",
+   "prazo_txt": "inscrições de 06/12/2026 a 04/02/2027, 18h (Brasília), pela plataforma Prosas",
+   "onde": {
+    "ufs": [
+     "MS"
+    ]
+   },
+   "onde_txt": "Só Mato Grosso do Sul (reserva de ao menos 10% para produtoras do interior)",
+   "quem": "Produtoras e distribuidoras independentes com sede em MS",
+   "valor": "R$ 7,5 milhões: 4 longas de R$ 1,2 milhão, 4 telefilmes de R$ 550 mil, 2 distribuições de R$ 250 mil (investimento retornável do FSA)",
+   "publico": [
+    "emp"
+   ],
+   "tipos": [
+    "cultura"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "gopsacomunidades",
+   "curto": "PSA Comunidades Tradicionais (GO)",
+   "nome": "Semad/GO, Pagamento por Serviços Ambientais (PSA) Comunidades Tradicionais: apoio a projetos de economia de comunidades tradicionais que protegem o Cerrado",
+   "financiador": "Secretaria de Meio Ambiente e Desenvolvimento Sustentável de Goiás (Semad)",
+   "fonte": "Semad/GO, página oficial do PSA Comunidades Tradicionais",
+   "link": "https://goias.gov.br/meioambiente/psa-comunidades-tradicionais/",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "o ciclo aberto em 20/11/2025 recebeu inscrições até 20/04/2026; a estruturação dos projetos vai até 21/12/2026: acompanhar o próximo ciclo",
+   "onde": {
+    "ufs": [
+     "GO"
+    ]
+   },
+   "onde_txt": "Só Goiás",
+   "quem": "Associações que representam comunidades tradicionais de Goiás",
+   "valor": "R$ 18 milhões no ciclo 2025-2026",
+   "publico": [
+    "com",
+    "org"
+   ],
+   "tipos": [
+    "restauracao",
+    "renda"
+   ],
+   "conferido": "2026-12-15"
+  },
+  {
+   "id": "mapontos05",
+   "curto": "Prêmio Pontos e Pontões de Cultura (MA)",
+   "nome": "Secma/MA, Edital 005/2026/PNAB: premiação de 70 ações já realizadas por Pontos e Pontões de Cultura (Política Cultura Viva)",
+   "financiador": "Secretaria de Estado da Cultura do Maranhão (Secma), recursos da PNAB",
+   "fonte": "Portal de editais do Governo do Maranhão (ma.gov.br), página do edital",
+   "link": "https://www.ma.gov.br/todos-os-editais/331d5fa2-fbbb-45de-9803-bac03a87d6a1",
+   "status": "aberto",
+   "prazo": "2026-12-28",
+   "prazo_txt": "inscrições de 04/12 a 28/12/2026, 18h, pela plataforma Prosas da Secma",
+   "onde": {
+    "ufs": [
+     "MA"
+    ]
+   },
+   "onde_txt": "Só o Maranhão (vagas para a Ilha de São Luís e para o interior)",
+   "quem": "Entidades culturais sem fins lucrativos com CNPJ e grupos ou coletivos sem CNPJ (representados), com 2 anos ou mais de atividade cultural no MA; Pontão só entidade já certificada pelo MinC",
+   "valor": "70 prêmios de R$ 15 mil",
+   "publico": [
+    "org",
+    "com"
+   ],
+   "tipos": [
+    "cultura"
+   ],
+   "conferido": "2026-12-15"
   }
  ],
  "listas": {
