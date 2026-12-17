@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-15",
+ "atualizado": "2026-12-17",
  "_como_atualizar": "Edite só este arquivo. status: aberto | continuo | acompanhar. 'onde' define em que comunidades o edital aparece: ufs (lista), biomas (lista), municipios_csv (arquivo uf;municipio); vazio {} = Brasil todo; so_lista=true = aparece só na aba Editais. Tudo junto precisa bater. Confira na fonte oficial e troque 'conferido'.",
  "editais": [
   {
@@ -1658,6 +1658,240 @@
     "cultura"
    ],
    "conferido": "2026-12-15"
+  },
+  {
+   "id": "palmarinos",
+   "curto": "Agentes Palmarinos: bolsas para cultura afro-brasileira",
+   "nome": "MinC, Fundação Casa de Rui Barbosa e Fundação Cultural Palmares, Edital de Seleção de Agentes de Cultura Afro-Brasileira (Agentes Palmarinos), etapa piloto",
+   "financiador": "Ministério da Cultura, com a Fundação Casa de Rui Barbosa e apoio da Fundação Cultural Palmares",
+   "fonte": "Mapa da Cultura (MinC), página da oportunidade 13388",
+   "link": "https://mapa.cultura.gov.br/oportunidade/13388/",
+   "status": "aberto",
+   "prazo": "2027-01-08",
+   "prazo_txt": "inscrições de 15/12/2026 a 08/01/2027, grátis e só pela internet, no Mapa da Cultura",
+   "onde": {
+    "ufs": [
+     "AP",
+     "MA",
+     "BA",
+     "RJ",
+     "SP"
+    ]
+   },
+   "onde_txt": "Só 5 estados nesta etapa piloto: Amapá (42 vagas), Maranhão (42), Bahia (42), Rio de Janeiro (42) e São Paulo (84). É preciso morar no estado em que concorre",
+   "quem": "Pessoa física, 18 anos ou mais, ensino fundamental completo, com atuação cultural, comunitária ou territorial ligada às culturas afro-brasileiras e 20 horas por mês livres; há cotas e pontuação extra",
+   "valor": "bolsa de R$ 1.200 por mês durante 8 meses, mais R$ 1.000 para inclusão digital, R$ 50 por mês de internet e R$ 3.000 para uma ação cultural no território; 252 vagas",
+   "publico": [
+    "com"
+   ],
+   "tipos": [
+    "cultura",
+    "social"
+   ],
+   "conferido": "2026-12-17"
+  },
+  {
+   "id": "fundect08ext",
+   "curto": "Extensão tecnológica para agricultores, indígenas e comunidades (Fundect/MS)",
+   "nome": "Chamada Fundect/SEMADESC/SEAF 08/2026: Extensão Tecnológica para Agricultores Familiares, Povos Originários e Comunidades Tradicionais",
+   "financiador": "Fundect (Fundação de Apoio à Ciência e Tecnologia de MS), com a SEMADESC e a SEAF, recursos do Tesouro de MS",
+   "fonte": "Fundect, PDF da chamada (página Consultas)",
+   "link": "https://www.fundect.ms.gov.br/wp-content/uploads/2026/11/Chamada_Fundect_Semadesc_Seaf_08_2026-1.pdf",
+   "status": "aberto",
+   "prazo": "2027-02-15",
+   "prazo_txt": "submissão de 10/11/2026 a 15/02/2027, até 17h (horário de MS), só pelo SIGFUNDECT",
+   "onde": {
+    "ufs": [
+     "MS"
+    ]
+   },
+   "onde_txt": "Só Mato Grosso do Sul: projeto de universidade ou instituto de MS que atenda agricultores familiares, povos originários ou comunidades tradicionais do estado",
+   "quem": "Pesquisador com mestrado ou mais e vínculo de emprego com universidade ou instituição de ciência e tecnologia sediada em MS. A comunidade entra como parceira atendida; vale procurar uma universidade",
+   "valor": "até R$ 80 mil por projeto, R$ 3,2 milhões no total (cerca de 40 projetos), com bolsas de extensão; execução em até 18 meses",
+   "publico": [
+    "pesq"
+   ],
+   "tipos": [
+    "renda",
+    "social"
+   ],
+   "conferido": "2026-12-17"
+  },
+  {
+   "id": "cecirculacao",
+   "curto": "Circulação e Intercâmbio Cultural (Secult CE)",
+   "nome": "Secult Ceará, 1º Edital de Circulação e Intercâmbio Cultural: ajuda com viagem e custos para artistas, técnicos e grupos cearenses",
+   "financiador": "Secretaria da Cultura do Estado do Ceará (Secult CE)",
+   "fonte": "Mapa Cultural do Ceará, oportunidade 8086, e PDF do edital",
+   "link": "https://mapacultural.secult.ce.gov.br/oportunidade/8086/",
+   "status": "aberto",
+   "prazo": "2027-05-31",
+   "prazo_txt": "inscrições abertas de 27/07/2026 até 31/05/2027, 23h59, no Mapa Cultural do Ceará (pedido feito antes da viagem; cada pessoa ou grupo só pode ganhar 1 vez)",
+   "onde": {
+    "ufs": [
+     "CE"
+    ]
+   },
+   "onde_txt": "Só o Ceará: quem mora no estado há pelo menos 2 anos",
+   "quem": "Pessoa física ou coletivo representado por pessoa física, 18 anos ou mais, com atuação cultural comprovada há 2 anos ou mais",
+   "valor": "até R$ 40 mil para grupo (3 pessoas ou mais), até R$ 20 mil para viagem internacional individual e até R$ 10 mil para viagem nacional ou local individual; R$ 1,5 milhão no total",
+   "publico": [
+    "com"
+   ],
+   "tipos": [
+    "cultura"
+   ],
+   "conferido": "2026-12-17"
+  },
+  {
+   "id": "fneverde",
+   "curto": "FNE Verde: crédito do Banco do Nordeste",
+   "nome": "Banco do Nordeste, FNE Verde: crédito do Fundo Constitucional do Nordeste para recuperar áreas, produzir mudas, energia renovável e outros projetos sustentáveis",
+   "financiador": "Banco do Nordeste (Fundo Constitucional de Financiamento do Nordeste)",
+   "fonte": "Banco do Nordeste, página do FNE Verde",
+   "link": "https://www.bnb.gov.br/fne-verde",
+   "status": "continuo",
+   "prazo_txt": "crédito o ano todo, pedido na agência do Banco do Nordeste; taxas e limites mudam a cada Programação do FNE",
+   "onde": {
+    "ufs": [
+     "AL",
+     "BA",
+     "CE",
+     "MA",
+     "PB",
+     "PE",
+     "PI",
+     "RN",
+     "SE"
+    ]
+   },
+   "onde_txt": "Área do Banco do Nordeste: os 9 estados do Nordeste e também o norte de Minas Gerais e do Espírito Santo",
+   "quem": "Produtor rural, cooperativa e associação, empresa e microempreendedor. É empréstimo: precisa pagar de volta",
+   "valor": "depende do projeto; a Programação FNE 2026 cita produção de sementes e mudas florestais entre os itens financiáveis",
+   "publico": [
+    "prod",
+    "org",
+    "emp"
+   ],
+   "tipos": [
+    "restauracao",
+    "renda"
+   ],
+   "conferido": "2026-12-17"
+  },
+  {
+   "id": "fnoamazonia",
+   "curto": "FNO: crédito do Banco da Amazônia",
+   "nome": "Banco da Amazônia, FNO (Fundo Constitucional de Financiamento do Norte): crédito para produtor, cooperativa e empresa da Região Norte",
+   "financiador": "Banco da Amazônia (Fundo Constitucional de Financiamento do Norte)",
+   "fonte": "Banco da Amazônia, página do FNO",
+   "link": "https://www.bancoamazonia.com.br/fno",
+   "status": "continuo",
+   "prazo_txt": "crédito o ano todo, pedido na agência do Banco da Amazônia; linhas e taxas mudam a cada Programação do FNO",
+   "onde": {
+    "ufs": [
+     "AC",
+     "AM",
+     "AP",
+     "PA",
+     "RO",
+     "RR",
+     "TO"
+    ]
+   },
+   "onde_txt": "Região Norte: Acre, Amazonas, Amapá, Pará, Rondônia, Roraima e Tocantins",
+   "quem": "Produtor rural, cooperativa e associação, empresa. É empréstimo: precisa pagar de volta",
+   "valor": "depende da linha e do projeto (ver a Programação do FNO no site do banco)",
+   "publico": [
+    "prod",
+    "org",
+    "emp"
+   ],
+   "tipos": [
+    "renda",
+    "restauracao"
+   ],
+   "conferido": "2026-12-17"
+  },
+  {
+   "id": "fcocentrooeste",
+   "curto": "FCO: crédito do Fundo do Centro-Oeste",
+   "nome": "FCO (Fundo Constitucional de Financiamento do Centro-Oeste): crédito rural e empresarial, com linhas para meio ambiente, operado pelo Banco do Brasil e outros bancos",
+   "financiador": "Sudeco e Ministério da Integração; bancos operadores (Banco do Brasil, BRB e outros)",
+   "fonte": "Sudeco, página do FCO e Programação Anual 2026",
+   "link": "https://www.gov.br/sudeco/pt-br/assuntos/fundo-constitucional-de-financiamento-do-centro-oeste",
+   "status": "continuo",
+   "prazo_txt": "crédito o ano todo, pedido no banco operador; a Programação muda todo ano (R$ 14,6 bilhões previstos para 2026)",
+   "onde": {
+    "ufs": [
+     "DF",
+     "GO",
+     "MT",
+     "MS"
+    ]
+   },
+   "onde_txt": "Centro-Oeste: Distrito Federal, Goiás, Mato Grosso e Mato Grosso do Sul",
+   "quem": "Produtor rural, cooperativa e associação, empresa. É empréstimo: precisa pagar de volta",
+   "valor": "depende da linha e do projeto (ver a Programação Anual de Financiamento na Sudeco)",
+   "publico": [
+    "prod",
+    "org",
+    "emp"
+   ],
+   "tipos": [
+    "renda",
+    "restauracao"
+   ],
+   "conferido": "2026-12-17"
+  },
+  {
+   "id": "pronaf",
+   "curto": "Pronaf: crédito para agricultura familiar",
+   "nome": "Pronaf (Programa Nacional de Fortalecimento da Agricultura Familiar): crédito rural com juros baixos, inclusive Pronaf Bioeconomia (viveiro, sistemas agroflorestais, recuperação) e linhas para assentados",
+   "financiador": "Governo federal (Plano Safra da Agricultura Familiar), por bancos como Banco do Brasil, Banco do Nordeste, Banco da Amazônia, Caixa, cooperativas de crédito e BNDES",
+   "fonte": "BNDES, página do Pronaf",
+   "link": "https://www.bndes.gov.br/wps/portal/site/home/financiamento/produto/pronaf",
+   "status": "continuo",
+   "prazo_txt": "crédito o ano todo; as regras mudam a cada Plano Safra (julho)",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Agricultor familiar com CAF (Cadastro da Agricultura Familiar), inclusive assentados da reforma agrária, quilombolas, indígenas, extrativistas e pescadores artesanais; também cooperativas e associações da agricultura familiar. É empréstimo",
+   "valor": "depende da linha; no Plano Safra 2026/27 o Pronaf Bioeconomia vai até R$ 250 mil, a 2% ao ano, em até 10 anos",
+   "publico": [
+    "prod",
+    "com",
+    "org"
+   ],
+   "tipos": [
+    "renda",
+    "restauracao"
+   ],
+   "conferido": "2026-12-17"
+  },
+  {
+   "id": "pee-aneel",
+   "curto": "Eficiência energética: chamadas das empresas de energia (PEE/ANEEL)",
+   "nome": "Programa de Eficiência Energética (PEE) da ANEEL: chamadas públicas que cada distribuidora de energia abre para trocar iluminação, equipamentos e pôr energia solar, inclusive em prédios públicos",
+   "financiador": "Distribuidoras de energia (Equatorial, Neoenergia, Enel, Energisa, Celesc e outras), por obrigação da Lei 9.991/2000, com regras da ANEEL",
+   "fonte": "ANEEL, página das Chamadas Públicas do PEE; MME, Guia de Eficiência Energética para Municípios",
+   "link": "https://www.gov.br/aneel/pt-br/assuntos/programa-de-eficiencia-energetica/chamadas-publicas",
+   "status": "acompanhar",
+   "prazo_txt": "cada distribuidora abre a sua chamada (em geral uma por ano); acompanhe o site da empresa de energia do seu estado",
+   "onde": {},
+   "onde_txt": "Brasil todo, na área de cada distribuidora",
+   "quem": "Consumidores da distribuidora: prefeitura e órgão público, hospital, escola, entidade sem fins lucrativos, empresa e produtor rural, conforme cada chamada",
+   "valor": "varia por chamada; pode ser a fundo perdido para poder público e entidades (no Rio, a chamada 2026 da Enel teve R$ 8 milhões)",
+   "publico": [
+    "pref",
+    "pub",
+    "org",
+    "emp",
+    "prod"
+   ],
+   "tipos": [
+    "cidade"
+   ],
+   "conferido": "2026-12-17"
   }
  ],
  "listas": {
