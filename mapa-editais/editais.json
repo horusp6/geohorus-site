@@ -1892,6 +1892,222 @@
     "cidade"
    ],
    "conferido": "2026-12-17"
+  },
+  {
+   "id": "apcjapao",
+   "curto": "APC Japão: projetos comunitários",
+   "nome": "APC, Assistência a Projetos Comunitários e de Segurança Humana do Governo do Japão (doação, pedido ao consulado ou embaixada da sua região)",
+   "financiador": "Governo do Japão (Embaixada e consulados no Brasil)",
+   "fonte": "Consulado-Geral do Japão no Recife, página da APC",
+   "link": "https://www.recife.br.emb-japan.go.jp/itpr_pt/cooperacao_economica.html",
+   "status": "continuo",
+   "prazo_txt": "doação anual com pedido ao consulado da sua região. O Consulado em Belém recebe projetos do ciclo 2027 até 31/01/2027; o do Recife (Nordeste) não publicou prazo: pergunte por e-mail (cjr@rc.mofa.go.jp)",
+   "onde": {},
+   "onde_txt": "Brasil todo, pelo consulado ou embaixada da jurisdição (Nordeste: Consulado do Japão no Recife)",
+   "quem": "ONG, prefeitura ou governo estadual, hospital, escola, instituto de pesquisa e outras entidades sem fins lucrativos. Não paga salário nem despesa fixa; pede 3 orçamentos por item",
+   "valor": "em geral até 10 milhões de ienes por projeto (projetos de segurança humana podem ir além)",
+   "publico": [
+    "org",
+    "pref",
+    "pub",
+    "pesq"
+   ],
+   "tipos": [
+    "social",
+    "restauracao",
+    "cidade"
+   ],
+   "conferido": "2026-12-17"
+  },
+  {
+   "id": "canadafcil",
+   "curto": "Fundo Canadá (FCIL)",
+   "nome": "Fundo Canadá para Iniciativas Locais, Brasil (Governo do Canadá)",
+   "financiador": "Governo do Canadá (Embaixada no Brasil)",
+   "fonte": "Governo do Canadá, página do FCIL Brasil 2026-2027",
+   "link": "https://www.international.gc.ca/world-monde/funding-financement/cfli-fcil/brazil-bresil.aspx?lang=por",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "a chamada 2026-2027 fechou em 13/08/2026; a próxima ainda não tem data",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "ONGs e organizações comunitárias brasileiras, instituições acadêmicas e governos municipais, estaduais ou federais. Temas: crescimento que funcione para todos, governança democrática e direitos humanos",
+   "valor": "média de 20 a 30 mil dólares canadenses por ano; até 100 mil por projeto, de 1 ou 2 anos",
+   "publico": [
+    "org",
+    "com",
+    "pesq",
+    "pref",
+    "pub"
+   ],
+   "tipos": [
+    "social",
+    "renda"
+   ],
+   "conferido": "2026-12-17"
+  },
+  {
+   "id": "dapaustralia",
+   "curto": "Embaixada da Austrália (DAP)",
+   "nome": "Direct Aid Program (DAP), doações da Embaixada da Austrália no Brasil",
+   "financiador": "Governo da Austrália (Embaixada em Brasília)",
+   "fonte": "Embaixada da Austrália, página do DAP",
+   "link": "https://brazil.embassy.gov.au/bras/direct_aid_program.html",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "sem chamada aberta e sem data para a próxima (página conferida em 17/12/2026)",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Grupos comunitários, ONGs e instituições de ensino, sem fins lucrativos. Não financia governo, empresa nem despesa fixa. Primeiro tema: meio ambiente (agricultura sustentável, água e segurança alimentar)",
+   "valor": "até 60 mil dólares australianos por projeto, em até 2 anos",
+   "publico": [
+    "org",
+    "com",
+    "pesq"
+   ],
+   "tipos": [
+    "restauracao",
+    "renda",
+    "social"
+   ],
+   "conferido": "2026-12-17"
+  },
+  {
+   "id": "rufford",
+   "curto": "Rufford Small Grants",
+   "nome": "Rufford Small Grants para conservação da natureza (Rufford Foundation, Reino Unido)",
+   "financiador": "Rufford Foundation (Reino Unido)",
+   "fonte": "Rufford Small Grants, páginas de inscrição e de países elegíveis",
+   "link": "https://apply.ruffordsmallgrants.org",
+   "status": "continuo",
+   "prazo_txt": "sem prazo: envio em qualquer época do ano",
+   "onde": {},
+   "onde_txt": "Brasil todo (o Brasil está na lista de países elegíveis)",
+   "quem": "Pesquisador ou conservacionista em início de carreira: mestrando, doutorando ou recém-formado (não aceita graduando)",
+   "valor": "de 7 mil a 18 mil libras, conforme a fase (1º auxílio, 2º, Booster e conclusão)",
+   "publico": [
+    "pesq"
+   ],
+   "tipos": [
+    "restauracao"
+   ],
+   "conferido": "2026-12-17"
+  },
+  {
+   "id": "mbzfund",
+   "curto": "Fundo Mohamed bin Zayed (espécies)",
+   "nome": "Mohamed bin Zayed Species Conservation Fund: pequenos auxílios para conservar espécies ameaçadas",
+   "financiador": "Mohamed bin Zayed Species Conservation Fund (Emirados Árabes Unidos)",
+   "fonte": "Fundo MBZ, calendário de inscrições",
+   "link": "https://www.speciesconservation.org/grants/timetable",
+   "status": "aberto",
+   "prazo": "2027-01-31",
+   "prazo_txt": "envio só de 04/01 a 31/01/2027 (horário de Greenwich); depois, de 01 a 31/05/2027 e de 15/09 a 15/10/2027",
+   "onde": {},
+   "onde_txt": "Brasil todo; o projeto precisa ser sobre uma espécie ameaçada",
+   "quem": "Projetos de campo para conservar uma espécie. ⚠️ quem pode propor está nos critérios do fundo, não conferido",
+   "valor": "até 25 mil dólares por projeto",
+   "publico": [],
+   "tipos": [
+    "restauracao"
+   ],
+   "conferido": "2026-12-17"
+  },
+  {
+   "id": "pollination",
+   "curto": "The Pollination Project (sementinha)",
+   "nome": "The Pollination Project: microdoação (seed grant) para iniciativa voluntária de base (EUA)",
+   "financiador": "The Pollination Project (fundação dos EUA)",
+   "fonte": "The Pollination Project, página Apply",
+   "link": "https://thepollinationproject.org/apply/",
+   "status": "continuo",
+   "prazo_txt": "fluxo contínuo; fechado em dezembro e reabre em 01/01/2027. Pedido só em inglês",
+   "onde": {},
+   "onde_txt": "Qualquer país, inclusive o Brasil",
+   "quem": "Pessoa, grupo informal ou organização nova sem fins lucrativos, com trabalho voluntário e primeira vez no programa. Não financia criação animal, campanha política nem pagamento ao próprio proponente",
+   "valor": "para projetos com orçamento total abaixo de 10 mil dólares (organização com orçamento anual abaixo de 50 mil dólares)",
+   "publico": [
+    "com",
+    "org"
+   ],
+   "tipos": [
+    "social",
+    "restauracao"
+   ],
+   "conferido": "2026-12-17"
+  },
+  {
+   "id": "cepfcerrado",
+   "curto": "CEPF Cerrado",
+   "nome": "CEPF (Fundo de Parceria para Ecossistemas Críticos): investimento no hotspot Cerrado",
+   "financiador": "CEPF (Banco Mundial, Agência Francesa de Desenvolvimento, Conservação Internacional, GEF, Japão e União Europeia), equipe regional IEB",
+   "fonte": "CEPF, página do Cerrado",
+   "link": "https://www.cepf.net/our-work/biodiversity-hotspots/cerrado",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "fase 2024 a 2026 (4 milhões de dólares); nenhuma chamada aberta na página do CEPF em 17/12/2026",
+   "onde": {
+    "biomas": [
+     "Cerrado"
+    ]
+   },
+   "onde_txt": "Só Cerrado",
+   "quem": "Organizações da sociedade civil que atuam no Cerrado",
+   "valor": "varia por chamada",
+   "publico": [
+    "org"
+   ],
+   "tipos": [
+    "restauracao"
+   ],
+   "conferido": "2026-12-17"
+  },
+  {
+   "id": "darwin",
+   "curto": "Darwin Initiative (Reino Unido)",
+   "nome": "Darwin Initiative: projetos de biodiversidade e redução da pobreza (Governo do Reino Unido)",
+   "financiador": "Governo do Reino Unido (Defra)",
+   "fonte": "Darwin Initiative, página How to apply",
+   "link": "https://www.darwininitiative.org.uk/apply/",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "a Rodada 32 fechou (1ª etapa em 20/07/2026); a Rodada 33 ainda não tem data",
+   "onde": {},
+   "onde_txt": "Brasil já teve 26 projetos (o mais recente da Rodada 31). ⚠️ conferir o Brasil na lista de países do guia da próxima rodada",
+   "quem": "Organizações e instituições de pesquisa, com projeto num país elegível e ligado a um hotspot de biodiversidade",
+   "valor": "conforme o guia de cada rodada",
+   "publico": [
+    "org",
+    "pesq"
+   ],
+   "tipos": [
+    "restauracao",
+    "social"
+   ],
+   "conferido": "2026-12-17"
+  },
+  {
+   "id": "whitley",
+   "curto": "Whitley Award",
+   "nome": "Whitley Awards: prêmio para líderes de conservação (Whitley Fund for Nature, Reino Unido)",
+   "financiador": "Whitley Fund for Nature (Reino Unido)",
+   "fonte": "Whitley Fund for Nature, chamada 2027",
+   "link": "https://whitleyaward.org/apply-for-conservation-funding/apply-for-a-whitley-award/",
+   "status": "acompanhar",
+   "prazo": null,
+   "prazo_txt": "a edição 2027 fechou em 30/10/2026; a de 2028 ainda não tem data (a de 2027 abriu em 31/07/2026)",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Líder de conservação em meio de carreira, nacional do país onde trabalha, com projeto já em andamento, ligado à comunidade e com resultados medidos",
+   "valor": "50 mil libras para 1 ano, mais divulgação e rede",
+   "publico": [
+    "org",
+    "pesq"
+   ],
+   "tipos": [
+    "restauracao"
+   ],
+   "conferido": "2026-12-17"
   }
  ],
  "listas": {
