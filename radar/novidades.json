@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-16T19:29Z",
+ "atualizado": "2026-12-17T15:51Z",
  "_aviso": "Gerado pelo robô radar/scripts/atualizar_radar.py. Não editar à mão: para tirar um item, use 'ocultar' em fontes.json.",
  "temas": {
   "restauracao": "Restauração",
@@ -19,6 +19,58 @@
  },
  "noticias": [
   {
+   "titulo": "Prêmio Jovem Cientista: mulheres vencem nas três categorias",
+   "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/premio-jovem-cientista-mulheres-vencem-nas-tres-categorias",
+   "data": "2026-12-17",
+   "fonte": "agbrasil",
+   "fonte_nome": "Agência Brasil (EBC)",
+   "temas": [
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
+   "area": "br"
+  },
+  {
+   "titulo": "Bahia Filmes lança três editais para fomentar o setor audiovisual baiano",
+   "link": "http://www.ba.gov.br/cultura/noticias/2026-12/64172/bahia-filmes-lanca-tres-editais-para-fomentar-o-setor-audiovisual-baiano",
+   "data": "2026-12-17",
+   "fonte": "secult-ba",
+   "fonte_nome": "Secult Bahia",
+   "temas": [
+    "editais"
+   ],
+   "regiao": true,
+   "chamada": true,
+   "area": "br"
+  },
+  {
+   "titulo": "Agricultura ocupa mais espaço que os campos nativos no Pampa",
+   "link": "https://brasil.mapbiomas.org/agricultura-ocupa-mais-espaco-que-os-campos-nativos-no-pampa/",
+   "data": "2026-12-17",
+   "fonte": "mapbiomas",
+   "fonte_nome": "MapBiomas",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "SEEC abre consulta pública sobre o novo edital Pró-Restauro",
+   "link": "https://www.cultura.pr.gov.br/Noticia/SEEC-abre-consulta-publica-sobre-o-novo-edital-Pro-Restauro",
+   "data": "2026-12-16",
+   "fonte": "cultura-pr",
+   "fonte_nome": "Secretaria da Cultura do Paraná",
+   "temas": [
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
+   "area": "br"
+  },
+  {
    "titulo": "MapBiomas lança primeira coleção (beta) de mapas anuais de carbono da vegetação",
    "link": "https://brasil.mapbiomas.org/mapbiomas-lanca-primeira-colecao-beta-de-mapas-anuais-de-carbono-da-vegetacao/",
    "data": "2026-12-16",
@@ -29,6 +81,32 @@
    ],
    "regiao": false,
    "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Fundação Araucária altera cronograma da Chamada Pública do programa PROFIX-CB devido à alta demanda de propostas",
+   "link": "https://www.fappr.pr.gov.br/Noticia/Fundacao-Araucaria-altera-cronograma-da-Chamada-Publica-do-programa-PROFIX-CB-devido-a-alta",
+   "data": "2026-12-16",
+   "fonte": "fappr",
+   "fonte_nome": "Fundação Araucária (Paraná)",
+   "temas": [
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
+   "area": "br"
+  },
+  {
+   "titulo": "Estão abertas as inscrições para o Prêmio de Fotografia da Teia da Sociobiodiversidade",
+   "link": "https://casa.org.br/estao-abertas-as-inscricoes-para-o-premio-de-fotografia-da-teia-da-sociobiodiversidade/",
+   "data": "2026-12-16",
+   "fonte": "fundocasa",
+   "fonte_nome": "Fundo Casa Socioambiental",
+   "temas": [
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
    "area": "br"
   },
   {
@@ -305,6 +383,32 @@
    "area": "br"
   },
   {
+   "titulo": "A Fapesc Comunica a Quarta Retificação ao Edital de Chamada Pública FAPESC/SEF n.º 046/2026 Programa para Ações Colaborativas em Educação, Tecnologia e Suporte Estratégico",
+   "link": "https://fapesc.sc.gov.br/a-fapesc-comunica-a-quarta-retificacao-ao-edital-de-chamada-publica-fapesc-sef-n-o-046-2026-programa-para-acoes-colaborativas-em-educacao-tecnologia-e-suporte-estrategico/",
+   "data": "2026-12-11",
+   "fonte": "fapesc",
+   "fonte_nome": "Fapesc (Santa Catarina)",
+   "temas": [
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
+   "area": "br"
+  },
+  {
+   "titulo": "Seis propostas goianas são habilitadas para o edital Ocupa Goiás – MITsp 2027",
+   "link": "https://goias.gov.br/cultura/seis-propostas-goianas-sao-habilitadas-para-o-edital-ocupa-goias-mitsp-2027/",
+   "data": "2026-12-10",
+   "fonte": "secult-go",
+   "fonte_nome": "Secult Goiás",
+   "temas": [
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
+   "area": "br"
+  },
+  {
    "titulo": "Copernicus Sentinel-5 Precursor (S5P) – UPAS processor v3.0.2 operational switch",
    "link": "https://dataspace.copernicus.eu/news/2026-12-10-copernicus-sentinel-5-precursor-s5p-upas-processor-v302-operational-switch",
    "data": "2026-12-10",
@@ -393,6 +497,19 @@
    ],
    "regiao": false,
    "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Governo do Estado chega à marca de 100 editais de cultura com novo investimento de R$ 6 milhões",
+   "link": "http://cultura.rj.gov.br/governo-do-estado-chega-a-marca-de-100-editais-de-cultura-com-novo-investimento-de-r-6-milhoes/",
+   "data": "2026-12-08",
+   "fonte": "cultura-rj",
+   "fonte_nome": "Secretaria de Cultura do RJ",
+   "temas": [
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
    "area": "br"
   },
   {
@@ -585,6 +702,19 @@
    "area": "na"
   },
   {
+   "titulo": "FAPERJ lança edital de Pós-Doutorado Sênior 2026 com bolsas para pesquisadores experientes",
+   "link": "https://www.faperj.br/?id=1167.7.4",
+   "data": "2026-12-03",
+   "fonte": "faperj",
+   "fonte_nome": "Faperj (Rio de Janeiro)",
+   "temas": [
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
+   "area": "br"
+  },
+  {
    "titulo": "NOAA advances the future of fire detection",
    "link": "https://www.noaa.gov/news-release/noaa-advances-future-of-fire-detection",
    "data": "2026-12-02",
@@ -741,6 +871,19 @@
    "area": "eu"
   },
   {
+   "titulo": "Chamada Pública Fapeg/SECTI nº 19/2026 – Seleção de Bolsistas para Atuação em Ambientes de Inovação do Estado de Goiás – Apoio a Hubs de Inovação",
+   "link": "https://goias.gov.br/fapeg/chamada-publica-fapeg-secti-no-19-2026-selecao-de-bolsistas-para-atuacao-em-ambientes-de-inovacao-do-estado-de-goias-apoio-a-hubs-de-inovacao/",
+   "data": "2026-11-13",
+   "fonte": "fapeg",
+   "fonte_nome": "Fapeg (Goiás)",
+   "temas": [
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
+   "area": "br"
+  },
+  {
    "titulo": "Planalto da Bacia do Alto Paraguai perdeu 6,7 milhões de hectares de vegetação nativa em quatro décadas",
    "link": "https://brasil.mapbiomas.org/planalto-da-bacia-do-alto-paraguai-perdeu-67-milhoes-de-hectares-de-vegetacao-nativa-em-quatro-decadas/",
    "data": "2026-11-12",
@@ -839,6 +982,19 @@
    "chamada": false
   },
   {
+   "titulo": "Secretaria Estadual de Meio Ambiente lança edital de R$ 500 mil para fortalecer o turismo de observação de vida silvestre",
+   "link": "https://semas.pe.gov.br/secretaria-estadual-de-meio-ambiente-lanca-edital-de-r-500-mil-para-fortalecer-o-turismo-de-observacao-de-vida-silvestre-2/",
+   "data": "2026-10-28",
+   "fonte": "semas-pe",
+   "fonte_nome": "Semas Pernambuco",
+   "temas": [
+    "editais"
+   ],
+   "regiao": true,
+   "chamada": true,
+   "area": "br"
+  },
+  {
    "titulo": "[O Globo] Do discurso à realidade: Lula terá de alinhar ‘bondades’ às contas públicas e superar críticas na segurança",
    "link": "https://observatorioflorestal.org.br/o-globo-do-discurso-a-realidade-lula-tera-de-alinhar-bondades-as-contas-publicas-e-superar-criticas-na-seguranca/",
    "data": "2026-10-27",
@@ -867,6 +1023,83 @@
   }
  ],
  "editais_para_conferir": [
+  {
+   "titulo": "Prêmio Jovem Cientista: mulheres vencem nas três categorias",
+   "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/premio-jovem-cientista-mulheres-vencem-nas-tres-categorias",
+   "data": "2026-12-17",
+   "fonte_nome": "Agência Brasil (EBC)",
+   "visto_em": "2026-12-17"
+  },
+  {
+   "titulo": "Bahia Filmes lança três editais para fomentar o setor audiovisual baiano",
+   "link": "http://www.ba.gov.br/cultura/noticias/2026-12/64172/bahia-filmes-lanca-tres-editais-para-fomentar-o-setor-audiovisual-baiano",
+   "data": "2026-12-17",
+   "fonte_nome": "Secult Bahia",
+   "visto_em": "2026-12-17"
+  },
+  {
+   "titulo": "SEEC abre consulta pública sobre o novo edital Pró-Restauro",
+   "link": "https://www.cultura.pr.gov.br/Noticia/SEEC-abre-consulta-publica-sobre-o-novo-edital-Pro-Restauro",
+   "data": "2026-12-16",
+   "fonte_nome": "Secretaria da Cultura do Paraná",
+   "visto_em": "2026-12-17"
+  },
+  {
+   "titulo": "Fundação Araucária altera cronograma da Chamada Pública do programa PROFIX-CB devido à alta demanda de propostas",
+   "link": "https://www.fappr.pr.gov.br/Noticia/Fundacao-Araucaria-altera-cronograma-da-Chamada-Publica-do-programa-PROFIX-CB-devido-a-alta",
+   "data": "2026-12-16",
+   "fonte_nome": "Fundação Araucária (Paraná)",
+   "visto_em": "2026-12-17"
+  },
+  {
+   "titulo": "Estão abertas as inscrições para o Prêmio de Fotografia da Teia da Sociobiodiversidade",
+   "link": "https://casa.org.br/estao-abertas-as-inscricoes-para-o-premio-de-fotografia-da-teia-da-sociobiodiversidade/",
+   "data": "2026-12-16",
+   "fonte_nome": "Fundo Casa Socioambiental",
+   "visto_em": "2026-12-17"
+  },
+  {
+   "titulo": "A Fapesc Comunica a Quarta Retificação ao Edital de Chamada Pública FAPESC/SEF n.º 046/2026 Programa para Ações Colaborativas em Educação, Tecnologia e Suporte Estratégico",
+   "link": "https://fapesc.sc.gov.br/a-fapesc-comunica-a-quarta-retificacao-ao-edital-de-chamada-publica-fapesc-sef-n-o-046-2026-programa-para-acoes-colaborativas-em-educacao-tecnologia-e-suporte-estrategico/",
+   "data": "2026-12-11",
+   "fonte_nome": "Fapesc (Santa Catarina)",
+   "visto_em": "2026-12-17"
+  },
+  {
+   "titulo": "Seis propostas goianas são habilitadas para o edital Ocupa Goiás – MITsp 2027",
+   "link": "https://goias.gov.br/cultura/seis-propostas-goianas-sao-habilitadas-para-o-edital-ocupa-goias-mitsp-2027/",
+   "data": "2026-12-10",
+   "fonte_nome": "Secult Goiás",
+   "visto_em": "2026-12-17"
+  },
+  {
+   "titulo": "Governo do Estado chega à marca de 100 editais de cultura com novo investimento de R$ 6 milhões",
+   "link": "http://cultura.rj.gov.br/governo-do-estado-chega-a-marca-de-100-editais-de-cultura-com-novo-investimento-de-r-6-milhoes/",
+   "data": "2026-12-08",
+   "fonte_nome": "Secretaria de Cultura do RJ",
+   "visto_em": "2026-12-17"
+  },
+  {
+   "titulo": "FAPERJ lança edital de Pós-Doutorado Sênior 2026 com bolsas para pesquisadores experientes",
+   "link": "https://www.faperj.br/?id=1167.7.4",
+   "data": "2026-12-03",
+   "fonte_nome": "Faperj (Rio de Janeiro)",
+   "visto_em": "2026-12-17"
+  },
+  {
+   "titulo": "Chamada Pública Fapeg/SECTI nº 19/2026 – Seleção de Bolsistas para Atuação em Ambientes de Inovação do Estado de Goiás – Apoio a Hubs de Inovação",
+   "link": "https://goias.gov.br/fapeg/chamada-publica-fapeg-secti-no-19-2026-selecao-de-bolsistas-para-atuacao-em-ambientes-de-inovacao-do-estado-de-goias-apoio-a-hubs-de-inovacao/",
+   "data": "2026-11-13",
+   "fonte_nome": "Fapeg (Goiás)",
+   "visto_em": "2026-12-17"
+  },
+  {
+   "titulo": "Secretaria Estadual de Meio Ambiente lança edital de R$ 500 mil para fortalecer o turismo de observação de vida silvestre",
+   "link": "https://semas.pe.gov.br/secretaria-estadual-de-meio-ambiente-lanca-edital-de-r-500-mil-para-fortalecer-o-turismo-de-observacao-de-vida-silvestre-2/",
+   "data": "2026-10-28",
+   "fonte_nome": "Semas Pernambuco",
+   "visto_em": "2026-12-17"
+  },
   {
    "titulo": "DIVULGAÇÃO: Edital com R$ 3 milhões em apoio a cinco jovens cientistas",
    "link": "https://www.fapeal.br/2026/12/serrapilheira-jovens-cientistas/",
@@ -1210,7 +1443,7 @@
   },
   {
    "fonte": "ibama",
-   "itens": 1
+   "itens": 0
   },
   {
    "fonte": "fapeal",
@@ -1234,7 +1467,7 @@
   },
   {
    "fonte": "oeco",
-   "itens": 4
+   "itens": 2
   },
   {
    "fonte": "esa",
@@ -1281,6 +1514,154 @@
    "itens": 0
   },
   {
+   "fonte": "fapesb",
+   "itens": 0
+  },
+  {
+   "fonte": "sema-ba",
+   "itens": 0
+  },
+  {
+   "fonte": "secult-ba",
+   "itens": 1
+  },
+  {
+   "fonte": "semas-pe",
+   "itens": 1
+  },
+  {
+   "fonte": "sas-pe",
+   "itens": 0
+  },
+  {
+   "fonte": "sudema-pb",
+   "itens": 0
+  },
+  {
+   "fonte": "fapepi",
+   "itens": 0
+  },
+  {
+   "fonte": "sasc-pi",
+   "itens": 0
+  },
+  {
+   "fonte": "fapema",
+   "itens": 0
+  },
+  {
+   "fonte": "sema-am",
+   "itens": 0
+  },
+  {
+   "fonte": "seas-am",
+   "itens": 0
+  },
+  {
+   "fonte": "fapespa",
+   "itens": 0
+  },
+  {
+   "fonte": "fapeg",
+   "itens": 1
+  },
+  {
+   "fonte": "semad-go",
+   "itens": 0
+  },
+  {
+   "fonte": "secult-go",
+   "itens": 1
+  },
+  {
+   "fonte": "social-go",
+   "itens": 0
+  },
+  {
+   "fonte": "fundect",
+   "itens": 0
+  },
+  {
+   "fonte": "semadesc-ms",
+   "itens": 0
+  },
+  {
+   "fonte": "fcms",
+   "itens": 0
+  },
+  {
+   "fonte": "sead-ms",
+   "itens": 0
+  },
+  {
+   "fonte": "fappr",
+   "itens": 1
+  },
+  {
+   "fonte": "iat-pr",
+   "itens": 0
+  },
+  {
+   "fonte": "cultura-pr",
+   "itens": 1
+  },
+  {
+   "fonte": "social-pr",
+   "itens": 0
+  },
+  {
+   "fonte": "fapesc",
+   "itens": 1
+  },
+  {
+   "fonte": "ima-sc",
+   "itens": 0
+  },
+  {
+   "fonte": "semil-sp",
+   "itens": 0
+  },
+  {
+   "fonte": "faperj",
+   "itens": 1
+  },
+  {
+   "fonte": "cultura-rj",
+   "itens": 1
+  },
+  {
+   "fonte": "setrabes-rr",
+   "itens": 0
+  },
+  {
+   "fonte": "inpe",
+   "itens": 0
+  },
+  {
+   "fonte": "mdr",
+   "itens": 0
+  },
+  {
+   "fonte": "agbrasil",
+   "itens": 1
+  },
+  {
+   "fonte": "fundocasa",
+   "itens": 1
+  },
+  {
+   "fonte": "baoba",
+   "itens": 0
+  },
+  {
+   "fonte": "ispn",
+   "itens": 0
+  },
+  {
+   "fonte": "fas",
+   "itens": 0
+  },
+  {
    "fonte": "yt-mapbiomas",
    "itens": 8
   },
@@ -1290,7 +1671,7 @@
   },
   {
    "fonte": "yt-embrapa",
-   "itens": 1
+   "itens": 2
   },
   {
    "fonte": "yt-ibge",
@@ -1298,7 +1679,7 @@
   },
   {
    "fonte": "yt-wri",
-   "itens": 2
+   "itens": 1
   },
   {
    "fonte": "yt-esa",
