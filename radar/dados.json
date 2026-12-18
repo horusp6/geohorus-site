@@ -1,6 +1,6 @@
 {
  "_como_editar": "Ferramentas GIS gratuitas e onde baixar dados abertos (aba 'Dados e ferramentas' do Radar). Lista-mãe = base GEO HORUS de fontes; aqui fica só o recorte 'onde baixar'. Só link oficial (governo, universidade, organismo internacional, agência espacial ou projeto aberto reconhecido). 'conferido' = data em que o link abriu; null = não conferido (a página mostra ⚠️). 'areas' = br/eu; 'pais' (Europa) = ue/pt/es. status 'em_breve' = sem link ainda. Gerado por scripts/gera_dados.py.",
- "atualizado": "2026-12-16",
+ "atualizado": "2026-12-18",
  "temas": {
   "programas": [
    "Programas grátis",
@@ -462,6 +462,24 @@
    "como_en": "Browse the portal or use Python/R."
   },
   {
+   "id": "nisar-asf",
+   "tipo": "dados",
+   "tema": "imagens",
+   "areas": [
+    "br",
+    "eu"
+   ],
+   "nome": "NISAR (radar banda L) no ASF Vertex",
+   "quem": "NASA e ISRO, distribuído pelo ASF (Alaska Satellite Facility)",
+   "texto": "Radar de abertura sintética em banda L, que atravessa nuvem e enxerga melhor a estrutura da floresta e a umidade do solo que o Sentinel-1. Dados calibrados e grátis desde julho de 2026.",
+   "como": "Busque a área no ASF Vertex (conta Earthdata grátis) e filtre pela missão NISAR.",
+   "link": "https://search.asf.alaska.edu/",
+   "conferido": "2026-12-18",
+   "quem_en": "NASA and ISRO, distributed by ASF (Alaska Satellite Facility)",
+   "texto_en": "L-band synthetic aperture radar that sees through clouds and senses forest structure and soil moisture better than Sentinel-1. Calibrated data free since July 2026.",
+   "como_en": "Search your area in ASF Vertex (free Earthdata account) and filter by the NISAR mission."
+  },
+  {
    "id": "copdem",
    "tipo": "dados",
    "tema": "relevo",
@@ -637,6 +655,24 @@
    "texto_en": "CORINE Land Cover, high-resolution layers (tree cover, grassland, water), Urban Atlas and riparian zones.",
    "como_en": "Free account to download.",
    "aviso_en": "Site was down at our check on 15/12."
+  },
+  {
+   "id": "sinaveg",
+   "tipo": "dados",
+   "tema": "cobertura",
+   "areas": [
+    "br"
+   ],
+   "nome": "SINAVEG: áreas em recuperação da vegetação nativa",
+   "quem": "INPE e Ministério do Meio Ambiente",
+   "texto": "Sistema nacional, lançado em 11/12/2026, que mostra as áreas em recuperação da vegetação nativa nos seis biomas: vegetação secundária vista por satélite mais projetos formais de recuperação (embargos, licenciamento, reparação de danos). É a conta oficial da meta do Planaveg.",
+   "como": "Abra o mapa, filtre por bioma, estado ou município e use \"Baixar dados\" no menu Ferramentas.",
+   "link": "https://terrabrasilis.dpi.inpe.br/app/dashboard/sinaveg/mapa/",
+   "conferido": "2026-12-18",
+   "nome_en": "SINAVEG: native vegetation recovery areas",
+   "quem_en": "INPE and Ministry of Environment",
+   "texto_en": "National system launched in December 2026 showing areas recovering native vegetation in all six biomes: satellite-detected secondary vegetation plus formal restoration projects.",
+   "como_en": "Open the map, filter by biome, state or municipality and use \"Baixar dados\" in the Tools menu."
   },
   {
    "id": "queimadas",
