@@ -1,6 +1,6 @@
 {
  "_como_editar": "Ferramentas GIS gratuitas e onde baixar dados abertos (aba 'Dados e ferramentas' do Radar). Lista-mãe = base GEO HORUS de fontes; aqui fica só o recorte 'onde baixar'. Só link oficial (governo, universidade, organismo internacional, agência espacial ou projeto aberto reconhecido). 'conferido' = data em que o link abriu; null = não conferido (a página mostra ⚠️). 'areas' = br/eu; 'pais' (Europa) = ue/pt/es. status 'em_breve' = sem link ainda. Gerado por scripts/gera_dados.py.",
- "atualizado": "2026-12-16",
+ "atualizado": "2026-12-18",
  "temas": {
   "programas": [
    "Programas grátis",
@@ -581,6 +581,26 @@
    "conferido": "2026-12-15",
    "texto_en": "Official annual deforestation (PRODES) for all biomes and DETER alerts.",
    "como_en": "Downloads menu, pick the biome."
+  },
+  {
+   "id": "sinaveg",
+   "tipo": "dados",
+   "tema": "cobertura",
+   "areas": [
+    "br"
+   ],
+   "nome": "Sinaveg: vegetação nativa em recuperação",
+   "quem": "MMA e INPE (na plataforma TerraBrasilis)",
+   "texto": "Sistema oficial que soma as áreas em recuperação da vegetação nativa (meta de 12 milhões de ha até 2030): vegetação secundária vista por satélite em APP, Reserva Legal, UC e Terra Indígena, mais projetos de recuperação, sem contar a mesma área duas vezes. Filtra por bioma, estado, município e situação do CAR.",
+   "como": "No painel, filtre o município ou o estado. O botão Baixar dados entrega a tabela em CSV; os polígonos aparecem no Mapa.",
+   "link": "https://terrabrasilis.dpi.inpe.br/app/dashboard/sinaveg/",
+   "conferido": "2026-12-18",
+   "aviso": "Primeira versão, lançada em 11/12/2026; o documento completo da metodologia ainda não foi publicado.",
+   "nome_en": "Sinaveg: native vegetation under recovery",
+   "quem_en": "Brazil's Ministry of Environment and INPE (TerraBrasilis)",
+   "texto_en": "Official system that adds up land under native vegetation recovery (Brazil's 12 million ha target for 2030): satellite-detected secondary vegetation in riparian buffers, legal reserves, protected areas and Indigenous lands, plus registered restoration projects, with no double counting. Filters by biome, state, municipality and rural registry (CAR) status.",
+   "como_en": "Filter by municipality or state on the dashboard. Download data gives a CSV table; polygons are shown on the Map tab.",
+   "aviso_en": "First version, launched on 11 Dec 2026; the full methodology document is not out yet."
   },
   {
    "id": "fbds",

@@ -153,6 +153,13 @@ L += [
     "Desmatamento anual (PRODES) de todos os biomas e alertas (DETER). É o dado que os bancos e o CAR cruzam.",
     "Menu Downloads: escolha o bioma.","https://terrabrasilis.dpi.inpe.br/",H,
     texto_en="Official annual deforestation (PRODES) for all biomes and DETER alerts.", como_en="Downloads menu, pick the biome."),
+ it("sinaveg","dados","cobertura",BR,"Sinaveg: vegetação nativa em recuperação","MMA e INPE (na plataforma TerraBrasilis)",
+    "Sistema oficial que soma as áreas em recuperação da vegetação nativa (meta de 12 milhões de ha até 2030): vegetação secundária vista por satélite em APP, Reserva Legal, UC e Terra Indígena, mais projetos de recuperação, sem contar a mesma área duas vezes. Filtra por bioma, estado, município e situação do CAR.",
+    "No painel, filtre o município ou o estado. O botão Baixar dados entrega a tabela em CSV; os polígonos aparecem no Mapa.","https://terrabrasilis.dpi.inpe.br/app/dashboard/sinaveg/","2026-12-18",
+    nome_en="Sinaveg: native vegetation under recovery", quem_en="Brazil's Ministry of Environment and INPE (TerraBrasilis)",
+    texto_en="Official system that adds up land under native vegetation recovery (Brazil's 12 million ha target for 2030): satellite-detected secondary vegetation in riparian buffers, legal reserves, protected areas and Indigenous lands, plus registered restoration projects, with no double counting. Filters by biome, state, municipality and rural registry (CAR) status.",
+    como_en="Filter by municipality or state on the dashboard. Download data gives a CSV table; polygons are shown on the Map tab.",
+    aviso="Primeira versão, lançada em 11/12/2026; o documento completo da metodologia ainda não foi publicado.", aviso_en="First version, launched on 11 Dec 2026; the full methodology document is not out yet."),
  it("fbds","dados","cobertura",BR,"FBDS: APP e uso do solo por município","Fundação Brasileira para o Desenvolvimento Sustentável",
     "Hidrografia, APP e uso do solo em escala fina (1:25.000) por município da Mata Atlântica e do Cerrado.",
     "Escolha estado e município e baixe as pastas.","https://geo.fbds.org.br/",H,
@@ -342,6 +349,6 @@ TEMAS = {
 PAISES = {"ue":["União Europeia","European Union"], "mundo":["Mundo todo","Worldwide"], "pt":["Portugal","Portugal"], "es":["Espanha","Spain"]}
 saida = {
  "_como_editar": "Ferramentas GIS gratuitas e onde baixar dados abertos (aba 'Dados e ferramentas' do Radar). Lista-mãe = base GEO HORUS de fontes; aqui fica só o recorte 'onde baixar'. Só link oficial (governo, universidade, organismo internacional, agência espacial ou projeto aberto reconhecido). 'conferido' = data em que o link abriu; null = não conferido (a página mostra ⚠️). 'areas' = br/eu; 'pais' (Europa) = ue/pt/es. status 'em_breve' = sem link ainda. Gerado por scripts/gera_dados.py.",
- "atualizado": H2, "temas": TEMAS, "paises": PAISES, "itens": L}
+ "atualizado": "2026-12-18", "temas": TEMAS, "paises": PAISES, "itens": L}
 json.dump(saida, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(len(L), "itens;", sum(1 for x in L if "br" in x["areas"]), "BR;", sum(1 for x in L if "eu" in x["areas"]), "EU;", sum(1 for x in L if x["conferido"] is None and x.get("status")!="em_breve"), "sem conferir")
