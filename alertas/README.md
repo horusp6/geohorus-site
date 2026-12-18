@@ -1,0 +1,56 @@
+# Alerta de editais por e-mail (grátis)
+
+Serviço separado do site: um Worker da Cloudflare (`geohorus-alertas`) na rota
+`geohorus.com/api/alertas/*`, com banco D1, verificação anti-robô Turnstile e envio pela API da Brevo.
+Não mexe no Worker do site (`geohorus-site`).
+
+## Como funciona
+
+1. No mapa, a pessoa clica em **Me avise por e-mail**, escolhe estado, tipos de edital e quem vai propor,
+   marca o aceite do aviso de privacidade e passa pelo Turnstile.
+2. `POST /api/alertas/inscrever` grava o pedido (ainda não confirmado) e manda um e-mail com o link de confirmação.
+3. `GET /api/alertas/confirmar?t=...` confirma. Sem confirmação, nada é enviado e o pedido some em 30 dias.
+4. Todo dia às 12h17 UTC (9h17 em Brasília) o cron lê `mapa-editais/editais.json` da main e manda, para quem está na vez:
+   - plano grátis: no máximo 1 e-mail a cada 6,5 dias, com editais novos + prazos que acabam em até 10 dias;
+   - planos pagos (fase 2): até 1 por dia, prazos em até 7 dias.
+   Só manda se houver algo que combine com os filtros. Na primeira rodada marca todos os editais atuais como já vistos.
+5. Todo e-mail tem link "parar de receber" e cabeçalho `List-Unsubscribe` de um clique. Sair = apagar a linha.
+
+Limite: 280 envios por dia (a Brevo grátis dá 300/dia). Quem não couber fica para o dia seguinte.
+
+## Dados guardados (LGPD)
+
+Só e-mail, filtros, datas e a versão do aviso aceito (`aceite_versao`). Nada de nome, telefone ou IP
+(o limite anti-abuso guarda só o hash do IP e do e-mail por 1 dia). Base legal: consentimento.
+O aviso de privacidade em `/privacidade/` precisa ganhar um parágrafo sobre o alerta antes de ligar.
+
+## Publicar (só pelo Predator, com o OK do Paulo)
+
+O Paulo cria as contas e cola as chaves; elas nunca entram no repositório nem no chat.
+
+1. **Brevo**: criar conta, autenticar o domínio geohorus.com (registros DKIM/SPF/DMARC que a Brevo mostrar, no DNS da Cloudflare),
+   criar a chave de API (SMTP & API → API keys).
+2. **Turnstile** (painel da Cloudflare → Turnstile → Add widget): domínio `geohorus.com`, modo "Managed".
+   Guarde a *site key* (pública) e a *secret key* (segredo).
+3. No Predator, nesta pasta:
+   ```
+   npx wrangler login
+   npx wrangler d1 create geohorus-alertas        # copiar o database_id para o wrangler.toml
+   npx wrangler d1 execute geohorus-alertas --remote --file=schema.sql
+   npx wrangler secret put BREVO_KEY              # o Paulo cola a chave da Brevo
+   npx wrangler secret put TURNSTILE_SECRET       # o Paulo cola a secret key do Turnstile
+   npx wrangler deploy
+   ```
+4. No mapa, trocar `COLAR_SITEKEY_DO_TURNSTILE` pela *site key* em `mapa-editais/app-AAAAMMDD.js`
+   (renomear o JS, como sempre) e publicar. Enquanto a chave não for colada, os botões ficam escondidos.
+5. Testar com o próprio e-mail: inscrever, confirmar, rodar o cron uma vez
+   (`npx wrangler dev --test-scheduled` ou o botão "Trigger" do painel) e sair.
+
+## Segurança
+
+- Só aceita JSON, até 4 KB, com `Origin` igual ao site; filtros por lista fechada.
+- Turnstile obrigatório; limite de 5 pedidos por IP e 3 por e-mail a cada hora.
+- Resposta igual para e-mail novo ou já inscrito (não revela quem está na lista).
+- Token de 48 caracteres hexadecimais (`crypto.getRandomValues`) para confirmar e sair; sair pede um clique (antivírus de e-mail não descadastra ninguém).
+- Páginas com CSP fechada, `noindex`, `X-Frame-Options: DENY`; respostas JSON `no-store`.
+- Segredos só como *secrets* do Worker.
