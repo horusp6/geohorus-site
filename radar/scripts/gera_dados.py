@@ -176,15 +176,6 @@ L += [
     quem_en="European Environment Agency (EEA)",texto_en="CORINE Land Cover, high-resolution layers (tree cover, grassland, water), Urban Atlas and riparian zones.", como_en="Free account to download.", pais="ue",
     aviso="Site fora do ar na nossa verificação de 15/12.", aviso_en="Site was down at our check on 15/12."),
 ]
-# --- entrou na varredura de 18/12/2026 ---
-L += [
- it("sinaveg","dados","cobertura",BR,"SINAVEG: áreas em recuperação da vegetação nativa","INPE e Ministério do Meio Ambiente",
-    "Sistema nacional, lançado em 11/12/2026, que mostra as áreas em recuperação da vegetação nativa nos seis biomas: vegetação secundária vista por satélite mais projetos formais de recuperação (embargos, licenciamento, reparação de danos). É a conta oficial da meta do Planaveg.",
-    "Abra o mapa, filtre por bioma, estado ou município e use \"Baixar dados\" no menu Ferramentas.","https://terrabrasilis.dpi.inpe.br/app/dashboard/sinaveg/mapa/","2026-12-18",
-    nome_en="SINAVEG: native vegetation recovery areas", quem_en="INPE and Ministry of Environment",
-    texto_en="National system launched in December 2026 showing areas recovering native vegetation in all six biomes: satellite-detected secondary vegetation plus formal restoration projects.",
-    como_en="Open the map, filter by biome, state or municipality and use \"Baixar dados\" in the Tools menu."),
-]
 # ---------------- FOGO E DESASTRES ----------------
 L += [
  it("queimadas","dados","fogo",BR,"Programa Queimadas","INPE",
