@@ -1,0 +1,42 @@
+/* Estilo comum dos protótipos InovaCAR (Solum). Inspirado no padrão gov.br: azul, alto contraste,
+   fonte grande, foco visível. Nada depende só de cor: sempre ícone ou texto junto. */
+:root{
+  --azul:#1351b4; --azul-escuro:#0c326f; --verde:#168821; --amarelo:#ffcd07; --vermelho:#d32f2f;
+  --texto:#1b1b1b; --texto-2:#555; --fundo:#f8f8f8; --cartao:#fff; --borda:#ccc; --foco:#c2850c;
+  --fs:18px;
+}
+body.contraste{ --texto:#fff; --texto-2:#eee; --fundo:#000; --cartao:#111; --borda:#fff; --azul:#ffef00; --azul-escuro:#ffef00; --verde:#7cff7c; --vermelho:#ff8a80; }
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;font-family:"Rawline","Raleway",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--texto);background:var(--fundo);line-height:1.45}
+a{color:var(--azul)}
+:focus-visible{outline:4px solid var(--foco);outline-offset:2px}
+.pular{position:absolute;left:-999px;top:0;background:var(--amarelo);color:#000;padding:.5rem 1rem;z-index:9999}
+.pular:focus{left:0}
+header.topo{background:var(--azul-escuro);color:#fff;padding:.6rem 1rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+body.contraste header.topo{background:#000;border-bottom:2px solid #fff}
+header.topo h1{font-size:1.15rem;margin:0;flex:1;min-width:12rem}
+header.topo .marca{font-weight:800;letter-spacing:.02em}
+.acess{display:flex;gap:.4rem;flex-wrap:wrap}
+.acess button{background:transparent;color:#fff;border:2px solid #fff;border-radius:6px;padding:.25rem .6rem;font-size:.85rem;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.6rem 1.1rem;border-radius:100px;border:2px solid var(--azul);background:var(--azul);color:#fff;font-size:1rem;font-weight:700;cursor:pointer;text-decoration:none}
+body.contraste .btn{color:#000}
+.btn.sec{background:transparent;color:var(--azul)}
+.btn.verde{background:var(--verde);border-color:var(--verde)}
+.btn.vermelho{background:var(--vermelho);border-color:var(--vermelho)}
+.btn.grande{width:100%;min-height:64px;font-size:1.1rem;border-radius:14px;justify-content:flex-start;text-align:left}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.cartao{background:var(--cartao);border:1px solid var(--borda);border-radius:12px;padding:1rem;margin:.75rem 0}
+.etiqueta{display:inline-block;padding:.1rem .55rem;border-radius:100px;font-size:.8rem;font-weight:700;border:2px solid currentColor}
+.ok{color:var(--verde)} .alerta{color:#a15c00} .erro{color:var(--vermelho)}
+body.contraste .alerta{color:var(--amarelo)}
+.pequeno{font-size:.85rem;color:var(--texto-2)}
+.lei{font-size:.85rem;color:var(--texto-2);border-left:4px solid var(--azul);padding-left:.6rem;margin-top:.5rem}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--borda);padding:.4rem .5rem;text-align:left;font-size:.9rem;vertical-align:top}
+th{background:rgba(19,81,180,.08)}
+.legenda{display:flex;flex-wrap:wrap;gap:.6rem;font-size:.85rem}
+.legenda span{display:inline-flex;align-items:center;gap:.35rem}
+.legenda i{width:1.1rem;height:1.1rem;border-radius:3px;display:inline-block;border:1px solid #333}
+.aviso-prot{background:var(--amarelo);color:#000;padding:.35rem 1rem;font-size:.85rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

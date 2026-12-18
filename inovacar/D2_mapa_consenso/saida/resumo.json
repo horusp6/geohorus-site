@@ -1,0 +1,32 @@
+{
+  "municipio": "Correntes",
+  "cod_ibge": 2604700,
+  "imoveis_ativos": 2124,
+  "area_imoveis_ha": 25156.9,
+  "pct_alta_confianca": 86.7,
+  "pct_media_confianca": 13.1,
+  "pct_baixa_confianca": 0.2,
+  "ha_nativa_consenso": 2289.8,
+  "ha_antropico_consenso": 22859.1,
+  "ha_floresta_2008": 4670.9,
+  "ha_supressao_pos2008": 333.4,
+  "ha_divergencia_2008": 2592.3,
+  "imoveis_com_alerta_pos2008": 150,
+  "imoveis_prioridade_alta": 119,
+  "concordancia_esa2021_fbds": 91.5,
+  "concordancia_esa2021_esa2020": 95.1,
+  "pontos_validacao": 150,
+  "bounds": [
+    -36.47,
+    -9.24,
+    -36.19,
+    -9.0
+  ],
+  "fontes": [
+    "ESA WorldCover 2021 v200 e 2020 v100 (CC BY 4.0)",
+    "FBDS uso do solo (~2013, RapidEye 5 m)",
+    "Hansen/UMD Global Forest Change v1.11 (2000-2023)",
+    "SICAR público (20/11/2026)"
+  ],
+  "pct_area_que_a_analista_precisa_olhar": 11.8
+}

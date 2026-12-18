@@ -1,0 +1,172 @@
+[
+ {
+  "cod_ibge": 2700201,
+  "municipio": "Anadia",
+  "uf": "AL",
+  "bbox": [
+   -36.40427,
+   -9.75784,
+   -36.23685,
+   -9.58536
+  ],
+  "imoveis": 651,
+  "ativos": 638,
+  "area_ha": 18510.1,
+  "com_sobreposicao": 423,
+  "aguardando_analise": 107,
+  "bytes": 630568
+ },
+ {
+  "cod_ibge": 2701001,
+  "municipio": "Boca da Mata",
+  "uf": "AL",
+  "bbox": [
+   -36.35349,
+   -9.86837,
+   -36.0495,
+   -9.58366
+  ],
+  "imoveis": 276,
+  "ativos": 258,
+  "area_ha": 36960.9,
+  "com_sobreposicao": 171,
+  "aguardando_analise": 36,
+  "bytes": 389022
+ },
+ {
+  "cod_ibge": 2701407,
+  "municipio": "Campo Alegre",
+  "uf": "AL",
+  "bbox": [
+   -36.39278,
+   -9.93593,
+   -36.20038,
+   -9.71951
+  ],
+  "imoveis": 148,
+  "ativos": 138,
+  "area_ha": 23634.8,
+  "com_sobreposicao": 75,
+  "aguardando_analise": 24,
+  "bytes": 173665
+ },
+ {
+  "cod_ibge": 2708600,
+  "municipio": "São Miguel dos Campos",
+  "uf": "AL",
+  "bbox": [
+   -36.22541,
+   -9.93012,
+   -35.97039,
+   -9.66873
+  ],
+  "imoveis": 176,
+  "ativos": 161,
+  "area_ha": 49501.4,
+  "com_sobreposicao": 130,
+  "aguardando_analise": 23,
+  "bytes": 267361
+ },
+ {
+  "cod_ibge": 2602100,
+  "municipio": "Bom Conselho",
+  "uf": "PE",
+  "bbox": [
+   -36.88705,
+   -9.34531,
+   -36.49955,
+   -9.02045
+  ],
+  "imoveis": 5664,
+  "ativos": 5656,
+  "area_ha": 79871.7,
+  "com_sobreposicao": 2799,
+  "aguardando_analise": 5656,
+  "bytes": 4458657
+ },
+ {
+  "cod_ibge": 2604700,
+  "municipio": "Correntes",
+  "uf": "PE",
+  "bbox": [
+   -36.45806,
+   -9.22186,
+   -36.20161,
+   -9.01795
+  ],
+  "imoveis": 2141,
+  "ativos": 2124,
+  "area_ha": 30869.9,
+  "com_sobreposicao": 1071,
+  "aguardando_analise": 2124,
+  "bytes": 1866550
+ },
+ {
+  "cod_ibge": 2606002,
+  "municipio": "Garanhuns",
+  "uf": "PE",
+  "bbox": [
+   -36.63959,
+   -9.08513,
+   -36.36639,
+   -8.77651
+  ],
+  "imoveis": 4306,
+  "ativos": 4296,
+  "area_ha": 47012.9,
+  "com_sobreposicao": 2346,
+  "aguardando_analise": 4296,
+  "bytes": 3174763
+ },
+ {
+  "cod_ibge": 2608800,
+  "municipio": "Lajedo",
+  "uf": "PE",
+  "bbox": [
+   -36.38114,
+   -8.78622,
+   -36.20217,
+   -8.56425
+  ],
+  "imoveis": 3055,
+  "ativos": 3044,
+  "area_ha": 16230.3,
+  "com_sobreposicao": 1499,
+  "aguardando_analise": 3044,
+  "bytes": 1941418
+ },
+ {
+  "cod_ibge": 2610103,
+  "municipio": "Palmeirina",
+  "uf": "PE",
+  "bbox": [
+   -36.37698,
+   -9.08054,
+   -36.13794,
+   -8.94904
+  ],
+  "imoveis": 1223,
+  "ativos": 1218,
+  "area_ha": 15162.5,
+  "com_sobreposicao": 605,
+  "aguardando_analise": 1218,
+  "bytes": 1063059
+ },
+ {
+  "cod_ibge": 2613206,
+  "municipio": "São João",
+  "uf": "PE",
+  "bbox": [
+   -36.46157,
+   -8.99505,
+   -36.30462,
+   -8.77728
+  ],
+  "imoveis": 3781,
+  "ativos": 3766,
+  "area_ha": 27207.4,
+  "com_sobreposicao": 2022,
+  "aguardando_analise": 3765,
+  "bytes": 2613667
+ }
+]

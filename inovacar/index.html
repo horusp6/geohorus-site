@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Protótipos Solum · InovaCAR</title>
+<link rel="stylesheet" href="_comum/estilo.css">
+<style>
+  main{max-width:980px;margin:0 auto;padding:1rem}
+  .grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1rem}
+  .grade .cartao{display:flex;flex-direction:column;gap:.4rem}
+  .grade .cartao .btn{margin-top:auto}
+  .d{font-size:.8rem;font-weight:800;color:var(--azul);letter-spacing:.05em}
+</style>
+</head>
+<body>
+<header class="topo"><span class="marca">SOLUM</span><h1>Protótipos para o InovaCAR · Ciclo 1 (Edital Enap 299/2026)</h1>
+<div class="acess"><button onclick="SolumAcess.menos()" aria-label="Diminuir texto">A−</button><button onclick="SolumAcess.mais()" aria-label="Aumentar texto">A+</button><button onclick="SolumAcess.contraste()" aria-label="Alto contraste">◐</button></div></header>
+<main>
+<p>Três protótipos, um para cada desafio, todos com dados públicos reais. Município de demonstração: <b>Correntes/PE</b> (troque quando soubermos o município da associação). Inscrições até <b>22/01/2027</b>; resultado final até 26/02/2027 (cronograma atualizado em 08/12/2026).</p>
+<div class="cartao"><b>O problema em um número</b><p>Em Alagoas, 86 % dos cadastros do CAR já tiveram a análise iniciada, mas cerca de 80 % deles estão parados esperando o produtor responder. No país são cerca de 1,3 milhão de cadastros nessa fila (CPI/PUC-Rio, "Onde Estamos 2026", dados de novembro de 2026).</p></div>
+<div class="grade">
+  <div class="cartao"><span class="d">DESAFIO 1 · RETIFICAÇÃO</span><h2 style="margin:.1rem 0">Solum Retifica</h2>
+    <p>O produtor recebe o aviso por WhatsApp ou SMS em linguagem simples, entende a pendência com áudio e resolve: concorda, ajusta a divisa no mapa ou no GPS, ou contesta com prova. Acerta com o vizinho, o celular confere o desenho sem internet (APP em metros, sem contar área em dobro) e envia o pacote. Módulo para o Meu Imóvel Rural.</p>
+    <p class="pequeno">6 sobreposições reais entre pequenos imóveis + APP sem mata · novo na v2: Avisos, Tradutor de pendências e Conferência sem internet.</p>
+    <a class="btn" href="D1_solum_retifica/index.html">Abrir o app →</a></div>
+  <div class="cartao"><span class="d">DESAFIO 2 · BASES DE REFERÊNCIA</span><h2 style="margin:.1rem 0">Mapa de Consenso</h2>
+    <p>Três mapas abertos votam pixel a pixel. Onde concordam, a referência é confiável; onde discordam, a analista olha. A régua de 2008 (Hansen) aponta perda de floresta depois de 22/07/2008, e a fila ordena os imóveis por prioridade.</p>
+    <p class="pequeno">ESA 2021 × ESA 2020 × FBDS · 150 pontos de validação para campo.</p>
+    <a class="btn" href="D2_mapa_consenso/index.html">Abrir o mapa →</a></div>
+  <div class="cartao"><span class="d">DESAFIO 3 · ACESSO AOS DADOS</span><h2 style="margin:.1rem 0">CAR por Recorte</h2>
+    <p>Consulta o CAR por município, por ponto ou por retângulo, com filtros antes de baixar, e entrega GeoJSON ou CSV por uma API aberta que responde em milissegundos, sem baixar o estado inteiro.</p>
+    <p class="pequeno">10 municípios de PE e AL já recortados.</p>
+    <a class="btn" href="D3_car_por_recorte/index.html">Abrir a consulta →</a></div>
+</div>
+<div class="cartao"><b>Como os três se ligam</b><p>Um núcleo de dados por município. O Recorte (D3) entrega os imóveis e vizinhos; o Consenso (D2) diz o que tem no terreno e onde há dúvida; o Retifica (D1) leva isso ao produtor, e as fotos e trilhas de campo voltam para validar o mapa.</p></div>
+</main>
+<script src="_comum/acess.js"></script>
+</body>
+</html>

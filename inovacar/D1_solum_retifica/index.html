@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c326f">
+<title>Solum Retifica</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="../_comum/leaflet/leaflet.css">
+<link rel="stylesheet" href="../_comum/estilo.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <span class="marca">SOLUM</span>
+  <h1 id="titulo">Retifica · pendências do CAR</h1>
+  <span id="rede" class="etiqueta" role="status" aria-live="polite"></span>
+  <div class="acess" aria-label="Acessibilidade">
+    <button onclick="SolumAcess.menos()" aria-label="Diminuir texto">A−</button>
+    <button onclick="SolumAcess.mais()" aria-label="Aumentar texto">A+</button>
+    <button onclick="SolumAcess.contraste()" aria-label="Alto contraste">◐</button>
+  </div>
+</header>
+<div class="aviso-prot" role="note">Protótipo InovaCAR · Desafio 1 · v2 · módulo para o Meu Imóvel Rural · casos reais de sobreposição do SICAR público (Correntes/PE, 20/11/2026). Nomes fictícios. Nada é enviado ao sistema oficial.</div>
+<main id="conteudo" tabindex="-1"></main>
+<nav class="rodape" aria-label="Navegação principal">
+  <button class="nav" data-ir="lista">👥<span>Produtores</span></button>
+  <button class="nav" data-ir="avisos">📣<span>Avisos</span></button>
+  <button class="nav" data-ir="fila">📤<span>Envios</span></button>
+  <button class="nav" data-ir="painel">📊<span>Painel da analista</span></button>
+  <button class="nav" data-ir="sobre">ℹ️<span>Sobre</span></button>
+</nav>
+<script src="../_comum/leaflet/leaflet.js"></script>
+<script src="../_comum/turf.min.js"></script>
+<script src="../_comum/acess.js"></script>
+<script src="dados/casos.js"></script>
+<script src="checagem.js"></script>
+<script src="avisos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

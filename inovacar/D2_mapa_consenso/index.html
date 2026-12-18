@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa de Consenso · Solum</title>
+<link rel="stylesheet" href="../_comum/leaflet/leaflet.css">
+<link rel="stylesheet" href="../_comum/estilo.css">
+<style>
+  .layout{display:grid;grid-template-columns:minmax(300px,420px) 1fr;height:calc(100vh - 92px)}
+  @media (max-width:820px){.layout{grid-template-columns:1fr;height:auto}#mapa{height:60vh}}
+  aside{overflow:auto;padding:.5rem 1rem;border-right:1px solid var(--borda);background:var(--cartao)}
+  #mapa{height:100%;min-height:400px}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+  .kpi{border:1px solid var(--borda);border-radius:10px;padding:.5rem .6rem}
+  .kpi b{display:block;font-size:1.35rem}
+  .kpi span{font-size:.78rem;color:var(--texto-2)}
+  .camadas label{display:flex;gap:.5rem;align-items:center;padding:.2rem 0;font-size:.95rem}
+  .camadas input{width:1.2rem;height:1.2rem}
+  #fila tr{cursor:pointer}
+  #fila tr:hover,#fila tr:focus{background:rgba(19,81,180,.1)}
+  .barra{height:8px;border-radius:4px;background:#ddd;overflow:hidden}
+  .barra>i{display:block;height:100%;background:var(--vermelho)}
+</style>
+</head>
+<body>
+<a class="pular" href="#fila">Pular para a fila de imóveis</a>
+<header class="topo">
+  <span class="marca">SOLUM</span>
+  <h1>Mapa de Consenso · onde o mapa é confiável e onde a analista precisa olhar</h1>
+  <div class="acess" aria-label="Acessibilidade">
+    <button onclick="SolumAcess.menos()" aria-label="Diminuir texto">A−</button>
+    <button onclick="SolumAcess.mais()" aria-label="Aumentar texto">A+</button>
+    <button onclick="SolumAcess.contraste()" aria-label="Alto contraste">◐ Contraste</button>
+  </div>
+</header>
+<div class="aviso-prot" role="note">Protótipo InovaCAR · Desafio 2 · dados públicos (SICAR 20/11/2026, ESA, FBDS, Hansen). A acurácia só existe depois da conferência de campo dos pontos de validação.</div>
+<div class="layout">
+<aside>
+  <h2 id="tit-mun" style="margin:.4rem 0 .2rem">Município</h2>
+  <p class="pequeno" id="sub-mun"></p>
+  <div class="kpis" id="kpis"></div>
+
+  <h3>Camadas</h3>
+  <div class="camadas" role="group" aria-label="Camadas do mapa">
+    <label><input type="radio" name="base" value="consenso" checked> Consenso das 3 bases (nativa · antrópico · água)</label>
+    <label><input type="radio" name="base" value="confianca"> Confiança da classificação</label>
+    <label><input type="checkbox" id="c-sup" checked> Perda de floresta depois de 2008 (Hansen) e hoje antrópico</label>
+    <label><input type="checkbox" id="c-div"> Era floresta em 2008 e hoje antrópico, sem perda registrada (divergência)</label>
+    <label><input type="checkbox" id="c-f08"> Floresta em 2008 (régua Hansen)</label>
+    <label><input type="checkbox" id="c-pts"> Pontos de validação para campo</label>
+    <label><input type="checkbox" id="c-imv" checked> Limites dos imóveis da fila</label>
+  </div>
+  <div class="legenda" id="legenda" aria-live="polite"></div>
+
+  <h3>Fila de verificação (maior prioridade primeiro)</h3>
+  <p class="pequeno">Prioridade 0–100: perda de floresta depois de 2008 (peso 60), divergência com 2008 (25) e incerteza entre as bases (15). Clique para abrir o imóvel.</p>
+  <table>
+    <thead><tr><th scope="col">#</th><th scope="col">Imóvel</th><th scope="col">Área</th><th scope="col">Pós-2008</th><th scope="col">Prior.</th></tr></thead>
+    <tbody id="fila"></tbody>
+  </table>
+  <h3>Como ler (e limites)</h3>
+  <ul class="pequeno">
+    <li><b>Consenso</b>: ESA WorldCover 2021 e 2020 (10 m) e FBDS (~2013, 5 m) votam pixel a pixel. Três iguais = confiança alta.</li>
+    <li><b>Régua de 2008</b>: só enxerga <b>floresta</b> (cobertura arbórea ≥ 30 %). Caatinga aberta e campo nativo não aparecem; para isso entra a série de NDVI (próxima etapa).</li>
+    <li>Herbácea da ESA foi tratada como antrópica (pasto no Agreste). Em outro bioma, a regra muda.</li>
+    <li>Nada aqui é auto de infração: é <b>triagem</b> para a analista olhar primeiro onde importa.</li>
+  </ul>
+  <p><a class="btn sec" href="saida/imoveis_prioridade.csv" download>⬇ Fila em CSV</a>
+     <a class="btn sec" href="saida/pontos_validacao.csv" download>⬇ Pontos de campo (CSV)</a></p>
+  <h3>O que o desafio pede e o que falta (09/12/2026)</h3>
+  <ul class="pequeno">
+    <li>O edital pergunta como atualizar com rapidez e acurácia o <b>uso e cobertura do solo</b> de todos os estados; o briefing foca nas <b>bases de referência do Sicar</b> (vegetação nativa, hidrografia, uso consolidado em 2008). O consenso serve aos dois.</li>
+    <li>Briefing exige: código aberto, imagens gratuitas, acurácia declarada e integração aos módulos de análise do Sicar.</li>
+    <li>Falta: acurácia medida nos 150 pontos (com intervalo de confiança), entrega em padrão OGC (WMS/WFS) e hidrografia em escala de 1:25.000 para a APP.</li>
+    <li>Por que importa: as bases de referência levam mais de 2 anos para ficar prontas (briefing do InovaCAR), e o CAR pré-preenchido ainda não gera APP de hidrografia (CPI/PUC-Rio, nov/2026).</li>
+  </ul>
+</aside>
+<main id="mapa" aria-label="Mapa do município. A fila ao lado tem as mesmas informações em texto."></main>
+</div>
+<script src="../_comum/leaflet/leaflet.js"></script>
+<script src="../_comum/acess.js"></script>
+<script src="saida/dados_visualizador.js"></script>
+<script>
+const n = v => (+v).toLocaleString('pt-BR', {maximumFractionDigits: 2});
+const R = window.RESUMO, B = R.bounds; // oeste, sul, leste, norte
+document.getElementById('tit-mun').textContent = R.municipio + ' (' + R.cod_ibge + ')';
+document.getElementById('sub-mun').textContent = R.imoveis_ativos.toLocaleString('pt-BR') + ' imóveis ativos no CAR · ' + Math.round(R.area_imoveis_ha).toLocaleString('pt-BR') + ' ha declarados';
+const kp = [
+  [R.pct_alta_confianca.toLocaleString('pt-BR') + ' %', 'da área com as 3 bases de acordo'],
+  [R.pct_area_que_a_analista_precisa_olhar.toLocaleString('pt-BR') + ' %', 'da área que a analista precisa olhar'],
+  [Math.round(R.ha_supressao_pos2008).toLocaleString('pt-BR') + ' ha', 'com perda de floresta depois de 2008'],
+  [R.imoveis_com_alerta_pos2008.toLocaleString('pt-BR'), 'imóveis com alerta pós-2008 ≥ 0,5 ha'],
+  [R.concordancia_esa2021_fbds.toLocaleString('pt-BR') + ' %', 'concordância ESA 2021 × FBDS'],
+  [R.pontos_validacao, 'pontos sorteados para conferir em campo'],
+];
+document.getElementById('kpis').innerHTML = kp.map(k => `<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+
+const mapa = L.map('mapa', {preferCanvas: true}).fitBounds([[B[1], B[0]], [B[3], B[2]]]);
+const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxZoom: 19, attribution: 'Imagem: Esri, Maxar, Earthstar'}).addTo(mapa);
+const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '© OpenStreetMap'});
+L.control.layers({'Satélite': sat, 'Mapa de ruas': osm}, null, {position: 'topright'}).addTo(mapa);
+const bb = [[B[1], B[0]], [B[3], B[2]]];
+const img = n => L.imageOverlay('saida/' + n + '.png', bb, {opacity: .85, interactive: false});
+const cam = {consenso: img('consenso'), confianca: img('confianca'), sup: img('supressao_pos2008'), div: img('divergencia2008'), f08: img('floresta2008')};
+cam.consenso.addTo(mapa); cam.sup.addTo(mapa);
+const LEG = {
+  consenso: [['#1b7837', 'Vegetação nativa'], ['#e6ab02', 'Uso antrópico'], ['#2166ac', 'Água']],
+  confianca: [['#1a9850', 'Alta (3 de 3)'], ['#fdae61', 'Média (2 de 3)'], ['#d73027', 'Baixa: verificar']],
+};
+function legenda() {
+  const b = document.querySelector('input[name=base]:checked').value;
+  let h = LEG[b].map(l => `<span><i style="background:${l[0]}"></i>${l[1]}</span>`).join('');
+  if (document.getElementById('c-sup').checked) h += '<span><i style="background:#be0078"></i>Perda pós-2008</span>';
+  if (document.getElementById('c-div').checked) h += '<span><i style="background:#7850c8"></i>Divergência 2008</span>';
+  if (document.getElementById('c-f08').checked) h += '<span><i style="background:#005a32"></i>Floresta 2008</span>';
+  document.getElementById('legenda').innerHTML = h;
+}
+document.querySelectorAll('input[name=base]').forEach(r => r.onchange = () => {
+  mapa.removeLayer(cam.consenso); mapa.removeLayer(cam.confianca); cam[r.value].addTo(mapa); cam[r.value].bringToBack(); legenda();
+});
+function liga(id, layer) { document.getElementById(id).onchange = e => { e.target.checked ? layer.addTo(mapa) : mapa.removeLayer(layer); legenda(); }; }
+liga('c-sup', cam.sup); liga('c-div', cam.div); liga('c-f08', cam.f08);
+
+const corPri = p => p >= 60 ? '#d32f2f' : p >= 30 ? '#f57c00' : '#1351b4';
+const lyImv = L.geoJSON(window.IMOVEIS, {
+  style: f => ({color: corPri(f.properties.prioridade), weight: 1.5, fillOpacity: 0}),
+  onEachFeature: (f, l) => l.bindPopup(popup(f.properties))
+}).addTo(mapa);
+liga('c-imv', lyImv);
+const lyPts = L.geoJSON(window.PONTOS, {pointToLayer: (f, ll) => L.circleMarker(ll, {radius: 5, color: '#000', weight: 1, fillColor: '#ffcd07', fillOpacity: 1}),
+  onEachFeature: (f, l) => l.bindPopup(`<b>Ponto ${f.properties.id}</b><br>Estrato: ${f.properties.estrato.replaceAll('_', ' ')}<br>${f.properties.lat}, ${f.properties.lon}<br>Em campo: anote a classe real (nativa, antrópica ou água) e tire foto.`)});
+liga('c-pts', lyPts);
+function mascara(c) { return c.slice(0, 2) + '-' + c.slice(3, 10) + '-…' + c.slice(-4); }
+function popup(p) {
+  return `<b>${mascara(p.cod_imovel)}</b><br>${n(p.area_calc_ha)} ha · ${n(p.m_fiscal)} módulos fiscais<br>
+  Nativa hoje (consenso): <b>${n(p.ha_nativa_consenso)} ha</b><br>Floresta em 2008 (Hansen): ${n(p.ha_floresta_2008)} ha<br>
+  Perda de floresta pós-2008: <b>${n(p.ha_supressao_pos2008)} ha</b><br>Divergência com 2008: ${n(p.ha_divergencia_2008)} ha<br>
+  Área de baixa confiança: ${n(p.pct_baixa_confianca)} %<br>Prioridade: <b>${p.prioridade}</b>/100<br>
+  <span class="pequeno">Situação no SICAR: ${p.condicao}</span>`;
+}
+const tb = document.getElementById('fila');
+window.IMOVEIS.features.slice(0, 60).forEach((f, i) => {
+  const p = f.properties, tr = document.createElement('tr');
+  tr.tabIndex = 0;
+  tr.innerHTML = `<td>${i + 1}</td><td>${mascara(p.cod_imovel)}</td><td>${n(p.area_calc_ha)} ha</td><td>${n(p.ha_supressao_pos2008)} ha</td>
+    <td><b style="color:${corPri(p.prioridade)}">${p.prioridade}</b><div class="barra" aria-hidden="true"><i style="width:${p.prioridade}%"></i></div></td>`;
+  const abrir = () => { const l = L.geoJSON(f); mapa.fitBounds(l.getBounds(), {maxZoom: 16}); L.popup().setLatLng(l.getBounds().getCenter()).setContent(popup(p)).openOn(mapa); };
+  tr.onclick = abrir; tr.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } };
+  tb.appendChild(tr);
+});
+legenda();
+</script>
+</body>
+</html>
