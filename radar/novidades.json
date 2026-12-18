@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-17T15:51Z",
+ "atualizado": "2026-12-18T15:49Z",
  "_aviso": "Gerado pelo robô radar/scripts/atualizar_radar.py. Não editar à mão: para tirar um item, use 'ocultar' em fontes.json.",
  "temas": {
   "restauracao": "Restauração",
@@ -19,6 +19,71 @@
  },
  "noticias": [
   {
+   "titulo": "Startup paranaense apoiada pela Fundação Araucária é finalista nacional no Prêmio Finep de Inovação 2026",
+   "link": "https://www.fappr.pr.gov.br/Noticia/Startup-paranaense-apoiada-pela-Fundacao-Araucaria-e-finalista-nacional-no-Premio-Finep-de",
+   "data": "2026-12-18",
+   "fonte": "fappr",
+   "fonte_nome": "Fundação Araucária (Paraná)",
+   "temas": [
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
+   "area": "br"
+  },
+  {
+   "titulo": "Retrospectiva 2026 – Observatório do Código Florestal",
+   "link": "https://observatorioflorestal.org.br/retrospectiva-2026-observatorio-do-codigo-florestal/",
+   "data": "2026-12-18",
+   "fonte": "ocf",
+   "fonte_nome": "Observatório do Código Florestal",
+   "temas": [
+    "car"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Gestão financeira, monitoramento e restauração: três caminhos para fortalecer a Caatinga",
+   "link": "https://www.wribrasil.org.br/noticias/gestao-financeira-monitoramento-e-restauracao-tres-caminhos-para-fortalecer-caatinga",
+   "data": "2026-12-18",
+   "fonte": "wri",
+   "fonte_nome": "WRI Brasil",
+   "temas": [
+    "restauracao"
+   ],
+   "regiao": true,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Como uma cooperativa de Rondônia gera renda com restauração de áreas destruídas pelo homem",
+   "link": "https://oeco.org.br/reportagens/como-uma-cooperativa-de-rondonia-gera-renda-com-restauracao-de-areas-destruidas-pelo-homem/",
+   "data": "2026-12-18",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "restauracao"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Cinco estados avançam na implementação do Código Florestal, afirma estudo",
+   "link": "https://oeco.org.br/reportagens/cinco-estados-avancam-na-implementacao-do-codigo-florestal-afirma-estudo/",
+   "data": "2026-12-18",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "car"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
    "titulo": "Prêmio Jovem Cientista: mulheres vencem nas três categorias",
    "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/premio-jovem-cientista-mulheres-vencem-nas-tres-categorias",
    "data": "2026-12-17",
@@ -29,6 +94,45 @@
    ],
    "regiao": false,
    "chamada": true,
+   "area": "br"
+  },
+  {
+   "titulo": "Drones e PPPs não resolvem os problemas de segurança da BR-319",
+   "link": "https://oeco.org.br/analises/drones-e-ppps-nao-resolvem-os-problemas-de-seguranca-da-br-319/",
+   "data": "2026-12-17",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Degradação florestal na Amazônia aumenta 24 vezes em novembro",
+   "link": "https://oeco.org.br/salada-verde/degradacao-florestal-na-amazonia-aumenta-24-vezes-em-novembro/",
+   "data": "2026-12-17",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Congresso termina legislatura com saldo negativo na agenda ambiental, aponta levantamento",
+   "link": "https://oeco.org.br/salada-verde/congresso-termina-legislatura-com-saldo-negativo-na-agenda-ambiental-aponta-levantamento/",
+   "data": "2026-12-17",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "terra"
+   ],
+   "regiao": false,
+   "chamada": false,
    "area": "br"
   },
   {
@@ -55,6 +159,19 @@
    ],
    "regiao": false,
    "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "A Fapesc Comunica a Segunda RETIFICAÇÃO ao Edital de Chamada Pública FAPESC/CNPQ/CAPES n.º 055/2026 Programa de Apoio à Fixação de Doutores no Brasil – PROFIX-CB",
+   "link": "https://fapesc.sc.gov.br/a-fapesc-comunica-a-segunda-retificacao-ao-edital-de-chamada-publica-fapesc-cnpq-capes-n-o-055-2026-programa-de-apoio-a-fixacao-de-doutores-no-brasil-profix-cb/",
+   "data": "2026-12-17",
+   "fonte": "fapesc",
+   "fonte_nome": "Fapesc (Santa Catarina)",
+   "temas": [
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
    "area": "br"
   },
   {
@@ -980,49 +1097,23 @@
    "temas": [],
    "regiao": false,
    "chamada": false
-  },
-  {
-   "titulo": "Secretaria Estadual de Meio Ambiente lança edital de R$ 500 mil para fortalecer o turismo de observação de vida silvestre",
-   "link": "https://semas.pe.gov.br/secretaria-estadual-de-meio-ambiente-lanca-edital-de-r-500-mil-para-fortalecer-o-turismo-de-observacao-de-vida-silvestre-2/",
-   "data": "2026-10-28",
-   "fonte": "semas-pe",
-   "fonte_nome": "Semas Pernambuco",
-   "temas": [
-    "editais"
-   ],
-   "regiao": true,
-   "chamada": true,
-   "area": "br"
-  },
-  {
-   "titulo": "[O Globo] Do discurso à realidade: Lula terá de alinhar ‘bondades’ às contas públicas e superar críticas na segurança",
-   "link": "https://observatorioflorestal.org.br/o-globo-do-discurso-a-realidade-lula-tera-de-alinhar-bondades-as-contas-publicas-e-superar-criticas-na-seguranca/",
-   "data": "2026-10-27",
-   "fonte": "ocf",
-   "fonte_nome": "Observatório do Código Florestal",
-   "temas": [
-    "car",
-    "desmatamento"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "br"
-  },
-  {
-   "titulo": "Observatório do Código Florestal debate conservação do Cerrado em evento do MPMG",
-   "link": "https://observatorioflorestal.org.br/observatorio-do-codigo-florestal-debate-conservacao-do-cerrado-em-evento-do-mpmg/",
-   "data": "2026-10-27",
-   "fonte": "ocf",
-   "fonte_nome": "Observatório do Código Florestal",
-   "temas": [
-    "car"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "br"
   }
  ],
  "editais_para_conferir": [
+  {
+   "titulo": "Startup paranaense apoiada pela Fundação Araucária é finalista nacional no Prêmio Finep de Inovação 2026",
+   "link": "https://www.fappr.pr.gov.br/Noticia/Startup-paranaense-apoiada-pela-Fundacao-Araucaria-e-finalista-nacional-no-Premio-Finep-de",
+   "data": "2026-12-18",
+   "fonte_nome": "Fundação Araucária (Paraná)",
+   "visto_em": "2026-12-18"
+  },
+  {
+   "titulo": "A Fapesc Comunica a Segunda RETIFICAÇÃO ao Edital de Chamada Pública FAPESC/CNPQ/CAPES n.º 055/2026 Programa de Apoio à Fixação de Doutores no Brasil – PROFIX-CB",
+   "link": "https://fapesc.sc.gov.br/a-fapesc-comunica-a-segunda-retificacao-ao-edital-de-chamada-publica-fapesc-cnpq-capes-n-o-055-2026-programa-de-apoio-a-fixacao-de-doutores-no-brasil-profix-cb/",
+   "data": "2026-12-17",
+   "fonte_nome": "Fapesc (Santa Catarina)",
+   "visto_em": "2026-12-18"
+  },
   {
    "titulo": "Prêmio Jovem Cientista: mulheres vencem nas três categorias",
    "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/premio-jovem-cientista-mulheres-vencem-nas-tres-categorias",
@@ -1116,6 +1207,20 @@
   }
  ],
  "videos": [
+  {
+   "titulo": "Chamada pública - Embrapa Agrossilvipastoril Sinop-MT - Lançamento da Nova Vitrine",
+   "link": "https://www.youtube.com/watch?v=To8nfyNM-bY",
+   "data": "2026-12-18",
+   "fonte": "yt-embrapa",
+   "fonte_nome": "Embrapa",
+   "temas": [
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
+   "area": "br",
+   "video_id": "To8nfyNM-bY"
+  },
   {
    "titulo": "Explore Aram Chaos on Mars with Mars Express",
    "link": "https://www.youtube.com/watch?v=Q4gZugJKY0o",
@@ -1241,20 +1346,6 @@
    "chamada": true,
    "area": "br",
    "video_id": "QRGl73rqIW0"
-  },
-  {
-   "titulo": "Chamada pública - Embrapa Agrossilvipastoril Sinop-MT - Lançamento da Nova Vitrine",
-   "link": "https://www.youtube.com/watch?v=To8nfyNM-bY",
-   "data": "2026-12-08",
-   "fonte": "yt-embrapa",
-   "fonte_nome": "Embrapa",
-   "temas": [
-    "editais"
-   ],
-   "regiao": false,
-   "chamada": true,
-   "area": "br",
-   "video_id": "To8nfyNM-bY"
   },
   {
    "titulo": "Uso de imagens na composição das estatísticas",
@@ -1455,7 +1546,7 @@
   },
   {
    "fonte": "ocf",
-   "itens": 4
+   "itens": 5
   },
   {
    "fonte": "pacto",
@@ -1463,11 +1554,11 @@
   },
   {
    "fonte": "wri",
-   "itens": 4
+   "itens": 3
   },
   {
    "fonte": "oeco",
-   "itens": 2
+   "itens": 5
   },
   {
    "fonte": "esa",
@@ -1483,7 +1574,7 @@
   },
   {
    "fonte": "ec-ri",
-   "itens": 1
+   "itens": 0
   },
   {
    "fonte": "eea",
@@ -1492,10 +1583,6 @@
   {
    "fonte": "nasa-earth",
    "itens": 3
-  },
-  {
-   "fonte": "nasa",
-   "itens": 0
   },
   {
    "fonte": "noaa",
@@ -1558,12 +1645,8 @@
    "itens": 0
   },
   {
-   "fonte": "fapespa",
-   "itens": 0
-  },
-  {
    "fonte": "fapeg",
-   "itens": 1
+   "itens": 0
   },
   {
    "fonte": "semad-go",
@@ -1595,7 +1678,7 @@
   },
   {
    "fonte": "fappr",
-   "itens": 1
+   "itens": 2
   },
   {
    "fonte": "iat-pr",
@@ -1611,7 +1694,7 @@
   },
   {
    "fonte": "fapesc",
-   "itens": 1
+   "itens": 2
   },
   {
    "fonte": "ima-sc",
@@ -1623,7 +1706,7 @@
   },
   {
    "fonte": "faperj",
-   "itens": 1
+   "itens": 0
   },
   {
    "fonte": "cultura-rj",
@@ -1679,7 +1762,7 @@
   },
   {
    "fonte": "yt-wri",
-   "itens": 1
+   "itens": 0
   },
   {
    "fonte": "yt-esa",
@@ -1690,5 +1773,14 @@
    "itens": 0
   }
  ],
- "fontes_erro": []
+ "fontes_erro": [
+  {
+   "fonte": "nasa",
+   "motivo": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  {
+   "fonte": "fapespa",
+   "motivo": "URLError: <urlopen error timed out>"
+  }
+ ]
 }
