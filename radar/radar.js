@@ -23,13 +23,16 @@ const T = {
     sub: 'Editais abertos de restauração, notícias de fontes oficiais, videoaulas, cursos gratuitos e onde baixar dados abertos de meio ambiente e geoprocessamento. Tudo num lugar, com link para a fonte.',
     ver: 'Ver oportunidades de:', area_br: 'Brasil', area_eu: 'Europa', area_na: 'América do Norte',
     nota_fora: 'Lista curta de chamadas e cursos, conferida na fonte oficial. Os títulos das notícias e dos vídeos ficam no idioma de cada fonte.',
-    aba_mapa: 'Mapa', mapa_tit: 'Mapa de comunidades e editais de restauração',
+    aba_mapa: 'Mapa de editais', mapa_tit: 'Mapa de comunidades e editais de restauração',
     mapa_txt: 'Assentamentos, quilombos, territórios tradicionais e terras indígenas do Brasil todo, a vegetação em volta e os editais abertos que podem financiar a restauração em cada lugar. Só dado público, com a fonte.',
     mapa_abrir: 'Abrir o mapa', mapa_aqui: 'Carregar o mapa aqui', mapa_full: 'Ampliar o mapa ↗',
     mapa_peso: 'O mapa só carrega quando você pede. No celular ele abre em tela cheia, que é melhor para mexer com o dedo.',
     mapa_num: (n, e) => [`${n} comunidades e territórios`, '27 estados', `${e} editais abertos ligados a lugares do mapa`],
     mapa_alt: 'Prévia do mapa: Brasil com biomas e pontos de comunidades',
-    aba_mapa_eu: 'Mapa', mapa_tit_eu: 'Europa: áreas protegidas e chamadas de restauração',
+    dm_sel: 'Novo', dm_btn: 'Abrir o mapa',
+    dm_tit: 'Mapa de editais de restauração', dm_sub: 'Veja no mapa as comunidades e os territórios do Brasil e quais editais abertos podem financiar a restauração em cada lugar. Busque pela sua cidade.',
+    dm_tit_eu: 'Mapa da Europa: áreas protegidas e chamadas', dm_sub_eu: 'Quanto de cada país da União Europeia já é protegido e quais chamadas de restauração estão abertas. Toque num país para ver o número.',
+    aba_mapa_eu: 'Mapa da Europa', mapa_tit_eu: 'Europa: áreas protegidas e chamadas de restauração',
     mapa_txt_eu: 'Quanto de cada país da União Europeia já é área protegida (Natura 2000 e áreas nacionais) e as chamadas abertas que financiam restauração. Versão simples, só com dado oficial.',
     mapa_num_eu: (e) => ['27 países da UE', 'área protegida: Eurostat 2024', e === 1 ? '1 chamada aberta agora' : `${e} chamadas abertas agora`],
     aba_editais: 'Editais', aba_noticias: 'Notícias', aba_videos: 'Videoaulas', aba_cursos: 'Cursos grátis', aba_dados: 'Dados e ferramentas',
@@ -72,13 +75,16 @@ const T = {
     ver: 'Show opportunities in:', area_br: 'Brazil', area_eu: 'Europe', area_na: 'North America',
     nota_br_en: 'Brazilian listings come from Brazilian sources and stay in Portuguese.',
     nota_fora: 'A short list of calls and courses, checked at the official source. News and video titles stay in each source’s language.',
-    aba_mapa: 'Map (Brazil)', mapa_tit: 'Map of rural communities and restoration funding in Brazil',
+    aba_mapa: 'Funding map (Brazil)', mapa_tit: 'Map of rural communities and restoration funding in Brazil',
     mapa_txt: 'Agrarian reform settlements, quilombola communities, traditional territories and Indigenous lands across Brazil, the vegetation around them, and the open calls that could fund restoration in each place. Public data only, every layer with its source. The map itself is in Portuguese.',
     mapa_abrir: 'Open the map', mapa_aqui: 'Load the map here', mapa_full: 'Open the full map ↗',
     mapa_peso: 'The map loads only when you ask for it. On a phone it opens full screen, which works better with a finger.',
     mapa_num: (n, e) => [`${n} communities and territories`, '27 states', `${e} open calls linked to places on the map`],
     mapa_alt: 'Map preview: Brazil with biomes and community points',
-    aba_mapa_eu: 'Map', mapa_tit_eu: 'Europe: protected land and restoration funding',
+    dm_sel: 'New', dm_btn: 'Open the map',
+    dm_tit: 'Map of restoration funding in Brazil', dm_sub: 'See Brazil’s rural communities and territories on a map, and which open calls could fund restoration in each place. Search for any town.',
+    dm_tit_eu: 'Europe map: protected land and funding calls', dm_sub_eu: 'How much of each EU country is already protected, and which restoration calls are open. Tap a country to see its figure.',
+    aba_mapa_eu: 'Europe map', mapa_tit_eu: 'Europe: protected land and restoration funding',
     mapa_txt_eu: 'How much of each EU country is already protected (Natura 2000 plus national areas) and which restoration funding calls are open. A simple version, official data only.',
     mapa_num_eu: (e) => ['27 EU countries', 'protected land: Eurostat 2024', e === 1 ? '1 call open now' : `${e} calls open now`],
     aba_editais: 'Funding calls', aba_noticias: 'News', aba_videos: 'Video lessons', aba_cursos: 'Free courses', aba_dados: 'Data and tools',
@@ -193,6 +199,7 @@ function abrir(aba) {
   }
   $('t-mapa').hidden = !temMapa();
   $('t-dados').hidden = !temDados();
+  destaque(aba);
   $('t-mapa').firstElementChild.textContent = t(area === 'eu' ? 'aba_mapa_eu' : 'aba_mapa');
   if (aba === 'mapa') mapa();
 }
@@ -476,6 +483,22 @@ const N_COMUNIDADES = 14051; // base.json de 28/11/2026 (27 estados)
 const mapaUrl = (embed) => area === 'eu'
   ? `../mapa-editais/europa.html?lang=${lang}${embed ? '&embed=1' : ''}`
   : `../mapa-editais/${embed ? '?embed=1&edital=abertos' : ''}`; // dentro do Radar já abre nos lugares com edital aberto (sem o pop-up inicial)
+const DM_IMG = { br: 'https://cdn.jsdelivr.net/gh/horusp6/geohorus-site@3b2d11f73e5febcc680ed20f35dfc3ed87ceb2fb/img/mapa-editais-previa.webp',
+  eu: 'https://cdn.jsdelivr.net/gh/horusp6/geohorus-site@7e1303161004e50efdf8c656c1678dcb9928db18/img/mapa-europa-previa.webp' };
+function destaque(aba) { // cartão grande do mapa, acima das abas (Paulo, 13/12: mapa mais visível)
+  const d = $('destaque-mapa'); if (!d) return;
+  d.hidden = !temMapa() || aba === 'mapa';
+  if (d.hidden) return;
+  const eu = area === 'eu';
+  const img = $('dm-img'); if (img.getAttribute('src') !== DM_IMG[area]) img.src = DM_IMG[area];
+  img.alt = t(eu ? 'mapa_tit_eu' : 'mapa_alt');
+  $('dm-tit').textContent = t(eu ? 'dm_tit_eu' : 'dm_tit');
+  $('dm-sub').textContent = t(eu ? 'dm_sub_eu' : 'dm_sub');
+}
+document.getElementById('destaque-mapa')?.addEventListener('click', (ev) => {
+  ev.preventDefault(); history.replaceState(null, '', location.pathname + location.search + '#mapa'); abrir('mapa');
+  $('t-mapa').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
 function carregarMapa() {
   const box = $('mapa-moldura');
   const src = mapaUrl(true);

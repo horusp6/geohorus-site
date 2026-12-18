@@ -50,6 +50,16 @@ header.top nav a:hover{color:#fff}
 .atual{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
 .atual i{width:8px;height:8px;border-radius:50%;background:var(--st-open);display:inline-block}
 
+.destaque-mapa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);margin-top:22px;background:var(--panel);border:2px solid var(--red);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 6px 22px rgba(0,0,0,.08);transition:transform .15s}
+.destaque-mapa:hover{transform:translateY(-2px)}
+.destaque-mapa img{width:100%;height:100%;min-height:200px;object-fit:cover;background:var(--soft);display:block}
+.dm-txt{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:22px 24px}
+.dm-sel{align-self:flex-start;font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;background:var(--red);color:#fff;border-radius:999px;padding:3px 10px}
+.dm-txt strong{font:800 clamp(22px,3vw,30px)/1.15 var(--f-head)}
+.dm-txt>span:not(.dm-sel):not(.dm-btn){color:var(--muted);font-size:16px;line-height:1.45}
+.dm-btn{align-self:flex-start;background:var(--ink);color:var(--panel);font-weight:700;border-radius:10px;padding:11px 18px;margin-top:4px}
+.abas #t-mapa{color:var(--red)}
+@media (max-width:760px){.destaque-mapa{grid-template-columns:1fr}.destaque-mapa img{min-height:0;aspect-ratio:1200/630;height:auto}.dm-txt{padding:16px 18px}}
 .abas{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-top:22px;overflow-x:auto;scrollbar-width:none}
 .abas button{font:600 15px var(--f-body);color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;cursor:pointer;white-space:nowrap}
 .abas button[aria-selected="true"]{color:var(--ink);border-color:var(--red)}
@@ -144,9 +154,19 @@ footer p{margin:0 0 6px}
     <span class="atual" id="atual"><i></i><span id="atual-txt">loading…</span></span>
   </div>
 
+  <a class="destaque-mapa" id="destaque-mapa" href="#mapa" hidden>
+    <img id="dm-img" alt="" width="1200" height="630" decoding="async">
+    <span class="dm-txt">
+      <span class="dm-sel" data-t="dm_sel">New</span>
+      <strong id="dm-tit" data-t="dm_tit">Map of restoration funding in Brazil</strong>
+      <span id="dm-sub" data-t="dm_sub">See Brazil’s rural communities and territories on a map, and which open calls could fund restoration in each place. Search for any town.</span>
+      <span class="dm-btn" data-t="dm_btn">Open the map</span>
+    </span>
+  </a>
+
   <div class="abas" role="tablist" aria-label="Radar">
     <button role="tab" id="t-editais" aria-controls="p-editais" data-aba="editais"><span data-t="aba_editais">Funding calls</span><span class="n" id="n-editais"></span></button>
-    <button role="tab" id="t-mapa" aria-controls="p-mapa" data-aba="mapa"><span data-t="aba_mapa">Map (Brazil)</span></button>
+    <button role="tab" id="t-mapa" aria-controls="p-mapa" data-aba="mapa"><span data-t="aba_mapa">Funding map (Brazil)</span></button>
     <button role="tab" id="t-noticias" aria-controls="p-noticias" data-aba="noticias"><span data-t="aba_noticias">News</span><span class="n" id="n-noticias"></span></button>
     <button role="tab" id="t-videos" aria-controls="p-videos" data-aba="videos"><span data-t="aba_videos">Video lessons</span><span class="n" id="n-videos"></span></button>
     <button role="tab" id="t-cursos" aria-controls="p-cursos" data-aba="cursos"><span data-t="aba_cursos">Free courses</span><span class="n" id="n-cursos"></span></button>
@@ -211,7 +231,7 @@ footer p{margin:0 0 6px}
 <footer><div class="wrap">
   <p data-t="rodape">News and videos come from a closed list of official sources, read every day by a robot. We show only the title, date and link. The content belongs to each source.</p>
   <p id="fontes"></p>
-  <p>GEO HORUS · Paulo Santos Neto, <span data-t="geografo">geographer</span> · <a href="/">geohorus.com</a> · <a href="mailto:paulo@geohorus.com">paulo@geohorus.com</a> · <a href="/privacidade/">Privacy (PT)</a></p>
+  <p>GEO HORUS · Paulo Santos Neto, <span data-t="geografo">geographer</span> · <a href="/">geohorus.com</a> · <a href="mailto:paulo@geohorus.com">paulo@geohorus.com</a> · <a href="/privacidade/">Privacidade</a></p>
 </div></footer>
 <script src="radar.js" defer></script>
 </body>
