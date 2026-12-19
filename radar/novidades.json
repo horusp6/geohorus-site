@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-18T15:49Z",
+ "atualizado": "2026-12-19T15:02Z",
  "_aviso": "Gerado pelo robô radar/scripts/atualizar_radar.py. Não editar à mão: para tirar um item, use 'ocultar' em fontes.json.",
  "temas": {
   "restauracao": "Restauração",
@@ -18,6 +18,19 @@
   "desmatamento": "Deforestation and fire"
  },
  "noticias": [
+  {
+   "titulo": "Finep lança edital de R$ 50 milhões para cooperativas de reciclagem",
+   "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/finep-lanca-edital-de-r-50-milhoes-para-cooperativas-de-reciclagem",
+   "data": "2026-12-19",
+   "fonte": "agbrasil",
+   "fonte_nome": "Agência Brasil (EBC)",
+   "temas": [
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
+   "area": "br"
+  },
   {
    "titulo": "Startup paranaense apoiada pela Fundação Araucária é finalista nacional no Prêmio Finep de Inovação 2026",
    "link": "https://www.fappr.pr.gov.br/Noticia/Startup-paranaense-apoiada-pela-Fundacao-Araucaria-e-finalista-nacional-no-Premio-Finep-de",
@@ -45,6 +58,45 @@
    "area": "br"
   },
   {
+   "titulo": "Projeto Meros do Brasil vai premiar ações de conservação do oceano em 2027",
+   "link": "https://oeco.org.br/salada-verde/projeto-meros-do-brasil-vai-premiar-acoes-de-conservacao-do-oceano-em-2027/",
+   "data": "2026-12-18",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Nota de atualização dos combates aos incêndios florestais no Pará - até 16/12/26",
+   "link": "https://www.gov.br/ibama/pt-br/assuntos/notas/2026/nota-de-atualizacao-dos-combates-aos-incendios-florestais-no-para-ate-16-12-26",
+   "data": "2026-12-18",
+   "fonte": "ibama",
+   "fonte_nome": "Ibama",
+   "temas": [
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Licenciamento irregular de estrada ameaça mais de 20 quilombos no Pará",
+   "link": "https://oeco.org.br/reportagens/licenciamento-irregular-de-estrada-ameaca-mais-de-20-quilombos-no-para/",
+   "data": "2026-12-18",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "terra"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
    "titulo": "Gestão financeira, monitoramento e restauração: três caminhos para fortalecer a Caatinga",
    "link": "https://www.wribrasil.org.br/noticias/gestao-financeira-monitoramento-e-restauracao-tres-caminhos-para-fortalecer-caatinga",
    "data": "2026-12-18",
@@ -54,6 +106,19 @@
     "restauracao"
    ],
    "regiao": true,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Câmara aprova projeto que regulamenta profissão de brigadista florestal",
+   "link": "https://oeco.org.br/salada-verde/camara-aprova-projeto-que-regulamenta-profissao-de-brigadista-florestal/",
+   "data": "2026-12-18",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "desmatamento"
+   ],
+   "regiao": false,
    "chamada": false,
    "area": "br"
   },
@@ -1015,41 +1080,6 @@
    "area": "br"
   },
   {
-   "titulo": "Edital Nº 06/2026 – PNAGEI Centelha 3 Alagoas – Fapeal/Secti-AL/Sebrae-AL",
-   "link": "https://www.fapeal.br/2026/11/edital-centelha-3-al/",
-   "data": "2026-11-12",
-   "fonte": "fapeal",
-   "fonte_nome": "FAPEAL",
-   "temas": [
-    "editais"
-   ],
-   "regiao": true,
-   "chamada": true
-  },
-  {
-   "titulo": "Área de pastagens de alto vigor cresce 47% no Brasil em 25 anos",
-   "link": "https://brasil.mapbiomas.org/area-de-pastagens-de-alto-vigor-cresce-47-no-brasil-em-25-anos/",
-   "data": "2026-11-11",
-   "fonte": "mapbiomas",
-   "fonte_nome": "MapBiomas",
-   "temas": [],
-   "regiao": false,
-   "chamada": false,
-   "area": "br"
-  },
-  {
-   "titulo": "Mobility Confap Italy 2026",
-   "link": "https://www.fapeal.br/2026/11/mobility-confap-italy-2026/",
-   "data": "2026-11-11",
-   "fonte": "fapeal",
-   "fonte_nome": "FAPEAL",
-   "temas": [
-    "editais"
-   ],
-   "regiao": true,
-   "chamada": false
-  },
-  {
    "titulo": "Ten citizen-led energy communities win the first EU Prize for Governance Innovations in Energy Communities",
    "link": "https://research-and-innovation.ec.europa.eu/news/all-research-and-innovation-news/ten-citizen-led-energy-communities-win-first-eu-prize-governance-innovations-energy-communities-2026-11-10_en",
    "data": "2026-11-09",
@@ -1063,19 +1093,6 @@
    "area": "eu"
   },
   {
-   "titulo": "Evento na USP apresenta novos dados do MapBiomas sobre urbanização, favelas e risco climático",
-   "link": "https://brasil.mapbiomas.org/evento-na-usp-apresenta-novos-dados-do-mapbiomas-sobre-urbanizacao-favelas-e-risco-climatico/",
-   "data": "2026-11-04",
-   "fonte": "mapbiomas",
-   "fonte_nome": "MapBiomas",
-   "temas": [
-    "geo"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "br"
-  },
-  {
    "titulo": "JRC makes climate risk data for Europe’s regions available through a single dashboard",
    "link": "https://joint-research-centre.ec.europa.eu/jrc-news-and-updates/jrc-makes-climate-risk-data-europes-regions-available-through-single-dashboard-2026-10-30_en",
    "data": "2026-10-29",
@@ -1087,19 +1104,16 @@
    "regiao": false,
    "chamada": false,
    "area": "eu"
-  },
-  {
-   "titulo": "Cinco estados concentram quase metade dos fragmentos de vegetação nativa do Brasil",
-   "link": "https://brasil.mapbiomas.org/cinco-estados-concentram-quase-metade-dos-fragmentos-de-vegetacao-nativa-do-brasil/",
-   "data": "2026-10-29",
-   "fonte": "mapbiomas",
-   "fonte_nome": "MapBiomas",
-   "temas": [],
-   "regiao": false,
-   "chamada": false
   }
  ],
  "editais_para_conferir": [
+  {
+   "titulo": "Finep lança edital de R$ 50 milhões para cooperativas de reciclagem",
+   "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/finep-lanca-edital-de-r-50-milhoes-para-cooperativas-de-reciclagem",
+   "data": "2026-12-19",
+   "fonte_nome": "Agência Brasil (EBC)",
+   "visto_em": "2026-12-19"
+  },
   {
    "titulo": "Startup paranaense apoiada pela Fundação Araucária é finalista nacional no Prêmio Finep de Inovação 2026",
    "link": "https://www.fappr.pr.gov.br/Noticia/Startup-paranaense-apoiada-pela-Fundacao-Araucaria-e-finalista-nacional-no-Premio-Finep-de",
@@ -1534,7 +1548,7 @@
   },
   {
    "fonte": "ibama",
-   "itens": 0
+   "itens": 1
   },
   {
    "fonte": "fapeal",
@@ -1558,7 +1572,7 @@
   },
   {
    "fonte": "oeco",
-   "itens": 5
+   "itens": 8
   },
   {
    "fonte": "esa",
@@ -1579,10 +1593,6 @@
   {
    "fonte": "eea",
    "itens": 0
-  },
-  {
-   "fonte": "nasa-earth",
-   "itens": 3
   },
   {
    "fonte": "noaa",
@@ -1642,6 +1652,10 @@
   },
   {
    "fonte": "seas-am",
+   "itens": 0
+  },
+  {
+   "fonte": "fapespa",
    "itens": 0
   },
   {
@@ -1726,7 +1740,7 @@
   },
   {
    "fonte": "agbrasil",
-   "itens": 1
+   "itens": 2
   },
   {
    "fonte": "fundocasa",
@@ -1775,12 +1789,12 @@
  ],
  "fontes_erro": [
   {
-   "fonte": "nasa",
+   "fonte": "nasa-earth",
    "motivo": "HTTPError: HTTP Error 429: Too Many Requests"
   },
   {
-   "fonte": "fapespa",
-   "motivo": "URLError: <urlopen error timed out>"
+   "fonte": "nasa",
+   "motivo": "HTTPError: HTTP Error 429: Too Many Requests"
   }
  ]
 }
