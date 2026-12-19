@@ -276,6 +276,15 @@ abbr.def{text-decoration:underline dotted 2px;text-underline-offset:3px;text-dec
  .balao,.balao.form{left:8px!important;right:8px;bottom:8px;top:auto!important;width:auto;max-height:72vh;border-radius:18px}
  .ligbar{top:auto;bottom:70px;font-size:13.5px}
 }
+#rede{flex:1;position:relative;overflow:hidden;touch-action:none;height:calc(100vh - var(--hb,140px));min-height:540px;background:#FBF9F4 radial-gradient(circle at 1px 1px,#E4DDCF 1px,transparent 0) 0 0/24px 24px}
+#rede canvas{display:block;cursor:grab}#rede canvas.arrastando{cursor:grabbing}
+.rd-opc{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:13.5px;box-shadow:0 4px 14px rgba(16,41,44,.08);max-width:250px}
+.rd-opc summary{cursor:pointer;display:flex;flex-direction:column;gap:2px;list-style:none}.rd-opc summary::after{content:"▾ opções";font-size:11.5px;color:#0E7490}.rd-opc[open] summary::after{content:""}.rd-opc label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:26px}.rd-opc .ln{display:inline-block;width:20px;border-top:3px solid}.rd-opc .ln.tr{border-top-style:dashed}
+.rd-info{font-size:12px;color:var(--muted,#566563)}
+.rd-leg{position:absolute;left:12px;bottom:12px;display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:10px;padding:6px 10px;color:#334}
+.rd-leg span{display:inline-flex;align-items:center;gap:5px}.bo{width:12px;height:12px;border-radius:50%;display:inline-block}.bo.f{background:#2F7D4F}.bo.e{background:#fff;border:3px solid #2F7D4F}.bo.r{background:#E8DCCB;border:2px dashed #8A6F55}
+.rd-dica{top:auto;bottom:56px}
+@media (max-width:760px){#rede{height:72vh;min-height:440px}.rd-opc{font-size:12.5px;padding:8px 10px;max-width:190px;gap:3px}.rd-opc summary{cursor:pointer;display:flex;flex-direction:column;gap:2px;list-style:none}.rd-opc summary::after{content:"▾ opções";font-size:11.5px;color:#0E7490}.rd-opc[open] summary::after{content:""}.rd-opc label{min-height:24px}.rd-leg{font-size:11px;gap:8px;bottom:8px;right:60px}.rd-dica{display:none}.rd-leg .rd-tam{display:none}}
 </style></head><body>
 <header class="capa"><div class="dentro">
  <div class="marca"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="19" r="2"/><path d="M6 6l4 4M18 6l-4 4M6 18l4-4M18 18l-4-4"/></svg>GEO HORUS · PROTÓTIPO</div>
@@ -298,7 +307,7 @@ abbr.def{text-decoration:underline dotted 2px;text-underline-offset:3px;text-dec
    <label class="tog"><input type="checkbox" id="antigas" checked> Versões antigas</label>
    <label class="tog"><input type="checkbox" id="ligacoes" checked> Ligações entre leis</label>
   </div>
-  <div class="vistas" role="group" aria-label="Modo de ver"><button id="vMapa" aria-pressed="true">Mapa</button><button id="vLista" aria-pressed="false">Árvore</button></div>
+  <div class="vistas" role="group" aria-label="Modo de ver"><button id="vMapa" aria-pressed="true">Mapa</button><button id="vLista" aria-pressed="false">Árvore</button><button id="vRede" aria-pressed="false" title="Rede de ligações, estilo mapa neural">Rede</button></div>
  </div>
  <div class="chips" id="chips" aria-label="Assuntos"></div>
  <div class="legenda" id="legenda" aria-hidden="true"></div>
@@ -311,6 +320,19 @@ abbr.def{text-decoration:underline dotted 2px;text-underline-offset:3px;text-dec
   <div class="ligbar" id="ligbar" hidden></div>
   <div class="zoom"><button id="zMais" aria-label="Aproximar">+</button><button id="zMenos" aria-label="Afastar">−</button><button id="zFit" aria-label="Ver tudo" title="Ver tudo">⤢</button></div>
  </div>
+ <div id="rede" hidden aria-label="Rede de ligações entre as normas">
+  <canvas id="redeCanvas"></canvas>
+  <details class="rd-opc" open aria-label="O que mostrar na rede">
+   <summary><b>Rede de ligações</b> <span id="redeInfo" class="rd-info"></span></summary>
+   <label><input type="checkbox" id="oLeis"> <i class="ln" style="border-color:#2563A8"></i>Entre leis (com o porquê)</label>
+   <label><input type="checkbox" id="oArts"> <i class="ln tr" style="border-color:#7C3AED"></i>Entre artigos</label>
+   <label><input type="checkbox" id="oArvore"> <i class="ln" style="border-color:#94A3A0"></i>Lei-mãe (como na árvore)</label>
+   <label><input type="checkbox" id="oNomes"> Nomes</label>
+  </details>
+  <div class="rd-leg" aria-hidden="true"><span><i class="bo f"></i>Federal</span><span><i class="bo e"></i>Estadual</span><span><i class="bo r"></i>Revogada</span><span class="rd-tam">Tamanho = quantas ligações</span></div>
+  <div class="dica rd-dica">Passe o mouse ou toque numa bolinha para ver as ligações dela · arraste para mexer · duplo clique abre a ficha</div>
+  <div class="zoom"><button id="rMais" aria-label="Aproximar">+</button><button id="rMenos" aria-label="Afastar">−</button><button id="rFit" aria-label="Ver tudo" title="Ver tudo">⤢</button><button id="rMexer" aria-label="Reorganizar" title="Reorganizar">↻</button></div>
+ </div>
  <div class="lista" id="lista" hidden></div>
  <div class="veu" id="veu" hidden></div>
  <aside class="ficha" id="ficha" hidden aria-live="polite"></aside>
@@ -319,5 +341,5 @@ abbr.def{text-decoration:underline dotted 2px;text-underline-offset:3px;text-dec
 <div class="pop" id="pop" hidden role="tooltip"></div>
 <div class="balao" id="balao" hidden role="dialog" aria-label="Resumo"></div>
 <footer class="rodape">Só fontes oficiais (Planalto, órgãos e diários oficiais). É um guia de consulta: leia sempre o texto oficial antes de citar ou aplicar. <span id="data"></span> · GEO HORUS · geohorus.com</footer>
-<script src="app-20261215c.js"></script>
+<script src="app-20261219.js"></script>
 </body></html>
