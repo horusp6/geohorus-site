@@ -11,6 +11,9 @@ Página pública (geohorus.com/radar/) com as abas **Editais**, **Mapa**, **Not�
 | `internacional.json` | chamadas de financiamento da **Europa** e da **América do Norte**, lista curta com texto em pt e en, conferida na fonte oficial | à mão, de 15 em 15 dias (rotina do mapa de editais) |
 | `cursos.json` | cursos GRATUITOS de governo, órgão público, universidade ou organismo internacional (nada de concorrente privado); texto curto próprio + link oficial | à mão |
 | `dados.json` | aba **Dados e ferramentas**: programas de SIG grátis e onde baixar dado aberto oficial, Brasil e Europa (`areas`, `tema`, `pais`). `conferido: null` aparece com ⚠️; `status: em_breve` aparece sem link. Lista-mãe = base GEO HORUS de fontes; aqui só o recorte "onde baixar" | gerado por `scripts/gera_dados.py` (15/12/2026; +5 itens de Cidades e Censo em 16/12) |
+| `cursos.html` + `cursos.js` + `cursos-lista.json` | **Lista grande de cursos grátis com certificado, curso por curso, com filtro por área** (pedido do Paulo 19/12/2026). Link direto por área: `geohorus.com/radar/cursos.html?area=agronomia` (ids em `areas_lista`). Turma com `inscricao_ate` vencida some sozinha | à mão, a cada 15 dias |
+| `fontes-cursos.json` | lista INTERNA de onde procurar curso novo (catálogos, como ler, o que fica de fora) | à mão |
+| `assinar-worker.md` | caixa "Receba a lista no e-mail": código da rota `/api/assinar` para o Worker e onde os e-mails ficam (KV) | publicar só com ok do Paulo |
 | `scripts/atualizar_radar.py` | o robô: lê as fontes, filtra por tema e grava `novidades.json` | código |
 
 ## Idioma e região (13/12/2026)
@@ -58,3 +61,9 @@ Precisa do OK do Paulo. Depois do merge na main, falta a rota `/radar/*` no Work
 - Link direto: `geohorus.com/radar/#dados` (Brasil) e `geohorus.com/radar/?r=eu#dados` (Europa). América do Norte não tem a aba.
 - Filtro por tema; na Europa também por país (União Europeia, Mundo todo, Portugal, Espanha).
 - Regra: só link oficial (governo, universidade, organismo internacional, agência espacial, projeto aberto reconhecido). Link que não abriu da nossa verificação fica com ⚠️ até alguém conferir e pôr a data em `conferido`.
+
+## Lista grande de cursos por área (19/12/2026)
+- Página `cursos.html`: 180 cursos (106 da EV.G, 74 do Senar Play) conferidos em 19/12, 12 áreas (agronomia, zootecnia, florestal, ambiental, biologia, recursos hídricos, civil, geografia/geoprocessamento, defesa civil, clima, dados, gestão pública), busca, filtros "até 20 horas" e "começa na hora".
+- Fora da lista por regra do Paulo: georreferenciamento, topografia, CAR, Reurb, drone/mapeamento de imóvel e outorga de água feita pelo produtor.
+- A aba Cursos grátis do Radar (só PT/Brasil) ganhou um cartão que leva para `cursos.html`.
+- Caixa de e-mail: ver `assinar-worker.md` (precisa de rota no Worker e de um KV). A política de privacidade já fala da lista (seção 3, âncora `#lista`).
