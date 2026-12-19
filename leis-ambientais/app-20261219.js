@@ -626,7 +626,6 @@
   function posicionarBalao() {
     const b = $('#balao'); if (!b || b.hidden) return;
     b.style.left = ''; b.style.top = '';
-    if (st.vista === 'rede' && !CEL() && ancora && posBalaoRede(b)) return;
     if (CEL() || !ancora || !noPor[ancora] || st.vista !== 'mapa') {
       if (!CEL()) { b.style.left = Math.max(12, (window.innerWidth - b.offsetWidth) / 2) + 'px'; b.style.top = Math.max(12, (window.innerHeight - b.offsetHeight) / 2) + 'px'; }
       return;
@@ -793,41 +792,57 @@
   }
   function limparBusca() { st.q = ''; $('#q').value = ''; st.assuntos.clear(); marcarChips(); render(); enquadrar(); }
 
-  // ---------- vista em rede (estilo Obsidian): cada lei é um ponto; as ligações puxam umas às outras ----------
+  // ---------- vista em rede (mapa neural): grupos por tema, linhas suaves, painel com as ligações ----------
+  // Ideias tiradas de grafos bem resolvidos (Obsidian, InfraNodus, Smart Cluster Graph): fundo escuro e calmo,
+  // cor = grupo, grupos separados com um halo, linhas neutras que só ganham cor ao focar, nomes que aparecem com o zoom.
+  const PAL = {
+    escuro: { fundo: '#0E1A1D', grade: 'rgba(255,255,255,.035)', linha: 'rgba(170,196,200,.16)', linhaApag: 'rgba(170,196,200,.04)', texto: '#E7EFEE', contorno: 'rgba(14,26,29,.9)', anel: '#0E1A1D', rev: '#A08A73', revFundo: '#2A2621', sel: '#FFFFFF' },
+    claro: { fundo: '#FBF9F4', grade: 'rgba(16,41,44,.05)', linha: 'rgba(60,80,85,.18)', linhaApag: 'rgba(60,80,85,.05)', texto: '#10292C', contorno: 'rgba(251,249,244,.95)', anel: '#FFFFFF', rev: '#8A6F55', revFundo: '#EFE6D8', sel: '#0B3439' }
+  };
   const REDE = { nos: [], arestas: [], porId: {}, viz: {}, k: 1, x: 0, y: 0, alpha: 0, raf: 0, hover: null, chave: '', pronta: false, w: 0, h: 0,
-    opc: { arvore: true, leis: true, arts: true, nomes: true } };
+    ancoras: {}, isolar: null, cam: null, focoDesde: 0, mouse: null, tema: 'escuro',
+    opc: { leis: true, arts: true, arvore: false, nomes: true } };
+  try { const t = localStorage.getItem('geohorus-leis-rede-tema'); if (t && PAL[t]) REDE.tema = t; } catch (e) { /* sem armazenamento */ }
+  const P = () => PAL[REDE.tema];
   const redeCanvas = () => $('#redeCanvas');
-  function chaveRede() { return [st.tema, st.esfera, st.uf, st.antigas, REDE.opc.arvore, REDE.opc.leis, REDE.opc.arts, EST.ligArt.length].join('|'); }
+  const corNo = (n) => (n.tipoNo === 'tema' ? (TEMA[n.tema] || {}).cor : corTema(n)) || '#64748B';
+  function chaveRede() { return [st.tema, st.esfera, st.uf, st.antigas, REDE.opc.arvore, REDE.opc.leis, REDE.opc.arts, EST.ligArt.length, REDE.isolar].join('|'); }
+
   function montarRede() {
     const antes = REDE.porId, nos = [], porN = {};
-    const add = (id, tipo) => {
-      if (porN[id]) return porN[id];
-      const o = antes[id], ang = Math.random() * 6.283, raio = 80 + Math.random() * 320;
-      const a = { id, n: porId[id], tipo, x: o ? o.x : Math.cos(ang) * raio, y: o ? o.y : Math.sin(ang) * raio, vx: 0, vy: 0, grau: 0, fixo: false };
-      nos.push(a); porN[id] = a; return a;
-    };
-    D.temas.forEach((t) => { if (!st.tema || st.tema === t.id) add('tema:' + t.id, 'tema'); });
-    D.normas.filter(visivel).forEach((n) => add(n.id, 'norma'));
+    let vis = D.normas.filter(visivel);
+    // modo "isolar": só a lei escolhida e as vizinhas diretas
+    if (REDE.isolar && porId[REDE.isolar]) {
+      const ok = new Set([REDE.isolar]);
+      REL.forEach((r) => { if (r.de === REDE.isolar) ok.add(r.para); if (r.para === REDE.isolar) ok.add(r.de); });
+      todasLigArt().forEach((l) => { if (l.de.n === REDE.isolar) ok.add(l.para.n); if (l.para.n === REDE.isolar) ok.add(l.de.n); });
+      vis = D.normas.filter((n) => ok.has(n.id));
+    }
+    // âncoras dos grupos (temas) num círculo; cada lei é puxada para o seu grupo
+    const temas = D.temas.filter((t) => vis.some((n) => n.tema === t.id));
+    const R = REDE.isolar ? 0 : 120 + 30 * temas.length;
+    REDE.ancoras = {};
+    temas.forEach((t, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / temas.length; REDE.ancoras[t.id] = { x: Math.cos(a) * R, y: Math.sin(a) * R, t }; });
+    vis.forEach((n) => {
+      const o = antes[n.id], an = REDE.ancoras[n.tema] || { x: 0, y: 0 };
+      const a = { id: n.id, n, x: o ? o.x : an.x + (Math.random() - 0.5) * 90, y: o ? o.y : an.y + (Math.random() - 0.5) * 90, vx: 0, vy: 0, grau: 0, fixo: false, luz: o ? o.luz : 0 };
+      nos.push(a); porN[n.id] = a;
+    });
     const arestas = [], viz = {};
     const liga = (a, b, e) => {
       if (!porN[a] || !porN[b] || a === b) return;
       e.a = porN[a]; e.b = porN[b]; arestas.push(e);
+      if (e.a.n.tema !== e.b.n.tema && !REDE.isolar) { e.forca *= 0.25; e.comp *= 1.6; }
       (viz[a] = viz[a] || new Set()).add(b); (viz[b] = viz[b] || new Set()).add(a);
-      if (e.tipo !== 'arvore') { e.a.grau++; e.b.grau++; } else { e.a.grau += 0.5; e.b.grau += 0.5; }
+      const p = e.tipo === 'arvore' ? 0.5 : 1; e.a.grau += p; e.b.grau += p;
     };
-    if (REDE.opc.arvore) nos.forEach((no) => {
-      if (no.tipo !== 'norma') return;
-      let p = porId[no.n.pai];
-      while (p && !porN[p.id]) p = porId[p.pai];
-      if (p) liga(no.id, p.id, { tipo: 'arvore', comp: p.tipoNo === 'tema' ? 130 : 80, forca: p.tipoNo === 'tema' ? 0.35 : 0.6 });
-    });
     if (REDE.opc.leis) {
       const vistos = {};
       REL.forEach((r) => {
         if (r.base) return;
         const k = [r.de, r.para].sort().join('>');
-        if (vistos[k]) { vistos[k].tipos.add(r.tipo); return; }
-        const e = { tipo: 'rel', rel: r, tipos: new Set([r.tipo]), comp: 150, forca: 0.16 };
+        if (vistos[k]) { vistos[k].rels.push(r); return; }
+        const e = { tipo: 'rel', rels: [r], de: r.de, comp: 95, forca: 0.12 };
         vistos[k] = e; liga(r.de, r.para, e);
       });
     }
@@ -836,27 +851,33 @@
       todasLigArt().forEach((l) => {
         if (l.de.n === l.para.n) return;
         const k = l.de.n + '>' + l.para.n;
-        const p = pares[k] = pares[k] || { tipo: 'art', de: l.de.n, para: l.para.n, qt: 0, minha: false, tipoRel: l.tipo, comp: 140, forca: 0.2 };
+        const p = pares[k] = pares[k] || { tipo: 'art', de: l.de.n, para: l.para.n, qt: 0, minha: false, comp: 100, forca: 0.12 };
         p.qt++; if (l.minha) p.minha = true;
       });
       Object.values(pares).forEach((p) => liga(p.de, p.para, p));
     }
-    nos.forEach((no) => { no.r = no.tipo === 'tema' ? 12 : Math.min(17, 4.5 + Math.sqrt(no.grau) * 2.1); });
+    if (REDE.opc.arvore) nos.forEach((no) => {
+      let p = porId[no.n.pai];
+      while (p && p.tipoNo === 'norma' && !porN[p.id]) p = porId[p.pai];
+      if (p && porN[p.id] && !(viz[no.id] && viz[no.id].has(p.id))) liga(no.id, p.id, { tipo: 'arvore', comp: 70, forca: 0.2 });
+    });
+    nos.forEach((no) => { no.r = Math.min(22, 6 + Math.sqrt(no.grau) * 2.7); });
+    if (REDE.isolar && porN[REDE.isolar]) { const c = porN[REDE.isolar]; c.x = 0; c.y = 0; c.r = Math.max(c.r, 14); arestas.forEach((e) => { e.comp = 150; e.forca = 0.2; }); }
     REDE.nos = nos; REDE.arestas = arestas; REDE.porId = porN; REDE.viz = viz;
   }
   function passoRede() {
-    const N = REDE.nos, A = REDE.alpha, n = N.length;
+    const N = REDE.nos, A = REDE.alpha, n = N.length, iso = REDE.isolar;
     for (let i = 0; i < n; i++) {
       const a = N[i];
       for (let j = i + 1; j < n; j++) {
         const b = N[j];
         let dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy;
-        if (d2 > 640000) continue;
+        if (d2 > 250000) continue;
         if (d2 < 1) { dx = Math.random() - 0.5; dy = Math.random() - 0.5; d2 = 1; }
-        const d = Math.sqrt(d2), f = (a.tipo === 'tema' || b.tipo === 'tema' ? 5200 : 2300) * A / d2;
+        const d = Math.sqrt(d2), f = (a.n.tema === b.n.tema ? 900 : 1800) * A / d2;
         const fx = dx / d * f, fy = dy / d * f;
         a.vx -= fx; a.vy -= fy; b.vx += fx; b.vy += fy;
-        const min = a.r + b.r + 6;
+        const min = a.r + b.r + 12;
         if (d < min) { const s = (min - d) / d * 0.5; a.x -= dx * s; a.y -= dy * s; b.x += dx * s; b.y += dy * s; }
       }
     }
@@ -866,21 +887,36 @@
       e.a.vx += dx * f; e.a.vy += dy * f; e.b.vx -= dx * f; e.b.vy -= dy * f;
     });
     N.forEach((no) => {
-      if (no.fixo) { no.vx = no.vy = 0; return; }
-      no.vx -= no.x * 0.005 * A; no.vy -= no.y * 0.005 * A;
-      no.vx *= 0.55; no.vy *= 0.55;
-      no.x += Math.max(-40, Math.min(40, no.vx)); no.y += Math.max(-40, Math.min(40, no.vy));
+      if (no.fixo || (iso && no.id === iso)) { no.vx = no.vy = 0; if (iso && no.id === iso && !no.fixo) { no.x = 0; no.y = 0; } return; }
+      const an = !iso && REDE.ancoras[no.n.tema];
+      const ax = an ? an.x : 0, ay = an ? an.y : 0, g = an ? 0.11 : 0.02;
+      no.vx += (ax - no.x) * g * A; no.vy += (ay - no.y) * g * A;
+      no.vx *= 0.58; no.vy *= 0.58;
+      no.x += Math.max(-30, Math.min(30, no.vx)); no.y += Math.max(-30, Math.min(30, no.vy));
     });
-    REDE.alpha *= 0.982;
+    REDE.alpha *= 0.978;
   }
+  // um laço só: física, câmera suave, brilho que acende e apaga, pulsos nas linhas em foco
   function animarRede() {
     if (REDE.raf) return;
-    const laco = () => {
+    const laco = (t) => {
       REDE.raf = 0;
       if (st.vista !== 'rede') return;
-      passoRede(); desenharRede();
-      if (REDE.alpha > 0.004) REDE.raf = requestAnimationFrame(laco);
-      else if (REDE.ajustar) { REDE.ajustar = false; ajustarRede(); }
+      let mexe = false;
+      if (REDE.alpha > 0.004) { passoRede(); mexe = true; } else if (REDE.ajustar) { REDE.ajustar = false; ajustarRede(); }
+      if (REDE.cam) {
+        const c = REDE.cam, u = Math.min(1, (t - c.t0) / c.dur), e = 1 - Math.pow(1 - u, 3);
+        REDE.k = c.k0 + (c.k1 - c.k0) * e; REDE.x = c.x0 + (c.x1 - c.x0) * e; REDE.y = c.y0 + (c.y1 - c.y0) * e;
+        if (u >= 1) REDE.cam = null; mexe = true;
+      }
+      const foco = emFoco();
+      REDE.nos.forEach((no) => {
+        const alvo = !foco || no.id === foco.id || foco.viz.has(no.id) ? 1 : 0.12;
+        if (Math.abs(no.luz - alvo) > 0.01) { no.luz += (alvo - no.luz) * 0.22; mexe = true; } else no.luz = alvo;
+      });
+      const pulsando = foco && t - REDE.focoDesde < 9000;
+      desenharRede(t);
+      if (mexe || pulsando) REDE.raf = requestAnimationFrame(laco);
     };
     REDE.raf = requestAnimationFrame(laco);
   }
@@ -897,92 +933,166 @@
     }
     return true;
   }
-  function enquadrarRede(ids) {
+  function camera(k, x, y, dur) {
+    REDE.cam = { t0: performance.now(), dur: dur || 550, k0: REDE.k, x0: REDE.x, y0: REDE.y, k1: k, x1: x, y1: y };
+    animarRede();
+  }
+  function areaLivre() {
+    // o painel da lei cobre a direita (no computador) ou a parte de baixo (no celular)
+    const pn = $('#rdPainel'), aberto = pn && !pn.hidden;
+    return { l: 0, t: 0, r: REDE.w - (aberto && !CEL() ? pn.offsetWidth + 24 : 0), b: REDE.h - (aberto && CEL() ? pn.offsetHeight : 0) };
+  }
+  function enquadrarRede(ids, suave) {
     const nos = ids ? ids.map((i) => REDE.porId[i]).filter(Boolean) : REDE.nos;
     if (!nos.length || !tamanhoRede()) return;
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     nos.forEach((n) => { x0 = Math.min(x0, n.x - n.r); x1 = Math.max(x1, n.x + n.r); y0 = Math.min(y0, n.y - n.r); y1 = Math.max(y1, n.y + n.r); });
-    const pad = CEL() ? 30 : 70;
-    REDE.k = Math.max(0.2, Math.min(ids ? 1.6 : 1.3, (REDE.w - 2 * pad) / Math.max(1, x1 - x0), (REDE.h - 2 * pad) / Math.max(1, y1 - y0)));
-    REDE.x = REDE.w / 2 - (x0 + x1) / 2 * REDE.k; REDE.y = REDE.h / 2 - (y0 + y1) / 2 * REDE.k;
-    desenharRede();
+    if (!ids && REDE.halos && !REDE.isolar) REDE.halos.forEach((h) => { y0 = Math.min(y0, h.y - h.r); x0 = Math.min(x0, h.x - h.r * 0.7); x1 = Math.max(x1, h.x + h.r * 0.7); });
+    const A = areaLivre(), pad = CEL() ? 28 : 60, W = A.r - A.l, H = A.b - A.t;
+    const k = Math.max(0.2, Math.min(ids ? 1.5 : REDE.isolar ? 2 : 1.4, (W - 2 * pad) / Math.max(1, x1 - x0), (H - 2 * pad) / Math.max(1, y1 - y0)));
+    const x = A.l + W / 2 - (x0 + x1) / 2 * k, y = A.t + H / 2 - (y0 + y1) / 2 * k;
+    if (suave) camera(k, x, y); else { REDE.k = k; REDE.x = x; REDE.y = y; desenharRede(); }
   }
   function ajustarRede() {
+    if (REDE.isolar) { enquadrarRede(null, true); return; }
     const ids = temFiltroDestaque() ? D.normas.filter((n) => visivel(n) && achado(n)).map((n) => n.id) : [];
-    enquadrarRede(ids.length ? ids : null);
+    enquadrarRede(ids.length ? ids : null, true);
   }
   function renderRede() {
     if (!tamanhoRede()) { requestAnimationFrame(renderRede); return; }
+    $('#rede').dataset.tema = REDE.tema;
     const ch = chaveRede();
     if (ch !== REDE.chave) {
       const primeira = !REDE.pronta;
       REDE.chave = ch; montarRede();
-      if (primeira) { REDE.alpha = 1; for (let i = 0; i < 260; i++) passoRede(); REDE.pronta = true; enquadrarRede(); }
-      else aquecer(0.5);
-      REDE.ajustar = true;
+      if (primeira) { REDE.alpha = 1; for (let i = 0; i < 300; i++) passoRede(); REDE.pronta = true; enquadrarRede(); REDE.ajustar = true; }
+      else if (REDE.isolar) { REDE.alpha = 0.8; for (let i = 0; i < 220; i++) passoRede(); REDE.ajustar = false; aquecer(0.05); enquadrarRede(null, true); }
+      else { aquecer(0.7); REDE.ajustar = true; }
     }
-    $('#redeInfo').textContent = `${REDE.nos.filter((n) => n.tipo === 'norma').length} normas · ${REDE.arestas.filter((e) => e.tipo !== 'arvore').length} ligações`;
+    const nl = REDE.arestas.filter((e) => e.tipo !== 'arvore').length;
+    $('#redeInfo').textContent = `${REDE.nos.length} normas · ${nl} ligações`;
+    if (st.sel && REDE.porId[st.sel]) painelRede(st.sel); else fecharPainelRede();
+    desenharLegendaRede();
     desenharRede(); animarRede();
   }
   function emFoco() {
     const f = REDE.hover || (st.sel && REDE.porId[st.sel] ? st.sel : null);
     return f ? { id: f, viz: REDE.viz[f] || new Set() } : null;
   }
-  function desenharRede() {
+  const corAresta = (e) => (e.tipo === 'art' ? (e.minha ? '#F472B6' : '#A78BFA') : e.tipo === 'arvore' ? '#94A3A0' : (TR[e.rels[0].tipo] || {}).cor || '#94A3B8');
+  function curva(e) {
+    const dx = e.b.x - e.a.x, dy = e.b.y - e.a.y;
+    return { cx: (e.a.x + e.b.x) / 2 - dy * 0.15, cy: (e.a.y + e.b.y) / 2 + dx * 0.15 };
+  }
+  function pontoCurva(e, c, u, inv) {
+    const a = inv ? e.b : e.a, b = inv ? e.a : e.b, v = 1 - u;
+    return { x: v * v * a.x + 2 * v * u * c.cx + u * u * b.x, y: v * v * a.y + 2 * v * u * c.cy + u * u * b.y };
+  }
+  function desenharRede(t) {
     const c = redeCanvas(); if (!c || !REDE.w) return;
-    const g = c.getContext('2d'), dpr = window.devicePixelRatio || 1, k = REDE.k;
+    t = t || performance.now();
+    const g = c.getContext('2d'), dpr = window.devicePixelRatio || 1, k = REDE.k, pal = P();
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    g.clearRect(0, 0, REDE.w, REDE.h);
-    g.save(); g.translate(REDE.x, REDE.y); g.scale(k, k);
+    g.fillStyle = pal.fundo; g.fillRect(0, 0, REDE.w, REDE.h);
     const foco = emFoco(), achou = temFiltroDestaque() ? new Set(D.normas.filter((n) => visivel(n) && achado(n)).map((n) => n.id)) : null;
-    const forte = (id) => (!foco || id === foco.id || foco.viz.has(id)) && (!achou || achou.has(id) || REDE.porId[id].tipo === 'tema');
-    const ord = { arvore: 0, art: 1, rel: 2 };
-    REDE.arestas.slice().sort((p, q) => ord[p.tipo] - ord[q.tipo]).forEach((e) => {
-      const toca = foco && (e.a.id === foco.id || e.b.id === foco.id);
-      const apag = (foco && !toca) || (achou && !(achou.has(e.a.id) || achou.has(e.b.id)));
-      let cor = '#94A3A0', larg = 1, al = 0.45, traco = null;
-      if (e.tipo === 'rel') { const t = TR[[...e.tipos][0]] || {}; cor = t.cor || '#64748B'; larg = 1.7; al = 0.75; }
-      if (e.tipo === 'art') { cor = e.minha ? '#DB2777' : '#7C3AED'; larg = 1.2 + Math.min(3, Math.log2(1 + e.qt)); al = 0.7; traco = [5, 4]; }
-      if (toca) { al = 1; larg += 0.8; }
-      if (apag) al = e.tipo === 'arvore' ? 0.05 : 0.08;
-      g.globalAlpha = al; g.strokeStyle = cor; g.lineWidth = larg / Math.sqrt(k); g.setLineDash(traco ? traco.map((v) => v / k) : []);
-      g.beginPath();
-      if (e.tipo === 'arvore') { g.moveTo(e.a.x, e.a.y); g.lineTo(e.b.x, e.b.y); }
-      else { const mx = (e.a.x + e.b.x) / 2, my = (e.a.y + e.b.y) / 2, dx = e.b.x - e.a.x, dy = e.b.y - e.a.y; g.moveTo(e.a.x, e.a.y); g.quadraticCurveTo(mx - dy * 0.12, my + dx * 0.12, e.b.x, e.b.y); }
-      g.stroke();
-    });
-    g.setLineDash([]);
-    REDE.nos.forEach((no) => {
-      const n = no.n, f = forte(no.id), sel = no.id === st.sel, rev = no.tipo === 'norma' && revogada(n);
-      const cor = no.tipo === 'tema' ? (TEMA[n.tema] || {}).cor || '#0B3439' : rev ? COR_REV : corTema(n);
-      g.globalAlpha = f ? 1 : 0.14;
-      g.beginPath(); g.arc(no.x, no.y, no.r, 0, 6.2832);
-      if (no.tipo === 'norma' && n.esfera !== 'federal') { g.fillStyle = '#fff'; g.fill(); g.lineWidth = Math.max(2.2, no.r * 0.42); g.strokeStyle = cor; if (rev) g.setLineDash([3, 2]); g.stroke(); g.setLineDash([]); }
-      else { g.fillStyle = rev ? '#E8DCCB' : cor; g.fill(); g.lineWidth = rev ? 2 : 1.2; g.strokeStyle = rev ? COR_REV : '#fff'; if (rev) g.setLineDash([3, 2]); g.stroke(); g.setLineDash([]); }
-      if (sel || no.id === REDE.hover || (achou && achou.has(no.id))) { g.beginPath(); g.arc(no.x, no.y, no.r + 4 / k + 1, 0, 6.2832); g.lineWidth = 2.2 / k; g.strokeStyle = sel ? '#0B3439' : '#F59E0B'; g.stroke(); }
-    });
-    g.restore();
-    // nomes em tamanho fixo na tela; os mais importantes primeiro, sem encavalar
-    if (REDE.opc.nomes || foco) {
-      g.textAlign = 'center'; g.textBaseline = 'top';
-      const perto = (no) => foco && (no.id === foco.id || foco.viz.has(no.id));
-      const prio = (no) => (foco && no.id === foco.id ? 1e6 : 0) + (perto(no) ? 1e5 : 0) + (no.id === st.sel ? 5e4 : 0) + (achou && achou.has(no.id) ? 1e4 : 0) + (no.tipo === 'tema' ? 1e3 : 0) + no.grau;
-      const ocup = [];
-      REDE.nos.slice().sort((a, b) => prio(b) - prio(a)).forEach((no) => {
-        const n = no.n, f = forte(no.id), pp = perto(no);
-        if (!pp && (!REDE.opc.nomes || !f)) return;
-        const sx = REDE.x + no.x * k, sy = REDE.y + (no.y + no.r) * k + 3;
-        if (sx < -100 || sx > REDE.w + 100 || sy < -20 || sy > REDE.h + 20) return;
-        const t = no.tipo === 'tema' ? n.apelido : nomeCurtoRede(n);
-        g.font = (no.tipo === 'tema' ? '700 13px ' : '600 11.5px ') + 'system-ui, -apple-system, Segoe UI, sans-serif';
-        const w = g.measureText(t).width, cx0 = sx - w / 2 - 3, cx1 = sx + w / 2 + 3, cy0 = sy - 1, cy1 = sy + 15;
-        if (ocup.some((o) => cx0 < o[2] && cx1 > o[0] && cy0 < o[3] && cy1 > o[1])) return;
-        ocup.push([cx0, cy0, cx1, cy1]);
-        g.globalAlpha = 0.9; g.fillStyle = '#FBF9F4'; g.fillRect(cx0, cy0, w + 6, 16);
-        g.globalAlpha = 1; g.fillStyle = no.tipo === 'tema' ? (TEMA[n.tema] || {}).cor || '#0B3439' : '#10292C'; g.fillText(t, sx, sy);
+    g.save(); g.translate(REDE.x, REDE.y); g.scale(k, k);
+    // halos dos grupos
+    if (REDE.isolar) REDE.halos = null;
+    else {
+      const grupos = {};
+      REDE.nos.forEach((no) => { (grupos[no.n.tema] = grupos[no.n.tema] || []).push(no); });
+      REDE.halos = [];
+      Object.entries(grupos).forEach(([tm, ns]) => {
+        let sx = 0, sy = 0; ns.forEach((n) => { sx += n.x; sy += n.y; }); sx /= ns.length; sy /= ns.length;
+        const ds = ns.map((n) => Math.hypot(n.x - sx, n.y - sy) + n.r).sort((a, b) => a - b);
+        const r = Math.max(50, ds[Math.floor((ds.length - 1) * 0.85)] + 28);
+        const cor = (TEMA[tm] || {}).cor || '#64748B';
+        const gr = g.createRadialGradient(sx, sy, r * 0.2, sx, sy, r);
+        gr.addColorStop(0, cor + (REDE.tema === 'escuro' ? '30' : '1C')); gr.addColorStop(1, cor + '00');
+        g.globalAlpha = foco ? 0.45 : 1; g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, r, 0, 6.2832); g.fill();
+        REDE.halos.push({ tm, x: sx, y: sy, r, cor });
       });
     }
+    // linhas
+    const ord = { arvore: 0, art: 1, rel: 2 };
+    const emF = (e) => foco && (e.a.id === foco.id || e.b.id === foco.id);
+    REDE.arestas.slice().sort((p, q) => (emF(p) - emF(q)) || (ord[p.tipo] - ord[q.tipo])).forEach((e) => {
+      const toca = emF(e), apag = (foco && !toca) || (achou && !(achou.has(e.a.id) || achou.has(e.b.id)));
+      const cv = curva(e);
+      g.beginPath(); g.moveTo(e.a.x, e.a.y); g.quadraticCurveTo(cv.cx, cv.cy, e.b.x, e.b.y);
+      g.setLineDash(e.tipo === 'art' ? [4 / k, 4 / k] : []);
+      if (toca) {
+        g.globalAlpha = 0.95; g.strokeStyle = corAresta(e); g.lineWidth = (e.tipo === 'art' ? 1.6 + Math.min(2.5, Math.log2(1 + e.qt)) : 2.2) / Math.sqrt(k);
+      } else {
+        g.globalAlpha = 1; g.strokeStyle = apag ? pal.linhaApag : pal.linha; g.lineWidth = (e.tipo === 'art' ? 1.1 : 1.2) / Math.sqrt(k);
+      }
+      g.stroke(); g.setLineDash([]);
+      if (toca) {
+        // seta no fim e pulsos andando na direção da ligação
+        const inv = e.tipo === 'rel' ? e.rels[0].para === e.a.id : e.tipo === 'art' ? e.para === e.a.id : false;
+        const alvo = inv ? e.a : e.b, p1 = pontoCurva(e, cv, 0.96, inv), ang = Math.atan2(alvo.y - p1.y, alvo.x - p1.x);
+        const tx = alvo.x - Math.cos(ang) * (alvo.r + 2), ty = alvo.y - Math.sin(ang) * (alvo.r + 2), s = 7 / Math.sqrt(k);
+        g.fillStyle = corAresta(e); g.beginPath(); g.moveTo(tx, ty); g.lineTo(tx - Math.cos(ang - 0.45) * s, ty - Math.sin(ang - 0.45) * s); g.lineTo(tx - Math.cos(ang + 0.45) * s, ty - Math.sin(ang + 0.45) * s); g.fill();
+        if (t - REDE.focoDesde < 9000) {
+          const u = ((t / 1600) + (e.a.x * 0.013 % 1) + 1) % 1, p = pontoCurva(e, cv, u, inv);
+          g.globalAlpha = 0.9 * Math.sin(u * Math.PI); g.beginPath(); g.arc(p.x, p.y, 2.6 / Math.sqrt(k), 0, 6.2832); g.fill();
+        }
+      }
+    });
+    // bolinhas
+    REDE.nos.forEach((no) => {
+      const n = no.n, rev = revogada(n), cor = rev ? pal.rev : corNo(n), sel = no.id === st.sel, hov = no.id === REDE.hover;
+      const apagAchou = achou && !achou.has(no.id);
+      g.globalAlpha = Math.max(0.08, no.luz * (apagAchou ? 0.25 : 1));
+      if ((sel || hov || (foco && no.luz > 0.9)) && REDE.tema === 'escuro') { g.shadowColor = cor; g.shadowBlur = (sel || hov ? 22 : 10); }
+      g.beginPath(); g.arc(no.x, no.y, no.r, 0, 6.2832);
+      if (rev) { g.fillStyle = pal.revFundo; g.fill(); g.setLineDash([3, 2]); g.lineWidth = 1.8; g.strokeStyle = cor; g.stroke(); g.setLineDash([]); }
+      else if (n.esfera !== 'federal') { g.fillStyle = pal.anel; g.fill(); g.lineWidth = Math.max(2.4, no.r * 0.45); g.strokeStyle = cor; g.stroke(); }
+      else { g.fillStyle = cor; g.fill(); }
+      g.shadowBlur = 0;
+      if (sel || hov || (achou && achou.has(no.id))) { g.beginPath(); g.arc(no.x, no.y, no.r + 4.5 / k + 1.5, 0, 6.2832); g.lineWidth = 1.8 / k; g.strokeStyle = sel ? pal.sel : '#F59E0B'; g.stroke(); }
+    });
+    g.restore(); g.globalAlpha = 1;
+    // nomes dos grupos
+    const fonte = 'system-ui, -apple-system, Segoe UI, sans-serif';
+    if (REDE.halos && !REDE.isolar) {
+      g.textAlign = 'center'; g.textBaseline = 'bottom'; g.font = `700 ${CEL() ? 11 : 12}px ${fonte}`;
+      REDE.halos.forEach((h) => {
+        const sx = REDE.x + h.x * k, sy = REDE.y + (h.y - h.r) * k + 14;
+        g.globalAlpha = foco ? 0.35 : 0.95; g.fillStyle = h.cor;
+        if (REDE.tema === 'escuro') g.fillStyle = clarear(h.cor);
+        const tx = TEMA[h.tm] ? TEMA[h.tm].nome.toUpperCase() : h.tm, tw = g.measureText(tx).width;
+        g.fillText(tx, Math.max(tw / 2 + 6, Math.min(REDE.w - tw / 2 - 6, sx)), sy);
+      });
+    }
+    // nomes das leis: os mais importantes primeiro, sem encavalar
+    const perto = (no) => foco && (no.id === foco.id || foco.viz.has(no.id));
+    const prio = (no) => (foco && no.id === foco.id ? 1e6 : 0) + (perto(no) ? 1e5 : 0) + (achou && achou.has(no.id) ? 1e4 : 0) + no.grau;
+    const ocup = [];
+    g.textAlign = 'center'; g.textBaseline = 'top';
+    REDE.nos.slice().sort((a, b) => prio(b) - prio(a)).forEach((no) => {
+      const pp = perto(no);
+      if (!pp) {
+        if (!REDE.opc.nomes || foco) return;
+        if (achou && !achou.has(no.id)) return;
+        if (!(achou || k >= 1.15 || no.grau >= (k >= 0.8 ? 3 : 6))) return;
+      }
+      const sx = REDE.x + no.x * k, sy = REDE.y + (no.y + no.r) * k + 4;
+      if (sx < -120 || sx > REDE.w + 120 || sy < -20 || sy > REDE.h + 20) return;
+      const forte = foco && no.id === foco.id;
+      g.font = `${forte ? 700 : 600} ${forte ? 13 : 11.5}px ${fonte}`;
+      const txt = nomeCurtoRede(no.n), w = g.measureText(txt).width;
+      const r = [sx - w / 2 - 3, sy - 1, sx + w / 2 + 3, sy + 15];
+      if (!forte && ocup.some((o) => r[0] < o[2] && r[2] > o[0] && r[1] < o[3] && r[3] > o[1])) return;
+      ocup.push(r);
+      g.globalAlpha = 1; g.lineJoin = 'round'; g.lineWidth = 4; g.strokeStyle = pal.contorno; g.strokeText(txt, sx, sy);
+      g.fillStyle = pal.texto; g.fillText(txt, sx, sy);
+    });
     g.globalAlpha = 1;
+  }
+  function clarear(hex) {
+    const n = parseInt(hex.slice(1), 16), r = n >> 16, gg = (n >> 8) & 255, b = n & 255, m = (v) => Math.round(v + (255 - v) * 0.45);
+    return `rgb(${m(r)},${m(gg)},${m(b)})`;
   }
   function nomeCurtoRede(n) {
     const uf = (n.uf || []).filter((u) => u !== 'BR');
@@ -992,33 +1102,93 @@
   function noNaTela(sx, sy) {
     const wx = (sx - REDE.x) / REDE.k, wy = (sy - REDE.y) / REDE.k;
     let best = null, bd = Infinity;
-    REDE.nos.forEach((no) => { const d = Math.hypot(no.x - wx, no.y - wy); const lim = no.r + (CEL() ? 14 : 6) / REDE.k; if (d < lim && d < bd) { bd = d; best = no; } });
+    REDE.nos.forEach((no) => { const d = Math.hypot(no.x - wx, no.y - wy); const lim = no.r + (CEL() ? 14 : 7) / REDE.k; if (d < lim && d < bd) { bd = d; best = no; } });
     return best;
   }
+  // ---------- painel da lei escolhida (no lugar do balão, nesta vista) ----------
+  function ligacoesDe(id) {
+    const grupos = {};
+    REL.filter((r) => !r.base && (r.de === id || r.para === id)).forEach((r) => {
+      const t = TR[r.tipo] || { nome: r.tipo, ida: r.tipo, volta: r.tipo, cor: '#64748B' };
+      const ida = r.de === id, rot = ida ? t.ida : t.volta;
+      (grupos[rot] = grupos[rot] || { cor: t.cor, itens: [] }).itens.push({ outro: ida ? r.para : r.de, onde: r.onde || '' });
+    });
+    const art = {};
+    todasLigArt().forEach((l) => {
+      if (l.de.n === id && l.para.n !== id) art[l.para.n] = (art[l.para.n] || 0) + 1;
+      else if (l.para.n === id && l.de.n !== id) art[l.de.n] = (art[l.de.n] || 0) + 1;
+    });
+    if (Object.keys(art).length) grupos['ligações entre artigos'] = { cor: '#A78BFA', itens: Object.entries(art).map(([o, q]) => ({ outro: o, onde: q + (q === 1 ? ' artigo' : ' artigos') })) };
+    return grupos;
+  }
+  function painelRede(id) {
+    const n = porId[id], pn = $('#rdPainel'); if (!n || !pn) return;
+    const uf = (n.uf || []).filter((u) => u !== 'BR'), meta = D.textos && D.textos[id];
+    const grupos = ligacoesDe(id), total = Object.values(grupos).reduce((s, g) => s + g.itens.length, 0);
+    pn.replaceChildren(
+      el('button', { class: 'bx', 'aria-label': 'Fechar', onclick: () => { st.sel = null; REDE.isolar = null; render(); } }, '✕'),
+      el('div', { class: 'rp-num', style: `--cor:${revogada(n) ? COR_REV : corTema(n)}` }, `${n.tipo} nº ${n.numero} · ${dataBR(n.data)}`),
+      el('h4', {}, n.apelido),
+      el('div', { class: 'bn-pills' },
+        el('span', { class: 'pill ' + (revogada(n) ? 'rev' : n.situacao === 'vigente-alterada' ? 'alt' : 'vig') }, rotuloSituacao(n)),
+        el('span', { class: 'pill' }, uf.length ? uf.map((u) => UFS[u] || u).join(', ') : 'Federal')),
+      el('p', { class: 'rp-res' }, n.resumo || n.ementa),
+      el('div', { class: 'rp-acoes' },
+        el('button', { class: 'bb pri', onclick: () => abrirFicha(id, {}) }, 'Ficha e texto inteiro'),
+        el('button', { class: 'bb' + (REDE.isolar === id ? ' ativo' : ''), onclick: () => { REDE.isolar = REDE.isolar === id ? null : id; render(); } }, REDE.isolar === id ? '◎ Mostrar todas' : '◎ Só as ligadas'),
+        meta ? el('button', { class: 'bb', onclick: () => mostrarArtigosDe(id, false) }, '📜 Artigos no mapa') : null),
+      el('h5', {}, total ? `Ligações (${total})` : 'Sem ligações registradas ainda'),
+      el('div', { class: 'rp-lig' }, Object.entries(grupos).map(([rot, gr]) => el('div', { class: 'rp-g' },
+        el('div', { class: 'rp-gt' }, el('i', { style: `background:${gr.cor}` }), rot),
+        gr.itens.map((it) => { const o = porId[it.outro]; if (!o) return null;
+          const b = el('button', { class: 'rp-i', onclick: () => irParaNaRede(it.outro) }, el('b', {}, nomeCurtoRede(o)), it.onde ? el('small', {}, it.onde) : null);
+          b.addEventListener('mouseenter', () => { if (REDE.porId[it.outro]) { REDE.hover = it.outro; REDE.focoDesde = performance.now(); animarRede(); } });
+          b.addEventListener('mouseleave', () => { REDE.hover = null; animarRede(); });
+          return b; })))));
+    const abrindo = pn.hidden; pn.hidden = false;
+    if (abrindo) pn.scrollTop = 0;
+  }
+  function fecharPainelRede() { const pn = $('#rdPainel'); if (pn) pn.hidden = true; }
+  function irParaNaRede(id) {
+    if (!REDE.porId[id]) { st.tema = ''; st.esfera = ''; st.uf = ''; $('#tema').value = ''; $('#esfera').value = ''; $('#uf').value = ''; }
+    st.sel = id; REDE.hover = null; REDE.focoDesde = performance.now(); mostrarDicaRede(null);
+    if (REDE.isolar) REDE.isolar = id;
+    render();
+    setTimeout(() => focarVizinhas(id), REDE.isolar ? 500 : 30);
+  }
+  function focarVizinhas(id) {
+    const ids = [id, ...(REDE.viz[id] || [])];
+    if (ids.length < 2) { centrarNaRede(id); return; }
+    requestAnimationFrame(() => enquadrarRede(ids, true));
+  }
+  function centrarNaRede(id) {
+    const no = REDE.porId[id]; if (!no) return;
+    const A = areaLivre(), k = Math.max(REDE.k, CEL() ? 0.9 : 1.05);
+    camera(k, (A.l + A.r) / 2 - no.x * k, (A.t + A.b) / 2 - no.y * k);
+  }
   function tocarNoRede(no) {
-    if (no.tipo === 'tema') { st.tema = st.tema === no.n.tema ? '' : no.n.tema; $('#tema').value = st.tema; REDE.ajustar = true; render(); return; }
     if (st.ligando) { formLigacao(st.ligando, { n: no.id, c: '' }); return; }
-    st.sel = no.id; st.painel = null;
+    fecharBalao(); mostrarDicaRede(null);
+    st.sel = no.id; st.painel = null; REDE.focoDesde = performance.now();
     if (!$('#ficha').hidden && !CEL()) abrirFicha(no.id, { semRender: true });
     render();
-    balaoNorma(no.n); ancora = no.id; posicionarBalao();
+    // aproxima a lei e as vizinhas, na parte da tela que o painel não cobre
+    focarVizinhas(no.id);
   }
-  function posBalaoRede(b) {
-    const no = REDE.porId[ancora]; if (!no) return false;
-    const r = $('#rede').getBoundingClientRect(), w = b.offsetWidth, h = b.offsetHeight;
-    const sx = r.left + REDE.x + no.x * REDE.k, sy = r.top + REDE.y + no.y * REDE.k, rr = no.r * REDE.k;
-    let x = sx + rr + 16; if (x + w > window.innerWidth - 10) x = sx - rr - 16 - w;
-    if (x < 10) x = Math.max(10, Math.min(window.innerWidth - w - 10, sx - w / 2));
-    const y = Math.max(10, Math.min(window.innerHeight - h - 10, sy - 40));
-    b.style.left = x + 'px'; b.style.top = y + 'px';
-    return true;
+  function desenharLegendaRede() {
+    const box = $('#rdTemas'); if (!box) return;
+    const usados = new Set(REDE.nos.map((n) => n.n.tema));
+    box.replaceChildren(...D.temas.filter((t) => usados.has(t.id) || st.tema === t.id).map((t) => el('button', {
+      class: 'rd-tema' + (st.tema === t.id ? ' on' : ''), title: st.tema === t.id ? 'Mostrar todos os temas' : 'Mostrar só este tema',
+      onclick: () => { st.tema = st.tema === t.id ? '' : t.id; $('#tema').value = st.tema; render(); }
+    }, el('i', { style: `background:${t.cor}` }), t.nome)));
   }
   function ligarRede() {
     const c = redeCanvas(), toques = new Map();
-    let arr = null, pinca = null, ultimoToque = 0;
+    let arr = null, pinca = null, ultimoToque = 0, ultimoId = null;
     const pos = (e) => { const r = c.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
     c.addEventListener('pointerdown', (e) => {
-      c.setPointerCapture(e.pointerId);
+      c.setPointerCapture(e.pointerId); REDE.cam = null;
       const p = pos(e); toques.set(e.pointerId, p);
       if (toques.size === 2) {
         const [a, b] = [...toques.values()];
@@ -1027,7 +1197,7 @@
       }
       const no = noNaTela(p.x, p.y);
       arr = { no, x0: p.x, y0: p.y, vx: REDE.x, vy: REDE.y, moveu: false };
-      if (no) { no.fixo = true; }
+      if (no) no.fixo = true;
     });
     c.addEventListener('pointermove', (e) => {
       const p = pos(e);
@@ -1036,20 +1206,20 @@
         const [a, b] = [...toques.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
         const k = Math.max(0.15, Math.min(5, pinca.k * d / pinca.d));
         REDE.x = pinca.cx - (pinca.cx - pinca.x) * k / pinca.k; REDE.y = pinca.cy - (pinca.cy - pinca.y) * k / pinca.k; REDE.k = k;
-        desenharRede(); if (ancora) posicionarBalao(); return;
+        desenharRede(); return;
       }
       if (arr) {
         const dx = p.x - arr.x0, dy = p.y - arr.y0;
         if (!arr.moveu && Math.hypot(dx, dy) > 4) { arr.moveu = true; c.classList.add('arrastando'); }
         if (!arr.moveu) return;
-        if (arr.no) { arr.no.x = (p.x - REDE.x) / REDE.k; arr.no.y = (p.y - REDE.y) / REDE.k; aquecer(0.25); }
+        if (arr.no) { arr.no.x = (p.x - REDE.x) / REDE.k; arr.no.y = (p.y - REDE.y) / REDE.k; aquecer(0.2); }
         else { REDE.x = arr.vx + dx; REDE.y = arr.vy + dy; desenharRede(); }
-        if (ancora) posicionarBalao();
         return;
       }
       if (e.pointerType === 'mouse') {
         const no = noNaTela(p.x, p.y), id = no ? no.id : null;
-        if (id !== REDE.hover) { REDE.hover = id; c.style.cursor = id ? 'pointer' : 'grab'; desenharRede(); }
+        if (id !== REDE.hover) { REDE.hover = id; REDE.focoDesde = performance.now(); c.style.cursor = id ? 'pointer' : 'grab'; mostrarDicaRede(no, p); animarRede(); }
+        else if (no) mostrarDicaRede(no, p);
       }
     });
     const fim = (e) => {
@@ -1058,33 +1228,44 @@
       if (!arr) return;
       const a = arr; arr = null; c.classList.remove('arrastando');
       if (a.no) a.no.fixo = false;
-      if (a.moveu) return;
-      if (e.type === 'pointercancel') return;
-      const agora = Date.now(), duplo = a.no && agora - ultimoToque < 350 && REDE._ult === a.no.id;
-      ultimoToque = agora; REDE._ult = a.no ? a.no.id : null;
-      if (duplo && a.no.tipo === 'norma') { fecharBalao(); abrirFicha(a.no.id, {}); return; }
+      if (a.moveu || e.type === 'pointercancel') return;
+      const agora = Date.now(), duplo = a.no && agora - ultimoToque < 350 && ultimoId === a.no.id;
+      ultimoToque = agora; ultimoId = a.no ? a.no.id : null;
+      if (duplo) { abrirFicha(a.no.id, {}); return; }
       if (a.no) tocarNoRede(a.no);
-      else { fecharBalao(); if (st.sel) { st.sel = null; render(); } }
+      else if (st.sel) { st.sel = null; render(); }
     };
     c.addEventListener('pointerup', fim); c.addEventListener('pointercancel', fim);
-    c.addEventListener('pointerleave', () => { if (REDE.hover) { REDE.hover = null; desenharRede(); } });
+    c.addEventListener('pointerleave', () => { mostrarDicaRede(null); if (REDE.hover) { REDE.hover = null; animarRede(); } });
     c.addEventListener('wheel', (e) => {
-      e.preventDefault();
+      e.preventDefault(); REDE.cam = null;
       const p = pos(e), k = Math.max(0.15, Math.min(5, REDE.k * Math.exp(-e.deltaY * 0.0015)));
       REDE.x = p.x - (p.x - REDE.x) * k / REDE.k; REDE.y = p.y - (p.y - REDE.y) * k / REDE.k; REDE.k = k;
-      desenharRede(); if (ancora) posicionarBalao();
+      desenharRede();
     }, { passive: false });
-    const zoomCentro = (f) => { const k = Math.max(0.15, Math.min(5, REDE.k * f)), cx = REDE.w / 2, cy = REDE.h / 2; REDE.x = cx - (cx - REDE.x) * k / REDE.k; REDE.y = cy - (cy - REDE.y) * k / REDE.k; REDE.k = k; desenharRede(); };
-    $('#rMais').addEventListener('click', () => zoomCentro(1.25));
-    $('#rMenos').addEventListener('click', () => zoomCentro(0.8));
-    $('#rFit').addEventListener('click', () => enquadrarRede());
-    $('#rMexer').addEventListener('click', () => { REDE.nos.forEach((n) => { n.x += (Math.random() - 0.5) * 120; n.y += (Math.random() - 0.5) * 120; }); aquecer(0.9); setTimeout(() => enquadrarRede(), 900); });
+    const zoomCentro = (f) => { const k = Math.max(0.15, Math.min(5, REDE.k * f)), cx = REDE.w / 2, cy = REDE.h / 2; camera(k, cx - (cx - REDE.x) * k / REDE.k, cy - (cy - REDE.y) * k / REDE.k, 260); };
+    $('#rMais').addEventListener('click', () => zoomCentro(1.3));
+    $('#rMenos').addEventListener('click', () => zoomCentro(0.77));
+    $('#rFit').addEventListener('click', () => enquadrarRede(null, true));
+    $('#rMexer').addEventListener('click', () => { REDE.nos.forEach((n) => { n.x += (Math.random() - 0.5) * 140; n.y += (Math.random() - 0.5) * 140; }); aquecer(1); REDE.ajustar = true; });
+    $('#rTema').addEventListener('click', () => { REDE.tema = REDE.tema === 'escuro' ? 'claro' : 'escuro'; try { localStorage.setItem('geohorus-leis-rede-tema', REDE.tema); } catch (e) { /* sem armazenamento */ } $('#rede').dataset.tema = REDE.tema; $('#rTema').textContent = REDE.tema === 'escuro' ? '☀' : '☾'; desenharRede(); });
+    $('#rTema').textContent = REDE.tema === 'escuro' ? '☀' : '☾';
     if (CEL()) $('#rede .rd-opc').removeAttribute('open');
     [['oArvore', 'arvore'], ['oLeis', 'leis'], ['oArts', 'arts'], ['oNomes', 'nomes']].forEach(([id, k]) => {
       const cb = $('#' + id); cb.checked = REDE.opc[k];
       cb.addEventListener('change', () => { REDE.opc[k] = cb.checked; renderRede(); });
     });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && st.vista === 'rede' && st.sel && $('#ficha').hidden && $('#balao').hidden) { st.sel = null; REDE.isolar = null; render(); } });
     if (window.ResizeObserver) new ResizeObserver(() => { if (st.vista === 'rede' && tamanhoRede()) desenharRede(); }).observe($('#rede'));
+  }
+  function mostrarDicaRede(no, p) {
+    const d = $('#rdDica'); if (!d) return;
+    if (!no || CEL()) { d.hidden = true; return; }
+    const n = no.n, uf = (n.uf || []).filter((u) => u !== 'BR'), nl = (REDE.viz[no.id] || new Set()).size;
+    d.replaceChildren(el('b', {}, n.apelido), el('span', {}, `${nomeCurto(n)} · ${uf.length ? uf.join(', ') : 'Federal'} · ${nl} ${nl === 1 ? 'ligada' : 'ligadas'}`));
+    d.hidden = false;
+    const x = Math.min(REDE.w - d.offsetWidth - 10, p.x + 16), y = Math.max(8, p.y - d.offsetHeight - 12);
+    d.style.left = x + 'px'; d.style.top = y + 'px';
   }
 
   // ---------- vista em árvore (boa no celular) ----------
@@ -1587,6 +1768,7 @@
     $('#vMapa').addEventListener('click', () => { st.vista = 'mapa'; render(); enquadrar(); });
     $('#vLista').addEventListener('click', () => { st.vista = 'lista'; render(); });
     $('#vRede').addEventListener('click', () => { st.vista = 'rede'; fecharBalao(); render(); });
+    $('#vMapa').addEventListener('click', () => { REDE.isolar = null; });
     ligarRede();
     $('#btnFiltros').addEventListener('click', () => { const f = $('#filtros'); const ab = f.classList.toggle('aberto'); $('#btnFiltros').setAttribute('aria-expanded', ab); medirBarra(); });
     $('#btnHier').addEventListener('click', abrirHierarquia);

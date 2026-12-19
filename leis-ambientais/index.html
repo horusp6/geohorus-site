@@ -276,15 +276,33 @@ abbr.def{text-decoration:underline dotted 2px;text-underline-offset:3px;text-dec
  .balao,.balao.form{left:8px!important;right:8px;bottom:8px;top:auto!important;width:auto;max-height:72vh;border-radius:18px}
  .ligbar{top:auto;bottom:70px;font-size:13.5px}
 }
-#rede{flex:1;position:relative;overflow:hidden;touch-action:none;height:calc(100vh - var(--hb,140px));min-height:540px;background:#FBF9F4 radial-gradient(circle at 1px 1px,#E4DDCF 1px,transparent 0) 0 0/24px 24px}
+#rede{flex:1;position:relative;overflow:hidden;touch-action:none;height:calc(100vh - var(--hb,140px));min-height:540px;background:#0E1A1D;--rt:#E7EFEE;--rm:#9FB4B5;--rc:rgba(20,36,40,.86);--rl:rgba(255,255,255,.1)}
+#rede[data-tema=claro]{background:#FBF9F4;--rt:#10292C;--rm:#566563;--rc:rgba(255,255,255,.93);--rl:var(--line)}
 #rede canvas{display:block;cursor:grab}#rede canvas.arrastando{cursor:grabbing}
-.rd-opc{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:13.5px;box-shadow:0 4px 14px rgba(16,41,44,.08);max-width:250px}
-.rd-opc summary{cursor:pointer;display:flex;flex-direction:column;gap:2px;list-style:none}.rd-opc summary::after{content:"▾ opções";font-size:11.5px;color:#0E7490}.rd-opc[open] summary::after{content:""}.rd-opc label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:26px}.rd-opc .ln{display:inline-block;width:20px;border-top:3px solid}.rd-opc .ln.tr{border-top-style:dashed}
-.rd-info{font-size:12px;color:var(--muted,#566563)}
-.rd-leg{position:absolute;left:12px;bottom:12px;display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:10px;padding:6px 10px;color:#334}
-.rd-leg span{display:inline-flex;align-items:center;gap:5px}.bo{width:12px;height:12px;border-radius:50%;display:inline-block}.bo.f{background:#2F7D4F}.bo.e{background:#fff;border:3px solid #2F7D4F}.bo.r{background:#E8DCCB;border:2px dashed #8A6F55}
-.rd-dica{top:auto;bottom:56px}
-@media (max-width:760px){#rede{height:72vh;min-height:440px}.rd-opc{font-size:12.5px;padding:8px 10px;max-width:190px;gap:3px}.rd-opc summary{cursor:pointer;display:flex;flex-direction:column;gap:2px;list-style:none}.rd-opc summary::after{content:"▾ opções";font-size:11.5px;color:#0E7490}.rd-opc[open] summary::after{content:""}.rd-opc label{min-height:24px}.rd-leg{font-size:11px;gap:8px;bottom:8px;right:60px}.rd-dica{display:none}.rd-leg .rd-tam{display:none}}
+.rd-opc{position:absolute;left:12px;top:12px;background:var(--rc);color:var(--rt);border:1px solid var(--rl);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:5px;font-size:13px;backdrop-filter:blur(6px);max-width:230px;z-index:3}
+.rd-opc summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:1px}.rd-opc summary::-webkit-details-marker{display:none}.rd-opc summary::after{content:"▾ opções";font-size:11.5px;color:#5EC4C9}.rd-opc[open] summary::after{content:""}
+.rd-opc label{display:flex;align-items:center;gap:7px;cursor:pointer;min-height:26px}.rd-opc input{accent-color:#2BA3A9}
+.rd-opc .ln{display:inline-block;width:18px;border-top:2.5px solid #5EC4C9}.rd-opc .ln.tr{border-top:2.5px dashed #A78BFA}.rd-opc .ln.fn{border-top:2px solid #94A3A0;opacity:.7}
+.rd-info{font-size:11.5px;color:var(--rm)}.rd-como{margin:4px 0 0;font-size:11.5px;color:var(--rm);line-height:1.5}
+.rd-temas{position:absolute;left:12px;right:70px;bottom:12px;display:flex;gap:6px;flex-wrap:wrap;z-index:3;pointer-events:none}
+.rd-tema{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rl);background:var(--rc);color:var(--rt);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;cursor:pointer;min-height:30px;backdrop-filter:blur(6px)}
+.rd-tema i{width:9px;height:9px;border-radius:50%}.rd-tema.on{outline:2px solid #5EC4C9}
+.rd-zoom button{background:var(--rc);color:var(--rt);border-color:var(--rl)}
+.rd-dica{position:absolute;z-index:4;pointer-events:none;background:var(--rc);color:var(--rt);border:1px solid var(--rl);border-radius:10px;padding:7px 10px;max-width:280px;display:flex;flex-direction:column;gap:2px;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.25);backdrop-filter:blur(6px)}
+.rd-dica span{font-size:11.5px;color:var(--rm)}
+.rd-painel{position:absolute;right:12px;top:12px;bottom:12px;width:330px;overflow:auto;z-index:5;background:#fff;color:#10292C;border-radius:14px;padding:16px 16px 18px;box-shadow:0 12px 32px rgba(0,0,0,.28);overscroll-behavior:contain}
+.rd-painel .bx{position:absolute;right:10px;top:10px;border:0;background:#F1F5F4;border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:15px}
+.rp-num{font:600 12px ui-monospace,Consolas,monospace;color:#566563;padding-left:9px;border-left:4px solid var(--cor);margin-right:40px}
+.rd-painel h4{margin:6px 0 8px;font-size:19px;line-height:1.25;padding-right:36px}
+.rp-res{font-size:14px;line-height:1.5;margin:10px 0;color:#24393B}
+.rp-acoes{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.rp-acoes .bb.ativo{background:#E6F4F1;border-color:#2BA3A9}
+.rd-painel h5{margin:10px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#566563}
+.rp-g{margin-bottom:10px}.rp-gt{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:#334;margin:0 0 4px}.rp-gt i{width:14px;height:4px;border-radius:2px}
+.rp-i{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;text-align:left;border:1px solid #E5EAE8;background:#FAFBFA;border-radius:9px;padding:7px 10px;margin:0 0 4px;cursor:pointer;font-size:13.5px;color:#10292C}
+.rp-i:hover{border-color:#2BA3A9;background:#F0F8F7}.rp-i small{color:#667;font-size:11.5px}
+.rd-painel:not([hidden]) ~ .rd-zoom{right:356px}.rd-painel:not([hidden]) ~ .rd-temas{right:356px}
+@media (max-width:760px){.rd-painel:not([hidden]) ~ .rd-zoom,.rd-painel:not([hidden]) ~ .rd-temas{display:none}#rede{height:74vh;min-height:460px}.rd-opc{font-size:12.5px;padding:8px 10px;max-width:180px;gap:3px}.rd-temas{left:8px;right:56px;bottom:8px;gap:4px;flex-wrap:nowrap;overflow-x:auto;pointer-events:auto}.rd-tema{flex:none;font-size:11.5px;padding:4px 9px}
+.rd-painel{left:0;right:0;top:auto;bottom:0;width:auto;max-height:58%;border-radius:16px 16px 0 0;padding:14px 14px 16px}}
 </style></head><body>
 <header class="capa"><div class="dentro">
  <div class="marca"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="19" r="2"/><path d="M6 6l4 4M18 6l-4 4M6 18l4-4M18 18l-4-4"/></svg>GEO HORUS · PROTÓTIPO</div>
@@ -320,18 +338,20 @@ abbr.def{text-decoration:underline dotted 2px;text-underline-offset:3px;text-dec
   <div class="ligbar" id="ligbar" hidden></div>
   <div class="zoom"><button id="zMais" aria-label="Aproximar">+</button><button id="zMenos" aria-label="Afastar">−</button><button id="zFit" aria-label="Ver tudo" title="Ver tudo">⤢</button></div>
  </div>
- <div id="rede" hidden aria-label="Rede de ligações entre as normas">
+ <div id="rede" hidden data-tema="escuro" aria-label="Rede de ligações entre as normas">
   <canvas id="redeCanvas"></canvas>
-  <details class="rd-opc" open aria-label="O que mostrar na rede">
+  <details class="rd-opc" open>
    <summary><b>Rede de ligações</b> <span id="redeInfo" class="rd-info"></span></summary>
-   <label><input type="checkbox" id="oLeis"> <i class="ln" style="border-color:#2563A8"></i>Entre leis (com o porquê)</label>
-   <label><input type="checkbox" id="oArts"> <i class="ln tr" style="border-color:#7C3AED"></i>Entre artigos</label>
-   <label><input type="checkbox" id="oArvore"> <i class="ln" style="border-color:#94A3A0"></i>Lei-mãe (como na árvore)</label>
-   <label><input type="checkbox" id="oNomes"> Nomes</label>
+   <label><input type="checkbox" id="oLeis"> <i class="ln"></i>Entre leis</label>
+   <label><input type="checkbox" id="oArts"> <i class="ln tr"></i>Entre artigos</label>
+   <label><input type="checkbox" id="oArvore"> <i class="ln fn"></i>Lei-mãe (da árvore)</label>
+   <label><input type="checkbox" id="oNomes"> Nomes das leis</label>
+   <p class="rd-como">● federal &nbsp;◯ estadual &nbsp;◌ revogada<br>Tamanho = quantas ligações</p>
   </details>
-  <div class="rd-leg" aria-hidden="true"><span><i class="bo f"></i>Federal</span><span><i class="bo e"></i>Estadual</span><span><i class="bo r"></i>Revogada</span><span class="rd-tam">Tamanho = quantas ligações</span></div>
-  <div class="dica rd-dica">Passe o mouse ou toque numa bolinha para ver as ligações dela · arraste para mexer · duplo clique abre a ficha</div>
-  <div class="zoom"><button id="rMais" aria-label="Aproximar">+</button><button id="rMenos" aria-label="Afastar">−</button><button id="rFit" aria-label="Ver tudo" title="Ver tudo">⤢</button><button id="rMexer" aria-label="Reorganizar" title="Reorganizar">↻</button></div>
+  <div class="rd-dica" id="rdDica" hidden></div>
+  <aside class="rd-painel" id="rdPainel" hidden aria-live="polite"></aside>
+  <div class="rd-temas" id="rdTemas" aria-label="Temas (toque para filtrar)"></div>
+  <div class="zoom rd-zoom"><button id="rMais" aria-label="Aproximar">+</button><button id="rMenos" aria-label="Afastar">−</button><button id="rFit" aria-label="Ver tudo" title="Ver tudo">⤢</button><button id="rMexer" aria-label="Reorganizar" title="Reorganizar">↻</button><button id="rTema" aria-label="Fundo claro ou escuro" title="Fundo claro ou escuro">◐</button></div>
  </div>
  <div class="lista" id="lista" hidden></div>
  <div class="veu" id="veu" hidden></div>

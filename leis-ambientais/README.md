@@ -25,6 +25,7 @@ Responsável técnico: Paulo Santos Neto, geógrafo · GEO HORUS · geohorus.com
 - Tipo de ligação novo `suplementa`: lei estadual cujo pai é federal (`rel` começando com "lei estadual") vira ligação "Suplementa", com o porquê da CF, art. 24.
 - Ligações novas entre leis e entre artigos tiradas do próprio texto estadual (ex.: Lei 11.206/PE art. 10-A § 3º → Código Florestal arts. 8º e 11-A; Lei 7.827/AL art. 8º → Lei 6.938 art. 17-P).
 - Vista "Rede" (botão ao lado de Mapa e Árvore, ou `?vista=rede`): cada lei é uma bolinha (cheia = federal, anel = estadual, marrom tracejada = revogada; tamanho = número de ligações). Linhas: lei-mãe (cinza), ligações entre leis (cor do tipo) e entre artigos (tracejada). Simulação de forças própria em canvas, sem biblioteca. Passar o mouse ou tocar mostra as vizinhas; arrastar mexe; duplo clique abre a ficha; filtros e busca valem também aqui.
+- Rede refeita (19/12, noite): fundo escuro (botão ☀/☾ troca para claro), leis agrupadas por tema com halo e nome do grupo, linhas neutras que só ganham cor e setas ao focar, pulsos mostrando a direção, nomes sem encavalar. Tocar numa lei abre um painel à direita (no celular, embaixo) com as ligações agrupadas por tipo e clicáveis, "Só as ligadas" (mostra só a lei e as vizinhas), atalho para a ficha e para os artigos. Temas embaixo filtram com um toque.
 - Conversor dos textos estaduais (PDF e HTML da ALEPE) fica fora do repositório; os textos brutos estão em `_bruto/`.
 
 ## Novidades v3 (15/12/2026)
