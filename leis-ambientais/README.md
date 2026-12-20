@@ -2,7 +2,7 @@
 
 Página planejada: geohorus.com/leis-ambientais/ . **Ainda não está no ar** (branch `claude/leis-ambientais-mapa-mental`). Publicar só com o OK do Paulo e pelo Predator; o Worker do site precisa de uma rota nova `/leis-ambientais/*` (igual à do Radar: html/js/json da main).
 
-- `index.html` + `app-20261219.js`: a página, sem biblioteca externa (SVG próprio). O Worker guarda .js por 24h: ao mudar o código, renomeie o arquivo com a data e troque o `<script src>`.
+- `index.html` + `app-20261220.js`: a página, sem biblioteca externa (SVG próprio). O Worker guarda .js por 24h: ao mudar o código, renomeie o arquivo com a data e troque o `<script src>`.
 - `normas.json`: os dados.
   - `temas`: galhos do mapa.
   - `assuntos`: etiquetas da busca por assunto, com sinônimos sem acento (ex.: "queimada" acha `fogo`).
@@ -13,6 +13,14 @@ Página planejada: geohorus.com/leis-ambientais/ . **Ainda não está no ar** (b
 Link direto: `?q=palavra`, `?assunto=rios,fauna`, `?tema=florestas`, `?esfera=estadual`, `?uf=AL`, `?antigas=0`, `?norma=F-052`, `?lista=1`.
 
 Responsável técnico: Paulo Santos Neto, geógrafo · GEO HORUS · geohorus.com
+
+## Novidades v6 (20/12/2026): busca aprofundada
+- 74 normas novas (155 no total), 64 com texto inteiro; AL-091 e AL-097 também ganharam o texto.
+- Federais (26): resíduos sólidos (12.305 e Decreto 10.936), clima (12.187, Decreto 9.578, mercado de carbono 15.042), educação ambiental (9.795, Decreto 4.281), florestas públicas (11.284), PSA (14.119), agricultura familiar (11.326), PRA (14.595, Decreto 11.015), biodiversidade (13.123, Decreto 8.772), pesca (11.959), ação civil pública (7.347), acesso à informação ambiental (10.650), gerenciamento costeiro (7.661, Decreto 5.300), ESEC e APA (6.902), barragens (12.334), saneamento (11.445), Estatuto da Cidade (10.257), parcelamento do solo (6.766), Reurb (13.465), agrotóxicos (14.785). Fonte: Senado (dados abertos: ementa, data, regulamentos) e Câmara (texto atualizado; publicação original para 13.123, 10.650 e 11.959). Tudo com ⚠️ até conferir no Planalto, que bloqueia a nuvem. Script fora do repositório: `fetch_fed.py`.
+- CONAMA (28): 357, 430, 396, 274, 420, 460, 506, 382, 436, 001/1990, 307, 358, 362, 416, 401, 313, 009/1987, 371, 312, 413, 422, 417 (restinga), 454, 498; versões antigas: 491/2018, 002/1996, 013/1990, 375/2006. Texto do PDF oficial (conama.mma.gov.br); números de nota de rodapé podem vir grudados (⚠️).
+- Estaduais: AL +11 (CEPRAM 3.859, replantio 5.310, APA de Santa Rita 4.607, madeira 6.841, saneamento 7.081, circo 7.173, pesca 7.618, Selo Verde 7.772, Delegacia 6.059, estrutura do IMA 6.340, usina nuclear 5.017) e texto inteiro de AL-091 e AL-097; PE +6 (educação ambiental 16.688 e Decreto 52.986, desertificação 14.091, PSA 15.809, águas subterrâneas 11.427, versão antiga 11.426/1997); PB +3 só com ementa (PDF digitalizado): SUDEMA autarquia 6.757, reposição florestal 6.960, responsável técnico ambiental 9.794.
+- Tema novo `cidade` (cidade, solo urbano e saneamento) e assuntos `educacao`, `saneamento`, `biodiversidade`, `costa`.
+- Ligações achadas nos próprios textos (script `citacoes.py`): quando um artigo cita outra norma da base, vira ligação "Cita" com o trecho do artigo; quando cita um artigo certo ("art. 3º da Lei nº 11.326"), vira também ligação artigo → artigo.
 
 ## Novidades (15/12/2026, v2)
 - `textos/<ID>.json`: texto completo de cada norma (Planalto), estruturado em título/capítulo/seção/artigo/parágrafo/inciso/alínea/item, com as notas "(Redação dada...)" separadas e as definições da própria lei (para as dicas do modo leigo). Gerado de `_bruto/<ID>.txt` (baixado pelo PC do Paulo, porque o Planalto bloqueia a nuvem) com `estruturar.py` (fora do repositório). `_bruto/` é temporário.

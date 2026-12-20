@@ -1185,7 +1185,7 @@
   }
   function ligarRede() {
     const c = redeCanvas(), toques = new Map();
-    let arr = null, pinca = null, ultimoToque = 0, ultimoId = null;
+    let arr = null, pinca = null, ultimoToque = 0, ultimoId = null, ultimoPos = null;
     const pos = (e) => { const r = c.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
     c.addEventListener('pointerdown', (e) => {
       c.setPointerCapture(e.pointerId); REDE.cam = null;
@@ -1229,9 +1229,11 @@
       const a = arr; arr = null; c.classList.remove('arrastando');
       if (a.no) a.no.fixo = false;
       if (a.moveu || e.type === 'pointercancel') return;
-      const agora = Date.now(), duplo = a.no && agora - ultimoToque < 350 && ultimoId === a.no.id;
-      ultimoToque = agora; ultimoId = a.no ? a.no.id : null;
-      if (duplo) { abrirFicha(a.no.id, {}); return; }
+      // duplo toque: vale também se a câmera andou entre os dois toques (o 1º toque centra a lei), desde que o dedo não tenha saído do lugar
+      const agora = Date.now(), perto = ultimoPos && Math.hypot(e.clientX - ultimoPos.x, e.clientY - ultimoPos.y) < 16;
+      const duploId = agora - ultimoToque < 350 && ultimoId && ((a.no && a.no.id === ultimoId) || perto) ? ultimoId : null;
+      ultimoToque = agora; ultimoId = a.no ? a.no.id : null; ultimoPos = { x: e.clientX, y: e.clientY };
+      if (duploId) { ultimoId = null; abrirFicha(duploId, {}); return; }
       if (a.no) tocarNoRede(a.no);
       else if (st.sel) { st.sel = null; render(); }
     };
