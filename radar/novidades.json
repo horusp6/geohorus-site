@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-19T15:02Z",
+ "atualizado": "2026-12-20T15:17Z",
  "_aviso": "Gerado pelo robô radar/scripts/atualizar_radar.py. Não editar à mão: para tirar um item, use 'ocultar' em fontes.json.",
  "temas": {
   "restauracao": "Restauração",
@@ -18,6 +18,19 @@
   "desmatamento": "Deforestation and fire"
  },
  "noticias": [
+  {
+   "titulo": "Ibama e Sesai realizam ação conjunta para avaliar a qualidade da água do rio Bacajá, no Pará",
+   "link": "https://www.gov.br/ibama/pt-br/assuntos/noticias/2026/ibama-e-sesai-realizam-acao-conjunta-para-avaliar-a-qualidade-da-agua-do-rio-bacaja-no-para",
+   "data": "2026-12-19",
+   "fonte": "ibama",
+   "fonte_nome": "Ibama",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
   {
    "titulo": "Finep lança edital de R$ 50 milhões para cooperativas de reciclagem",
    "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/finep-lanca-edital-de-r-50-milhoes-para-cooperativas-de-reciclagem",
@@ -1066,20 +1079,6 @@
    "area": "br"
   },
   {
-   "titulo": "Planalto da Bacia do Alto Paraguai perdeu 6,7 milhões de hectares de vegetação nativa em quatro décadas",
-   "link": "https://brasil.mapbiomas.org/planalto-da-bacia-do-alto-paraguai-perdeu-67-milhoes-de-hectares-de-vegetacao-nativa-em-quatro-decadas/",
-   "data": "2026-11-12",
-   "fonte": "mapbiomas",
-   "fonte_nome": "MapBiomas",
-   "temas": [
-    "geo",
-    "desmatamento"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "br"
-  },
-  {
    "titulo": "Ten citizen-led energy communities win the first EU Prize for Governance Innovations in Energy Communities",
    "link": "https://research-and-innovation.ec.europa.eu/news/all-research-and-innovation-news/ten-citizen-led-energy-communities-win-first-eu-prize-governance-innovations-energy-communities-2026-11-10_en",
    "data": "2026-11-09",
@@ -1548,7 +1547,7 @@
   },
   {
    "fonte": "ibama",
-   "itens": 1
+   "itens": 2
   },
   {
    "fonte": "fapeal",
@@ -1592,6 +1591,14 @@
   },
   {
    "fonte": "eea",
+   "itens": 0
+  },
+  {
+   "fonte": "nasa-earth",
+   "itens": 3
+  },
+  {
+   "fonte": "nasa",
    "itens": 0
   },
   {
@@ -1740,7 +1747,7 @@
   },
   {
    "fonte": "agbrasil",
-   "itens": 2
+   "itens": 1
   },
   {
    "fonte": "fundocasa",
@@ -1787,14 +1794,5 @@
    "itens": 0
   }
  ],
- "fontes_erro": [
-  {
-   "fonte": "nasa-earth",
-   "motivo": "HTTPError: HTTP Error 429: Too Many Requests"
-  },
-  {
-   "fonte": "nasa",
-   "motivo": "HTTPError: HTTP Error 429: Too Many Requests"
-  }
- ]
+ "fontes_erro": []
 }
