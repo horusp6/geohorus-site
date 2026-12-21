@@ -1,6 +1,6 @@
 {
  "_como_editar": "Chamadas de financiamento da Europa (eu) e da América do Norte (na) para o Radar. Lista CURTA, conferida na fonte oficial; mais simples que a do Brasil. status: aberto (com prazo), em_breve (data de abertura já publicada), continuo (fluxo contínuo), acompanhar (fechou ou ainda sem data). Chamada aberta com prazo vencido some sozinha da página. Todo texto tem versão pt e en (o en passa no Humanizer). Conferência: rotina quinzenal do mapa de editais. paises (opcional): lista de códigos de país (ex.: [\"PT\"]) quando a chamada é só para um país; o mapa da Europa mostra ela no quadro desse país.",
- "atualizado": "2026-12-15",
+ "atualizado": "2026-12-17",
  "chamadas": [
   {
    "id": "he-nature-2027-02",
@@ -328,6 +328,42 @@
    "link": "https://www.nationalgeographic.org/society/grants-and-investments/",
    "fonte": "National Geographic Society",
    "conferido": "2026-12-13"
+  },
+  {
+   "id": "ie-pathfinder-2027",
+   "area": "eu",
+   "paises": [
+    "IE"
+   ],
+   "status": "acompanhar",
+   "prazo": null,
+   "nome": {
+    "pt": "Irlanda: fundo-piloto de restauração da natureza 2027 (pathfinder fund)",
+    "en": "Ireland: 2027 nature restoration pathfinder fund"
+   },
+   "financiador": {
+    "pt": "Governo da Irlanda (Department of Housing, Local Government and Heritage)",
+    "en": "Government of Ireland (Department of Housing, Local Government and Heritage)"
+   },
+   "valor": {
+    "pt": "20 milhões de euros em 2027",
+    "en": "EUR 20 million in 2027"
+   },
+   "quem": {
+    "pt": "Projetos-piloto que possam ganhar escala, em terra pública ou privada na Irlanda. Regras e data da chamada ainda não publicadas",
+    "en": "Scalable pilot projects on public or private land in Ireland. Rules and call dates not yet published"
+   },
+   "texto": {
+    "pt": "Anunciado em 24/11/2026 junto com o rascunho do Plano Nacional de Restauração da Natureza da Irlanda (Lei de Restauração da Natureza da UE). O plano final vai à Comissão Europeia até 1º/09/2027, depois de nova consulta pública.",
+    "en": "Announced on 24 Nov 2026 with Ireland's draft Nature Restoration Plan under the EU Nature Restoration Law. The final plan goes to the European Commission by 1 Sep 2027, after a second public consultation."
+   },
+   "prazo_txt": {
+    "pt": "chamada ainda sem data",
+    "en": "no call date yet"
+   },
+   "link": "https://www.gov.ie/en/department-of-housing-local-government-and-heritage/press-releases/minister-osullivan-publishes-irelands-draft-nature-restoration-plan-and-announces-20m-pathfinder-fund/",
+   "fonte": "gov.ie",
+   "conferido": "2026-12-17"
   }
  ]
 }

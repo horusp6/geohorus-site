@@ -394,6 +394,14 @@ async function cursos() {
         c.detalhe ? el('div', { class: 'meta' }, campo(c, 'detalhe')) : null,
         el('div', { class: 'acoes' }, aExterno(c.link, t('ver_cursos'), 'btn cheio')));
     });
+    // Lista grande, curso por curso e por área (só em português, Brasil): cursos.html
+    if (lang === 'pt' && area === 'br') {
+      cards.unshift(el('article', { class: 'card', 'data-g': 'cur_br' },
+        el('div', { class: 'meta' }, el('span', { class: 'tag urg' }, 'Novo')),
+        el('h3', {}, 'Lista grande: mais de 170 cursos por área'),
+        el('p', { class: 'txt' }, 'Agronomia, engenharia ambiental, civil, florestal, recursos hídricos, defesa civil, clima, dados e mais. Curso por curso, com carga horária e prazo.'),
+        el('div', { class: 'acoes' }, el('a', { class: 'btn cheio', href: 'cursos.html' }, 'Ver os cursos da minha área'))));
+    }
     alvo.replaceChildren(...cards);
     // filtro simples só no Brasil, onde há cursos públicos daqui e internacionais
     if (area !== 'br') { box.replaceChildren(); return; }

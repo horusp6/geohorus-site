@@ -1,5 +1,5 @@
 {
-  "_como_editar": "Lista FECHADA de fontes do Radar. O robô (radar/scripts/atualizar_radar.py) só lê o que está aqui. Para tirar uma notícia do ar, cole o link dela em 'ocultar'. 'filtrar': false = todos os itens da fonte entram (fonte 100% do tema); true = só entram itens que batem com algum tema. 'area': br (padrão), eu (Europa), na (América do Norte) ou int (aparece em Europa e América do Norte). Fontes de fora também são só oficiais (agências, governos, ONU). 'filtrar': 'titulo' = fonte ampla (NASA, ESA): só entra se o título for do tema.",
+  "_como_editar": "Lista FECHADA de fontes do Radar. O robô (radar/scripts/atualizar_radar.py) só lê o que está aqui. Para tirar uma notícia do ar, cole o link dela em 'ocultar'. 'filtrar': false = todos os itens da fonte entram (fonte 100% do tema); true = só entram itens que batem com algum tema. 'area': br (padrão), eu (Europa), na (América do Norte) ou int (aparece em Europa e América do Norte). Fontes de fora também são só oficiais (agências, governos, ONU). 'filtrar': 'titulo' = fonte ampla (NASA, ESA): só entra se o título for do tema. 'filtrar': 'editais' = portal de governo, FAP ou fundo amplo: só entram itens com edital, chamada ou prêmio no título. 'uf' = estado da fonte (só informação); 'nordeste': true marca os itens como do Nordeste. 'excluir_titulo' = termos que tiram o item em qualquer fonte (concurso público, licitação, vestibular etc.).",
   "noticias": [
     {
       "id": "mapbiomas",
@@ -125,6 +125,274 @@
       "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentenvironment&type=newsreleases&sort=publishedDate&orderBy=desc&pick=50&format=atom&atomtitle=Environment%20Canada",
       "filtrar": true,
       "area": "na"
+    },
+    {
+      "id": "fapesb",
+      "nome": "Fapesb (Bahia)",
+      "url": "https://www.ba.gov.br/fapesb/feed",
+      "filtrar": "editais",
+      "uf": "BA",
+      "nordeste": true
+    },
+    {
+      "id": "sema-ba",
+      "nome": "Sema Bahia",
+      "url": "https://www.ba.gov.br/meioambiente/feed",
+      "filtrar": "editais",
+      "uf": "BA",
+      "nordeste": true
+    },
+    {
+      "id": "secult-ba",
+      "nome": "Secult Bahia",
+      "url": "https://www.ba.gov.br/cultura/feed",
+      "filtrar": "editais",
+      "uf": "BA",
+      "nordeste": true
+    },
+    {
+      "id": "semas-pe",
+      "nome": "Semas Pernambuco",
+      "url": "https://semas.pe.gov.br/feed/",
+      "filtrar": "editais",
+      "uf": "PE",
+      "nordeste": true
+    },
+    {
+      "id": "sas-pe",
+      "nome": "Assistência Social de Pernambuco",
+      "url": "http://www.sas.pe.gov.br/feed/",
+      "filtrar": "editais",
+      "uf": "PE",
+      "nordeste": true
+    },
+    {
+      "id": "sudema-pb",
+      "nome": "Sudema Paraíba",
+      "url": "https://sudema.pb.gov.br/RSS",
+      "filtrar": "editais",
+      "uf": "PB",
+      "nordeste": true
+    },
+    {
+      "id": "fapepi",
+      "nome": "Fapepi (Piauí)",
+      "url": "https://www.fapepi.pi.gov.br/feed/",
+      "filtrar": "editais",
+      "uf": "PI",
+      "nordeste": true
+    },
+    {
+      "id": "sasc-pi",
+      "nome": "Sasc Piauí",
+      "url": "https://portal.pi.gov.br/sasc/feed/",
+      "filtrar": "editais",
+      "uf": "PI",
+      "nordeste": true
+    },
+    {
+      "id": "fapema",
+      "nome": "Fapema (Maranhão)",
+      "url": "https://www.fapema.br/feed/",
+      "filtrar": "editais",
+      "uf": "MA",
+      "nordeste": true
+    },
+    {
+      "id": "sema-am",
+      "nome": "Sema Amazonas",
+      "url": "https://www.sema.am.gov.br/feed/",
+      "filtrar": "editais",
+      "uf": "AM"
+    },
+    {
+      "id": "seas-am",
+      "nome": "Assistência Social do Amazonas",
+      "url": "https://www.seas.am.gov.br/feed/",
+      "filtrar": "editais",
+      "uf": "AM"
+    },
+    {
+      "id": "fapespa",
+      "nome": "Fapespa (Pará)",
+      "url": "https://www.fapespa.pa.gov.br/feed/",
+      "filtrar": "editais",
+      "uf": "PA"
+    },
+    {
+      "id": "fapeg",
+      "nome": "Fapeg (Goiás)",
+      "url": "https://goias.gov.br/fapeg/feed/",
+      "filtrar": "editais",
+      "uf": "GO"
+    },
+    {
+      "id": "semad-go",
+      "nome": "Semad Goiás",
+      "url": "https://goias.gov.br/meioambiente/feed/",
+      "filtrar": "editais",
+      "uf": "GO"
+    },
+    {
+      "id": "secult-go",
+      "nome": "Secult Goiás",
+      "url": "https://goias.gov.br/cultura/feed/",
+      "filtrar": "editais",
+      "uf": "GO"
+    },
+    {
+      "id": "social-go",
+      "nome": "Desenvolvimento Social de Goiás",
+      "url": "https://goias.gov.br/social/feed/",
+      "filtrar": "editais",
+      "uf": "GO"
+    },
+    {
+      "id": "fundect",
+      "nome": "Fundect (Mato Grosso do Sul)",
+      "url": "https://www.fundect.ms.gov.br/feed/",
+      "filtrar": "editais",
+      "uf": "MS"
+    },
+    {
+      "id": "semadesc-ms",
+      "nome": "Semadesc MS",
+      "url": "https://www.semadesc.ms.gov.br/feed/",
+      "filtrar": "editais",
+      "uf": "MS"
+    },
+    {
+      "id": "fcms",
+      "nome": "Fundação de Cultura de MS",
+      "url": "https://www.fundacaodecultura.ms.gov.br/feed/",
+      "filtrar": "editais",
+      "uf": "MS"
+    },
+    {
+      "id": "sead-ms",
+      "nome": "Assistência Social de MS",
+      "url": "https://www.sead.ms.gov.br/feed/",
+      "filtrar": "editais",
+      "uf": "MS"
+    },
+    {
+      "id": "fappr",
+      "nome": "Fundação Araucária (Paraná)",
+      "url": "https://www.fappr.pr.gov.br/rss.xml",
+      "filtrar": "editais",
+      "uf": "PR"
+    },
+    {
+      "id": "iat-pr",
+      "nome": "IAT Paraná",
+      "url": "https://www.iat.pr.gov.br/rss.xml",
+      "filtrar": "editais",
+      "uf": "PR"
+    },
+    {
+      "id": "cultura-pr",
+      "nome": "Secretaria da Cultura do Paraná",
+      "url": "https://www.cultura.pr.gov.br/rss.xml",
+      "filtrar": "editais",
+      "uf": "PR"
+    },
+    {
+      "id": "social-pr",
+      "nome": "Desenvolvimento Social do Paraná",
+      "url": "https://www.desenvolvimentosocial.pr.gov.br/rss.xml",
+      "filtrar": "editais",
+      "uf": "PR"
+    },
+    {
+      "id": "fapesc",
+      "nome": "Fapesc (Santa Catarina)",
+      "url": "https://fapesc.sc.gov.br/feed/",
+      "filtrar": "editais",
+      "uf": "SC"
+    },
+    {
+      "id": "ima-sc",
+      "nome": "IMA Santa Catarina",
+      "url": "https://www.ima.sc.gov.br/feed/",
+      "filtrar": "editais",
+      "uf": "SC"
+    },
+    {
+      "id": "semil-sp",
+      "nome": "Semil São Paulo",
+      "url": "https://semil.sp.gov.br/feed/",
+      "filtrar": "editais",
+      "uf": "SP"
+    },
+    {
+      "id": "faperj",
+      "nome": "Faperj (Rio de Janeiro)",
+      "url": "https://www.faperj.br/rss.php",
+      "filtrar": "editais",
+      "uf": "RJ"
+    },
+    {
+      "id": "cultura-rj",
+      "nome": "Secretaria de Cultura do RJ",
+      "url": "https://cultura.rj.gov.br/feed/",
+      "filtrar": "editais",
+      "uf": "RJ"
+    },
+    {
+      "id": "setrabes-rr",
+      "nome": "Setrabes Roraima",
+      "url": "https://setrabes.rr.gov.br/feed/",
+      "filtrar": "editais",
+      "uf": "RR"
+    },
+    {
+      "id": "inpe",
+      "nome": "Inpe",
+      "url": "https://www.gov.br/inpe/pt-br/RSS",
+      "filtrar": "editais",
+      "uf": "BR"
+    },
+    {
+      "id": "mdr",
+      "nome": "Ministério da Integração e do Desenvolvimento Regional",
+      "url": "https://www.gov.br/mdr/pt-br/RSS",
+      "filtrar": "editais",
+      "uf": "BR"
+    },
+    {
+      "id": "agbrasil",
+      "nome": "Agência Brasil (EBC)",
+      "url": "https://agenciabrasil.ebc.com.br/rss/geral/feed.xml",
+      "filtrar": "editais",
+      "uf": "BR"
+    },
+    {
+      "id": "fundocasa",
+      "nome": "Fundo Casa Socioambiental",
+      "url": "https://casa.org.br/feed/",
+      "filtrar": "editais",
+      "uf": "BR"
+    },
+    {
+      "id": "baoba",
+      "nome": "Fundo Baobá",
+      "url": "https://baoba.org.br/feed/",
+      "filtrar": "editais",
+      "uf": "BR"
+    },
+    {
+      "id": "ispn",
+      "nome": "ISPN (Fundo Ecos)",
+      "url": "https://ispn.org.br/feed/",
+      "filtrar": "editais",
+      "uf": "BR"
+    },
+    {
+      "id": "fas",
+      "nome": "FAS (Amazônia)",
+      "url": "https://fas-amazonia.org/feed/",
+      "filtrar": "editais",
+      "uf": "BR"
     }
   ],
   "videos": [
@@ -359,5 +627,37 @@
     "sergipe",
     "pernambuco"
   ],
-  "ocultar": []
+  "ocultar": [],
+  "excluir_titulo": [
+    "concurso publico",
+    "concursos publicos",
+    "concurso para",
+    "processo seletivo",
+    "seletivo simplificado",
+    "licitacao",
+    "pregao",
+    "leilao",
+    "vestibular",
+    "enem",
+    "sisu",
+    "prouni",
+    "fies",
+    "estagio",
+    "estagiarios",
+    "residencia medica",
+    "convocacao",
+    "homologacao",
+    "gabarito",
+    "nomeacao",
+    "resultado",
+    "mega da virada",
+    "loteria",
+    "conquista",
+    "vence premio",
+    "vence o premio",
+    "recebe premio",
+    "homenageia",
+    "vencedores",
+    "premiados"
+  ]
 }
