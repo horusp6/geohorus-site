@@ -24,7 +24,7 @@ def bloco(ini, fim, novo):
 troca('<html lang="pt-BR">', '<html lang="en">')
 troca("<head>", "<head>\n<!-- Gerada por radar/scripts/gerar_jobs.py a partir de vagas.html: não editar à mão. -->")
 e = re.sub(r"<title>.*?</title>", "<title>GIS and environmental jobs, Brazil and worldwide · GEO HORUS Radar</title>", e, count=1)
-desc = "GIS, remote sensing, environment, restoration and climate jobs in Brazil and worldwide, with closing dates and links to the employer. Checked every week."
+desc = "GIS, remote sensing, environment, restoration and climate jobs in Brazil and worldwide, with closing dates and links to the original advert. Checked every week."
 e = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + desc, e, count=1)
 troca('rel="canonical" href="https://geohorus.com/radar/vagas.html"', 'rel="canonical" href="https://geohorus.com/radar/jobs.html"')
 e = re.sub(r'(og:title" content=")[^"]*', r"\1GIS and environmental jobs", e, count=1)
@@ -34,8 +34,8 @@ troca('<nav><a href="/">Início</a><a href="/radar/">Radar</a><a href="/mapa-edi
 troca('aria-label="Idioma"><a href="vagas.html" lang="pt-BR" aria-current="page">PT</a><a href="jobs.html" lang="en">',
       'aria-label="Language"><a href="vagas.html" lang="pt-BR">PT</a><a href="jobs.html" lang="en" aria-current="page">')
 troca("Vagas em geoprocessamento e meio ambiente</h1>", "GIS and environmental jobs</h1>")
-troca("Empregos, concursos e bolsas no Brasil e no mundo, com prazo e link de quem contrata. A lista é refeita toda semana e a vaga vencida sai sozinha.",
-      "Jobs, fellowships and PhDs in Brazil and worldwide, with closing dates and links to the employer. The list is redone every week and expired vacancies drop off.")
+troca("Empregos, concursos e bolsas no Brasil e no mundo, com prazo e link do anúncio. A lista é refeita toda semana e a vaga vencida sai sozinha.",
+      "Jobs, fellowships and PhDs in Brazil and worldwide, with closing dates and links to the original advert. The list is redone every week and expired vacancies drop off.")
 troca("carregando…", "loading…")
 troca('aria-label="Onde"', 'aria-label="Where"')
 troca('aria-label="Área"', 'aria-label="Field"')
@@ -52,7 +52,7 @@ bloco('  <h2 class="sub">', "</main>", '''  <h2 class="sub">More on the Radar</h
     <a href="/radar/en.html#dados"><strong>Data and tools</strong><span>Free GIS software and official open data.</span></a>
   </div>
 ''')
-e = re.sub(r"  <p>A GEO HORUS só divulga.*?</p>", "  <p>GEO HORUS only shares these vacancies. We do not hire for them, take CVs or charge anyone. Every page was opened on the date shown. Confirm the deadline and requirements with the employer, and be wary of any job that asks you for money.</p>", e, count=1)
+e = re.sub(r"  <p>A GEO HORUS só divulga.*?</p>", "  <p>GEO HORUS only shares these vacancies. We do not hire for them, take CVs or charge anyone. Each one was checked on the date shown. Confirm the deadline and requirements with the employer, and be wary of any job that asks you for money.</p>", e, count=1)
 troca("Paulo Santos Neto, geógrafo", "Paulo Santos Neto, geographer")
 troca(">Privacidade<", ">Privacy<")
 (R / "jobs.html").write_text(e, encoding="utf-8")
