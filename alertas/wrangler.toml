@@ -24,7 +24,7 @@ EDITAIS_URL = "https://raw.githubusercontent.com/horusp6/geohorus-site/main/mapa
 REMETENTE = "alertas@geohorus.com"
 REMETENTE_NOME = "GEO HORUS · Alerta de editais"
 LIMITE_DIA = "280"          # Brevo grátis = 300 e-mails/dia; sobra margem para as confirmações
-ACEITE_VERSAO = "2026-12-17"
+ACEITE_VERSAO = "2026-12-21"
 
 # Segredos (NUNCA neste arquivo). O Paulo cola no painel do Cloudflare ou com:
 #   wrangler secret put BREVO_KEY
