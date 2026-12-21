@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Segurança: igual ao Radar. A página só roda o próprio vagas.js; o envio do e-mail vai só para o próprio geohorus.com. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com https://cdn.jsdelivr.net; frame-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Vagas em geoprocessamento e meio ambiente, Brasil e mundo · Radar GEO HORUS</title>
+<meta name="description" content="Vagas, concursos e bolsas em geoprocessamento, SIG, meio ambiente, restauração e clima, no Brasil e no mundo, com prazo e link do empregador. Lista conferida toda semana.">
+<link rel="canonical" href="https://geohorus.com/radar/vagas.html">
+<link rel="alternate" hreflang="pt-BR" href="https://geohorus.com/radar/vagas.html">
+<link rel="alternate" hreflang="en" href="https://geohorus.com/radar/jobs.html">
+<meta property="og:title" content="Vagas em geoprocessamento e meio ambiente">
+<meta property="og:description" content="Vagas, concursos e bolsas no Brasil e no mundo, com prazo e link do empregador. Conferidas toda semana pela GEO HORUS.">
+<meta property="og:image" content="https://geohorus.com/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Mesmas cores do mapa de editais, para as páginas parecerem da mesma casa. */
+:root{
+  --bg:#F3F6F6; --panel:#FFFFFF; --ink:#0B3439; --muted:#56706F; --line:#D5E0DF;
+  --soft:#E3EEEC; --agua:#2E8C80; --red:#D8262E;
+  --st-open:#1F7A4D; --st-cont:#2E6FA8; --st-watch:#8A6A1F;
+  --f-head:"Archivo","Helvetica Neue",Arial,sans-serif; --f-body:"Inter",system-ui,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--f-body)}
+a{color:var(--agua)}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+
+header.top{background:var(--ink);color:#fff;padding:14px 0}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.marca{font:800 18px var(--f-head);letter-spacing:.06em;color:#fff;text-decoration:none}
+.marca span{color:#7fd3c3}
+header.top nav a{color:#cfe6e1;text-decoration:none;font-size:14px;margin-left:16px}
+header.top nav a:hover{color:#fff}
+
+.hero{padding:34px 0 18px}
+.hero h1{font:800 clamp(26px,4.4vw,40px)/1.1 var(--f-head);margin:0 0 8px}
+.hero p{margin:0;color:var(--muted);max-width:720px}
+.atual{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.atual i{width:8px;height:8px;border-radius:50%;background:var(--st-open);display:inline-block}
+
+.abas{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-top:22px;overflow-x:auto;scrollbar-width:none}
+.abas button{font:600 15px var(--f-body);color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;cursor:pointer;white-space:nowrap}
+.abas button[aria-selected="true"]{color:var(--ink);border-color:var(--red)}
+.abas button .n:empty{display:none}
+.abas button .n{font-size:12px;background:var(--soft);color:var(--ink);border-radius:999px;padding:1px 7px;margin-left:6px}
+
+section.painel{padding:18px 0 40px}
+.nota{font-size:13px;color:var(--muted);margin:0 0 14px}
+.filtros{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+.filtros button{font:500 13px var(--f-body);border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}
+.filtros button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card h3{font:600 16px/1.3 var(--f-head);margin:0}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{text-decoration:underline}
+.meta{font-size:12.5px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag{font-size:11.5px;font-weight:600;border-radius:6px;padding:2px 7px;background:var(--soft);color:var(--ink)}
+.tag.ne{background:#FCE9E9;color:#9B1B21}
+.tag.open{background:#E1F2E8;color:var(--st-open)}
+.tag.cont{background:#E3EDF7;color:var(--st-cont)}
+.tag.watch{background:#F4EEDC;color:var(--st-watch)}
+.tag.urg{background:var(--red);color:#fff}
+.tag.gov{background:#E1F2E8;color:var(--st-open)}
+.tag.int{background:#E3EDF7;color:var(--st-cont)}
+dl{margin:0;display:grid;grid-template-columns:86px 1fr;gap:3px 10px;font-size:13.5px}
+dt{color:var(--muted)} dd{margin:0}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.btn{font:600 13.5px var(--f-body);text-decoration:none;border-radius:8px;padding:8px 12px;border:1px solid var(--ink);color:var(--ink);background:#fff}
+.btn.cheio{background:var(--ink);color:#fff}
+.lista{display:flex;flex-direction:column;gap:10px}
+.lista .card{flex-direction:row;gap:14px;align-items:flex-start}
+.lista .card .corpo{display:flex;flex-direction:column;gap:6px;min-width:0}
+.video img{aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--soft)}
+.sub{font:600 15px var(--f-head);margin:26px 0 10px}
+.vazio{color:var(--muted);font-size:14px;padding:18px;border:1px dashed var(--line);border-radius:12px;background:var(--panel)}
+
+.chamada{margin:8px 0 34px;background:var(--ink);color:#fff;border-radius:14px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.chamada p{margin:0;max-width:640px}
+.chamada .btn{background:#fff;color:var(--ink);border-color:#fff}
+footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:12.5px;color:var(--muted)}
+footer p{margin:0 0 6px}
+.idioma{display:flex;gap:2px;background:rgba(255,255,255,.08);border-radius:999px;padding:3px}
+.idioma button{font:600 14px var(--f-body);color:#cfe6e1;background:none;border:0;border-radius:999px;padding:6px 12px;cursor:pointer}
+.idioma button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+.direita{display:flex;align-items:center;gap:14px}
+.regioes{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.regioes button{font:600 14px var(--f-body);border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer}
+.regioes button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.regioes .rot{font-size:13px;color:var(--muted);align-self:center;margin-right:4px}
+#area-nota{font-size:13px;color:var(--muted);margin:10px 0 0}
+.tag.soon{background:#EDE7F6;color:#5B3E96}
+.card p.como{margin:0;font-size:13px;color:var(--muted)}
+.meta.aviso{color:#8A5A00}
+.card p.txt{margin:0;font-size:14px}
+.mapa-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.mapa-card img{width:100%;height:100%;object-fit:cover;background:var(--soft);min-height:180px}
+.mapa-txt{padding:18px;display:flex;flex-direction:column;gap:10px}
+.mapa-txt .sub{margin:0}
+.mapa-txt p{margin:0}
+.mapa-card.compacto{grid-template-columns:1fr}.mapa-card.compacto img{display:none}.mapa-card.compacto .mapa-txt{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 18px}.mapa-card.compacto .mapa-txt>p{grid-column:1}.mapa-card.compacto .meta{grid-column:1}.mapa-card.compacto .acoes{grid-column:2;grid-row:1/span 3}
+.mapa-moldura{margin-top:14px;height:min(78vh,760px);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft)}
+.mapa-moldura iframe{width:100%;height:100%;border:0;display:block}
+@media (max-width:760px){.mapa-moldura{height:62vh}.mapa-card.compacto .mapa-txt{display:flex}.mapa-card{grid-template-columns:1fr}.mapa-card img{height:auto;aspect-ratio:1200/630}}
+@media (max-width:560px){header.top nav{display:none}.lista .card{flex-direction:column}}
+
+.busca{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 10px}
+.busca input[type=search]{flex:1 1 260px;font:15px var(--f-body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+.busca label{font-size:13.5px;color:var(--muted);display:flex;gap:6px;align-items:center;cursor:pointer}
+.filtros button .n{font-size:11.5px;opacity:.7;margin-left:4px}
+#cur-total{font-size:13.5px;color:var(--muted);margin:4px 0 14px}
+.card .escola{font-size:12.5px;color:var(--muted);margin:0}
+.card .areas{display:flex;gap:4px;flex-wrap:wrap}
+.card .areas .tag{font-weight:500;background:#F1F5F5;color:var(--muted)}
+.tag.dest{background:#FFF1D6;color:#7A4D00}
+.email{margin:30px 0 26px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.email h2{font:800 22px/1.2 var(--f-head);margin:0 0 6px}
+.email p{margin:0 0 12px;color:var(--muted);max-width:720px}
+.email form{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.email input[type=email]{flex:1 1 260px;font:15px var(--f-body);padding:11px 12px;border:1px solid var(--line);border-radius:10px}
+.email button{font:600 15px var(--f-body);background:var(--red);color:#fff;border:0;border-radius:10px;padding:11px 18px;cursor:pointer}
+.email button[disabled]{opacity:.6;cursor:wait}
+.email .ok{font-size:13px;color:var(--muted);flex-basis:100%;display:flex;gap:8px;align-items:flex-start}
+.email .ok input{margin-top:3px}
+#em-msg{font-size:14px;margin:10px 0 0;font-weight:600}
+#em-msg.bom{color:var(--st-open)} #em-msg.ruim{color:#9B1B21}
+.mais{display:flex;justify-content:center;margin:18px 0 0}
+.outras{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:6px 0 30px}
+.outras a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;color:var(--ink)}
+.outras a strong{display:block;font:600 15px var(--f-head);margin-bottom:4px}
+.outras a span{font-size:13px;color:var(--muted)}
+.regioes{margin:18px 0 12px}
+.card dl{grid-template-columns:62px minmax(0,1fr)}
+.card dd{overflow-wrap:anywhere}
+.card .onde{font-size:13.5px;margin:0;color:var(--ink)}
+.card .obs{font-size:13px;margin:0;color:var(--muted)}
+.idioma a{font:600 14px var(--f-body);color:#cfe6e1;text-decoration:none;border-radius:999px;padding:6px 12px}
+.idioma a[aria-current]{background:#fff;color:var(--ink)}
+.regioes button,.filtros button{min-height:40px}
+.btn{display:inline-flex;align-items:center;min-height:42px}
+.divulgar{margin:26px 0 6px;font-size:14.5px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="marca" href="/">GEO <span>HORUS</span></a>
+  <div class="direita">
+    <nav><a href="/">Início</a><a href="/radar/">Radar</a><a href="/mapa-editais/">Mapa de editais</a></nav>
+    <div class="idioma" aria-label="Idioma"><a href="vagas.html" lang="pt-BR" aria-current="page">PT</a><a href="jobs.html" lang="en">English</a></div>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>Vagas em geoprocessamento e meio ambiente</h1>
+    <p>Empregos, concursos e bolsas no Brasil e no mundo, com prazo e link de quem contrata. A lista é refeita toda semana e a vaga vencida sai sozinha.</p>
+    <span class="atual"><i></i><span id="atual-txt">carregando…</span></span>
+  </div>
+
+  <div class="regioes" id="vg-regiao" role="group" aria-label="Onde"></div>
+  <div class="filtros" id="vg-areas" role="group" aria-label="Área"></div>
+  <div class="busca">
+    <input type="search" id="vg-busca" placeholder="Procurar (ex.: QGIS, licenciamento, Alemanha)" aria-label="Procurar vaga">
+    <label><input type="checkbox" id="vg-remoto"> Remoto ou híbrido</label>
+  </div>
+  <p id="cur-total" aria-live="polite"></p>
+  <div class="grade" id="vg-lista"></div>
+  <p class="divulgar"><strong>Sua empresa está contratando na área?</strong> Mande o link da vaga para <a href="mailto:paulo@geohorus.com?subject=Vaga%20para%20o%20Radar">paulo@geohorus.com</a>. Publicar é grátis.</p>
+
+  <section class="email" id="receber" aria-labelledby="em-tit">
+    <h2 id="em-tit">Receba o Radar no e-mail</h2>
+    <p>A cada 15 dias, vagas, cursos e editais novos, com o link oficial. Sem propaganda de terceiros e sem repassar o seu e-mail. Para sair, é só responder o e-mail.</p>
+    <form id="em-form" novalidate>
+      <input type="email" id="em-email" name="email" autocomplete="email" placeholder="seu@email.com" required aria-label="Seu e-mail">
+      <button type="submit" id="em-btn">Quero receber</button>
+      <label class="ok"><input type="checkbox" id="em-ok" required> <span>Aceito receber a lista da GEO HORUS neste e-mail. Li a <a href="/privacidade/#lista">política de privacidade</a>.</span></label>
+      <input type="text" name="site" id="em-site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    </form>
+    <p id="em-msg" role="status"></p>
+  </section>
+
+  <h2 class="sub">Mais no Radar</h2>
+  <div class="outras">
+    <a href="cursos.html"><strong>Cursos grátis por área</strong><span>Curso por curso, com certificado, carga horária e prazo.</span></a>
+    <a href="/radar/#editais"><strong>Editais abertos</strong><span>Restauração, meio ambiente e pesquisa, com prazo e valor.</span></a>
+    <a href="/radar/#dados"><strong>Dados e ferramentas</strong><span>Programas de SIG grátis e onde baixar dado oficial.</span></a>
+    <a href="/mapa-editais/"><strong>Mapa de editais</strong><span>Comunidades, vegetação e os editais de cada lugar.</span></a>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <p>A GEO HORUS só divulga: não contrata por estas vagas, não recebe currículo e não cobra nada. Cada página foi aberta na data indicada. Confirme prazo e requisitos com quem contrata, e desconfie de vaga que pede dinheiro.</p>
+  <p>GEO HORUS · Paulo Santos Neto, geógrafo · <a href="/">geohorus.com</a> · <a href="mailto:paulo@geohorus.com">paulo@geohorus.com</a> · <a href="/privacidade/">Privacidade</a></p>
+</div></footer>
+<script src="vagas.js" defer></script>
+</body>
+</html>

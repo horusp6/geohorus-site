@@ -47,5 +47,6 @@ e = re.sub(r'(data-t="([a-z_]+)"[^>]*>)([^<]*)<', _tr, e)
 troca('<strong>Achou um edital ou tem um problema com CAR, georreferenciamento ou licença?</strong> A GEO HORUS ajuda a montar o mapa, a proposta e a documentação.',
       '<strong>Working on a project in Brazil?</strong> GEO HORUS does satellite mapping, land and environmental data and field surveys in Northeast Brazil.')
 e = re.sub(r'id="cta-btn" href="[^"]*"([^>]*)>Falar no WhatsApp<', r'id="cta-btn" href="mailto:paulo@geohorus.com"\1>Email GEO HORUS<', e, count=1)
+troca('href="vagas.html" id="l-vagas"', 'href="jobs.html" id="l-vagas"')
 (R / "en.html").write_text(e, encoding="utf-8")
 print("ok: radar/en.html")
