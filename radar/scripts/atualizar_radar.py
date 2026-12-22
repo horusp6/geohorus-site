@@ -84,6 +84,16 @@ def ler_data(txt):
         try:
             d = dt.datetime.fromisoformat(txt.replace("Z", "+00:00"))
         except ValueError:
+            d = None
+    if d is None:
+        # alguns portais estaduais usam data brasileira: 'Qua, 16/12/2026 10:30:00' (hora de Brasília)
+        m = re.search(r"(\d{1,2})/(\d{1,2})/(\d{4})(?:\s+(\d{1,2}):(\d{2}))?", txt)
+        if not m:
+            return None
+        try:
+            d = dt.datetime(int(m.group(3)), int(m.group(2)), int(m.group(1)), int(m.group(4) or 12), int(m.group(5) or 0),
+                            tzinfo=dt.timezone(dt.timedelta(hours=-3)))
+        except ValueError:
             return None
     if d.tzinfo is None:
         d = d.replace(tzinfo=dt.timezone.utc)
@@ -178,6 +188,7 @@ def processar(fontes, cfg, tipo, agora, ocultar, relatorio):
     dias = DIAS_NOTICIA if tipo == "noticia" else DIAS_VIDEO
     limite_data = agora - dt.timedelta(days=dias)
     saida = []
+    excluir = [normalizar(x) for x in cfg.get("excluir_titulo", [])]
     for f in fontes:
         url = f["url"] if tipo == "noticia" else "https://www.youtube.com/feeds/videos.xml?channel_id=" + urllib.parse.quote(f["canal"])
         try:
@@ -199,6 +210,13 @@ def processar(fontes, cfg, tipo, agora, ocultar, relatorio):
             # fonte muito ampla (ex.: canal geral da NASA ou da ESA): só entra se o TÍTULO for do tema
             if f.get("filtrar") == "titulo" and not temas_tit:
                 continue
+            # portal de governo (secretaria, FAP): só entra edital/chamada no TÍTULO
+            if f.get("filtrar") == "editais" and "editais" not in temas_tit:
+                continue
+            # concurso público, licitação etc. não são financiamento: ficam de fora em qualquer fonte
+            tit_norm = normalizar(titulo)
+            if any(x in tit_norm for x in excluir):
+                continue
             temas = temas_tit or temas_tudo[:2]
             apoio_norm = normalizar(b["apoio"])
             item = {
@@ -209,7 +227,7 @@ def processar(fontes, cfg, tipo, agora, ocultar, relatorio):
                 "fonte_nome": f["nome"],
                 "temas": temas,
                 # Nordeste/AL: no título, ou Alagoas citada no resumo
-                "regiao": eh_regiao(titulo, cfg["regiao"]) or "alagoas" in apoio_norm,
+                "regiao": bool(f.get("nordeste")) or eh_regiao(titulo, cfg["regiao"]) or "alagoas" in apoio_norm,
                 # "chamada" = edital/prêmio/chamada no TÍTULO: vai para o quadro "não conferidas" da aba Editais
                 "chamada": "editais" in temas_tit,
                 # região do público no Radar: br (padrão), eu, na ou int (Europa e América do Norte)

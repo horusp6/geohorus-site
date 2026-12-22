@@ -1,0 +1,21 @@
+{
+ "_como_usar": "Lista INTERNA de onde procurar curso grátis com certificado para cursos-lista.json (igual à lista de fontes dos editais). Rotina: a cada 15 dias (junto da conferência dos editais) abrir cada fonte 'em_uso', tirar o que fechou, trocar inscricao_ate das turmas novas e pôr 'conferido'; uma vez por mês olhar 1 ou 2 fontes 'a_vasculhar'. Regra do Paulo: NÃO entram cursos de georreferenciamento, topografia, CAR, Reurb/regularização fundiária, drone/mapeamento de imóvel e outorga ou regularização de água feita pelo próprio produtor (é serviço da GEO HORUS). Só governo, órgão público, universidade pública, Sistema S ou organismo internacional.",
+ "atualizado": "2026-12-19",
+ "fontes": [
+  {"id": "evg", "nome": "Escola Virtual de Governo (EV.G / Enap)", "situacao": "em_uso", "cursos_na_lista": 106,
+   "catalogo": "https://api-evg.enap.gov.br/v1/cursos/exportar/csv",
+   "como": "CSV separado por | (ID, nome, eixo, certificador, conteudista, carga horária...). Inscrição e prazo: https://api-evg.enap.gov.br/v1/cursos/<id> (inscricoes_abertas e ofertas[0].dt_termino_inscricao). Turmas mensais: em 19/12 quase todas iam até 05/01/2027. Página do curso: https://www.escolavirtual.gov.br/curso/<id>. A API não abre do container da nuvem: buscar pelo Chrome do Predator.",
+   "temas": "meio ambiente, recursos hídricos (ANA), defesa civil (MIDR, Cemaden, SGB), clima (MMA), cidades e BIM (Ministério das Cidades, MDIC, TCE-RJ), ICMBio, dados"},
+  {"id": "senar", "nome": "Senar Play", "situacao": "em_uso", "cursos_na_lista": 74,
+   "catalogo": "https://ead.senar.org.br/cursos",
+   "como": "Páginas do catálogo em https://ead.senar.org.br/cursos/ajax/curso/p<N>?loadmore=true (HTML; N = 1, 2, 3...). Cartão com 'Matricule-se' = aberto; sem isso ou 'Em breve' = fechado. Mostra horas e se tem certificado.",
+   "temas": "agricultura de precisão, IA no agro, solo, pastagem, zootecnia, ILPF, silvicultura, fogo, gestão rural"},
+  {"id": "embrapa", "nome": "Embrapa e-Campo", "situacao": "a_vasculhar", "catalogo": "https://e-campo.sede.embrapa.br/", "como": "Busca em ava.sede.embrapa.br/course/search.php?search=<palavra>. Hoje só a escola está no Radar (cursos.json), não os cursos um por um.", "temas": "agro, florestal, solo, água"},
+  {"id": "ana", "nome": "Capacitação ANA", "situacao": "a_vasculhar", "catalogo": "https://capacitacao.ana.gov.br/", "como": "Parte dos cursos da ANA já entra pela EV.G; ver os que ficam só na plataforma própria.", "temas": "recursos hídricos, saneamento"},
+  {"id": "sfb", "nome": "Saberes da Floresta (Serviço Florestal Brasileiro)", "situacao": "a_vasculhar", "catalogo": "https://saberes.florestal.gov.br/", "como": "Escola está no Radar; listar os cursos um por um. Pular os de CAR.", "temas": "florestas, restauração, concessões"},
+  {"id": "lumina", "nome": "Lumina (UFRGS)", "situacao": "a_vasculhar", "catalogo": "a conferir", "como": "Cursos abertos de universidade pública; conferir se dão certificado.", "temas": "ciências, ambiente"},
+  {"id": "fiocruz", "nome": "Campus Virtual Fiocruz", "situacao": "a_vasculhar", "catalogo": "a conferir", "como": "Só os de saúde ambiental, saneamento e clima.", "temas": "saúde ambiental"},
+  {"id": "sebrae", "nome": "Sebrae (cursos online gratuitos)", "situacao": "a_vasculhar", "catalogo": "a conferir", "como": "Só gestão de negócio rural e sustentabilidade.", "temas": "gestão"},
+  {"id": "internacional", "nome": "NASA ARSET, FAO elearning, EO College, ESA, Copernicus", "situacao": "em_uso_no_radar", "catalogo": "cursos.json (aba Cursos grátis do Radar)", "como": "Ficam como escolas no Radar, em PT e EN. Curso com turma e prazo (ex.: ARSET) pode entrar em cursos-lista.json quando abrir.", "temas": "sensoriamento remoto, florestas, clima"}
+ ]
+}

@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-16T19:29Z",
+ "atualizado": "2026-12-22T16:55Z",
  "_aviso": "Gerado pelo robô radar/scripts/atualizar_radar.py. Não editar à mão: para tirar um item, use 'ocultar' em fontes.json.",
  "temas": {
   "restauracao": "Restauração",
@@ -19,6 +19,357 @@
  },
  "noticias": [
   {
+   "titulo": "Ibama e UNODC promovem simpósio nacional para fortalecer o combate ao desmatamento nos biomas brasileiros",
+   "link": "https://www.gov.br/ibama/pt-br/assuntos/noticias/2026/ibama-e-unodc-promovem-simposio-nacional-para-fortalecer-o-combate-ao-desmatamento-nos-biomas-brasileiros",
+   "data": "2026-12-22",
+   "fonte": "ibama",
+   "fonte_nome": "Ibama",
+   "temas": [
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Dias com ondas de calor crescem 700% em 40 anos no Brasil",
+   "link": "https://oeco.org.br/externo/dias-com-ondas-de-calor-crescem-700-em-40-anos-no-brasil/",
+   "data": "2026-12-22",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Copernicus Sentinel-3B unavailability notice for Lunar Calibration planned on 24 December 2026 [DOY 358]",
+   "link": "https://dataspace.copernicus.eu/news/2026-12-22-copernicus-sentinel-3b-unavailability-notice-lunar-calibration-planned-24-december",
+   "data": "2026-12-22",
+   "fonte": "cdse",
+   "fonte_nome": "Copernicus Data Space",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu"
+  },
+  {
+   "titulo": "Pará quer mais 14 milhões de cabeças de gado, mas não avança na rastreabilidade desses animais",
+   "link": "https://oeco.org.br/reportagens/para-quer-mais-14-milhoes-de-cabecas-de-gado-mas-nao-avanca-na-rastreabilidade-desses-animais/",
+   "data": "2026-12-21",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Empresa apoiada pelo Governo de Alagoas leva segundo lugar em prêmio nacional",
+   "link": "https://www.fapeal.br/2026/12/micelium-premiada-finep/",
+   "data": "2026-12-21",
+   "fonte": "fapeal",
+   "fonte_nome": "FAPEAL",
+   "temas": [
+    "editais"
+   ],
+   "regiao": true,
+   "chamada": true,
+   "area": "br"
+  },
+  {
+   "titulo": "Dois terços da área desmatada no Brasil desde 2019 têm ação de fiscalização ou autorização, mostra MapBiomas",
+   "link": "https://brasil.mapbiomas.org/dois-tercos-da-area-desmatada-no-brasil-desde-2019-tem-acao-de-fiscalizacao-ou-autorizacao-mostra-mapbiomas/",
+   "data": "2026-12-21",
+   "fonte": "mapbiomas",
+   "fonte_nome": "MapBiomas",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Copernicus Sentinel-1D Data Unavailability on 18 December 2026",
+   "link": "https://dataspace.copernicus.eu/news/2026-12-21-copernicus-sentinel-1d-data-unavailability-18-december-2026",
+   "data": "2026-12-21",
+   "fonte": "cdse",
+   "fonte_nome": "Copernicus Data Space",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu"
+  },
+  {
+   "titulo": "Ibama e Sesai realizam ação conjunta para avaliar a qualidade da água do rio Bacajá, no Pará",
+   "link": "https://www.gov.br/ibama/pt-br/assuntos/noticias/2026/ibama-e-sesai-realizam-acao-conjunta-para-avaliar-a-qualidade-da-agua-do-rio-bacaja-no-para",
+   "data": "2026-12-19",
+   "fonte": "ibama",
+   "fonte_nome": "Ibama",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Finep lança edital de R$ 50 milhões para cooperativas de reciclagem",
+   "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/finep-lanca-edital-de-r-50-milhoes-para-cooperativas-de-reciclagem",
+   "data": "2026-12-19",
+   "fonte": "agbrasil",
+   "fonte_nome": "Agência Brasil (EBC)",
+   "temas": [
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
+   "area": "br"
+  },
+  {
+   "titulo": "Startup paranaense apoiada pela Fundação Araucária é finalista nacional no Prêmio Finep de Inovação 2026",
+   "link": "https://www.fappr.pr.gov.br/Noticia/Startup-paranaense-apoiada-pela-Fundacao-Araucaria-e-finalista-nacional-no-Premio-Finep-de",
+   "data": "2026-12-18",
+   "fonte": "fappr",
+   "fonte_nome": "Fundação Araucária (Paraná)",
+   "temas": [
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
+   "area": "br"
+  },
+  {
+   "titulo": "Retrospectiva 2026 – Observatório do Código Florestal",
+   "link": "https://observatorioflorestal.org.br/retrospectiva-2026-observatorio-do-codigo-florestal/",
+   "data": "2026-12-18",
+   "fonte": "ocf",
+   "fonte_nome": "Observatório do Código Florestal",
+   "temas": [
+    "car"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Projeto Meros do Brasil vai premiar ações de conservação do oceano em 2027",
+   "link": "https://oeco.org.br/salada-verde/projeto-meros-do-brasil-vai-premiar-acoes-de-conservacao-do-oceano-em-2027/",
+   "data": "2026-12-18",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Nota de atualização dos combates aos incêndios florestais no Pará - até 16/12/26",
+   "link": "https://www.gov.br/ibama/pt-br/assuntos/notas/2026/nota-de-atualizacao-dos-combates-aos-incendios-florestais-no-para-ate-16-12-26",
+   "data": "2026-12-18",
+   "fonte": "ibama",
+   "fonte_nome": "Ibama",
+   "temas": [
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Minutos da Ciência destaca aumento de calor na Terra e pico do El Niño para janeiro de 2027",
+   "link": "https://www.fapeal.br/2026/12/minutos-da-ciencia-destaca-aumento-de-calor-na-terra-e-pico-do-el-nino-para-janeiro/",
+   "data": "2026-12-18",
+   "fonte": "fapeal",
+   "fonte_nome": "FAPEAL",
+   "temas": [
+    "geo"
+   ],
+   "regiao": true,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Licenciamento irregular de estrada ameaça mais de 20 quilombos no Pará",
+   "link": "https://oeco.org.br/reportagens/licenciamento-irregular-de-estrada-ameaca-mais-de-20-quilombos-no-para/",
+   "data": "2026-12-18",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "terra"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Gestão financeira, monitoramento e restauração: três caminhos para fortalecer a Caatinga",
+   "link": "https://www.wribrasil.org.br/noticias/gestao-financeira-monitoramento-e-restauracao-tres-caminhos-para-fortalecer-caatinga",
+   "data": "2026-12-18",
+   "fonte": "wri",
+   "fonte_nome": "WRI Brasil",
+   "temas": [
+    "restauracao"
+   ],
+   "regiao": true,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Câmara aprova projeto que regulamenta profissão de brigadista florestal",
+   "link": "https://oeco.org.br/salada-verde/camara-aprova-projeto-que-regulamenta-profissao-de-brigadista-florestal/",
+   "data": "2026-12-18",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Como uma cooperativa de Rondônia gera renda com restauração de áreas destruídas pelo homem",
+   "link": "https://oeco.org.br/reportagens/como-uma-cooperativa-de-rondonia-gera-renda-com-restauracao-de-areas-destruidas-pelo-homem/",
+   "data": "2026-12-18",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "restauracao"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Cinco estados avançam na implementação do Código Florestal, afirma estudo",
+   "link": "https://oeco.org.br/reportagens/cinco-estados-avancam-na-implementacao-do-codigo-florestal-afirma-estudo/",
+   "data": "2026-12-18",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "car"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Prêmio Jovem Cientista: mulheres vencem nas três categorias",
+   "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/premio-jovem-cientista-mulheres-vencem-nas-tres-categorias",
+   "data": "2026-12-17",
+   "fonte": "agbrasil",
+   "fonte_nome": "Agência Brasil (EBC)",
+   "temas": [
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
+   "area": "br"
+  },
+  {
+   "titulo": "Drones e PPPs não resolvem os problemas de segurança da BR-319",
+   "link": "https://oeco.org.br/analises/drones-e-ppps-nao-resolvem-os-problemas-de-seguranca-da-br-319/",
+   "data": "2026-12-17",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Degradação florestal na Amazônia aumenta 24 vezes em novembro",
+   "link": "https://oeco.org.br/salada-verde/degradacao-florestal-na-amazonia-aumenta-24-vezes-em-novembro/",
+   "data": "2026-12-17",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Congresso termina legislatura com saldo negativo na agenda ambiental, aponta levantamento",
+   "link": "https://oeco.org.br/salada-verde/congresso-termina-legislatura-com-saldo-negativo-na-agenda-ambiental-aponta-levantamento/",
+   "data": "2026-12-17",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "terra"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Bahia Filmes lança três editais para fomentar o setor audiovisual baiano",
+   "link": "http://www.ba.gov.br/cultura/noticias/2026-12/64172/bahia-filmes-lanca-tres-editais-para-fomentar-o-setor-audiovisual-baiano",
+   "data": "2026-12-17",
+   "fonte": "secult-ba",
+   "fonte_nome": "Secult Bahia",
+   "temas": [
+    "editais"
+   ],
+   "regiao": true,
+   "chamada": true,
+   "area": "br"
+  },
+  {
+   "titulo": "Agricultura ocupa mais espaço que os campos nativos no Pampa",
+   "link": "https://brasil.mapbiomas.org/agricultura-ocupa-mais-espaco-que-os-campos-nativos-no-pampa/",
+   "data": "2026-12-17",
+   "fonte": "mapbiomas",
+   "fonte_nome": "MapBiomas",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "A Fapesc Comunica a Segunda RETIFICAÇÃO ao Edital de Chamada Pública FAPESC/CNPQ/CAPES n.º 055/2026 Programa de Apoio à Fixação de Doutores no Brasil – PROFIX-CB",
+   "link": "https://fapesc.sc.gov.br/a-fapesc-comunica-a-segunda-retificacao-ao-edital-de-chamada-publica-fapesc-cnpq-capes-n-o-055-2026-programa-de-apoio-a-fixacao-de-doutores-no-brasil-profix-cb/",
+   "data": "2026-12-17",
+   "fonte": "fapesc",
+   "fonte_nome": "Fapesc (Santa Catarina)",
+   "temas": [
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
+   "area": "br"
+  },
+  {
+   "titulo": "SEEC abre consulta pública sobre o novo edital Pró-Restauro",
+   "link": "https://www.cultura.pr.gov.br/Noticia/SEEC-abre-consulta-publica-sobre-o-novo-edital-Pro-Restauro",
+   "data": "2026-12-16",
+   "fonte": "cultura-pr",
+   "fonte_nome": "Secretaria da Cultura do Paraná",
+   "temas": [
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
+   "area": "br"
+  },
+  {
    "titulo": "MapBiomas lança primeira coleção (beta) de mapas anuais de carbono da vegetação",
    "link": "https://brasil.mapbiomas.org/mapbiomas-lanca-primeira-colecao-beta-de-mapas-anuais-de-carbono-da-vegetacao/",
    "data": "2026-12-16",
@@ -29,6 +380,32 @@
    ],
    "regiao": false,
    "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Fundação Araucária altera cronograma da Chamada Pública do programa PROFIX-CB devido à alta demanda de propostas",
+   "link": "https://www.fappr.pr.gov.br/Noticia/Fundacao-Araucaria-altera-cronograma-da-Chamada-Publica-do-programa-PROFIX-CB-devido-a-alta",
+   "data": "2026-12-16",
+   "fonte": "fappr",
+   "fonte_nome": "Fundação Araucária (Paraná)",
+   "temas": [
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
+   "area": "br"
+  },
+  {
+   "titulo": "Estão abertas as inscrições para o Prêmio de Fotografia da Teia da Sociobiodiversidade",
+   "link": "https://casa.org.br/estao-abertas-as-inscricoes-para-o-premio-de-fotografia-da-teia-da-sociobiodiversidade/",
+   "data": "2026-12-16",
+   "fonte": "fundocasa",
+   "fonte_nome": "Fundo Casa Socioambiental",
+   "temas": [
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
    "area": "br"
   },
   {
@@ -305,6 +682,32 @@
    "area": "br"
   },
   {
+   "titulo": "A Fapesc Comunica a Quarta Retificação ao Edital de Chamada Pública FAPESC/SEF n.º 046/2026 Programa para Ações Colaborativas em Educação, Tecnologia e Suporte Estratégico",
+   "link": "https://fapesc.sc.gov.br/a-fapesc-comunica-a-quarta-retificacao-ao-edital-de-chamada-publica-fapesc-sef-n-o-046-2026-programa-para-acoes-colaborativas-em-educacao-tecnologia-e-suporte-estrategico/",
+   "data": "2026-12-11",
+   "fonte": "fapesc",
+   "fonte_nome": "Fapesc (Santa Catarina)",
+   "temas": [
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
+   "area": "br"
+  },
+  {
+   "titulo": "Seis propostas goianas são habilitadas para o edital Ocupa Goiás – MITsp 2027",
+   "link": "https://goias.gov.br/cultura/seis-propostas-goianas-sao-habilitadas-para-o-edital-ocupa-goias-mitsp-2027/",
+   "data": "2026-12-10",
+   "fonte": "secult-go",
+   "fonte_nome": "Secult Goiás",
+   "temas": [
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
+   "area": "br"
+  },
+  {
    "titulo": "Copernicus Sentinel-5 Precursor (S5P) – UPAS processor v3.0.2 operational switch",
    "link": "https://dataspace.copernicus.eu/news/2026-12-10-copernicus-sentinel-5-precursor-s5p-upas-processor-v302-operational-switch",
    "data": "2026-12-10",
@@ -393,6 +796,19 @@
    ],
    "regiao": false,
    "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Governo do Estado chega à marca de 100 editais de cultura com novo investimento de R$ 6 milhões",
+   "link": "http://cultura.rj.gov.br/governo-do-estado-chega-a-marca-de-100-editais-de-cultura-com-novo-investimento-de-r-6-milhoes/",
+   "data": "2026-12-08",
+   "fonte": "cultura-rj",
+   "fonte_nome": "Secretaria de Cultura do RJ",
+   "temas": [
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
    "area": "br"
   },
   {
@@ -585,6 +1001,19 @@
    "area": "na"
   },
   {
+   "titulo": "FAPERJ lança edital de Pós-Doutorado Sênior 2026 com bolsas para pesquisadores experientes",
+   "link": "https://www.faperj.br/?id=1167.7.4",
+   "data": "2026-12-03",
+   "fonte": "faperj",
+   "fonte_nome": "Faperj (Rio de Janeiro)",
+   "temas": [
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
+   "area": "br"
+  },
+  {
    "titulo": "NOAA advances the future of fire detection",
    "link": "https://www.noaa.gov/news-release/noaa-advances-future-of-fire-detection",
    "data": "2026-12-02",
@@ -651,45 +1080,6 @@
    "area": "br"
   },
   {
-   "titulo": "Pacto realiza capacitação de Regeneração Natural Assistida na região Nordeste",
-   "link": "https://pactomataatlantica.org.br/pacto-realiza-capacitacao-de-regeneracao-natural-assistida-na-regiao-nordeste/",
-   "data": "2026-11-25",
-   "fonte": "pacto",
-   "fonte_nome": "Pacto pela Restauração da Mata Atlântica",
-   "temas": [
-    "restauracao"
-   ],
-   "regiao": true,
-   "chamada": false,
-   "area": "br"
-  },
-  {
-   "titulo": "Minutos da Ciência fala sobre os perigos da poluição de incêndios florestais",
-   "link": "https://www.fapeal.br/2026/11/minutos-da-ciencia-fala-sobre-os-perigos-da-poluicao-de-incendios-florestais/",
-   "data": "2026-11-25",
-   "fonte": "fapeal",
-   "fonte_nome": "FAPEAL",
-   "temas": [
-    "desmatamento"
-   ],
-   "regiao": true,
-   "chamada": false,
-   "area": "br"
-  },
-  {
-   "titulo": "O que ficou da COP31 e o que segue para a COP32",
-   "link": "https://www.wribrasil.org.br/noticias/o-que-ficou-da-cop31-e-o-que-segue-para-cop32",
-   "data": "2026-11-24",
-   "fonte": "wri",
-   "fonte_nome": "WRI Brasil",
-   "temas": [
-    "restauracao",
-    "geo"
-   ],
-   "regiao": false,
-   "chamada": false
-  },
-  {
    "titulo": "Hurricane season wrap-up: El Nino fueled record number of Pacific storms but calmed Atlantic",
    "link": "https://www.noaa.gov/news-release/hurricane-season-wrap-up-el-nino-fueled-record-number-of-pacific-storms-but-calmed-atlantic",
    "data": "2026-11-24",
@@ -701,31 +1091,6 @@
    "regiao": false,
    "chamada": false,
    "area": "na"
-  },
-  {
-   "titulo": "Florestas que geram valor: painel debate CRA, certificação e serviços ecossistêmicos no III Seminário de Incentivos Econômicos para a Conservação da Natureza",
-   "link": "https://observatorioflorestal.org.br/florestas-que-geram-valor-painel-debate-cra-certificacao-e-servicos-ecossistemicos-no-iii-seminario-de-incentivos-economicos-para-a-conservacao-da-natureza/",
-   "data": "2026-11-19",
-   "fonte": "ocf",
-   "fonte_nome": "Observatório do Código Florestal",
-   "temas": [
-    "restauracao",
-    "car"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "br"
-  },
-  {
-   "titulo": "De cada 10 hectares de vegetação nativa substituídos por usinas solares e eólicas no Brasil, oito estão na Caatinga",
-   "link": "https://brasil.mapbiomas.org/de-cada-10-hectares-de-vegetacao-nativa-substituidos-por-usinas-solares-e-eolicas-no-brasil-oito-estao-na-caatinga/",
-   "data": "2026-11-18",
-   "fonte": "mapbiomas",
-   "fonte_nome": "MapBiomas",
-   "temas": [],
-   "regiao": true,
-   "chamada": false,
-   "area": "br"
   },
   {
    "titulo": "2025 fire season: official data from 35 countries show how record season unfolded",
@@ -741,55 +1106,6 @@
    "area": "eu"
   },
   {
-   "titulo": "Planalto da Bacia do Alto Paraguai perdeu 6,7 milhões de hectares de vegetação nativa em quatro décadas",
-   "link": "https://brasil.mapbiomas.org/planalto-da-bacia-do-alto-paraguai-perdeu-67-milhoes-de-hectares-de-vegetacao-nativa-em-quatro-decadas/",
-   "data": "2026-11-12",
-   "fonte": "mapbiomas",
-   "fonte_nome": "MapBiomas",
-   "temas": [
-    "geo",
-    "desmatamento"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "br"
-  },
-  {
-   "titulo": "Edital Nº 06/2026 – PNAGEI Centelha 3 Alagoas – Fapeal/Secti-AL/Sebrae-AL",
-   "link": "https://www.fapeal.br/2026/11/edital-centelha-3-al/",
-   "data": "2026-11-12",
-   "fonte": "fapeal",
-   "fonte_nome": "FAPEAL",
-   "temas": [
-    "editais"
-   ],
-   "regiao": true,
-   "chamada": true
-  },
-  {
-   "titulo": "Área de pastagens de alto vigor cresce 47% no Brasil em 25 anos",
-   "link": "https://brasil.mapbiomas.org/area-de-pastagens-de-alto-vigor-cresce-47-no-brasil-em-25-anos/",
-   "data": "2026-11-11",
-   "fonte": "mapbiomas",
-   "fonte_nome": "MapBiomas",
-   "temas": [],
-   "regiao": false,
-   "chamada": false,
-   "area": "br"
-  },
-  {
-   "titulo": "Mobility Confap Italy 2026",
-   "link": "https://www.fapeal.br/2026/11/mobility-confap-italy-2026/",
-   "data": "2026-11-11",
-   "fonte": "fapeal",
-   "fonte_nome": "FAPEAL",
-   "temas": [
-    "editais"
-   ],
-   "regiao": true,
-   "chamada": false
-  },
-  {
    "titulo": "Ten citizen-led energy communities win the first EU Prize for Governance Innovations in Energy Communities",
    "link": "https://research-and-innovation.ec.europa.eu/news/all-research-and-innovation-news/ten-citizen-led-energy-communities-win-first-eu-prize-governance-innovations-energy-communities-2026-11-10_en",
    "data": "2026-11-09",
@@ -803,19 +1119,6 @@
    "area": "eu"
   },
   {
-   "titulo": "Evento na USP apresenta novos dados do MapBiomas sobre urbanização, favelas e risco climático",
-   "link": "https://brasil.mapbiomas.org/evento-na-usp-apresenta-novos-dados-do-mapbiomas-sobre-urbanizacao-favelas-e-risco-climatico/",
-   "data": "2026-11-04",
-   "fonte": "mapbiomas",
-   "fonte_nome": "MapBiomas",
-   "temas": [
-    "geo"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "br"
-  },
-  {
    "titulo": "JRC makes climate risk data for Europe’s regions available through a single dashboard",
    "link": "https://joint-research-centre.ec.europa.eu/jrc-news-and-updates/jrc-makes-climate-risk-data-europes-regions-available-through-single-dashboard-2026-10-30_en",
    "data": "2026-10-29",
@@ -827,46 +1130,114 @@
    "regiao": false,
    "chamada": false,
    "area": "eu"
-  },
-  {
-   "titulo": "Cinco estados concentram quase metade dos fragmentos de vegetação nativa do Brasil",
-   "link": "https://brasil.mapbiomas.org/cinco-estados-concentram-quase-metade-dos-fragmentos-de-vegetacao-nativa-do-brasil/",
-   "data": "2026-10-29",
-   "fonte": "mapbiomas",
-   "fonte_nome": "MapBiomas",
-   "temas": [],
-   "regiao": false,
-   "chamada": false
-  },
-  {
-   "titulo": "[O Globo] Do discurso à realidade: Lula terá de alinhar ‘bondades’ às contas públicas e superar críticas na segurança",
-   "link": "https://observatorioflorestal.org.br/o-globo-do-discurso-a-realidade-lula-tera-de-alinhar-bondades-as-contas-publicas-e-superar-criticas-na-seguranca/",
-   "data": "2026-10-27",
-   "fonte": "ocf",
-   "fonte_nome": "Observatório do Código Florestal",
-   "temas": [
-    "car",
-    "desmatamento"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "br"
-  },
-  {
-   "titulo": "Observatório do Código Florestal debate conservação do Cerrado em evento do MPMG",
-   "link": "https://observatorioflorestal.org.br/observatorio-do-codigo-florestal-debate-conservacao-do-cerrado-em-evento-do-mpmg/",
-   "data": "2026-10-27",
-   "fonte": "ocf",
-   "fonte_nome": "Observatório do Código Florestal",
-   "temas": [
-    "car"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "br"
   }
  ],
  "editais_para_conferir": [
+  {
+   "titulo": "Empresa apoiada pelo Governo de Alagoas leva segundo lugar em prêmio nacional",
+   "link": "https://www.fapeal.br/2026/12/micelium-premiada-finep/",
+   "data": "2026-12-21",
+   "fonte_nome": "FAPEAL",
+   "visto_em": "2026-12-22"
+  },
+  {
+   "titulo": "Finep lança edital de R$ 50 milhões para cooperativas de reciclagem",
+   "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/finep-lanca-edital-de-r-50-milhoes-para-cooperativas-de-reciclagem",
+   "data": "2026-12-19",
+   "fonte_nome": "Agência Brasil (EBC)",
+   "visto_em": "2026-12-19"
+  },
+  {
+   "titulo": "Startup paranaense apoiada pela Fundação Araucária é finalista nacional no Prêmio Finep de Inovação 2026",
+   "link": "https://www.fappr.pr.gov.br/Noticia/Startup-paranaense-apoiada-pela-Fundacao-Araucaria-e-finalista-nacional-no-Premio-Finep-de",
+   "data": "2026-12-18",
+   "fonte_nome": "Fundação Araucária (Paraná)",
+   "visto_em": "2026-12-18"
+  },
+  {
+   "titulo": "A Fapesc Comunica a Segunda RETIFICAÇÃO ao Edital de Chamada Pública FAPESC/CNPQ/CAPES n.º 055/2026 Programa de Apoio à Fixação de Doutores no Brasil – PROFIX-CB",
+   "link": "https://fapesc.sc.gov.br/a-fapesc-comunica-a-segunda-retificacao-ao-edital-de-chamada-publica-fapesc-cnpq-capes-n-o-055-2026-programa-de-apoio-a-fixacao-de-doutores-no-brasil-profix-cb/",
+   "data": "2026-12-17",
+   "fonte_nome": "Fapesc (Santa Catarina)",
+   "visto_em": "2026-12-18"
+  },
+  {
+   "titulo": "Prêmio Jovem Cientista: mulheres vencem nas três categorias",
+   "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/premio-jovem-cientista-mulheres-vencem-nas-tres-categorias",
+   "data": "2026-12-17",
+   "fonte_nome": "Agência Brasil (EBC)",
+   "visto_em": "2026-12-17"
+  },
+  {
+   "titulo": "Bahia Filmes lança três editais para fomentar o setor audiovisual baiano",
+   "link": "http://www.ba.gov.br/cultura/noticias/2026-12/64172/bahia-filmes-lanca-tres-editais-para-fomentar-o-setor-audiovisual-baiano",
+   "data": "2026-12-17",
+   "fonte_nome": "Secult Bahia",
+   "visto_em": "2026-12-17"
+  },
+  {
+   "titulo": "SEEC abre consulta pública sobre o novo edital Pró-Restauro",
+   "link": "https://www.cultura.pr.gov.br/Noticia/SEEC-abre-consulta-publica-sobre-o-novo-edital-Pro-Restauro",
+   "data": "2026-12-16",
+   "fonte_nome": "Secretaria da Cultura do Paraná",
+   "visto_em": "2026-12-17"
+  },
+  {
+   "titulo": "Fundação Araucária altera cronograma da Chamada Pública do programa PROFIX-CB devido à alta demanda de propostas",
+   "link": "https://www.fappr.pr.gov.br/Noticia/Fundacao-Araucaria-altera-cronograma-da-Chamada-Publica-do-programa-PROFIX-CB-devido-a-alta",
+   "data": "2026-12-16",
+   "fonte_nome": "Fundação Araucária (Paraná)",
+   "visto_em": "2026-12-17"
+  },
+  {
+   "titulo": "Estão abertas as inscrições para o Prêmio de Fotografia da Teia da Sociobiodiversidade",
+   "link": "https://casa.org.br/estao-abertas-as-inscricoes-para-o-premio-de-fotografia-da-teia-da-sociobiodiversidade/",
+   "data": "2026-12-16",
+   "fonte_nome": "Fundo Casa Socioambiental",
+   "visto_em": "2026-12-17"
+  },
+  {
+   "titulo": "A Fapesc Comunica a Quarta Retificação ao Edital de Chamada Pública FAPESC/SEF n.º 046/2026 Programa para Ações Colaborativas em Educação, Tecnologia e Suporte Estratégico",
+   "link": "https://fapesc.sc.gov.br/a-fapesc-comunica-a-quarta-retificacao-ao-edital-de-chamada-publica-fapesc-sef-n-o-046-2026-programa-para-acoes-colaborativas-em-educacao-tecnologia-e-suporte-estrategico/",
+   "data": "2026-12-11",
+   "fonte_nome": "Fapesc (Santa Catarina)",
+   "visto_em": "2026-12-17"
+  },
+  {
+   "titulo": "Seis propostas goianas são habilitadas para o edital Ocupa Goiás – MITsp 2027",
+   "link": "https://goias.gov.br/cultura/seis-propostas-goianas-sao-habilitadas-para-o-edital-ocupa-goias-mitsp-2027/",
+   "data": "2026-12-10",
+   "fonte_nome": "Secult Goiás",
+   "visto_em": "2026-12-17"
+  },
+  {
+   "titulo": "Governo do Estado chega à marca de 100 editais de cultura com novo investimento de R$ 6 milhões",
+   "link": "http://cultura.rj.gov.br/governo-do-estado-chega-a-marca-de-100-editais-de-cultura-com-novo-investimento-de-r-6-milhoes/",
+   "data": "2026-12-08",
+   "fonte_nome": "Secretaria de Cultura do RJ",
+   "visto_em": "2026-12-17"
+  },
+  {
+   "titulo": "FAPERJ lança edital de Pós-Doutorado Sênior 2026 com bolsas para pesquisadores experientes",
+   "link": "https://www.faperj.br/?id=1167.7.4",
+   "data": "2026-12-03",
+   "fonte_nome": "Faperj (Rio de Janeiro)",
+   "visto_em": "2026-12-17"
+  },
+  {
+   "titulo": "Chamada Pública Fapeg/SECTI nº 19/2026 – Seleção de Bolsistas para Atuação em Ambientes de Inovação do Estado de Goiás – Apoio a Hubs de Inovação",
+   "link": "https://goias.gov.br/fapeg/chamada-publica-fapeg-secti-no-19-2026-selecao-de-bolsistas-para-atuacao-em-ambientes-de-inovacao-do-estado-de-goias-apoio-a-hubs-de-inovacao/",
+   "data": "2026-11-13",
+   "fonte_nome": "Fapeg (Goiás)",
+   "visto_em": "2026-12-17"
+  },
+  {
+   "titulo": "Secretaria Estadual de Meio Ambiente lança edital de R$ 500 mil para fortalecer o turismo de observação de vida silvestre",
+   "link": "https://semas.pe.gov.br/secretaria-estadual-de-meio-ambiente-lanca-edital-de-r-500-mil-para-fortalecer-o-turismo-de-observacao-de-vida-silvestre-2/",
+   "data": "2026-10-28",
+   "fonte_nome": "Semas Pernambuco",
+   "visto_em": "2026-12-17"
+  },
   {
    "titulo": "DIVULGAÇÃO: Edital com R$ 3 milhões em apoio a cinco jovens cientistas",
    "link": "https://www.fapeal.br/2026/12/serrapilheira-jovens-cientistas/",
@@ -883,6 +1254,34 @@
   }
  ],
  "videos": [
+  {
+   "titulo": "Podcast Prosa Rural - Imagens aéreas para redesenho de agroecossistemas",
+   "link": "https://www.youtube.com/watch?v=tCW5pT7yzUU",
+   "data": "2026-12-21",
+   "fonte": "yt-embrapa",
+   "fonte_nome": "Embrapa",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br",
+   "video_id": "tCW5pT7yzUU"
+  },
+  {
+   "titulo": "Chamada pública - Embrapa Agrossilvipastoril Sinop-MT - Lançamento da Nova Vitrine",
+   "link": "https://www.youtube.com/watch?v=To8nfyNM-bY",
+   "data": "2026-12-18",
+   "fonte": "yt-embrapa",
+   "fonte_nome": "Embrapa",
+   "temas": [
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
+   "area": "br",
+   "video_id": "To8nfyNM-bY"
+  },
   {
    "titulo": "Explore Aram Chaos on Mars with Mars Express",
    "link": "https://www.youtube.com/watch?v=Q4gZugJKY0o",
@@ -1008,20 +1407,6 @@
    "chamada": true,
    "area": "br",
    "video_id": "QRGl73rqIW0"
-  },
-  {
-   "titulo": "Chamada pública - Embrapa Agrossilvipastoril Sinop-MT - Lançamento da Nova Vitrine",
-   "link": "https://www.youtube.com/watch?v=To8nfyNM-bY",
-   "data": "2026-12-08",
-   "fonte": "yt-embrapa",
-   "fonte_nome": "Embrapa",
-   "temas": [
-    "editais"
-   ],
-   "regiao": false,
-   "chamada": true,
-   "area": "br",
-   "video_id": "To8nfyNM-bY"
   },
   {
    "titulo": "Uso de imagens na composição das estatísticas",
@@ -1210,11 +1595,11 @@
   },
   {
    "fonte": "ibama",
-   "itens": 1
+   "itens": 3
   },
   {
    "fonte": "fapeal",
-   "itens": 2
+   "itens": 3
   },
   {
    "fonte": "funbio",
@@ -1222,7 +1607,7 @@
   },
   {
    "fonte": "ocf",
-   "itens": 4
+   "itens": 5
   },
   {
    "fonte": "pacto",
@@ -1230,11 +1615,11 @@
   },
   {
    "fonte": "wri",
-   "itens": 4
+   "itens": 3
   },
   {
    "fonte": "oeco",
-   "itens": 4
+   "itens": 8
   },
   {
    "fonte": "esa",
@@ -1250,7 +1635,7 @@
   },
   {
    "fonte": "ec-ri",
-   "itens": 1
+   "itens": 0
   },
   {
    "fonte": "eea",
@@ -1266,7 +1651,7 @@
   },
   {
    "fonte": "noaa",
-   "itens": 4
+   "itens": 3
   },
   {
    "fonte": "nrcan",
@@ -1281,6 +1666,150 @@
    "itens": 0
   },
   {
+   "fonte": "fapesb",
+   "itens": 0
+  },
+  {
+   "fonte": "sema-ba",
+   "itens": 0
+  },
+  {
+   "fonte": "secult-ba",
+   "itens": 1
+  },
+  {
+   "fonte": "semas-pe",
+   "itens": 1
+  },
+  {
+   "fonte": "sas-pe",
+   "itens": 0
+  },
+  {
+   "fonte": "sudema-pb",
+   "itens": 0
+  },
+  {
+   "fonte": "fapepi",
+   "itens": 0
+  },
+  {
+   "fonte": "sasc-pi",
+   "itens": 0
+  },
+  {
+   "fonte": "fapema",
+   "itens": 0
+  },
+  {
+   "fonte": "sema-am",
+   "itens": 0
+  },
+  {
+   "fonte": "seas-am",
+   "itens": 0
+  },
+  {
+   "fonte": "fapespa",
+   "itens": 0
+  },
+  {
+   "fonte": "fapeg",
+   "itens": 0
+  },
+  {
+   "fonte": "semad-go",
+   "itens": 0
+  },
+  {
+   "fonte": "secult-go",
+   "itens": 1
+  },
+  {
+   "fonte": "social-go",
+   "itens": 0
+  },
+  {
+   "fonte": "fundect",
+   "itens": 0
+  },
+  {
+   "fonte": "semadesc-ms",
+   "itens": 0
+  },
+  {
+   "fonte": "fcms",
+   "itens": 0
+  },
+  {
+   "fonte": "sead-ms",
+   "itens": 0
+  },
+  {
+   "fonte": "fappr",
+   "itens": 2
+  },
+  {
+   "fonte": "iat-pr",
+   "itens": 0
+  },
+  {
+   "fonte": "cultura-pr",
+   "itens": 0
+  },
+  {
+   "fonte": "social-pr",
+   "itens": 0
+  },
+  {
+   "fonte": "fapesc",
+   "itens": 2
+  },
+  {
+   "fonte": "ima-sc",
+   "itens": 0
+  },
+  {
+   "fonte": "semil-sp",
+   "itens": 0
+  },
+  {
+   "fonte": "faperj",
+   "itens": 0
+  },
+  {
+   "fonte": "cultura-rj",
+   "itens": 1
+  },
+  {
+   "fonte": "inpe",
+   "itens": 0
+  },
+  {
+   "fonte": "mdr",
+   "itens": 0
+  },
+  {
+   "fonte": "agbrasil",
+   "itens": 0
+  },
+  {
+   "fonte": "fundocasa",
+   "itens": 1
+  },
+  {
+   "fonte": "baoba",
+   "itens": 0
+  },
+  {
+   "fonte": "ispn",
+   "itens": 0
+  },
+  {
+   "fonte": "fas",
+   "itens": 0
+  },
+  {
    "fonte": "yt-mapbiomas",
    "itens": 8
   },
@@ -1290,7 +1819,7 @@
   },
   {
    "fonte": "yt-embrapa",
-   "itens": 1
+   "itens": 3
   },
   {
    "fonte": "yt-ibge",
@@ -1298,7 +1827,7 @@
   },
   {
    "fonte": "yt-wri",
-   "itens": 2
+   "itens": 0
   },
   {
    "fonte": "yt-esa",
@@ -1309,5 +1838,10 @@
    "itens": 0
   }
  ],
- "fontes_erro": []
+ "fontes_erro": [
+  {
+   "fonte": "setrabes-rr",
+   "motivo": "URLError: <urlopen error timed out>"
+  }
+ ]
 }
