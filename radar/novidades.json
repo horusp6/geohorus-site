@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-21T19:08Z",
+ "atualizado": "2026-12-22T16:55Z",
  "_aviso": "Gerado pelo robô radar/scripts/atualizar_radar.py. Não editar à mão: para tirar um item, use 'ocultar' em fontes.json.",
  "temas": {
   "restauracao": "Restauração",
@@ -19,6 +19,45 @@
  },
  "noticias": [
   {
+   "titulo": "Ibama e UNODC promovem simpósio nacional para fortalecer o combate ao desmatamento nos biomas brasileiros",
+   "link": "https://www.gov.br/ibama/pt-br/assuntos/noticias/2026/ibama-e-unodc-promovem-simposio-nacional-para-fortalecer-o-combate-ao-desmatamento-nos-biomas-brasileiros",
+   "data": "2026-12-22",
+   "fonte": "ibama",
+   "fonte_nome": "Ibama",
+   "temas": [
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Dias com ondas de calor crescem 700% em 40 anos no Brasil",
+   "link": "https://oeco.org.br/externo/dias-com-ondas-de-calor-crescem-700-em-40-anos-no-brasil/",
+   "data": "2026-12-22",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Copernicus Sentinel-3B unavailability notice for Lunar Calibration planned on 24 December 2026 [DOY 358]",
+   "link": "https://dataspace.copernicus.eu/news/2026-12-22-copernicus-sentinel-3b-unavailability-notice-lunar-calibration-planned-24-december",
+   "data": "2026-12-22",
+   "fonte": "cdse",
+   "fonte_nome": "Copernicus Data Space",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu"
+  },
+  {
    "titulo": "Pará quer mais 14 milhões de cabeças de gado, mas não avança na rastreabilidade desses animais",
    "link": "https://oeco.org.br/reportagens/para-quer-mais-14-milhoes-de-cabecas-de-gado-mas-nao-avanca-na-rastreabilidade-desses-animais/",
    "data": "2026-12-21",
@@ -29,6 +68,19 @@
    ],
    "regiao": false,
    "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Empresa apoiada pelo Governo de Alagoas leva segundo lugar em prêmio nacional",
+   "link": "https://www.fapeal.br/2026/12/micelium-premiada-finep/",
+   "data": "2026-12-21",
+   "fonte": "fapeal",
+   "fonte_nome": "FAPEAL",
+   "temas": [
+    "editais"
+   ],
+   "regiao": true,
+   "chamada": true,
    "area": "br"
   },
   {
@@ -1028,45 +1080,6 @@
    "area": "br"
   },
   {
-   "titulo": "Pacto realiza capacitação de Regeneração Natural Assistida na região Nordeste",
-   "link": "https://pactomataatlantica.org.br/pacto-realiza-capacitacao-de-regeneracao-natural-assistida-na-regiao-nordeste/",
-   "data": "2026-11-25",
-   "fonte": "pacto",
-   "fonte_nome": "Pacto pela Restauração da Mata Atlântica",
-   "temas": [
-    "restauracao"
-   ],
-   "regiao": true,
-   "chamada": false,
-   "area": "br"
-  },
-  {
-   "titulo": "Minutos da Ciência fala sobre os perigos da poluição de incêndios florestais",
-   "link": "https://www.fapeal.br/2026/11/minutos-da-ciencia-fala-sobre-os-perigos-da-poluicao-de-incendios-florestais/",
-   "data": "2026-11-25",
-   "fonte": "fapeal",
-   "fonte_nome": "FAPEAL",
-   "temas": [
-    "desmatamento"
-   ],
-   "regiao": true,
-   "chamada": false,
-   "area": "br"
-  },
-  {
-   "titulo": "O que ficou da COP31 e o que segue para a COP32",
-   "link": "https://www.wribrasil.org.br/noticias/o-que-ficou-da-cop31-e-o-que-segue-para-cop32",
-   "data": "2026-11-24",
-   "fonte": "wri",
-   "fonte_nome": "WRI Brasil",
-   "temas": [
-    "restauracao",
-    "geo"
-   ],
-   "regiao": false,
-   "chamada": false
-  },
-  {
    "titulo": "Hurricane season wrap-up: El Nino fueled record number of Pacific storms but calmed Atlantic",
    "link": "https://www.noaa.gov/news-release/hurricane-season-wrap-up-el-nino-fueled-record-number-of-pacific-storms-but-calmed-atlantic",
    "data": "2026-11-24",
@@ -1120,6 +1133,13 @@
   }
  ],
  "editais_para_conferir": [
+  {
+   "titulo": "Empresa apoiada pelo Governo de Alagoas leva segundo lugar em prêmio nacional",
+   "link": "https://www.fapeal.br/2026/12/micelium-premiada-finep/",
+   "data": "2026-12-21",
+   "fonte_nome": "FAPEAL",
+   "visto_em": "2026-12-22"
+  },
   {
    "titulo": "Finep lança edital de R$ 50 milhões para cooperativas de reciclagem",
    "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/finep-lanca-edital-de-r-50-milhoes-para-cooperativas-de-reciclagem",
@@ -1575,11 +1595,11 @@
   },
   {
    "fonte": "ibama",
-   "itens": 2
+   "itens": 3
   },
   {
    "fonte": "fapeal",
-   "itens": 2
+   "itens": 3
   },
   {
    "fonte": "funbio",
@@ -1762,10 +1782,6 @@
    "itens": 1
   },
   {
-   "fonte": "setrabes-rr",
-   "itens": 0
-  },
-  {
    "fonte": "inpe",
    "itens": 0
   },
@@ -1775,7 +1791,7 @@
   },
   {
    "fonte": "agbrasil",
-   "itens": 1
+   "itens": 0
   },
   {
    "fonte": "fundocasa",
@@ -1822,5 +1838,10 @@
    "itens": 0
   }
  ],
- "fontes_erro": []
+ "fontes_erro": [
+  {
+   "fonte": "setrabes-rr",
+   "motivo": "URLError: <urlopen error timed out>"
+  }
+ ]
 }
