@@ -1,6 +1,6 @@
 {
  "_como_editar": "Lista feita à mão, toda semana. Só entra vaga com página aberta e lida no dia (campo conferido) e empregador com nome. Vaga com prazo some sozinha no dia seguinte ao prazo; vaga sem prazo some 21 dias depois de 'conferido' se ninguém conferir de novo. Datas em AAAA-MM-DD. Campos *_en = texto em inglês. regiao: br ou mundo. tipo: emprego, concurso, bolsa. modo: remoto, hibrido, presencial. Não inventar salário, visto nem prazo: se a página não diz, o campo fica de fora.",
- "atualizado": "2026-12-21",
+ "atualizado": "2026-12-22",
  "areas_lista": [
   {
    "id": "geo",
@@ -86,35 +86,6 @@
    "obs_en": "107 posts in total, 4 for Geography. Exam on 7 March 2027, in Portuguese.",
    "link": "https://www.concursosfcc.com.br/",
    "fonte": "Edital (FCC) e Direção Concursos",
-   "entrou": "2026-12-21",
-   "conferido": "2026-12-21"
-  },
-  {
-   "id": "sema-ma-2026",
-   "regiao": "br",
-   "pais": "Brasil",
-   "pais_en": "Brazil",
-   "local": "Maranhão",
-   "local_en": "Maranhão state",
-   "tipo": "concurso",
-   "areas": [
-    "ambiental",
-    "geo"
-   ],
-   "titulo": "Analista Ambiental: Geógrafo e Geoprocessamento",
-   "titulo_en": "Environmental Analyst: Geographer and Geoprocessing",
-   "empregador": "SEMA Maranhão",
-   "empregador_en": "Maranhão Environment Department (SEMA)",
-   "paga": "R$ 6.046,56 por mês, 40 h",
-   "paga_en": "R$ 6,046.56 a month, 40 h/week",
-   "pede": "Geoprocessamento: Geografia com pós na área",
-   "pede_en": "Geoprocessing post: Geography degree plus a postgraduate course in the field",
-   "abre": "2027-01-05",
-   "prazo": "2027-02-04",
-   "obs": "110 vagas no concurso todo. Prova em 11/04/2027.",
-   "obs_en": "110 posts in the whole call. Exam on 11 April 2027, in Portuguese.",
-   "link": "https://www.concursosfcc.com.br/",
-   "fonte": "Edital (FCC)",
    "entrou": "2026-12-21",
    "conferido": "2026-12-21"
   },
