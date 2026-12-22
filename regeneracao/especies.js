@@ -50,20 +50,20 @@ const PERGUNTAS = [
     ['p_nesp', 'Quantas espécies na lista?', [['30', '30'], ['45', '45'], ['60', '60'], ['80', '80']]],
   ]],
 ];
-const CHAVE_Q = 'geohorus-prad-perguntas';
 function montarPerguntas() {
   const el = $('pr-perguntas'); if (!el || el.dataset.ok) return;
   el.innerHTML = PERGUNTAS.map(([g, qs]) => `<fieldset><legend>${g}</legend>${qs.map(([id, t, ops]) => `<label class="l2">${t}<select id="${id}"><option value="">não sei</option>${ops.map(([v, n]) => `<option value="${v}">${n}</option>`).join('')}</select></label>`).join('')}</fieldset>`).join('');
   el.dataset.ok = 1;
 }
 function lerPerguntas() {
+  if (!$('p_reg')) return { ...PRAD_AREA.a };   // formulário ainda não montado
   const a = {}; for (const [, qs] of PERGUNTAS) for (const [id] of qs) { const s = $(id); if (s && s.value) a[id] = s.value; }
-  try { localStorage.setItem(CHAVE_Q, JSON.stringify(a)); } catch (e) { /* sem armazenamento */ }
+  PRAD_AREA.a = a;   // ficam com a área aberta (minhas.js), não passam para a próxima
   return a;
 }
 function preencherPerguntas(r) {
   montarPerguntas();
-  let a = {}; try { a = JSON.parse(localStorage.getItem(CHAVE_Q) || '{}'); } catch (e) { a = {}; }
+  const a = { ...PRAD_AREA.a };
   // o que a aba Campo e o Diagnóstico já mediram entra como resposta inicial
   const s = r && r.campo && r.campo.sintese || {};
   if (!a.p_reg && Number.isFinite(s.reg)) a.p_reg = s.reg >= 2000 ? 'A' : s.reg >= 1000 ? 'M' : 'B';
@@ -101,7 +101,7 @@ function regraMetodo(r, c, a, f = {}) {
 function respostasMetodo(r) {
   let a = {};
   if ($('p_reg')) { for (const [, qs] of PERGUNTAS) for (const [id] of qs) { const sl = $(id); if (sl && sl.value) a[id] = sl.value; } }
-  else { try { a = JSON.parse(localStorage.getItem(CHAVE_Q) || '{}'); } catch (e) { a = {}; } }
+  else a = { ...PRAD_AREA.a };
   const sc = r && r.campo && r.campo.sintese || {}, num = id => $(id) ? parseFloat($(id).value) : NaN;
   const reg = Number.isFinite(num('c-reg')) ? num('c-reg') : sc.reg, inv = Number.isFinite(num('c-inv')) ? num('c-inv') : sc.inv;
   if (!a.p_reg && Number.isFinite(reg)) a.p_reg = reg >= 2000 ? 'A' : reg >= 1000 ? 'M' : 'B';

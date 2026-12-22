@@ -388,6 +388,9 @@ const AVISO = {
   erro: 'Não consegui baixar os dados de satélite desta parte agora (conexão). Abaixo, o diagnóstico pelas bases oficiais; tente abrir a área de novo em instantes.',
 };
 async function abrirArea(polis, nome, desc, extra = {}, editado = false) {
+  // minhas.js: guarda a área que sai da tela; a que entra traz as próprias respostas (ou começa em branco)
+  const antes = editado ? maCapturar() : (guardarAgora(), null), reg = editado ? null : extra.guardada || maMesma(polis);
+  if (reg) nome = reg.nome;
   let motivo = MUN ? null : 'janela';
   if ($('viv-res')) $('viv-res').innerHTML = '';
   if (MUN) {
@@ -401,7 +404,7 @@ async function abrirArea(polis, nome, desc, extra = {}, editado = false) {
   $('aviso-fora').textContent = AVISO[motivo] || AVISO.janela;
   if (fora) r = { nome, desc, polis, fora: true, areaHa: polis.reduce((s, p) => s + areaAnel(p[0]) - p.slice(1).reduce((t, h) => t + areaAnel(h), 0), 0) / 1e4 };
   $('p-res').classList.toggle('so-bases', fora); $('aviso-fora').hidden = !fora;
-  atual = r; gArea.clearLayers(); gDes.clearLayers();
+  atual = r; maPreparar(r, reg, editado, antes); gArea.clearLayers(); gDes.clearLayers();
   const lay = L.polygon(polis.map(p => p.map(a => a.map(([x, y]) => [y, x]))), { color: '#E6FF3B', weight: 3, fillColor: '#E6FF3B', fillOpacity: .15, pmIgnore: false }).addTo(gArea);
   tornarEditavel(lay);
   if (!editado) mapa.fitBounds(lay.getBounds(), { paddingTopLeft: [20, 70], paddingBottomRight: innerWidth >= 900 ? [480, 20] : [20, Math.min(innerHeight * .55, 420)], maxZoom: 17 });
@@ -427,11 +430,12 @@ function aba(q) {
 $('a-diag').onclick = () => aba('diag'); $('a-acomp').onclick = () => aba('acomp'); $('a-proj').onclick = () => aba('proj'); $('a-campo').onclick = () => aba('campo'); $('a-rel').onclick = () => aba('rel');
 ['c-reg', 'c-esp', 'c-inv', 'c-solo', 'c-cob', 'c-idade', 'c-veg'].forEach(id => $(id) && $(id).addEventListener('input', () => atual && (atual.fora ? typeof protDiag === 'function' && protDiag(atual) : mostrarDiag())));
 // regenerantes e invasoras de campo mudam o método por parte (motor único): Projeto e PRAD acompanham
-let tSinc = null; ['c-reg', 'c-inv'].forEach(id => $(id) && $(id).addEventListener('input', () => { clearTimeout(tSinc); tSinc = setTimeout(() => atual && !atual.fora && typeof sincronizarProjeto === 'function' && sincronizarProjeto(atual), 700); }));
+let tSinc = null; const agendarSinc = () => { clearTimeout(tSinc); tSinc = setTimeout(() => atual && !atual.fora && typeof sincronizarProjeto === 'function' && sincronizarProjeto(atual), 700); };
+['c-reg', 'c-inv'].forEach(id => $(id) && $(id).addEventListener('input', agendarSinc));
 $('s-ini').innerHTML = Array.from({ length: 8 }, (_, i) => `<option>${2017 + i}</option>`).join('');
 $('s-ini').onchange = $('s-meta').onchange = () => atual && mostrarAcomp();
 if ($('det-cerca')) $('det-cerca').addEventListener('toggle', () => { if ($('det-cerca').open && typeof abrirCerca === 'function') abrirCerca(atual); });
-$('b-outra').onclick = () => { if (typeof limparLegal === 'function') limparLegal(); atual = null; gArea.clearLayers(); limparProjeto(); limparCampo(); painel('p-inicio'); const [a, b, c, d] = VISTA; mapa.fitBounds([[b, a], [d, c]], { paddingBottomRight: innerWidth >= 900 ? [460, 0] : [0, 200] }); };
+$('b-outra').onclick = $('b-voltar').onclick = () => { guardarAgora(); maLista(''); if (typeof limparLegal === 'function') limparLegal(); atual = null; gArea.clearLayers(); limparProjeto(); limparCampo(); painel('p-inicio'); $('ficha').scrollTop = 0; const [a, b, c, d] = VISTA; mapa.fitBounds([[b, a], [d, c]], { paddingBottomRight: innerWidth >= 900 ? [460, 0] : [0, 200] }); };
 
 // desenhar (Leaflet-Geoman; a barra no mapa tem também retângulo, linha, ponto, editar, mover e apagar)
 let nVerts = 0;
@@ -443,6 +447,7 @@ $('b-canc').onclick = () => { mapa.pm.disableDraw(); painel(atual ? 'p-res' : 'p
 $('b-conc').onclick = () => mapa.pm.Draw.Polygon._finishShape();
 
 // abrir KML / GeoJSON
+$('b-arq').onclick = () => $('arq').click();
 $('arq').onchange = async e => {
   const f = e.target.files[0]; if (!f) return; e.target.value = '';
   let polis = [], linha = null, t;
@@ -461,6 +466,7 @@ $('arq').onchange = async e => {
       feats.forEach(ft => { const gm = ft.geometry; if (!gm) return; if (gm.type === 'Polygon') polis.push(gm.coordinates); if (gm.type === 'MultiPolygon') polis.push(...gm.coordinates); if (gm.type === 'LineString' && !linha) linha = gm.coordinates; });
     }
   } catch (err) { alert('Não consegui ler o arquivo: ' + err.message); return; }
+  if (!polis.length && !linha && maEhCopia(t)) { maLista(maAbrirCopia(t)); return; }   // é uma cópia de "Minhas áreas"
   if (!polis.length && linha && linha.length > 1) { pedirFaixa('linha', linha.map(([x, y]) => L.latLng(y, x))); return; }
   if (!polis.length) { alert('O arquivo não tem polígono nem linha.'); return; }
   abrirArea(polis, f.name.replace(/\.(kml|kmz|geojson|json)$/i, ''), 'Arquivo aberto do seu computador (não sai do navegador).');
@@ -565,7 +571,9 @@ async function laudoRelatorio(r, html, titulo, bt, txt, k) {
     document.querySelectorAll('[data-jan]').forEach(el => el.hidden = el.dataset.jan !== JAN);
     painel('p-inicio');
     const caso = EX.features.find(f => f.properties.abrir);
+    if (document.readyState === 'loading') await new Promise(ok => addEventListener('DOMContentLoaded', ok, { once: true }));
     window.regeneracao = { mapa, abrirArea, estado: () => atual, EX, ctl: () => ctl };
+    if (maPorEndereco()) return;   // área guardada que pertence a esta janela de dados
     if (caso) { abrirEx(caso); return; }
     const [a, b, c, d] = VISTA; mapa.fitBounds([[b, a], [d, c]], { paddingTopLeft: [10, 60], paddingBottomRight: innerWidth >= 900 ? [470, 10] : [10, Math.min(innerHeight * .55, 420)] });
   } catch (e) { $('carga-t').textContent = 'Não consegui carregar as bases: ' + e.message; }

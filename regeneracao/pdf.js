@@ -51,16 +51,16 @@ const PDF_PULA = new Set(['SCRIPT', 'STYLE', 'BUTTON', 'INPUT', 'SELECT', 'TEXTA
 const ehBloco = n => n.nodeType === 1 && (PDF_BLOCO.has(n.tagName) || n.matches('.leg,.leg-barra,.leg-ext,.graf,.assin,.nota-ed'));
 const corCSS = v => { const m = v && v.match(/rgba?\(([^)]+)\)/); if (!m) return null; const [r, g, b, a = 1] = m[1].split(',').map(Number); return a < .05 ? null : '#' + [r, g, b].map(x => Math.round(x).toString(16).padStart(2, '0')).join(''); };
 
-function linhas(el, st = {}) {   // trechos de texto (negrito, itálico, etiquetas coloridas, links)
+function linhas(el, st = {}, tx = pdfTxt) {   // trechos de texto (negrito, itálico, etiquetas coloridas, links)
   const out = [];
   for (const n of el.childNodes) {
-    if (n.nodeType === 3) { const t = pdfTxt(n.textContent.replace(/\s+/g, ' ')); if (t) out.push({ text: t, ...st }); continue; }
+    if (n.nodeType === 3) { const t = tx(n.textContent.replace(/\s+/g, ' ')); if (t) out.push({ text: t, ...st }); continue; }
     if (n.nodeType !== 1 || PDF_PULA.has(n.tagName) || n.hidden || n.classList.contains('so-tela')) continue;
     const tg = n.tagName, c = n.classList;
     if (tg === 'BR') { out.push({ text: '\n', ...st }); continue; }
     if (tg === 'IMG' || tg === 'SVG' || tg === 'I' && !n.textContent.trim()) continue;
     if (c.contains('tag') || c.contains('selo')) {   // etiqueta colorida: cor de fundo da página
-      const cs = getComputedStyle(n); out.push({ text: '\u00a0' + pdfTxt(n.textContent.trim()) + '\u00a0', bold: true, fontSize: 7, color: corCSS(cs.color) || '#fff', background: corCSS(cs.backgroundColor) || '#888' }); continue;
+      const cs = getComputedStyle(n); out.push({ text: '\u00a0' + tx(n.textContent.trim()) + '\u00a0', bold: true, fontSize: 7, color: corCSS(cs.color) || '#fff', background: corCSS(cs.backgroundColor) || '#888' }); continue;
     }
     const s = { ...st };
     if (tg === 'B' || tg === 'STRONG' || tg === 'TH') s.bold = true;
@@ -70,7 +70,7 @@ function linhas(el, st = {}) {   // trechos de texto (negrito, itálico, etiquet
     if (tg === 'SUB') s.sub = true;
     if (c.contains('branco')) s.color = '#999';
     if (tg === 'A' && /^https?:/.test(n.getAttribute('href') || '')) { s.link = n.href; s.color = '#1f5f8b'; }
-    out.push(...linhas(n, s));
+    out.push(...linhas(n, s, tx));
   }
   return out;
 }
@@ -140,18 +140,24 @@ function grade(figs, ctx) {   // mapas e fotos em duas colunas
   const body = []; for (let i = 0; i < figs.length; i += 2) body.push([cel(figs[i]), figs[i + 1] ? cel(figs[i + 1]) : '']);
   return { table: { widths: [W, W], body, dontBreakRows: true }, layout: { hLineWidth: () => 0, vLineWidth: () => 0, paddingLeft: i => i ? 7 : 0, paddingRight: i => i ? 0 : 7, paddingTop: () => 0, paddingBottom: () => 0 }, margin: [0, 2, 0, 6] };
 }
-function tabela(t, ctx) {
-  const rows = [...t.rows].filter(r => r.cells.length); if (!rows.length) return [];
+// linhas com células, nº de colunas, corpo da letra e largura de cada coluna em pontos (também usado no Word, docx.js)
+function medirTabela(t, largTotal) {
+  const rows = [...t.rows].filter(r => r.cells.length); if (!rows.length) return null;
   const nc = Math.max(...rows.map(r => [...r.cells].reduce((s, c) => s + (c.colSpan || 1), 0)));
   const fs = t.classList.contains('cron') || t.classList.contains('vert') || t.classList.contains('fin') ? 6.8 : nc > 5 ? 7.5 : 8;
   const pesos = new Array(nc).fill(3), minPt = new Array(nc).fill(nc > 9 ? 9 : 18);
   rows.forEach(r => { let j = 0; for (const c of r.cells) { const sp = c.colSpan || 1; if (sp === 1) { const tx = c.textContent.trim(), lg = Math.max(...tx.split(/\s+/).map(w => w.length), 1);
     pesos[j] = Math.max(pesos[j], Math.min(tx.length, 70)); minPt[j] = Math.max(minPt[j], Math.min(lg * fs * (c.tagName === 'TH' ? .6 : .56) + 1, 120)); } j += sp; } });
-  const L = ctx.larg - nc * 8.6 - 1, base = minPt.reduce((a, b) => a + b, 0);   // larguras sem o recuo interno das células
+  const L = largTotal - nc * 8.6 - 1, base = minPt.reduce((a, b) => a + b, 0);   // larguras sem o recuo interno das células
   let wid;
   if (base >= L) wid = minPt.map(m => m * L / base);
   else { const extra = pesos.map((p, i) => Math.max(0, p - minPt[i] / fs)), te = extra.reduce((a, b) => a + b, 0) || 1; wid = minPt.map((m, i) => m + (L - base) * extra[i] / te); }
   let cab = 0; for (const r of rows) { if ([...r.cells].every(c => c.tagName === 'TH')) cab++; else break; }
+  return { rows, nc, fs, wid, cab };
+}
+function tabela(t, ctx) {
+  const med = medirTabela(t, ctx.larg); if (!med) return [];
+  const { rows, nc, fs, wid, cab } = med;
   const body = rows.map(r => { const lin = []; let j = 0; const grupo = r.classList.contains('grupo');
     for (const c of r.cells) { const sp = c.colSpan || 1, wc = wid.slice(j, j + sp).reduce((a, b) => a + b, 0) + (sp - 1) * 8.6;
       let b = blocos(c, { ...ctx, larg: wc, numerar: false }); b = b.map(x => x.text && !x.style ? { ...x, margin: [0, 0, 0, 0] } : x);

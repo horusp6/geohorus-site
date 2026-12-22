@@ -10,18 +10,18 @@ const kmlPasta = (nome, corpo, aberta = false) => corpo ? `<Folder><name>${kmlEs
 // ---- zip (método "store") ----
 const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
 function crc32(b) { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC_T[(c ^ b[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
-function zipStore(arqs) {   // arqs: [[nome, Uint8Array]]
+function zipStore(arqs, tipo = 'application/vnd.google-earth.kmz') {   // arqs: [[nome, Uint8Array]]
   const enc = new TextEncoder(), partes = [], central = []; let pos = 0;
   for (const [nome, dados] of arqs) {
     const n = enc.encode(nome), crc = crc32(dados), h = new DataView(new ArrayBuffer(30));
-    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true); h.setUint32(14, crc, true); h.setUint32(18, dados.length, true); h.setUint32(22, dados.length, true); h.setUint16(26, n.length, true);
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true); h.setUint16(12, 0x21, true); h.setUint32(14, crc, true); h.setUint32(18, dados.length, true); h.setUint32(22, dados.length, true); h.setUint16(26, n.length, true);
     partes.push(new Uint8Array(h.buffer), n, dados);
-    const c = new DataView(new ArrayBuffer(46)); c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint32(16, crc, true); c.setUint32(20, dados.length, true); c.setUint32(24, dados.length, true); c.setUint16(28, n.length, true); c.setUint32(42, pos, true);
+    const c = new DataView(new ArrayBuffer(46)); c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(14, 0x21, true); c.setUint32(16, crc, true); c.setUint32(20, dados.length, true); c.setUint32(24, dados.length, true); c.setUint16(28, n.length, true); c.setUint32(42, pos, true);
     central.push(new Uint8Array(c.buffer), n); pos += 30 + n.length + dados.length;
   }
   const tamC = central.reduce((s, x) => s + x.length, 0), f = new DataView(new ArrayBuffer(22));
   f.setUint32(0, 0x06054b50, true); f.setUint16(8, arqs.length, true); f.setUint16(10, arqs.length, true); f.setUint32(12, tamC, true); f.setUint32(16, pos, true);
-  return new Blob([...partes, ...central, new Uint8Array(f.buffer)], { type: 'application/vnd.google-earth.kmz' });
+  return new Blob([...partes, ...central, new Uint8Array(f.buffer)], { type: tipo });
 }
 const dataURLbytes = u => { const b = atob(u.split(',')[1]); const a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; };
 

@@ -69,7 +69,7 @@ function seletorCampo(r) { return `<label for="cp-modo">Modelo de parcela</label
 // os dois modelos de parcela, lado a lado, para escolher
 function explicaProtocolos() {
   return `<details class="prot-exp" style="grid-column:1/-1"><summary>Qual modelo usar? Entenda os dois</summary>
-  <div class="viv-rol"><table>
+  <div class="viv-rol" tabindex="0" role="region" aria-label="Comparação dos dois modelos de parcela"><table>
     <tr><th></th><th>1. Parcela aninhada</th><th>2. Parcela 25 × 4 m</th></tr>
     <tr><td><b>Para quê</b></td><td>Diagnóstico completo <b>antes</b> do projeto: descreve a estrutura da vegetação que já existe (árvores, regenerantes, plântulas e capim) e mostra se dá para conduzir a regeneração ou se é preciso plantar.</td><td><b>Acompanhamento e monitoramento</b> depois da implantação: mede os 3 indicadores oficiais e compara com valores de referência por idade do projeto.</td></tr>
     <tr><td><b>Desenho</b></td><td>Parcela de 10 × 50 m (ajustável) com 3 subparcelas no canto: 5 × 5 m, 2 × 2 m e 1 × 1 m.</td><td>Faixa de 25 × 4 m (100 m²) com uma linha central de 25 m.</td></tr>
@@ -108,7 +108,7 @@ function mostrarCBRN(r) {
     if (v.cob == null && v.reg == null && v.esp == null) { $('cp-sint').innerHTML = ''; return; }
     r.campo.sintese = { reg: v.reg, esp: v.esp, cob: v.cob };
     [['c-reg', v.reg], ['c-esp', v.esp], ['c-cob', v.cob]].forEach(([id, x]) => { if (x != null && $(id)) $(id).value = x; });
-    $('det-campo').open = true; mostrarDiag();
+    $('det-campo').open = true; mostrarDiag(); agendarSinc();
     $('cp-sint').innerHTML = `<p class="nota">Até agora: cobertura nativa <b>${v.cob ?? '–'}%</b>, <b>${v.reg != null ? v.reg.toLocaleString('pt-BR') : '–'} regenerantes/ha</b> (média de ${reg.length} parcelas) e <b>${v.esp ?? '–'} espécies</b>. O Diagnóstico já foi preenchido e compara com os valores de referência.</p>`;
   };
   $('cp-res').querySelectorAll('input[data-p]').forEach(inp => inp.oninput = () => { const d = r.campo.dados[inp.dataset.p] = r.campo.dados[inp.dataset.p] || {}; d[inp.dataset.c] = inp.value === '' ? undefined : +inp.value; sint(); });

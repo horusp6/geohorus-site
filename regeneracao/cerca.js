@@ -31,6 +31,7 @@ function cercaCalcular(P, cantos, o) {
   return { P, cantos, fio, itens, total, porM: total != null ? total / P : null, avisos };
 }
 function cercaLer() { const o = { ...CERCA_PAD }; for (const k of Object.keys(CERCA_PAD)) { const el = $('ce-' + k); if (!el) continue; o[k] = el.type === 'number' ? +el.value || CERCA_PAD[k] : el.value; } return o; }
+const cercaDesc = o => `arame ${o.tipo}, ${o.fios} fios, estacas a cada ${String(o.esp).replace('.', ',')} m`;
 const brl = v => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 function abrirCerca(r) {
   const el = $('cerca-corpo'); if (!el) return;
@@ -46,7 +47,7 @@ function abrirCerca(r) {
     <details class="op"><summary>Preços (opcional)</summary><div class="campo">${preco('p_rolo', 'Rolo de arame (R$)')}${preco('p_estaca', 'Estaca (R$/un.)')}${preco('p_mourao', 'Mourão esticador (R$/un.)')}${preco('p_bal', 'Balancim (R$/un.)')}${preco('p_mo', 'Mão de obra (R$/m)')}</div></details>
     <div id="ce-res"></div>`;
   const refazer = () => {
-    const op = cercaLer(), c = cercaCalcular(P, cantos, op); CERCA = { ...c, o: op, desc: `arame ${op.tipo}, ${op.fios} fios, estacas a cada ${String(op.esp).replace('.', ',')} m` };
+    const op = cercaLer(), c = cercaCalcular(P, cantos, op); CERCA = { ...c, o: op, desc: cercaDesc(op) };
     $('ce-res').innerHTML = `<table class="cerca-t"><tr><th>Item</th><th class="n">Quant.</th><th class="n">Preço</th><th class="n">Total</th></tr>${c.itens.map(([n, u, q, p]) => `<tr><td>${n}</td><td class="n">${q.toLocaleString('pt-BR')} ${u}</td><td class="n">${p != null ? brl(p) : '–'}</td><td class="n">${p != null ? brl(p * q) : '–'}</td></tr>`).join('')}</table>
       <p class="nota">${c.total != null ? `Custo estimado: <b>${brl(c.total)}</b>, ou <b>${brl(c.porM)} por metro</b>.` : `Arame total: ${Math.round(c.fio).toLocaleString('pt-BR')} m (com 5% de perda). Ponha os preços da região (acima) para ver o custo.`} O valor entra no orçamento do PRAD.</p>
       ${c.avisos.map(a => `<p class="fonte">⚠️ ${a}</p>`).join('')}

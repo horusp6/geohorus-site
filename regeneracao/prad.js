@@ -177,16 +177,22 @@ const CAMPOS_PRAD = ['adm', 'adm_doc', 'adm_end', 'imovel', 'municipio', 'imovel
   'amea_cana', 'amea_montante', 'protocolo', 'veg_ref', 'rastreio', 'carbono'];
 function lerForm() {
   const f = {}; for (const k of CAMPOS_PRAD) { const el = $('pr-' + k); if (!el) continue; f[k] = el.type === 'checkbox' ? el.checked : el.value.trim(); }
-  try { localStorage.setItem('geohorus-prad', JSON.stringify(f)); } catch (e) { /* navegador sem armazenamento */ }
+  PRAD_AREA.f = f;   // fica com a área aberta (minhas.js)
+  if (pradTemImovel(f)) try { localStorage.setItem('geohorus-prad', JSON.stringify(f)); } catch (e) { /* navegador sem armazenamento */ }
   return f;
 }
-function preencherForm() {
-  let f = {}; try { f = JSON.parse(localStorage.getItem('geohorus-prad') || '{}'); } catch (e) { f = {}; }
+const pradTemImovel = f => !!(f && (f.adm || f.imovel || f.car || f.processo));
+function pradUltimo() { try { const f = JSON.parse(localStorage.getItem('geohorus-prad') || '{}'); return f && typeof f === 'object' ? f : {}; } catch (e) { return {}; } }
+// cada área tem o seu formulário: de um PRAD para o próximo só passa o responsável técnico. usar = trazer tudo do último, a pedido
+function preencherForm(usar) {
+  const ult = pradUltimo(), novo = !PRAD_AREA.f || usar;
+  let f = usar ? ult : PRAD_AREA.f ? { ...PRAD_AREA.f } : Object.fromEntries(MA_TECNICO.filter(k => ult[k]).map(k => [k, ult[k]]));
+  $('pr-ult').hidden = !novo || usar || !pradTemImovel(ult); $('pr-ult-t').textContent = String(ult.imovel || ult.adm || 'sem nome');
   if (f.rt1 === 'Paulo Santos Neto' && f.rt1_form === 'Geógrafo' && !f.rt1_reg) { delete f.rt1; delete f.rt1_form; }   // valor antigo pré-preenchido: o responsável técnico é quem digita
   const q = $('q-obj') ? respostas() : {};
   const pad = { anos: '4', porte: 'medio', uso: 'conservacao', causa: 'supressao', amea_formiga: true, amea_gado: !!q.gado, amea_fogo: !!q.fogo, amea_capim: !!q.capim, amea_maq: !!q.maq };
   if (!f.inicio) { const d = new Date(); f.inicio = `${d.getFullYear() + (d.getMonth() >= 2 ? 1 : 0)}-03`; }
-  for (const k of CAMPOS_PRAD) { const el = $('pr-' + k); if (!el) continue; const v = k in f ? f[k] : pad[k]; if (el.type === 'checkbox') el.checked = !!v; else if (v != null) el.value = v; }
+  for (const k of CAMPOS_PRAD) { const el = $('pr-' + k); if (!el) continue; const v = k in f ? f[k] : pad[k]; if (el.type === 'checkbox') el.checked = !!v; else if (v != null) el.value = v; else if (el.tagName === 'SELECT') el.selectedIndex = 0; else el.value = ''; }
   if (typeof cfPreencher === 'function') cfPreencher();   // CAR público do imóvel (car.js), só onde estiver vazio
 }
 const CAUSAS = { supressao: 'supressão (corte raso) de vegetação nativa', pecuaria: 'pecuária (pastoreio e pisoteio)', agricultura: 'cultivo agrícola', fogo: 'incêndio ou queimada', mineracao: 'extração mineral', obra: 'obra civil ou terraplenagem', outro: 'outra causa (descrever)' };
@@ -249,9 +255,10 @@ const escalaBonita = d => { const p = 10 ** Math.floor(Math.log10(d)); return Ma
 
 // ---------- montagem ----------
 let PRAD_DADOS = null;
-async function gerarPRAD() {
+async function gerarPRAD(formato = 'pdf') {   // formato: pdf ou docx (Word). O conteúdo é o mesmo: textoPRAD
   const r = atual; if (!r) return;
-  const f = lerForm(), bt = $('pr-gerar'), txt = bt.textContent; bt.disabled = true;
+  alertaPRAD(''); const outro = $(formato === 'docx' ? 'pr-gerar' : 'pr-word'); outro.disabled = true;
+  const f = lerForm(), bt = $(formato === 'docx' ? 'pr-word' : 'pr-gerar'), txt = bt.textContent; bt.disabled = true;
   const passo = t => { bt.textContent = t; };
   try {
     const dentro = !r.fora && M && M.b3857;
@@ -286,17 +293,17 @@ async function gerarPRAD() {
     const pr = await pranchasPRAD(r, f, mem, UNI, parc || [], dentro, a);
     PRAD_DADOS = { r, f, mem, cl, bac, cen, tr, UNI, mudas, parc: parc || [], a, esp, viv, fotosA, soloA };
     passo('Escrevendo o PRAD…');
-    $('relatorio').className = 'prad';
-    $('relatorio').innerHTML = textoPRAD(PRAD_DADOS, pr);   // fica pronto para a impressão, se o PDF falhar
+    if (formato !== 'docx') $('relatorio').className = 'prad';
+    if (formato !== 'docx') $('relatorio').innerHTML = textoPRAD(PRAD_DADOS, pr);   // fica pronto para a impressão, se o PDF falhar
     const [lo, la] = centroide(r.polis), nomeArq = String(f.imovel || r.nome || 'area').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').slice(0, 40).toLowerCase();
-    try {
-      await baixarLaudo({ html: textoPRAD(PRAD_DADOS, { ...pr, html: pr.indice + '<div data-pranchas></div>' }), titulo: 'PRAD Completo', numerar: false, folhas: pr.folhas, passo,
+    const doc = { html: textoPRAD(PRAD_DADOS, { ...pr, html: pr.indice + '<div data-pranchas></div>' }), titulo: 'PRAD Completo', numerar: false, folhas: pr.folhas, passo,
         ident: [['Área do PRAD', fmtHa(mem.areaT / 1e4) + ' · perímetro ' + nf(mem.perT, 1) + ' m'], ['Coordenada central', gms(la, 'lat') + ' · ' + gms(lo, 'lon') + ' (SIRGAS 2000)'], ...(f.rt1 ? [['Responsável técnico', f.rt1 + (f.rt1_reg ? ' · ' + f.rt1_reg : '')]] : []), ['Data', new Date().toLocaleDateString('pt-BR')]], autor: f.rt1 ? f.rt1 + (f.rt1_form ? ', ' + f.rt1_form.toLowerCase() : '') : '',
-        arquivo: `Regenera-PRAD-${nomeArq}-${new Date().toISOString().slice(0, 10)}.pdf` });
-      $('dlg-prad').close();
-    } catch (e) { console.error(e); $('dlg-prad').close(); setTimeout(() => print(), 150); }
+        arquivo: `Regenera-PRAD-${nomeArq}-${new Date().toISOString().slice(0, 10)}.${formato}` };
+    if (formato === 'docx') { await baixarWord(doc); alertaPRAD('Pronto: o Word foi baixado (' + doc.arquivo + '). Abra, complete e confira antes de protocolar.'); return; }
+    try { await baixarLaudo(doc); $('dlg-prad').close(); }
+    catch (e) { console.error(e); $('dlg-prad').close(); setTimeout(() => print(), 150); }
   } catch (e) { alertaPRAD('Não consegui gerar o PRAD: ' + e.message); console.error(e); }
-  finally { bt.disabled = false; bt.textContent = txt; }
+  finally { bt.disabled = outro.disabled = false; bt.textContent = txt; }
 }
 function alertaPRAD(t) { $('pr-msg').textContent = t; }
 window.addEventListener('afterprint', () => { $('relatorio').className = ''; });
@@ -666,7 +673,10 @@ function iniciarPRAD() {
   $('b-prad').onclick = () => { if (!atual) return; preencherForm(); preencherPerguntas(atual); $('pr-esp-res').innerHTML = ''; $('pr-msg').textContent = ''; $('pr-area').textContent = fmtHa(atual.areaHa); $('dlg-prad').showModal(); };
   $('pr-gerar').onclick = e => { e.preventDefault(); gerarPRAD(); };
   $('pr-kml').onclick = e => { e.preventDefault(); lerForm(); baixarVetoresPRAD(); };
+  $('pr-word').onclick = e => { e.preventDefault(); gerarPRAD('docx'); };
   $('pr-canc').onclick = e => { e.preventDefault(); $('dlg-prad').close(); };
+  $('pr-ult-bt').onclick = () => { preencherForm(true); lerForm(); };
+  $('dlg-prad').addEventListener('input', () => { lerForm(); lerPerguntas(); });   // o que foi digitado não se perde ao fechar
   $('pr-esp').onclick = async e => { e.preventDefault(); const r = atual; if (!r) return; const f = lerForm(), a = lerPerguntas(), q = respPRAD(f), el = $('pr-esp-res');
     el.innerHTML = '<p class="fonte">Consultando a Flora e Funga do Brasil e o GBIF…</p>';
     if (!r.fora && M && M.b3857) { await garantirClasses(); if (!r.classes) r.classes = classesNaArea(r); }

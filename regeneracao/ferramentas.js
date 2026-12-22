@@ -180,7 +180,7 @@ function desenharPainel() {
   const grupos = GRUPOS.map(([g, t]) => {
     if (g === 'fis') return extrasArea.length ? `<h3>${t}</h3>` + extrasArea.map(([l, n], k) => `<label class="pm-it"><input type="checkbox" data-extra="${k}" ${mapa.hasLayer(l) ? 'checked' : ''}> ${esc(n)}</label>`).join('') : `<h3>${t}</h3><p class="fonte">Solos, geologia, relevo e vegetação original aparecem aqui depois que você abre uma área.</p>`;
     const its = Object.entries(CAMS).filter(([, c]) => c.g === g && !(c.so === 'mun' && !MUN)).map(([id, c]) => {
-      if (c.indisponivel) return `<div class="pm-it off"><input type="checkbox" disabled> ${c.n}<small>${c.indisponivel}</small></div>`;
+      if (c.indisponivel) return `<div class="pm-it off"><input type="checkbox" disabled aria-label="${esc(c.n)}, indisponível"> ${c.n}<small>${c.indisponivel}</small></div>`;
       const on = ligadas.has(id);
       return `<div class="pm-it"><label><input type="checkbox" data-cam="${id}" ${on ? 'checked' : ''}> ${c.n}</label>${on && c.extra ? c.extra() : ''}${on && c.leg ? `<div class="pm-leg">${c.leg()}</div>` : ''}${c.erro ? `<small class="erro">${esc(c.erro)}</small>` : ''}</div>`;
     }).join('');
@@ -223,6 +223,7 @@ function iniciarDesenho() {
   if (!mapa.pm) return;
   mapa.pm.setLang('pt_br');
   mapa.pm.addControls({ position: 'topright', drawCircle: false, drawCircleMarker: false, drawText: false, cutPolygon: false, rotateMode: false, drawMarker: true, drawPolyline: true, drawRectangle: true, drawPolygon: true, editMode: true, dragMode: true, removalMode: true });
+  document.querySelectorAll('.leaflet-pm-toolbar .button-container').forEach(d => { const a = d.querySelector('.leaflet-buttons-control-button'); if (a && d.title) a.setAttribute('aria-label', d.title); });   // o nome da ferramenta para leitor de tela
   mapa.pm.setGlobalOptions({ pathOptions: { color: '#E6FF3B', weight: 3, fillOpacity: .15 }, snappable: false, allowSelfIntersection: false });
   mapa.on('pm:create', e => {
     const l = e.layer, sh = e.shape; mapa.removeLayer(l);
@@ -259,7 +260,7 @@ function faixaPoligono(tipo, pts, m) {
 function tornarEditavel(lay) {
   lay.options.pmIgnore = false; if (L.PM && L.PM.reInitLayer) L.PM.reInitLayer(lay);
   lay.on('pm:edit pm:dragend', () => { const ll = lay.getLatLngs(); const polis = (Array.isArray(ll[0][0]) ? ll : [ll]).map(p => p.map(a => a.map(q => [q.lng, q.lat]).concat([[a[0].lng, a[0].lat]]))); abrirArea(polis, atual ? atual.nome : 'Área desenhada', atual ? atual.desc : '', {}, true); });
-  lay.on('pm:remove', () => { atual = null; gArea.clearLayers(); limparProjeto(); painel('p-inicio'); });
+  lay.on('pm:remove', () => { guardarAgora(); atual = null; gArea.clearLayers(); limparProjeto(); maLista(''); painel('p-inicio'); });
 }
 
 // ---------- KMZ (zip) ----------
@@ -290,9 +291,11 @@ async function aoAbrirArea(r, editado) {
   r.classes = classesNaArea(r);
   mostrarClasses(r);
   ligadas.add('classes'); await refazer('classes');
-  prepararProjeto(r);
+  prepararProjeto(r); maProjeto(r);
   if (!$('t-campo').hidden) abrirCampo(r);
-  if (!editado) { $('dlg-estagio').dataset.auto = estagioEstimado(r); $('est-auto').textContent = ESTAGIOS[estagioEstimado(r)].n.toLowerCase(); $('dlg-estagio').showModal(); }
+  // exemplos prontos e o caso real abrem direto no resultado; quem quiser troca o estágio em "mudar"
+  const pronto = !editado && EX && EX.features.some(f => f.properties.nome === r.nome);
+  if (!editado && !pronto && !r.estagio) { $('dlg-estagio').dataset.auto = estagioEstimado(r); $('est-auto').textContent = ESTAGIOS[estagioEstimado(r)].n.toLowerCase(); $('dlg-estagio').showModal(); }
   else escolherEstagio(r.estagio || estagioEstimado(r), r.estagioFonte || 'satélite');
 }
 function estagioEstimado(r) {
@@ -435,7 +438,7 @@ function sugerir(r) {
   const manual = r.projeto && r.projeto.manual || {}, antes = r.projeto && r.projeto.zonas || {};
   r.projeto = { q, zonas: {}, manual, entre: r.projeto && r.projeto.entre || '' };
   $('proj-zonas').innerHTML = `<h2>Método sugerido por parte da área</h2><table class="zonas"><tr><th>Parte</th><th class="c">ha · mudas</th><th>Método</th></tr>${z.map(([c, v]) => { const s = manual[c] && antes[c] ? antes[c] : typeof metodoUnico === 'function' ? metodoUnico(r, c).m : sugestao(+c, q); r.projeto.zonas[c] = s;
-    return `<tr><td><i class="sw" style="background:rgb(${CLASSES[c].cor.join(',')})"></i>${CLASSES[c].n}</td><td class="c" data-m="${c}" data-ha="${fmtHa(v.ha)}"></td><td><select data-z="${c}">${Object.entries(METODOS).map(([k, m]) => `<option value="${k}" ${k === s ? 'selected' : ''}>${m.n}</option>`).join('')}</select></td></tr>`; }).join('')}<tr><td><b>Total</b></td><td class="c" id="zonas-tot" data-ha="${fmtHa(z.reduce((a, [, v]) => a + v.ha, 0))}"></td><td></td></tr></table>
+    return `<tr><td><i class="sw" style="background:rgb(${CLASSES[c].cor.join(',')})"></i>${CLASSES[c].n}</td><td class="c" data-m="${c}" data-ha="${fmtHa(v.ha)}"></td><td><select data-z="${c}" aria-label="Método para ${CLASSES[c].n}">${Object.entries(METODOS).map(([k, m]) => `<option value="${k}" ${k === s ? 'selected' : ''}>${m.n}</option>`).join('')}</select></td></tr>`; }).join('')}<tr><td><b>Total</b></td><td class="c" id="zonas-tot" data-ha="${fmtHa(z.reduce((a, [, v]) => a + v.ha, 0))}"></td><td></td></tr></table>
     <ul class="fonte">${[q.gado && 'Cercar o perímetro (gado ou animais entram).', q.fogo && 'Aceiro de 3 m capinado no perímetro (risco de fogo).', q.capim && 'Controlar o capim agressivo antes e depois do plantio (coroamento e roçada nas entrelinhas).', 'Combater formigas cortadeiras antes do plantio e nos primeiros anos.', (z.find(([c]) => c == 3)) && 'Solo exposto: descompactar (subsolagem) e adubação verde antes do plantio.'].filter(Boolean).map(t => `<li>${t}</li>`).join('')}</ul>
     <p class="fonte">Mesma regra do Diagnóstico e do PRAD, baseada no roteiro da Embrapa (Documentos 373, 2021): quanto mais regeneração e mata por perto, menos plantio. "Só conduzir" só aparece com regenerantes contados em campo. Espaçamentos e densidades são os usuais em restauração; ajuste ao projeto e às normas do estado.</p>`;
   const [ea, eb] = METODOS.plantiox.linhas;
@@ -673,7 +676,7 @@ function desenharParcelas(r) {
   for (const p of r.campo.parcelas) {
     NIVEIS.forEach((nv, j) => gCampo.addLayer(L.polygon(retMerc(p.cx, p.cy, nv.w, nv.l, K).map(mercLL), { color: nv.cor, weight: j ? 1.5 : 2.5, fillColor: nv.cor, fillOpacity: j ? .55 : .08, interactive: !j, pmIgnore: true })
       .bindTooltip(j ? '' : `<b>${p.id}</b> · ${p.classe ? CLASSES[p.classe].n : ''}`, { permanent: false })));
-    gCampo.addLayer(L.marker(mercLL([p.cx, p.cy]), { interactive: false, pmIgnore: true, icon: L.divIcon({ className: 'rot-parc', html: p.id, iconSize: [30, 16], iconAnchor: [-6, 8] }) }));
+    gCampo.addLayer(L.marker(mercLL([p.cx, p.cy]), { interactive: false, keyboard: false, pmIgnore: true, icon: L.divIcon({ className: 'rot-parc', html: p.id, iconSize: [30, 16], iconAnchor: [-6, 8] }) }));
   }
   gArea.eachLayer(l => l.bringToFront && l.bringToFront());
 }
@@ -709,7 +712,7 @@ function abrirCampo(r) {
   $('t-campo-corpo').innerHTML = `<p class="sub">O satélite diz onde olhar; o campo confirma. A ferramenta sorteia parcelas dentro da área, distribuídas pelas classes, e diz o que medir em cada subparcela. Os dados de campo completam o diagnóstico.</p>
     ${animacaoCampo()}
     <div class="campo q">${typeof seletorCampo === 'function' ? seletorCampo(r) : ''}<label for="cp-n">Número de parcelas</label><input id="cp-n" type="number" min="1" max="60" value="${r.campo.n}">
-    <label for="cp-w">Parcela: largura × comprimento (m)</label><span class="dupla"><input id="cp-w" type="number" min="2" max="50" value="${NIVEIS[0].w}"> × <input id="cp-l" type="number" min="2" max="200" value="${NIVEIS[0].l}"></span></div>
+    <label for="cp-w">Parcela: largura × comprimento (m)</label><span class="dupla"><input id="cp-w" aria-label="Largura da parcela (m)" type="number" min="2" max="50" value="${NIVEIS[0].w}"> × <input id="cp-l" aria-label="Comprimento da parcela (m)" type="number" min="2" max="200" value="${NIVEIS[0].l}"></span></div>
     <div class="botoes"><button class="forte" id="cp-sortear">Sortear parcelas no mapa</button><button id="cp-kml" disabled>Baixar KML</button><button id="cp-ficha" disabled>Ficha de campo (PDF)</button></div>
     <div id="cp-res"></div>
     <p class="fonte">Tamanhos de exemplo: a norma não fixa o tamanho da parcela, que deve ser justificado e adaptado à vegetação (ajuste acima). Indicadores de campo do roteiro da Embrapa (Documentos 373, 2021): regenerantes por hectare, número de espécies nativas e cobertura de invasoras.</p>`;
@@ -739,7 +742,7 @@ function sintetizarCampo(r) {
   const v = { reg: reg.length ? Math.round(media(reg)) : null, esp: esp.length ? Math.max(...esp) : null, inv: inv.length ? Math.round(media(inv)) : null };
   r.campo.sintese = v;
   [['c-reg', v.reg], ['c-esp', v.esp], ['c-inv', v.inv]].forEach(([id, x]) => { if (x != null) $(id).value = x; });
-  $('det-campo').open = true; mostrarDiag();
+  $('det-campo').open = true; mostrarDiag(); agendarSinc();
   $('cp-sint').innerHTML = `<p class="nota">Campo até agora: <b>${v.reg != null ? v.reg.toLocaleString('pt-BR') + ' regenerantes/ha' : '–'}</b> (média de ${reg.length} parcelas), <b>${v.esp ?? '–'} espécies</b> (maior número numa parcela) e <b>${v.inv ?? '–'}%</b> de invasoras. Os critérios de campo do Diagnóstico já foram preenchidos.</p>`;
 }
 function kmlRet(nome, pts, cor) { const c = pts.concat([pts[0]]).map(mercLL).map(p => `${p.lng.toFixed(7)},${p.lat.toFixed(7)},0`).join(' '); return `<Placemark><name>${nome}</name><Style><LineStyle><color>ff${cor.slice(5, 7)}${cor.slice(3, 5)}${cor.slice(1, 3)}</color><width>2</width></LineStyle><PolyStyle><fill>0</fill></PolyStyle></Style><Polygon><outerBoundaryIs><LinearRing><coordinates>${c}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>`; }
@@ -793,6 +796,7 @@ function iniciarFerramentas() {
   desenharPainel();
   iniciarDesenho();
   // diálogos
+  $('dlg-estagio').addEventListener('cancel', () => { if (atual && !atual.fora && !atual.estagio) escolherEstagio($('dlg-estagio').dataset.auto, 'satélite'); });   // fechou sem escolher: vale a estimativa
   $('fx-ok').onclick = e => { e.preventDefault(); const m = Math.max(1, +$('fx-v').value || 30); $('dlg-faixa').close(); if (modoBuffer) abrirArea(faixaPoligono(modoBuffer.tipo, modoBuffer.pts, m), modoBuffer.tipo === 'linha' ? `Faixa de ${m} m ao longo da linha` : `Círculo de ${m} m`, ''); modoBuffer = null; };
   $('fx-canc').onclick = e => { e.preventDefault(); $('dlg-faixa').close(); modoBuffer = null; };
   document.querySelectorAll('#dlg-estagio button[data-est]').forEach(b => b.onclick = e => { e.preventDefault(); $('dlg-estagio').close(); const v = b.dataset.est; escolherEstagio(v === 'auto' ? $('dlg-estagio').dataset.auto : v, v === 'auto' ? 'satélite' : 'usuário'); });

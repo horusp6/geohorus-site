@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
-<title>Monitor de Regeneração (prévia) · GEO HORUS</title>
+<title>Regenera (prévia) · GEO HORUS</title>
 <meta name="description" content="Diagnóstico e acompanhamento de áreas em recuperação (APP, PRAD, PRA) a partir de satélite e bases abertas, com os critérios do roteiro da Embrapa.">
-<meta property="og:title" content="Monitor de Regeneração (prévia) · GEO HORUS">
+<meta property="og:title" content="Regenera (prévia) · GEO HORUS">
 <meta property="og:description" content="Escolha uma área: o satélite faz o diagnóstico e acompanha a recuperação desde 2017.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +19,7 @@
    IDEA prancheta de vistoria: o mapa ocupa tudo, a ficha da área fica ao lado (computador) ou embaixo (celular)
    COLOUR tinta #0B3439 (GEO HORUS), papel branco, área em amarelo-limão, semáforo verde/âmbar/vermelho
    TYPE Archivo 800 (títulos) + Inter */
-:root{--ink:#0B3439;--muted:#56706F;--line:#D5E0DF;--paper:#FFFFFF;--soft:#E3EEEC;--bg:#F3F6F6;--lima:#E6FF3B;--ok:#1F7A4D;--mid:#B87A00;--bad:#D8262E;--azul:#1F6FD0;--f-h:"Archivo","Helvetica Neue",Arial,sans-serif;--f-b:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+:root{--ink:#0B3439;--muted:#526B6A;--line:#D5E0DF;--paper:#FFFFFF;--soft:#E3EEEC;--bg:#F3F6F6;--lima:#E6FF3B;--ok:#1F7A4D;--mid:#B87A00;--bad:#D8262E;--azul:#1F6FD0;--f-h:"Archivo","Helvetica Neue",Arial,sans-serif;--f-b:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--f-b);overflow:hidden}
@@ -57,7 +57,7 @@ h2{font:800 16px/1.25 var(--f-h);margin:16px 0 6px}
 .botoes .forte{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .botoes button:disabled{opacity:.45;cursor:default}
 .abas{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:12px;margin:10px 0;overflow-x:auto;scrollbar-width:none}
-@media (max-width:520px){.abas button{flex:0 0 auto!important;padding:8px 11px!important}}
+@media (max-width:520px){.abas button{flex:1 0 auto!important;padding:8px 3px!important;min-height:44px;font-size:12.5px}.abas{gap:2px;padding:4px 3px}}   /* as 5 abas cabem em 390 px */
 .abas button{flex:1;border:0;background:transparent;color:var(--ink);font:600 13px var(--f-b);padding:8px 2px;border-radius:9px;min-height:40px;cursor:pointer}
 .abas button[aria-selected=true]{background:var(--paper);box-shadow:0 1px 4px rgba(0,0,0,.15)}
 .num{display:flex;gap:18px;flex-wrap:wrap;margin:2px 0 6px}
@@ -120,7 +120,7 @@ a{color:inherit}
 .anim-campo rect[data-k]{transition:fill-opacity .4s,stroke-width .4s}
 .anim-campo rect[data-k].on{fill-opacity:.95;stroke:#0B3439;stroke-width:3}
 .anim-campo rect[data-k=P].on{fill-opacity:.55}
-.anim-txt{display:flex;flex-direction:column;gap:4px;font-size:14px}.anim-txt b{font:800 16px var(--f-h)}.anim-txt small{color:var(--muted);font-size:12px}
+.anim-txt{display:flex;flex-direction:column;gap:4px;font-size:14px}.anim-txt b{font:800 16px var(--f-h)}.anim-txt small{color:#45605F;font-size:12px}
 .dupla{display:flex;align-items:center;gap:4px}.dupla input{width:4.5em}
 .cp-t input{width:4.2em;font:14px var(--f-b);padding:3px 5px;border:1px solid var(--line);border-radius:6px}
 .cp-t td,.cp-t th{padding:4px 3px}
@@ -158,6 +158,23 @@ dialog h1{font-size:19px}
 .esp-pv{font-size:13px;width:100%;border-collapse:collapse}.esp-pv td,.esp-pv th{border-bottom:1px solid var(--line);padding:3px 4px;text-align:left;vertical-align:top}
 .fin-rol{overflow-x:auto;margin:6px 0}table.fin{font-size:12px;border-collapse:collapse;min-width:100%}table.fin td,table.fin th{border-bottom:1px solid var(--line);padding:3px 5px;white-space:nowrap}table.fin td:first-child{white-space:normal;min-width:180px}table.fin tr.grupo td{background:#f1f5f4;font-weight:600}table.fin .n{text-align:right}
 table.zonas small{color:var(--muted);font-size:11px;white-space:nowrap}
+/* minhas áreas */
+label.chk{min-height:32px}label.chk input{width:24px;height:24px;flex:none;margin:0}
+#minhas-lista{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px}
+#minhas-lista li[data-id]{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#minhas-lista .ma-tit{font-size:13px;color:var(--muted);margin-top:4px}
+.ma-abrir{display:flex;flex-direction:column;align-items:flex-start;width:100%;min-height:52px;text-align:left;border:0;background:var(--paper);color:var(--ink);padding:10px 12px;cursor:pointer;font:inherit}
+.ma-abrir b{font:600 15px/1.3 var(--f-b);overflow-wrap:anywhere}.ma-abrir small{color:var(--muted);font-size:13px}.ma-abrir:hover{background:var(--bg)}
+.ma-ac{display:flex;border-top:1px solid var(--line)}
+.ma-ac button{flex:1;min-height:44px;border:0;background:var(--bg);color:var(--ink);font:600 14px var(--f-b);cursor:pointer}.ma-ac button+button{border-left:1px solid var(--line)}
+.ma-ac button:hover{background:var(--soft)}.ma-ac .certeza,.ma-ac .certeza:hover{background:#B51D24;color:#fff}
+#minhas-h:focus{outline:0}
+#minhas button:focus-visible,.g-barra button:focus-visible,#dlg-guardar button:focus-visible{outline:3px solid #1F6FD0;outline-offset:-3px}
+.g-barra{margin:0 0 10px}#g-estado{margin:0 0 8px}.g-barra button,#p-inicio .botoes button{min-height:44px}
+#g-estado:empty,#minhas-msg:empty,#gu-msg:empty,#pr-msg:empty{display:none}.g-erro{color:#9b1c22!important;font-weight:600}
+#dlg-guardar label{display:block;font-weight:600;font-size:14px;margin:8px 0 4px}#dlg-guardar input{width:100%;font:16px var(--f-b);padding:9px 10px;border:1px solid #7d918f;border-radius:8px;color:var(--ink);background:var(--paper)}
+/* os botões do PRAD ficam sempre à vista, no pé do formulário */
+#dlg-prad{padding-bottom:0}.pr-pe{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--line);margin:0 -18px;padding:6px 18px 10px;z-index:1}.pr-pe .botoes{margin:4px 0 0}.pr-pe .botoes button{min-height:44px}.pr-pe #pr-msg{margin:2px 0;font-size:13px}
 #relatorio{display:none}
 @media print{
   @page{size:A4;margin:14mm}
@@ -233,8 +250,8 @@ table.zonas small{color:var(--muted);font-size:11px;white-space:nowrap}
 </style>
 </head>
 <body>
-<div id="mapa" aria-label="Mapa de satélite"></div>
-<div class="topo"><b>Monitor de Regeneração</b><div class="sep"></div><span>prévia · GEO HORUS</span></div>
+<div id="mapa" role="region" aria-label="Mapa de satélite"></div>
+<div class="topo"><b>Regenera</b><div class="sep"></div><span>prévia · GEO HORUS</span></div>
 
 <section class="ficha" id="ficha" aria-live="polite">
   <button class="puxador" id="puxador" type="button" aria-label="Aumentar ou diminuir o painel"></button>
@@ -248,13 +265,23 @@ table.zonas small{color:var(--muted);font-size:11px;white-space:nowrap}
   <div id="p-inicio" hidden>
     <h1>Diagnóstico e acompanhamento de áreas em recuperação, direto do satélite</h1>
     <p class="sub">Escolha uma área. A ferramenta cruza 7 bases abertas e devolve, em segundos, o <b>diagnóstico</b> (potencial de regeneração e estratégia, pelos critérios do roteiro da Embrapa) e o <b>acompanhamento</b> (está voltando ou não, desde 2017).</p>
-    <div class="lista-ex" id="lista-ex"></div>
     <div class="botoes">
       <button class="forte" id="b-desenhar">Desenhar uma área</button>
-      <label class="bt" for="arq">Abrir KML, KMZ ou GeoJSON</label>
+      <button id="b-arq">Abrir KML, KMZ ou GeoJSON</button>
       <input type="file" id="arq" accept=".kml,.kmz,.geojson,.json" hidden>
     </div>
-    <p class="sub">Na barra à direita do mapa<span class="cel-so"> (no celular, toque no lápis para abrir)</span>: polígono, retângulo, linha (vira faixa, ex.: APP de rio) e ponto (vira círculo, ex.: nascente). Depois dá para <b>editar os cantos, mover ou apagar</b> a área, e o estudo refaz sozinho.</p>
+    <h2 id="ex-h">Exemplos prontos</h2>
+    <div class="lista-ex" id="lista-ex"></div>
+    <section id="minhas" aria-labelledby="minhas-h">
+      <h2 id="minhas-h" tabindex="-1">Minhas áreas</h2>
+      <p class="sub" id="minhas-vazio">Nenhuma ainda. Desenhe ou abra uma área e toque em <b>Guardar esta área</b>: ela volta aqui com as respostas de campo, o projeto e o formulário do PRAD.</p>
+      <ul id="minhas-lista"></ul>
+      <p class="fonte" id="minhas-aviso"><b>Ficam só neste aparelho</b>, neste navegador. Se você limpar os dados do navegador ou passar muitos dias sem abrir a página, elas podem sumir: baixe uma cópia de vez em quando.</p>
+      <div class="botoes"><button type="button" id="b-ma-baixar">Baixar minhas áreas</button><button type="button" id="b-ma-abrir">Abrir cópia</button><input type="file" id="ma-arq" accept=".json" hidden></div>
+      <p class="fonte" id="minhas-arq">O arquivo leva tudo o que você preencheu, inclusive nome, CPF ou CNPJ e CAR: guarde com cuidado. As fotos não vão junto.</p>
+      <p class="sub" id="minhas-msg" role="status"></p>
+    </section>
+    <p class="sub" id="dica-desenho">Na barra à direita do mapa<span class="cel-so"> (no celular, toque no lápis para abrir)</span>: polígono, retângulo, linha (vira faixa, ex.: APP de rio) e ponto (vira círculo, ex.: nascente). Depois dá para <b>editar os cantos, mover ou apagar</b> a área, e o estudo refaz sozinho.</p>
     <div hidden>
     </div>
     <p class="sub" data-jan="murici">O estudo completo roda em qualquer ponto do município de Murici (AL), 418 km², o município-base desta prévia (linha branca). Desenhe a área ou abra um KML. Fora de Murici, em qualquer lugar do Brasil, sai o meio físico e a situação legal com bases oficiais. Os exemplos ficam dentro da Estação Ecológica de Murici, que é terra pública.</p>
@@ -273,6 +300,8 @@ table.zonas small{color:var(--muted);font-size:11px;white-space:nowrap}
   </div>
 
   <div id="p-res" hidden>
+    <div class="botoes g-barra"><button type="button" id="b-voltar">‹ Todas as áreas</button><button type="button" class="forte" id="b-guardar">Guardar esta área</button><button type="button" id="b-renomear" hidden>Renomear</button></div>
+    <p class="fonte" id="g-estado"></p>
     <h1 id="r-nome">Área</h1>
     <p class="sub" id="r-desc"></p>
     <figure class="foto" id="r-foto" hidden><img alt="" loading="lazy"><figcaption></figcaption></figure>
@@ -364,6 +393,9 @@ table.zonas small{color:var(--muted);font-size:11px;white-space:nowrap}
         <button id="b-kmz-diag2">Baixar KMZ do diagnóstico</button>
         <button id="b-kmz-proj2">Baixar KMZ do projeto</button>
       </div>
+      <h2>PRAD completo</h2>
+      <p class="sub">Projeto de Recuperação de Área Degradada no modelo do Termo de Referência do Ibama (IN nº 14/2024, Anexo II), montado com tudo o que a plataforma mediu nesta área e o que você preencher: memorial descritivo, cenário ambiental, unidades de projeto, espécies, metas e indicadores, cronogramas e de 6 a 12 mapas em prancha A4.</p>
+      <div class="botoes"><button class="forte" id="b-prad">Montar o PRAD completo (Word ou PDF)</button></div>
       <h2>Viveiros credenciados</h2>
       <p class="sub">Produtores de mudas inscritos no RENASEM (Ministério da Agricultura) no estado e os mais perto desta área, com o número de inscrição e o telefone público das empresas.</p>
       <label class="chk"><input type="checkbox" id="viv-nat"> só nomes de viveiro florestal, ambiental ou de instituição</label>
@@ -371,9 +403,6 @@ table.zonas small{color:var(--muted);font-size:11px;white-space:nowrap}
       <div id="viv-res"></div>
       <p class="fonte">O RENASEM não diz quais espécies cada viveiro tem: ligue e confira a lista do PRAD. Para sementes nativas e coletores, veja também o <a href="https://www.sementesflorestais.org/mapa-das-sementes.html" target="_blank" rel="noopener">Mapa das Sementes</a> e a lista de <a href="https://www.sementesflorestais.org/coletores-e-produtores.html" target="_blank" rel="noopener">coletores e produtores</a> do Comitê Técnico de Sementes Florestais (Abrates).</p>
       <details class="op" id="det-cerca"><summary>Calculadora de cerca (opcional)</summary><div id="cerca-corpo"></div></details>
-      <h2>PRAD completo</h2>
-      <p class="sub">Projeto de Recuperação de Área Degradada no modelo do Termo de Referência do Ibama (IN nº 14/2024, Anexo II), montado com tudo o que a plataforma mediu nesta área e o que você preencher: memorial descritivo, cenário ambiental, unidades de projeto, espécies, metas e indicadores, cronogramas e de 6 a 12 mapas em prancha A4.</p>
-      <div class="botoes"><button class="forte" id="b-prad">Gerar PRAD completo (IN Ibama 14/2024)</button></div>
     </div>
 
     <div class="botoes"><button id="b-outra">Escolher outra área</button></div>
@@ -439,6 +468,13 @@ table.zonas small{color:var(--muted);font-size:11px;white-space:nowrap}
     <button data-est="auto" class="auto"><b>Não sei: o satélite estima</b><small>usa Sentinel-2 e a altura do dossel</small></button>
   </div>
 </dialog>
+<dialog id="dlg-guardar" aria-labelledby="gu-h">
+  <h1 id="gu-h">Guardar esta área</h1>
+  <form id="gu-form"><label for="gu-nome">Nome da área</label><input id="gu-nome" maxlength="80" autocomplete="off" required>
+  <p class="fonte" id="gu-aviso">Fica só neste aparelho, neste navegador, com as respostas de campo, o projeto e o formulário do PRAD. Nada é enviado. Para levar a outro aparelho, use “Baixar minhas áreas” na tela inicial.</p>
+  <p class="fonte g-erro" id="gu-msg" role="alert"></p>
+  <div class="botoes"><button type="button" id="gu-canc">Cancelar</button><button class="forte" id="gu-ok">Guardar</button></div></form>
+</dialog>
 <dialog id="dlg-faixa" aria-labelledby="fx-t">
   <h1 id="fx-t">Faixa ao longo da linha</h1>
   <form method="dialog" class="campo"><label for="fx-v" id="fx-l">Largura de cada lado (m)</label><input id="fx-v" type="number" min="1" max="2000" value="30"></form>
@@ -448,7 +484,8 @@ table.zonas small{color:var(--muted);font-size:11px;white-space:nowrap}
 
 <dialog id="dlg-prad" aria-labelledby="pr-h">
   <h1 id="pr-h">PRAD completo</h1>
-  <p class="sub">Área do PRAD: <b id="pr-area">–</b>. O que ficar em branco sai no PDF com linha para preencher à mão. Nada é enviado: os dados ficam só neste navegador.</p>
+  <p class="sub">Área do PRAD: <b id="pr-area">–</b>. O que ficar em branco sai com uma linha para preencher depois. Nada é enviado: o que você digita fica só neste aparelho, junto com esta área.</p>
+  <div class="nota" id="pr-ult" hidden>Quer aproveitar o último PRAD preenchido (<b id="pr-ult-t"></b>)? Confira tudo depois: os dados são de outro projeto.<div class="botoes"><button type="button" id="pr-ult-bt">Trazer os dados do último PRAD</button></div></div>
   <form class="prf" method="dialog">
     <fieldset><legend>Administrado e imóvel</legend>
       <label>Nome ou razão social<input id="pr-adm" autocomplete="off"></label>
@@ -496,11 +533,11 @@ table.zonas small{color:var(--muted);font-size:11px;white-space:nowrap}
       <p class="sub">Cada resposta ajusta o método de cada parte da área (regras do roteiro da Embrapa, Documentos 373) e a lista de espécies (Flora e Funga do Brasil + registros do GBIF no entorno). O que você já mediu na aba Campo entra sozinho.</p>
       <div id="pr-perguntas"></div>
       <div class="botoes"><button id="pr-esp">Ver espécies sugeridas</button></div>
-      <div id="pr-esp-res"></div>
+      <div id="pr-esp-res" tabindex="0" role="region" aria-label="Espécies sugeridas"></div>
     </details>
   </form>
-  <p class="fonte" id="pr-msg" role="status"></p>
-  <div class="botoes"><button id="pr-canc">Cancelar</button><button id="pr-kml">Arquivos vetoriais (KML)</button><button class="forte" id="pr-gerar">Gerar PRAD (PDF)</button></div>
+  <div class="pr-pe"><p class="fonte" id="pr-msg" role="status"></p>
+  <div class="botoes"><button class="forte" id="pr-word">Baixar em Word</button><button class="forte" id="pr-gerar">Baixar em PDF</button><button id="pr-kml">Contorno (KML)</button><button id="pr-canc">Fechar</button></div></div>
 </dialog>
 
 <div id="relatorio"></div>
@@ -511,12 +548,14 @@ table.zonas small{color:var(--muted);font-size:11px;white-space:nowrap}
 <script src="bases.js"></script>
 <script src="ferramentas.js"></script>
 <script src="solo.js"></script>
+<script src="minhas.js"></script>
 <script src="app.js"></script>
 <script src="car.js"></script>
 <script src="cerca.js"></script>
 <script src="osm.js"></script>
 <script src="protocolo.js"></script>
 <script src="pdf.js"></script>
+<script src="docx.js"></script>
 <script src="prad.js"></script>
 <script src="financeiro.js"></script>
 <script src="entrelinhas.js"></script>
