@@ -1,5 +1,5 @@
 {
- "_como_editar": "Lista feita à mão, toda semana. Só entra vaga com página aberta e lida no dia (campo conferido) e empregador com nome. Vaga com prazo some sozinha no dia seguinte ao prazo; vaga sem prazo some 21 dias depois de 'conferido' se ninguém conferir de novo. Datas em AAAA-MM-DD. Campos *_en = texto em inglês. regiao: br ou mundo. tipo: emprego, concurso, bolsa. modo: remoto, hibrido, presencial. Não inventar salário, visto nem prazo: se a página não diz, o campo fica de fora.",
+ "_como_editar": "Lista feita à mão, toda semana. Só entra vaga com página aberta e lida no dia (campo conferido) e empregador com nome. Vaga com prazo some sozinha no dia seguinte ao prazo; vaga sem prazo some 21 dias depois de 'conferido' se ninguém conferir de novo. Datas em AAAA-MM-DD. Campos *_en = texto em inglês. regiao: br ou mundo. continente (só quando regiao é mundo, obrigatório): eu Europa, na América do Norte, al América Latina, as Ásia, af África, oc Oceania; sem ele a vaga só aparece em Tudo. tipo: emprego, concurso, bolsa. modo: remoto, hibrido, presencial. Não inventar salário, visto nem prazo: se a página não diz, o campo fica de fora.",
  "atualizado": "2026-12-22",
  "areas_lista": [
   {
@@ -235,6 +235,7 @@
   {
    "id": "ecmwf-089",
    "regiao": "mundo",
+   "continente": "eu",
    "pais": "Reino Unido ou Alemanha",
    "pais_en": "UK or Germany",
    "local": "Reading / Bonn",
@@ -260,6 +261,7 @@
   {
    "id": "mpi-jena",
    "regiao": "mundo",
+   "continente": "eu",
    "pais": "Alemanha",
    "pais_en": "Germany",
    "local": "Jena",
@@ -287,6 +289,7 @@
   {
    "id": "wuppertal-gis",
    "regiao": "mundo",
+   "continente": "eu",
    "pais": "Alemanha",
    "pais_en": "Germany",
    "local": "Wuppertal",
@@ -313,6 +316,7 @@
   {
    "id": "pds-kentucky",
    "regiao": "mundo",
+   "continente": "na",
    "pais": "Estados Unidos",
    "pais_en": "United States",
    "local": "Covington, Kentucky",
@@ -337,6 +341,7 @@
   {
    "id": "igic-indiana",
    "regiao": "mundo",
+   "continente": "na",
    "pais": "Estados Unidos",
    "pais_en": "United States",
    "local": "Indiana",
@@ -361,6 +366,7 @@
   {
    "id": "focal-davis",
    "regiao": "mundo",
+   "continente": "na",
    "pais": "Estados Unidos",
    "pais_en": "United States",
    "local": "Davis, Califórnia",
@@ -391,6 +397,7 @@
   {
    "id": "baltimore-gis",
    "regiao": "mundo",
+   "continente": "na",
    "pais": "Estados Unidos",
    "pais_en": "United States",
    "local": "Towson, Maryland",
@@ -413,6 +420,7 @@
   {
    "id": "bbcwt-ecologist",
    "regiao": "mundo",
+   "continente": "eu",
    "pais": "Reino Unido",
    "pais_en": "United Kingdom",
    "local": "Birmingham e Black Country",
@@ -435,6 +443,7 @@
   {
    "id": "tyne-science",
    "regiao": "mundo",
+   "continente": "eu",
    "pais": "Reino Unido",
    "pais_en": "United Kingdom",
    "local": "Corbridge, Inglaterra",
@@ -458,6 +467,7 @@
   {
    "id": "veon-ecologist",
    "regiao": "mundo",
+   "continente": "eu",
    "pais": "Reino Unido",
    "pais_en": "United Kingdom",
    "local": "Perth, Escócia",
@@ -482,6 +492,7 @@
   {
    "id": "ihw-fme",
    "regiao": "mundo",
+   "continente": "eu",
    "pais": "Países Baixos",
    "pais_en": "Netherlands",
    "local": "Amersfoort",
@@ -508,6 +519,7 @@
   {
    "id": "monash-sea-ice",
    "regiao": "mundo",
+   "continente": "oc",
    "pais": "Austrália",
    "pais_en": "Australia",
    "local": "Melbourne",
@@ -532,6 +544,7 @@
   {
    "id": "ramboll-sydney",
    "regiao": "mundo",
+   "continente": "oc",
    "pais": "Austrália",
    "pais_en": "Australia",
    "local": "North Sydney",
