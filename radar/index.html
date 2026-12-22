@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Segurança: a página só roda o próprio radar.js; imagens só daqui, das capas do YouTube e do jsDelivr (repositório do site); moldura só do próprio geohorus.com (mapa). -->
+<!-- Segurança: a página só roda os próprios arquivos .js; imagens só daqui, das capas do YouTube e do jsDelivr (repositório do site); moldura só do próprio geohorus.com (mapa). -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com https://cdn.jsdelivr.net; frame-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Radar GEO HORUS · editais, notícias e videoaulas de restauração, CAR e geoprocessamento</title>
-<meta name="description" content="Editais abertos de restauração, notícias de fontes oficiais, videoaulas e cursos gratuitos de meio ambiente e geoprocessamento. Atualizado todo dia pela GEO HORUS.">
+<title>Radar GEO HORUS · concursos, vagas, editais, eventos, cursos e ferramentas de geo e meio ambiente</title>
+<meta name="description" content="Concursos, vagas, editais, eventos, cursos grátis e ferramentas de geoprocessamento e meio ambiente, com prazo e link da fonte. Atualizado toda semana pela GEO HORUS.">
 <link rel="canonical" href="https://geohorus.com/radar/">
 <link rel="alternate" hreflang="pt-BR" href="https://geohorus.com/radar/">
 <link rel="alternate" hreflang="en" href="https://geohorus.com/radar/en.html">
 <link rel="alternate" hreflang="x-default" href="https://geohorus.com/radar/">
 <meta property="og:title" content="Radar GEO HORUS">
-<meta property="og:description" content="Editais abertos, notícias, videoaulas e cursos gratuitos de restauração, CAR e geoprocessamento. Também em inglês, com chamadas e cursos da Europa e da América do Norte.">
+<meta property="og:description" content="Concursos, vagas, editais, eventos, cursos grátis e ferramentas para quem trabalha com mapa e meio ambiente. Também em inglês.">
 <meta property="og:image" content="https://geohorus.com/img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,6 +48,7 @@ header.top nav a:hover{color:#fff}
 
 .abas{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-top:22px;overflow-x:auto;scrollbar-width:none}
 .abas button{font:600 15px var(--f-body);color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;cursor:pointer;white-space:nowrap}
+.abas a{font:600 15px var(--f-body);color:var(--agua);text-decoration:none;padding:10px 14px;white-space:nowrap}
 .abas button[aria-selected="true"]{color:var(--ink);border-color:var(--red)}
 .abas button .n:empty{display:none}
 .abas button .n{font-size:12px;background:var(--soft);color:var(--ink);border-radius:999px;padding:1px 7px;margin-left:6px}
@@ -112,13 +113,87 @@ footer p{margin:0 0 6px}
 .mapa-moldura iframe{width:100%;height:100%;border:0;display:block}
 @media (max-width:760px){.mapa-moldura{height:62vh}.mapa-card.compacto .mapa-txt{display:flex}.mapa-card{grid-template-columns:1fr}.mapa-card img{height:auto;aspect-ratio:1200/630}}
 @media (max-width:560px){header.top nav{display:none}.lista .card{flex-direction:column}}
+
+/* ---------- Início (portal, 22/12/2026) ---------- */
+:root{--muted:#4F6968;--agua:#1F766C}
+:focus-visible{outline:3px solid #7fd3c3;outline-offset:2px;border-radius:4px}
+.hero{padding:28px 0 4px}
+.abas{gap:2px;margin-top:18px}
+.abas button,.abas a{font-size:14px;padding:12px 9px;color:var(--muted);border-bottom:3px solid transparent}
+.abas a:hover,.abas button:hover{color:var(--ink)}
+.abas button .n{display:none}
+@media (min-width:1000px){.abas{flex-wrap:wrap}}
+#b-tudo{width:100%;font:17px var(--f-body);padding:15px 16px;border:1px solid #9DB4B2;border-radius:12px;background:var(--panel);color:var(--ink);margin-top:18px}
+#p-inicio{padding-top:20px}
+#p-inicio h2,#achados h2{font:800 20px/1.2 var(--f-head);margin:0}
+#p-inicio ul,#achados ul{list-style:none;margin:0;padding:0}
+#p-inicio small,#achados small{display:block;font-size:13px;color:var(--muted)}
+#p-inicio a,#achados a{color:var(--ink);text-decoration-color:#9DBDB8;text-underline-offset:3px;text-decoration-thickness:1px}
+#p-inicio a:hover,#achados a:hover{text-decoration-color:var(--ink)}
+.regua{background:var(--ink);color:#fff;border-radius:14px;overflow:hidden}
+.regua .topo{padding:20px 22px 0}
+.regua .topo p{margin:4px 0 0;color:#BFD8D4;font-size:14px}
+#regua-fita{display:grid;grid-template-columns:repeat(8,1fr);padding:14px 22px 0}
+#regua-fita button{background:none;border:0;border-bottom:4px solid transparent;color:#BFD8D4;padding:10px 0 8px;cursor:pointer;font:500 13px var(--f-body);text-align:left;min-width:0}
+#regua-fita button:hover{background:rgba(255,255,255,.06)}
+#regua-fita button[aria-pressed="true"]{background:rgba(127,211,195,.16);color:#fff;border-color:var(--red)}
+.dias{display:grid;grid-template-columns:repeat(7,1fr);height:calc(var(--alto)*9px + 14px);align-items:end}
+.dia{display:flex;flex-direction:column-reverse;align-items:center;gap:2px;border-left:1px solid #3B6469;padding-bottom:4px;height:100%;background:linear-gradient(#3B6469,#3B6469) bottom/100% 1px no-repeat;border-image:linear-gradient(to top,#5D8589 8px,transparent 8px) 1}
+.dia:first-child{border-image:linear-gradient(to top,#BFD8D4 16px,transparent 16px) 1}
+.dia i{width:7px;height:7px;border-radius:50%;background:#7fd3c3;flex:none}
+#regua-fita button[aria-pressed="true"] .dia i{background:#fff}
+#regua-fita .rot{display:block;padding:5px 0 0 1px;white-space:nowrap}
+.semana{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;padding:16px 22px 14px}
+#regua-qual{font:600 15px var(--f-head);margin:0 0 4px}
+.datas li{display:grid;grid-template-columns:66px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.datas li:first-child{border-top:0}
+.datas .nada{display:block;color:var(--muted)}
+.datas .qd{font:800 15px/1.5 var(--f-head);white-space:nowrap}
+.datas .qd.urg{color:#B81E25}
+.datas .oq{overflow-wrap:anywhere}
+.mais{font:600 14px var(--f-body);color:var(--agua);background:none;border:0;padding:10px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.sec{margin-top:34px}
+#secoes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:8px}
+#secoes a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none}
+#secoes .nome{font:600 17px/1.3 var(--f-head);text-decoration:underline;text-decoration-color:#9DBDB8;text-underline-offset:3px;text-decoration-thickness:1px}
+#secoes a:hover .nome{text-decoration-color:var(--ink)}
+#secoes .qt{font:800 17px/1.3 var(--f-head)}
+#secoes .desc{grid-column:1/-1;font-size:14px;color:var(--muted)}
+.lado-a-lado{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:34px 40px;margin-top:36px}
+#novas li{padding:14px 0;border-bottom:1px solid var(--line)}
+#novas a{font:600 17px/1.3 var(--f-head)}
+#novas p{margin:4px 0;font-size:14.5px}
+.tudo{display:inline-block;margin-top:12px;font-weight:600;font-size:14px}
+#achados{padding:18px 0 30px}
+#achados section{margin:0 0 22px}
+#achados h2 .qt{font:500 14px var(--f-body);color:var(--muted);margin-left:8px}
+#achados li{padding:10px 0;border-bottom:1px solid var(--line)}
+.email{margin:40px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.email p{margin:6px 0 12px;color:var(--muted);max-width:720px}
+.email form{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.email input[type=email]{flex:1 1 260px;font:16px var(--f-body);padding:11px 12px;border:1px solid var(--line);border-radius:10px}
+.email button{font:600 15px var(--f-body);background:var(--red);color:#fff;border:0;border-radius:10px;padding:13px 18px;cursor:pointer}
+.email button[disabled]{opacity:.6;cursor:wait}
+.email .ok{font-size:13.5px;color:var(--muted);flex-basis:100%;display:flex;gap:8px;align-items:flex-start}
+#p-inicio .email .ok a{color:var(--agua)}
+#em-msg{font-size:14px;margin:10px 0 0;font-weight:600}
+#em-msg.bom{color:#17633D} #em-msg.ruim{color:#9B1B21}
+@media (max-width:760px){
+  #secoes,.lado-a-lado{grid-template-columns:1fr}
+  .regua .topo,#regua-fita,.semana{padding-left:14px;padding-right:14px}
+  .dias{height:calc(var(--alto)*6px + 14px)}
+  .dia i{width:4px;height:4px}.dia{gap:2px}
+  #regua-fita button{font-size:12px}
+  #regua-fita button:nth-child(even):not([aria-pressed="true"]) .rot{visibility:hidden}
+  #regua-fita button[aria-pressed="true"] + button .rot{visibility:hidden}
+}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="marca" href="/">GEO <span>HORUS</span></a>
   <div class="direita">
-    <nav><a href="/" data-t="nav_inicio">Início</a><a href="/mapa-editais/" data-t="nav_mapa">Mapa de editais</a></nav>
+    <nav><a href="/" data-t="nav_inicio">Site da GEO HORUS</a><a href="/mapa-editais/" data-t="nav_mapa">Mapa de editais</a></nav>
     <div class="idioma" role="group" aria-label="Idioma / Language">
       <button type="button" data-lang="pt" aria-pressed="true" lang="pt-BR">PT</button>
       <button type="button" data-lang="en" aria-pressed="false" lang="en">English</button>
@@ -129,7 +204,8 @@ footer p{margin:0 0 6px}
 <main class="wrap">
   <div class="hero">
     <h1>Radar GEO HORUS</h1>
-    <p data-t="sub">Editais abertos de restauração, notícias de fontes oficiais, videoaulas, cursos gratuitos e onde baixar dados abertos de meio ambiente e geoprocessamento. Tudo num lugar, com link para a fonte.</p>
+    <p data-t="sub">Concursos, vagas, editais, eventos, cursos grátis e ferramentas para quem trabalha com mapa e meio ambiente. Com o prazo e o link de quem publicou.</p>
+    <input type="search" id="b-tudo" placeholder="Procurar em tudo (ex.: QGIS)" aria-label="Procurar em tudo">
     <div class="regioes" role="group" aria-label="Região">
       <span class="rot" data-t="ver">Ver oportunidades de:</span>
       <button type="button" data-area="br" aria-pressed="true" data-t="area_br">Brasil</button>
@@ -140,16 +216,49 @@ footer p{margin:0 0 6px}
     <span class="atual" id="atual"><i></i><span id="atual-txt">carregando…</span></span>
   </div>
 
+  <div id="achados" hidden></div>
+
+  <div id="radar-abas">
   <div class="abas" role="tablist" aria-label="Radar">
+    <button role="tab" id="t-inicio" aria-controls="p-inicio" data-aba="inicio"><span data-t="aba_inicio">Início</span></button>
+    <a href="concursos.html" id="l-concursos" data-t="aba_concursos">Concursos</a>
+    <a href="vagas.html" id="l-vagas" data-t="aba_vagas">Vagas</a>
     <button role="tab" id="t-editais" aria-controls="p-editais" data-aba="editais"><span data-t="aba_editais">Editais</span><span class="n" id="n-editais"></span></button>
+    <a href="eventos.html" id="l-eventos" data-t="aba_eventos">Eventos</a>
+    <button role="tab" id="t-cursos" aria-controls="p-cursos" data-aba="cursos"><span data-t="aba_cursos">Cursos grátis</span><span class="n" id="n-cursos"></span></button>
+    <a href="ferramentas.html" id="l-ferramentas" data-t="aba_ferramentas">Ferramentas</a>
+    <a href="tendencias.html" id="l-tendencias" data-t="aba_tendencias">Tendências</a>
+    <button role="tab" id="t-dados" aria-controls="p-dados" data-aba="dados"><span data-t="aba_dados">Dados abertos</span><span class="n" id="n-dados"></span></button>
     <button role="tab" id="t-mapa" aria-controls="p-mapa" data-aba="mapa"><span data-t="aba_mapa">Mapa</span></button>
     <button role="tab" id="t-noticias" aria-controls="p-noticias" data-aba="noticias"><span data-t="aba_noticias">Notícias</span><span class="n" id="n-noticias"></span></button>
     <button role="tab" id="t-videos" aria-controls="p-videos" data-aba="videos"><span data-t="aba_videos">Videoaulas</span><span class="n" id="n-videos"></span></button>
-    <button role="tab" id="t-cursos" aria-controls="p-cursos" data-aba="cursos"><span data-t="aba_cursos">Cursos grátis</span><span class="n" id="n-cursos"></span></button>
-    <button role="tab" id="t-dados" aria-controls="p-dados" data-aba="dados"><span data-t="aba_dados">Dados e ferramentas</span><span class="n" id="n-dados"></span></button>
   </div>
 
-  <section class="painel" role="tabpanel" id="p-editais" aria-labelledby="t-editais">
+  <section class="painel" role="tabpanel" id="p-inicio" aria-labelledby="t-inicio">
+    <div class="regua" id="regua" hidden>
+      <div class="topo"><h2 id="regua-tit"></h2><p id="regua-sub"></p></div>
+      <div id="regua-fita"></div>
+      <div class="semana"><h3 id="regua-qual"></h3><ul class="datas" id="regua-lista"></ul><button type="button" class="mais" id="regua-mais" hidden></button></div>
+    </div>
+    <div class="sec"><h2 data-t="sec_tit">O que tem no Radar</h2><ul id="secoes"></ul></div>
+    <div class="lado-a-lado">
+      <div id="b-novas" hidden><h2 data-t="novas_ini">Saiu de novo</h2><ul id="novas"></ul><a class="tudo" id="todas-novas" href="tendencias.html" data-t="ver_novas">Ver todas as novidades</a></div>
+      <div id="b-eventos" hidden><h2 data-t="ev_ini">Próximos eventos</h2><ul class="datas" id="proximos"></ul><a class="tudo" id="todos-eventos" href="eventos.html" data-t="ver_ev">Ver todos os eventos</a></div>
+    </div>
+    <div class="email" id="caixa-email">
+      <h2>Receba o Radar no e-mail</h2>
+      <p>A cada 15 dias, concursos, vagas, cursos e editais novos, com o link oficial. Sem propaganda de terceiros e sem repassar o seu e-mail. Para sair, é só responder o e-mail.</p>
+      <form id="em-form" novalidate>
+        <input type="email" id="em-email" name="email" autocomplete="email" placeholder="seu@email.com" required aria-label="Seu e-mail">
+        <button type="submit" id="em-btn">Quero receber</button>
+        <label class="ok"><input type="checkbox" id="em-ok" required> <span>Aceito receber a lista da GEO HORUS neste e-mail. Li a <a href="/privacidade/#lista">política de privacidade</a>.</span></label>
+        <input type="text" name="site" id="em-site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      </form>
+      <p id="em-msg" role="status"></p>
+    </div>
+  </section>
+
+  <section class="painel" role="tabpanel" id="p-editais" aria-labelledby="t-editais" hidden>
     <p class="nota" id="ed-nota"></p>
     <div class="grade" id="ed-lista"></div>
     <h2 class="sub" data-t="novas_tit">Chamadas que apareceram nas fontes</h2>
@@ -193,10 +302,13 @@ footer p{margin:0 0 6px}
 
   <section class="painel" role="tabpanel" id="p-dados" aria-labelledby="t-dados" hidden>
     <p class="nota" id="dad-nota"></p>
+    <p class="nota"><a id="dad-ferr" href="ferramentas.html" data-t="dad_ferr">Procura um programa ou um plugin? Veja a lista de ferramentas.</a></p>
     <div class="filtros" id="dad-paises" aria-label="País"></div>
     <div class="filtros" id="dad-filtros" aria-label="Tema"></div>
     <div class="grade" id="dad-lista"></div>
   </section>
+
+  </div>
 
   <div class="chamada">
     <p id="cta-txt"><strong>Achou um edital ou tem um problema com CAR, georreferenciamento ou licença?</strong> A GEO HORUS ajuda a montar o mapa, a proposta e a documentação.</p>
@@ -209,6 +321,8 @@ footer p{margin:0 0 6px}
   <p id="fontes"></p>
   <p>GEO HORUS · Paulo Santos Neto, <span data-t="geografo">geógrafo</span> · <a href="/">geohorus.com</a> · <a href="mailto:paulo@geohorus.com">paulo@geohorus.com</a> · <a href="/privacidade/">Privacidade</a></p>
 </div></footer>
-<script src="radar.js" defer></script>
+<script src="comum.js" defer></script>
+<script src="inicio.js" defer></script>
+<script src="radar-20261222.js" defer></script>
 </body>
 </html>

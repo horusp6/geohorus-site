@@ -1,0 +1,629 @@
+{
+ "_como_editar": "Concursos e seleções públicas de geo e ambiente no Brasil. A página concursos.html junta esta lista com os itens de tipo 'concurso' do vagas.json (sem repetir id; se o id está aqui, vale o daqui). situacao: aberto, em_breve, previsto, suspenso; aberto e em_breve são recalculados pelas datas abre/prazo, e o vencido some sozinho no dia seguinte. previsto = sem edital, com ato oficial ou duas fontes; dizer em obs em que pé está e a data. uf: sigla ou BR. Nada de prazo, vaga ou salário sem fonte. Reconferir toda semana, porque prazo é prorrogado e concurso é suspenso.",
+ "atualizado": "2026-12-22",
+ "concursos": [
+  {
+   "id": "ima-sc-2026",
+   "situacao": "em_breve",
+   "titulo": "Geógrafo, geólogo, biólogo, técnico em agrimensura e engenheiros ambiental, florestal e agrônomo",
+   "orgao": "Instituto do Meio Ambiente de Santa Catarina (IMA-SC)",
+   "uf": "SC",
+   "local": "Santa Catarina",
+   "esfera": "estadual",
+   "tipo": "efetivo",
+   "nivel": [
+    "tecnico",
+    "superior"
+   ],
+   "areas": [
+    "geo",
+    "ambiental",
+    "agraria",
+    "geologia"
+   ],
+   "vagas": "1 geógrafo, 1 geólogo, 1 biólogo, 1 técnico de campo; cadastro de reserva para agrimensura, eng. ambiental, florestal e agronômica",
+   "paga": "R$ 7.810 (técnico) e R$ 12.300 (superior), mais R$ 550 de alimentação",
+   "pede": "Curso técnico ou graduação do cargo, registro profissional e CNH B",
+   "taxa": "R$ 100 (técnico) e R$ 160 (superior)",
+   "abre": "2027-01-05",
+   "prazo": "2027-01-11",
+   "prova": "2027-02-14",
+   "obs": "A inscrição foi suspensa em 19/12 por problema técnico e reabre por uma semana em janeiro.",
+   "link": "https://concursos.furb.br/concurso/584-instituto-do-meio-ambiente-de-santa-catarina-concurso",
+   "edital": "https://anexos-r2.selecao.net.br/uploads/342/concursos/584/anexos/fb2ba614-9929-4cd2-8532-4b711d55a131.pdf",
+   "fonte": "Site da FURB (banca)",
+   "conferido": "2026-12-22"
+  },
+  {
+   "id": "santa-luzia-mg-2026",
+   "situacao": "aberto",
+   "titulo": "Geógrafo, geólogo, topógrafo, técnico em geoprocessamento, fiscal ambiental e engenheiros ambiental, florestal, agrimensor e agrônomo",
+   "orgao": "Prefeitura de Santa Luzia",
+   "uf": "MG",
+   "local": "Santa Luzia, MG",
+   "esfera": "municipal",
+   "tipo": "efetivo",
+   "nivel": [
+    "tecnico",
+    "superior"
+   ],
+   "areas": [
+    "geo",
+    "ambiental",
+    "agraria",
+    "geologia"
+   ],
+   "vagas": "4 eng. ambiental, 3 topógrafo, 1 eng. florestal, 1 geólogo, 1 biólogo, 1 técnico em geoprocessamento, 1 fiscal ambiental; cadastro de reserva para geógrafo, agrimensor, agrônomo e técnico ambiental",
+   "paga": "R$ 2.835,04 (técnico em geoprocessamento e topógrafo), R$ 3.809,85 (fiscal ambiental, técnico ambiental e biólogo), R$ 5.235,94 (geógrafo e geólogo), R$ 8.461,51 (engenheiros)",
+   "pede": "Curso técnico ou graduação do cargo e registro ativo no conselho; o técnico em geoprocessamento pede só a qualificação técnica",
+   "taxa": "R$ 95 a R$ 150",
+   "abre": "2026-12-17",
+   "prazo": "2027-01-15",
+   "prova": "2027-03-14",
+   "obs": "O quadro de cargos mudou na 3ª retificação, de 16/12. A inscrição fecha às 17h do último dia.",
+   "link": "https://cotec.fadenor.com.br/informacoes/36/",
+   "edital": "https://anexos-r2.selecao.net.br/uploads/846/concursos/36/anexos/e7460bd2-5852-41fe-bff8-f8dd9a76ebc3.pdf",
+   "fonte": "Site da COTEC/Fadenor (banca) e Anexo I da 3ª retificação",
+   "conferido": "2026-12-22"
+  },
+  {
+   "id": "itu-sp-2026",
+   "situacao": "aberto",
+   "titulo": "Geógrafo, biólogo, topógrafo, técnico em agrimensura, fiscal de meio ambiente e engenheiros ambiental, florestal e agrônomo",
+   "orgao": "Prefeitura de Itu",
+   "uf": "SP",
+   "local": "Itu, SP",
+   "esfera": "municipal",
+   "tipo": "efetivo",
+   "nivel": [
+    "tecnico",
+    "superior"
+   ],
+   "areas": [
+    "geo",
+    "ambiental",
+    "agraria"
+   ],
+   "vagas": "1 por cargo, mais cadastro de reserva",
+   "paga": "R$ 4.936,01 (superior), R$ 4.120,18 (técnico em agrimensura), R$ 2.889,51 (topógrafo), R$ 2.492,97 (fiscal)",
+   "pede": "Geógrafo: bacharelado, registro e 5 anos de experiência em geoprocessamento; demais cargos: curso da área e, em geral, registro",
+   "taxa": "R$ 74 (superior) e R$ 62 (técnico)",
+   "abre": "2026-11-27",
+   "prazo": "2027-02-15",
+   "prova": "2027-03-21",
+   "obs": "A inscrição fecha às 16h do último dia.",
+   "link": "https://www.igecs.org.br",
+   "fonte": "Edital 02/2026 (cópia) e duas notícias com as mesmas datas",
+   "conferido": "2026-12-22"
+  },
+  {
+   "id": "tijucas-sc-2026",
+   "situacao": "aberto",
+   "titulo": "Geógrafo e técnico em topografia",
+   "orgao": "Prefeitura de Tijucas",
+   "uf": "SC",
+   "local": "Tijucas, SC",
+   "esfera": "municipal",
+   "tipo": "efetivo",
+   "nivel": [
+    "tecnico",
+    "superior"
+   ],
+   "areas": [
+    "geo"
+   ],
+   "vagas": "1 geógrafo e 1 técnico em topografia, mais cadastro de reserva",
+   "paga": "R$ 4.179,98 por 30h (geógrafo) e R$ 3.612,01 por 40h (técnico)",
+   "pede": "Graduação em Geografia com registro, ou ensino médio com formação técnica em topografia ou agrimensura",
+   "taxa": "R$ 160 (geógrafo) e R$ 110 (técnico)",
+   "abre": "2026-11-24",
+   "prazo": "2027-01-05",
+   "prova": "2027-01-31",
+   "obs": "A inscrição fecha às 16h do último dia.",
+   "link": "https://univali.selecao.net.br/informacoes/48/",
+   "fonte": "Site da Univali (banca) e Edital 03/2026 (cópia)",
+   "conferido": "2026-12-22"
+  },
+  {
+   "id": "jandira-sp-2026",
+   "situacao": "aberto",
+   "titulo": "Engenheiro florestal, engenheiro ambiental, biólogo, topógrafo e agente de defesa ambiental",
+   "orgao": "Prefeitura de Jandira",
+   "uf": "SP",
+   "local": "Jandira, SP",
+   "esfera": "municipal",
+   "tipo": "efetivo",
+   "nivel": [
+    "medio",
+    "superior"
+   ],
+   "areas": [
+    "ambiental",
+    "geo"
+   ],
+   "vagas": "1 eng. florestal, 1 biólogo, 1 topógrafo, 1 agente de defesa ambiental; cadastro de reserva para eng. ambiental",
+   "paga": "R$ 6.812,14 (engenheiros, 30h), R$ 6.190 (biólogo), R$ 3.850,33 (topógrafo), R$ 2.316,84 (agente)",
+   "pede": "Graduação e registro no conselho; topógrafo com ensino médio, curso de topografia ou agrimensura e registro; agente com ensino médio",
+   "taxa": "R$ 115 (superior) e R$ 80 (médio)",
+   "abre": "2026-11-16",
+   "prazo": "2027-01-04",
+   "prova": "2027-02-21",
+   "obs": "Os cargos de nível médio fazem prova em 28/02.",
+   "link": "https://www.vunesp.com.br",
+   "fonte": "Edital 01/2026 (cópia) e duas notícias com as mesmas datas",
+   "conferido": "2026-12-22"
+  },
+  {
+   "id": "claudio-mg-2027",
+   "situacao": "em_breve",
+   "titulo": "Fiscal de meio ambiente, técnico em meio ambiente e engenheiro ambiental",
+   "orgao": "Prefeitura de Cláudio",
+   "uf": "MG",
+   "local": "Cláudio, MG",
+   "esfera": "municipal",
+   "tipo": "efetivo",
+   "nivel": [
+    "tecnico",
+    "superior"
+   ],
+   "areas": [
+    "ambiental"
+   ],
+   "vagas": "2 fiscais e 1 técnico; cadastro de reserva para eng. ambiental",
+   "paga": "R$ 6.419,22 (fiscal e engenheiro) e R$ 3.015,66 (técnico)",
+   "pede": "Fiscal e engenheiro: graduação da área, registro e CNH B; técnico: curso técnico da área",
+   "taxa": "R$ 100 (superior) e R$ 80 (técnico)",
+   "abre": "2027-02-01",
+   "prazo": "2027-03-02",
+   "prova": "2027-04-04",
+   "obs": "A inscrição fecha às 16h do último dia.",
+   "link": "https://novo.ibgpconcursos.com.br",
+   "fonte": "PCI Concursos e Ache Concursos, com as mesmas datas",
+   "conferido": "2026-12-22"
+  },
+  {
+   "id": "santa-teresa-es-2026",
+   "situacao": "aberto",
+   "titulo": "Engenheiro ambiental, engenheiro agrônomo, biólogo, técnico em meio ambiente e técnico agrícola",
+   "orgao": "Prefeitura de Santa Teresa",
+   "uf": "ES",
+   "local": "Santa Teresa, ES",
+   "esfera": "municipal",
+   "tipo": "efetivo",
+   "nivel": [
+    "tecnico",
+    "superior"
+   ],
+   "areas": [
+    "ambiental",
+    "agraria"
+   ],
+   "vagas": "2 técnicos em meio ambiente e 1 para cada um dos outros cargos",
+   "paga": "R$ 2.935 (superior) e R$ 1.730 (técnico), por 30h, mais R$ 800 de alimentação",
+   "pede": "Graduação ou curso técnico da área e registro no conselho",
+   "taxa": "R$ 57 (superior) e R$ 46 (técnico)",
+   "abre": "2026-12-09",
+   "prazo": "2027-01-14",
+   "prova": "2027-02-14",
+   "obs": "Os dois cargos de engenheiro têm também prova discursiva.",
+   "link": "https://www.access.org.br",
+   "fonte": "Edital 01/2026 (cópia) e duas notícias com as mesmas datas",
+   "conferido": "2026-12-22"
+  },
+  {
+   "id": "canapi-al-2026",
+   "situacao": "aberto",
+   "titulo": "Engenheiro de meio ambiente",
+   "orgao": "Prefeitura de Canapi",
+   "uf": "AL",
+   "local": "Canapi, AL",
+   "esfera": "municipal",
+   "tipo": "efetivo",
+   "nivel": [
+    "superior"
+   ],
+   "areas": [
+    "ambiental"
+   ],
+   "vagas": "1 vaga",
+   "paga": "R$ 2.500 por 20h",
+   "pede": "Graduação em Engenharia Ambiental e registro no conselho",
+   "taxa": "R$ 120",
+   "abre": "2026-12-11",
+   "prazo": "2027-01-11",
+   "prova": "2027-03-07",
+   "obs": "O boleto pode ser pago até 12/01.",
+   "link": "https://ipge.selecao.net.br/informacoes/27/",
+   "fonte": "Site do IPGE (banca) e edital (cópia)",
+   "conferido": "2026-12-22"
+  },
+  {
+   "id": "ufma-professor-2026",
+   "situacao": "aberto",
+   "titulo": "Professor de Geografia, Engenharia Sanitária e Zoologia",
+   "orgao": "Universidade Federal do Maranhão (UFMA)",
+   "uf": "MA",
+   "local": "Grajaú, Pinheiro e Balsas, MA",
+   "esfera": "federal",
+   "tipo": "professor",
+   "nivel": [
+    "superior"
+   ],
+   "areas": [
+    "ensino",
+    "geo",
+    "ambiental"
+   ],
+   "vagas": "2 de Geografia (Grajaú e Pinheiro), 1 de Engenharia Sanitária (Balsas), 1 de Zoologia (Pinheiro)",
+   "paga": "R$ 13.753,96 com doutorado, em dedicação exclusiva",
+   "pede": "Graduação e doutorado conforme a vaga; em Grajaú, doutorado em Geografia",
+   "taxa": "R$ 300",
+   "abre": "2026-12-11",
+   "prazo": "2027-01-06",
+   "prova": "2027-01-25",
+   "obs": "A data da prova é a previsão de início das etapas.",
+   "link": "https://sigrh.ufma.br",
+   "fonte": "Edital 400/2026 (cópia) e notícia",
+   "conferido": "2026-12-22"
+  },
+  {
+   "id": "sao-miguel-dos-milagres-al-2026",
+   "situacao": "aberto",
+   "titulo": "Fiscal ambiental, analista ambiental e topógrafo",
+   "orgao": "Prefeitura de São Miguel dos Milagres",
+   "uf": "AL",
+   "local": "São Miguel dos Milagres, AL",
+   "esfera": "municipal",
+   "tipo": "efetivo",
+   "nivel": [
+    "tecnico",
+    "superior"
+   ],
+   "areas": [
+    "ambiental",
+    "geo"
+   ],
+   "vagas": "8 fiscais ambientais (5 na área aquaviária e 3 na terrestre), 2 analistas ambientais de licenciamento e 1 topógrafo",
+   "taxa": "R$ 125 (superior) e R$ 105 (técnico)",
+   "abre": "2026-11-23",
+   "prazo": "2026-12-23",
+   "prova": "2027-01-31",
+   "obs": "O último dia de inscrição é 23/12/2026.",
+   "link": "https://inbraedem.selecao.net.br/informacoes/4/",
+   "fonte": "Ache Concursos e PCI Concursos, com o mesmo prazo; taxas no edital (cópia)",
+   "conferido": "2026-12-22"
+  },
+  {
+   "id": "mg-unificado-ambiental-previsto",
+   "situacao": "previsto",
+   "titulo": "Analista, gestor e técnico ambiental",
+   "orgao": "Semad, Feam, IEF, Igam, Arsae-MG e Artemig",
+   "uf": "MG",
+   "local": "Minas Gerais",
+   "esfera": "estadual",
+   "tipo": "efetivo",
+   "nivel": [
+    "medio",
+    "superior"
+   ],
+   "areas": [
+    "ambiental",
+    "agua"
+   ],
+   "vagas": "139 analistas ambientais, 86 técnicos ambientais e 51 gestores ambientais",
+   "paga": "R$ 3.620,62 (analista e gestor) e R$ 1.602,84 (técnico)",
+   "obs": "Banca contratada (IBGP) e edital ainda não publicado, segundo notícias de 18 e 19/11/2026.",
+   "link": "https://meioambiente.mg.gov.br",
+   "fonte": "Folha Dirigida (Qconcursos) e Ache Concursos",
+   "conferido": "2026-12-22"
+  },
+  {
+   "id": "sema-inema-ba-previsto",
+   "situacao": "previsto",
+   "titulo": "Especialista e técnico em meio ambiente e recursos hídricos",
+   "orgao": "Sema-BA e Inema",
+   "uf": "BA",
+   "local": "Bahia",
+   "esfera": "estadual",
+   "tipo": "efetivo",
+   "nivel": [
+    "medio",
+    "tecnico",
+    "superior"
+   ],
+   "areas": [
+    "ambiental",
+    "agua"
+   ],
+   "vagas": "60 especialistas (superior) e 50 técnicos (médio/técnico)",
+   "obs": "Comissão formada por portaria conjunta em 29/04/2026; não achamos notícia de banca contratada até 22/12/2026.",
+   "link": "https://www.ba.gov.br/meioambiente",
+   "fonte": "Folha Dirigida (Qconcursos) e Gran Cursos",
+   "conferido": "2026-12-22"
+  },
+  {
+   "id": "sjp-pr-2026",
+   "situacao": "aberto",
+   "titulo": "Engenheiro florestal",
+   "orgao": "Prefeitura de São José dos Pinhais",
+   "uf": "PR",
+   "local": "São José dos Pinhais, PR",
+   "esfera": "municipal",
+   "tipo": "efetivo",
+   "nivel": [
+    "superior"
+   ],
+   "areas": [
+    "ambiental",
+    "agraria"
+   ],
+   "vagas": "Cadastro de reserva",
+   "paga": "R$ 7.259,94, mais R$ 1.250,04 de alimentação",
+   "taxa": "R$ 150",
+   "abre": "2026-12-14",
+   "prazo": "2027-02-11",
+   "prova": "2027-04-04",
+   "obs": "Tem prova objetiva, discursiva e de títulos, em Curitiba ou cidades vizinhas.",
+   "link": "https://www.institutoaocp.org.br/concursos/725",
+   "fonte": "Edital 545/2026 (cópia) e Estratégia Concursos",
+   "conferido": "2026-12-22"
+  },
+  {
+   "id": "extrema-mg-2027",
+   "situacao": "em_breve",
+   "titulo": "Analista ambiental, engenheiro florestal e técnico ambiental",
+   "orgao": "Prefeitura de Extrema",
+   "uf": "MG",
+   "local": "Extrema, MG",
+   "esfera": "municipal",
+   "tipo": "efetivo",
+   "nivel": [
+    "tecnico",
+    "superior"
+   ],
+   "areas": [
+    "ambiental",
+    "agraria"
+   ],
+   "vagas": "1 por cargo",
+   "taxa": "R$ 100 (superior) e R$ 85 (médio)",
+   "abre": "2027-02-10",
+   "prazo": "2027-03-11",
+   "prova": "2027-04-18",
+   "obs": "A inscrição abre e fecha às 16h.",
+   "link": "https://www.institutoconsulplan.org.br",
+   "fonte": "Edital 01/2026 (Instituto Consulplan)",
+   "conferido": "2026-12-22",
+   "paga": "R$ 8.301,13 (analista ambiental), R$ 8.608,68 (engenheiro florestal) e R$ 4.763,54 (técnico ambiental), por 40h",
+   "edital": "https://cdnsite.institutoconsulplan.org.br/concursos/1305/b2b8f7a304f94306989a2e97c076dd52.pdf"
+  },
+  {
+   "id": "uem-pr-2027",
+   "situacao": "em_breve",
+   "titulo": "Geógrafo, biólogo e engenheiro agrônomo",
+   "orgao": "Universidade Estadual de Maringá (UEM)",
+   "uf": "PR",
+   "local": "Paraná",
+   "esfera": "estadual",
+   "tipo": "efetivo",
+   "nivel": [
+    "superior"
+   ],
+   "areas": [
+    "geo",
+    "ambiental",
+    "agraria"
+   ],
+   "vagas": "1 geógrafo, 6 biólogos e 1 eng. agrônomo",
+   "paga": "R$ 7.997,72, mais R$ 876,48 de alimentação",
+   "taxa": "R$ 319,90",
+   "abre": "2027-02-12",
+   "prazo": "2027-03-04",
+   "prova": "2027-04-11",
+   "link": "https://prh.uem.br/res",
+   "fonte": "PCI Concursos e Ache Concursos, com as mesmas datas",
+   "conferido": "2026-12-22",
+   "edital": "https://prh.uem.br/res/concurso-publico/edital-no-486-2026-prh/edital-486-2026-prh-abertura.pdf",
+   "obs": "A vaga de geógrafo está no edital 486/2026."
+  },
+  {
+   "id": "pinhais-pr-2026",
+   "situacao": "aberto",
+   "titulo": "Engenheiro ambiental",
+   "orgao": "Prefeitura de Pinhais",
+   "uf": "PR",
+   "local": "Pinhais, PR",
+   "esfera": "municipal",
+   "tipo": "efetivo",
+   "nivel": [
+    "superior"
+   ],
+   "areas": [
+    "ambiental"
+   ],
+   "vagas": "Cadastro de reserva",
+   "abre": "2026-12-07",
+   "prazo": "2027-01-07",
+   "prova": "2027-01-24",
+   "fonte": "Agrobase (edital) e PCI Concursos, com as mesmas datas",
+   "conferido": "2026-12-22",
+   "link": "https://fafipa.selecao.net.br/concurso/4241-concurso-publico-do-municipio-de-pinhais-pr",
+   "paga": "R$ 7.297,94 por 40h",
+   "taxa": "R$ 150",
+   "obs": "Prova objetiva e prova de títulos. Edital 002/2026."
+  },
+  {
+   "id": "elesbao-veloso-pi-2026",
+   "situacao": "aberto",
+   "titulo": "Fiscal ambiental",
+   "orgao": "Prefeitura de Elesbão Veloso",
+   "uf": "PI",
+   "local": "Elesbão Veloso, PI",
+   "esfera": "municipal",
+   "tipo": "efetivo",
+   "nivel": [
+    "superior"
+   ],
+   "areas": [
+    "ambiental"
+   ],
+   "vagas": "1 vaga, mais cadastro de reserva",
+   "taxa": "R$ 135",
+   "abre": "2026-12-07",
+   "prazo": "2027-01-11",
+   "prova": "2027-02-21",
+   "link": "https://www.legatus.org.br",
+   "fonte": "Agrobase (edital) e PCI Concursos, com as mesmas datas",
+   "conferido": "2026-12-22",
+   "paga": "R$ 3.916 por 40h",
+   "pede": "Ensino superior completo"
+  },
+  {
+   "id": "quiterianopolis-ce-2026",
+   "situacao": "aberto",
+   "titulo": "Fiscal ambiental, topógrafo e técnico agrícola",
+   "orgao": "Prefeitura de Quiterianópolis",
+   "uf": "CE",
+   "local": "Quiterianópolis, CE",
+   "esfera": "municipal",
+   "tipo": "efetivo",
+   "nivel": [
+    "tecnico",
+    "superior"
+   ],
+   "areas": [
+    "ambiental",
+    "geo",
+    "agraria"
+   ],
+   "vagas": "1 técnico agrícola; cadastro de reserva para fiscal ambiental e topógrafo",
+   "abre": "2026-12-11",
+   "prazo": "2027-01-10",
+   "prova": "2027-02-21",
+   "link": "https://www.universidadepatativa.com.br",
+   "fonte": "Gran Cursos e PCI Concursos, com as mesmas datas",
+   "conferido": "2026-12-22",
+   "paga": "R$ 3.242 por 20h (fiscal ambiental), R$ 4.010,53 por 40h (topógrafo), R$ 1.621 por 40h (técnico agrícola)",
+   "taxa": "R$ 150 (superior) e R$ 120 (técnico)",
+   "pede": "Formação do cargo e registro no conselho"
+  },
+  {
+   "id": "famat-tijucas-sc-2026",
+   "situacao": "em_breve",
+   "titulo": "Fiscal ambiental",
+   "orgao": "Fundação do Meio Ambiente de Tijucas (FAMAT)",
+   "uf": "SC",
+   "local": "Tijucas, SC",
+   "esfera": "municipal",
+   "tipo": "efetivo",
+   "nivel": [
+    "superior"
+   ],
+   "areas": [
+    "ambiental"
+   ],
+   "vagas": "1 vaga, mais cadastro de reserva",
+   "paga": "R$ 2.786,65 por 20h",
+   "taxa": "R$ 120",
+   "abre": "2026-12-28",
+   "prazo": "2027-01-27",
+   "prova": "2027-02-14",
+   "fonte": "Site do Instituto Fucap (banca) e PCI Concursos",
+   "conferido": "2026-12-22",
+   "link": "https://institutofucap.selecao.net.br/concurso/216-concurso-publico-0012026-fundacao-do-meio-ambiente-de",
+   "obs": "No mesmo período há seleção temporária para biólogo e engenheiros ambiental, florestal, sanitarista e agrônomo."
+  },
+  {
+   "id": "inea-rj-previsto",
+   "situacao": "previsto",
+   "titulo": "Geógrafo, biólogo, geólogo, técnico ambiental e florestal, e engenheiros ambiental, florestal, sanitarista e agrônomo",
+   "orgao": "Instituto Estadual do Ambiente (INEA)",
+   "uf": "RJ",
+   "local": "Rio de Janeiro",
+   "esfera": "estadual",
+   "tipo": "efetivo",
+   "nivel": [
+    "tecnico",
+    "superior"
+   ],
+   "areas": [
+    "geo",
+    "ambiental",
+    "agua",
+    "geologia"
+   ],
+   "vagas": "6 geógrafos, 20 biólogos, 5 geólogos, 10 técnicos ambientais, 6 técnicos florestais, 4 engenheiros ambientais e 3 florestais (150 no total)",
+   "paga": "R$ 7.183,19 (analista ambiental) e R$ 2.654,48 (técnico), mais auxílio-alimentação",
+   "obs": "Contrato com a FGV saiu no Diário Oficial em 09/12/2026. O edital ainda não tem data.",
+   "link": "https://www.inea.rj.gov.br",
+   "fonte": "Direção Concursos e Estratégia Concursos",
+   "conferido": "2026-12-22"
+  },
+  {
+   "id": "idr-parana-previsto",
+   "situacao": "previsto",
+   "titulo": "Extensão rural e pesquisa agropecuária",
+   "orgao": "IDR-Paraná",
+   "uf": "PR",
+   "local": "Paraná",
+   "esfera": "estadual",
+   "tipo": "efetivo",
+   "nivel": [
+    "superior"
+   ],
+   "areas": [
+    "agraria"
+   ],
+   "vagas": "369 no total, 53 delas para doutores e pesquisadores",
+   "obs": "Fundação Fafipa definida como banca, segundo matéria de 07/12/2026. O edital ainda não tem data.",
+   "link": "https://www.idrparana.pr.gov.br",
+   "fonte": "Estratégia Concursos e Nova Concursos",
+   "conferido": "2026-12-22"
+  },
+  {
+   "id": "mma-previsto",
+   "situacao": "previsto",
+   "titulo": "Analista ambiental",
+   "orgao": "Ministério do Meio Ambiente (MMA)",
+   "uf": "BR",
+   "local": "Brasil",
+   "esfera": "federal",
+   "tipo": "efetivo",
+   "nivel": [
+    "superior"
+   ],
+   "areas": [
+    "ambiental"
+   ],
+   "vagas": "370 vagas pedidas",
+   "obs": "É um pedido ao governo, ainda sem autorização. Informação de 14/12/2026.",
+   "link": "https://www.gov.br/mma/pt-br",
+   "fonte": "Gran Cursos e Estratégia Concursos",
+   "conferido": "2026-12-22"
+  },
+  {
+   "id": "sema-ma-2026",
+   "situacao": "suspenso",
+   "titulo": "Analista ambiental (geógrafo, geoprocessamento e outros) e técnico ambiental",
+   "orgao": "SEMA Maranhão",
+   "uf": "MA",
+   "local": "Maranhão",
+   "esfera": "estadual",
+   "tipo": "efetivo",
+   "nivel": [
+    "medio",
+    "superior"
+   ],
+   "areas": [
+    "geo",
+    "ambiental"
+   ],
+   "vagas": "75 analistas e 35 técnicos, mais cadastro de reserva",
+   "paga": "R$ 6.046,56 (analista)",
+   "obs": "Suspenso pelo Tribunal de Contas do Maranhão em 11/12/2026. As inscrições de janeiro não valem mais e não há data nova.",
+   "link": "https://www.concursosfcc.com.br/",
+   "fonte": "Direção Concursos (14/12) e Notícias Concursos (21/12)",
+   "conferido": "2026-12-22"
+  }
+ ]
+}
