@@ -2,6 +2,7 @@
 """Gera radar/jobs.html (vagas em inglês, geohorus.com/radar/jobs.html) a partir de radar/vagas.html.
 Só troca os textos fixos; os cartões saem do vagas.js, que lê os campos *_en do vagas.json.
 Uso: python3 -I radar/scripts/gerar_jobs.py   (rodar sempre que mexer em radar/vagas.html)"""
+import json
 import re
 from pathlib import Path
 
@@ -29,13 +30,14 @@ e = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + 
 troca('rel="canonical" href="https://geohorus.com/radar/vagas.html"', 'rel="canonical" href="https://geohorus.com/radar/jobs.html"')
 e = re.sub(r'(og:title" content=")[^"]*', r"\1GIS and environmental jobs", e, count=1)
 e = re.sub(r'(og:description" content=")[^"]*', lambda m: m.group(1) + desc, e, count=1)
-troca('<nav><a href="/">Início</a><a href="/radar/">Radar</a><a href="/mapa-editais/">Mapa de editais</a></nav>',
-      '<nav><a href="/">Home</a><a href="/radar/en.html">Radar</a></nav>')
+troca('<nav><a href="/">Site da GEO HORUS</a><a href="/radar/">Radar</a><a href="/mapa-editais/">Mapa de editais</a></nav>',
+      '<nav><a href="/">GEO HORUS website</a><a href="/radar/en.html">Radar</a></nav>')
 troca('aria-label="Idioma"><a href="vagas.html" lang="pt-BR" aria-current="page">PT</a><a href="jobs.html" lang="en">',
       'aria-label="Language"><a href="vagas.html" lang="pt-BR">PT</a><a href="jobs.html" lang="en" aria-current="page">')
 troca("Vagas em geoprocessamento e meio ambiente</h1>", "GIS and environmental jobs</h1>")
 troca("Empregos, concursos e bolsas no Brasil e no mundo, com prazo e link do anúncio. A lista é refeita toda semana e a vaga vencida sai sozinha.",
       "Jobs, fellowships and PhDs in Brazil and worldwide, with closing dates and links to the original advert. The list is redone every week and expired vacancies drop off.")
+e = re.sub(r'<nav class="menu".*?</nav>', lambda m: json.loads((R / "scripts" / "menu_en.json").read_text(encoding="utf-8"))["vagas"], e, count=1, flags=re.S)  # menu feito por gerar_portal.py
 troca("carregando…", "loading…")
 troca('aria-label="Onde"', 'aria-label="Where"')
 troca('aria-label="Área"', 'aria-label="Field"')
@@ -49,7 +51,7 @@ bloco('  <h2 class="sub">', "</main>", '''  <h2 class="sub">More on the Radar</h
   <div class="outras">
     <a href="/radar/en.html#editais"><strong>Open funding calls</strong><span>Restoration, environment and research, with deadlines.</span></a>
     <a href="/radar/en.html#cursos"><strong>Free courses</strong><span>GIS, remote sensing and environment.</span></a>
-    <a href="/radar/en.html#dados"><strong>Data and tools</strong><span>Free GIS software and official open data.</span></a>
+    <a href="tools.html"><strong>Tools</strong><span>Software, plugins and apps, and where to start.</span></a>
   </div>
 ''')
 e = re.sub(r"  <p>A GEO HORUS só divulga.*?</p>", "  <p>GEO HORUS only shares these vacancies. We do not hire for them, take CVs or charge anyone. Each one was checked on the date shown. Confirm the deadline and requirements with the employer, and be wary of any job that asks you for money.</p>", e, count=1)
