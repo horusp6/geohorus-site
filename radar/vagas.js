@@ -1,27 +1,31 @@
 /* Vagas em geoprocessamento e meio ambiente (geohorus.com/radar/vagas.html e, em inglês, jobs.html).
    Dados: vagas.json (feito à mão toda semana, ver _como_editar). Sem biblioteca externa.
-   Link direto: vagas.html?onde=mundo&area=geo  (onde: br, mundo, tudo). Busca: ?q=qgis */
+   Link direto: vagas.html?onde=eu&area=geo  (onde: br, eu, na, al, as, af, oc, tudo; o antigo mundo abre tudo). Busca: ?q=qgis
+   Mexeu aqui? Trocar o ?v= do vagas.js no vagas.html e rodar scripts/gerar_jobs.py (o site guarda .js por um dia). */
 'use strict';
 
 const $ = (id) => document.getElementById(id);
 const EN = document.documentElement.lang === 'en';
 const DIAS_SEM_PRAZO = 21; // vaga sem prazo some se ficar este tempo sem ser conferida
 const T = EN ? {
-  br: 'Brazil', mundo: 'Outside Brazil', tudo: 'All', todas: 'All fields',
+  br: 'Brazil', eu: 'Europe', na: 'North America', al: 'Latin America', as: 'Asia', af: 'Africa', oc: 'Oceania', tudo: 'All', todas: 'All fields',
   emprego: 'Job', concurso: 'Public exam', bolsa: 'Fellowship or PhD', remoto: 'Remote', hibrido: 'Hybrid', presencial: 'On site',
   ate: 'Apply by', abre: 'Opens', semPrazo: 'No closing date given', faltam: (n) => (n === 0 ? 'Closes today' : n === 1 ? 'Closes tomorrow' : `Closes in ${n} days`),
   paga: 'Pay', pede: 'Needs', quem: 'Who', ver: 'See the vacancy', banca: 'Go to the exam board', conferida: 'Checked',
   total: (n) => `${n} ${n === 1 ? 'vacancy' : 'vacancies'}, closest deadline first.`, nada: 'Nothing here with this filter. Try another word or clear a filter.',
   topo: (n, d) => `${n} open vacancies · checked ${d}`, erro: 'Could not load the vacancies. Please reload the page.', semCon: 'offline',
 } : {
-  br: 'Brasil', mundo: 'Fora do Brasil', tudo: 'Tudo', todas: 'Todas as áreas',
+  br: 'Brasil', eu: 'Europa', na: 'América do Norte', al: 'América Latina', as: 'Ásia', af: 'África', oc: 'Oceania', tudo: 'Tudo', todas: 'Todas as áreas',
   emprego: 'Emprego', concurso: 'Concurso', bolsa: 'Bolsa ou doutorado', remoto: 'Remoto', hibrido: 'Híbrido', presencial: 'Presencial',
   ate: 'Até', abre: 'Abre em', semPrazo: 'Sem prazo divulgado', faltam: (n) => (n === 0 ? 'Fecha hoje' : n === 1 ? 'Fecha amanhã' : `Fecha em ${n} dias`),
   paga: 'Paga', pede: 'Pede', quem: 'Quem', ver: 'Ver a vaga', banca: 'Ir ao site da banca', conferida: 'Conferida em',
   total: (n) => `${n} ${n === 1 ? 'vaga' : 'vagas'}, do prazo mais perto para o mais longe.`, nada: 'Nenhuma vaga com esse filtro. Tente outra palavra ou tire um filtro.',
   topo: (n, d) => `${n} vagas abertas · conferidas em ${d}`, erro: 'Não deu para carregar as vagas agora. Recarregue a página.', semCon: 'sem conexão',
 };
-const estado = { onde: EN ? 'mundo' : 'br', area: '', q: '', remoto: false };
+// Ordem dos botões. Região sem vaga aberta não aparece; volta sozinha quando entrar vaga.
+const REGIOES = EN ? ['tudo', 'eu', 'na', 'al', 'as', 'af', 'oc', 'br'] : ['br', 'eu', 'na', 'al', 'as', 'af', 'oc', 'tudo'];
+const INICIAL = EN ? 'tudo' : 'br';
+const estado = { onde: INICIAL, area: '', q: '', remoto: false };
 let VAGAS = [];
 let AREAS = [];
 
@@ -60,8 +64,10 @@ function diasAte(iso) {
 
 const aberta = (v) => (v.prazo ? diasAte(v.prazo) >= 0 : diasAte(v.conferido) >= -DIAS_SEM_PRAZO);
 
+const lugar = (v) => (v.regiao === 'br' ? 'br' : v.continente);
+
 function passa(v, f) {
-  if (f.onde !== 'tudo' && v.regiao !== f.onde) return false;
+  if (f.onde !== 'tudo' && lugar(v) !== f.onde) return false;
   if (f.area && !v.areas.includes(f.area)) return false;
   if (f.remoto && v.modo !== 'remoto' && v.modo !== 'hibrido') return false;
   const termos = semAcento(f.q).split(/\s+/).filter(Boolean);
@@ -74,7 +80,7 @@ const contar = (muda) => VAGAS.filter((v) => passa(v, { ...estado, ...muda })).l
 
 function gravarUrl() {
   const p = new URLSearchParams();
-  if (estado.onde !== (EN ? 'mundo' : 'br')) p.set('onde', estado.onde);
+  if (estado.onde !== INICIAL) p.set('onde', estado.onde);
   if (estado.area) p.set('area', estado.area);
   if (estado.q) p.set('q', estado.q);
   const s = p.toString();
@@ -118,7 +124,7 @@ function cartao(v) {
 const ordem = (v) => (v.abre && diasAte(v.abre) > 0 ? '2' + v.abre : v.prazo ? '0' + v.prazo : '1');
 
 function desenhar() {
-  botoes($('vg-regiao'), ['br', 'mundo', 'tudo'].map((x) => [x, T[x]]), 'onde');
+  botoes($('vg-regiao'), REGIOES.filter((r) => r === 'tudo' || r === estado.onde || VAGAS.some((v) => lugar(v) === r)).map((r) => [r, T[r]]), 'onde');
   botoes($('vg-areas'), [['', T.todas], ...AREAS.filter((a) => a.id === estado.area || contar({ area: a.id })).map((a) => [a.id, campo(a, 'nome')])], 'area');
   const lista = VAGAS.filter((v) => passa(v, estado)).sort((a, b) => ordem(a).localeCompare(ordem(b)));
   $('cur-total').textContent = lista.length ? T.total(lista.length) : T.nada;
@@ -172,7 +178,8 @@ async function iniciar() {
     return;
   }
   const p = new URLSearchParams(location.search);
-  if (['br', 'mundo', 'tudo'].includes(p.get('onde'))) estado.onde = p.get('onde');
+  const onde = p.get('onde') === 'mundo' ? 'tudo' : p.get('onde');
+  if (REGIOES.includes(onde)) estado.onde = onde;
   if (AREAS.some((a) => a.id === p.get('area'))) estado.area = p.get('area');
   estado.q = p.get('q') || '';
   $('vg-busca').value = estado.q;

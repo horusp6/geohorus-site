@@ -20,13 +20,13 @@
 :root{
   --bg:#F3F6F6; --panel:#FFFFFF; --ink:#0B3439; --muted:#56706F; --line:#D5E0DF;
   --soft:#E3EEEC; --agua:#2E8C80; --red:#D8262E;
-  --st-open:#1F7A4D; --st-cont:#2E6FA8; --st-watch:#8A6A1F;
+  --st-open:#1F7A4D; --st-cont:#28639A; --st-watch:#7A5C17; --link:#23766B;
   --f-head:"Archivo","Helvetica Neue",Arial,sans-serif; --f-body:"Inter",system-ui,Arial,sans-serif;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--f-body)}
-a{color:var(--agua)}
+a{color:var(--link)}
 img{max-width:100%;display:block}
 .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
 
@@ -131,6 +131,8 @@ footer p{margin:0 0 6px}
 #em-msg{font-size:14px;margin:10px 0 0;font-weight:600}
 #em-msg.bom{color:var(--st-open)} #em-msg.ruim{color:#9B1B21}
 .mais{display:flex;justify-content:center;margin:18px 0 0}
+.mais .btn{min-height:46px;font-size:15px;cursor:pointer}
+.card:focus{outline:2px solid var(--agua);outline-offset:2px}
 .outras{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:6px 0 30px}
 .outras a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;color:var(--ink)}
 .outras a strong{display:block;font:600 15px var(--f-head);margin-bottom:4px}
@@ -198,6 +200,6 @@ footer p{margin:0 0 6px}
   <p>Lista feita à mão pela GEO HORUS só com cursos gratuitos de governo, Sistema S, universidades e órgãos públicos. Carga horária, prazo e certificado conferidos no site oficial na data indicada; confirme lá antes de se inscrever.</p>
   <p>GEO HORUS · Paulo Santos Neto, geógrafo · <a href="/">geohorus.com</a> · <a href="mailto:paulo@geohorus.com">paulo@geohorus.com</a> · <a href="/privacidade/">Privacidade</a></p>
 </div></footer>
-<script src="cursos.js" defer></script>
+<script src="cursos-20261223.js" defer></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 
 Página pública da GEO HORUS (rota planejada: geohorus.com/mapa-editais/). O Worker do site busca estes arquivos na branch `main` e serve cada um com o tipo certo.
 
-- `index.html` + `app-AAAAMMDD.js` (hoje `app-20261215d.js`): a página (Leaflet 1.9.4 pelo cdnjs). O Worker guarda .js por 24h e ignora `?v=`: ao mudar o código, renomeie o arquivo com a data e troque o `<script src>` no index.html.
+- `index.html` + `app-AAAAMMDD.js` (hoje `app-20261222.js`): a página (Leaflet 1.9.4 pelo cdnjs). O Worker guarda .js por 24h e ignora `?v=`: ao mudar o código, renomeie o arquivo com a data e troque o `<script src>` no index.html.
 - `base.json`: contorno dos estados, biomas, semiárido, terras indígenas e as comunidades.
 - `editais.json`: editais e listas oficiais de municípios. **É o único arquivo da conferência de 15 em 15 dias.** Edital com prazo vencido some da página sozinho no dia seguinte ao prazo.
 - Ao abrir, um pop-up pergunta o que a pessoa quer ver (terras indígenas, quilombos, assentamentos, reservas/territórios tradicionais ou tudo), o estado, se quer só lugares com edital aberto e se quer as camadas ambientais. Nada de pontos é desenhado antes dessa escolha. A escolha fica salva no navegador.
@@ -124,3 +124,12 @@ Só o editais.json mudou (64 editais).
 - Abertos: Secma/MA prêmio de Pontos e Pontões de Cultura (até 28/12/2026); FCMS audiovisual MS 029 a 031/2026 (até 04/02/2027, conferido só no jornal A Crítica ⚠️).
 - Acompanhar: PSA Comunidades Tradicionais da Semad/GO.
 - PB e RN: os sites do governo não abriram nem da nuvem nem do Predator em 15/12/2026; nada conferido. MT e DF: nada estadual aberto achado.
+
+## 22/12/2026: listas por estado e mesmas contas do Radar
+
+- As duas listas de editais (aba Editais e janela) ganharam o filtro **Estado**, ligado ao estado do mapa. Edital com recorte de municípios, estados ou biomas só aparece nos estados que alcança; sem recorte conhecido aparece sempre (`serveUF`).
+- O número do botão "Editais" é o de **abertos** (com prazo ou fluxo contínuo) com os filtros de agora. O total de abertos do mapa não inclui os itens com `"mapa": false`, que ficam só no Radar; a nota da aba Editais diz quantos são.
+- Dia de hoje e dias que faltam contados pelo dia de Brasília (antes, depois das 21h o edital do dia já sumia, e o último dia aparecia como "falta 1 dia").
+- Link `?edital=` de edital encerrado, fora do mapa ou que saiu da lista abre a janela com um aviso.
+- "Ver editais cadastrados", na tela inicial, voltou a abrir a lista.
+- JS = `app-20261222.js` (`app-20261215g.js` fica 1 dia por causa do cache; `d`, `e` e `f` já podem ser apagados).
