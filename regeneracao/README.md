@@ -95,3 +95,5 @@ Adapta os 3 critérios do Monitor da Recuperação do MapBiomas (factsheet de 23
 Qualquer polígono do Brasil via Google Earth Engine; MapBiomas (cobertura 1985–2024, Fogo, vegetação secundária) e Alerta; CAR/SICAR e embargos públicos; validação com drone e parcelas (protocolos estaduais do PRA).
 
 Responsável técnico: Paulo Santos Neto, geógrafo · GEO HORUS · geohorus.com
+
+- Os `.js` alterados em 23/12/2026 têm a data no nome porque o site guarda `.js` por um dia. Mexeu num deles: salve com data nova e troque no `index.html`.
