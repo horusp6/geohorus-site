@@ -24,16 +24,13 @@ const T = {
     sub: 'Concursos, vagas, editais, eventos, cursos grátis e ferramentas para quem trabalha com mapa e meio ambiente. Com o prazo e o link de quem publicou.',
     ver: 'Ver oportunidades de:', area_br: 'Brasil', area_eu: 'Europa', area_na: 'América do Norte',
     nota_fora: 'Lista curta de chamadas e cursos, conferida na fonte oficial. Os títulos das notícias e dos vídeos ficam no idioma de cada fonte.',
-    aba_mapa: 'Mapa de editais', mapa_tit: 'Mapa de comunidades e editais de restauração',
+    aba_mapa: 'Mapa', mapa_tit: 'Mapa de comunidades e editais de restauração',
     mapa_txt: 'Assentamentos, quilombos, territórios tradicionais e terras indígenas do Brasil todo, a vegetação em volta e os editais abertos que podem financiar a restauração em cada lugar. Só dado público, com a fonte.',
     mapa_abrir: 'Abrir o mapa', mapa_aqui: 'Carregar o mapa aqui', mapa_full: 'Ampliar o mapa ↗',
     mapa_peso: 'O mapa só carrega quando você pede. No celular ele abre em tela cheia, que é melhor para mexer com o dedo.',
-    mapa_num: (n, e) => [`${n} comunidades e territórios`, '27 estados', `${e} editais abertos ligados a lugares do mapa`],
+    mapa_num: (n, e, r) => [`${n} comunidades e territórios`, '27 estados', `${e} editais abertos ligados a lugares do mapa` + (r ? ` (mais ${r} só na aba Editais)` : '')],
     mapa_alt: 'Prévia do mapa: Brasil com biomas e pontos de comunidades',
-    dm_sel: 'Novo', dm_btn: 'Abrir o mapa',
-    dm_tit: 'Mapa de editais de restauração', dm_sub: 'Veja no mapa as comunidades e os territórios do Brasil e quais editais abertos podem financiar a restauração em cada lugar. Busque pela sua cidade.',
-    dm_tit_eu: 'Mapa da Europa: áreas protegidas e chamadas', dm_sub_eu: 'Quanto de cada país da União Europeia já é protegido e quais chamadas de restauração estão abertas. Toque num país para ver o número.',
-    aba_mapa_eu: 'Mapa da Europa', mapa_tit_eu: 'Europa: áreas protegidas e chamadas de restauração',
+    aba_mapa_eu: 'Mapa', mapa_tit_eu: 'Europa: áreas protegidas e chamadas de restauração',
     mapa_txt_eu: 'Quanto de cada país da União Europeia já é área protegida (Natura 2000 e áreas nacionais) e as chamadas abertas que financiam restauração. Versão simples, só com dado oficial.',
     mapa_num_eu: (e) => ['27 países da UE', 'área protegida: Eurostat 2024', e === 1 ? '1 chamada aberta agora' : `${e} chamadas abertas agora`],
     aba_editais: 'Editais', aba_noticias: 'Notícias', aba_videos: 'Videoaulas', aba_cursos: 'Cursos grátis', aba_dados: 'Dados abertos', aba_vagas: 'Vagas',
@@ -44,6 +41,11 @@ const T = {
     ed_nota_br: 'Editais conferidos pela GEO HORUS na fonte oficial. Edital com prazo vencido sai da lista sozinho. Leia sempre o edital oficial antes de montar uma proposta.',
     ed_nota_fora: 'Chamadas de financiamento conferidas pela GEO HORUS na fonte oficial. A lista é curta e não cobre tudo: leia sempre a página oficial antes de montar uma proposta.',
     conferida_em: 'Lista conferida em ',
+    ed_conta: (n, prazo, cont, breve, fora) => `${n === 1 ? '1 edital aberto' : n + ' editais abertos'} agora` + (prazo && cont ? `: ${prazo} com prazo e ${cont} em fluxo contínuo` : '') + (breve ? `, e ${breve} que ${breve === 1 ? 'abre' : 'abrem'} em breve` : '') + '.'
+      + (fora ? ` No mapa aparecem ${n - fora}; ${fora === 1 ? 'o outro é prêmio ou chamada' : `os outros ${fora} são prêmios ou chamadas`} sem ligação com um lugar.` : ''),
+    acomp_tit: (n) => `Para acompanhar (${n})`, acomp_nota: 'Programas sem chamada aberta hoje. Servem para se preparar para a próxima edição.',
+    ver_mais: { editais: 'Ver mais editais', noticias: 'Ver mais notícias', videos: 'Ver mais videoaulas', cursos: 'Ver mais cursos', dados: 'Ver mais da lista', acomp: 'Ver mais para acompanhar' }, ver_acomp: 'Ver os editais para acompanhar',
+    faltam_n: (n) => ` (faltam ${n})`,
     novas_tit: 'Chamadas que apareceram nas fontes', novas_nota: 'Encontradas pelo robô nas notícias das fontes oficiais. Ainda não conferidas pela GEO HORUS.',
     vid_nota: 'Vídeos novos de canais oficiais. O vídeo abre no YouTube, no canal de quem fez.',
     cur_nota: 'Cursos gratuitos de meio ambiente e geoprocessamento oferecidos por governo, órgãos públicos, universidades e organismos internacionais. A inscrição é feita no site de cada um.',
@@ -65,7 +67,7 @@ const T = {
     dados_nota: 'Onde baixar dados abertos oficiais: limites, imagens de satélite, relevo, vegetação, água, solo, áreas protegidas e mais. Cada link leva ao site oficial de quem produz o dado.',
     dados_nota_eu: 'Onde baixar dados abertos oficiais da Europa, com destaque para Portugal e Espanha. Cada link leva ao site oficial de quem produz o dado.',
     dados_todos: 'Todos', dados_tudo_pais: 'Todos os países', ver_dados: 'Abrir o site oficial', em_breve: 'Em breve',
-    nao_conferido: '⚠️ Link ainda não conferido pela GEO HORUS', sem_dados: 'Lista em breve.', erro_dados: 'Não deu para carregar a lista agora.',
+    nao_conferido: '⚠️ Link ainda não conferido pela GEO HORUS', sem_dados: 'Lista em breve.', sem_dados_filtro: 'Nada com esses dois filtros juntos. Tire um deles.', erro_dados: 'Não deu para carregar a lista agora.',
     tipo_ferramenta: 'Programa', tipo_dados: 'Dados',
     ver_cursos: 'Ver os cursos', sem_cursos: 'Cursos em breve.', erro_cursos: 'Não deu para carregar os cursos agora.',
     cta_br: ['Achou um edital ou tem um problema com CAR, georreferenciamento ou licença?', ' A GEO HORUS ajuda a montar o mapa, a proposta e a documentação.'],
@@ -79,16 +81,13 @@ const T = {
     ver: 'Show opportunities in:', area_br: 'Brazil', area_eu: 'Europe', area_na: 'North America',
     nota_br_en: 'Brazilian listings come from Brazilian sources and stay in Portuguese.',
     nota_fora: 'A short list of calls and courses, checked at the official source. News and video titles stay in each source’s language.',
-    aba_mapa: 'Funding map (Brazil)', mapa_tit: 'Map of rural communities and restoration funding in Brazil',
+    aba_mapa: 'Map (Brazil)', mapa_tit: 'Map of rural communities and restoration funding in Brazil',
     mapa_txt: 'Agrarian reform settlements, quilombola communities, traditional territories and Indigenous lands across Brazil, the vegetation around them, and the open calls that could fund restoration in each place. Public data only, every layer with its source. The map itself is in Portuguese.',
     mapa_abrir: 'Open the map', mapa_aqui: 'Load the map here', mapa_full: 'Open the full map ↗',
     mapa_peso: 'The map loads only when you ask for it. On a phone it opens full screen, which works better with a finger.',
-    mapa_num: (n, e) => [`${n} communities and territories`, '27 states', `${e} open calls linked to places on the map`],
+    mapa_num: (n, e, r) => [`${n} communities and territories`, '27 states', `${e} open calls linked to places on the map` + (r ? ` (plus ${r} only in the Funding calls tab)` : '')],
     mapa_alt: 'Map preview: Brazil with biomes and community points',
-    dm_sel: 'New', dm_btn: 'Open the map',
-    dm_tit: 'Map of restoration funding in Brazil', dm_sub: 'See Brazil’s rural communities and territories on a map, and which open calls could fund restoration in each place. Search for any town.',
-    dm_tit_eu: 'Europe map: protected land and funding calls', dm_sub_eu: 'How much of each EU country is already protected, and which restoration calls are open. Tap a country to see its figure.',
-    aba_mapa_eu: 'Europe map', mapa_tit_eu: 'Europe: protected land and restoration funding',
+    aba_mapa_eu: 'Map', mapa_tit_eu: 'Europe: protected land and restoration funding',
     mapa_txt_eu: 'How much of each EU country is already protected (Natura 2000 plus national areas) and which restoration funding calls are open. A simple version, official data only.',
     mapa_num_eu: (e) => ['27 EU countries', 'protected land: Eurostat 2024', e === 1 ? '1 call open now' : `${e} calls open now`],
     aba_editais: 'Funding calls', aba_noticias: 'News', aba_videos: 'Video lessons', aba_cursos: 'Free courses', aba_dados: 'Open data', aba_vagas: 'Jobs',
@@ -99,6 +98,11 @@ const T = {
     ed_nota_br: 'Brazilian calls checked by GEO HORUS at the official source, shown as published (in Portuguese). Calls drop off the list when the deadline passes.',
     ed_nota_fora: 'Funding calls checked by GEO HORUS at the official source. The list is short and not complete, so always read the official page before you write a proposal.',
     conferida_em: 'List checked on ',
+    ed_conta: (n, prazo, cont, breve, fora) => `${n === 1 ? '1 call' : n + ' calls'} open now` + (prazo && cont ? `: ${prazo} with a deadline and ${cont} rolling` : '') + (breve ? `, and ${breve} opening soon` : '') + '.'
+      + (fora ? ` The map shows ${n - fora}; the other ${fora === 1 ? 'one is a prize or call' : `${fora} are prizes or calls`} not tied to a place.` : ''),
+    acomp_tit: (n) => `Watch list (${n})`, acomp_nota: 'Programmes with no open call today. Useful to get ready for the next round.',
+    ver_mais: { editais: 'Show more calls', noticias: 'Show more news', videos: 'Show more videos', cursos: 'Show more courses', dados: 'Show more of the list', acomp: 'Show more of the watch list' }, ver_acomp: 'Show the watch list',
+    faltam_n: (n) => ` (${n} left)`,
     novas_tit: 'Calls spotted in the sources', novas_nota: 'Found by the robot in official news feeds. Not yet checked by GEO HORUS.',
     vid_nota: 'New videos from official channels. Each video opens on YouTube, on the channel that made it.',
     cur_nota: 'Free courses on environment and geospatial work from governments, public agencies, universities and international organisations. You sign up on each provider’s site.',
@@ -120,7 +124,7 @@ const T = {
     dados_nota: 'Where to download official open data: boundaries, satellite imagery, elevation, land cover, water, soil, protected areas and more. Every link goes to the official source.',
     dados_nota_eu: 'Where to download official open data in Europe, with a focus on Portugal and Spain. Every link goes to the official source.',
     dados_todos: 'All', dados_tudo_pais: 'All countries', ver_dados: 'Open the official site', em_breve: 'Coming soon',
-    nao_conferido: '⚠️ Link not yet checked by GEO HORUS', sem_dados: 'List coming soon.', erro_dados: 'The list could not load right now.',
+    nao_conferido: '⚠️ Link not yet checked by GEO HORUS', sem_dados: 'List coming soon.', sem_dados_filtro: 'Nothing matches both filters. Clear one of them.', erro_dados: 'The list could not load right now.',
     tipo_ferramenta: 'Software', tipo_dados: 'Data',
     ver_cursos: 'See the courses', sem_cursos: 'Courses coming soon.', erro_cursos: 'The courses could not load right now.',
     cta_br: ['Working on a project in Brazil?', ' GEO HORUS does satellite mapping, land and environmental data and field surveys in Northeast Brazil.'],
@@ -188,7 +192,33 @@ function lerJson(url) {
   if (!cache[url]) cache[url] = fetch(url, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); });
   return cache[url];
 }
-function vazio(alvo, msg) { alvo.replaceChildren(el('div', { class: 'vazio' }, msg)); }
+function vazio(alvo, msg) { alvo.replaceChildren(el('div', { class: 'vazio' }, msg)); if (alvo.botaoMais) alvo.botaoMais.hidden = true; }
+/* listas longas: mostra os 10 primeiros e um botão "Ver mais" que traz de 10 em 10.
+   Recebe a lista INTEIRA já filtrada; o filtro vale para tudo, não só para o que está na tela.
+   Devolve mostrar(n), que abre até o item n (link direto para um item). */
+const PASSO = 10;
+function emPartes(alvo, cards, chave, inicial = PASSO) {
+  let vistos = 0;
+  if (!alvo.botaoMais) {
+    alvo.botaoMais = el('button', { type: 'button', class: 'btn mais' });
+    alvo.after(alvo.botaoMais);
+  }
+  const btn = alvo.botaoMais;
+  const mostrar = (n) => {
+    alvo.append(...cards.slice(vistos, n));
+    vistos = Math.max(vistos, Math.min(n, cards.length));
+    btn.hidden = vistos >= cards.length;
+    btn.textContent = vistos ? t('ver_mais')[chave] + t('faltam_n')(cards.length - vistos) : t('ver_acomp');
+  };
+  btn.onclick = () => {
+    const primeiro = cards[vistos];
+    mostrar(vistos + PASSO);
+    primeiro.tabIndex = -1; primeiro.focus({ preventScroll: true }); // teclado e leitor de tela continuam de onde a lista parou
+  };
+  alvo.replaceChildren();
+  mostrar(inicial);
+  return mostrar;
+}
 /* item do robô vale para a região escolhida? "int" aparece em Europa e América do Norte */
 function daArea(it) { const a = it.area || 'br'; return a === area || (a === 'int' && area !== 'br'); }
 
@@ -198,6 +228,7 @@ const temMapa = () => area === 'br' || area === 'eu'; // Brasil: mapa de comunid
 const temDados = () => area === 'br' || area === 'eu'; // Dados e ferramentas: Brasil e Europa (América do Norte ainda não tem)
 const abasDaArea = () => ABAS.filter((a) => (a !== 'mapa' || temMapa()) && (a !== 'dados' || temDados()));
 function abrir(aba) {
+  if (aba.startsWith('edital-')) aba = 'editais'; // link direto para um edital
   if (!abasDaArea().includes(aba)) aba = 'inicio';
   for (const a of ABAS) {
     $('t-' + a).setAttribute('aria-selected', String(a === aba));
@@ -206,7 +237,6 @@ function abrir(aba) {
   }
   $('t-mapa').hidden = !temMapa();
   $('t-dados').hidden = !temDados();
-  destaque(aba);
   $('t-mapa').firstElementChild.textContent = t(area === 'eu' ? 'aba_mapa_eu' : 'aba_mapa');
   $('l-concursos').hidden = lang === 'en' || area !== 'br'; // concurso é só do Brasil
   if (aba === 'mapa') mapa();
@@ -289,30 +319,67 @@ function cardChamada(c) {
     el('div', { class: 'acoes' }, aExterno(c.link, t('ler_chamada'), 'btn cheio')));
 }
 
+// chamada "em breve" com data de abertura que já chegou vira aberta sozinha (igual ao mapa da Europa)
+const abriu = (c) => (c.status === 'em_breve' && /^\d{4}-\d\d-\d\d$/.test(c.abre || '') && c.abre <= hoje ? { ...c, status: 'aberto' } : c);
+const estaAberto = (e) => e.status === 'aberto' || e.status === 'continuo'; // mesma conta do mapa de editais
+/* "Para acompanhar" fica separado dos abertos: não conta no número da aba. O bloco nasce aqui, sem depender do HTML. */
+function blocoAcompanhar() {
+  let b = $('ed-acomp');
+  if (!b) {
+    b = el('div', { id: 'ed-acomp' }, el('h2', { class: 'sub' }), el('p', { class: 'nota' }), el('div', { class: 'grade' }));
+    ($('ed-lista').botaoMais || $('ed-lista')).after(b);
+  }
+  return b;
+}
 async function editais() {
   const alvo = $('ed-lista');
   const nota = $('ed-nota');
+  const daqui = area + lang;
   nota.textContent = area === 'br' ? t('ed_nota_br') : t('ed_nota_fora');
   try {
-    let lista, atualizado, cards;
-    if (area === 'br') {
-      const E = await lerJson('../mapa-editais/editais.json');
-      lista = (E.editais || []).filter((e) => !(e.status === 'aberto' && e.prazo && e.prazo < hoje)).sort(ordenar);
-      atualizado = E.atualizado; cards = lista.map(cardEditalBr);
-    } else {
-      const I = await lerJson('internacional.json');
-      lista = (I.chamadas || []).filter((c) => (c.area === area || c.area === 'int') && !(c.status === 'aberto' && c.prazo && c.prazo < hoje)).sort(ordenar);
-      atualizado = I.atualizado; cards = lista.map(cardChamada);
-    }
-    $('n-editais').textContent = lista.filter((e) => e.status !== 'acompanhar').length || '';
-    if (!lista.length) return vazio(alvo, t('sem_editais'));
-    alvo.replaceChildren(...cards);
-    if (atualizado) nota.prepend(t('conferida_em') + data(atualizado) + '. ');
+    const br = area === 'br';
+    const J = await lerJson(br ? '../mapa-editais/editais.json' : 'internacional.json');
+    if (daqui !== area + lang) return; // trocou de região ou idioma enquanto lia
+    const lista = (br ? J.editais || [] : (J.chamadas || []).filter((c) => c.area === area || c.area === 'int').map(abriu))
+      .filter((e) => !(e.status === 'aberto' && e.prazo && e.prazo < hoje)).sort(ordenar); // prazo vencido some sozinho
+    const card = (e) => { const c = (br ? cardEditalBr : cardChamada)(e); c.id = 'edital-' + e.id; return c; };
+    const abertos = lista.filter(estaAberto);
+    const breve = lista.filter((e) => e.status === 'em_breve').length;
+    const partes = [lista.filter((e) => e.status !== 'acompanhar').map(card), lista.filter((e) => e.status === 'acompanhar').map(card)];
+    $('n-editais').textContent = abertos.length || '';
+    if (!lista.length) { if ($('ed-acomp')) $('ed-acomp').hidden = true; return vazio(alvo, t('sem_editais')); }
+    let mais = null;
+    if (partes[0].length) mais = emPartes(alvo, partes[0], 'editais'); else vazio(alvo, t('sem_editais'));
+    const ac = blocoAcompanhar();
+    ac.hidden = !partes[1].length;
+    ac.children[0].textContent = t('acomp_tit')(partes[1].length);
+    ac.children[1].textContent = t('acomp_nota');
+    // com muitos editais abertos, os de acompanhar começam fechados e o botão abre a lista
+    const maisAc = emPartes(ac.children[2], partes[1], 'acomp', partes[0].length > PASSO ? 0 : PASSO);
+    if (abertos.length || breve) nota.prepend(t('ed_conta')(abertos.length, abertos.filter((e) => e.status === 'aberto').length, abertos.filter((e) => e.status === 'continuo').length, breve, abertos.filter((e) => e.mapa === false).length) + ' ');
+    if (J.atualizado) nota.prepend(t('conferida_em') + data(J.atualizado) + '. ');
+    irAoItem(partes, [mais, maisAc]);
   } catch (err) {
     $('n-editais').textContent = '';
     vazio(alvo, t('erro_editais'));
   }
 }
+/* link direto para um edital: /radar/#edital-<id>. Abre a lista até ele, mesmo que esteja depois dos 10 primeiros. */
+let AO_ITEM = () => {};
+function irAoItem(partes, abrirAte) {
+  AO_ITEM = () => {
+    const id = location.hash.slice(1);
+    if (!id.startsWith('edital-')) return;
+    partes.forEach((cards, i) => {
+      const n = cards.findIndex((c) => c.id === id);
+      if (n < 0) return;
+      abrirAte[i](n + 1);
+      cards[n].tabIndex = -1; cards[n].scrollIntoView({ block: 'start' }); cards[n].focus({ preventScroll: true });
+    });
+  };
+  AO_ITEM();
+}
+window.addEventListener('hashchange', () => AO_ITEM());
 
 /* ---------- Notícias e vídeos (do robô) ---------- */
 let NOV = null;
@@ -330,7 +397,7 @@ function desenharNoticias() {
   const base = noticiasDaArea();
   const lista = base.filter((n) => filtro === 'todos' ? true : filtro === 'regiao' ? n.regiao : (n.temas || []).includes(filtro));
   if (!lista.length) return vazio($('not-lista'), base.length ? t('sem_filtro') : t('sem_noticias'));
-  $('not-lista').replaceChildren(...lista.map(itemNoticia));
+  emPartes($('not-lista'), lista.map(itemNoticia), 'noticias');
 }
 function montarFiltros() {
   const box = $('filtros');
@@ -354,7 +421,9 @@ function cardVideo(v) {
   const link = id ? 'https://www.youtube.com/watch?v=' + id : v.link;
   const capa = id ? el('img', { src: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, alt: '', loading: 'lazy', width: '480', height: '270' }) : null;
   const meta = el('div', { class: 'meta' }, el('span', {}, data(v.data)), el('span', {}, '·'), el('span', {}, v.fonte_nome || v.fonte));
-  return el('article', { class: 'card video' }, capa ? aExterno(link, capa) : null, el('h3', {}, aExterno(link, v.titulo)), meta);
+  const aCapa = capa ? aExterno(link, capa) : null;
+  if (aCapa) { aCapa.tabIndex = -1; aCapa.setAttribute('aria-hidden', 'true'); } // repete o link do título logo abaixo
+  return el('article', { class: 'card video' }, aCapa, el('h3', {}, aExterno(link, v.titulo)), meta);
 }
 
 async function novidades() {
@@ -382,7 +451,7 @@ async function novidades() {
   montarFiltros();
   desenharNoticias();
 
-  if (vids.length) $('vid-lista').replaceChildren(...vids.map(cardVideo)); else vazio($('vid-lista'), area === 'br' ? t('sem_videos') : t('sem_videos_fora'));
+  if (vids.length) emPartes($('vid-lista'), vids.map(cardVideo), 'videos'); else vazio($('vid-lista'), area === 'br' ? t('sem_videos') : t('sem_videos_fora'));
 
   // chamadas vistas nas fontes, ainda sem conferência: ficam embaixo dos editais conferidos
   const novas = nots.filter((n) => n.chamada).slice(0, 8);
@@ -420,7 +489,7 @@ async function cursos() {
         el('p', { class: 'txt' }, 'Agronomia, engenharia ambiental, civil, florestal, recursos hídricos, defesa civil, clima, dados e mais. Curso por curso, com carga horária e prazo.'),
         el('div', { class: 'acoes' }, el('a', { class: 'btn cheio', href: 'cursos.html' }, 'Ver os cursos da minha área'))));
     }
-    alvo.replaceChildren(...cards);
+    emPartes(alvo, cards, 'cursos');
     // filtro simples só no Brasil, onde há cursos públicos daqui e internacionais
     if (area !== 'br') { box.replaceChildren(); return; }
     const ops = [['', t('cur_todos')], ['cur_br', t('cur_br')], ['cur_int', t('cur_int')]];
@@ -429,7 +498,7 @@ async function cursos() {
       const b = ev.target.closest('button[data-f]');
       if (!b) return;
       for (const x of box.children) x.setAttribute('aria-pressed', String(x === b));
-      for (const card of cards) card.hidden = !(b.dataset.f === '' || card.dataset.g === b.dataset.f);
+      emPartes(alvo, cards.filter((c) => b.dataset.f === '' || c.dataset.g === b.dataset.f), 'cursos');
     };
   } catch (err) {
     box.replaceChildren();
@@ -445,7 +514,7 @@ async function dados() {
   const box = $('dad-filtros');
   const boxPais = $('dad-paises');
   $('dad-nota').textContent = t(area === 'eu' ? 'dados_nota_eu' : 'dados_nota');
-  if (!temDados()) { box.replaceChildren(); boxPais.replaceChildren(); alvo.replaceChildren(); $('n-dados').textContent = ''; return; }
+  if (!temDados()) { box.replaceChildren(); boxPais.replaceChildren(); alvo.replaceChildren(); if (alvo.botaoMais) alvo.botaoMais.hidden = true; $('n-dados').textContent = ''; return; }
   try {
     const D = await lerJson('dados.json');
     const nomeTema = (k) => ((D.temas || {})[k] || [k, k])[lang === 'en' ? 1 : 0];
@@ -470,10 +539,13 @@ async function dados() {
         campo(x, 'aviso') ? el('div', { class: 'meta aviso' }, '⚠️ ' + campo(x, 'aviso')) : null,
         rodape, acoes);
     });
-    alvo.replaceChildren(...cards);
+    emPartes(alvo, cards, 'dados');
     // filtros: tema (sempre) e país (só Europa); os dois se somam
     let fTema = '', fPais = '';
-    const aplicar = () => { for (const c of cards) c.hidden = !((fTema === '' || c.dataset.tema === fTema) && (fPais === '' || c.dataset.pais === fPais)); };
+    const aplicar = () => {
+      const passam = cards.filter((c) => (fTema === '' || c.dataset.tema === fTema) && (fPais === '' || c.dataset.pais === fPais));
+      if (passam.length) emPartes(alvo, passam, 'dados'); else vazio(alvo, t('sem_dados_filtro'));
+    };
     const temas = Object.keys(D.temas || {}).filter((k) => lista.some((x) => x.tema === k));
     const botoes = (alvoBox, ops, cb) => {
       alvoBox.replaceChildren(...ops.map(([k, rot], i) => el('button', { type: 'button', 'data-f': k, 'aria-pressed': String(i === 0) }, rot)));
@@ -502,22 +574,6 @@ const N_COMUNIDADES = 14051; // base.json de 28/11/2026 (27 estados)
 const mapaUrl = (embed) => area === 'eu'
   ? `../mapa-editais/europa.html?lang=${lang}${embed ? '&embed=1' : ''}`
   : `../mapa-editais/${embed ? '?embed=1&edital=abertos' : ''}`; // dentro do Radar já abre nos lugares com edital aberto (sem o pop-up inicial)
-const DM_IMG = { br: 'https://cdn.jsdelivr.net/gh/horusp6/geohorus-site@3b2d11f73e5febcc680ed20f35dfc3ed87ceb2fb/img/mapa-editais-previa.webp',
-  eu: 'https://cdn.jsdelivr.net/gh/horusp6/geohorus-site@7e1303161004e50efdf8c656c1678dcb9928db18/img/mapa-europa-previa.webp' };
-function destaque(aba) { // cartão grande do mapa, acima das abas (Paulo, 13/12: mapa mais visível)
-  const d = $('destaque-mapa'); if (!d) return;
-  d.hidden = !temMapa() || aba === 'mapa';
-  if (d.hidden) return;
-  const eu = area === 'eu';
-  const img = $('dm-img'); if (img.getAttribute('src') !== DM_IMG[area]) img.src = DM_IMG[area];
-  img.alt = t(eu ? 'mapa_tit_eu' : 'mapa_alt');
-  $('dm-tit').textContent = t(eu ? 'dm_tit_eu' : 'dm_tit');
-  $('dm-sub').textContent = t(eu ? 'dm_sub_eu' : 'dm_sub');
-}
-document.getElementById('destaque-mapa')?.addEventListener('click', (ev) => {
-  ev.preventDefault(); history.replaceState(null, '', location.pathname + location.search + '#mapa'); abrir('mapa');
-  $('t-mapa').scrollIntoView({ behavior: 'smooth', block: 'start' });
-});
 function carregarMapa() {
   const box = $('mapa-moldura');
   const src = mapaUrl(true);
@@ -547,16 +603,18 @@ async function mapa() {
     let abertos = 0;
     try {
       const I = await lerJson('internacional.json');
-      abertos = (I.chamadas || []).filter((c) => (c.area === 'eu' || c.area === 'int') && (c.status === 'aberto' || c.status === 'continuo') && !(c.prazo && c.prazo < hoje)).length;
+      abertos = (I.chamadas || []).map(abriu).filter((c) => (c.area === 'eu' || c.area === 'int') && estaAberto(c) && !(c.prazo && c.prazo < hoje)).length;
     } catch { /* conta fica zerada */ }
     num = t('mapa_num_eu')(abertos);
   } else {
-    let abertos = 0;
+    let abertos = 0, soLista = 0;
     try {
       const E = await lerJson('../mapa-editais/editais.json');
-      abertos = (E.editais || []).filter((e) => e.mapa !== false && (e.status === 'aberto' || e.status === 'continuo') && !(e.prazo && e.prazo < hoje)).length;
+      const ab = (E.editais || []).filter((e) => estaAberto(e) && !(e.prazo && e.prazo < hoje));
+      soLista = ab.filter((e) => e.mapa === false).length;
+      abertos = ab.length - soLista;
     } catch { /* conta fica sem o número */ }
-    num = t('mapa_num')(N_COMUNIDADES.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-GB'), abertos);
+    num = t('mapa_num')(N_COMUNIDADES.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-GB'), abertos, soLista);
   }
   $('mapa-num').replaceChildren(...num.map((x) => el('span', { class: 'tag' }, x)));
   if (area !== (eu ? 'eu' : 'br')) return; // trocou de região enquanto lia

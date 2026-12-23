@@ -23,13 +23,13 @@
 :root{
   --bg:#F3F6F6; --panel:#FFFFFF; --ink:#0B3439; --muted:#56706F; --line:#D5E0DF;
   --soft:#E3EEEC; --agua:#2E8C80; --red:#D8262E;
-  --st-open:#1F7A4D; --st-cont:#2E6FA8; --st-watch:#8A6A1F;
+  --st-open:#1F7A4D; --st-cont:#28639A; --st-watch:#7A5C17; --link:#23766B;
   --f-head:"Archivo","Helvetica Neue",Arial,sans-serif; --f-body:"Inter",system-ui,Arial,sans-serif;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--f-body)}
-a{color:var(--agua)}
+a{color:var(--link)}
 img{max-width:100%;display:block}
 .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
 
@@ -58,7 +58,7 @@ header.top nav a:hover{color:#fff}
 @media (max-width:760px){.destaque-mapa{grid-template-columns:1fr}.destaque-mapa img{min-height:0;aspect-ratio:1200/630;height:auto}.dm-txt{padding:16px 18px}}
 .abas{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-top:22px;overflow-x:auto;scrollbar-width:none}
 .abas button{font:600 15px var(--f-body);color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;cursor:pointer;white-space:nowrap}
-.abas a{font:600 15px var(--f-body);color:var(--agua);text-decoration:none;padding:10px 14px;white-space:nowrap}
+.abas a{font:600 15px var(--f-body);color:var(--link);text-decoration:none;padding:10px 14px;white-space:nowrap}
 .abas button[aria-selected="true"]{color:var(--ink);border-color:var(--red)}
 .abas button .n:empty{display:none}
 .abas button .n{font-size:12px;background:var(--soft);color:var(--ink);border-radius:999px;padding:1px 7px;margin-left:6px}
@@ -93,6 +93,10 @@ dt{color:var(--muted)} dd{margin:0}
 .lista .card .corpo{display:flex;flex-direction:column;gap:6px;min-width:0}
 .video img{aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--soft)}
 .sub{font:600 15px var(--f-head);margin:26px 0 10px}
+.btn.mais{display:block;width:100%;max-width:420px;min-height:46px;margin:16px auto 0;font-size:15px;cursor:pointer}
+.btn.mais[hidden]{display:none}
+article.card:focus{outline:2px solid var(--agua);outline-offset:2px}
+#ed-acomp{margin-top:30px}
 .vazio{color:var(--muted);font-size:14px;padding:18px;border:1px dashed var(--line);border-radius:12px;background:var(--panel)}
 
 .chamada{margin:8px 0 34px;background:var(--ink);color:#fff;border-radius:14px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
@@ -305,7 +309,7 @@ footer p{margin:0 0 6px}
 
   <section class="painel" role="tabpanel" id="p-noticias" aria-labelledby="t-noticias" hidden>
     <p class="nota" id="not-nota" hidden></p>
-    <div class="filtros" id="filtros" aria-label="Filtro"></div>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtro"></div>
     <div class="lista" id="not-lista"></div>
   </section>
 
@@ -316,15 +320,15 @@ footer p{margin:0 0 6px}
 
   <section class="painel" role="tabpanel" id="p-cursos" aria-labelledby="t-cursos" hidden>
     <p class="nota" data-t="cur_nota">Cursos gratuitos de meio ambiente e geoprocessamento oferecidos por governo, órgãos públicos, universidades e organismos internacionais. A inscrição é feita no site de cada um.</p>
-    <div class="filtros" id="cur-filtros" aria-label="Filtro"></div>
+    <div class="filtros" id="cur-filtros" role="group" aria-label="Filtro"></div>
     <div class="grade" id="cur-lista"></div>
   </section>
 
   <section class="painel" role="tabpanel" id="p-dados" aria-labelledby="t-dados" hidden>
     <p class="nota" id="dad-nota"></p>
     <p class="nota"><a id="dad-ferr" href="ferramentas.html" data-t="dad_ferr">Procura um programa ou um plugin? Veja a lista de ferramentas.</a></p>
-    <div class="filtros" id="dad-paises" aria-label="País"></div>
-    <div class="filtros" id="dad-filtros" aria-label="Tema"></div>
+    <div class="filtros" id="dad-paises" role="group" aria-label="País"></div>
+    <div class="filtros" id="dad-filtros" role="group" aria-label="Tema"></div>
     <div class="grade" id="dad-lista"></div>
   </section>
 
@@ -343,6 +347,6 @@ footer p{margin:0 0 6px}
 </div></footer>
 <script src="comum.js" defer></script>
 <script src="inicio.js" defer></script>
-<script src="radar-20261223.js" defer></script>
+<script src="radar-20261223b.js" defer></script>
 </body>
 </html>
