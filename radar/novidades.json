@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-20T15:17Z",
+ "atualizado": "2026-12-22T16:55Z",
  "_aviso": "Gerado pelo robô radar/scripts/atualizar_radar.py. Não editar à mão: para tirar um item, use 'ocultar' em fontes.json.",
  "temas": {
   "restauracao": "Restauração",
@@ -18,6 +18,97 @@
   "desmatamento": "Deforestation and fire"
  },
  "noticias": [
+  {
+   "titulo": "Ibama e UNODC promovem simpósio nacional para fortalecer o combate ao desmatamento nos biomas brasileiros",
+   "link": "https://www.gov.br/ibama/pt-br/assuntos/noticias/2026/ibama-e-unodc-promovem-simposio-nacional-para-fortalecer-o-combate-ao-desmatamento-nos-biomas-brasileiros",
+   "data": "2026-12-22",
+   "fonte": "ibama",
+   "fonte_nome": "Ibama",
+   "temas": [
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Dias com ondas de calor crescem 700% em 40 anos no Brasil",
+   "link": "https://oeco.org.br/externo/dias-com-ondas-de-calor-crescem-700-em-40-anos-no-brasil/",
+   "data": "2026-12-22",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Copernicus Sentinel-3B unavailability notice for Lunar Calibration planned on 24 December 2026 [DOY 358]",
+   "link": "https://dataspace.copernicus.eu/news/2026-12-22-copernicus-sentinel-3b-unavailability-notice-lunar-calibration-planned-24-december",
+   "data": "2026-12-22",
+   "fonte": "cdse",
+   "fonte_nome": "Copernicus Data Space",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu"
+  },
+  {
+   "titulo": "Pará quer mais 14 milhões de cabeças de gado, mas não avança na rastreabilidade desses animais",
+   "link": "https://oeco.org.br/reportagens/para-quer-mais-14-milhoes-de-cabecas-de-gado-mas-nao-avanca-na-rastreabilidade-desses-animais/",
+   "data": "2026-12-21",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Empresa apoiada pelo Governo de Alagoas leva segundo lugar em prêmio nacional",
+   "link": "https://www.fapeal.br/2026/12/micelium-premiada-finep/",
+   "data": "2026-12-21",
+   "fonte": "fapeal",
+   "fonte_nome": "FAPEAL",
+   "temas": [
+    "editais"
+   ],
+   "regiao": true,
+   "chamada": true,
+   "area": "br"
+  },
+  {
+   "titulo": "Dois terços da área desmatada no Brasil desde 2019 têm ação de fiscalização ou autorização, mostra MapBiomas",
+   "link": "https://brasil.mapbiomas.org/dois-tercos-da-area-desmatada-no-brasil-desde-2019-tem-acao-de-fiscalizacao-ou-autorizacao-mostra-mapbiomas/",
+   "data": "2026-12-21",
+   "fonte": "mapbiomas",
+   "fonte_nome": "MapBiomas",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Copernicus Sentinel-1D Data Unavailability on 18 December 2026",
+   "link": "https://dataspace.copernicus.eu/news/2026-12-21-copernicus-sentinel-1d-data-unavailability-18-december-2026",
+   "data": "2026-12-21",
+   "fonte": "cdse",
+   "fonte_nome": "Copernicus Data Space",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu"
+  },
   {
    "titulo": "Ibama e Sesai realizam ação conjunta para avaliar a qualidade da água do rio Bacajá, no Pará",
    "link": "https://www.gov.br/ibama/pt-br/assuntos/noticias/2026/ibama-e-sesai-realizam-acao-conjunta-para-avaliar-a-qualidade-da-agua-do-rio-bacaja-no-para",
@@ -93,6 +184,19 @@
     "desmatamento"
    ],
    "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Minutos da Ciência destaca aumento de calor na Terra e pico do El Niño para janeiro de 2027",
+   "link": "https://www.fapeal.br/2026/12/minutos-da-ciencia-destaca-aumento-de-calor-na-terra-e-pico-do-el-nino-para-janeiro/",
+   "data": "2026-12-18",
+   "fonte": "fapeal",
+   "fonte_nome": "FAPEAL",
+   "temas": [
+    "geo"
+   ],
+   "regiao": true,
    "chamada": false,
    "area": "br"
   },
@@ -976,45 +1080,6 @@
    "area": "br"
   },
   {
-   "titulo": "Pacto realiza capacitação de Regeneração Natural Assistida na região Nordeste",
-   "link": "https://pactomataatlantica.org.br/pacto-realiza-capacitacao-de-regeneracao-natural-assistida-na-regiao-nordeste/",
-   "data": "2026-11-25",
-   "fonte": "pacto",
-   "fonte_nome": "Pacto pela Restauração da Mata Atlântica",
-   "temas": [
-    "restauracao"
-   ],
-   "regiao": true,
-   "chamada": false,
-   "area": "br"
-  },
-  {
-   "titulo": "Minutos da Ciência fala sobre os perigos da poluição de incêndios florestais",
-   "link": "https://www.fapeal.br/2026/11/minutos-da-ciencia-fala-sobre-os-perigos-da-poluicao-de-incendios-florestais/",
-   "data": "2026-11-25",
-   "fonte": "fapeal",
-   "fonte_nome": "FAPEAL",
-   "temas": [
-    "desmatamento"
-   ],
-   "regiao": true,
-   "chamada": false,
-   "area": "br"
-  },
-  {
-   "titulo": "O que ficou da COP31 e o que segue para a COP32",
-   "link": "https://www.wribrasil.org.br/noticias/o-que-ficou-da-cop31-e-o-que-segue-para-cop32",
-   "data": "2026-11-24",
-   "fonte": "wri",
-   "fonte_nome": "WRI Brasil",
-   "temas": [
-    "restauracao",
-    "geo"
-   ],
-   "regiao": false,
-   "chamada": false
-  },
-  {
    "titulo": "Hurricane season wrap-up: El Nino fueled record number of Pacific storms but calmed Atlantic",
    "link": "https://www.noaa.gov/news-release/hurricane-season-wrap-up-el-nino-fueled-record-number-of-pacific-storms-but-calmed-atlantic",
    "data": "2026-11-24",
@@ -1028,31 +1093,6 @@
    "area": "na"
   },
   {
-   "titulo": "Florestas que geram valor: painel debate CRA, certificação e serviços ecossistêmicos no III Seminário de Incentivos Econômicos para a Conservação da Natureza",
-   "link": "https://observatorioflorestal.org.br/florestas-que-geram-valor-painel-debate-cra-certificacao-e-servicos-ecossistemicos-no-iii-seminario-de-incentivos-economicos-para-a-conservacao-da-natureza/",
-   "data": "2026-11-19",
-   "fonte": "ocf",
-   "fonte_nome": "Observatório do Código Florestal",
-   "temas": [
-    "restauracao",
-    "car"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "br"
-  },
-  {
-   "titulo": "De cada 10 hectares de vegetação nativa substituídos por usinas solares e eólicas no Brasil, oito estão na Caatinga",
-   "link": "https://brasil.mapbiomas.org/de-cada-10-hectares-de-vegetacao-nativa-substituidos-por-usinas-solares-e-eolicas-no-brasil-oito-estao-na-caatinga/",
-   "data": "2026-11-18",
-   "fonte": "mapbiomas",
-   "fonte_nome": "MapBiomas",
-   "temas": [],
-   "regiao": true,
-   "chamada": false,
-   "area": "br"
-  },
-  {
    "titulo": "2025 fire season: official data from 35 countries show how record season unfolded",
    "link": "https://joint-research-centre.ec.europa.eu/jrc-news-and-updates/2025-fire-season-official-data-35-countries-show-how-record-season-unfolded-2026-11-17_en",
    "data": "2026-11-16",
@@ -1064,19 +1104,6 @@
    "regiao": false,
    "chamada": false,
    "area": "eu"
-  },
-  {
-   "titulo": "Chamada Pública Fapeg/SECTI nº 19/2026 – Seleção de Bolsistas para Atuação em Ambientes de Inovação do Estado de Goiás – Apoio a Hubs de Inovação",
-   "link": "https://goias.gov.br/fapeg/chamada-publica-fapeg-secti-no-19-2026-selecao-de-bolsistas-para-atuacao-em-ambientes-de-inovacao-do-estado-de-goias-apoio-a-hubs-de-inovacao/",
-   "data": "2026-11-13",
-   "fonte": "fapeg",
-   "fonte_nome": "Fapeg (Goiás)",
-   "temas": [
-    "editais"
-   ],
-   "regiao": false,
-   "chamada": true,
-   "area": "br"
   },
   {
    "titulo": "Ten citizen-led energy communities win the first EU Prize for Governance Innovations in Energy Communities",
@@ -1106,6 +1133,13 @@
   }
  ],
  "editais_para_conferir": [
+  {
+   "titulo": "Empresa apoiada pelo Governo de Alagoas leva segundo lugar em prêmio nacional",
+   "link": "https://www.fapeal.br/2026/12/micelium-premiada-finep/",
+   "data": "2026-12-21",
+   "fonte_nome": "FAPEAL",
+   "visto_em": "2026-12-22"
+  },
   {
    "titulo": "Finep lança edital de R$ 50 milhões para cooperativas de reciclagem",
    "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/finep-lanca-edital-de-r-50-milhoes-para-cooperativas-de-reciclagem",
@@ -1220,6 +1254,20 @@
   }
  ],
  "videos": [
+  {
+   "titulo": "Podcast Prosa Rural - Imagens aéreas para redesenho de agroecossistemas",
+   "link": "https://www.youtube.com/watch?v=tCW5pT7yzUU",
+   "data": "2026-12-21",
+   "fonte": "yt-embrapa",
+   "fonte_nome": "Embrapa",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br",
+   "video_id": "tCW5pT7yzUU"
+  },
   {
    "titulo": "Chamada pública - Embrapa Agrossilvipastoril Sinop-MT - Lançamento da Nova Vitrine",
    "link": "https://www.youtube.com/watch?v=To8nfyNM-bY",
@@ -1547,11 +1595,11 @@
   },
   {
    "fonte": "ibama",
-   "itens": 2
+   "itens": 3
   },
   {
    "fonte": "fapeal",
-   "itens": 2
+   "itens": 3
   },
   {
    "fonte": "funbio",
@@ -1603,7 +1651,7 @@
   },
   {
    "fonte": "noaa",
-   "itens": 4
+   "itens": 3
   },
   {
    "fonte": "nrcan",
@@ -1707,7 +1755,7 @@
   },
   {
    "fonte": "cultura-pr",
-   "itens": 1
+   "itens": 0
   },
   {
    "fonte": "social-pr",
@@ -1734,10 +1782,6 @@
    "itens": 1
   },
   {
-   "fonte": "setrabes-rr",
-   "itens": 0
-  },
-  {
    "fonte": "inpe",
    "itens": 0
   },
@@ -1747,7 +1791,7 @@
   },
   {
    "fonte": "agbrasil",
-   "itens": 1
+   "itens": 0
   },
   {
    "fonte": "fundocasa",
@@ -1775,7 +1819,7 @@
   },
   {
    "fonte": "yt-embrapa",
-   "itens": 2
+   "itens": 3
   },
   {
    "fonte": "yt-ibge",
@@ -1794,5 +1838,10 @@
    "itens": 0
   }
  ],
- "fontes_erro": []
+ "fontes_erro": [
+  {
+   "fonte": "setrabes-rr",
+   "motivo": "URLError: <urlopen error timed out>"
+  }
+ ]
 }
