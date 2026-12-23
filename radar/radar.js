@@ -32,7 +32,7 @@ const T = {
     aba_mapa_eu: 'Mapa', mapa_tit_eu: 'Europa: áreas protegidas e chamadas de restauração',
     mapa_txt_eu: 'Quanto de cada país da União Europeia já é área protegida (Natura 2000 e áreas nacionais) e as chamadas abertas que financiam restauração. Versão simples, só com dado oficial.',
     mapa_num_eu: (e) => ['27 países da UE', 'área protegida: Eurostat 2024', e === 1 ? '1 chamada aberta agora' : `${e} chamadas abertas agora`],
-    aba_editais: 'Editais', aba_noticias: 'Notícias', aba_videos: 'Videoaulas', aba_cursos: 'Cursos grátis', aba_dados: 'Dados e ferramentas',
+    aba_editais: 'Editais', aba_noticias: 'Notícias', aba_videos: 'Videoaulas', aba_cursos: 'Cursos grátis', aba_dados: 'Dados e ferramentas', aba_vagas: 'Vagas',
     carregando: 'carregando…', atualizado: 'Atualizado em ', sem_robo: 'sem conexão com o robô agora',
     ed_nota_br: 'Editais conferidos pela GEO HORUS na fonte oficial. Edital com prazo vencido sai da lista sozinho. Leia sempre o edital oficial antes de montar uma proposta.',
     ed_nota_fora: 'Chamadas de financiamento conferidas pela GEO HORUS na fonte oficial. A lista é curta e não cobre tudo: leia sempre a página oficial antes de montar uma proposta.',
@@ -81,7 +81,7 @@ const T = {
     aba_mapa_eu: 'Map', mapa_tit_eu: 'Europe: protected land and restoration funding',
     mapa_txt_eu: 'How much of each EU country is already protected (Natura 2000 plus national areas) and which restoration funding calls are open. A simple version, official data only.',
     mapa_num_eu: (e) => ['27 EU countries', 'protected land: Eurostat 2024', e === 1 ? '1 call open now' : `${e} calls open now`],
-    aba_editais: 'Funding calls', aba_noticias: 'News', aba_videos: 'Video lessons', aba_cursos: 'Free courses', aba_dados: 'Data and tools',
+    aba_editais: 'Funding calls', aba_noticias: 'News', aba_videos: 'Video lessons', aba_cursos: 'Free courses', aba_dados: 'Data and tools', aba_vagas: 'Jobs',
     carregando: 'loading…', atualizado: 'Updated ', sem_robo: 'the update robot is offline right now',
     ed_nota_br: 'Brazilian calls checked by GEO HORUS at the official source, shown as published (in Portuguese). Calls drop off the list when the deadline passes.',
     ed_nota_fora: 'Funding calls checked by GEO HORUS at the official source. The list is short and not complete, so always read the official page before you write a proposal.',
@@ -208,6 +208,7 @@ function textosFixos() {
   document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
   document.title = t('titulo');
   for (const n of document.querySelectorAll('[data-t]')) { const v = t(n.dataset.t); if (typeof v === 'string') n.textContent = v; }
+  $('l-vagas').href = lang === 'en' ? 'jobs.html' : 'vagas.html';
   for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
   for (const b of document.querySelectorAll('[data-area]')) b.setAttribute('aria-pressed', String(b.dataset.area === area));
 

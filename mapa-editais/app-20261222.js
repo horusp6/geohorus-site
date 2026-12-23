@@ -24,7 +24,7 @@ Promise.all([fetch('base.json').then(r=>{if(!r.ok)throw r.status;return r.json()
 
 function start(B,E){
 /* ---------- editais ---------- */
-const hoje=new Date().toISOString().slice(0,10);
+const hoje=new Date(Date.now()-3*36e5).toISOString().slice(0,10); // dia em Brasília: edital que vence hoje fica até meia-noite daqui
 const NOMAP=e=>e.mapa===false; // prêmio ou chamada sem recorte de território: só na aba Editais do Radar
 const ED=E.editais.filter(e=>!NOMAP(e)&&!(e.status==='aberto'&&e.prazo&&e.prazo<hoje)); // prazo vencido some sozinho
 const EDB=Object.fromEntries(ED.map(e=>[e.id,e]));
@@ -41,6 +41,11 @@ const okTipo=e=>tiposDe(e).some(k=>st.tt.has(k));
 const okQuem=e=>okTipo(e)&&(!st.quem||!(e.publico&&e.publico.length)||e.publico.includes(st.quem));
 /* edital só para poder público (prefeitura, estado, União): fica fora do pop-up das comunidades, a não ser que a pessoa escolha prefeitura ou órgão público (Paulo, 15/12) */
 const soGov=e=>!!(e.publico&&e.publico.length&&e.publico.every(k=>k==='pref'||k==='pub'));
+/* o edital pode servir para algum lugar deste estado? (lista de municípios, estados ou biomas do edital). Sem recorte conhecido, aparece sempre. */
+const serveUF=(e,uf)=>{const o=e.onde||{}; if(uf==='ALL') return true; if(o.ufs) return o.ufs.includes(uf); if(o.so_lista) return true;
+  if(o.municipios_csv) return !!LIST[o.municipios_csv]&&[...LIST[o.municipios_csv]].some(k=>k.startsWith(uf+'|'));
+  if(o.biomas) return o.biomas.some(b=>(BIOUF[uf]||new Set()).has(b)); return true;};
+const okLista=e=>okQuem(e)&&serveUF(e,st.uf);
 const okCom=e=>okQuem(e)&&(st.quem==='pref'||st.quem==='pub'||!soGov(e));
 const openOk=r=>r.open.filter(id=>okCom(EDB[id]));
 /* editais para a prefeitura de um município (pop-up do município e busca) */
@@ -51,8 +56,9 @@ function prefHtml(uf,m,b){const L3=edPref(uf,m,b), ab=L3.filter(isOpen), ac=L3.f
   return `<div class="k">Editais para a prefeitura${st.tt.size<TIP.length?' · '+esc(TIP.filter(([k])=>st.tt.has(k)).map(([,t])=>t.toLowerCase()).join(', ')):''}</div><div class="v">${ab.length?ab.map(it).join(''):'Nenhum aberto agora para a prefeitura.'}</div>${ac.length?`<div class="k">Para a prefeitura acompanhar</div><div class="v">${ac.map(e=>`<span class="tag">${esc(e.curto)}</span>`).join(' ')}</div>`:''}<div class="why">Veja tudo na aba Editais, com "Quem vai propor?" em Prefeitura.</div>`;}
 /* bioma do município: o mais comum entre as comunidades dele no mapa (sem comunidade = não sabemos) */
 function biomaMun(uf,m){const c={}; R.forEach(r=>{if(r.uf===uf&&r.m===m&&r.b)c[r.b]=(c[r.b]||0)+1;}); return Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||'';}
-const dias=e=>(!e.prazo||e.status!=='aberto')?null:Math.ceil((Date.parse(e.prazo+'T23:59:59-03:00')-Date.now())/864e5);
-const falta=e=>{const d=dias(e);return d==null?'':d<=0?'último dia':d===1?'falta 1 dia':'faltam '+d+' dias';};
+/* dias de calendário, com as mesmas palavras do Radar (antes o último dia aparecia como "falta 1 dia") */
+const dias=e=>(!e.prazo||e.status!=='aberto')?null:Math.round((Date.parse(e.prazo)-Date.parse(hoje))/864e5);
+const falta=e=>{const d=dias(e);return d==null?'':d<=0?'termina hoje':d===1?'termina amanhã':'faltam '+d+' dias';};
 /* por que o edital aparece para este lugar (mesma regra de serve()) */
 function porque(e,r){const o=e.onde||{}, ufn=UFI[r.uf]?UFI[r.uf].nome:r.uf;
   if(o.municipios_csv) return r.m+' está na lista oficial de municípios do edital';
@@ -75,8 +81,6 @@ function ics(e){const t=x=>String(x).replace(/[\\;,]/g,c=>'\\'+c).replace(/\n/g,
     'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+t('Amanhã: '+e.curto),'TRIGGER:-P1D','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));a.download='prazo-'+e.id+'.ics';
   document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
-/* ajuda: abre o WhatsApp da GEO HORUS já com o nome do edital (só para edital aberto ou contínuo) */
-const ajuda=e=>isOpen(e)?`<a class="btn wa" href="https://wa.me/5582988537763?text=${encodeURIComponent('Olá! Vi no mapa da GEO HORUS o edital "'+(e.nome||e.curto||'')+'" e quero ajuda para participar.')}" target="_blank" rel="noopener">Quero ajuda com este edital</a>`:'';
 const agenda=e=>e.status==='aberto'&&e.prazo?`<a class="btn" href="${esc(gcal(e))}" target="_blank" rel="noopener">Pôr no Google Agenda</a><button class="btn ics" type="button">Baixar .ics</button>`:'';
 const diasTag=e=>{const f=falta(e);return f?`<span class="dl${dias(e)<=7?' hot':''}">${f}</span>`:'';};
 const LIST={}; Object.entries(E.listas||{}).forEach(([k,byUf])=>{LIST[k]=new Set();Object.entries(byUf).forEach(([u,ms])=>ms.forEach(m=>LIST[k].add(u+'|'+norm(m))));});
@@ -100,6 +104,7 @@ R.forEach(r=>{ r.e=r.t==='I'?ETN[sNorm(r.n.replace(/^TI /,''))]||null:null;
   r.kn=sNorm(r.n); r.knc=r.kn.replace(/ /g,'');
   r.key=[r.kn,sNorm(r.m),r.uf.toLowerCase(),sNorm(UFI[r.uf]?UFI[r.uf].nome:''),sNorm(r.e||''),sNorm(r.s),SYN[r.t]].join(' ');
   r.keyc=r.key.replace(/ /g,''); });
+const BIOUF={}; R.forEach(r=>{if(r.b)(BIOUF[r.uf]=BIOUF[r.uf]||new Set()).add(r.b);}); // biomas de cada estado, pelas comunidades do mapa
 const hit=(r,T)=>T.every(w=>r.key.includes(w)||r.keyc.includes(w));
 /* municípios, para "ir até o município" pela busca */
 const MUNS={}; R.forEach(r=>{const k=r.uf+'|'+r.m; (MUNS[k]=MUNS[k]||{m:r.m,uf:r.uf,k:sNorm(r.m),rows:[]}).rows.push(r);});
@@ -107,7 +112,6 @@ const MUNL=Object.values(MUNS);
 R.forEach(r=>{r.ed=ED.filter(e=>serve(e,r.uf,r.m,r.b)).map(e=>e.id);r.open=r.ed.filter(id=>isOpen(EDB[id]));});
 document.getElementById('eyebrow').textContent=UFL.length+' estados · editais conferidos em '+dbr(atual);
 const st={uf:'ALL',types:new Set(['I','T']),tt:new Set(['restauracao']),q:'',ed:'',quem:'',ind:'none',chosen:false,fundo:'sat',lyr:{veg:false,rios:false,nasc:false,apcb:false,uc:false,ti:true,semi:false,rec:false,pasto:false,emb:false,estr:false,nomes:true}};
-window.GH_ST=st; // o alerta por e-mail (fim do arquivo) lê estado, tipos e público escolhidos
 /* chave nova (15/12): o mapa abre leve para todo mundo, só com as comunidades (pedido do Paulo) */
 const KEY='gh-mapa-editais5';
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s){st.ind=s.ind||'none'; if(s.types&&s.types.length) st.types=new Set(s.types); if(s.lyr) Object.assign(st.lyr,s.lyr); if(s.uf&&(s.uf==='ALL'||UFI[s.uf])) st.uf=s.uf; if(s.ed==='*') st.ed='*'; if(s.fundo==='sat'||s.fundo==='mapa') st.fundo=s.fundo; if(Array.isArray(s.tt)){const t=s.tt.filter(k=>TIPN[k]); if(t.length) st.tt=new Set(t);}}}catch(e){}
@@ -319,6 +323,8 @@ function visEditais(){ if(!VIS) return; if(!st.chosen||!F_now.length){VIS.hidden
   VIS.hidden=false; VISN.textContent=ab.length+(ab.length===1?' aberto':' abertos');
   VISL.innerHTML=nv?(L2.length?L2.map(e=>`<button type="button" class="ve ${isOpen(e)?'open':''}" data-id="${esc(e.id)}"><span class="nm">${esc(e.curto)}</span><span class="mt2">${isOpen(e)?(e.prazo?'até '+dbr(e.prazo)+(falta(e)?' · '+falta(e):''):'fluxo contínuo'):'acompanhar'} · ${fmt(cnt[e.id])} lugar${cnt[e.id]===1?'':'es'}</span></button>`).join(''):'<p class="none">Nenhum edital cadastrado para esta área.</p>'):'<p class="none">Nenhuma comunidade na tela. Mova ou afaste o mapa.</p>';
   if(st.ed) VISL.insertAdjacentHTML('afterbegin','<button type="button" class="ve clr" data-id="">← Mostrar comunidades de todos os editais</button>');
+  if(L2.length) VISL.insertAdjacentHTML('afterbegin','<button type="button" class="vdet">Ver prazo, valor e link oficial</button>');
+  const vd=VISL.querySelector('.vdet'); if(vd) vd.onclick=()=>openEd();
   VISL.querySelectorAll('.ve').forEach(bt=>bt.onclick=()=>{st.ed=bt.dataset.id;save();syncUI();segNow();render(false);});}
 let tVis; map.on('moveend zoomend',()=>{clearTimeout(tVis);tVis=setTimeout(()=>{rotulos();visEditais();},120);});
 function order(){
@@ -411,58 +417,49 @@ function goMun(x){ if(st.uf!=='ALL'&&st.uf!==x.uf){st.uf=x.uf;syncUI();}
   ensureUF(x.uf); const ll=x.rows.filter(r=>r.lat!=null).map(r=>[r.lat,r.lon]);
   if(ll.length) map.fitBounds(ll,{padding:[60,60],maxZoom:11});
   if(matchMedia('(max-width:760px)').matches) document.getElementById('map').scrollIntoView({behavior:'smooth'}); }
-document.getElementById('stat').innerHTML=`<b>${fmt(R.length)}</b> comunidades e territórios · <b>${UFL.length}</b> estados · <b>${ED.filter(isOpen).length}</b> editais abertos`;
+document.getElementById('stat').innerHTML=`<b>${fmt(R.length)}</b> comunidades e territórios · <b>${UFL.length}</b> estados · <b>${ED.filter(isOpen).length}</b> editais abertos ligados a lugares do mapa`;
 
 /* ---------- quem vai propor (filtro das listas de editais e do pop-up) ---------- */
 function pubTxt(e){return e.publico&&e.publico.length?`<span class="pub">${e.publico.map(k=>esc(PUBN[k])).join(' · ')}</span>`:'';}
 function tipTxt(e){return `<span class="tipos">${tiposDe(e).map(k=>`<span class="tp tp-${k}">${esc(TIPN[k])}</span>`).join('')}</span>`;}
 const QBARS=[];
 function quemBar(id,pad){const w=document.createElement('div');w.className='quem'+(pad?' pad':'');
-  w.innerHTML=`<label for="${id}t">Tipo</label><select id="${id}t" class="qt"><option value="*">Todos os tipos</option>${TIP.map(([k,t])=>`<option value="${k}">${esc(t)}</option>`).join('')}<option value="+" hidden>Os que escolhi</option></select><label for="${id}">Quem vai propor?</label><select id="${id}" class="qq"><option value="">Qualquer um</option>${PUB.map(([k,t])=>`<option value="${k}">${esc(t)}</option>`).join('')}</select><span class="qn" aria-live="polite"></span>`;
+  w.innerHTML=`<label for="${id}u">Estado</label><select id="${id}u" class="qu"></select><label for="${id}t">Tipo</label><select id="${id}t" class="qt"><option value="*">Todos os tipos</option>${TIP.map(([k,t])=>`<option value="${k}">${esc(t)}</option>`).join('')}<option value="+" hidden>Os que escolhi</option></select><label for="${id}">Quem vai propor?</label><select id="${id}" class="qq"><option value="">Qualquer um</option>${PUB.map(([k,t])=>`<option value="${k}">${esc(t)}</option>`).join('')}</select><span class="qn" aria-live="polite"></span>`;
+  const us=w.querySelector('.qu'); us.innerHTML='<option value="ALL">Brasil (todos os estados)</option>'+UFL.map(u=>`<option value="${u}">${esc(UFI[u].nome)}</option>`).join('');
+  us.onchange=()=>{ufSel.value=us.value;ufSel.onchange();};
   const s=w.querySelector('.qq'); s.value=st.quem; s.onchange=()=>setQuem(s.value);
   const ts=w.querySelector('.qt'); ts.onchange=()=>{ if(ts.value==='+') return; setTipos(ts.value==='*'?TIP.map(x=>x[0]):[ts.value]); };
   QBARS.push(w); return w;}
 function tipVal(){return st.tt.size===TIP.length?'*':st.tt.size===1?[...st.tt][0]:'+';}
 function setTipos(ks){const t=ks.filter(k=>TIPN[k]); st.tt=new Set(t.length?t:['restauracao']); save(); setQuem(st.quem); if(st.chosen) render(false); segNow();}
-function setQuem(v){st.quem=PUBN[v]?v:''; let vis=0,tot=0; const filtra=st.quem||st.tt.size<TIP.length;
-  document.querySelectorAll('#edlist .ed,#edm-list .er:not(.old)').forEach(el=>{const ok=okQuem(el._e);el.hidden=!ok;});
-  ED.forEach(e=>{tot++;if(okQuem(e))vis++;});
-  QBARS.forEach(w=>{w.querySelector('.qq').value=st.quem;w.querySelector('.qt').value=tipVal();w.querySelector('.qn').textContent=filtra?vis+' de '+tot+' editais':'';});
+function setQuem(v){st.quem=PUBN[v]?v:''; filtraEds();
   if(I_pts) I_pts.eachLayer(m=>{if(m.isPopupOpen()) m.setPopupContent(popup(R[m._ri]));});}
+/* as duas listas de editais (aba e janela) mostram só o que serve para o estado, o tipo e quem vai propor */
+function filtraEds(){ if(!QBARS.length) return; let ab=0,ac=0; const filtra=st.quem||st.tt.size<TIP.length||st.uf!=='ALL';
+  document.querySelectorAll('#edlist .ed,#edm-list .er:not(.old)').forEach(el=>{el.hidden=!okLista(el._e);});
+  ED.forEach(e=>{if(okLista(e)) isOpen(e)?ab++:ac++;});
+  QBARS.forEach(w=>{w.querySelector('.qq').value=st.quem;w.querySelector('.qt').value=tipVal();w.querySelector('.qu').value=st.uf;
+    w.querySelector('.qn').textContent=ab+ac?`${ab} ${ab===1?'aberto':'abertos'} e ${ac} para acompanhar${filtra?' com esses filtros':''}`:'Nenhum edital com esses filtros. Troque o tipo ou quem vai propor.';});
+  document.getElementById('ned').textContent=ab;}
 
 /* ---------- aba editais ---------- */
 const ORD={aberto:0,continuo:1,acompanhar:2};
+const EDFORA=E.editais.filter(e=>NOMAP(e)&&isOpen(e)&&!(e.prazo&&e.prazo<hoje)).length; // abertos sem ligação com um lugar: só na aba Editais do Radar
 document.getElementById('ednote').textContent='Editais que alcançam os estados do mapa: restauração e meio ambiente, e também cultura, direitos e renda (escolha o tipo aqui em cima ou no pop-up inicial). "Para acompanhar" são programas sem chamada aberta hoje. Edital com prazo vencido sai da lista sozinho. Sempre leia o edital oficial antes de montar uma proposta.';
+if(EDFORA) document.getElementById('ednote').insertAdjacentHTML('beforeend',` ${EDFORA===1?'Mais 1 edital aberto, prêmio ou chamada':`Mais ${EDFORA} editais abertos, prêmios ou chamadas`} sem ligação com um lugar, só na <a href="../radar/#editais" target="_top">aba Editais do Radar</a>.`);
 const edlist=document.getElementById('edlist');
 [...ED].sort((a,b)=>ORD[a.status]-ORD[b.status]||(a.prazo||'9').localeCompare(b.prazo||'9')).forEach(e=>{
   const n=R.filter(r=>r.ed.includes(e.id)).length;
   const d=document.createElement('article');d.className='ed';d._e=e;
   d.innerHTML=`<span class="st ${e.status}">${STL[e.status]}</span>${diasTag(e)}${tipTxt(e)}<h3>${esc(e.nome)}</h3>
   <dl><dt>Prazo</dt><dd>${esc(e.prazo_txt)}</dd><dt>Valor</dt><dd>${esc(e.valor)}</dd><dt>Quem pode</dt><dd>${esc(e.quem)}${pubTxt(e)}</dd><dt>Onde</dt><dd>${esc(e.onde_txt)}</dd><dt>Financia</dt><dd>${esc(e.financiador)}</dd></dl>
-  <div class="acts">${isOpen(e)&&n&&!soGov(e)?`<button class="btn" type="button">Ver ${fmt(n)} comunidades no mapa</button>`:''}<a class="btn" href="${esc(e.link)}" target="_blank" rel="noopener">Fonte oficial</a>${agenda(e)}${ajuda(e)}</div>
+  <div class="acts">${isOpen(e)&&n&&!soGov(e)?`<button class="btn" type="button">Ver ${fmt(n)} comunidades no mapa</button>`:''}<a class="btn" href="${esc(e.link)}" target="_blank" rel="noopener">Fonte oficial</a>${agenda(e)}</div>
   <div class="src">Fonte: ${esc(e.fonte)} · conferido em ${dbr(e.conferido)}</div>`;
   const bt=d.querySelector('button:not(.ics)'); if(bt) bt.onclick=()=>{st.ed=e.id;tiposDe(e).forEach(k=>st.tt.add(k));setQuem(st.quem);st.uf='ALL';syncUI();setTab('c');render(true);};
   const bi=d.querySelector('button.ics'); if(bi) bi.onclick=()=>ics(e);
   edlist.appendChild(d);
 });
 edlist.before(quemBar('q1',true));
-/* ---------- Dinheiro no estado: fontes permanentes (estados.json) ---------- */
-let DIN=null, dinLoading=false;
-const DINT=[['credito','Crédito (empréstimo)'],['pesquisa','Pesquisa e extensão'],['prefeitura','Para a prefeitura'],['psa','Pagamento por serviços ambientais'],['cultura','Cultura']];
-function renderDin(){
-  const box=document.getElementById('dinest'); if(!box) return;
-  if(st.uf==='ALL'){box.innerHTML='<p class="dinhint">Escolha um estado para ver também os bancos, fundos e programas permanentes dele (crédito, pesquisa, ICMS Ecológico).</p>';return;}
-  if(!DIN){ if(!dinLoading){dinLoading=true;fetch('estados.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{DIN=j||{ufs:{}};renderDin();}).catch(()=>{DIN={ufs:{}};});} box.innerHTML='';return; }
-  const L=(DIN.ufs||{})[st.uf]||[]; const nome=UFI[st.uf]?UFI[st.uf].nome:st.uf;
-  if(!L.length){box.innerHTML='';return;}
-  let h=`<details class="din"><summary>Dinheiro em ${esc(nome)}: fontes permanentes <small>(${L.length})</small></summary>`;
-  DINT.forEach(([k,lab])=>{const it=L.filter(x=>x.t===k); if(!it.length) return;
-    h+=`<h4>${lab}</h4><ul>`+it.map(x=>`<li>${x.l?`<a href="${esc(x.l)}" target="_blank" rel="noopener">${esc(x.n)}</a>`:`<b>${esc(x.n)}</b>`}<br>${esc(x.d)}${x.fonte?`<br><span class="src2">Fonte: ${esc(x.fonte)}</span>`:''}${x.conferir?(x.l?'<br><span class="warn">⚠️ o site não abriu para nós em 17/12; confira o endereço</span>':'<br><span class="warn">⚠️ não achamos o site oficial; procure pelo nome</span>'):''}</li>`).join('')+'</ul>';});
-  h+=`<p class="nt">Não são editais com prazo: são fontes fixas do estado. As regras mudam; confira no site oficial. Atualizado em ${dbr(DIN.atualizado)}.</p></details>`;
-  box.innerHTML=h;
-}
-renderDin();
-
 
 /* ---------- aba camadas ---------- */
 const DET=UFL.filter(u=>(UFI[u].camadas||[]).includes('rios')).join(', ')||'nenhum';
@@ -518,7 +515,7 @@ function legend(){
 /* ---------- controles ---------- */
 const ufSel=document.getElementById('uf');
 [['ALL','Brasil (todos os estados)'],...UFL.map(u=>[u,UFI[u].nome+' ('+u+')'])].forEach(([k,l])=>{const o=document.createElement('option');o.value=k;o.textContent=l;ufSel.appendChild(o);});
-ufSel.onchange=()=>{st.uf=ufSel.value; save(); segNow(); if(st.uf!=='ALL') ensureUF(st.uf); render(true);};
+ufSel.onchange=()=>{st.uf=ufSel.value; save(); segNow(); filtraEds(); if(st.uf!=='ALL') ensureUF(st.uf); render(true);};
 const tBox=document.getElementById('types');
 TYPES.forEach(t=>{const lab=document.createElement('label');lab.className='type';const n=R.filter(r=>r.t===t.k).length;
   lab.innerHTML=`<input type="checkbox" id="t-${t.k}"><span class="sw" style="background:var(--c-${t.cls})"></span><span>${t.label}</span><span class="n">${fmt(n)}</span>`;
@@ -527,12 +524,12 @@ const eBox=document.getElementById('edchips');
 [['','Qualquer'],['*','Algum aberto agora'],...ED.filter(isOpen).filter(e=>R.some(r=>r.ed.includes(e.id))).map(e=>[e.id,e.curto])].forEach(([k,l])=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=l;b.dataset.k=k;b.onclick=()=>{st.ed=k;save();syncUI();segNow();render(false)};eBox.appendChild(b);});
 document.getElementById('q').addEventListener('focus',carregarGaz,{once:true});
 let tmr;document.getElementById('q').oninput=e=>{clearTimeout(tmr);tmr=setTimeout(()=>{st.q=e.target.value;render(st.q.trim()?'q':false)},250)};
-function syncUI(){ try{renderDin();}catch(e){console.error(e);}
+function syncUI(){
   ufSel.value=st.uf;
   eBox.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===st.ed));
   TYPES.forEach(t=>document.getElementById('t-'+t.k).checked=st.types.has(t.k));
   LYRDEF.forEach(d=>document.getElementById('ly-'+d.k).checked=!!st.lyr[d.k]);
-  indSel.value=st.ind;
+  indSel.value=st.ind; filtraEds();
 }
 function setTab(t){['c','e','l'].forEach(k=>{document.getElementById('tab-'+k).setAttribute('aria-selected',k===t);document.getElementById('p-'+k).hidden=k!==t;});}
 ['c','e','l'].forEach(k=>document.getElementById('tab-'+k).onclick=()=>setTab(k));
@@ -564,6 +561,11 @@ function fromURL(){
   syncUI(); segNow(); syncStatic(); if(st.uf!=='ALL') ensureUF(st.uf);
   render(st.q?'q':true);
   if(lst) openEd();
+  /* link antigo: o edital já encerrou, não é ligado a um lugar ou saiu da lista. Antes o mapa abria sem dizer nada. */
+  if(ed&&ed!=='abertos'&&!EDB[ed]){const x=E.editais.find(e=>e.id===ed);
+    openEd(!x?'Esse edital não está mais na lista. Veja abaixo os que estão cadastrados agora.'
+      :NOMAP(x)&&!(x.prazo&&x.prazo<hoje)?`<b>${esc(x.nome)}</b> não está ligado a um lugar do mapa. <a href="../radar/#edital-${encodeURIComponent(x.id)}" target="_top">Ver esse edital no Radar</a>.`
+      :`<b>${esc(x.nome)}</b> já encerrou${x.prazo?' (prazo: '+dbr(x.prazo)+')':''}. Veja abaixo os que estão abertos agora.`);}
 }
 /* compartilhar o recorte que está na tela (mesmos parâmetros do link direto) */
 function shareURL(base){const u=new URL(base||'https://geohorus.com/mapa-editais/');
@@ -670,82 +672,28 @@ document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.clos
 if(new URLSearchParams(location.search).has('debug')) window.__mapa={map,R,NOMES,TERR,showTerr,get F(){return F_now;},get M(){return markers;}}; // só para teste automático
 
 /* ---------- lista de editais cadastrados ---------- */
-var openEd=()=>{};
+var openEd; // sem valor aqui: esta linha roda depois de initEdModal() e antes apagava a função (o link "ver editais cadastrados" da tela inicial não abria nada)
 function initEdModal(){
   const M=document.getElementById('edmodal'), lst=document.getElementById('edm-list');
   const old=E.editais.filter(e=>!NOMAP(e)&&!ED.includes(e));
   const c=s=>ED.filter(e=>e.status===s).length;
-  document.getElementById('ned').textContent=ED.length;
+  const lg=document.querySelector('#btn-eds .lg'); if(lg) lg.textContent=' abertos'; // o número do botão é o de abertos com os filtros de agora (filtraEds)
   document.getElementById('edm-sum').innerHTML=`<span><b>${ED.length}</b> cadastrados</span><span><b>${c('aberto')}</b> abertos com prazo</span><span><b>${c('continuo')}</b> em fluxo contínuo</span><span><b>${c('acompanhar')}</b> para acompanhar</span><span>Conferidos em <b>${dbr(atual)}</b></span>`;
   const row=(e,isOld)=>{const n=R.filter(r=>r.ed.includes(e.id)).length; const d=document.createElement('article');d.className='er'+(isOld?' old':'');d._e=e;
     d.innerHTML=`<h3>${esc(e.nome)}</h3><span class="st ${e.status}">${isOld?'Encerrado':STL[e.status]}</span>${tipTxt(e)}
     <div class="meta"><b>Prazo:</b> ${esc(e.prazo_txt)}${isOld?'':' '+diasTag(e)}<br><b>Valor:</b> ${esc(e.valor)}<br><b>Quem pode:</b> ${esc(e.quem)}${pubTxt(e)||'<br>'}<b>Onde:</b> ${esc(e.onde_txt)}</div>
-    <div class="acts">${!isOld&&isOpen(e)&&n?`<button class="btn" type="button">Ver ${fmt(n)} lugares no mapa</button>`:''}<a class="btn" href="${esc(e.link)}" target="_blank" rel="noopener">Fonte oficial</a>${isOld?'':agenda(e)+ajuda(e)}</div>`;
+    <div class="acts">${!isOld&&isOpen(e)&&n?`<button class="btn" type="button">Ver ${fmt(n)} lugares no mapa</button>`:''}<a class="btn" href="${esc(e.link)}" target="_blank" rel="noopener">Fonte oficial</a>${isOld?'':agenda(e)}</div>`;
     const bi=d.querySelector('button.ics'); if(bi) bi.onclick=()=>ics(e);
     const bt=d.querySelector('button:not(.ics)'); if(bt) bt.onclick=()=>{st.ed=e.id;tiposDe(e).forEach(k=>st.tt.add(k));st.uf='ALL';st.types=new Set(['A','Q','T','I']);st.chosen=true;save();setQuem(st.quem);syncUI();segNow();setTab('c');M.hidden=true;render(true);};
     return d;};
   lst.before(quemBar('q2'));
   lst.innerHTML=''; [...ED].sort((a,b)=>ORD[a.status]-ORD[b.status]||(a.prazo||'9').localeCompare(b.prazo||'9')).forEach(e=>lst.appendChild(row(e,false)));
   if(old.length){const dt=document.createElement('details');dt.className='old';dt.innerHTML=`<summary>Encerrados recentemente (${old.length})</summary>`;old.forEach(e=>dt.appendChild(row(e,true)));lst.appendChild(dt);}
-  openEd=()=>{M.hidden=false; setTimeout(()=>document.getElementById('edm-x').focus(),30);};
-  document.getElementById('btn-eds').onclick=openEd;
+  const av=document.createElement('p'); av.className='edm-aviso'; av.hidden=true; av.setAttribute('role','status'); document.getElementById('edm-sum').before(av);
+  openEd=(aviso)=>{av.hidden=typeof aviso!=='string'; if(!av.hidden) av.innerHTML=aviso; filtraEds(); M.hidden=false; M.querySelector('.sheet').scrollTop=0; setTimeout(()=>document.getElementById('edm-x').focus(),30);};
+  document.getElementById('btn-eds').onclick=()=>openEd();
   document.getElementById('edm-x').onclick=()=>M.hidden=true;
   M.addEventListener('click',e=>{if(e.target===M) M.hidden=true;});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!M.hidden) M.hidden=true;});
 }
 }
-
-/* ---------- Alerta por e-mail (grátis). Desligado enquanto a chave do Turnstile não for colada. ---------- */
-(function(){
-  const SITEKEY='COLAR_SITEKEY_DO_TURNSTILE'; // chave PÚBLICA do Turnstile (não é segredo); trocar ao publicar
-  const API='/api/alertas/inscrever';
-  const ON=!/^COLAR/.test(SITEKEY);
-  const $=id=>document.getElementById(id);
-  const M=$('almodal'); if(!M) return;
-  const btns=[$('btn-alerta'),$('cta-alerta')].filter(Boolean);
-  if(!ON||EMBED){btns.forEach(b=>b.hidden=true);return;}
-  btns.forEach(b=>{b.hidden=false;b.addEventListener('click',abrir);});
-  let token='', wid=null, carregando=null;
-  function turnstile(){
-    if(window.turnstile) return Promise.resolve(window.turnstile);
-    if(carregando) return carregando;
-    carregando=new Promise((ok,erro)=>{const sc=document.createElement('script');
-      sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';sc.async=true;
-      sc.onload=()=>ok(window.turnstile);sc.onerror=()=>{carregando=null;erro(new Error('turnstile'));};document.head.appendChild(sc);});
-    return carregando;
-  }
-  function msg(t,ok){const m=$('al-msg');m.textContent=t;m.className='almsg'+(ok?' ok':t?' err':'');}
-  function abrir(){
-    const S=window.GH_ST||{};
-    if(S.uf&&S.uf!=='ALL'&&$('al-uf').querySelector('option[value="'+S.uf+'"]')) $('al-uf').value=S.uf;
-    if(S.tt) M.querySelectorAll('input[name="al-tipo"]').forEach(c=>c.checked=S.tt.has(c.value));
-    if(S.quem!==undefined) $('al-quem').value=S.quem||'';
-    msg('');M.hidden=false;$('al-email').focus();
-    turnstile().then(t=>{ if(wid===null) wid=t.render('#al-ts',{sitekey:SITEKEY,language:'pt-br',callback:v=>{token=v;},'expired-callback':()=>{token='';}}); })
-      .catch(()=>msg('Não consegui carregar a verificação anti-robô. Confira a internet e tente de novo.'));
-  }
-  function fechar(){M.hidden=true;}
-  $('al-x').addEventListener('click',fechar);
-  M.addEventListener('click',ev=>{if(ev.target===M)fechar();});
-  document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!M.hidden)fechar();});
-  $('al-form').addEventListener('submit',async ev=>{
-    ev.preventDefault();
-    const email=$('al-email').value.trim();
-    if(!/^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i.test(email)) return msg('Confira o e-mail.');
-    const tipos=[...M.querySelectorAll('input[name="al-tipo"]:checked')].map(c=>c.value);
-    if(!tipos.length) return msg('Marque pelo menos um tipo de edital.');
-    if(!$('al-ok').checked) return msg('Para receber, marque que leu o aviso de privacidade.');
-    if(!token) return msg('Espere a verificação anti-robô terminar (alguns segundos) e tente de novo.');
-    const uf=$('al-uf').value, go=$('al-go');
-    go.disabled=true;msg('Enviando…');
-    try{
-      const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},credentials:'omit',
-        body:JSON.stringify({email,ufs:uf?[uf]:[],tipos,quem:$('al-quem').value,aceite:true,turnstile:token})});
-      let d={}; try{d=await r.json();}catch(e){}
-      if(r.ok&&d.ok){msg(d.msg||'Pronto! Confira seu e-mail para confirmar.',true);$('al-form').reset();}
-      else msg(d.erro||'Não deu certo agora. Tente de novo mais tarde.');
-    }catch(e){msg('Sem conexão. Tente de novo.');}
-    finally{go.disabled=false;token='';if(window.turnstile&&wid!==null)try{window.turnstile.reset(wid);}catch(e){}}
-  });
-  try{if(new URLSearchParams(location.search).get('alerta')==='1') setTimeout(abrir,600);}catch(e){}
-})();
