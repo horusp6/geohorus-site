@@ -14,7 +14,7 @@
     status: 'Situação do cadastro: AT ativo, PE pendente, SU suspenso, CA cancelado.',
     condicao: 'Etapa da análise pelo órgão estadual (ex.: Aguardando análise; Analisado, aguardando atendimento a notificação).',
     tipo: 'IRU imóvel rural; AST assentamento; PCT povos e comunidades tradicionais.',
-    area_ha: 'Área calculada em SIRGAS 2000 / Policônica (EPSG:5880), em hectares.',
+    area_ha: 'Área no elipsoide GRS80 (SIRGAS 2000), em hectares. Pode diferir um pouco da declarada no SICAR.',
     m_fiscal: 'Tamanho do imóvel em módulos fiscais, como declarado.',
     data_criacao: 'Data de inscrição no CAR.',
     n_sobreposicoes: 'Quantos imóveis vizinhos se sobrepõem a este em pelo menos 0,1 ha (análise preliminar da equipe, não oficial).',

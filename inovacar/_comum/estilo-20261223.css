@@ -21,7 +21,10 @@ header.topo .marca{font-weight:800;letter-spacing:.02em}
 .acess button{background:transparent;color:#fff;border:2px solid #fff;border-radius:6px;padding:.25rem .6rem;font-size:.85rem;cursor:pointer}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.6rem 1.1rem;border-radius:100px;border:2px solid var(--azul);background:var(--azul);color:#fff;font-size:1rem;font-weight:700;cursor:pointer;text-decoration:none}
 body.contraste .btn{color:#000}
-.btn.sec{background:transparent;color:var(--azul)}
+.btn.sec,body.contraste .btn.sec{background:transparent;color:var(--azul)}
+body.contraste .btn.sec[aria-pressed=true]{background:var(--azul);color:#000}
+/* situação da rede no topo azul: o verde e o laranja comuns não têm contraste ali */
+header.topo .etiqueta.ok{color:#b9f3c0} header.topo .etiqueta.alerta{color:#ffe08a}
 .btn.verde{background:var(--verde);border-color:var(--verde)}
 .btn.vermelho{background:var(--vermelho);border-color:var(--vermelho)}
 .btn.grande{width:100%;min-height:64px;font-size:1.1rem;border-radius:14px;justify-content:flex-start;text-align:left}

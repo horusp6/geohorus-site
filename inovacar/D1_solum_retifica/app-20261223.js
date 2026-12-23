@@ -53,13 +53,14 @@ const COR = {meu: '#1351b4', viz: '#555', sobrep: '#d32f2f', app: '#7b1fa2', nov
 function criarMapa(el, c, op = {}) {
   const m = L.map(el, {zoomControl: true, attributionControl: true, zoomSnap: 0.25});
   const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxZoom: 20, maxNativeZoom: 19, attribution: 'Imagem Esri/Maxar (só com internet)'});
-  if (navigator.onLine) sat.addTo(m);
+  // casos deslocados: sem satélite, para não pôr o desenho em cima de terra de outra pessoa
+  if (navigator.onLine && !window.SOLUM_DESLOCADO) sat.addTo(m);
   const g = {};
   g.viz = L.geoJSON(op.geomViz || c.geom_b, {style: {color: COR.viz, weight: 2, dashArray: '6 4', fillOpacity: .05}}).addTo(m).bindTooltip('Vizinho: ' + c.vizinho);
   g.meu = L.geoJSON(c.geom_a, {style: {color: COR.meu, weight: 3, fillOpacity: op.geomNova ? .02 : .12}}).addTo(m).bindTooltip('Seu terreno no CAR');
   if (c.geom_app && op.app !== false) g.app = L.geoJSON(c.geom_app, {style: {color: COR.app, weight: 1, fillColor: COR.app, fillOpacity: .25}}).addTo(m).bindTooltip('APP de referência (FBDS)');
   if (c.rios && op.app !== false) L.geoJSON(c.rios, {style: {color: '#1e88e5', weight: 2}}).addTo(m);
-  if (op.sobrep !== false) g.sobrep = L.geoJSON(c.geom_sobrep, {style: {color: COR.sobrep, weight: 2, fillColor: COR.sobrep, fillOpacity: .55}}).addTo(m).bindTooltip(`Área em conflito: ${n(c.sobreposicao_ha)} ha`, {permanent: true, direction: 'center', className: 'rot'});
+  if (op.sobrep !== false) g.sobrep = L.geoJSON(c.geom_sobrep, {style: {color: COR.sobrep, weight: 2, fillColor: COR.sobrep, fillOpacity: .55}}).addTo(m).bindTooltip(`Área em conflito: ${n(c.sobreposicao_ha)} ha`, {permanent: true, direction: 'top', offset: [0, -14], className: 'rot'});
   if (op.geomNova) g.novo = L.geoJSON(op.geomNova, {style: {color: COR.novo, weight: 4, fillOpacity: .15}}).addTo(m).bindTooltip('Seu novo desenho');
   m.fitBounds(g.meu.getBounds().extend(g.viz.getBounds()), {padding: [20, 20]});
   setTimeout(() => m.invalidateSize(), 50);
@@ -72,7 +73,12 @@ function legendaMapa(extra = '') {
 
 /* ---------- Bloco 5. Geometria (turf) ---------- */
 const feat = g => ({type: 'Feature', properties: {}, geometry: g});
-const areaHa = g => g ? turf.area(feat(g)) / 1e4 : 0;
+// O turf calcula a área numa esfera. Este fator leva para o elipsoide GRS80 (SIRGAS 2000), como a conta oficial.
+function fatorElipsoide(lat) {
+  const a = 6378137, e2 = 0.00669438002290, w = 1 - e2 * Math.sin(lat * Math.PI / 180) ** 2;
+  return (a * (1 - e2) / w ** 1.5) * (a / Math.sqrt(w)) / 6371008.8 ** 2;
+}
+const areaHa = g => { if (!g) return 0; const f = feat(g), b = turf.bbox(f); return turf.area(f) * fatorElipsoide((b[1] + b[3]) / 2) / 1e4; };
 function diferenca(a, b) { const r = turf.difference(turf.featureCollection([feat(a), feat(b)])); return r ? r.geometry : null; }
 function intersec(a, b) { const r = turf.intersect(turf.featureCollection([feat(a), feat(b)])); return r ? r.geometry : null; }
 function validar(nova, c, viz) {
@@ -176,7 +182,7 @@ const telas = {
     <li><b>Avisos por WhatsApp, SMS e e-mail</b>, em linguagem simples e nos momentos em que o produtor precisa do CAR (Pronaf, seguro, nota fiscal). O CPI recomenda não depender só da Central do Proprietário.</li>
     <li><b>Conferência sem internet:</b> antes de enviar, o celular confere contorno, sobreposição, APP e faixa a recompor, em metros e sem contar área em dobro. O CAR pré-preenchido hoje só funciona online.</li>
     <li><b>Rápido em computador fraco:</b> o simulador da equipe calculou um imóvel real com muitos vértices em 0,9 s, contra cerca de 41 s do módulo offline oficial 3.9 (teste de 09/12/2026).</li>
-    <li>Os ${CASOS.length} casos são sobreposições reais entre dois pequenos imóveis de ${CASOS[0] ? CASOS[0].municipio : ''}/PE, tiradas da base pública do SICAR (20/11/2026). Nomes são fictícios e o código do CAR aparece mascarado.</li>
+    <li>Os ${CASOS.length} casos partem de sobreposições reais entre pequenos imóveis do Agreste de PE, na base pública do SICAR (20/11/2026). As medidas são as reais. Nomes e códigos são fictícios, e o desenho foi girado e tirado do lugar para não expor nenhum imóvel. Por isso o mapa aparece sem satélite.</li>
     <li>A APP de referência vem da FBDS; a parte "sem mata" vem do Mapa de Consenso (Desafio 2).</li>
     <li>Fotos de prova recebem data, hora, posição e uma impressão digital (SHA-256) para mostrar que não foram trocadas.</li>
     <li>A declaração com o vizinho serve como prova para fins do CAR. Ela não substitui escritura nem retificação em cartório.</li>
@@ -197,7 +203,7 @@ function passo1(c, e) {
   <div class="cartao pend"><h3>⚠ Seu desenho entra no terreno do vizinho</h3><p>${textoSobreposicao(c)}</p>
   <button class="btn sec" onclick="falar(textoSobreposicao(caso('${c.id}')))">🔊 Ouvir</button>
   <p class="lei">Base: Decreto 7.830/2012, art. 7º (o órgão pode pedir correções) e Lei 12.651/2012, art. 29. O CAR não é título de propriedade: ele só registra o que cada um declara.</p></div>
-  <div id="m1" class="mapa" role="img" aria-label="Mapa: seu terreno em azul, o do vizinho tracejado e a área em conflito em vermelho. O texto acima descreve o mesmo."></div>${legendaMapa()}
+  <div id="m1" class="mapa" role="group" aria-label="Mapa: seu terreno em azul, o do vizinho tracejado e a área em conflito em vermelho. O texto acima descreve o mesmo."></div>${legendaMapa()}
   ${c.app_ha > 0 ? `<div class="cartao pend app"><h3>🌊 Beira de rio sem mata (APP)</h3><p>${textoAPP(c)}</p>
   <button class="btn sec" onclick="falar(textoAPP(caso('${c.id}')))">🔊 Ouvir</button>
   <p class="lei">Base: Lei 12.651/2012, art. 4º (APP) e art. 61-A ${faixaRecompor(c.mf_a).par} (faixa mínima para quem já usava antes de 22/07/2008).</p></div>` : ''}
@@ -227,7 +233,7 @@ function p3Concordar(c, e) {
   main.innerHTML = `${barraPassos(3)}<h2>Como acertar a área em conflito?</h2>
   <div class="coluna"><label class="cartao cx"><input type="radio" name="op" value="recuo" ${e.sub === 'recuo' ? 'checked' : ''}><span><b>A faixa é do vizinho.</b> Meu desenho recua até a divisa dele.</span></label>
   <label class="cartao cx"><input type="radio" name="op" value="vizinho" ${e.sub === 'vizinho' ? 'checked' : ''}><span><b>A faixa é minha.</b> O desenho do vizinho é que precisa recuar. Vamos conversar com ele.</span></label></div>
-  <div id="m3" class="mapa" role="img" aria-label="Mapa com o desenho proposto em verde."></div>${legendaMapa(`<span><i style="background:${COR.novo}"></i>Novo desenho</span>`)}
+  <div id="m3" class="mapa" role="group" aria-label="Mapa com o desenho proposto em verde."></div>${legendaMapa(`<span><i style="background:${COR.novo}"></i>Novo desenho</span>`)}
   <div id="val" class="cartao" aria-live="polite"></div>
   <a class="btn grande" id="seguir" href="#caso/${c.id}/4">Continuar →</a>`;
   let mm = null;
@@ -250,7 +256,7 @@ function p3Ajustar(c, e) {
   <p>Mova os pontos amarelos até onde fica a cerca. Pode arrastar no mapa <b>ou</b> escolher o ponto na lista e usar as setas (cada toque move 1 metro) ou a sua posição no GPS.</p>
   <div id="m3" class="mapa" role="application" aria-label="Mapa de edição. Use a lista de pontos e as setas abaixo como alternativa ao arrasto."></div>${legendaMapa(`<span><i style="background:${COR.novo}"></i>Novo desenho</span><span><i style="background:${COR.trilha}"></i>Caminhada</span>`)}
   <div class="cartao"><div class="linha" style="align-items:flex-start">
-    <div style="flex:1;min-width:12rem"><b>Pontos do contorno</b><div class="vert-lista" id="vl" role="listbox" aria-label="Pontos do contorno"></div></div>
+    <div style="flex:1;min-width:12rem"><b>Pontos do contorno</b><div class="vert-lista" id="vl" role="group" aria-label="Pontos do contorno"></div></div>
     <div><b>Mover ponto</b><div class="setas" aria-label="Mover o ponto escolhido 1 metro">
       <span></span><button aria-label="Norte" data-d="0,1">↑</button><span></span>
       <button aria-label="Oeste" data-d="-1,0">←</button><button aria-label="Apagar ponto" data-del="1">🗑</button><button aria-label="Leste" data-d="1,0">→</button>
@@ -274,7 +280,7 @@ function p3Ajustar(c, e) {
     marcadores = anel.map((p, i) => L.marker([p[1], p[0]], {draggable: true, icon: icone(i === sel), keyboard: false, title: 'Ponto ' + (i + 1)})
       .on('dragend', ev => { const ll = ev.target.getLatLng(); anel[i] = [ll.lng, ll.lat]; sel = i; redesenhar(); })
       .on('click', () => { sel = i; redesenhar(false); }).addTo(mm.m));
-    $('#vl').innerHTML = anel.map((p, i) => `<button role="option" aria-pressed="${i === sel}" data-i="${i}">Ponto ${i + 1}: ${p[1].toFixed(6)}, ${p[0].toFixed(6)}</button>`).join('');
+    $('#vl').innerHTML = anel.map((p, i) => `<button aria-pressed="${i === sel}" data-i="${i}">Ponto ${i + 1}: ${p[1].toFixed(6)}, ${p[0].toFixed(6)}</button>`).join('');
     $('#vl').querySelectorAll('button').forEach(b => b.onclick = () => { sel = +b.dataset.i; redesenhar(false); });
     e.geomNova = poligono(anel); salvar();
     if (validar_) $('#val').innerHTML = htmlMsgs(validar(e.geomNova, c));
@@ -355,7 +361,7 @@ function passo4(c, e) {
   const hoje = new Date().toLocaleDateString('pt-BR');
   main.innerHTML = `${barraPassos(4)}<h2>Acertar com o vizinho, ${c.vizinho}</h2>
   <p>${contest ? 'Você contestou. Se o vizinho concordar com o seu desenho, a pendência se resolve mais rápido. Se não, a analista decide olhando as provas.' : resta < .05 ? 'Com o novo desenho, os dois terrenos não se sobrepõem mais. Combine com o vizinho para os dois enviarem juntos.' : `Ainda sobram ${n(resta)} ha em comum. O vizinho precisa ajustar o desenho dele também.`}</p>
-  <div id="m4" class="mapa" role="img" aria-label="Mapa com os dois desenhos propostos."></div>${legendaMapa(`<span><i style="background:${COR.novo}"></i>Seu desenho proposto</span>`)}
+  <div id="m4" class="mapa" role="group" aria-label="Mapa com os dois desenhos propostos."></div>${legendaMapa(`<span><i style="background:${COR.novo}"></i>Seu desenho proposto</span>`)}
   <h3>Declaração conjunta para fins do CAR</h3>
   <div class="doc" id="doc"><p style="text-align:center"><b>DECLARAÇÃO CONJUNTA DE DIVISA PARA FINS DO CADASTRO AMBIENTAL RURAL</b></p>
   <p>Nós, <b>${c.produtor}</b>, responsável pelo imóvel do CAR ${mascara(c.cod_a)}, e <b>${c.vizinho}</b>, responsável pelo imóvel do CAR ${mascara(c.cod_b)}, ambos em ${c.municipio}/${c.uf}, declaramos que ${contest ? 'reconhecemos como divisa entre os imóveis a linha desenhada por ' + c.produtor : 'concordamos com a linha de divisa entre os nossos imóveis mostrada no mapa anexo'}, e que cada um vai retificar o próprio cadastro no CAR para que os desenhos não se sobreponham.</p>
@@ -382,7 +388,7 @@ function passo5(c, e) {
   </tbody></table></div>
   <h3>Conferência sem internet</h3>
   <p class="pequeno">O celular confere o desenho com os mesmos tipos de filtro do CAR pré-preenchido, antes de enviar. Assim o cadastro não volta com pendência nova.</p>
-  <div id="m5" class="mapa" role="img" aria-label="Mapa com o desenho final, a APP de 30 metros e a faixa mínima a recompor. A lista abaixo descreve o mesmo."></div>
+  <div id="m5" class="mapa" role="group" aria-label="Mapa com o desenho final, a APP de 30 metros e a faixa mínima a recompor. A lista abaixo descreve o mesmo."></div>
   <div class="legenda" aria-hidden="true"><span><i style="background:${COR.novo}"></i>Desenho final</span><span><i style="background:${COR.app}"></i>APP 30 m</span><span><i style="background:${COR.trilha}"></i>Faixa mínima a recompor</span></div>
   <div id="conf" class="cartao" aria-live="polite"></div>
   <p>O pacote fica guardado no aparelho e segue para o sistema oficial quando houver internet. ${navigator.onLine ? '' : '<b>Agora está sem internet: ele vai esperar na fila.</b>'}</p>

@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CAR por Recorte · Solum</title>
 <link rel="stylesheet" href="../_comum/leaflet/leaflet.css">
-<link rel="stylesheet" href="../_comum/estilo.css">
+<link rel="stylesheet" href="../_comum/estilo-20261223.css">
 <style>
   .layout{display:grid;grid-template-columns:minmax(300px,430px) 1fr;height:calc(100vh - 92px)}
   @media (max-width:820px){.layout{grid-template-columns:1fr;height:auto}#mapa{height:60vh}}
@@ -27,8 +27,8 @@
   <span class="marca">SOLUM</span>
   <h1>CAR por Recorte · consulte só o pedaço que precisa, sem baixar o estado inteiro</h1>
   <div class="acess" aria-label="Acessibilidade">
-    <button onclick="SolumAcess.menos()" aria-label="Diminuir texto">A−</button>
-    <button onclick="SolumAcess.mais()" aria-label="Aumentar texto">A+</button>
+    <button onclick="SolumAcess.menos()" aria-label="A− diminuir texto">A−</button>
+    <button onclick="SolumAcess.mais()" aria-label="A+ aumentar texto">A+</button>
     <button onclick="SolumAcess.contraste()" aria-label="Alto contraste">◐ Contraste</button>
   </div>
 </header>
@@ -70,7 +70,7 @@
 </div>
 <script src="../_comum/leaflet/leaflet.js"></script>
 <script src="../_comum/acess.js"></script>
-<script src="api-estatica.js"></script>
+<script src="api-estatica-20261223.js"></script>
 <script>
 'use strict';
 const $ = s => document.querySelector(s), n = (v, d = 2) => (+v).toLocaleString('pt-BR', {maximumFractionDigits: d});

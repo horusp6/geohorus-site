@@ -7,7 +7,15 @@
   let logado = true;
   const links = [];
   let corpoAtual = {};
-  const DADOS = fetchReal('previa-dados.json').then((r) => r.json());
+  // a consulta de exemplo é simulada: as datas dela andam com o calendário, senão a demonstração aparece vencida
+  const diaBR = (n) => new Date(Date.now() + n * 864e5).toLocaleDateString('pt-BR');
+  const DATAS = [['31/10/2026', diaBR(-7)], ['30/11/2026', diaBR(23)]];
+  const DADOS = fetchReal('previa-dados.json').then((r) => r.json()).then((d) => {
+    Object.keys(d).forEach((k) => {
+      if (d[k] && typeof d[k].body === 'string' && /consultas\/|exemplo\//.test(k)) DATAS.forEach(([de, para]) => { d[k].body = d[k].body.split(de).join(para); });
+    });
+    return d;
+  });
   const CONSULTA = '20261128-175903-324614';
   const MSG_GRAVAR = 'Na prévia nada é gravado. No sistema de verdade este botão funciona.';
   const MSG_AO_VIVO = 'Esta parte consulta os servidores do governo ao vivo e não funciona na prévia.';
@@ -168,6 +176,13 @@
       'não foi analisado. Abaixo está o resultado da fazenda de exemplo, só para você ver como a tela fica. ' +
       'Para analisar um imóvel de verdade, fale com a GEO HORUS.';
     n.querySelectorAll('b')[1].textContent = pedido;
+    const fin = document.querySelector('#perfis .perfil[aria-checked="true"]');
+    if (fin && fin.dataset.perfil !== 'compra') {
+      const f = document.createElement('p');
+      f.style.margin = '6px 0 0';
+      f.textContent = 'Você escolheu "' + fin.querySelector('.pf-nome').textContent + '", mas o exemplo gravado responde a "Compra e venda". No sistema a resposta muda com a finalidade.';
+      n.appendChild(f);
+    }
     r.prepend(n);
     n.scrollIntoView({ block: 'nearest' });
   }

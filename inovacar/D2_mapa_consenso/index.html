@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mapa de Consenso · Solum</title>
 <link rel="stylesheet" href="../_comum/leaflet/leaflet.css">
-<link rel="stylesheet" href="../_comum/estilo.css">
+<link rel="stylesheet" href="../_comum/estilo-20261223.css">
 <style>
   .layout{display:grid;grid-template-columns:minmax(300px,420px) 1fr;height:calc(100vh - 92px)}
   @media (max-width:820px){.layout{grid-template-columns:1fr;height:auto}#mapa{height:60vh}}
@@ -30,8 +30,8 @@
   <span class="marca">SOLUM</span>
   <h1>Mapa de Consenso · onde o mapa é confiável e onde a analista precisa olhar</h1>
   <div class="acess" aria-label="Acessibilidade">
-    <button onclick="SolumAcess.menos()" aria-label="Diminuir texto">A−</button>
-    <button onclick="SolumAcess.mais()" aria-label="Aumentar texto">A+</button>
+    <button onclick="SolumAcess.menos()" aria-label="A− diminuir texto">A−</button>
+    <button onclick="SolumAcess.mais()" aria-label="A+ aumentar texto">A+</button>
     <button onclick="SolumAcess.contraste()" aria-label="Alto contraste">◐ Contraste</button>
   </div>
 </header>
@@ -81,7 +81,7 @@
 </div>
 <script src="../_comum/leaflet/leaflet.js"></script>
 <script src="../_comum/acess.js"></script>
-<script src="saida/dados_visualizador.js"></script>
+<script src="saida/dados_visualizador-20261223.js"></script>
 <script>
 const n = v => (+v).toLocaleString('pt-BR', {maximumFractionDigits: 2});
 const R = window.RESUMO, B = R.bounds; // oeste, sul, leste, norte
@@ -145,7 +145,7 @@ window.IMOVEIS.features.slice(0, 60).forEach((f, i) => {
   const p = f.properties, tr = document.createElement('tr');
   tr.tabIndex = 0;
   tr.innerHTML = `<td>${i + 1}</td><td>${mascara(p.cod_imovel)}</td><td>${n(p.area_calc_ha)} ha</td><td>${n(p.ha_supressao_pos2008)} ha</td>
-    <td><b style="color:${corPri(p.prioridade)}">${p.prioridade}</b><div class="barra" aria-hidden="true"><i style="width:${p.prioridade}%"></i></div></td>`;
+    <td><b>${p.prioridade}</b><div class="barra" aria-hidden="true"><i style="width:${p.prioridade}%"></i></div></td>`;
   const abrir = () => { const l = L.geoJSON(f); mapa.fitBounds(l.getBounds(), {maxZoom: 16}); L.popup().setLatLng(l.getBounds().getCenter()).setContent(popup(p)).openOn(mapa); };
   tr.onclick = abrir; tr.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } };
   tb.appendChild(tr);

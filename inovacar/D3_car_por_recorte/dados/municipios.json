@@ -11,10 +11,10 @@
   ],
   "imoveis": 651,
   "ativos": 638,
-  "area_ha": 18510.1,
+  "area_ha": 17686.5,
   "com_sobreposicao": 423,
   "aguardando_analise": 107,
-  "bytes": 630568
+  "bytes": 630558
  },
  {
   "cod_ibge": 2701001,
@@ -28,10 +28,10 @@
   ],
   "imoveis": 276,
   "ativos": 258,
-  "area_ha": 36960.9,
+  "area_ha": 35297.7,
   "com_sobreposicao": 171,
   "aguardando_analise": 36,
-  "bytes": 389022
+  "bytes": 389026
  },
  {
   "cod_ibge": 2701407,
@@ -45,7 +45,7 @@
   ],
   "imoveis": 148,
   "ativos": 138,
-  "area_ha": 23634.8,
+  "area_ha": 22580.8,
   "com_sobreposicao": 75,
   "aguardando_analise": 24,
   "bytes": 173665
@@ -62,10 +62,10 @@
   ],
   "imoveis": 176,
   "ativos": 161,
-  "area_ha": 49501.4,
+  "area_ha": 47241.4,
   "com_sobreposicao": 130,
   "aguardando_analise": 23,
-  "bytes": 267361
+  "bytes": 267362
  },
  {
   "cod_ibge": 2602100,
@@ -79,10 +79,10 @@
   ],
   "imoveis": 5664,
   "ativos": 5656,
-  "area_ha": 79871.7,
+  "area_ha": 76447.7,
   "com_sobreposicao": 2799,
   "aguardando_analise": 5656,
-  "bytes": 4458657
+  "bytes": 4458590
  },
  {
   "cod_ibge": 2604700,
@@ -96,10 +96,10 @@
   ],
   "imoveis": 2141,
   "ativos": 2124,
-  "area_ha": 30869.9,
+  "area_ha": 29495.6,
   "com_sobreposicao": 1071,
   "aguardando_analise": 2124,
-  "bytes": 1866550
+  "bytes": 1866501
  },
  {
   "cod_ibge": 2606002,
@@ -113,10 +113,10 @@
   ],
   "imoveis": 4306,
   "ativos": 4296,
-  "area_ha": 47012.9,
+  "area_ha": 44954.4,
   "com_sobreposicao": 2346,
   "aguardando_analise": 4296,
-  "bytes": 3174763
+  "bytes": 3174714
  },
  {
   "cod_ibge": 2608800,
@@ -130,10 +130,10 @@
   ],
   "imoveis": 3055,
   "ativos": 3044,
-  "area_ha": 16230.3,
+  "area_ha": 15501.4,
   "com_sobreposicao": 1499,
   "aguardando_analise": 3044,
-  "bytes": 1941418
+  "bytes": 1941393
  },
  {
   "cod_ibge": 2610103,
@@ -147,10 +147,10 @@
   ],
   "imoveis": 1223,
   "ativos": 1218,
-  "area_ha": 15162.5,
+  "area_ha": 14483.1,
   "com_sobreposicao": 605,
   "aguardando_analise": 1218,
-  "bytes": 1063059
+  "bytes": 1063061
  },
  {
   "cod_ibge": 2613206,
@@ -164,9 +164,9 @@
   ],
   "imoveis": 3781,
   "ativos": 3766,
-  "area_ha": 27207.4,
+  "area_ha": 25999.0,
   "com_sobreposicao": 2022,
   "aguardando_analise": 3765,
-  "bytes": 2613667
+  "bytes": 2613694
  }
 ]
