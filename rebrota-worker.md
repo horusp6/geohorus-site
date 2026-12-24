@@ -5,9 +5,10 @@ geohorus-site > Edit code), **partindo sempre da versão "Latest"**, só pelo Pr
 Anote a versão anterior do Worker para poder voltar (Deployments > Rollback).
 
 ## 1. No começo do `fetch`, antes das outras rotas e antes da página inicial
+No Worker atual a URL do pedido se chama `u` (não `url`). Conferido no Predator em 24/12/2026: com `url` o site inteiro dava erro.
 ```js
-if (url.pathname === '/rebrota') return Response.redirect(url.origin + '/rebrota/', 301);
-if (url.pathname.startsWith('/rebrota/')) return rebrota(url);
+if (u.pathname === '/rebrota') return Response.redirect(u.origin + '/rebrota/', 301);
+if (u.pathname.startsWith('/rebrota/')) return rebrota(u);
 ```
 
 ## 2. No fim do arquivo
