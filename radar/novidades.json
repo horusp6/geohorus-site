@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-23T16:42Z",
+ "atualizado": "2026-12-24T16:35Z",
  "_aviso": "Gerado pelo robô radar/scripts/atualizar_radar.py. Não editar à mão: para tirar um item, use 'ocultar' em fontes.json.",
  "temas": {
   "restauracao": "Restauração",
@@ -18,6 +18,19 @@
   "desmatamento": "Deforestation and fire"
  },
  "noticias": [
+  {
+   "titulo": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
+   "link": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/",
+   "data": "2026-12-23",
+   "fonte": "nasa",
+   "fonte_nome": "NASA",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "na"
+  },
   {
    "titulo": "A materialização dos sonhos: escolhas, coragem e ação para restaurar o mundo",
    "link": "https://oeco.org.br/analises/a-materializacao-dos-sonhos-escolhas-coragem-e-acao-para-restaurar-o-mundo/",
@@ -1255,6 +1268,20 @@
  ],
  "videos": [
   {
+   "titulo": "U.S. Spacewalk 102",
+   "link": "https://www.youtube.com/watch?v=0ZozwjqRTt4",
+   "data": "2026-12-23",
+   "fonte": "yt-nasa",
+   "fonte_nome": "NASA",
+   "temas": [
+    "restauracao"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "na",
+   "video_id": "0ZozwjqRTt4"
+  },
+  {
    "titulo": "NASA: Best of 2026",
    "link": "https://www.youtube.com/watch?v=blvm-NcYuoA",
    "data": "2026-12-22",
@@ -1623,7 +1650,7 @@
   },
   {
    "fonte": "ibama",
-   "itens": 2
+   "itens": 0
   },
   {
    "fonte": "fapeal",
@@ -1675,7 +1702,7 @@
   },
   {
    "fonte": "nasa",
-   "itens": 0
+   "itens": 1
   },
   {
    "fonte": "noaa",
@@ -1691,10 +1718,6 @@
   },
   {
    "fonte": "eccc",
-   "itens": 0
-  },
-  {
-   "fonte": "fapesb",
    "itens": 0
   },
   {
@@ -1751,7 +1774,7 @@
   },
   {
    "fonte": "secult-go",
-   "itens": 1
+   "itens": 0
   },
   {
    "fonte": "social-go",
@@ -1867,8 +1890,13 @@
   },
   {
    "fonte": "yt-nasa",
-   "itens": 1
+   "itens": 2
   }
  ],
- "fontes_erro": []
+ "fontes_erro": [
+  {
+   "fonte": "fapesb",
+   "motivo": "URLError: <urlopen error [Errno -5] No address associated with hostname>"
+  }
+ ]
 }
