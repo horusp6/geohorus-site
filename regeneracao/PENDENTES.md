@@ -12,6 +12,9 @@ Itens combinados que ainda não entraram, com o motivo e o que falta para entrar
 | Valores do sistema nacional de indicadores (Ibama, ICMBio, Embrapa, SFB, 2026) | Os 4 indicadores (cobertura, regenerantes, riqueza, invasoras; mínimo de 4 anos) saíram em notícia, mas os valores por formação não foram achados publicados | Documento final; base preliminar: Ibama, Anexo 1 "estado da arte" |
 | Modo órgão: fila de vistoria | Ideia nova (08/12) | Subir vários polígonos de PRADA e ordenar por risco (verde caindo, perda, fogo, estrada) |
 | Dossiê de quitação aos 4 anos | Ideia nova (08/12) | Juntar campo, satélite, fotos e Código Florestal num PDF para encerrar o Termo de Compromisso |
+| Foto de satélite no celular sem internet | A imagem da Esri não pode ser guardada pela página (termos de uso a conferir ⚠️). O mapa de campo usa as nossas classes | Imagem aberta (Sentinel-2) recortada por área, com 10 m de detalhe |
+| Laudo do laboratório de solo | As amostras saem do campo com etiqueta, mas o resultado ainda não entra na plataforma | Tela para digitar o laudo por etiqueta e fonte oficial para interpretar pH, P, K e V% |
+| Caminhar o contorno com o GPS | O trajeto já é gravado, mas não vira polígono | Botão de início e fim, com aviso da precisão do celular |
 | Protocolos de outros estados | Só AL e SP estão cadastrados | Conferir as normas estaduais uma a uma (MG, PR, RJ, ES, BA, PE…) |
 
 

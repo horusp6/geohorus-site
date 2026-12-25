@@ -27,6 +27,7 @@ const PERGUNTAS = [
     ['p_rebrota', 'Há rebrota de tocos ou raízes de árvores nativas?', [['s', 'sim'], ['n', 'não']], 'doc373'],
     ['p_inv', 'Cobertura de capim ou outras invasoras', [['A', 'até 40%'], ['M', '40% a 70%'], ['B', 'mais de 70%']], 'doc373'],
     ['p_inv_tipo', 'Invasora dominante', [['braq', 'braquiária'], ['colon', 'colonião ou mombaça'], ['gordura', 'capim-gordura'], ['leucena', 'leucena ou outra arbórea exótica'], ['outra', 'outra']]],
+    ['p_mata', 'Mata nativa mais próxima da área', [['A', 'até 200 m'], ['M', 'de 200 a 600 m'], ['B', 'mais de 600 m']], 'doc373'],
     ['p_fauna', 'Aves, morcegos ou outros dispersores frequentam a área?', [['s', 'sim'], ['n', 'não']], 'reis'],
   ]],
   ['Solo e água', [
@@ -73,9 +74,10 @@ function preencherPerguntas(r) {
 }
 
 // ---------- regra de método por classe (Documentos 373, seção 5) ----------
-function classeDist(r) { return !Number.isFinite(r.dMin) ? 'B' : r.dMin <= 200 ? 'A' : r.dMin <= 600 ? 'M' : 'B'; }
+// a resposta de campo vale mais que o satélite; fora do município-base, sem resposta, a distância é desconhecida ('')
+function classeDist(r, a = {}) { return a.p_mata || (r.fora && !Number.isFinite(r.dMin)) ? a.p_mata || '' : !Number.isFinite(r.dMin) ? 'B' : r.dMin <= 200 ? 'A' : r.dMin <= 600 ? 'M' : 'B'; }
 function regraMetodo(r, c, a, f = {}) {
-  c = +c; const D = classeDist(r), R = a.p_reg, I = a.p_inv, rebrota = a.p_rebrota === 's';
+  c = +c; const D = classeDist(r, a), R = a.p_reg, I = a.p_inv, rebrota = a.p_rebrota === 's';
   if (c === 1 || c === 2) return { m: 'nada', por: 'água ou construção: sem intervenção', ref: [] };
   if (c === 8) return { m: 'conservar', por: 'trecho já com mata: proteger e monitorar', ref: ['doc373'] };
   if ((f.uso === 'saf' || a.p_saf === 's') && c >= 3 && c <= 5) return { m: 'saf', por: 'uso futuro em sistema agroflorestal com nativas, onde a lei permitir (em APP, só em pequena propriedade ou posse rural familiar, com exóticas em até 50% da área: Lei 12.651/2012, art. 61-A, § 13, IV; em Reserva Legal, exóticas em até 50%: art. 66, § 3º)', ref: ['doc373'] };
@@ -87,11 +89,11 @@ function regraMetodo(r, c, a, f = {}) {
     return { m: 'enriquecimento', por: 'já há pioneiras: enriquecimento com espécies secundárias e tardias', ref: ['doc373'] };
   }
   // pasto, lavoura e solo exposto (classes 3 a 5)
-  if (R === 'A' && I !== 'B' && D === 'A') return { m: 'conducao', por: 'alto potencial (regenerantes ≥ 2.000/ha, mata a até 200 m, invasoras controláveis): isolar e conduzir; plantar só onde a densidade não subir em dois anos', ref: ['doc373', 'holl', 'crouzeilles'] };
+  if (R === 'A' && I !== 'B' && (D === 'A' || !D)) return { m: 'conducao', por: 'alto potencial (regenerantes ≥ 2.000/ha, ' + (D ? 'mata a até 200 m' : 'distância até a mata a confirmar') + ', invasoras controláveis): isolar e conduzir; plantar só onde a densidade não subir em dois anos', ref: ['doc373', 'holl', 'crouzeilles'] };
   // sinais de boa regeneração: pouco tempo desde o desmate, pouco capim e uso recém-parado → esperar e medir
-  if (R !== 'A' && a.p_tempo === '0' && a.p_desmate === '10' && I === 'A' && D !== 'B') return { m: 'conducao', por: 'área parada há menos de 1 ano, desmatada há menos de 10 anos e com pouco capim: sinais de boa regeneração. Cercar, tirar o fator de degradação e esperar 1 a 3 anos medindo os regenerantes antes de decidir pelo plantio (potencial alto: 2.000 ou mais por hectare, Documentos 373)', ref: ['doc373'] };
-  if ((R === 'M' || rebrota) && D !== 'B') return { m: 'adensamento', por: 'potencial médio (regeneração parcial ou rebrota, mata a até 600 m): adensamento com pioneiras nas falhas', ref: ['doc373', 'holl'] };
-  if (a.p_rec === 'p' && D !== 'B') return { m: 'nucleacao', por: 'pouco recurso e fonte de sementes próxima: nucleação em cerca de 10% da área (grupos de mudas, poleiros, galharia e transposição de solo)', ref: ['reis', 'doc373'] };
+  if (R !== 'A' && a.p_tempo === '0' && a.p_desmate === '10' && I === 'A' && D && D !== 'B') return { m: 'conducao', por: 'área parada há menos de 1 ano, desmatada há menos de 10 anos e com pouco capim: sinais de boa regeneração. Cercar, tirar o fator de degradação e esperar 1 a 3 anos medindo os regenerantes antes de decidir pelo plantio (potencial alto: 2.000 ou mais por hectare, Documentos 373)', ref: ['doc373'] };
+  if ((R === 'M' || rebrota) && D !== 'B') return { m: 'adensamento', por: 'potencial médio (regeneração parcial ou rebrota, ' + (D ? 'mata a até 600 m' : 'distância até a mata a confirmar') + '): adensamento com pioneiras nas falhas', ref: ['doc373', 'holl'] };
+  if (a.p_rec === 'p' && D && D !== 'B') return { m: 'nucleacao', por: 'pouco recurso e fonte de sementes próxima: nucleação em cerca de 10% da área (grupos de mudas, poleiros, galharia e transposição de solo)', ref: ['reis', 'doc373'] };
   if (a.p_trator === 's' && a.p_pedra !== 's' && a.p_agua !== 'perm' && a.p_mudas !== 'n') return { m: 'semeadura', por: 'baixo potencial em área mecanizável: semeadura direta em área total (muvuca), com preparo do solo e controle de invasoras', ref: ['durigan', 'doc373'] };
   return { m: 'plantio33', por: 'baixo potencial (menos de 1.000 regenerantes/ha ou mata a mais de 600 m): plantio de mudas em área total', ref: ['doc373', 'holl'] };
 }
@@ -164,13 +166,14 @@ async function sugerirEspecies(r, a, metodosUsados) {
   const aberto = metodosUsados.some(m => ['plantio33', 'plantio32', 'semeadura', 'adensamento', 'nucleacao', 'saf'].includes(m));
   const querArb = a.p_arbustos === 's' || (a.p_arbustos !== 'n' && metodosUsados.includes('nucleacao')), querPalm = a.p_palmeiras !== 'n';
   const base = new Map(ESPECIES_MA_NE.map(e => [e.sp.split(' ').slice(0, 2).join(' '), e]));
-  const cand = [];
+  const cand = [], vistas = new Set((typeof idaEspecies === 'function' ? idaEspecies(r) : []).map(e => Campo.chave(e.ci).split(' ').slice(0, 2).join(' ')).filter(k => k.includes(' ')));   // reconhecidas na vistoria
   for (const [gk, fam, sp, aut, pop, forma, vb, dbits, end] of db.esp) {
     if (!forma.includes('A') && !(querArb && forma.includes('B')) && !(querPalm && forma.includes('P'))) continue;
     if (bitsDom && dbits && !(dbits & bitsDom)) continue;               // fora do bioma da área
     if (a.p_agua === 'perm' && !(vb & umido)) continue;                 // encharcado o ano todo: só espécies de ambientes úmidos
     const n15 = g15.n.get(gk) || 0, n50 = g50.n.get(gk) || 0, conhecida = base.get(sp);
     let s = 0; const motivo = [];
+    if (vistas.has(Campo.chave(sp).split(' ').slice(0, 2).join(' '))) { s += 4; motivo.push('vista na área, na vistoria de campo'); }
     if (vb & bitsAlvo) { s += 3; motivo.push('vegetação da área'); }
     if (n15) { s += 3 + Math.log2(1 + n15); motivo.push(`${n15} registro(s) a até ~15 km`); }
     else if (n50) { s += 1.5 + Math.log2(1 + n50) / 2; motivo.push(`${n50} registro(s) a até ~50 km`); }

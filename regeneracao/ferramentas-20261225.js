@@ -680,7 +680,7 @@ function desenharParcelas(r) {
   }
   gArea.eachLayer(l => l.bringToFront && l.bringToFront());
 }
-function limparCampo() { gCampo.clearLayers(); if (mapa.hasLayer(gCampo)) mapa.removeLayer(gCampo); }
+function limparCampo() { if (typeof gIda !== 'undefined') gIda.clearLayers(); gCampo.clearLayers(); if (mapa.hasLayer(gCampo)) mapa.removeLayer(gCampo); }
 function animacaoCampo() {
   // parcela em escala (deitada: 50 m na horizontal) e lupa no canto com as subparcelas
   const P = NIVEIS[0], s1 = 280 / Math.max(P.l, P.w), pw = P.l * s1, ph = P.w * s1, ox = 18, oy = 16;
@@ -704,7 +704,8 @@ function rodarAnimacao() {
   passo(); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) animTimer = setInterval(() => { if (!$('an-t')) return clearInterval(animTimer); passo(); }, 2600);
 }
 function abrirCampo(r) {
-  if (!r || r.fora) { $('t-campo-corpo').innerHTML = '<p class="sub">O sorteio de parcelas usa as classes do satélite, que existem só dentro do município-base. Abra ou desenhe uma área ali.</p>'; return; }
+  if (typeof idaCampo === 'function') idaCampo(r);   // roteiro e coleta pelo celular (ida-campo.js): vale em qualquer lugar do Brasil
+  if (!r || r.fora) { $('t-campo-corpo').innerHTML = '<p class="sub">A tabela de parcelas por classe de satélite existe só dentro do município-base. Aqui, use o roteiro acima: as parcelas são distribuídas ao acaso dentro da área.</p>'; return; }
   if (!r.classes) { $('t-campo-corpo').innerHTML = '<p class="sub">Calculando as classes da área…</p>'; return; }
   if (r.campoModo === 'cbrn' && typeof abrirCampoCBRN === 'function') return abrirCampoCBRN(r);   // protocolo 25 × 4 m (protocolo.js)
   const nSug = Math.max(3, Math.min(20, Math.round(Math.sqrt(r.areaHa) * 3)));
@@ -731,7 +732,7 @@ function mostrarParcelas(r) {
     <table class="cp-t"><tr><th>Parcela</th><th>Classe</th><th class="c">R3 (nº)</th><th class="c">R2 (nº)</th><th class="c">Espécies</th><th class="c">Invasoras %</th></tr>
     ${P.map(p => `<tr><td><b>${p.id}</b><br><span class="fonte">${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}</span></td><td><i class="sw" style="background:rgb(${(CLASSES[p.classe] || CLASSES[5]).cor.join(',')})"></i>${p.classe ? CLASSES[p.classe].n : ''}</td>${['r3', 'r2', 'esp', 'inv'].map(c => `<td class="c"><input data-p="${p.id}" data-c="${c}" type="number" inputmode="numeric" min="0" value="${(r.campo.dados[p.id] || {})[c] ?? ''}" aria-label="${p.id} ${c}"></td>`).join('')}</tr>`).join('')}</table>
     <div id="cp-sint"></div>`;
-  $('cp-res').querySelectorAll('input[data-p]').forEach(inp => inp.oninput = () => { const d = r.campo.dados[inp.dataset.p] = r.campo.dados[inp.dataset.p] || {}; d[inp.dataset.c] = inp.value === '' ? undefined : +inp.value; sintetizarCampo(r); });
+  $('cp-res').querySelectorAll('input[data-p]').forEach(inp => inp.oninput = () => { const d = r.campo.dados[inp.dataset.p] = r.campo.dados[inp.dataset.p] || {}; d[inp.dataset.c] = inp.value === '' ? undefined : +inp.value; if (inp.dataset.c === 'esp') r.campo.riq = null; sintetizarCampo(r); });
   sintetizarCampo(r);
 }
 function sintetizarCampo(r) {
@@ -739,11 +740,11 @@ function sintetizarCampo(r) {
   const reg = ds.filter(d => Number.isFinite(d.r3) || Number.isFinite(d.r2)).map(d => ((d.r3 || 0) / A3 + (d.r2 || 0) / A2) * 1e4);
   const esp = ds.map(d => d.esp).filter(Number.isFinite), inv = ds.map(d => d.inv).filter(Number.isFinite);
   if (!reg.length && !esp.length && !inv.length) { $('cp-sint').innerHTML = ''; return; }
-  const v = { reg: reg.length ? Math.round(media(reg)) : null, esp: esp.length ? Math.max(...esp) : null, inv: inv.length ? Math.round(media(inv)) : null };
+  const v = { reg: reg.length ? Math.round(media(reg)) : null, esp: r.campo.riq ?? (esp.length ? Math.max(...esp) : null), inv: inv.length ? Math.round(media(inv)) : null };
   r.campo.sintese = v;
   [['c-reg', v.reg], ['c-esp', v.esp], ['c-inv', v.inv]].forEach(([id, x]) => { if (x != null) $(id).value = x; });
   $('det-campo').open = true; mostrarDiag(); agendarSinc();
-  $('cp-sint').innerHTML = `<p class="nota">Campo até agora: <b>${v.reg != null ? v.reg.toLocaleString('pt-BR') + ' regenerantes/ha' : '–'}</b> (média de ${reg.length} parcelas), <b>${v.esp ?? '–'} espécies</b> (maior número numa parcela) e <b>${v.inv ?? '–'}%</b> de invasoras. Os critérios de campo do Diagnóstico já foram preenchidos.</p>`;
+  $('cp-sint').innerHTML = `<p class="nota">Campo até agora: <b>${v.reg != null ? v.reg.toLocaleString('pt-BR') + ' regenerantes/ha' : '–'}</b> (média de ${reg.length} parcelas), <b>${v.esp ?? '–'} espécies</b> (${r.campo.riq != null ? 'lista única de todas as parcelas' : 'maior número numa parcela'}) e <b>${v.inv ?? '–'}%</b> de invasoras. Os critérios de campo do Diagnóstico já foram preenchidos.</p>`;
 }
 function kmlRet(nome, pts, cor) { const c = pts.concat([pts[0]]).map(mercLL).map(p => `${p.lng.toFixed(7)},${p.lat.toFixed(7)},0`).join(' '); return `<Placemark><name>${nome}</name><Style><LineStyle><color>ff${cor.slice(5, 7)}${cor.slice(3, 5)}${cor.slice(1, 3)}</color><width>2</width></LineStyle><PolyStyle><fill>0</fill></PolyStyle></Style><Polygon><outerBoundaryIs><LinearRing><coordinates>${c}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>`; }
 function baixarKML(r) {

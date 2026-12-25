@@ -1,0 +1,11 @@
+{
+  "name": "Regenera Campo",
+  "short_name": "Campo",
+  "lang": "pt-BR",
+  "start_url": "campo.html",
+  "scope": "campo.html",
+  "display": "standalone",
+  "background_color": "#F3F6F6",
+  "theme_color": "#0B3439",
+  "icons": [{ "src": "campo-icone.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }]
+}
