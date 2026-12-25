@@ -10,6 +10,8 @@ Não mexe no Worker do site (`geohorus-site`).
    marca o aceite do aviso de privacidade e passa pelo Turnstile.
 2. `POST /api/alertas/inscrever` grava o pedido (ainda não confirmado) e manda um e-mail com o link de confirmação.
 3. `GET /api/alertas/confirmar?t=...` confirma. Sem confirmação, nada é enviado e o pedido some em 30 dias.
+   Quem já é inscrito e pede de novo continua com os filtros atuais até confirmar os novos.
+   Se a Brevo falhar, a resposta é 502 e a tela avisa que o e-mail não saiu.
 4. Todo dia às 12h17 UTC (9h17 em Brasília) o cron lê `mapa-editais/editais.json` da main e manda, para quem está na vez:
    - plano grátis: no máximo 1 e-mail a cada 6,5 dias, com editais novos + prazos que acabam em até 10 dias;
    - planos pagos (fase 2): até 1 por dia, prazos em até 7 dias.
@@ -28,10 +30,12 @@ O aviso de privacidade em `/privacidade/` precisa ganhar um parágrafo sobre o a
 
 O Paulo cria as contas e cola as chaves; elas nunca entram no repositório nem no chat.
 
-1. **Brevo**: criar conta, autenticar o domínio geohorus.com (registros DKIM/SPF/DMARC que a Brevo mostrar, no DNS da Cloudflare),
-   criar a chave de API (SMTP & API → API keys).
-2. **Turnstile** (painel da Cloudflare → Turnstile → Add widget): domínio `geohorus.com`, modo "Managed".
-   Guarde a *site key* (pública) e a *secret key* (segredo).
+1. **Brevo** (FEITO 25/12/2026): conta grátis criada; subdomínio de envio `alertas.geohorus.com` autenticado
+   (TXT `alertas` com o brevo-code e CNAMEs `brevo1._domainkey.alertas` e `brevo2._domainkey.alertas`, só DNS, no Cloudflare;
+   o DMARC vem do `_dmarc.geohorus.com`). Remetente verificado: `editais@alertas.geohorus.com`. O domínio principal fica com o
+   Zoho (MX/SPF), por isso o envio usa o subdomínio. Falta só criar a chave de API (SMTP & API → API keys) na hora do passo 3.
+2. **Turnstile** (FEITO 25/12/2026): widget "Alerta de editais", domínio `geohorus.com`, modo "Managed". A *site key*
+   (pública) já está no `app-20261225.js`; a *secret key* fica no painel da Cloudflare e o Paulo cola no passo 3.
 3. No Predator, nesta pasta:
    ```
    npx wrangler login

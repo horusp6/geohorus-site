@@ -58,17 +58,18 @@ async function inscrever(req, env) {
   const agora = new Date().toISOString();
   const antigo = await env.DB.prepare('SELECT token, confirmado FROM inscritos WHERE email = ?').bind(email).first();
   let token;
-  if (antigo) {
-    // Não sobrescreve filtros de quem já confirmou sem nova confirmação: guarda e reenvia o link.
+  const jaConfirmado = !!(antigo && antigo.confirmado);
+  if (jaConfirmado) {
+    // Quem já confirmou continua recebendo com os filtros atuais. Os novos ficam à parte (colunas novo_*)
+    // e só valem depois do clique no link: outra pessoa que digite este e-mail não muda nem apaga nada.
+    token = novoToken();
+    await env.DB.prepare('UPDATE inscritos SET novo_ufs=?, novo_tipos=?, novo_quem=?, novo_aceite=?, novo_token=?, novo_em=? WHERE email=?')
+      .bind(ufs.join(','), tipos.join(','), quem, env.ACEITE_VERSAO, token, agora, email).run();
+  } else if (antigo) {
+    // Ainda não confirmado: reenvia o mesmo link e recomeça a contar os 30 dias.
     token = antigo.token;
-    if (!antigo.confirmado) {
-      await env.DB.prepare('UPDATE inscritos SET ufs=?, tipos=?, quem=?, aceite_versao=? WHERE email=?')
-        .bind(ufs.join(','), tipos.join(','), quem, env.ACEITE_VERSAO, email).run();
-    } else {
-      token = novoToken();
-      await env.DB.prepare('UPDATE inscritos SET ufs=?, tipos=?, quem=?, token=?, confirmado=0, aceite_versao=? WHERE email=?')
-        .bind(ufs.join(','), tipos.join(','), quem, token, env.ACEITE_VERSAO, email).run();
-    }
+    await env.DB.prepare('UPDATE inscritos SET ufs=?, tipos=?, quem=?, aceite_versao=?, criado_em=? WHERE email=?')
+      .bind(ufs.join(','), tipos.join(','), quem, env.ACEITE_VERSAO, agora, email).run();
   } else {
     token = novoToken();
     await env.DB.prepare('INSERT INTO inscritos (email, ufs, tipos, quem, token, criado_em, aceite_versao) VALUES (?,?,?,?,?,?,?)')
@@ -77,12 +78,17 @@ async function inscrever(req, env) {
 
   const link = `${env.SITE}/api/alertas/confirmar?t=${token}`;
   const filtros = descreverFiltros(ufs, tipos, quem);
-  await enviar(env, email, 'Confirme seu alerta de editais', `
+  const semConfirmar = jaConfirmado
+    ? 'sem a confirmação, o seu alerta atual continua como está.'
+    : 'sem a confirmação, nada será enviado e o pedido é apagado em 30 dias.';
+  const mandou = await enviar(env, email, 'Confirme seu alerta de editais', `
     <p>Olá! Recebemos um pedido para avisar este e-mail sobre editais do <b>Mapa de Comunidades e Editais da GEO HORUS</b>.</p>
     <p><b>Seus filtros:</b> ${esc(filtros)}</p>
     <p><a href="${link}" style="display:inline-block;background:#0f3b36;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none">Confirmar meu e-mail</a></p>
-    <p style="color:#666;font-size:13px">Se não foi você, ignore esta mensagem: sem a confirmação, nada será enviado e o pedido é apagado em 30 dias.</p>`,
-    `Confirme seu alerta de editais da GEO HORUS: ${link}\nFiltros: ${filtros}\nSe não foi você, ignore esta mensagem.`, null);
+    <p style="color:#666;font-size:13px">Se não foi você, ignore esta mensagem: ${semConfirmar}</p>`,
+    `Confirme seu alerta de editais da GEO HORUS: ${link}\nFiltros: ${filtros}\nSe não foi você, ignore esta mensagem: ${semConfirmar}`, null);
+  // Se o Brevo falhar, avisa a pessoa em vez de dizer que o e-mail saiu.
+  if (!mandou) return json({ ok: false, erro: 'Não conseguimos mandar o e-mail de confirmação agora. Tente de novo mais tarde.' }, 502);
 
   // Resposta igual para e-mail novo ou antigo (não revela quem já está inscrito).
   return json({ ok: true, msg: 'Pronto! Mandamos um e-mail para confirmar. Confira também a caixa de spam.' });
@@ -92,8 +98,10 @@ async function inscrever(req, env) {
 async function confirmar(url, env) {
   const t = url.searchParams.get('t') || '';
   if (!/^[a-f0-9]{48}$/.test(t)) return pagina('Link inválido', '<p>Este link não é válido. Faça a inscrição de novo no mapa.</p>', env, 400);
-  const r = await env.DB.prepare('UPDATE inscritos SET confirmado=1, confirmado_em=? WHERE token=? AND confirmado=0').bind(new Date().toISOString(), t).run();
-  const existe = await env.DB.prepare('SELECT confirmado FROM inscritos WHERE token=?').bind(t).first();
+  await env.DB.prepare('UPDATE inscritos SET confirmado=1, confirmado_em=? WHERE token=? AND confirmado=0').bind(new Date().toISOString(), t).run();
+  // Troca de filtros de quem já era inscrito. novo_em vazio = já aplicado (abrir o link de novo não dá erro).
+  await env.DB.prepare('UPDATE inscritos SET ufs=novo_ufs, tipos=novo_tipos, quem=novo_quem, aceite_versao=novo_aceite, novo_em=NULL WHERE novo_token=? AND novo_em IS NOT NULL').bind(t).run();
+  const existe = await env.DB.prepare('SELECT confirmado FROM inscritos WHERE token=? OR novo_token=?').bind(t, t).first();
   if (!existe) return pagina('Link vencido', '<p>Não achamos este pedido. Ele pode ter sido cancelado. Faça a inscrição de novo no mapa.</p>', env, 404);
   return pagina('E-mail confirmado', `<p>Pronto! Você vai receber os editais novos que combinam com os seus filtros, no máximo uma vez por semana.</p>
     <p>Para parar, use o link "parar de receber" no fim de qualquer e-mail.</p>`, env, 200);
@@ -139,6 +147,7 @@ async function rodarEnvios(env) {
 
   // 2) limpa pedidos não confirmados há mais de 30 dias e o contador de abuso
   await env.DB.prepare("DELETE FROM inscritos WHERE confirmado=0 AND criado_em < ?").bind(new Date(hoje - 30 * 864e5).toISOString()).run();
+  await env.DB.prepare("UPDATE inscritos SET novo_ufs=NULL, novo_tipos=NULL, novo_quem=NULL, novo_aceite=NULL, novo_token=NULL, novo_em=NULL WHERE novo_em < ?").bind(new Date(hoje - 30 * 864e5).toISOString()).run();
   await env.DB.prepare("DELETE FROM limites WHERE quando < ?").bind(new Date(hoje - 864e5).toISOString()).run();
 
   // 3) quem está na vez
