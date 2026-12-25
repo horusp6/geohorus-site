@@ -28,6 +28,7 @@ Portal público (geohorus.com/radar/) de geo e meio ambiente. A aba **Início** 
 | `cursos.html` + `cursos-20261223.js` + `cursos-lista.json` | **Lista grande de cursos grátis com certificado, curso por curso, com filtro por área** (pedido do Paulo 19/12/2026). Link direto por área: `geohorus.com/radar/cursos.html?area=agronomia` (ids em `areas_lista`). Turma com `inscricao_ate` vencida some sozinha | à mão, a cada 15 dias |
 | `fontes-cursos.json` | lista INTERNA de onde procurar curso novo (catálogos, como ler, o que fica de fora) | à mão |
 | `assinar-worker.md` | caixa "Receba a lista no e-mail": código da rota `/api/assinar` para o Worker e onde os e-mails ficam (KV) | publicar só com ok do Paulo |
+| `plugin-fontes.json` | lista de fontes que o **plugin do QGIS** GEO HORUS baixa sozinho (`geohorus.com/radar/plugin-fontes.json`). Mesmo formato do `data/fontes.json` do repo do plugin; o plugin confere antes de usar (só tipos conhecidos, só https, sem IP ou rede interna). Mudou uma fonte: suba `versao_catalogo` | varredura de sexta (fonte oficial nova e baixável) |
 | `scripts/atualizar_radar.py` | o robô: lê as fontes, filtra por tema e grava `novidades.json` | código |
 
 ## Idioma e região (13/12/2026)
