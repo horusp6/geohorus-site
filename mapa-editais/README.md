@@ -25,7 +25,7 @@ Responsável técnico: Paulo Santos Neto, geógrafo · GEO HORUS · geohorus.com
 
 - `europa.html` + `europa.js` + `europa.json` (98 KB): mapa simples dos 27 países da UE, cor = % da área terrestre protegida (Eurostat SDG_15_20, 2024; Natura 2000 + áreas nacionais), meta de 30% da UE. Clique no país mostra o número. Lista de chamadas vem de `../radar/internacional.json` (área `eu` ou `int`; prazo vencido some sozinho).
 - Contorno dos países: Eurostat/GISCO NUTS 2021 nível 0, 1:20 milhões (via eurostat/Nuts2json). Para atualizar o número de um país, trocar `prot` em `europa.json`.
-- 15/12/2026 (branch `claude/europa-melhorias`): o JS virou `europa-20261215.js` (`europa.js` velho fica 1 dia por causa do cache; depois pode apagar). Novidades:
+- 15/12/2026 (branch `claude/europa-melhorias`): o JS virou `europa-20261215.js` (`europa.js` velho apagado em 25/12/2026). Novidades:
   - Cores divergentes com corte na meta de 30% (laranja abaixo, verde acima; classes 20/25/30/35).
   - Projeção de áreas iguais ETRS89-LAEA (EPSG:3035), fórmulas elipsoidais de Snyder, conferida com pyproj (erro < 1 cm). Leaflet com CRS próprio; `enquadrar()` mede na projeção.
   - Quadro de Açores, Madeira e Canárias (`ilhas` em `europa.json`, GISCO 1:10 milhões, LAEA própria centrada em 33N 22W).
@@ -132,4 +132,4 @@ Só o editais.json mudou (64 editais).
 - Dia de hoje e dias que faltam contados pelo dia de Brasília (antes, depois das 21h o edital do dia já sumia, e o último dia aparecia como "falta 1 dia").
 - Link `?edital=` de edital encerrado, fora do mapa ou que saiu da lista abre a janela com um aviso.
 - "Ver editais cadastrados", na tela inicial, voltou a abrir a lista.
-- JS = `app-20261222.js` (`app-20261215g.js` fica 1 dia por causa do cache; `d`, `e` e `f` já podem ser apagados).
+- JS = `app-20261222.js` (as versões `d` a `g` de 15/12 e o `europa.js` velho foram apagados em 25/12/2026).

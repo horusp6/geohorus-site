@@ -12,13 +12,13 @@ Portal público (geohorus.com/radar/) de geo e meio ambiente. A aba **Início** 
 
 - Para mudar o conteúdo, mexa só no JSON (cada um explica as regras em `_como_editar`). O que vence some sozinho.
 - As páginas são geradas: `python3 -I radar/scripts/gerar_portal.py`, depois `gerar_en.py` e `gerar_jobs.py`. O menu de `vagas.html` e `cursos.html` também sai do `gerar_portal.py`.
-- Código: `comum.js` (funções comuns), `inicio.js` (aba Início), `portal.js` (as páginas próprias), `radar-20261223.js` (as abas). O site guarda `.js` por um dia: **mexeu num deles, salve com nome novo** e troque onde é chamado. O `radar.js` antigo fica até as páginas guardadas vencerem e depois pode ser apagado.
+- Código: `comum.js` (funções comuns), `inicio.js` (aba Início), `portal.js` (as páginas próprias), `radar-20261223b.js` (as abas). O site guarda `.js` por um dia: **mexeu num deles, salve com nome novo** e troque onde é chamado. O arquivo velho fica mais um ou dois dias e sai na limpeza semanal.
 - Links diretos: `concursos.html?uf=AL`, `eventos.html?extra=resumo`, `ferramentas.html?cat=plugin`, `tendencias.html?tema=ia`, `/radar/?q=qgis`, e `#id` abre um item.
 
 
 | Arquivo | O que é | Quem mexe |
 |---|---|---|
-| `index.html` + `radar-20261223.js` + `inicio.js` + `comum.js` | a página (sem biblioteca externa). `app.js` e `dicas.json` são da versão antiga e podem ser apagados | código |
+| `index.html` + `radar-20261223b.js` + `inicio.js` + `comum.js` | a página (sem biblioteca externa) | código |
 | `../mapa-editais/editais.json` | editais conferidos. **É o mesmo arquivo do mapa**: o Radar só lê, não copia | conferência de 15 em 15 dias |
 | `fontes.json` | lista FECHADA de feeds oficiais e canais do YouTube, temas e palavras, e a lista `ocultar` | à mão, raramente |
 | `novidades.json` | notícias e vídeos encontrados | **só o robô** |
@@ -29,6 +29,7 @@ Portal público (geohorus.com/radar/) de geo e meio ambiente. A aba **Início** 
 | `fontes-cursos.json` | lista INTERNA de onde procurar curso novo (catálogos, como ler, o que fica de fora) | à mão |
 | `assinar-worker.md` | caixa "Receba a lista no e-mail": código da rota `/api/assinar` para o Worker e onde os e-mails ficam (KV) | publicar só com ok do Paulo |
 | `scripts/atualizar_radar.py` | o robô: lê as fontes, filtra por tema e grava `novidades.json` | código |
+| `scripts/conferir_links.py` | testa todos os links das listas e do mapa de editais; só lê, não muda nada | código |
 
 ## Idioma e região (13/12/2026)
 - Botões PT/EN no topo e Brasil / Europa / América do Norte embaixo do título. A escolha fica guardada no navegador.
@@ -38,20 +39,23 @@ Portal público (geohorus.com/radar/) de geo e meio ambiente. A aba **Início** 
 - Todo texto em inglês passa pelo Humanizer antes de entrar.
 
 ## Listas longas (22/12/2026)
-- Editais, notícias, videoaulas, cursos e dados mostram 10 itens e um botão "Ver mais" (`emPartes` em `radar-20261223.js`). O filtro sempre roda na lista inteira.
+- Editais, notícias, videoaulas, cursos e dados mostram 10 itens e um botão "Ver mais" (`emPartes` em `radar-20261223b.js`). O filtro sempre roda na lista inteira.
 - O número da aba Editais conta só os **abertos agora** (com prazo ou fluxo contínuo), a mesma conta do mapa. Os "Para acompanhar" ficam num bloco separado. O texto no alto da aba explica a diferença para o mapa (itens com `"mapa": false`).
 - Link direto para um edital: `geohorus.com/radar/#edital-<id>` (id de `editais.json` ou `internacional.json`).
 
 ## Aba Mapa (13/12/2026)
 - Brasil e Europa (América do Norte ainda não tem). Desde 13/12 (pedido do Paulo) a aba já mostra o mapa pequeno e interativo também no celular, com botão "Ampliar o mapa" pra página cheia; o do Brasil abre em `?embed=1&edital=abertos` (sem o pop-up inicial). Europa: `/mapa-editais/europa.html?embed=1&lang=..` (~120 KB), mesma regra de carregar só no computador; no celular o botão abre em tela cheia.
 - Brasil: nada pesado carrega antes de abrir a aba: no computador (tela de 900 px ou mais, com mouse) a aba põe `/mapa-editais/?embed=1` numa moldura; no celular mostra uma imagem leve (`img/mapa-editais-previa.webp`, 60 KB, pelo jsDelivr) e o botão abre o mapa em tela cheia.
-- O número de editais abertos sai do mesmo `editais.json`; o de comunidades é fixo em `radar.js` (N_COMUNIDADES) e muda quando a base do mapa mudar.
+- O número de editais abertos sai do mesmo `editais.json`; o de comunidades é fixo em `radar-20261223b.js` (N_COMUNIDADES) e muda quando a base do mapa mudar.
 
 ## Como o robô funciona
 - `.github/workflows/radar-atualizar.yml` roda todo dia às 6h17 (Brasília) e grava só `radar/novidades.json` na main, se algo mudou. Também dá para rodar na hora pelo botão *Run workflow* na aba Actions.
 - Só Python padrão, nada para instalar, nenhuma chave ou senha.
 - Guarda só **título, data, fonte e link** (e a capa do vídeo no YouTube). O resumo do feed é usado só para achar o tema e é descartado: não copiamos texto nem vídeo de ninguém.
 - Notícia fica 60 dias; vídeo, 180 dias. No máximo 8 itens novos por fonte por rodada.
+- Título com termo de `excluir_titulo` (em `fontes.json`) não entra, e o que já estava na página sai na rodada seguinte: concurso, licitação, resultado de prêmio, aviso de satélite fora do ar, assunto fora da Terra.
+- Fonte de fora do Brasil: quando o título não diz o tema, o resumo precisa citar o tema pelo menos 2 vezes (25/12/2026).
+- Vídeo que o canal apagou sai da lista sozinho (o robô pergunta ao YouTube a cada rodada).
 - Fonte fora do ar não derruba as outras; se nenhuma responder, o arquivo não muda.
 
 ## Aviso de edital novo (15/12/2026)
@@ -61,6 +65,12 @@ Se a chamada é dos últimos 7 dias, o workflow abre um aviso (issue) no GitHub,
 manda e-mail ao dono do repositório. **Nada entra no mapa sozinho**: uma pessoa confere na fonte oficial e cadastra
 à mão, ou fecha o aviso. O robô também lê RSS 1.0 (RDF), formato do gov.br; por isso o Ibama passou a usar o feed
 geral `gov.br/ibama/pt-br/RSS` (fotos e arquivos são ignorados).
+
+## Conferir os links (25/12/2026)
+`python3 -I radar/scripts/conferir_links.py` testa os cerca de 700 links em uns 2 minutos e separa em:
+- **quebrado** (404 ou 410): a página não existe mais; procurar o endereço novo no site oficial ou tirar o item.
+- **mudou**: caiu na página inicial do site; quase sempre é página apagada.
+- **conferir**: não deu para saber dali. Muito site de governo (BNDES, IBGE, Senar, Ibama) recusa servidor ou acesso de fora do Brasil. **Não é link quebrado**: abrir num navegador comum antes de mexer.
 
 ## Tirar um item do ar
 Cole o link dele na lista `ocultar` de `fontes.json`. Na próxima rodada ele some (ou rode o robô na hora).

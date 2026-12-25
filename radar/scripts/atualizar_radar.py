@@ -19,6 +19,7 @@ import json
 import re
 import sys
 import unicodedata
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -167,15 +168,32 @@ def ler_feed(dados):
     return itens
 
 
-def achar_temas(txt, temas):
+def achar_temas(txt, temas, minimo=1):
+    """temas citados no texto pelo menos 'minimo' vezes, somando todas as palavras do tema."""
     t = normalizar(txt)
     achados = []
     for chave, cfg in temas.items():
-        for termo in cfg["termos"]:
-            if re.search(r"(?<![a-z0-9])" + re.escape(termo) + r"(?![a-z0-9])", t):
-                achados.append(chave)
-                break
+        n = sum(len(re.findall(r"(?<![a-z0-9])" + re.escape(termo) + r"(?![a-z0-9])", t)) for termo in cfg["termos"])
+        if n >= minimo:
+            achados.append(chave)
     return achados
+
+
+def titulo_excluido(titulo, excluir):
+    t = normalizar(titulo)
+    return any(x in t for x in excluir)
+
+
+def video_removido(video_id):
+    """True só quando o YouTube diz que o vídeo não existe mais (404). Na dúvida (erro, bloqueio), fica."""
+    url = "https://www.youtube.com/oembed?format=json&url=" + urllib.parse.quote("https://www.youtube.com/watch?v=" + video_id, safe="")
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=TEMPO_MAX):
+            return False
+    except urllib.error.HTTPError as e:
+        return e.code == 404
+    except Exception:
+        return False
 
 
 def eh_regiao(txt, regiao):
@@ -204,7 +222,9 @@ def processar(fontes, cfg, tipo, agora, ocultar, relatorio):
                 continue
             # tema: vale o que está no TÍTULO; o resumo só decide se entra e completa quando o título não diz nada
             temas_tit = achar_temas(titulo, cfg["temas"])
-            temas_tudo = achar_temas(titulo + " " + b["apoio"], cfg["temas"])
+            # fonte de fora tem resumo longo: uma palavra solta (ex.: "wetlands" numa foto de garça) não basta, precisa aparecer 2 vezes
+            minimo = 1 if f.get("area", "br") == "br" else 2
+            temas_tudo = temas_tit or achar_temas(titulo + " " + b["apoio"], cfg["temas"], minimo)
             if f.get("filtrar", True) and not temas_tudo:
                 continue
             # fonte muito ampla (ex.: canal geral da NASA ou da ESA): só entra se o TÍTULO for do tema
@@ -214,8 +234,7 @@ def processar(fontes, cfg, tipo, agora, ocultar, relatorio):
             if f.get("filtrar") == "editais" and "editais" not in temas_tit:
                 continue
             # concurso público, licitação etc. não são financiamento: ficam de fora em qualquer fonte
-            tit_norm = normalizar(titulo)
-            if any(x in tit_norm for x in excluir):
+            if titulo_excluido(titulo, excluir):
                 continue
             temas = temas_tit or temas_tudo[:2]
             apoio_norm = normalizar(b["apoio"])
@@ -247,12 +266,12 @@ def processar(fontes, cfg, tipo, agora, ocultar, relatorio):
     return saida
 
 
-def juntar(novos, antigos, dias, agora, ocultar, maximo):
+def juntar(novos, antigos, dias, agora, ocultar, maximo, excluir=()):
     """mantém itens antigos ainda dentro do prazo (o feed só mostra os últimos), sem repetir link."""
     limite = (agora - dt.timedelta(days=dias)).strftime("%Y-%m-%d")
     por_link = {}
     for it in antigos + novos:  # novos por último: atualizam título/tema
-        if it.get("link") in ocultar or it.get("data", "") < limite:
+        if it.get("link") in ocultar or it.get("data", "") < limite or titulo_excluido(it.get("titulo", ""), excluir):
             continue
         por_link[it["link"]] = it
     # o limite vale por região, para as fontes de fora não empurrarem as do Brasil para fora da página
@@ -263,7 +282,7 @@ def juntar(novos, antigos, dias, agora, ocultar, maximo):
     return sorted(lista, key=lambda x: (x["data"], x["titulo"]), reverse=True)
 
 
-def editais_para_conferir(noticias, antigos, editais, agora):
+def editais_para_conferir(noticias, antigos, editais, agora, excluir=()):
     """Chamadas do Brasil que apareceram nas fontes e ainda NÃO estão no editais.json do mapa.
     Só sugere: nada entra no mapa sem a conferência de uma pessoa na fonte oficial."""
     conhecidos_links = {e.get("link", "") for e in editais}
@@ -272,7 +291,7 @@ def editais_para_conferir(noticias, antigos, editais, agora):
     limite = (agora - dt.timedelta(days=DIAS_CANDIDATO)).strftime("%Y-%m-%d")
     hoje = agora.strftime("%Y-%m-%d")
     recente = (agora - dt.timedelta(days=7)).strftime("%Y-%m-%d")
-    vistos = {c["link"]: c for c in antigos if c.get("visto_em", "") >= limite}
+    vistos = {c["link"]: c for c in antigos if c.get("visto_em", "") >= limite and not titulo_excluido(c["titulo"], excluir)}
     novos = []
     for n in noticias:
         if not n.get("chamada") or n.get("area", "br") != "br" or n["link"] in conhecidos_links:
@@ -298,6 +317,7 @@ def main():
 
     cfg = json.loads((pasta / "fontes.json").read_text(encoding="utf-8"))
     ocultar = set(cfg.get("ocultar", []))
+    excluir = [normalizar(x) for x in cfg.get("excluir_titulo", [])]
     agora = dt.datetime.now(dt.timezone.utc)
     rel = {"ok": [], "erro": []}
 
@@ -311,12 +331,15 @@ def main():
         print("Nenhuma fonte respondeu; novidades.json não foi alterado.", file=sys.stderr)
         return 1
 
-    noticias_final = juntar(noticias, antigo.get("noticias", []), DIAS_NOTICIA, agora, ocultar, MAX_NOTICIAS)
+    noticias_final = juntar(noticias, antigo.get("noticias", []), DIAS_NOTICIA, agora, ocultar, MAX_NOTICIAS, excluir)
     arq_ed = pasta.parent / "mapa-editais" / "editais.json"
     editais = json.loads(arq_ed.read_text(encoding="utf-8")).get("editais", []) if arq_ed.exists() else []
-    conferir, novos_conf = editais_para_conferir(noticias_final, antigo.get("editais_para_conferir", []), editais, agora)
+    conferir, novos_conf = editais_para_conferir(noticias_final, antigo.get("editais_para_conferir", []), editais, agora, excluir)
     if args.novos:
         Path(args.novos).write_text(json.dumps(novos_conf[:MAX_AVISOS], ensure_ascii=False), encoding="utf-8")
+
+    videos_final = [v for v in juntar(videos, antigo.get("videos", []), DIAS_VIDEO, agora, ocultar, MAX_VIDEOS, excluir)
+                    if not video_removido(v["video_id"])]
 
     saida = {
         "atualizado": agora.strftime("%Y-%m-%dT%H:%MZ"),
@@ -326,7 +349,7 @@ def main():
         "noticias": noticias_final,
         # chamadas vistas nas fontes que ainda não estão no mapa: só para a GEO HORUS conferir, nunca entram sozinhas
         "editais_para_conferir": conferir,
-        "videos": juntar(videos, antigo.get("videos", []), DIAS_VIDEO, agora, ocultar, MAX_VIDEOS),
+        "videos": videos_final,
         "fontes_ok": rel["ok"],
         "fontes_erro": rel["erro"],
     }

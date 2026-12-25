@@ -1,5 +1,5 @@
 {
-  "_como_editar": "Lista FECHADA de fontes do Radar. O robô (radar/scripts/atualizar_radar.py) só lê o que está aqui. Para tirar uma notícia do ar, cole o link dela em 'ocultar'. 'filtrar': false = todos os itens da fonte entram (fonte 100% do tema); true = só entram itens que batem com algum tema. 'area': br (padrão), eu (Europa), na (América do Norte) ou int (aparece em Europa e América do Norte). Fontes de fora também são só oficiais (agências, governos, ONU). 'filtrar': 'titulo' = fonte ampla (NASA, ESA): só entra se o título for do tema. 'filtrar': 'editais' = portal de governo, FAP ou fundo amplo: só entram itens com edital, chamada ou prêmio no título. 'uf' = estado da fonte (só informação); 'nordeste': true marca os itens como do Nordeste. 'excluir_titulo' = termos que tiram o item em qualquer fonte (concurso público, licitação, vestibular etc.).",
+  "_como_editar": "Lista FECHADA de fontes do Radar. O robô (radar/scripts/atualizar_radar.py) só lê o que está aqui. Para tirar uma notícia do ar, cole o link dela em 'ocultar'. 'filtrar': false = todos os itens da fonte entram (fonte 100% do tema); true = só entram itens que batem com algum tema. 'area': br (padrão), eu (Europa), na (América do Norte) ou int (aparece em Europa e América do Norte). Fontes de fora também são só oficiais (agências, governos, ONU). 'filtrar': 'titulo' = fonte ampla (NASA, ESA): só entra se o título for do tema. 'filtrar': 'editais' = portal de governo, FAP ou fundo amplo: só entram itens com edital, chamada ou prêmio no título. 'uf' = estado da fonte (só informação); 'nordeste': true marca os itens como do Nordeste. 'excluir_titulo' = termos que tiram o item em qualquer fonte (concurso público, licitação, vestibular, resultado de prêmio, aviso técnico de satélite fora do ar, espaço fora da Terra etc.).",
   "noticias": [
     {
       "id": "mapbiomas",
@@ -627,7 +627,12 @@
     "sergipe",
     "pernambuco"
   ],
-  "ocultar": [],
+  "ocultar": [
+    "https://oeco.org.br/analises/o-problema-e-que-o-brasil-ainda-precisa-de-marina-silva/",
+    "https://www.nasa.gov/image-article/great-egret-at-nasa-kennedy/",
+    "https://www.noaa.gov/office-education/epp-msi/news/noaa-academic-partnership-program-honors-legacy-of-congressman-jos-e-serrano",
+    "https://www.canada.ca/en/natural-resources-canada/news/2026/12/canada-invests-in-critical-minerals-recovery-from-historic-mine-sites-in-new-brunswick.html"
+  ],
   "excluir_titulo": [
     "concurso publico",
     "concursos publicos",
@@ -658,6 +663,15 @@
     "recebe premio",
     "homenageia",
     "vencedores",
-    "premiados"
+    "premiados",
+    "segundo lugar em premio",
+    "finalista",
+    "vencem nas",
+    "unavailability",
+    "manoeuvre",
+    "operational switch",
+    "lunar",
+    "spacewalk",
+    "mars express"
   ]
 }
