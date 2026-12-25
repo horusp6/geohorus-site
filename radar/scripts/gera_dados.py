@@ -120,6 +120,15 @@ L += [
     "Explore no portal ou acesse por Python/R.","https://data.inpe.br/bdc/",H,
     texto_en="Analysis-ready Sentinel-2, Landsat and CBERS data cubes for time series, via STAC.", como_en="Browse the portal or use Python/R."),
 ]
+# --- entrou na varredura de 18/12/2026 ---
+L += [
+ it("nisar-asf","dados","imagens",AM,"NISAR (radar banda L) no ASF Vertex","NASA e ISRO, distribuído pelo ASF (Alaska Satellite Facility)",
+    "Radar de abertura sintética em banda L, que atravessa nuvem e enxerga melhor a estrutura da floresta e a umidade do solo que o Sentinel-1. Dados calibrados e grátis desde julho de 2026.",
+    "Busque a área no ASF Vertex (conta Earthdata grátis) e filtre pela missão NISAR.","https://search.asf.alaska.edu/","2026-12-18",
+    quem_en="NASA and ISRO, distributed by ASF (Alaska Satellite Facility)",
+    texto_en="L-band synthetic aperture radar that sees through clouds and senses forest structure and soil moisture better than Sentinel-1. Calibrated data free since July 2026.",
+    como_en="Search your area in ASF Vertex (free Earthdata account) and filter by the NISAR mission."),
+]
 # ---------------- RELEVO ----------------
 L += [
  it("copdem","dados","relevo",AM,"Copernicus DEM","Copernicus / ESA",
@@ -208,6 +217,16 @@ L += [
     "Dados de chuva, rios, albufeiras e qualidade da água em Portugal.",
     "Escolha a rede e a estação.","https://snirh.apambiente.pt/",N,
     quem_en="Portuguese Environment Agency",texto_en="Rainfall, river, reservoir and water quality data for Portugal.", como_en="Choose network and station.", pais="pt"),
+]
+# --- entrou na varredura de 25/12/2026 ---
+L += [
+ it("mapbiomas-agua-mensal","dados","agua",BR,"MapBiomas Água: superfície de água mês a mês","MapBiomas (rede de universidades, ONGs e empresas)",
+    "Mapa mensal da água de superfície do Brasil desde 1985, em Landsat de 30 m: açude, lagoa, rio e várzea que enchem e secam. Em dezembro de 2026 ganhou o Monitor da Água, painel com os meses mais recentes.",
+    "No Monitor da Água, veja o mês e o município; para baixar o mapa (GeoTIFF), use Downloads na plataforma do MapBiomas ou o asset no Google Earth Engine.","https://plataforma.agua.mapbiomas.org/","2026-12-25",
+    quem_en="MapBiomas (network of universities, NGOs and tech firms)",
+    nome_en="MapBiomas Water: monthly surface water",
+    texto_en="Monthly surface-water maps of Brazil since 1985 (Landsat, 30 m). Since December 2026 a Water Monitor dashboard shows the latest months.",
+    como_en="Browse the Water Monitor; download GeoTIFFs from the MapBiomas platform Downloads or the Earth Engine asset."),
 ]
 # ---------------- SOLO E GEOLOGIA ----------------
 L += [
@@ -342,6 +361,6 @@ TEMAS = {
 PAISES = {"ue":["União Europeia","European Union"], "mundo":["Mundo todo","Worldwide"], "pt":["Portugal","Portugal"], "es":["Espanha","Spain"]}
 saida = {
  "_como_editar": "Ferramentas GIS gratuitas e onde baixar dados abertos (aba 'Dados e ferramentas' do Radar). Lista-mãe = base GEO HORUS de fontes; aqui fica só o recorte 'onde baixar'. Só link oficial (governo, universidade, organismo internacional, agência espacial ou projeto aberto reconhecido). 'conferido' = data em que o link abriu; null = não conferido (a página mostra ⚠️). 'areas' = br/eu; 'pais' (Europa) = ue/pt/es. status 'em_breve' = sem link ainda. Gerado por scripts/gera_dados.py.",
- "atualizado": H2, "temas": TEMAS, "paises": PAISES, "itens": L}
+ "atualizado": "2026-12-25", "temas": TEMAS, "paises": PAISES, "itens": L}
 json.dump(saida, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(len(L), "itens;", sum(1 for x in L if "br" in x["areas"]), "BR;", sum(1 for x in L if "eu" in x["areas"]), "EU;", sum(1 for x in L if x["conferido"] is None and x.get("status")!="em_breve"), "sem conferir")

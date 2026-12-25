@@ -1,6 +1,6 @@
 {
  "_como_editar": "Ferramentas GIS gratuitas e onde baixar dados abertos (aba 'Dados e ferramentas' do Radar). Lista-mãe = base GEO HORUS de fontes; aqui fica só o recorte 'onde baixar'. Só link oficial (governo, universidade, organismo internacional, agência espacial ou projeto aberto reconhecido). 'conferido' = data em que o link abriu; null = não conferido (a página mostra ⚠️). 'areas' = br/eu; 'pais' (Europa) = ue/pt/es. status 'em_breve' = sem link ainda. Gerado por scripts/gera_dados.py.",
- "atualizado": "2026-12-16",
+ "atualizado": "2026-12-25",
  "temas": {
   "programas": [
    "Programas grátis",
@@ -462,6 +462,24 @@
    "como_en": "Browse the portal or use Python/R."
   },
   {
+   "id": "nisar-asf",
+   "tipo": "dados",
+   "tema": "imagens",
+   "areas": [
+    "br",
+    "eu"
+   ],
+   "nome": "NISAR (radar banda L) no ASF Vertex",
+   "quem": "NASA e ISRO, distribuído pelo ASF (Alaska Satellite Facility)",
+   "texto": "Radar de abertura sintética em banda L, que atravessa nuvem e enxerga melhor a estrutura da floresta e a umidade do solo que o Sentinel-1. Dados calibrados e grátis desde julho de 2026.",
+   "como": "Busque a área no ASF Vertex (conta Earthdata grátis) e filtre pela missão NISAR.",
+   "link": "https://search.asf.alaska.edu/",
+   "conferido": "2026-12-18",
+   "quem_en": "NASA and ISRO, distributed by ASF (Alaska Satellite Facility)",
+   "texto_en": "L-band synthetic aperture radar that sees through clouds and senses forest structure and soil moisture better than Sentinel-1. Calibrated data free since July 2026.",
+   "como_en": "Search your area in ASF Vertex (free Earthdata account) and filter by the NISAR mission."
+  },
+  {
    "id": "copdem",
    "tipo": "dados",
    "tema": "relevo",
@@ -795,6 +813,24 @@
    "quem_en": "Portuguese Environment Agency",
    "texto_en": "Rainfall, river, reservoir and water quality data for Portugal.",
    "como_en": "Choose network and station."
+  },
+  {
+   "id": "mapbiomas-agua-mensal",
+   "tipo": "dados",
+   "tema": "agua",
+   "areas": [
+    "br"
+   ],
+   "nome": "MapBiomas Água: superfície de água mês a mês",
+   "quem": "MapBiomas (rede de universidades, ONGs e empresas)",
+   "texto": "Mapa mensal da água de superfície do Brasil desde 1985, em Landsat de 30 m: açude, lagoa, rio e várzea que enchem e secam. Em dezembro de 2026 ganhou o Monitor da Água, painel com os meses mais recentes.",
+   "como": "No Monitor da Água, veja o mês e o município; para baixar o mapa (GeoTIFF), use Downloads na plataforma do MapBiomas ou o asset no Google Earth Engine.",
+   "link": "https://plataforma.agua.mapbiomas.org/",
+   "conferido": "2026-12-25",
+   "nome_en": "MapBiomas Water: monthly surface water",
+   "quem_en": "MapBiomas (network of universities, NGOs and tech firms)",
+   "texto_en": "Monthly surface-water maps of Brazil since 1985 (Landsat, 30 m). Since December 2026 a Water Monitor dashboard shows the latest months.",
+   "como_en": "Browse the Water Monitor; download GeoTIFFs from the MapBiomas platform Downloads or the Earth Engine asset."
   },
   {
    "id": "geosgb",
