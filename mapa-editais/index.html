@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="canonical" href="https://geohorus.com/mapa-editais/"><meta property="og:title" content="Comunidades e editais de restauração · GEO HORUS"><meta property="og:description" content="14.051 assentamentos, quilombos, territórios tradicionais e terras indígenas do Brasil, a vegetação em volta e os editais que podem financiar a restauração em cada lugar. Só dado público, com fonte."><meta property="og:type" content="website"><meta property="og:url" content="https://geohorus.com/mapa-editais/"><meta property="og:image" content="https://cdn.jsdelivr.net/gh/horusp6/geohorus-site@3b2d11f73e5febcc680ed20f35dfc3ed87ceb2fb/img/mapa-editais-og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Mapa do Brasil com terras indígenas, quilombos e territórios tradicionais"><meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="pt_BR"><title>Mapa de Comunidades e Editais</title>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="canonical" href="https://geohorus.com/mapa-editais/"><meta property="og:title" content="Comunidades, prefeituras e editais · GEO HORUS"><meta property="og:description" content="14.051 assentamentos, quilombos, territórios tradicionais e terras indígenas do Brasil, a vegetação em volta e os editais que podem financiar a restauração em cada lugar. Só dado público, com fonte."><meta property="og:type" content="website"><meta property="og:url" content="https://geohorus.com/mapa-editais/"><meta property="og:image" content="https://cdn.jsdelivr.net/gh/horusp6/geohorus-site@3b2d11f73e5febcc680ed20f35dfc3ed87ceb2fb/img/mapa-editais-og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Mapa do Brasil com terras indígenas, quilombos e territórios tradicionais"><meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="pt_BR"><title>Mapa de Comunidades, Prefeituras e Editais</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Mapa interativo da GEO HORUS: assentamentos, quilombos, territórios tradicionais e terras indígenas do Brasil todo, com os editais de restauração que podem servir a cada um.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -290,7 +290,29 @@ select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8p
 .wfoot .upd{font-size:11.5px;color:var(--muted)}
 .wfoot .upd b{font-family:var(--f-mono);font-weight:500;color:var(--ink)}
 .bigbtn{border:0;background:var(--accent);color:var(--accent-ink);border-radius:8px;padding:10px 18px;font:600 14px var(--f-body);cursor:pointer}
+/* dinheiro no estado */
+#dinest{padding-block:12px 0}
+.din{border:1px solid var(--line);border-radius:10px;background:var(--accent-soft);padding:10px 12px}
+.din summary{cursor:pointer;font-weight:700;font-size:13.5px}
+.din summary small{font-weight:500;color:var(--muted)}
+.din h4{margin:10px 0 4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.din ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.din li{font-size:12.5px;line-height:1.4}
+.din li a{font-weight:600;color:var(--ink)}
+.din .warn{font-size:11px;color:#a15c00}
+.din .src2{font-size:10.5px;color:var(--muted)}
+.din p.nt{margin:8px 0 0;font-size:11.5px;color:var(--muted)}
+.dinhint{font-size:12.5px;color:var(--muted);margin:0}
 .bigbtn[disabled]{opacity:.55;cursor:wait}
+/* alerta por e-mail e ajuda */
+.alform{display:grid;gap:12px}
+.alfield{display:grid;gap:4px}
+.alfield select,.alfield input{width:100%;box-sizing:border-box}
+.alts{min-height:65px}
+.almsg{font-size:13px;color:var(--muted);flex:1 1 200px}
+.almsg.ok{color:#0a7a3f;font-weight:600}.almsg.err{color:#b42318;font-weight:600}
+.btn.wa{border-color:#1f9d55}
+#cta-alerta{justify-self:start;margin-top:4px}
 .linkbtn{border:0;background:none;color:var(--ink);text-decoration:underline;font:500 13px var(--f-body);cursor:pointer;padding:0}
 .or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;font-family:var(--f-mono)}
 .or:before,.or:after{content:"";flex:1;border-top:1px solid var(--line)}
@@ -363,8 +385,8 @@ a.mt{text-decoration:none;display:inline-block}
     </a>
     <div class="rail-head pad">
       <div class="eyebrow" id="eyebrow">Brasil</div>
-      <h1>Comunidades e editais de restauração</h1>
-      <p class="lede">Onde estão assentamentos, quilombos, territórios tradicionais e terras indígenas, o que resta de vegetação em volta e quais editais podem financiar a restauração em cada lugar.</p>
+      <h1>Comunidades, prefeituras e editais</h1>
+      <p class="lede">Onde estão assentamentos, quilombos, territórios tradicionais e terras indígenas, o que resta de vegetação em volta e quais editais (restauração, cultura, renda, direitos e gestão pública) podem financiar cada lugar e cada prefeitura.</p>
       <div class="stat" id="stat"></div>
     </div>
     <div class="tabs pad" role="tablist">
@@ -387,6 +409,7 @@ a.mt{text-decoration:none;display:inline-block}
     </section>
     <section class="panel" id="p-e" role="tabpanel" aria-labelledby="tab-e" hidden>
       <div class="scroll">
+        <div class="pad" id="dinest"></div>
         <div class="pad note" style="padding-block:12px 0" id="ednote"></div>
         <div class="eds pad" id="edlist"></div>
       </div>
@@ -418,6 +441,7 @@ a.mt{text-decoration:none;display:inline-block}
         <a class="btn solid" id="wa" href="https://wa.me/5582988537763?text=Ol%C3%A1!%20Vi%20o%20mapa%20de%20comunidades%20e%20editais%20da%20GEO%20HORUS." target="_blank" rel="noopener">Falar no WhatsApp</a>
         <span class="num">(82) 98853-7763</span>
       </div>
+      <button class="btn" id="cta-alerta" type="button" hidden>Receber editais novos por e-mail (grátis)</button>
       <div class="credit">Paulo Santos Neto, geógrafo · <a href="/privacidade/" style="color:inherit">Privacidade</a></div>
     </div>
   </aside>
@@ -427,6 +451,7 @@ a.mt{text-decoration:none;display:inline-block}
       <div class="row">
         <button class="mt solid" id="btn-ver" type="button">Mudar o que vejo</button>
         <button class="mt" id="btn-eds" type="button">Editais<span class="lg"> cadastrados</span> <b id="ned"></b></button>
+        <button class="mt" id="btn-alerta" type="button" hidden>Me avise<span class="lg"> por e-mail</span></button>
         <button class="mt" id="btn-share" type="button" title="Copiar o link do que está na tela">Compartilhar</button>
         <a class="mt" id="btn-full" href="/mapa-editais/" target="_top" hidden>Tela cheia ↗</a>
       </div>
@@ -474,6 +499,24 @@ a.mt{text-decoration:none;display:inline-block}
   </div>
 </div>
 
+<div class="modal" id="almodal" role="dialog" aria-modal="true" aria-labelledby="al-t" hidden>
+  <div class="sheet">
+    <button class="x" type="button" id="al-x" aria-label="Fechar">×</button>
+    <h2 id="al-t">Receber editais novos por e-mail</h2>
+    <p class="sub">Grátis. No máximo um e-mail por semana, só com os editais novos e os prazos que estão acabando, filtrados pelo que você escolher aqui. Para parar, é um clique no fim de qualquer e-mail.</p>
+    <form id="al-form" class="alform" novalidate>
+      <label class="alfield"><span class="group-label">Seu e-mail</span><input type="email" id="al-email" class="search" maxlength="254" autocomplete="email" inputmode="email" required></label>
+      <div class="wrow">
+        <label class="alfield"><span class="group-label">Estado</span><select id="al-uf"><option value="">Brasil todo</option><option value="AC">Acre</option><option value="AL">Alagoas</option><option value="AP">Amapá</option><option value="AM">Amazonas</option><option value="BA">Bahia</option><option value="CE">Ceará</option><option value="DF">Distrito Federal</option><option value="ES">Espírito Santo</option><option value="GO">Goiás</option><option value="MA">Maranhão</option><option value="MT">Mato Grosso</option><option value="MS">Mato Grosso do Sul</option><option value="MG">Minas Gerais</option><option value="PA">Pará</option><option value="PB">Paraíba</option><option value="PR">Paraná</option><option value="PE">Pernambuco</option><option value="PI">Piauí</option><option value="RJ">Rio de Janeiro</option><option value="RN">Rio Grande do Norte</option><option value="RS">Rio Grande do Sul</option><option value="RO">Rondônia</option><option value="RR">Roraima</option><option value="SC">Santa Catarina</option><option value="SP">São Paulo</option><option value="SE">Sergipe</option><option value="TO">Tocantins</option></select></label>
+        <label class="alfield"><span class="group-label">Quem vai propor?</span><select id="al-quem"><option value="">Qualquer um</option><option value="org">Associação, ONG ou cooperativa</option><option value="com">Grupo comunitário ou família</option><option value="pref">Prefeitura ou consórcio de municípios</option><option value="pub">Órgão público estadual ou federal</option><option value="prod">Produtor rural</option><option value="pesq">Universidade ou pesquisador</option><option value="emp">Empresa</option></select></label>
+      </div>
+      <fieldset class="wamb"><legend>Tipos de edital</legend><div class="wtip"><label class="chk"><input type="checkbox" name="al-tipo" value="restauracao" checked><span>Restauração e meio ambiente</span></label><label class="chk"><input type="checkbox" name="al-tipo" value="cultura"><span>Cultura</span></label><label class="chk"><input type="checkbox" name="al-tipo" value="social"><span>Direitos e social</span></label><label class="chk"><input type="checkbox" name="al-tipo" value="renda"><span>Renda e produção</span></label><label class="chk"><input type="checkbox" name="al-tipo" value="cidade"><span>Cidade e gestão pública</span></label></div></fieldset>
+      <label class="chk"><input type="checkbox" id="al-ok"><span>Li o <a href="/privacidade/" target="_blank" rel="noopener">aviso de privacidade</a> e quero receber estes e-mails. Guardamos só o e-mail e os filtros, para mandar o alerta.</span></label>
+      <div id="al-ts" class="alts"></div>
+      <div class="wfoot"><span class="almsg" id="al-msg" role="status" aria-live="polite"></span><button class="bigbtn" id="al-go" type="submit">Quero receber</button></div>
+    </form>
+  </div>
+</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" integrity="sha512-BwHfrr4c9kmRkLw6iXFdzcdWV/PGkVgiIyIWLLlTSXzWQzxuSg4DiQUCpauz/EWjgk5TYQqX/kvn9pG1NpYfqg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="app-20261222.js"></script>
+<script src="app-20261223b.js"></script>
 </body></html>
