@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Segurança: a página só roda o próprio olimpiadas.js e só lê o próprio dados.json. Nenhum rastreador. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Painel das Olimpíadas do Conhecimento · protótipo GEO HORUS</title>
+<meta name="description" content="Medalhas da OBMEP e da OBI de 2019 a 2025 reunidas por estado, município e instituição, para comparar anos, redes e áreas do conhecimento. Protótipo.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://geohorus.com/olimpiadas/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#F3F6F6; --panel:#FFFFFF; --ink:#0B3439; --muted:#56706F; --line:#D5E0DF;
+  --soft:#E3EEEC; --agua:#2E8C80; --red:#D8262E;
+  --s1:#257de0; --s2:#f47230;            /* OBMEP, OBI (paleta validada) */
+  --ouro:#B8860B; --prata:#7A8288; --bronze:#A0522D;
+  --f-head:"Archivo","Helvetica Neue",Arial,sans-serif; --f-body:"Inter",system-ui,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--f-body)}
+a{color:var(--agua)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+header.top{background:var(--ink);color:#fff;padding:14px 0}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.marca{font:800 18px var(--f-head);letter-spacing:.06em;color:#fff;text-decoration:none}
+.marca span{color:#7fd3c3}
+.selo{font-size:12px;background:#F2A600;color:#1c1c1c;border-radius:99px;padding:2px 10px;font-weight:600}
+h1{font:800 clamp(24px,3.6vw,36px)/1.15 var(--f-head);margin:26px 0 8px}
+.lead{color:var(--muted);max-width:820px;margin:0 0 16px}
+.filtros{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 14px;position:sticky;top:0;z-index:5}
+@media (max-width:860px){.filtros{position:static}}
+.filtros label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:3px}
+select,input[type=search],input[type=number]{font:14px var(--f-body);padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.abas{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.abas button{font:600 14px var(--f-body);border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;border-radius:99px;cursor:pointer}
+.abas button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 14px}
+#ficha{scroll-margin-top:110px}
+.card h2{font:800 19px var(--f-head);margin:0 0 4px}
+.card h3{font:700 15px var(--f-head);margin:14px 0 6px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 10px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px}
+@media (max-width:860px){.grid2{grid-template-columns:1fr}}
+.tiles{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.tile{flex:1 1 150px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tile b{display:block;font:800 26px var(--f-head)}
+.tile span{font-size:12.5px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:12px;color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--panel)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.click{cursor:pointer}
+tr.click:hover{background:var(--soft)}
+.tabela{max-height:560px;overflow:auto}
+.up{color:#1F7A4D;font-weight:600}.down{color:var(--red);font-weight:600}.eq{color:var(--muted)}
+.pill{display:inline-block;font-size:11.5px;border:1px solid var(--line);border-radius:99px;padding:0 7px;color:var(--muted);white-space:nowrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.legenda{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:6px 0}
+svg text{font-family:var(--f-body)}
+.mapa path{stroke:#fff;stroke-width:1.2;cursor:pointer}
+.mapa path:hover,.mapa path.sel{stroke:var(--ink);stroke-width:2.2}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:12.5px;padding:7px 9px;border-radius:8px;max-width:280px;z-index:50;line-height:1.35}
+.aviso{background:#FFF7E0;border:1px solid #F0D58A;border-radius:10px;padding:10px 12px;font-size:13px;margin:8px 0}
+.btn{font:600 13px var(--f-body);border:1px solid var(--agua);background:#fff;color:var(--agua);padding:6px 12px;border-radius:8px;cursor:pointer}
+.btn.pri{background:var(--agua);color:#fff}
+.texto-div{width:100%;min-height:90px;font:14px/1.5 var(--f-body);padding:10px;border:1px solid var(--line);border-radius:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.chip{background:var(--soft);border-radius:99px;padding:3px 10px;font-size:13px}
+.chip button{border:0;background:none;cursor:pointer;color:var(--muted);font-size:14px}
+.resultados-busca{border:1px solid var(--line);border-radius:8px;max-height:220px;overflow:auto;background:#fff}
+.resultados-busca div{padding:6px 10px;cursor:pointer;font-size:13.5px}
+.resultados-busca div:hover{background:var(--soft)}
+footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:12.5px;color:var(--muted);margin-top:20px}
+footer p{margin:0 0 6px}
+ul.lista{margin:6px 0 0 18px;padding:0}
+ul.lista li{margin:0 0 5px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="marca" href="/">GEO <span>HORUS</span></a>
+  <span class="selo">Protótipo · em teste</span>
+</div></header>
+
+<main class="wrap">
+  <h1>Painel das Olimpíadas do Conhecimento</h1>
+  <p class="lead">As medalhas das olimpíadas reunidas num lugar só, por estado, município e instituição. Dá para ver quem se destaca, comparar um ano com o outro, comparar áreas do conhecimento e medir se um investimento (como um núcleo olímpico) mudou o resultado. Neste teste: <b>OBMEP</b> (matemática) e <b>OBI</b> (informática), de 2019 a 2025.</p>
+
+  <div class="filtros" role="group" aria-label="Filtros">
+    <label>Olimpíada
+      <select id="f-olimp"><option value="todas">Todas</option></select>
+    </label>
+    <label>De
+      <select id="f-de"></select>
+    </label>
+    <label>Até
+      <select id="f-ate"></select>
+    </label>
+    <label>Rede
+      <select id="f-rede">
+        <option value="todas">Todas</option>
+        <option value="pub">Todas as públicas</option>
+        <option value="M">Municipal</option>
+        <option value="E">Estadual</option>
+        <option value="F">Federal</option>
+        <option value="P">Privada</option>
+      </select>
+    </label>
+    <label>Contar
+      <select id="f-conta">
+        <option value="tot">Total de medalhas</option>
+        <option value="ouro">Só ouro</option>
+        <option value="pts">Pontos (ouro 3, prata 2, bronze 1)</option>
+      </select>
+    </label>
+    <label>Estado
+      <select id="f-uf"><option value="">Brasil todo</option></select>
+    </label>
+  </div>
+
+  <div class="abas" role="tablist">
+    <button role="tab" data-aba="estados" aria-selected="true">Estados</button>
+    <button role="tab" data-aba="inst" aria-selected="false">Instituições</button>
+    <button role="tab" data-aba="comparar" aria-selected="false">Comparar</button>
+    <button role="tab" data-aba="metodo" aria-selected="false">Como funciona</button>
+  </div>
+
+  <!-- ABA ESTADOS -->
+  <section id="aba-estados" role="tabpanel">
+    <div class="tiles" id="tiles"></div>
+    <div class="grid2">
+      <div class="card">
+        <h2 id="mapa-tit">Medalhas por estado</h2>
+        <p class="sub">Clique num estado para ver as instituições dele. <label style="display:inline"><input type="checkbox" id="f-percap" checked> por 100 mil habitantes (Censo 2022)</label></p>
+        <svg class="mapa" id="mapa" viewBox="0 0 970 1000" role="img" aria-label="Mapa do Brasil por estado"></svg>
+        <div class="legenda" id="mapa-leg"></div>
+      </div>
+      <div class="card">
+        <h2>Ranking dos estados</h2>
+        <p class="sub">Variação = último ano do período contra o ano anterior.</p>
+        <div class="tabela"><table id="t-uf"></table></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Matemática x informática por estado</h2>
+      <p class="sub">Quanto cada estado tem do total de medalhas do Brasil em cada olimpíada. Se a fatia na OBI é bem maior que na OBMEP, o estado vai relativamente melhor em informática, e vice-versa. Ajuda a ver para onde direcionar o treinamento.</p>
+      <div id="areas-uf"></div>
+    </div>
+  </section>
+
+  <!-- ABA INSTITUIÇÕES -->
+  <section id="aba-inst" role="tabpanel" hidden>
+    <div class="card">
+      <h2>Instituições</h2>
+      <p class="sub">Clique numa linha para abrir a ficha. <label style="display:inline"><input type="checkbox" id="f-agrupa" checked> juntar os campi da mesma instituição (IFs, CEFETs, Pedro II)</label></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin:0 0 10px">
+        <input type="search" id="f-busca" placeholder="Buscar escola, instituição ou município" style="flex:1 1 280px">
+        <select id="f-ordem">
+          <option value="total">Ordenar pelo total</option>
+          <option value="var">Maior queda no último ano</option>
+          <option value="varup">Maior alta no último ano</option>
+        </select>
+      </div>
+      <div class="tabela"><table id="t-inst"></table></div>
+      <p class="sub" id="inst-rodape"></p>
+    </div>
+    <div class="card" id="ficha" hidden></div>
+  </section>
+
+  <!-- ABA COMPARAR -->
+  <section id="aba-comparar" role="tabpanel" hidden>
+    <div class="card">
+      <h2>Comparar instituições ou estados</h2>
+      <p class="sub">Escolha até 4. A linha mostra a contagem escolhida em "Contar", ano a ano.</p>
+      <input type="search" id="c-busca" placeholder="Digite o nome de uma instituição ou a sigla de um estado (ex.: IFAL, AL, PE)" style="width:100%">
+      <div class="resultados-busca" id="c-res" hidden></div>
+      <div class="chips" id="c-chips"></div>
+      <div id="c-graf"></div>
+      <div id="c-tab"></div>
+    </div>
+  </section>
+
+  <!-- ABA MÉTODO -->
+  <section id="aba-metodo" role="tabpanel" hidden>
+    <div class="card">
+      <h2>Como funciona</h2>
+      <h3>De onde vêm os dados</h3>
+      <ul class="lista">
+        <li><b>OBMEP</b>: listas públicas de medalhistas (ouro, prata e bronze; escolas públicas e privadas) em <a href="https://www.obmep.org.br/premiados.htm" rel="noopener">obmep.org.br/premiados</a>. Edições 2019 e 2021 a 2025 (em 2020 não houve prova). Por isso, com "Todas" escolhido, 2020 fica fora das somas e das comparações.</li>
+        <li><b>OBI</b>: quadros de medalhas de todas as modalidades em <a href="https://olimpiada.ic.unicamp.br/passadas/" rel="noopener">olimpiada.ic.unicamp.br</a>, edições 2019 a 2025.</li>
+        <li>População dos estados: Censo 2022 (IBGE). Contornos dos estados: malha do IBGE.</li>
+      </ul>
+      <h3>Privacidade (LGPD)</h3>
+      <p>A maioria dos medalhistas é menor de idade. Por isso o painel <b>não guarda nem mostra nome de aluno nem de professor</b>: na coleta, cada linha vira só uma contagem por escola, ano, olimpíada e medalha.</p>
+      <h3>Limites deste teste</h3>
+      <ul class="lista">
+        <li>Cada olimpíada escreve o nome da escola de um jeito. O painel junta pelo nome e município; a mesma escola ainda pode aparecer duas vezes. A versão 1 liga cada escola ao código do INEP.</li>
+        <li>"Juntar campi" por enquanto só vale para a rede federal (IFs, CEFETs, Colégio Pedro II). Redes privadas (Etapa, Farias Brito etc.) ficam separadas por unidade.</li>
+        <li>A rede na OBI é estimada pelo nome da escola, porque a OBI não informa.</li>
+        <li>Medalha não é tudo: depende de quantos alunos a escola inscreve e das regras de cada edição (a OBMEP aumentou o número de medalhas em 2023). Use a comparação para fazer perguntas, não como prova de causa.</li>
+      </ul>
+      <h3>O que vem depois</h3>
+      <ul class="lista">
+        <li>Mais olimpíadas: ONHB (história), OBF (física), OBQ (química), OBB (biologia), OBA (astronomia), Olimpíada de Geografia, OBR (robótica), ONC (ciências) e outras.</li>
+        <li>Cruzar com o Censo Escolar do INEP: número de alunos (medalha por aluno) e o <b>Indicador de Regularidade do Docente</b>, que mede a rotatividade dos professores, para testar se a troca de professores acompanha a queda de medalhas.</li>
+        <li>Relatório da instituição em PDF para divulgação e para avaliar núcleos olímpicos.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<div id="tip" hidden></div>
+
+<footer><div class="wrap">
+  <p>Protótipo da GEO HORUS para teste. Os dados são das páginas públicas de cada olimpíada; confira sempre na fonte oficial.</p>
+  <p>GEO HORUS · Paulo Santos Neto, geógrafo · <a href="/">geohorus.com</a> · <a href="/privacidade/">Privacidade</a></p>
+</div></footer>
+<script src="olimpiadas.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,2937 @@
+{
+ "_como_editar": "Lista grande de cursos GRATUITOS com certificado, curso por curso (pedido do Paulo 19/12/2026). Só governo, órgão público, universidade pública, Sistema S ou organismo internacional. NÃO entram cursos de georreferenciamento, topografia, CAR, regularização fundiária (Reurb), drone/mapeamento de imóvel nem outorga/regularização de água pelo produtor: é serviço da GEO HORUS (regra do Paulo). 'areas' = profissões do filtro (lista em 'areas_lista'). 'inscricao': turma (tem data em inscricao_ate) ou imediata (começa quando quiser). Conferir na fonte e trocar 'conferido'. Onde procurar curso novo: fontes-cursos.json.",
+ "atualizado": "2026-12-23",
+ "areas_lista": [
+  {
+   "id": "agronomia",
+   "nome": "Agronomia e técnico agrícola"
+  },
+  {
+   "id": "zootecnia",
+   "nome": "Zootecnia e veterinária"
+  },
+  {
+   "id": "florestal",
+   "nome": "Engenharia florestal"
+  },
+  {
+   "id": "ambiental",
+   "nome": "Engenharia e gestão ambiental"
+  },
+  {
+   "id": "biologia",
+   "nome": "Biologia e conservação"
+  },
+  {
+   "id": "agua",
+   "nome": "Recursos hídricos e saneamento"
+  },
+  {
+   "id": "civil",
+   "nome": "Engenharia civil e arquitetura"
+  },
+  {
+   "id": "geo",
+   "nome": "Geografia e geoprocessamento"
+  },
+  {
+   "id": "riscos",
+   "nome": "Defesa civil e riscos"
+  },
+  {
+   "id": "clima",
+   "nome": "Clima e sustentabilidade"
+  },
+  {
+   "id": "dados",
+   "nome": "Dados, programação e IA"
+  },
+  {
+   "id": "gestao",
+   "nome": "Gestão pública"
+  }
+ ],
+ "cursos": [
+  {
+   "id": "evg-97",
+   "nome": "Impactos da Mudança do Clima para a Gestão Municipal",
+   "quem": "BID",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 20,
+   "areas": [
+    "clima",
+    "gestao"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/97",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-243",
+   "nome": "Geoinformação na SPU: conceitos, fundamentos e tecnologias",
+   "quem": "Secretaria do Patrimônio da União (SPU)",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 80,
+   "areas": [
+    "geo",
+    "civil"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/243",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23",
+   "destaque": "Lista do LinkedIn 20/12/2026"
+  },
+  {
+   "id": "evg-254",
+   "nome": "Sustentabilidade na Administração Pública",
+   "quem": "Tribunal de Contas da União",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 28,
+   "areas": [
+    "gestao",
+    "clima"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/254",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-273",
+   "nome": "Acessibilidade em espaços urbanos",
+   "quem": "Ministério dos Direitos Humanos e Cidadania",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 16,
+   "areas": [
+    "civil"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/273",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-338",
+   "nome": "Learning with Python",
+   "quem": "Enap",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 20,
+   "areas": [
+    "dados"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/338",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-345",
+   "nome": "Monitoramento da biodiversidade: gestão, análise e síntese dos dados",
+   "quem": "ICMBio",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 49,
+   "areas": [
+    "biologia",
+    "ambiental"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/345",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-346",
+   "nome": "Mudança do Clima e Gestão de Risco Climático: conceitos fundamentais",
+   "quem": "Ministério dos Transportes",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 24,
+   "areas": [
+    "clima",
+    "riscos"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/346",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-359",
+   "nome": "Sisbio: curso básico para pesquisadores",
+   "quem": "ICMBio",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 20,
+   "areas": [
+    "biologia"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/359",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-394",
+   "nome": "BIM: conceituação básica",
+   "quem": "Ministério do Desenvolvimento, Indústria, Comércio e Serviços",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 16,
+   "areas": [
+    "civil"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/394",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-489",
+   "nome": "Cidades Inteligentes",
+   "quem": "Secretaria Especial de Assuntos Federativos",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 10,
+   "areas": [
+    "civil",
+    "gestao"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/489",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-492",
+   "nome": "Novo marco regulatório do saneamento básico",
+   "quem": "Secretaria Especial de Assuntos Federativos",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 10,
+   "areas": [
+    "agua"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/492",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-495",
+   "nome": "Infraestrutura Econômica e Urbana",
+   "quem": "Secretaria Especial de Assuntos Federativos",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 8,
+   "areas": [
+    "civil",
+    "gestao"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/495",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-505",
+   "nome": "Proteção e Defesa Civil: introdução à Política Nacional (curso 1)",
+   "quem": "Ministério da Integração e Desenvolvimento Regional",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 30,
+   "areas": [
+    "riscos"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/505",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-507",
+   "nome": "Rotulagem Ambiental Tipo I: sustentabilidade e competitividade",
+   "quem": "Ministério da Fazenda",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 30,
+   "areas": [
+    "ambiental"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/507",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-617",
+   "nome": "Monitoramento e Avaliação de Políticas Públicas de Educação Ambiental",
+   "quem": "Ministério do Meio Ambiente e Mudança do Clima",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 20,
+   "areas": [
+    "ambiental",
+    "gestao"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/617",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-629",
+   "nome": "Aprendendo com Python",
+   "quem": "Columbia University",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 20,
+   "areas": [
+    "dados"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/629",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-633",
+   "nome": "Unidades de Conservação Federais: apoio à visitação e autorização de eventos",
+   "quem": "ICMBio",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 20,
+   "areas": [
+    "biologia",
+    "ambiental"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/633",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-671",
+   "nome": "Avaliação de Bens e Imóveis com Foco no Método Evolutivo",
+   "quem": "Secretaria de Gestão do Patrimônio da União",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 25,
+   "areas": [
+    "civil"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/671",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-697",
+   "nome": "Proteção e Defesa Civil: atuação no âmbito municipal (curso 2)",
+   "quem": "Ministério da Integração e Desenvolvimento Regional",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 30,
+   "areas": [
+    "riscos"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/697",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-715",
+   "nome": "Percepção e Mapeamento de Áreas de Risco Geológico",
+   "quem": "Serviço Geológico do Brasil (SGB)",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 40,
+   "areas": [
+    "riscos",
+    "geo",
+    "civil"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/715",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23",
+   "destaque": "Lista do LinkedIn 20/12/2026"
+  },
+  {
+   "id": "evg-756",
+   "nome": "BIM: implantação",
+   "quem": "Ministério do Desenvolvimento, Indústria, Comércio e Serviços",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 16,
+   "areas": [
+    "civil"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/756",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-757",
+   "nome": "BIM: fluxos de trabalho",
+   "quem": "Ministério do Desenvolvimento, Indústria, Comércio e Serviços",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 16,
+   "areas": [
+    "civil"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/757",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-761",
+   "nome": "Introdução à orçamentação de obras rodoviárias",
+   "quem": "DNIT",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 40,
+   "areas": [
+    "civil"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/761",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-777",
+   "nome": "Proteção e Defesa Civil: gestão de risco (curso 3)",
+   "quem": "Ministério da Integração e Desenvolvimento Regional",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 30,
+   "areas": [
+    "riscos"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/777",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-779",
+   "nome": "Integração e Interoperabilidade BIM",
+   "quem": "Ministério do Desenvolvimento, Indústria, Comércio e Serviços",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 16,
+   "areas": [
+    "civil"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/779",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-784",
+   "nome": "Resiliência Climática na Infraestrutura de Transportes",
+   "quem": "Ministério dos Transportes",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 40,
+   "areas": [
+    "civil",
+    "clima"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/784",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-785",
+   "nome": "Elaboração do Plano de Contingência para Riscos de Desastres",
+   "quem": "Ministério da Integração e Desenvolvimento Regional",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 30,
+   "areas": [
+    "riscos"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/785",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-796",
+   "nome": "BIM: projetos, planejamento, orçamentos e contratos de construção",
+   "quem": "Ministério do Desenvolvimento, Indústria, Comércio e Serviços",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 16,
+   "areas": [
+    "civil"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/796",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-822",
+   "nome": "Enquadramento de Corpos d'Água",
+   "quem": "ANA",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 10,
+   "areas": [
+    "agua"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/822",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-823",
+   "nome": "Agência de Água: o que é, o que faz e como funciona",
+   "quem": "ANA",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 30,
+   "areas": [
+    "agua",
+    "gestao"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/823",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-824",
+   "nome": "Avaliação de Equipamentos de Irrigação",
+   "quem": "ANA",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 10,
+   "areas": [
+    "agua",
+    "agronomia"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/824",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-825",
+   "nome": "Gestão, Operação e Manutenção de Perímetros Irrigados",
+   "quem": "ANA",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 4,
+   "areas": [
+    "agua",
+    "agronomia"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/825",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-827",
+   "nome": "Inspeções de Segurança de Barragem: guia e formulários",
+   "quem": "ANA",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 30,
+   "areas": [
+    "agua",
+    "civil",
+    "riscos"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/827",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-829",
+   "nome": "Introdução ao Manejo da Irrigação: como, quando e quanto irrigar",
+   "quem": "ANA",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 4,
+   "areas": [
+    "agua",
+    "agronomia"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/829",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-840",
+   "nome": "Power BI para aprimorar a gestão",
+   "quem": "Enap",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 25,
+   "areas": [
+    "dados",
+    "gestao"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/840",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-842",
+   "nome": "GIRD+10: Gestão Integrada de Riscos e Desastres",
+   "quem": "Ministério da Integração e Desenvolvimento Regional",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 24,
+   "areas": [
+    "riscos"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/842",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-845",
+   "nome": "Gestão Compartilhada no Projeto Orla",
+   "quem": "Ministério da Fazenda",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 20,
+   "areas": [
+    "ambiental",
+    "gestao",
+    "geo"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/845",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-864",
+   "nome": "Proteção e Defesa Civil: gestão de desastre (curso 4)",
+   "quem": "Ministério da Integração e Desenvolvimento Regional",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 30,
+   "areas": [
+    "riscos"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/864",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-865",
+   "nome": "Sistemas de monitoramento e alerta para a gestão local de riscos e desastres",
+   "quem": "Ministério da Integração e Desenvolvimento Regional",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 30,
+   "areas": [
+    "riscos",
+    "geo"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/865",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-867",
+   "nome": "Extremos geo-hidrológicos no país e as diferenças regionais",
+   "quem": "Ministério da Integração e Desenvolvimento Regional",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 60,
+   "areas": [
+    "riscos",
+    "agua",
+    "geo"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/867",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-869",
+   "nome": "Plano de Contingência para Risco de Movimento de Massa (curso 2)",
+   "quem": "Ministério da Integração e Desenvolvimento Regional",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 30,
+   "areas": [
+    "riscos",
+    "civil"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/869",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-873",
+   "nome": "Plano de Contingência para Riscos de Barragens (curso 3)",
+   "quem": "Ministério da Integração e Desenvolvimento Regional",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 30,
+   "areas": [
+    "riscos",
+    "agua"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/873",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-901",
+   "nome": "PROAGRO: o que você precisa saber",
+   "quem": "Banco Central do Brasil",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 4,
+   "areas": [
+    "agronomia"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/901",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-913",
+   "nome": "Hidrologia e Drenagem para Projetos Rodoviários: conceitos básicos",
+   "quem": "DNIT",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 30,
+   "areas": [
+    "civil",
+    "agua"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/913",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-919",
+   "nome": "Licenciamento Ambiental Federal de Infraestruturas de Transportes",
+   "quem": "Ministério dos Transportes",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 25,
+   "areas": [
+    "ambiental",
+    "civil"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/919",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-930",
+   "nome": "Estatística para Análise de Dados na Administração Pública",
+   "quem": "Enap",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 25,
+   "areas": [
+    "dados"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/930",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-933",
+   "nome": "Modernização dos Códigos de Obras e Edificações: boas práticas",
+   "quem": "Ministério do Desenvolvimento, Indústria, Comércio e Serviços",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 20,
+   "areas": [
+    "civil"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/933",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-940",
+   "nome": "Fiscalização de projetos e obras de engenharia",
+   "quem": "Receita Federal",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 40,
+   "areas": [
+    "civil"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/940",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-976",
+   "nome": "Introdução à Ciência de Dados: conceitos e ferramentas",
+   "quem": "Serpro",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 4,
+   "areas": [
+    "dados"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/976",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1012",
+   "nome": "Metodologias Educacionais sobre Água e Sustentabilidade",
+   "quem": "ANA",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 25,
+   "areas": [
+    "agua",
+    "ambiental"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1012",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1015",
+   "nome": "Núcleo Comunitário de Proteção e Defesa Civil (Nupdec)",
+   "quem": "Ministério da Integração e Desenvolvimento Regional",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 30,
+   "areas": [
+    "riscos"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1015",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1017",
+   "nome": "Instrumentos de Desenvolvimento Urbano Sustentável: introdução",
+   "quem": "Ministério das Cidades",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 30,
+   "areas": [
+    "civil",
+    "gestao"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1017",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1019",
+   "nome": "Instrumentos de Desenvolvimento Urbano Sustentável: planejamento",
+   "quem": "Ministério das Cidades",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 25,
+   "areas": [
+    "civil",
+    "gestao"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1019",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1024",
+   "nome": "Cerrado: eixo pedagógico e patrimônio",
+   "quem": "Iphan",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 10,
+   "areas": [
+    "biologia"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1024",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1027",
+   "nome": "Novo Marco do Saneamento Básico: implementação (introdução)",
+   "quem": "ANA",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 20,
+   "areas": [
+    "agua"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1027",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1033",
+   "nome": "Eficiência Energética em Habitação de Interesse Social",
+   "quem": "Ministério das Cidades",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 18,
+   "areas": [
+    "civil"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1033",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1036",
+   "nome": "Gestão de Conflitos pela Água",
+   "quem": "ANA",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 60,
+   "areas": [
+    "agua",
+    "gestao"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1036",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1038",
+   "nome": "ESG e Políticas Públicas",
+   "quem": "Enap",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 30,
+   "areas": [
+    "clima",
+    "gestao"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1038",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1049",
+   "nome": "Soluções Preditivas com R e Python",
+   "quem": "Enap",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 25,
+   "areas": [
+    "dados"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1049",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1055",
+   "nome": "Introdução ao Desenvolvimento Urbano Sustentável",
+   "quem": "Ministério das Cidades",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 30,
+   "areas": [
+    "civil"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1055",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1056",
+   "nome": "Hidrologia Básica",
+   "quem": "ANA",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 20,
+   "areas": [
+    "agua",
+    "ambiental",
+    "civil"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1056",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23",
+   "destaque": "Lista do LinkedIn 20/12/2026"
+  },
+  {
+   "id": "evg-1060",
+   "nome": "Licenciamento Municipal de Obras e Construções: boas práticas",
+   "quem": "Ministério do Desenvolvimento, Indústria, Comércio e Serviços",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 10,
+   "areas": [
+    "civil"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1060",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1081",
+   "nome": "Gestão de Cidades e Infraestrutura Urbana",
+   "quem": "Instituto de Planejamento e Gestão de Cidades",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 15,
+   "areas": [
+    "civil",
+    "gestao"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1081",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1179",
+   "nome": "Comunicando sobre a Mudança do Clima",
+   "quem": "Apolitical",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 8,
+   "areas": [
+    "clima"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1179",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1203",
+   "nome": "Direitos Humanos e Meio Ambiente",
+   "quem": "Enap",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 30,
+   "areas": [
+    "ambiental"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1203",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1233",
+   "nome": "Avaliação Econômica de Eficiência Energética e Energias Renováveis",
+   "quem": "Ministério das Cidades",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 20,
+   "areas": [
+    "clima",
+    "civil"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1233",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1244",
+   "nome": "Desenvolvimento Urbano Integrado",
+   "quem": "Ministério das Cidades",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 30,
+   "areas": [
+    "civil"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1244",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1247",
+   "nome": "Cadastro Territorial Multifinalitário",
+   "quem": "Ministério das Cidades",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 40,
+   "areas": [
+    "geo",
+    "civil",
+    "gestao"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1247",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23",
+   "destaque": "Lista do LinkedIn 20/12/2026"
+  },
+  {
+   "id": "evg-1260",
+   "nome": "Avaliação de Simulação Energética",
+   "quem": "Ministério das Cidades",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 25,
+   "areas": [
+    "civil"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1260",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1296",
+   "nome": "Cartografia de Perigo a Movimentos de Massa",
+   "quem": "Serviço Geológico do Brasil (SGB)",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 40,
+   "areas": [
+    "riscos",
+    "geo"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1296",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1308",
+   "nome": "Gestão Ambiental Municipal para a Transformação Ecológica",
+   "quem": "Enap",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 216,
+   "areas": [
+    "ambiental",
+    "gestao"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1308",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1312",
+   "nome": "Agricultura Familiar no Município",
+   "quem": "Enap",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 13,
+   "areas": [
+    "agronomia",
+    "gestao"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1312",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1330",
+   "nome": "Migrações, Meio Ambiente e Mudança do Clima no Brasil",
+   "quem": "Organização Internacional para as Migrações (OIM)",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 30,
+   "areas": [
+    "clima"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1330",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1339",
+   "nome": "Direito de Águas à Luz da Governança",
+   "quem": "ANA",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 30,
+   "areas": [
+    "agua"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1339",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1354",
+   "nome": "Saneamento Básico e Desenvolvimento Sustentável: políticas públicas",
+   "quem": "ANA",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 20,
+   "areas": [
+    "agua"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1354",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1355",
+   "nome": "Recursos Hídricos",
+   "quem": "ANA",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 20,
+   "areas": [
+    "agua",
+    "ambiental"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1355",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1356",
+   "nome": "Resíduos Sólidos",
+   "quem": "ANA",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 20,
+   "areas": [
+    "ambiental",
+    "agua"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1356",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1357",
+   "nome": "Saneamento Básico e Saúde Pública",
+   "quem": "ANA",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 20,
+   "areas": [
+    "agua"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1357",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1358",
+   "nome": "Drenagem Urbana",
+   "quem": "ANA",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 15,
+   "areas": [
+    "agua",
+    "civil"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1358",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1359",
+   "nome": "Regulação e Prestação dos Serviços de Saneamento Básico",
+   "quem": "ANA",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 15,
+   "areas": [
+    "agua"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1359",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1371",
+   "nome": "Direito, Meio Ambiente, Emergência Climática, Desastres e Unidades de Conservação",
+   "quem": "ICMBio",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 35,
+   "areas": [
+    "ambiental",
+    "biologia",
+    "clima"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1371",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1377",
+   "nome": "Vazões Mínimas para o Gerenciamento dos Recursos Hídricos",
+   "quem": "ANA",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 15,
+   "areas": [
+    "agua"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1377",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1384",
+   "nome": "Introdução ao Planejamento da Adaptação à Mudança do Clima",
+   "quem": "Ministério do Meio Ambiente e Mudança do Clima",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 9,
+   "areas": [
+    "clima"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1384",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1394",
+   "nome": "Plano de Gerenciamento de Resíduos Sólidos: metodologia",
+   "quem": "Tribunal de Contas da União",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 12,
+   "areas": [
+    "ambiental"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1394",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1399",
+   "nome": "Planos de Adaptação: dados espaciais e indicadores para análise territorial",
+   "quem": "Ministério do Meio Ambiente e Mudança do Clima",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 9,
+   "areas": [
+    "clima",
+    "geo"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1399",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1410",
+   "nome": "Planos de Adaptação: da governança à análise do risco",
+   "quem": "Ministério do Meio Ambiente e Mudança do Clima",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 17,
+   "areas": [
+    "clima",
+    "riscos"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1410",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1444",
+   "nome": "Transporte resiliente às mudanças climáticas",
+   "quem": "Apolitical",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 8,
+   "areas": [
+    "clima",
+    "civil"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1444",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1446",
+   "nome": "IA e clima: contrapartidas e transformação",
+   "quem": "Apolitical",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 4,
+   "areas": [
+    "clima",
+    "dados"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1446",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1448",
+   "nome": "Educação Ambiental Climática e Redução de Riscos de Desastres",
+   "quem": "Cemaden",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 40,
+   "areas": [
+    "riscos",
+    "ambiental",
+    "clima"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1448",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1451",
+   "nome": "Alimentação saudável e consumo de hortaliças: noções básicas",
+   "quem": "Embrapa",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 4,
+   "areas": [
+    "agronomia"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1451",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1471",
+   "nome": "Ciência Cidadã e Participativa",
+   "quem": "Cemaden",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 40,
+   "areas": [
+    "riscos",
+    "biologia"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1471",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1500",
+   "nome": "Mercados de Carbono do Artigo 6 do Acordo de Paris",
+   "quem": "Ministério do Meio Ambiente e Mudança do Clima",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 15,
+   "areas": [
+    "clima"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1500",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1501",
+   "nome": "Resiliência Territorial: do planejamento à ação frente às mudanças climáticas",
+   "quem": "Ministério da Integração e Desenvolvimento Regional",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 30,
+   "areas": [
+    "clima",
+    "riscos",
+    "geo"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1501",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1505",
+   "nome": "Resiliência Territorial: princípios e práticas de planejamento",
+   "quem": "Ministério da Integração e Desenvolvimento Regional",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 30,
+   "areas": [
+    "clima",
+    "riscos",
+    "geo"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1505",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1508",
+   "nome": "Meliponicultura urbana",
+   "quem": "Embrapa",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 12,
+   "areas": [
+    "zootecnia",
+    "biologia"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1508",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1510",
+   "nome": "Cidades e Mudanças do Clima: integração das políticas urbanas e climáticas",
+   "quem": "Ministério das Cidades",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 10,
+   "areas": [
+    "clima",
+    "civil"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1510",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1512",
+   "nome": "Introdução aos Fundamentos do BIM",
+   "quem": "Tribunal de Contas do Estado do Rio de Janeiro",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 24,
+   "areas": [
+    "civil"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1512",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1513",
+   "nome": "Lei de Incentivo à Reciclagem no Transferegov.br",
+   "quem": "Ministério da Gestão e da Inovação (MGI)",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 10,
+   "areas": [
+    "ambiental",
+    "gestao"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1513",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-31",
+   "certificado": true,
+   "conferido": "2026-12-23",
+   "destaque": "Novo em 23/12/2026"
+  },
+  {
+   "id": "evg-1539",
+   "nome": "Cidades e Mudanças do Clima: práticas de adaptação nos municípios",
+   "quem": "Ministério das Cidades",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 10,
+   "areas": [
+    "clima",
+    "civil"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1539",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1547",
+   "nome": "BIM: orçamento inteligente de obras",
+   "quem": "Tribunal de Contas do Estado do Rio de Janeiro",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 24,
+   "areas": [
+    "civil"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1547",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1549",
+   "nome": "Cidades e Mudanças do Clima: informações territoriais para ação climática",
+   "quem": "Ministério das Cidades",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 10,
+   "areas": [
+    "clima",
+    "geo",
+    "civil"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1549",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1551",
+   "nome": "BIM: instalação da célula BIM (etapa 0)",
+   "quem": "Ministério do Desenvolvimento, Indústria, Comércio e Serviços",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 4,
+   "areas": [
+    "civil"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1551",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-31",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1561",
+   "nome": "Urbanização brasileira e exposição a situações de risco",
+   "quem": "Ministério das Cidades",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 9,
+   "areas": [
+    "riscos",
+    "civil"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1561",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1562",
+   "nome": "Território Costeiro: Base para Planejamento e Decisão Pública",
+   "quem": "Ministério da Integração e Desenvolvimento Regional (MIDR)",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 20,
+   "areas": [
+    "ambiental",
+    "gestao",
+    "riscos"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1562",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-31",
+   "certificado": true,
+   "conferido": "2026-12-23",
+   "destaque": "Novo em 23/12/2026"
+  },
+  {
+   "id": "evg-1563",
+   "nome": "Transição Elétrica da Mobilidade Urbana: Transporte Coletivo e Micromobilidade",
+   "quem": "ITDP Brasil",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 10,
+   "areas": [
+    "civil",
+    "clima"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1563",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23",
+   "destaque": "Novo em 23/12/2026"
+  },
+  {
+   "id": "evg-1564",
+   "nome": "Mobilidade Urbana e Mudança do Clima: caminhos de financiamento",
+   "quem": "ITDP Brasil",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 10,
+   "areas": [
+    "civil",
+    "clima"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1564",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1565",
+   "nome": "Mobilidade Urbana Sustentável e Inclusiva",
+   "quem": "ITDP Brasil",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 15,
+   "areas": [
+    "civil"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1565",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1581",
+   "nome": "BIM: modelagem",
+   "quem": "Tribunal de Contas do Estado do Rio de Janeiro",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 24,
+   "areas": [
+    "civil"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1581",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1612",
+   "nome": "Obras de Infraestrutura e Cidades Inteligentes",
+   "quem": "Tribunal de Contas do Estado do Rio de Janeiro",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 24,
+   "areas": [
+    "civil"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1612",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-31",
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-dados-e-sensores-no-campo-a-base-da-ia",
+   "nome": "Dados e sensores no campo: a base da IA",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 12,
+   "areas": [
+    "agronomia",
+    "dados"
+   ],
+   "link": "https://ead.senar.org.br/cursos/dados-e-sensores-no-campo-a-base-da-ia",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23",
+   "destaque": "Lista do LinkedIn 20/12/2026"
+  },
+  {
+   "id": "senar-ferramentas-digitais-e-plataformas-de-ia-para-o-agro",
+   "nome": "Ferramentas digitais e plataformas de IA para o agro",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 12,
+   "areas": [
+    "agronomia",
+    "dados"
+   ],
+   "link": "https://ead.senar.org.br/cursos/ferramentas-digitais-e-plataformas-de-ia-para-o-agro",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-inteligencia-artificial-na-gestao-da-producao",
+   "nome": "Inteligência artificial na gestão da produção",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 16,
+   "areas": [
+    "agronomia",
+    "dados"
+   ],
+   "link": "https://ead.senar.org.br/cursos/inteligencia-artificial-na-gestao-da-producao",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-projetos-praticos-de-ia-no-agro",
+   "nome": "Projetos práticos de IA no agro",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 20,
+   "areas": [
+    "agronomia",
+    "dados"
+   ],
+   "link": "https://ead.senar.org.br/cursos/projetos-praticos-de-ia-no-agro",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-introducao-a-inteligencia-artificial-no-agro",
+   "nome": "Introdução à inteligência artificial no agro",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 8,
+   "areas": [
+    "agronomia",
+    "dados"
+   ],
+   "link": "https://ead.senar.org.br/cursos/introducao-a-inteligencia-artificial-no-agro",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-inteligencia-artificial-no-campo",
+   "nome": "Inteligência artificial no campo",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 20,
+   "areas": [
+    "agronomia",
+    "dados"
+   ],
+   "link": "https://ead.senar.org.br/cursos/inteligencia-artificial-no-campo",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-agricultura-de-precisao-em-diferentes-culturas",
+   "nome": "Agricultura de precisão em diferentes culturas",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 17,
+   "areas": [
+    "agronomia",
+    "geo"
+   ],
+   "link": "https://ead.senar.org.br/cursos/agricultura-de-precisao-em-diferentes-culturas",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23",
+   "destaque": "Lista do LinkedIn 20/12/2026"
+  },
+  {
+   "id": "senar-agricultura-de-precisao-na-colheita-de-graos",
+   "nome": "Agricultura de precisão na colheita de grãos",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 17,
+   "areas": [
+    "agronomia"
+   ],
+   "link": "https://ead.senar.org.br/cursos/agricultura-de-precisao-na-colheita-de-graos",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-agricultura-de-precisao-na-semeadura",
+   "nome": "Agricultura de precisão na semeadura",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 17,
+   "areas": [
+    "agronomia"
+   ],
+   "link": "https://ead.senar.org.br/cursos/agricultura-de-precisao-na-semeadura",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-agricultura-de-precisao-na-aplicacao-de-defensivos-agricolas",
+   "nome": "Agricultura de precisão na aplicação de defensivos",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 17,
+   "areas": [
+    "agronomia"
+   ],
+   "link": "https://ead.senar.org.br/cursos/agricultura-de-precisao-na-aplicacao-de-defensivos-agricolas",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-introducao-a-agricultura-de-precisao",
+   "nome": "Introdução à agricultura de precisão",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 18,
+   "areas": [
+    "agronomia",
+    "geo"
+   ],
+   "link": "https://ead.senar.org.br/cursos/introducao-a-agricultura-de-precisao",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-agricultura-de-precisao-agricultura-digital-e-mecanizacao-agricola",
+   "nome": "Plantabilidade e qualidade operacional na semeadura",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 25,
+   "areas": [
+    "agronomia"
+   ],
+   "link": "https://ead.senar.org.br/cursos/agricultura-de-precisao-agricultura-digital-e-mecanizacao-agricola",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-agropecuaria-digital",
+   "nome": "Agropecuária digital",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 24,
+   "areas": [
+    "agronomia",
+    "dados"
+   ],
+   "link": "https://ead.senar.org.br/cursos/agropecuaria-digital",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-implantacao-de-plantas-de-cobertura-do-solo",
+   "nome": "Implantação de plantas de cobertura do solo",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 10,
+   "areas": [
+    "agronomia"
+   ],
+   "link": "https://ead.senar.org.br/cursos/implantacao-de-plantas-de-cobertura-do-solo",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-plantas-de-cobertura-para-conservacao-do-solo",
+   "nome": "Plantas de cobertura para conservação do solo",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 14,
+   "areas": [
+    "agronomia",
+    "ambiental"
+   ],
+   "link": "https://ead.senar.org.br/cursos/plantas-de-cobertura-para-conservacao-do-solo",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-manejo-e-conservacao-do-solo",
+   "nome": "Manejo e conservação do solo",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 24,
+   "areas": [
+    "agronomia",
+    "ambiental"
+   ],
+   "link": "https://ead.senar.org.br/cursos/manejo-e-conservacao-do-solo",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-monitoramento-da-umidade-do-solo",
+   "nome": "Monitoramento da umidade do solo na irrigação",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 5,
+   "areas": [
+    "agronomia",
+    "agua"
+   ],
+   "link": "https://ead.senar.org.br/cursos/monitoramento-da-umidade-do-solo",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-avaliacao-visual-da-qualidade-do-solo",
+   "nome": "Avaliação visual da qualidade do solo",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 3,
+   "areas": [
+    "agronomia"
+   ],
+   "link": "https://ead.senar.org.br/cursos/avaliacao-visual-da-qualidade-do-solo",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-fixacao-biologica-de-nitrogenio",
+   "nome": "Fixação biológica de nitrogênio",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 20,
+   "areas": [
+    "agronomia"
+   ],
+   "link": "https://ead.senar.org.br/cursos/fixacao-biologica-de-nitrogenio",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-sistema-de-plantio-direto",
+   "nome": "Sistema de plantio direto",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 30,
+   "areas": [
+    "agronomia"
+   ],
+   "link": "https://ead.senar.org.br/cursos/sistema-de-plantio-direto",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-boas-praticas-agricolas",
+   "nome": "Boas práticas agrícolas",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 30,
+   "areas": [
+    "agronomia"
+   ],
+   "link": "https://ead.senar.org.br/cursos/boas-praticas-agricolas",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-mudancas-climaticas-e-agricultura",
+   "nome": "Mudanças climáticas e agricultura",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 20,
+   "areas": [
+    "agronomia",
+    "clima"
+   ],
+   "link": "https://ead.senar.org.br/cursos/mudancas-climaticas-e-agricultura",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-introducao-a-agroecologia-e-a-producao-organica",
+   "nome": "Introdução à agroecologia e à produção orgânica",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 25,
+   "areas": [
+    "agronomia",
+    "ambiental"
+   ],
+   "link": "https://ead.senar.org.br/cursos/introducao-a-agroecologia-e-a-producao-organica",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-producao-de-alimentos-em-sistemas-organicos",
+   "nome": "Produção de alimentos em sistemas orgânicos",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 35,
+   "areas": [
+    "agronomia"
+   ],
+   "link": "https://ead.senar.org.br/cursos/producao-de-alimentos-em-sistemas-organicos",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-compostagem-para-fertilizacao-organica",
+   "nome": "Compostagem para fertilização orgânica",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 3,
+   "areas": [
+    "agronomia",
+    "ambiental"
+   ],
+   "link": "https://ead.senar.org.br/cursos/compostagem-para-fertilizacao-organica",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-tecnologia-uso-eficiente-da-agua-no-campo",
+   "nome": "Tecnologia para uso eficiente da água no campo",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 19,
+   "areas": [
+    "agronomia",
+    "agua"
+   ],
+   "link": "https://ead.senar.org.br/cursos/tecnologia-uso-eficiente-da-agua-no-campo",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-qualidade-da-agua-na-irrigacao",
+   "nome": "Qualidade da água para irrigação",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 4,
+   "areas": [
+    "agronomia",
+    "agua"
+   ],
+   "link": "https://ead.senar.org.br/cursos/qualidade-da-agua-na-irrigacao",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-rastreabilidade-vegetal",
+   "nome": "Rastreabilidade vegetal",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 20,
+   "areas": [
+    "agronomia"
+   ],
+   "link": "https://ead.senar.org.br/cursos/rastreabilidade-vegetal",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-pos-colheita-de-graos",
+   "nome": "Pós-colheita de grãos",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 20,
+   "areas": [
+    "agronomia"
+   ],
+   "link": "https://ead.senar.org.br/cursos/pos-colheita-de-graos",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-praticas-esg-no-meio-rural",
+   "nome": "Práticas ESG no meio rural",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 40,
+   "areas": [
+    "agronomia",
+    "clima",
+    "ambiental"
+   ],
+   "link": "https://ead.senar.org.br/cursos/praticas-esg-no-meio-rural",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-agroenergia-transicao-energetica-sustentavel",
+   "nome": "Agroenergia: transição energética sustentável",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 13,
+   "areas": [
+    "agronomia",
+    "clima"
+   ],
+   "link": "https://ead.senar.org.br/cursos/agroenergia-transicao-energetica-sustentavel",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-energia-fotovoltaica",
+   "nome": "Energia fotovoltaica",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 20,
+   "areas": [
+    "clima",
+    "civil"
+   ],
+   "link": "https://ead.senar.org.br/cursos/energia-fotovoltaica",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-geolocalizacao-inventario-arvores-nativas",
+   "nome": "Geolocalização e inventário de árvores nativas",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 13,
+   "areas": [
+    "florestal",
+    "geo",
+    "biologia"
+   ],
+   "link": "https://ead.senar.org.br/cursos/geolocalizacao-inventario-arvores-nativas",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-boas-praticas-na-conservacao-da-vegetacao",
+   "nome": "Conservação da vegetação nativa II: técnicas de regeneração",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 14,
+   "areas": [
+    "florestal",
+    "ambiental",
+    "biologia"
+   ],
+   "link": "https://ead.senar.org.br/cursos/boas-praticas-na-conservacao-da-vegetacao",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-planejamento-para-conservacao-da-vegetacao",
+   "nome": "Conservação da vegetação nativa III: planejamento",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 5,
+   "areas": [
+    "florestal",
+    "ambiental"
+   ],
+   "link": "https://ead.senar.org.br/cursos/planejamento-para-conservacao-da-vegetacao",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-viveiro-de-mudas-para-uso-proprio-legislacao",
+   "nome": "Viveiro de mudas para uso próprio: legislação",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 10,
+   "areas": [
+    "florestal",
+    "agronomia"
+   ],
+   "link": "https://ead.senar.org.br/cursos/viveiro-de-mudas-para-uso-proprio-legislacao",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-florestas-plantadas",
+   "nome": "Florestas plantadas",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 30,
+   "areas": [
+    "florestal"
+   ],
+   "link": "https://ead.senar.org.br/cursos/florestas-plantadas",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-insercao-da-arvore-na-propriedade-rural-do-bioma-cerrado",
+   "nome": "Inserção da árvore na propriedade rural: Cerrado",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 30,
+   "areas": [
+    "florestal",
+    "agronomia"
+   ],
+   "link": "https://ead.senar.org.br/cursos/insercao-da-arvore-na-propriedade-rural-do-bioma-cerrado",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-insercao-da-arvore-na-propriedade-rural-do-bioma-mata-atlantica",
+   "nome": "Inserção da árvore na propriedade rural: Mata Atlântica",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 40,
+   "areas": [
+    "florestal",
+    "agronomia"
+   ],
+   "link": "https://ead.senar.org.br/cursos/insercao-da-arvore-na-propriedade-rural-do-bioma-mata-atlantica",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-sistema-de-integracao-lavoura-pecuaria-floresta",
+   "nome": "Integração Lavoura-Pecuária-Floresta (ILPF)",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 30,
+   "areas": [
+    "agronomia",
+    "zootecnia",
+    "florestal"
+   ],
+   "link": "https://ead.senar.org.br/cursos/sistema-de-integracao-lavoura-pecuaria-floresta",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-introducao-aos-sistemas-de-ilpf",
+   "nome": "Introdução aos sistemas de ILPF",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 10,
+   "areas": [
+    "agronomia",
+    "zootecnia",
+    "florestal"
+   ],
+   "link": "https://ead.senar.org.br/cursos/introducao-aos-sistemas-de-ilpf",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-particularidades-dos-sistemas-ilpf-nos-biomas-brasileiros",
+   "nome": "ILPF nos biomas brasileiros",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 40,
+   "areas": [
+    "agronomia",
+    "zootecnia",
+    "florestal"
+   ],
+   "link": "https://ead.senar.org.br/cursos/particularidades-dos-sistemas-ilpf-nos-biomas-brasileiros",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-producao-de-mudas-e-manejo-produtivo-na-silvicultura",
+   "nome": "Produção de mudas e manejo produtivo na silvicultura",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 30,
+   "areas": [
+    "florestal"
+   ],
+   "link": "https://ead.senar.org.br/cursos/producao-de-mudas-e-manejo-produtivo-na-silvicultura",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-sistemas-de-cultivo-na-silvicultura-e-projetos-florestais",
+   "nome": "Sistemas de cultivo na silvicultura e projetos florestais",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 20,
+   "areas": [
+    "florestal"
+   ],
+   "link": "https://ead.senar.org.br/cursos/sistemas-de-cultivo-na-silvicultura-e-projetos-florestais",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-protecao-de-nascentes",
+   "nome": "Proteção de nascentes",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 10,
+   "areas": [
+    "ambiental",
+    "agua",
+    "florestal"
+   ],
+   "link": "https://ead.senar.org.br/cursos/protecao-de-nascentes",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-plano-de-prevencao-de-incendios-florestais-em-propriedades-rurais",
+   "nome": "Plano de prevenção de incêndios florestais em propriedades rurais",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 20,
+   "areas": [
+    "florestal",
+    "riscos"
+   ],
+   "link": "https://ead.senar.org.br/cursos/plano-de-prevencao-de-incendios-florestais-em-propriedades-rurais",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-prevencao-e-controle-do-fogo-na-agricultura",
+   "nome": "Prevenção e controle do fogo na agricultura",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 20,
+   "areas": [
+    "agronomia",
+    "riscos"
+   ],
+   "link": "https://ead.senar.org.br/cursos/prevencao-e-controle-do-fogo-na-agricultura",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-comportamento-do-fogo",
+   "nome": "Comportamento do fogo",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 3,
+   "areas": [
+    "florestal",
+    "riscos"
+   ],
+   "link": "https://ead.senar.org.br/cursos/comportamento-do-fogo",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-elementos-de-paisagem-e-processos-ecologicos-do-bioma-cerrado",
+   "nome": "Paisagem e processos ecológicos do Cerrado",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 30,
+   "areas": [
+    "biologia",
+    "ambiental",
+    "geo"
+   ],
+   "link": "https://ead.senar.org.br/cursos/elementos-de-paisagem-e-processos-ecologicos-do-bioma-cerrado",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-elementos-de-paisagem-e-processos-ecologicos-do-bioma-mata-atlantica",
+   "nome": "Paisagem e processos ecológicos da Mata Atlântica",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 30,
+   "areas": [
+    "biologia",
+    "ambiental",
+    "geo"
+   ],
+   "link": "https://ead.senar.org.br/cursos/elementos-de-paisagem-e-processos-ecologicos-do-bioma-mata-atlantica",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-educacao-ambiental",
+   "nome": "Educação ambiental",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 15,
+   "areas": [
+    "ambiental"
+   ],
+   "link": "https://ead.senar.org.br/cursos/educacao-ambiental",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-saneamento-basico-para-o-meio-rural",
+   "nome": "Saneamento básico para o meio rural",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 10,
+   "areas": [
+    "agua",
+    "ambiental"
+   ],
+   "link": "https://ead.senar.org.br/cursos/saneamento-basico-para-o-meio-rural",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-tratamento-de-dejetos-animais",
+   "nome": "Tratamento de dejetos animais",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 20,
+   "areas": [
+    "zootecnia",
+    "ambiental"
+   ],
+   "link": "https://ead.senar.org.br/cursos/tratamento-de-dejetos-animais",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-cultivo-do-cacau-em-sistemas-sustentaveis",
+   "nome": "Cultivo do cacau em sistemas sustentáveis",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 30,
+   "areas": [
+    "agronomia",
+    "florestal"
+   ],
+   "link": "https://ead.senar.org.br/cursos/cultivo-do-cacau-em-sistemas-sustentaveis",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-manejo-de-pastagens",
+   "nome": "Manejo de pastagens",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 24,
+   "areas": [
+    "zootecnia",
+    "agronomia"
+   ],
+   "link": "https://ead.senar.org.br/cursos/manejo-de-pastagens",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-recuperacao-de-pastagens-degradadas",
+   "nome": "Recuperação de pastagens degradadas",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 20,
+   "areas": [
+    "zootecnia",
+    "agronomia",
+    "ambiental"
+   ],
+   "link": "https://ead.senar.org.br/cursos/recuperacao-de-pastagens-degradadas",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-pastagens",
+   "nome": "Pastagens",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 40,
+   "areas": [
+    "zootecnia",
+    "agronomia"
+   ],
+   "link": "https://ead.senar.org.br/cursos/pastagens",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-nutricao-animal",
+   "nome": "Nutrição animal",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 40,
+   "areas": [
+    "zootecnia"
+   ],
+   "link": "https://ead.senar.org.br/cursos/nutricao-animal",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-melhoramento-genetico-animal",
+   "nome": "Melhoramento genético animal",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 30,
+   "areas": [
+    "zootecnia"
+   ],
+   "link": "https://ead.senar.org.br/cursos/melhoramento-genetico-animal",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-reproducao-animal",
+   "nome": "Reprodução animal",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 30,
+   "areas": [
+    "zootecnia"
+   ],
+   "link": "https://ead.senar.org.br/cursos/reproducao-animal",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-sanidade-animal-e-tecnologias-gerenciais",
+   "nome": "Sanidade animal e tecnologias gerenciais",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 40,
+   "areas": [
+    "zootecnia"
+   ],
+   "link": "https://ead.senar.org.br/cursos/sanidade-animal-e-tecnologias-gerenciais",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-manejo-racional-e-bem-estar-de-bovinos",
+   "nome": "Manejo racional e bem-estar de bovinos",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 26,
+   "areas": [
+    "zootecnia"
+   ],
+   "link": "https://ead.senar.org.br/cursos/manejo-racional-e-bem-estar-de-bovinos",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-gestao-produtiva-da-bovinocultura-de-leite",
+   "nome": "Gestão produtiva da bovinocultura de leite",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 40,
+   "areas": [
+    "zootecnia"
+   ],
+   "link": "https://ead.senar.org.br/cursos/gestao-produtiva-da-bovinocultura-de-leite",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-manejo-produtivo-na-piscicultura",
+   "nome": "Manejo produtivo na piscicultura",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 40,
+   "areas": [
+    "zootecnia",
+    "agua"
+   ],
+   "link": "https://ead.senar.org.br/cursos/manejo-produtivo-na-piscicultura",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-meliponicultura-criacao-e-manejo-de-abelhas-sem-ferrao",
+   "nome": "Meliponicultura: criação e manejo de abelhas sem ferrão",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 20,
+   "areas": [
+    "zootecnia",
+    "biologia"
+   ],
+   "link": "https://ead.senar.org.br/cursos/meliponicultura-criacao-e-manejo-de-abelhas-sem-ferrao",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-implantacao-e-utilizacao-da-palma-forrageira",
+   "nome": "Implantação e utilização da palma forrageira",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 20,
+   "areas": [
+    "zootecnia",
+    "agronomia"
+   ],
+   "link": "https://ead.senar.org.br/cursos/implantacao-e-utilizacao-da-palma-forrageira",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-producao-e-comercializacao-da-carne-ovina",
+   "nome": "Produção e comercialização da carne ovina",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 50,
+   "areas": [
+    "zootecnia"
+   ],
+   "link": "https://ead.senar.org.br/cursos/producao-e-comercializacao-da-carne-ovina",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-gestao-da-empresa-rural",
+   "nome": "Gestão do negócio rural",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 20,
+   "areas": [
+    "agronomia",
+    "gestao"
+   ],
+   "link": "https://ead.senar.org.br/cursos/gestao-da-empresa-rural",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-credito-rural",
+   "nome": "Crédito rural",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 20,
+   "areas": [
+    "agronomia",
+    "gestao"
+   ],
+   "link": "https://ead.senar.org.br/cursos/credito-rural",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-seguro-rural",
+   "nome": "Seguro rural",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 20,
+   "areas": [
+    "agronomia"
+   ],
+   "link": "https://ead.senar.org.br/cursos/seguro-rural",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-sistema-de-informacoes-e-analise-economico-financeira-rural",
+   "nome": "Análise econômico-financeira rural",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 20,
+   "areas": [
+    "agronomia",
+    "gestao"
+   ],
+   "link": "https://ead.senar.org.br/cursos/sistema-de-informacoes-e-analise-economico-financeira-rural",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-mercado-e-comercializacao-de-produtos-agricolas",
+   "nome": "Mercado e comercialização de produtos agrícolas",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 20,
+   "areas": [
+    "agronomia"
+   ],
+   "link": "https://ead.senar.org.br/cursos/mercado-e-comercializacao-de-produtos-agricolas",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-reforma-tributaria-impactos-e-estrategias-para-o-agro",
+   "nome": "Reforma tributária: impactos e estratégias para o agro",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 28,
+   "areas": [
+    "agronomia",
+    "gestao"
+   ],
+   "link": "https://ead.senar.org.br/cursos/reforma-tributaria-impactos-e-estrategias-para-o-agro",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "senar-indicacao-geografica",
+   "nome": "Indicação geográfica",
+   "quem": "Senar",
+   "escola": "Senar Play",
+   "horas": 3,
+   "areas": [
+    "agronomia"
+   ],
+   "link": "https://ead.senar.org.br/cursos/indicacao-geografica",
+   "inscricao": "imediata",
+   "inscricao_ate": null,
+   "certificado": true,
+   "conferido": "2026-12-23"
+  }
+ ]
+}

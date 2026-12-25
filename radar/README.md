@@ -1,16 +1,33 @@
 # Radar GEO HORUS
 
-Página pública (geohorus.com/radar/) com as abas **Editais**, **Mapa**, **Notícias**, **Videoaulas**, **Cursos grátis** e **Dados e ferramentas**.
+Portal público (geohorus.com/radar/) de geo e meio ambiente. A aba **Início** junta tudo; **Editais**, **Mapa**, **Notícias**, **Videoaulas**, **Cursos grátis** e **Dados abertos** são abas da mesma página; **Concursos**, **Vagas**, **Eventos**, **Ferramentas** e **Tendências** são páginas próprias.
+
+## Portal (22/12/2026)
+| Página | Em inglês | Lista que alimenta | Ritmo |
+|---|---|---|---|
+| `concursos.html` | só português | `concursos.json` + itens `concurso` de `vagas.json` | toda semana |
+| `eventos.html` | `events.html` | `eventos.json` | a cada 15 dias |
+| `ferramentas.html` | `tools.html` | `ferramentas.json` | a cada 3 meses |
+| `tendencias.html` | `trends.html` | `tendencias.json` | toda semana |
+
+- Para mudar o conteúdo, mexa só no JSON (cada um explica as regras em `_como_editar`). O que vence some sozinho.
+- As páginas são geradas: `python3 -I radar/scripts/gerar_portal.py`, depois `gerar_en.py` e `gerar_jobs.py`. O menu de `vagas.html` e `cursos.html` também sai do `gerar_portal.py`.
+- Código: `comum.js` (funções comuns), `inicio.js` (aba Início), `portal.js` (as páginas próprias), `radar-20261223.js` (as abas). O site guarda `.js` por um dia: **mexeu num deles, salve com nome novo** e troque onde é chamado. O `radar.js` antigo fica até as páginas guardadas vencerem e depois pode ser apagado.
+- Links diretos: `concursos.html?uf=AL`, `eventos.html?extra=resumo`, `ferramentas.html?cat=plugin`, `tendencias.html?tema=ia`, `/radar/?q=qgis`, e `#id` abre um item.
+
 
 | Arquivo | O que é | Quem mexe |
 |---|---|---|
-| `index.html` + `radar.js` | a página (sem biblioteca externa). `app.js` e `dicas.json` são da versão antiga e podem ser apagados | código |
+| `index.html` + `radar-20261223.js` + `inicio.js` + `comum.js` | a página (sem biblioteca externa). `app.js` e `dicas.json` são da versão antiga e podem ser apagados | código |
 | `../mapa-editais/editais.json` | editais conferidos. **É o mesmo arquivo do mapa**: o Radar só lê, não copia | conferência de 15 em 15 dias |
 | `fontes.json` | lista FECHADA de feeds oficiais e canais do YouTube, temas e palavras, e a lista `ocultar` | à mão, raramente |
 | `novidades.json` | notícias e vídeos encontrados | **só o robô** |
 | `internacional.json` | chamadas de financiamento da **Europa** e da **América do Norte**, lista curta com texto em pt e en, conferida na fonte oficial | à mão, de 15 em 15 dias (rotina do mapa de editais) |
 | `cursos.json` | cursos GRATUITOS de governo, órgão público, universidade ou organismo internacional (nada de concorrente privado); texto curto próprio + link oficial | à mão |
-| `dados.json` | aba **Dados e ferramentas**: programas de SIG grátis e onde baixar dado aberto oficial, Brasil e Europa (`areas`, `tema`, `pais`). `conferido: null` aparece com ⚠️; `status: em_breve` aparece sem link. Lista-mãe = base GEO HORUS de fontes; aqui só o recorte "onde baixar" | gerado por `scripts/gera_dados.py` (15/12/2026; +5 itens de Cidades e Censo em 16/12) |
+| `dados.json` | aba **Dados abertos**: onde baixar dado aberto oficial, Brasil e Europa (`areas`, `tema`, `pais`). `conferido: null` aparece com ⚠️; `status: em_breve` aparece sem link. Lista-mãe = base GEO HORUS de fontes; aqui só o recorte "onde baixar" | gerado por `scripts/gera_dados.py` (15/12/2026; +5 itens de Cidades e Censo em 16/12) |
+| `cursos.html` + `cursos-20261223.js` + `cursos-lista.json` | **Lista grande de cursos grátis com certificado, curso por curso, com filtro por área** (pedido do Paulo 19/12/2026). Link direto por área: `geohorus.com/radar/cursos.html?area=agronomia` (ids em `areas_lista`). Turma com `inscricao_ate` vencida some sozinha | à mão, a cada 15 dias |
+| `fontes-cursos.json` | lista INTERNA de onde procurar curso novo (catálogos, como ler, o que fica de fora) | à mão |
+| `assinar-worker.md` | caixa "Receba a lista no e-mail": código da rota `/api/assinar` para o Worker e onde os e-mails ficam (KV) | publicar só com ok do Paulo |
 | `scripts/atualizar_radar.py` | o robô: lê as fontes, filtra por tema e grava `novidades.json` | código |
 
 ## Idioma e região (13/12/2026)
@@ -19,6 +36,11 @@ Página pública (geohorus.com/radar/) com as abas **Editais**, **Mapa**, **Not�
 - Sem escolha, a página usa o idioma do navegador; em inglês, o fuso decide entre Europa e América do Norte.
 - Fontes e cursos têm o campo de região (`area` em fontes.json, `areas` em cursos.json). Notícia de fonte `int` aparece em Europa e em América do Norte.
 - Todo texto em inglês passa pelo Humanizer antes de entrar.
+
+## Listas longas (22/12/2026)
+- Editais, notícias, videoaulas, cursos e dados mostram 10 itens e um botão "Ver mais" (`emPartes` em `radar-20261223.js`). O filtro sempre roda na lista inteira.
+- O número da aba Editais conta só os **abertos agora** (com prazo ou fluxo contínuo), a mesma conta do mapa. Os "Para acompanhar" ficam num bloco separado. O texto no alto da aba explica a diferença para o mapa (itens com `"mapa": false`).
+- Link direto para um edital: `geohorus.com/radar/#edital-<id>` (id de `editais.json` ou `internacional.json`).
 
 ## Aba Mapa (13/12/2026)
 - Brasil e Europa (América do Norte ainda não tem). Desde 13/12 (pedido do Paulo) a aba já mostra o mapa pequeno e interativo também no celular, com botão "Ampliar o mapa" pra página cheia; o do Brasil abre em `?embed=1&edital=abertos` (sem o pop-up inicial). Europa: `/mapa-editais/europa.html?embed=1&lang=..` (~120 KB), mesma regra de carregar só no computador; no celular o botão abre em tela cheia.
@@ -53,8 +75,14 @@ Abrir http://localhost:8000/radar/
 ## Publicar
 Precisa do OK do Paulo. Depois do merge na main, falta a rota `/radar/*` no Worker da Cloudflare (igual à de `/passeio-3d/*`).
 
-## Aba Dados e ferramentas (15/12/2026)
+## Aba Dados abertos (15/12/2026; os programas foram para `ferramentas.json` em 22/12)
 - Pedido do Paulo: ferramentas GIS gratuitas e bases de dados abertas, uma versão Brasil e outra Europa.
 - Link direto: `geohorus.com/radar/#dados` (Brasil) e `geohorus.com/radar/?r=eu#dados` (Europa). América do Norte não tem a aba.
 - Filtro por tema; na Europa também por país (União Europeia, Mundo todo, Portugal, Espanha).
 - Regra: só link oficial (governo, universidade, organismo internacional, agência espacial, projeto aberto reconhecido). Link que não abriu da nossa verificação fica com ⚠️ até alguém conferir e pôr a data em `conferido`.
+
+## Lista grande de cursos por área (19/12/2026)
+- Página `cursos.html` (10 por vez, com "Ver mais cursos"): 180 cursos (106 da EV.G, 74 do Senar Play) conferidos em 19/12, 12 áreas (agronomia, zootecnia, florestal, ambiental, biologia, recursos hídricos, civil, geografia/geoprocessamento, defesa civil, clima, dados, gestão pública), busca, filtros "até 20 horas" e "começa na hora".
+- Fora da lista por regra do Paulo: georreferenciamento, topografia, CAR, Reurb, drone/mapeamento de imóvel e outorga de água feita pelo produtor.
+- A aba Cursos grátis do Radar (só PT/Brasil) ganhou um cartão que leva para `cursos.html`.
+- Caixa de e-mail: ver `assinar-worker.md` (precisa de rota no Worker e de um KV). A política de privacidade já fala da lista (seção 3, âncora `#lista`).
