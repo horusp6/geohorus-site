@@ -16,7 +16,7 @@ crons = ["17 12 * * *"]
 [[d1_databases]]
 binding = "DB"
 database_name = "geohorus-alertas"
-database_id = "COLAR_AQUI_O_ID_DO_D1"   # aparece ao criar o banco: wrangler d1 create geohorus-alertas
+database_id = "401f0efd-7f96-4cc9-8fd0-f32b0e5a84d5"   # aparece ao criar o banco: wrangler d1 create geohorus-alertas
 
 [vars]
 SITE = "https://geohorus.com"
