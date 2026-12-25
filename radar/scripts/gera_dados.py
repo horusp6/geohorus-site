@@ -226,8 +226,7 @@ L += [
     quem_en="MapBiomas (network of universities, NGOs and tech firms)",
     nome_en="MapBiomas Water: monthly surface water",
     texto_en="Monthly surface-water maps of Brazil since 1985 (Landsat, 30 m). Since December 2026 a Water Monitor dashboard shows the latest months.",
-    como_en="Browse the Water Monitor; download GeoTIFFs from the MapBiomas platform Downloads or the Earth Engine asset.",
-    aviso="Monitor da Água em versão beta.", aviso_en="The Water Monitor is in beta."),
+    como_en="Browse the Water Monitor; download GeoTIFFs from the MapBiomas platform Downloads or the Earth Engine asset."),
 ]
 # ---------------- SOLO E GEOLOGIA ----------------
 L += [

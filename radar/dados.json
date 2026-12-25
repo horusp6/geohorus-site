@@ -827,12 +827,10 @@
    "como": "No Monitor da Água, veja o mês e o município; para baixar o mapa (GeoTIFF), use Downloads na plataforma do MapBiomas ou o asset no Google Earth Engine.",
    "link": "https://plataforma.agua.mapbiomas.org/",
    "conferido": "2026-12-25",
-   "aviso": "Monitor da Água em versão beta.",
    "nome_en": "MapBiomas Water: monthly surface water",
    "quem_en": "MapBiomas (network of universities, NGOs and tech firms)",
    "texto_en": "Monthly surface-water maps of Brazil since 1985 (Landsat, 30 m). Since December 2026 a Water Monitor dashboard shows the latest months.",
-   "como_en": "Browse the Water Monitor; download GeoTIFFs from the MapBiomas platform Downloads or the Earth Engine asset.",
-   "aviso_en": "The Water Monitor is in beta."
+   "como_en": "Browse the Water Monitor; download GeoTIFFs from the MapBiomas platform Downloads or the Earth Engine asset."
   },
   {
    "id": "geosgb",
