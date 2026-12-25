@@ -65,6 +65,7 @@ function maLimpar(x) {   // devolve um registro novo só com o que é conhecido;
     const riq = maNum(p.riq, 0, 1e4); if (riq !== null) o.parcelas.riq = riq;
     const st = maObj(p.sintese), s2 = {}; for (const k of ['reg', 'esp', 'inv', 'cob']) { const v = maNum(st[k], 0, 1e7); if (v !== null) s2[k] = v; } if (Object.keys(s2).length) o.parcelas.sintese = s2;
   }
+  if (Array.isArray(x.visitas)) { const V = x.visitas.slice(-12).map(v => { try { return Campo.limparColeta(v, true); } catch (e) { return null; } }).filter(Boolean); if (V.length) o.visitas = V; }   // coletas de campo recebidas (ida-campo.js)
   if (x.prad) { const f = maObj(x.prad); o.prad = {}; for (const k of CAMPOS_PRAD) { if (!(k in f)) continue; const el = $('pr-' + k); if (!el) continue; if (el.type === 'checkbox') o.prad[k] = f[k] === true; else if (el.tagName === 'SELECT') { const v = maOpcao('pr-' + k, String(f[k] ?? '')); if (v) o.prad[k] = v; } else if (el.type === 'month') { if (/^\d{4}-\d{2}$/.test(f[k])) o.prad[k] = f[k]; } else o.prad[k] = maTxt(f[k], k === 'descricao' ? 4000 : 300); } }
   const a = maObj(x.perguntas), pq = {}; for (const [, qs] of PERGUNTAS) for (const [id, , ops] of qs) if (ops.some(([v]) => v === a[id])) pq[id] = a[id]; if (Object.keys(pq).length) o.perguntas = pq;
   if (x.cerca) { const c2 = maObj(x.cerca); o.cerca = { ...CERCA_PAD, tipo: c2.tipo === 'liso' ? 'liso' : 'farpado' }; for (const [k, a2, b] of [['fios', 1, 12], ['esp', 1, 15], ['estic', 20, 300], ['rolo', 100, 1250], ['bal', 0, 5], ['p_rolo', 0, 1e6], ['p_estaca', 0, 1e6], ['p_mourao', 0, 1e6], ['p_bal', 0, 1e6], ['p_mo', 0, 1e6]]) { const v = maNum(c2[k], a2, b); if (v !== null) o.cerca[k] = v; } }
@@ -80,7 +81,7 @@ function maGravar(L_) {
   try { localStorage.setItem(MA_CHAVE, JSON.stringify({ v: MA_VERSAO, areas: L_ })); maAvisoErro = ''; return true; }
   catch (e) { maAvisoErro = /quota|exceeded/i.test(e.name + e.message) ? 'Não consegui guardar: acabou o espaço que o navegador dá a esta página. Baixe suas áreas e apague as antigas.' : 'Não consegui guardar: este navegador está bloqueando o armazenamento (janela anônima, por exemplo).'; return false; }
 }
-const maTemDados = a => !!(a.prad && Object.entries(a.prad).some(([k, v]) => typeof v === 'string' && v && !MA_TECNICO.includes(k) && $('pr-' + k) && $('pr-' + k).tagName !== 'SELECT' && k !== 'inicio')) || Object.keys(a.perguntas || {}).length > 0 || !!(a.parcelas && Object.keys(a.parcelas.dados).length) || ['c-reg', 'c-esp', 'c-inv', 'c-solo', 'c-cob', 'c-idade'].some(k => (a.campo || {})[k]) || !!(a.projeto && (a.projeto.desenhado || Object.keys(a.projeto.metodos).length));
+const maTemDados = a => !!(a.prad && Object.entries(a.prad).some(([k, v]) => typeof v === 'string' && v && !MA_TECNICO.includes(k) && $('pr-' + k) && $('pr-' + k).tagName !== 'SELECT' && k !== 'inicio')) || Object.keys(a.perguntas || {}).length > 0 || !!(a.visitas && a.visitas.length) || !!(a.parcelas && Object.keys(a.parcelas.dados).length) || ['c-reg', 'c-esp', 'c-inv', 'c-solo', 'c-cob', 'c-idade'].some(k => (a.campo || {})[k]) || !!(a.projeto && (a.projeto.desenhado || Object.keys(a.projeto.metodos).length));
 function maPor(reg) {   // põe ou troca um registro; as não guardadas ficam só como recuperação, as 3 últimas
   const L_ = maLer(), i = L_.findIndex(a => a.id === reg.id);
   if (i >= 0) L_[i] = reg; else L_.push(reg);
@@ -101,6 +102,7 @@ function maColetar(r) {
   }
   if (r.campo) { const C = r.campo; o.parcelas = { modo: r.campoModo === 'cbrn' ? 'cbrn' : 'aninhada', n: C.n, w: NIVEIS[0].w, l: NIVEIS[0].l, semente, dados: JSON.parse(JSON.stringify(C.dados || {})) };
     if (C.parcelas) o.parcelas.lista = C.parcelas.map(p => ({ id: p.id, lat: p.lat, lng: p.lng, classe: p.classe, elev: p.elev })); if (C.riq != null) o.parcelas.riq = C.riq; if (C.sintese) o.parcelas.sintese = C.sintese; }
+  if (r.visitas && r.visitas.length) o.visitas = r.visitas; else delete o.visitas;
   if (PRAD_AREA.f) o.prad = { ...PRAD_AREA.f }; if (Object.keys(PRAD_AREA.a).length) o.perguntas = { ...PRAD_AREA.a }; else delete o.perguntas;
   if (CERCA && CERCA.o) o.cerca = CERCA.o; if (Number.isFinite(CF.mfManual)) o.modulos = CF.mfManual; else delete o.modulos;
   return o;
@@ -123,7 +125,7 @@ const maAgendar = () => { if (!atual || !atual.reg) return; clearTimeout(maTempo
 // ---------- registro → tela ----------
 // chamada por app.js logo que a área nova vira a atual. antes = o que estava na tela, quando a pessoa só mexeu nos cantos
 function maPreparar(r, reg, editado, antes) {
-  r.restaurar = null; r.restaurado = false;
+  r.restaurar = null; r.restaurado = false; r.visitas = ((editado ? antes : reg) || {}).visitas || [];
   if (editado) {   // mesma área com outro contorno: as respostas continuam valendo
     r.reg = maNovo(r); if (antes) { r.reg = { ...antes, polis: r.polis }; r.estagio = antes.estagio; r.estagioFonte = antes.estagioFonte; maPorProjeto(r, antes.projeto); if (antes.parcelas && Object.keys(antes.parcelas.dados).length) maPorParcelas(r, antes.parcelas); else if (antes.parcelas) r.campoModo = antes.parcelas.modo === 'cbrn' ? 'cbrn' : undefined; }
     maAgendar(); maEstado(); return;
@@ -208,6 +210,7 @@ function maAbrir(id) {
   abrirArea(a.polis, a.nome, '', { guardada: a });
 }
 function maPorEndereco() {
+  const ida = location.hash.match(/^#coleta=([\w-]{1,60})$/); if (ida) { history.replaceState(null, '', location.pathname + location.search); idaPorEndereco(ida[1]); return true; }
   const m = location.hash.match(/^#area=([\w-]{4,40})$/); if (!m) return false;
   history.replaceState(null, '', location.pathname + location.search); const x = maLer().find(a => a.id === m[1]); if (!x || (x.jan === 'prad' ? 'prad' : 'murici') !== JAN) return false;
   maAbrir(m[1]); return true;
@@ -252,6 +255,7 @@ addEventListener('DOMContentLoaded', () => {
     clearTimeout(tArm); armado = null; const ok = maGravar(maLer().filter(x => x.id !== id)); maLista(ok ? `“${a.nome}” foi apagada.` : maAvisoErro); $('minhas-h').focus();
   });
   $('b-ma-baixar').onclick = maBaixar;
+  $('ma-coleta').onchange = e => { const f = e.target.files[0]; e.target.value = ''; idaArquivo(f); };
   $('b-ma-abrir').onclick = () => $('ma-arq').click();
   $('ma-arq').onchange = e => { const f = e.target.files[0]; e.target.value = ''; maArquivo(f); };
   $('b-guardar').onclick = () => atual && atual.reg && maDialogo('guardar', { id: atual.reg.id, nome: atual.nome });

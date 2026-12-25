@@ -158,6 +158,12 @@ dialog h1{font-size:19px}
 .esp-pv{font-size:13px;width:100%;border-collapse:collapse}.esp-pv td,.esp-pv th{border-bottom:1px solid var(--line);padding:3px 4px;text-align:left;vertical-align:top}
 .fin-rol{overflow-x:auto;margin:6px 0}table.fin{font-size:12px;border-collapse:collapse;min-width:100%}table.fin td,table.fin th{border-bottom:1px solid var(--line);padding:3px 5px;white-space:nowrap}table.fin td:first-child{white-space:normal;min-width:180px}table.fin tr.grupo td{background:#f1f5f4;font-weight:600}table.fin .n{text-align:right}
 table.zonas small{color:var(--muted);font-size:11px;white-space:nowrap}
+/* ida a campo */
+#ida .botoes>*{min-height:44px}#ida .botoes a.bt{flex:1 1 auto;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 14px var(--f-b);border-radius:10px;padding:8px 10px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}#ida .botoes .forte{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#ida-rec,.ida-up{position:relative}#ida-rec input,.ida-up input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}#ida-rec:focus-within,.ida-up:focus-within,#ida button:focus-visible,#ida a.bt:focus-visible{outline:3px solid #1F6FD0;outline-offset:2px}
+#ida{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}#ida-msg:empty{display:none}#ida-url{width:100%;font:13px var(--f-b);padding:8px}#ida .fonte{font-size:13px}
+.ida-cx{border:2px solid var(--ink);border-radius:12px;padding:4px 12px 8px;margin:10px 0}.ida-t td{overflow-wrap:anywhere}.ida-t .chk{align-items:flex-start}.ida-v summary{font-weight:600;min-height:40px;cursor:pointer}
+.ida-ic b{display:block;color:#fff;font:700 12px/20px var(--f-b);text-align:center;border:2px solid #fff;border-radius:7px;box-shadow:0 1px 3px rgba(0,0,0,.5)}.ida-ic.ok b{outline:2px solid #c3d900}
 /* minhas áreas */
 label.chk{min-height:32px}label.chk input{width:24px;height:24px;flex:none;margin:0}
 #minhas-lista{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px}
@@ -277,7 +283,7 @@ label.chk{min-height:32px}label.chk input{width:24px;height:24px;flex:none;margi
       <p class="sub" id="minhas-vazio">Nenhuma ainda. Desenhe ou abra uma área e toque em <b>Guardar esta área</b>: ela volta aqui com as respostas de campo, o projeto e o formulário do PRAD.</p>
       <ul id="minhas-lista"></ul>
       <p class="fonte" id="minhas-aviso"><b>Ficam só neste aparelho</b>, neste navegador. Se você limpar os dados do navegador ou passar muitos dias sem abrir a página, elas podem sumir: baixe uma cópia de vez em quando.</p>
-      <div class="botoes"><button type="button" id="b-ma-baixar">Baixar minhas áreas</button><button type="button" id="b-ma-abrir">Abrir cópia</button><input type="file" id="ma-arq" accept=".json" hidden></div>
+      <div class="botoes"><button type="button" id="b-ma-baixar">Baixar minhas áreas</button><button type="button" id="b-ma-abrir">Abrir cópia</button><input type="file" id="ma-arq" accept=".json" hidden><label class="bt ida-up">Receber coleta do campo<input type="file" id="ma-coleta" accept=".zip,.json,application/zip"></label></div>
       <p class="fonte" id="minhas-arq">O arquivo leva tudo o que você preencheu, inclusive nome, CPF ou CNPJ e CAR: guarde com cuidado. As fotos não vão junto.</p>
       <p class="sub" id="minhas-msg" role="status"></p>
     </section>
@@ -314,7 +320,7 @@ label.chk{min-height:32px}label.chk input{width:24px;height:24px;flex:none;margi
       <button role="tab" id="a-diag" aria-selected="true">Diagnóstico</button>
       <button role="tab" class="sat" id="a-acomp" aria-selected="false">Acompanhar</button>
       <button role="tab" class="sat" id="a-proj" aria-selected="false">Projeto</button>
-      <button role="tab" class="sat" id="a-campo" aria-selected="false">Campo</button>
+      <button role="tab" id="a-campo" aria-selected="false">Campo</button>
       <button role="tab" id="a-rel" aria-selected="false">Relatório</button>
     </div>
 
@@ -383,7 +389,7 @@ label.chk{min-height:32px}label.chk input{width:24px;height:24px;flex:none;margi
 
     <div id="t-proj" role="tabpanel" hidden><div id="t-proj-corpo"></div></div>
 
-    <div id="t-campo" role="tabpanel" hidden><div id="t-campo-corpo"></div></div>
+    <div id="t-campo" role="tabpanel" hidden><div id="ida"></div><div id="t-campo-corpo"></div></div>
 
     <div id="t-rel" role="tabpanel" hidden>
       <p class="sub">Uma página com o diagnóstico, os gráficos e as fontes, pronta para anexar a um parecer ou laudo de vistoria.</p>
@@ -546,9 +552,10 @@ label.chk{min-height:32px}label.chk input{width:24px;height:24px;flex:none;margi
 <script src="semaforo.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@geoman-io/leaflet-geoman-free@2.17.0/dist/leaflet-geoman.js"></script>
 <script src="bases.js"></script>
-<script src="ferramentas-20261223.js"></script>
+<script src="campo-comum-20261225.js"></script>
+<script src="ferramentas-20261225.js"></script>
 <script src="solo.js"></script>
-<script src="minhas-20261223.js"></script>
+<script src="minhas-20261225.js"></script>
 <script src="app-20261223.js"></script>
 <script src="car.js"></script>
 <script src="cerca-20261223.js"></script>
@@ -556,12 +563,13 @@ label.chk{min-height:32px}label.chk input{width:24px;height:24px;flex:none;margi
 <script src="protocolo-20261223.js"></script>
 <script src="pdf-20261223.js"></script>
 <script src="docx-20261223.js"></script>
-<script src="prad-20261223.js"></script>
+<script src="prad-20261225.js"></script>
 <script src="financeiro-20261223.js"></script>
 <script src="entrelinhas.js"></script>
-<script src="especies-20261223.js"></script>
+<script src="especies-20261225.js"></script>
 <script src="viveiros-20261223.js"></script>
 <script src="fotos.js"></script>
+<script src="ida-campo-20261225.js"></script>
 <script src="celular.js"></script>
 <script src="plantas-20261223.js"></script>
 <script src="kml-20261223.js"></script>
