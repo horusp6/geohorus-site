@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-17",
+ "atualizado": "2026-12-21",
  "_como_atualizar": "Edite só este arquivo. status: aberto | continuo | acompanhar. 'onde' define em que comunidades o edital aparece: ufs (lista), biomas (lista), municipios_csv (arquivo uf;municipio); vazio {} = Brasil todo; so_lista=true = aparece só na aba Editais. Tudo junto precisa bater. Confira na fonte oficial e troque 'conferido'.",
  "editais": [
   {
@@ -925,9 +925,8 @@
    "financiador": "Governo da Bahia, Superintendência de Fomento ao Turismo (SUFOTUR)",
    "fonte": "ba.gov.br/sufotur, página do Carnaval da Bahia 2027 e DOE-BA de 15/12/2026",
    "link": "https://www.ba.gov.br/sufotur/carnaval-da-bahia-2027",
-   "status": "aberto",
-   "prazo": "2026-12-20",
-   "prazo_txt": "inscrições de 15 a 20/12/2026 (cronograma oficial); festa de 28/01 a 28/02/2027",
+   "status": "acompanhar",
+   "prazo_txt": "encerrado em 20/12/2026 (era: inscrições de 15 a 20/12/2026 (cronograma oficial); festa de 28/01 a 28/02/2027)",
    "onde": {
     "ufs": [
      "BA"
@@ -943,7 +942,7 @@
     "cultura",
     "renda"
    ],
-   "conferido": "2026-12-15"
+   "conferido": "2026-12-21"
   },
   {
    "id": "fundoclima-urbano",
@@ -1362,9 +1361,8 @@
    "financiador": "BRDE, Seti, Secretaria da Inovação e Fundação Araucária (PR)",
    "fonte": "AEN Paraná, notícia oficial de 09/12/2026",
    "link": "https://www.parana.pr.gov.br/aen/Noticia/Programa-de-inovacao-no-agro-com-R-20-milhoes-recebe-inscricoes-ate-17-de-dezembro",
-   "status": "aberto",
-   "prazo": "2026-12-17",
-   "prazo_txt": "inscrições até 17/12/2026, pelo site brdelabs.com.br/desafios-nexus",
+   "status": "acompanhar",
+   "prazo_txt": "encerrado em 17/12/2026 (era: inscrições até 17/12/2026, pelo site brdelabs.com.br/desafios-nexus)",
    "onde": {
     "ufs": [
      "PR"
@@ -1380,7 +1378,7 @@
    "tipos": [
     "renda"
    ],
-   "conferido": "2026-12-15"
+   "conferido": "2026-12-21"
   },
   {
    "id": "rspsaarroz",
@@ -1468,9 +1466,8 @@
    "financiador": "Banco da Amazônia, com Expertise France/AFD e Fundação Certi",
    "fonte": "Banco da Amazônia, edital 002/2026 em PDF (página do Programa Amabio)",
    "link": "https://www.bancoamazonia.com.br/programa-amabio",
-   "status": "aberto",
-   "prazo": "2026-12-18",
-   "prazo_txt": "inscrições de 10/11 a 18/12/2026, 23h59, na página do Programa Amabio",
+   "status": "acompanhar",
+   "prazo_txt": "encerrado em 18/12/2026 (era: inscrições de 10/11 a 18/12/2026, 23h59, na página do Programa Amabio)",
    "onde": {
     "ufs": [
      "AC",
@@ -1494,7 +1491,7 @@
    "tipos": [
     "renda"
    ],
-   "conferido": "2026-12-15"
+   "conferido": "2026-12-21"
   },
   {
    "id": "mapacultural-pa",
@@ -2108,6 +2105,82 @@
     "restauracao"
    ],
    "conferido": "2026-12-17"
+  },
+  {
+   "id": "finepreciclagem",
+   "curto": "Tecnologias para cooperativas de reciclagem (Finep)",
+   "nome": "Seleção Pública MCTI/Finep/FNDCT, Subvenção Econômica à Inovação, Mais Inovação Brasil: Tecnologias para Cooperativas de Reciclagem",
+   "financiador": "Finep / MCTI (FNDCT), recurso não reembolsável",
+   "fonte": "Finep, página da chamada pública (publicada em 18/12/2026)",
+   "link": "https://www.finep.gov.br/e/chamada-publica/222684/1336861",
+   "status": "aberto",
+   "prazo": "2027-03-25",
+   "prazo_txt": "propostas até 25/03/2027, 17h (Brasília)",
+   "onde": {},
+   "onde_txt": "Brasil todo",
+   "quem": "Empresa proponente em parceria com cooperativa de catadores de materiais recicláveis: a empresa envia a proposta e recebe o recurso; a cooperativa define o desafio e testa a solução",
+   "valor": "ver edital (subvenção econômica). ⚠️ total e faixa por projeto não conferidos no edital",
+   "publico": [
+    "emp",
+    "org"
+   ],
+   "tipos": [
+    "renda",
+    "social",
+    "cidade"
+   ],
+   "mapa": false,
+   "conferido": "2026-12-21"
+  },
+  {
+   "id": "bahiafilmes27",
+   "curto": "Arranjos Regionais Bahia: 3 editais de audiovisual",
+   "nome": "Bahia Filmes / SecultBA / Funceb / MinC, Programa Arranjos Regionais Bahia: editais de produção de longa-metragem, produção de séries de animação e distribuição de longas",
+   "financiador": "Governo da Bahia (Bahia Filmes, SecultBA, Funceb) e Ministério da Cultura (Fundo Setorial do Audiovisual)",
+   "fonte": "SecultBA, notícia oficial de 17/12/2026",
+   "link": "http://www.ba.gov.br/cultura/noticias/2026-12/64172/bahia-filmes-lanca-tres-editais-para-fomentar-o-setor-audiovisual-baiano",
+   "status": "aberto",
+   "prazo": "2027-03-12",
+   "prazo_txt": "inscrições de 18/01 a 12/03/2027",
+   "onde": {
+    "ufs": [
+     "BA"
+    ]
+   },
+   "onde_txt": "Só a Bahia",
+   "quem": "Pessoa jurídica do setor audiovisual com registro regular na Ancine",
+   "valor": "R$ 24 milhões no total: longas (R$ 14 mi; R$ 2 mi por projeto no apoio integral, de R$ 250 mil a R$ 1 mi na complementação), séries de animação (R$ 4 mi) e distribuição (R$ 2 mi, R$ 500 mil por projeto)",
+   "publico": [
+    "emp"
+   ],
+   "tipos": [
+    "cultura"
+   ],
+   "conferido": "2026-12-21"
+  },
+  {
+   "id": "teiafoto27",
+   "curto": "Prêmio de Fotografia da Teia da Sociobiodiversidade",
+   "nome": "Fundo Casa Socioambiental, Prêmio de Fotografia da Teia da Sociobiodiversidade (com apoio do Fundo Socioambiental CAIXA)",
+   "financiador": "Fundo Casa Socioambiental, com apoio do Fundo Socioambiental CAIXA",
+   "fonte": "Fundo Casa, notícia oficial de 16/12/2026",
+   "link": "https://casa.org.br/estao-abertas-as-inscricoes-para-o-premio-de-fotografia-da-teia-da-sociobiodiversidade/",
+   "status": "aberto",
+   "prazo": "2027-01-31",
+   "prazo_txt": "inscrições até 31/01/2027, 23h59 (Brasília), pelo site foto.casa.org.br",
+   "onde": {},
+   "onde_txt": "Brasil todo, mas só para projetos já apoiados pela Teia da Sociobiodiversidade",
+   "quem": "Só organizações com projeto aprovado na 1ª ou 2ª chamada da Teia da Sociobiodiversidade; até 3 fotos por projeto",
+   "valor": "R$ 36 mil em prêmios, divididos entre organizações e autores das fotos",
+   "publico": [
+    "org"
+   ],
+   "tipos": [
+    "cultura",
+    "social"
+   ],
+   "mapa": false,
+   "conferido": "2026-12-21"
   }
  ],
  "listas": {
