@@ -10,6 +10,8 @@ Não mexe no Worker do site (`geohorus-site`).
    marca o aceite do aviso de privacidade e passa pelo Turnstile.
 2. `POST /api/alertas/inscrever` grava o pedido (ainda não confirmado) e manda um e-mail com o link de confirmação.
 3. `GET /api/alertas/confirmar?t=...` confirma. Sem confirmação, nada é enviado e o pedido some em 30 dias.
+   Quem já é inscrito e pede de novo continua com os filtros atuais até confirmar os novos.
+   Se a Brevo falhar, a resposta é 502 e a tela avisa que o e-mail não saiu.
 4. Todo dia às 12h17 UTC (9h17 em Brasília) o cron lê `mapa-editais/editais.json` da main e manda, para quem está na vez:
    - plano grátis: no máximo 1 e-mail a cada 6,5 dias, com editais novos + prazos que acabam em até 10 dias;
    - planos pagos (fase 2): até 1 por dia, prazos em até 7 dias.

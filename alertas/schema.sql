@@ -12,8 +12,16 @@ CREATE TABLE IF NOT EXISTS inscritos (
   criado_em     TEXT NOT NULL,
   confirmado_em TEXT,
   ultimo_envio  TEXT,
-  aceite_versao TEXT NOT NULL                  -- versão do texto de privacidade aceito
+  aceite_versao TEXT NOT NULL,                 -- versão do texto de privacidade aceito
+  -- Troca de filtros pedida por quem já é inscrito: só vale depois de confirmar pelo novo_token.
+  novo_ufs      TEXT,
+  novo_tipos    TEXT,
+  novo_quem     TEXT,
+  novo_aceite   TEXT,
+  novo_token    TEXT,
+  novo_em       TEXT                           -- vazio = nada pendente (ou já aplicado)
 );
+CREATE UNIQUE INDEX IF NOT EXISTS idx_inscritos_novo_token ON inscritos (novo_token);
 CREATE INDEX IF NOT EXISTS idx_inscritos_envio ON inscritos (confirmado, ultimo_envio);
 
 -- Primeira vez que cada edital apareceu no editais.json (para saber o que é "novo" para cada pessoa).
