@@ -1,0 +1,31 @@
+"use strict";
+/* ---------- créditos ----------
+   Para preencher o registro no INPI, troque o texto vazio abaixo pelo número (ex.: 'BR 51 2026 000000-0'). */
+const INPI_REGISTRO='';
+
+function telaCreditos(voltar){
+ const corpo=`<div class="creditos">
+ <h1 class="title" style="font-size:clamp(28px,7vw,40px)">Rebrota</h1><p class="sm dim">antes chamado "Da Semente à Muda"</p>
+ <p class="sm dim">Versão ${VERSAO_JOGO}</p>
+ <p><b>Criado por Paulo Santos Neto, 2026</b></p>
+
+ <h3>Fontes dos dados das espécies</h3>
+ <ul class="sm">
+  <li>LORENZI, H. <i>Árvores Brasileiras: manual de identificação e cultivo de plantas arbóreas nativas do Brasil</i>. Nova Odessa: Instituto Plantarum (vários volumes).</li>
+  <li>Embrapa (Empresa Brasileira de Pesquisa Agropecuária): publicações técnicas sobre sementes e produção de mudas de espécies florestais nativas.</li>
+ </ul>
+ <p class="sm dim">Os dados foram aproximados e simplificados para o jogo. Para produzir mudas de verdade, consulte as fontes originais e um profissional da área.</p>
+
+ <h3>Registro</h3>
+ <p class="sm">Registro de programa de computador no INPI (Instituto Nacional da Propriedade Industrial)<br>Nº do registro: <b class="px">${INPI_REGISTRO?esc(INPI_REGISTRO):'—'}</b></p>
+
+ <h3>Estante de livros</h3>
+ <p class="sm">Os livros da estante são de domínio público ou de acesso livre. O jogo apenas aponta para as páginas oficiais (Biodiversity Heritage Library, Biblioteca Brasiliana Guita e José Mindlin, Internet Archive, Embrapa e outras); nenhum arquivo é copiado para dentro do jogo.</p>
+
+ <h3>Recursos de terceiros</h3>
+ <p class="sm">Letras <i>Rebrota Texto</i> e <i>Rebrota Placa</i>, desenhadas para este jogo (SIL Open Font License 1.1). Letra clássica: <i>Pixelify Sans</i> e <i>Silkscreen</i>, também sob a SIL Open Font License 1.1 (arquivos em <code>fontes/</code>).</p>
+
+ <p class="sm dim">© 2026 Paulo Santos Neto. Todos os direitos reservados.</p>
+ </div>`;
+ painel('Créditos',corpo,null,voltar);
+}
