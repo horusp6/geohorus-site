@@ -72,11 +72,12 @@ const DIARISTA = {diaria: 120, max: 45};
 
 /* ---------- começo ---------- */
 function novo(op) {
-  op = op || {};
-  const G = {v: 1, nome: op.nome || 'você', din: op.dinheiro == null ? 14000 : op.dinheiro, modulo: !!op.modulo, rep: 50, fase: 'diag', E: M.criar({semente: op.semente || (Date.now() % 1e9 | 0)}),
+  op = op || {}; const ha = op.real ? op.real.ha : 1;
+  const G = {v: 1, nome: op.nome || 'você', din: op.dinheiro == null ? 14000 : op.dinheiro, modulo: !!op.modulo, rep: 50, fase: 'diag', E: usar(M.criar({semente: op.semente || (Date.now() % 1e9 | 0), real: op.real})),
     diag: {}, geral: {}, plano: {}, obras: {}, envio: 0, aprov: 0, exig: [], recom: [], eq: {voce: {n: op.nome || 'Você', d: 'Responsável técnico do projeto.', diaria: 0, h: {tecnico: 2, semente: 1, viveiro: 1, plantio: 1, formiga: 1, rocada: 0}, dias: 10, look: {sk: '#A8744A', hc: '#2A1A10', cab: 'curto', cam: 'viveiro', ch: 'explorador'}, x: {bg: ['#4A7A4A', '#86B878']}}}, disp: {}, diaristas: DIARISTA.max,
-    sem: [], lotes: [], ped: [], canteiros: 16, nl: 1, plantio0: 0, plantadas: 0, planejadas: 0, moni: [], entregues: {}, pago: 0, valor: op.valor || 52000, fiado: 0, cad: {}, hist: [], gasto: {}, prev: null, fim: 0, visto: {}, custoMuda: 0, mudasFeitas: 0, compradas: 0};
-  for (const z of Z) { G.diag[z] = {}; G.plano[z] = {metodo: '', prep: 'cova', adubo: 'nada', mix: []}; }
+    sem: [], lotes: [], ped: [], canteiros: 16, nl: 1, plantio0: 0, plantadas: 0, planejadas: 0, moni: [], entregues: {}, pago: 0, valor: op.valor || Math.round((12000 + 40000 * ha) / 500) * 500, // parte fixa (cerca, projeto) + parte por hectare [N]
+     fiado: 0, cad: {}, hist: [], gasto: {}, prev: null, fim: 0, visto: {}, custoMuda: 0, mudasFeitas: 0, compradas: 0};
+  for (const z of TODAS) { G.diag[z] = {}; G.plano[z] = {metodo: '', prep: 'cova', adubo: 'nada', mix: []}; }
   for (const k of op.equipe || []) if (GENTE[k]) contratar(G, k);
   if (op.mudas) for (const s in op.mudas) if (SP[s] && VIV[s] && op.mudas[s] > 0) G.lotes.push(lote(G, {sp: s, n: op.mudas[s], rec: 't280', sub: 'mistura', ad: 'lenta', idade: 5, h: 32, pronta: 1, rust: 1, mat: 15, de: 'Rebrota'}));
   virouDias(G); return G;
@@ -99,26 +100,29 @@ function orcar(G, hab, dias, op) {
 function trabalhar(G, hab, o) { for (const [k, d] of o.uso) { G.disp[k] = Math.max(0, +(G.disp[k] - d).toFixed(2)); const p = G.eq[k]; p.exp = p.exp || {}; p.exp[hab] = (p.exp[hab] || 0) + d; if (p.h[hab] < 3 && p.exp[hab] > 28 * p.h[hab]) { p.h[hab]++; p.exp[hab] = 0; G.subiu = [k, hab]; } } G.diaristas = +(G.diaristas - (o.dia || 0)).toFixed(2); pagar(G, o.custo, 'mão de obra'); }
 
 /* ---------- ações ---------- */
-const areaZ = {}; for (const z of Z) { let n = 0; for (let j = 0; j < 50; j++) for (let i = 0; i < 50; i++) if (M.zonaDe(i * 2 + 1, j * 2 + 1) === z) n++; areaZ[z] = n * 4 / 1e4; }
-areaZ.tudo = 1;
-const zE = (G, z, f) => { let v = 0, n = 0; for (let c = 0; c < 2500; c++) if (z === 'tudo' || G.E.zona[c] === z) { v += G.E[f][c]; n++; } return v / n; };
+const areaZ = {}, TODAS = Z.slice();
+/* Z e areaZ são os da partida aberta: numa área real podem faltar partes (sem riacho, sem brejo) */
+function usar(E) { const n = {}; for (const z of E.zona) n[z] = (n[z] || 0) + 1; Z.length = 0; for (const z of TODAS) { areaZ[z] = (n[z] || 0) * 4 / 1e4; if (n[z]) Z.push(z); } areaZ.tudo = M.area(E) * 4 / 1e4; return E; }
+usar(M.criar({semente: 1}));
+const zE = (G, z, f) => { let v = 0, n = 0; for (let c = 0; c < 2500; c++) if (z === 'tudo' ? M.plantavel(G.E, c) : G.E.zona[c] === z) { v += G.E[f][c]; n++; } return v / n; };
 const diagPronto = (G, z, k) => !!(G.diag[z] && G.diag[z][k] && !G.diag[z][k].espera);
 const DIAG = {
   solo: {n: 'Análise de solo', hab: 'tecnico', dias: .5, mat: 190, ico: 't-trado', t: 'Amostra composta de 0 a 20 cm. O laboratório responde no mês que vem.', faz(G, z) { G.diag[z].solo = {espera: 1, V: Math.round(8 + zE(G, z, 'fert') * 62), pH: +(4.1 + zE(G, z, 'fert') * 1.7).toFixed(1), P: Math.round(1 + zE(G, z, 'fert') * 7), MO: +(.8 + zE(G, z, 'fert') * 3).toFixed(1), fert: zE(G, z, 'fert')}; return 'Amostra a caminho do laboratório.'; }},
   comp: {n: 'Trincheira e penetrômetro', hab: 'tecnico', dias: .5, mat: 0, ico: 't-cavadeira', t: 'Ver se a raiz consegue descer.', faz(G, z) { const c = zE(G, z, 'comp'); G.diag[z].comp = {v: c, cls: c > .6 ? 'alta' : c > .33 ? 'média' : 'baixa'}; return `Compactação ${G.diag[z].comp.cls}.`; }},
   regen: {n: 'Parcelas de regenerantes', hab: 'tecnico', dias: 1, mat: 0, ico: 't-plantula3', t: 'Duas parcelas de 25 x 4 m. Conta toda nativa lenhosa com mais de 50 cm.', faz(G, z) { const ps = sorteia(G, z, 2); let n = 0, cap = 0; const esp = {}; for (const p of ps) { n += p.regen; cap += p.capim / 2; for (const s in p.esp) esp[s] = (esp[s] || 0) + p.esp[s]; } G.diag[z].regen = {ha: Math.round(n / 200 * 1e4), esp: Object.keys(esp).length, capim: cap, ps: ps.map(p => ({x: p.x, y: p.y, w: p.w, h: p.h}))}; return `${G.diag[z].regen.ha.toLocaleString('pt-BR')} regenerantes por hectare, de ${G.diag[z].regen.esp} espécies.`; }},
-  agua: {n: 'Água no inverno', hab: 'tecnico', dias: .5, mat: 0, ico: 't-balde', t: 'Cor do solo no trado e conversa com quem mora ali há quarenta invernos.', faz(G, z) { G.diag[z].agua = {cls: z === 'brejo' ? 'encharca' : z === 'margem' ? 'enche às vezes' : 'drena bem'}; return z === 'brejo' ? '“De junho a agosto aí é lama até o joelho”, diz Dona Nininha. O trado confirma: solo cinza a 30 cm.' : z === 'margem' ? 'Em ano de muita chuva o riacho sai do leito e fica uns dias.' : 'A água escorre ou infiltra. Não empoça.'; }}
+  agua: {n: 'Água no inverno', hab: 'tecnico', dias: .5, mat: 0, ico: 't-balde', t: 'Cor do solo no trado e conversa com quem mora ali há quarenta invernos.', faz(G, z) { G.diag[z].agua = {cls: z === 'brejo' ? 'encharca' : z === 'margem' ? 'enche às vezes' : 'drena bem'}; if (G.E.real) return z === 'brejo' ? 'O relevo indica que a água para aqui. No jogo, encharca nos meses de chuva.' : z === 'margem' ? 'Perto do córrego. No jogo, em ano de muita chuva a água sai do leito.' : 'A água escorre ou infiltra. Não empoça.'; return z === 'brejo' ? '“De junho a agosto aí é lama até o joelho”, diz Dona Nininha. O trado confirma: solo cinza a 30 cm.' : z === 'margem' ? 'Em ano de muita chuva o riacho sai do leito e fica uns dias.' : 'A água escorre ou infiltra. Não empoça.'; }}
 };
+const paisagemReal = E => { const T = E.real, d = T.zona.reduce((a, z, c) => z === 'fora' ? a : Math.min(a, T.dm[c]), 1e9); return `${Math.round(T.mata1km * 100)}% da vizinhança é mata. A mais próxima está ${d < 12 ? 'encostada neste hectare' : 'a uns ' + Math.round(d / 10) * 10 + ' m'}.`; };
 const GERAL = {
   formiga: {n: 'Caçar formigueiro', hab: 'formiga', dias: 1.5, ico: 't-formigueiro', t: 'Andar a área toda atrás de terra solta e carreiro.', faz(G) { let n = 0; for (const f of G.E.ninhos) if (M.rng(G.E) < .93) { f.visto = 1; n++; } G.geral.formiga = G.E.t || 1; return n === 1 ? 'Um formigueiro de saúva marcado no mapa.' : `${n} formigueiros de saúva marcados no mapa.`; }},
-  paisagem: {n: 'Imagem de satélite', hab: 'tecnico', dias: .5, ico: 't-quadro', t: 'O que existe em volta e a que distância.', faz(G) { G.geral.paisagem = 1; return 'Há mata nativa encostada no lado de cima. Sementes e bichos têm de onde vir.'; }},
-  historico: {n: 'Conversa com o sitiante', hab: 'tecnico', dias: .5, ico: 't-chapeu', t: 'O que já aconteceu nessa terra.', faz(G) { G.geral.historico = 1; return 'Pasto há uns trinta anos, gado solto, e o fogo do canavial vizinho já pulou o aceiro duas vezes.'; }}
+  paisagem: {n: 'Imagem de satélite', hab: 'tecnico', dias: .5, ico: 't-quadro', t: 'O que existe em volta e a que distância.', faz(G) { G.geral.paisagem = 1; if (G.E.real) return paisagemReal(G.E); return 'Há mata nativa encostada no lado de cima. Sementes e bichos têm de onde vir.'; }},
+  historico: {n: 'Conversa com o sitiante', hab: 'tecnico', dias: .5, ico: 't-chapeu', t: 'O que já aconteceu nessa terra.', faz(G) { G.geral.historico = 1; if (G.E.real) return 'O jogo não sabe a história deste lugar. No campo, pergunte: há quanto tempo é pasto, se pega fogo e onde alaga.'; return 'Pasto há uns trinta anos, gado solto, e o fogo do canavial vizinho já pulou o aceiro duas vezes.'; }}
 };
 const conta = (G, z, f) => { let n = 0; for (const t of G.E.arv) if (f(t) && (z === 'tudo' || G.E.zona[M.cel(t.x, t.y)] === z)) n++; return n; };
 const ACOES = {
   cercar: {g: 'obra', n: 'Cercar a área', hab: 'plantio', dias: () => 9, mat: () => 7600, ico: 't-mourao', t: 'Tira o gado. Sem isso nada vinga.', pode: G => G.E.cerca ? 'Já está cercada.' : '', faz(G) { M.acoes.cercar(G.E); return 'Cerca de pé. O gado ficou do lado de fora.'; }},
   aceiro: {g: 'obra', n: 'Abrir aceiro de 5 m', hab: 'rocada', dias: () => 4, mat: () => 60, ico: 't-enxada', t: 'Faixa limpa contra o fogo do canavial. Vale um ano.', pode: G => G.E.aceiro > 3 ? 'O aceiro ainda está limpo.' : '', faz(G) { G.E.aceiro = 12; return 'Aceiro aberto. Dura uns doze meses.'; }},
-  palicada: {g: 'obra', n: 'Paliçada no rasgo de erosão', hab: 'plantio', dias: () => 6, mat: () => 450, ico: 't-tora', t: 'Segura a terra e desvia a enxurrada.', pode: G => G.E.palicada ? 'Já foi feita.' : '', faz(G) { G.E.palicada = true; return 'Paliçadas de madeira e canaleta prontas. A enxurrada perdeu força.'; }},
+  palicada: {g: 'obra', n: 'Paliçada no rasgo de erosão', hab: 'plantio', dias: () => 6, mat: () => 450, ico: 't-tora', t: 'Segura a terra e desvia a enxurrada.', pode: G => G.E.palicada ? 'Já foi feita.' : G.E.real ? 'Nenhum rasgo de erosão marcado neste terreno.' : '', faz(G) { G.E.palicada = true; return 'Paliçadas de madeira e canaleta prontas. A enxurrada perdeu força.'; }},
   poleiros: {g: 'obra', n: 'Pôr 8 poleiros', hab: 'plantio', dias: () => 1.5, mat: () => 90, ico: 't-estaca', t: 'Pouso para ave largar semente onde ainda não há árvore.', zona: 1, pode: G => G.E.poleiros.length >= 32 ? 'Já há poleiro bastante.' : '', faz(G, z) { M.acoes.poleirar(G.E, z, 8); return 'Oito poleiros de pé.'; }},
   capina: {g: 'capim', n: 'Controlar o capim na área toda', hab: 'rocada', dias: (G, z) => 13 * areaZ[z] * (.45 + .7 * zE(G, z, 'cap')), mat: (G, z) => 160 * areaZ[z], ico: 't-pulverizador', t: 'O mais caro e o que mais funciona: a muda cresce quase o dobro.', zona: 1, faz(G, z, q) { M.acoes.capinaTotal(G.E, z, .55 + .4 * q); return 'Capim controlado na área toda.'; }},
   coroar: {g: 'capim', n: 'Coroar as mudas', hab: 'rocada', dias: (G, z) => conta(G, z, t => t.h < 2.5 && (t.o === 'plantio' || t.h > .3) && !SP[t.sp].exotica) / 190, mat: () => 0, ico: 't-enxada', t: 'Limpa meio metro em volta de cada muda e regenerante. O capim do meio continua puxando água e luz.', zona: 1, faz(G, z, q) { M.acoes.coroar(G.E, z, .5 + .5 * q); return 'Coroas limpas.'; }},
@@ -179,7 +183,7 @@ function parecer(G) { const ex = [], rc = [];
       if (z === 'brejo' && p.metodo !== 'conducao' && p.mix.some(s => SP[s].enc < 1)) ex.push(`${p.mix.filter(s => SP[s].enc < 1).map(s => SP[s].n).join(', ')}: espécie de terra seca não serve para nascente.`);
       if (D.regen && p.metodo === 'conducao' && D.regen.ha < 800) ex.push(`Condução ${NA[z]} não se sustenta com ${D.regen.ha} regenerantes por hectare.`); if (D.regen && p.metodo === 'total' && D.regen.ha > 1800) rc.push(`${ZONAS[z].n} já tem ${D.regen.ha.toLocaleString('pt-BR')} regenerantes por hectare. Plantio total ali é gasto à toa.`); if (p.metodo === 'ilhas' && !G.geral.paisagem) rc.push('Ilhas dependem de mata perto. A paisagem não foi avaliada.'); const pio = p.mix.filter(s => SP[s].g === 'P').length; if (p.metodo === 'total' && pio < 2) rc.push(`${ZONAS[z].n}: poucas espécies de copa rápida. O capim vai demorar a perder a luz.`); } }
   if (especiesPlano(G).size < 10) ex.push(`O conjunto tem ${especiesPlano(G).size} espécies. O analista pede ao menos 10 nativas da região.`);
-  if (!G.obras.palicada) rc.push('O rasgo de erosão da encosta não tem obra prevista.'); if (!G.obras.aceiro) rc.push('Há canavial ao lado e nenhum aceiro previsto.'); return {ex, rc}; }
+  if (!G.obras.palicada && !G.E.real) rc.push('O rasgo de erosão da encosta não tem obra prevista.'); if (!G.obras.aceiro) rc.push(G.E.real ? 'Nenhum aceiro previsto contra o fogo da vizinhança.' : 'Há canavial ao lado e nenhum aceiro previsto.'); return {ex, rc}; }
 function enviar(G) { G.envio = G.E.t + (G.tentou ? 1 : 2); G.tentou = (G.tentou || 0) + 1; G.fase = 'analise'; G.planejadas = Z.reduce((a, z) => a + nCovas(G, z), 0); return {ok: 1, t: 'Projeto protocolado. O órgão ambiental responde em até dois meses.'}; }
 
 /* ---------- plantio ---------- */
@@ -194,7 +198,8 @@ function plantar(G, z, esc, op) { op = op || {adubo: 'nada'}; const v = vagas(G,
 function muvuca(G, z) { const p = G.plano[z], custo = Math.round(2100 * areaZ[z]), o = orcar(G, 'plantio', 5 * areaZ[z] + .5); if (G.E.chuva < 70 && G.E.mes > 8) return {ok: 0, t: 'Semente no chão seco vira comida de formiga. Espere a chuva.'}; if (!o.ok) return {ok: 0, t: 'Falta gente neste mês.'}; if (custo + o.custo > G.din) return {ok: 0, t: 'Não há dinheiro em caixa.'}; trabalhar(G, 'plantio', o); pagar(G, custo, 'sementes'); const n = M.semear(G.E, z, p.mix, .75); if (!G.plantio0) G.plantio0 = G.E.t; p.semeou = G.E.t; if (G.fase === 'aprov') G.fase = 'campo'; return {ok: 1, t: `Muvuca lançada. Perto de ${n} plantas nasceram.`}; }
 
 /* ---------- monitoramento ---------- */
-function sorteia(G, z, n, bonita) { const E = G.E, r = []; for (let i = 0; i < n; i++) { let b = null; for (let k = 0; k < (bonita ? 14 : 1); k++) { let x, y, q = 0; do { x = 4 + M.rng(E) * 92; y = 4 + M.rng(E) * 92; q++; } while (z && z !== 'tudo' && M.zonaDe(x, y) !== z && q < 200); const s = E.sem, p = M.parcela(E, x, y, M.rng(E) < .5); p.nota = p.cob - p.capim + p.regen / 40; if (!b || p.nota > b.nota) b = p; } r.push(b); } return r; }
+const foraDa = (E, p) => { let f = 0; for (let i = 0; i < 25; i++) if (!M.plantavel(E, M.cel(p.x + (i + .5) / 25 * p.w, p.y + (i + .5) / 25 * p.h))) f++; return f / 25; }; // quanto da parcela cai em chão que não é de plantio
+function sorteia(G, z, n, bonita) { const E = G.E, r = []; let tent = 0; for (let i = 0; i < n; i++) { let b = null; for (let k = 0; k < (bonita ? 14 : 1); k++) { let x, y, q = 0; do { x = 4 + M.rng(E) * 92; y = 4 + M.rng(E) * 92; q++; } while ((z && z !== 'tudo' ? E.zona[M.cel(x, y)] !== z : !M.plantavel(E, M.cel(x, y))) && q < 200); const s = E.sem; let p = M.parcela(E, x, y, M.rng(E) < .5); if (E.real && foraDa(E, p) > .2) { const v = M.parcela(E, x, y, p.w < p.h); if (foraDa(E, v) < foraDa(E, p)) p = v; if (foraDa(E, p) > .2 && tent++ < 60) { k--; continue; } } p.nota = p.cob - p.capim + p.regen / 40; if (!b || p.nota > b.nota) b = p; } r.push(b); } return r; }
 const MARCOS = [12, 24, 36, 60], PARCELA = {12: .15, 24: .1, 36: .1, 60: .15};
 const idade = G => G.plantio0 ? G.E.t - G.plantio0 : 0;
 const marcoAberto = G => { const i = idade(G); return MARCOS.find(m => !G.entregues[m] && i >= m - 1 && i <= m + 5) || 0; };
@@ -218,7 +223,7 @@ function repicar(G, l) { const mat = Math.round(l.n * (REC.saco.c + 1.5 * SUB.mi
 /* ---------- cada morte com a decisão que mais pesou ----------
    Devolve "código|mês da decisão|valor". Sem culpa clara, 'azar' ou 'natural': nem tudo é erro de quem joga. */
 const mesDe = t => [(8 + t) % 12 + 1, 1 + Math.floor((8 + t) / 12)];
-function decisao(G, t) { const E = G.E, C = G.cuid || {}, z = M.zonaDe(t.x, t.y), s = SP[t.sp], pl = E.t - t.m, L = G.passado && G.passado[t.lote], cap = C['cap_' + z];
+function decisao(G, t) { const E = G.E, C = G.cuid || {}, z = E.zona[M.cel(t.x, t.y)], s = SP[t.sp], pl = E.t - t.m, L = G.passado && G.passado[t.lote], cap = C['cap_' + z];
   const molhada = () => s.enc < 1 && z === 'brejo' || s.enc < 1 && z === 'margem' || s.enc < 1.5 && z === 'brejo';
   switch (t.causa) {
     case 'encharcou': case 'raizpodre': return molhada() ? (L && !L.ag ? 'semagua|' + pl : 'lugar|' + pl) : 'inverno|' + E.t;
@@ -257,7 +262,7 @@ function passoPrevisao(G, P) { const E = P.E, meio = P.azar === 1; if (P.azar ==
   if (k > 0) { const r = M.medir(E); P.serie.push([k, +r.cob.toFixed(3), r.regen, +r.hdom.toFixed(1)]); if ([36, 60, 120].includes(k)) P.fotos[k] = M.exportar(E); } return k >= 120; }
 
 function exportar(G) { const o = Object.assign({}, G); o.E = JSON.parse(M.exportar(G.E)); return JSON.stringify(o); }
-function importar(s) { const G = JSON.parse(s); G.E = M.importar(G.E); return G; }
-const API = {MES, Z, REC, SUB, ADV, SOMBRA, TRAT, VIV, VENDA, FORN, PRECO, HAB, GENTE, DIAG, GERAL, ACOES, METODO, PREP, ADUBO, MARCOS, PARCELA, REGUA, areaZ, DIARISTA, novo, lote, contratar, dispensar, orcar, orcarAcao, agir, diagnosticar, diagPronto, coletar, comprarSemente, germSem, semear, custoLote, comprarMuda, rustificar, qualidade, nCovas, planoCusto, especiesPlano, avisos, parecer, enviar, vagas, orcarPlantio, plantar, muvuca, sorteia, idade, marcoAberto, monitorar, resumo, avaliar, relatorio, mes, fiado, prepararPrevisao, passoPrevisao, exportar, importar, conta, zE, preciso, tenho, falta, escolher, repicar, mesDe, decisao, perdas, abrirCovas, historia};
+function importar(s) { const G = JSON.parse(s); G.E = usar(M.importar(G.E)); return G; }
+const API = {usar, paisagemReal, MES, Z, REC, SUB, ADV, SOMBRA, TRAT, VIV, VENDA, FORN, PRECO, HAB, GENTE, DIAG, GERAL, ACOES, METODO, PREP, ADUBO, MARCOS, PARCELA, REGUA, areaZ, DIARISTA, novo, lote, contratar, dispensar, orcar, orcarAcao, agir, diagnosticar, diagPronto, coletar, comprarSemente, germSem, semear, custoLote, comprarMuda, rustificar, qualidade, nCovas, planoCusto, especiesPlano, avisos, parecer, enviar, vagas, orcarPlantio, plantar, muvuca, sorteia, idade, marcoAberto, monitorar, resumo, avaliar, relatorio, mes, fiado, prepararPrevisao, passoPrevisao, exportar, importar, conta, zE, preciso, tenho, falta, escolher, repicar, mesDe, decisao, perdas, abrirCovas, historia};
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else raiz.PradRegras = API;
 })(typeof self !== 'undefined' ? self : this);

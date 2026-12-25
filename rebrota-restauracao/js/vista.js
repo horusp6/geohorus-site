@@ -6,18 +6,22 @@
 'use strict';
 const M = raiz.PradMotor, {SP, N, CEL} = M, cl = M.cl;
 const hash = (a, b) => { let h = (a * 374761393 + b * 668265263) | 0; h = (h ^ h >>> 13) * 1274126177 | 0; return ((h ^ h >>> 16) >>> 0) / 4294967296; };
-const alt = (x, y) => y > 100 ? -.8 : 12 * Math.pow(cl(1 - y / 104, 0, 1.24), 1.15) + .8 * Math.sin(x / 17) * cl(1 - y / 100, 0, 1);
+let REAL = null; // terreno da partida aberta, quando é uma área real (real.js)
+const altReal = (x, y) => { const T = REAL, m = T.nj - 1.001, u = cl((x + T.jan) / T.pas, 0, m), v = cl((y + T.jan) / T.pas, 0, m), i = u | 0, j = v | 0, f = u - i, g = v - j, c = j * T.nj + i, a = T.alt; return (a[c] * (1 - f) + a[c + 1] * f) * (1 - g) + (a[c + T.nj] * (1 - f) + a[c + T.nj + 1] * f) * g; };
+const clsReal = (x, y) => { const T = REAL, i = (x + T.jan) / 2 | 0, j = (y + T.jan) / 2 | 0; return i < 0 || j < 0 || i >= T.nc || j >= T.nc ? 0 : T.cls[j * T.nc + i]; };
+const alt = (x, y) => REAL ? altReal(x, y) : y > 100 ? -.8 : 12 * Math.pow(cl(1 - y / 104, 0, 1.24), 1.15) + .8 * Math.sin(x / 17) * cl(1 - y / 100, 0, 1);
 const PROJ = {
-  iso:  {ux: 6, uy: 3, hz: 8.49, vt: 7.35, p: (x, y, h) => [(x - y) * 6, (x + y) * 3 - (alt(x, y) + (h || 0)) * 7.35], inv(X, Y) { let x = 50, y = 50; for (let i = 0; i < 14; i++) { const e = alt(x, y) * 7.35, s = (Y + e) / 3, d = X / 6; x = (s + d) / 2; y = (s - d) / 2; } return [x, y]; }, prof: (x, y) => x + y},
+  iso:  {ux: 6, uy: 3, hz: 8.49, vt: 7.35, p: (x, y, h) => [(x - y) * 6, (x + y) * 3 - (alt(x, y) + (h || 0)) * 7.35], inv(X, Y) { let x = 50, y = 50; const k = REAL ? .4 : 1; for (let i = 0; i < (REAL ? 40 : 14); i++) { const e = alt(x, y) * 7.35, s = (Y + e) / 3, d = X / 6; x += ((s + d) / 2 - x) * k; y += ((s - d) / 2 - y) * k; } return [x, y]; }, prof: (x, y) => x + y},
   topo: {ux: 9, uy: 9, hz: 9, vt: 8, p: (x, y, h) => [x * 9, y * 9 - (h || 0) * 8], inv: (X, Y) => [X / 9, Y / 9], prof: (x, y) => y}
 };
-const X0 = -26, X1 = 126, Y0 = -26, Y1 = 118;
+let X0 = -26, X1 = 126, Y0 = -26, Y1 = 118;
+const janela = E => { REAL = E.real || null; if (REAL) { X0 = Y0 = -REAL.jan; X1 = Y1 = 100 + REAL.jan; } else { X0 = Y0 = -26; X1 = 126; Y1 = 118; } };
 
 function criar(tela, E, folha, op) {
-  op = op || {};
+  op = op || {}; janela(E);
   const A = PRAD_ARTE, V = {E, z: op.z || 1, cx: 0, cy: 0, modo: 'normal', proj: op.proj || 'iso', sel: null, parcelas: [], bichos: [], marcas: [], anim: true, sujo: true, chaoSujo: true, dica: null, fantasmas: null};
   let P = PROJ[V.proj]; const g = tela.getContext('2d'), dpr = () => Math.min(op.dpr || (raiz.devicePixelRatio || 1), 2.5);
-  const cena = document.createElement('canvas'), cg = cena.getContext('2d'), chao = document.createElement('canvas'), hg = chao.getContext('2d'), SC = op.sc || 1.6;
+  const cena = document.createElement('canvas'), cg = cena.getContext('2d'), chao = document.createElement('canvas'), hg = chao.getContext('2d'), SC = op.sc || (REAL ? 1.25 : 1.6);
   let cz = 1, cX = 0, cY = 0, ox = 0, oy = 0, base = null; const fundo = document.createElement('canvas'), fg = fundo.getContext('2d');
   { const c = P.p(50, 48); V.cx = c[0]; V.cy = c[1]; }
 
@@ -27,10 +31,23 @@ function criar(tela, E, folha, op) {
   for (const c of [chao, fundo]) { c.width = Math.ceil((L[2] - L[0]) * SC); c.height = Math.ceil((L[3] - L[1]) * SC); }
   function tile(c, k, x, y, a, s) { s = s || CEL; const q = A['c-' + k], p0 = P.p(x, y), p1 = P.p(x + s, y), p2 = P.p(x, y + s), f = SC / 32 * 1.05; c.globalAlpha = a; c.setTransform((p1[0] - p0[0]) * f, (p1[1] - p0[1]) * f, (p2[0] - p0[0]) * f, (p2[1] - p0[1]) * f, (p0[0] - ox) * SC, (p0[1] - oy) * SC); c.drawImage(folha, q[0], q[1], 32, 32, 0, 0, 32, 32); }
   function losango(c, x, y, cor, s) { s = s || CEL; const e = .06, q = [P.p(x - e, y - e), P.p(x + s + e, y - e), P.p(x + s + e, y + s + e), P.p(x - e, y + s + e)]; c.setTransform(SC, 0, 0, SC, -ox * SC, -oy * SC); c.globalAlpha = 1; c.fillStyle = cor; c.beginPath(); q.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.fill(); }
+  /* área real: cada pedaço de chão que não é de plantio é pintado pela classe do satélite */
+  function chaoReal(c, x, y) { const r = hash(x + 99, y + 7), k = clsReal(x + 1, y + 1);
+    if (k === 1) { tile(c, r < .5 ? 'folhas2' : 'folhas3', x, y, 1); losango(c, x, y, 'rgba(20,45,20,.42)'); }
+    else if (k === 6) { tile(c, 'agua', x, y, 1); losango(c, x, y, 'rgba(30,80,110,.2)'); }
+    else if (k === 4) { tile(c, 'terra1', x, y, 1); losango(c, x, y, 'rgba(120,130,50,.35)'); }
+    else if (k === 5 || k === 7) { tile(c, 'terra2', x, y, 1); losango(c, x, y, k === 7 ? 'rgba(190,176,150,.35)' : 'rgba(150,84,52,.18)'); }
+    else { tile(c, r < .6 ? 'grama1' : r < .8 ? 'grama2' : 'grama4', x, y, 1); losango(c, x, y, k === 8 ? 'rgba(40,70,60,.35)' : k === 2 ? 'rgba(50,80,24,.25)' : 'rgba(120,110,30,.12)'); } }
+  const naJanela = (x, y) => x >= X0 + .5 && y >= Y0 + .5 && x <= X1 - .5 && y <= Y1 - .5;
+  function tracar(c, l) { let on = false; for (let i = 1; i < l.length; i++) for (let k = i > 1 ? 1 : 0; k <= 8; k++) { const x = l[i - 1][0] + (l[i][0] - l[i - 1][0]) * k / 8, y = l[i - 1][1] + (l[i][1] - l[i - 1][1]) * k / 8; if (!naJanela(x, y)) { on = false; continue; } const p = P.p(x, y); on ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); on = true; } }
+  function rioReal(c) { c.setTransform(SC, 0, 0, SC, -ox * SC, -oy * SC); c.globalAlpha = 1; c.lineCap = 'butt'; c.lineJoin = 'round';
+    for (const [w, cor] of [[34, 'rgba(70,56,38,.55)'], [24, '#3f8f9c'], [12, '#68b7c0']]) { c.lineWidth = w; c.strokeStyle = cor; for (const r of REAL.rios) { c.beginPath(); tracar(c, r.p); c.stroke(); } } }
+  function divisaReal(c) { c.setTransform(SC, 0, 0, SC, -ox * SC, -oy * SC); c.globalAlpha = 1; c.lineWidth = 3; c.strokeStyle = 'rgba(255,225,90,.95)'; for (const r of REAL.divisa) { c.beginPath(); tracar(c, r); c.stroke(); } }
   function fundoFixo() { // o que está fora da área: mata, riacho, canavial, sítio
     fg.setTransform(1, 0, 0, 1, 0, 0); fg.clearRect(0, 0, fundo.width, fundo.height); fg.imageSmoothingEnabled = true;
     for (let y = Y0; y < Y1; y += 2) for (let x = X0; x < X1; x += 2) { if (x >= 0 && x < 100 && y >= 0 && y < 100) continue; const r = hash(x + 99, y + 7);
-      if (y < 0) { tile(fg, r < .5 ? 'folhas2' : 'folhas3', x, y, 1); losango(fg, x, y, 'rgba(20,45,20,.45)'); }
+      if (REAL) chaoReal(fg, x, y);
+      else if (y < 0) { tile(fg, r < .5 ? 'folhas2' : 'folhas3', x, y, 1); losango(fg, x, y, 'rgba(20,45,20,.45)'); }
       else if (y >= 101 && y < 108) { tile(fg, 'agua', x, y, 1); losango(fg, x, y, y > 105 || y < 103 ? 'rgba(40,90,90,.35)' : 'rgba(30,80,110,.18)'); }
       else if (y >= 100) { tile(fg, r < .5 ? 'grama1' : 'grama3', x, y, 1); losango(fg, x, y, 'rgba(60,90,30,.18)'); }
       else if (x >= 104) { tile(fg, 'terra1', x, y, 1); losango(fg, x, y, 'rgba(120,130,50,.35)'); }
@@ -45,7 +62,7 @@ function criar(tela, E, folha, op) {
     if (!base) fundoFixo();
     hg.setTransform(1, 0, 0, 1, 0, 0); hg.globalAlpha = 1; hg.clearRect(0, 0, chao.width, chao.height); hg.drawImage(fundo, 0, 0); hg.imageSmoothingEnabled = true;
     const e = V.E, seco = e.seca || 0; const suave = a => { const o = new Float32Array(N * N); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { let v = 0, n = 0; for (let b = -1; b < 2; b++) for (let d = -1; d < 2; d++) { const x = i + d, y = j + b; if (x < 0 || y < 0 || x >= N || y >= N) continue; const w = b || d ? 1 : 2; v += a[y * N + x] * w; n += w; } o[j * N + i] = v / n; } return o; }, sCob = suave(e.cob), sCap = suave(e.cap);
-    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const c = j * N + i, x = i * 2, y = j * 2, r = hash(i, j), z = e.zona[c], g0 = sCap[c], cob = sCob[c];
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const c = j * N + i, x = i * 2, y = j * 2, r = hash(i, j), z = e.zona[c]; if (z === 'fora') { chaoReal(hg, x, y); continue; } const g0 = sCap[c], cob = sCob[c];
       tile(hg, r < .8 ? 'terra1' : 'terra2', x, y, 1);
       if (z === 'brejo') losango(hg, x, y, `rgba(52,42,34,${(.5 + .2 * e.enc.brejo).toFixed(2)})`); else if (z !== 'encosta') losango(hg, x, y, `rgba(74,52,34,${z === 'mata' ? .45 : .35})`); else losango(hg, x, y, `rgba(150,84,52,${(.1 + .18 * r).toFixed(2)})`);
       if (g0 > .05) tile(hg, r < .5 ? 'grama1' : r < .8 ? 'grama2' : 'grama3', x, y, cl(g0 * 1.35, 0, 1));
@@ -57,8 +74,9 @@ function criar(tela, E, folha, op) {
       if (seco > .2 && g0 > .2 && z !== 'brejo') losango(hg, x, y, `rgba(222,186,80,${(seco * .34 * g0).toFixed(2)})`);
       if (V.modo !== 'normal' && V.modo !== 'filhas' && V.modo !== 'raiox') { const v = camadaValor(c); if (v) losango(hg, x, y, v); }
     }
+    if (REAL) { rioReal(hg); divisaReal(hg); }
     hg.globalAlpha = 1; hg.setTransform(SC, 0, 0, SC, -ox * SC, -oy * SC);
-    if (e.enc.brejo > .4 && V.modo === 'normal') { hg.fillStyle = 'rgba(120,170,186,.55)'; for (let c = 0; c < N * N; c++) { const i = c % N, j = c / N | 0, r = hash(i * 5, j * 3); if (e.zona[c] !== 'brejo' || r > .2 * e.enc.brejo + .04) continue; const p = P.p(i * 2 + 1, j * 2 + 1), w = 7 + r * 60; hg.beginPath(); hg.ellipse(p[0], p[1], w, w * .42, 0, 0, 7); hg.fill(); } hg.fillStyle = 'rgba(232,246,250,.5)'; const o = P.p(12, 74); hg.beginPath(); hg.ellipse(o[0], o[1], 20, 8, 0, 0, 7); hg.fill(); }
+    if (e.enc.brejo > .4 && V.modo === 'normal') { hg.fillStyle = 'rgba(120,170,186,.55)'; for (let c = 0; c < N * N; c++) { const i = c % N, j = c / N | 0, r = hash(i * 5, j * 3); if (e.zona[c] !== 'brejo' || r > .2 * e.enc.brejo + .04) continue; const p = P.p(i * 2 + 1, j * 2 + 1), w = 7 + r * 60; hg.beginPath(); hg.ellipse(p[0], p[1], w, w * .42, 0, 0, 7); hg.fill(); } hg.fillStyle = 'rgba(232,246,250,.5)'; if (!REAL) { const o = P.p(12, 74); hg.beginPath(); hg.ellipse(o[0], o[1], 20, 8, 0, 0, 7); hg.fill(); } }
     // divisa das quatro partes
     if (V.divisas !== false) { hg.strokeStyle = 'rgba(255,248,220,.5)'; hg.lineWidth = 1.2; hg.setLineDash([5, 4]); hg.beginPath(); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const z = e.zona[j * N + i]; if (i < N - 1 && e.zona[j * N + i + 1] !== z) { const a = P.p(i * 2 + 2, j * 2), b = P.p(i * 2 + 2, j * 2 + 2); hg.moveTo(a[0], a[1]); hg.lineTo(b[0], b[1]); } if (j < N - 1 && e.zona[j * N + i + N] !== z) { const a = P.p(i * 2, j * 2 + 2), b = P.p(i * 2 + 2, j * 2 + 2); hg.moveTo(a[0], a[1]); hg.lineTo(b[0], b[1]); } } hg.stroke(); hg.setLineDash([]); }
     V.chaoSujo = false;
@@ -68,9 +86,11 @@ function criar(tela, E, folha, op) {
     if (m === 'fert') return V.sabe && !V.sabe(e.zona[c], 'solo') ? 'rgba(120,120,120,.85)' : cor(e.fert[c], [214, 120, 80], [58, 38, 26]); if (m === 'comp') return V.sabe && !V.sabe(e.zona[c], 'comp') ? 'rgba(120,120,120,.85)' : cor(e.comp[c], [240, 226, 190], [150, 30, 30]); return null; }
 
   /* ---------- peças ---------- */
-  const mataArv = []; { const sps = ['visgueiro', 'embauba', 'paupombo', 'louro', 'conduru', 'praiba', 'imbiriba', 'murici', 'carrapeta', 'sucupira', 'caja', 'jatoba', 'sambacuim', 'camboata']; for (let y = -25; y < -1; y += 3.4) for (let x = -25; x < 125; x += 3.6) { const r = hash(x * 10 | 0, y * 10 | 0); const h = 9 + r * 10 + (hash(y * 3 | 0, x * 7 | 0) > .93 ? 6 : 0); mataArv.push({sp: sps[(hash(x * 31 | 0, y * 17 | 0) * sps.length) | 0], x: x + r * 2.4, y: y + hash(x | 0, y * 9 | 0) * 2, h, d: h * .72, id: x * 100 + y | 0, fora: 1}); } }
-  const canaP = []; for (let y = 1; y < 99; y += 2.2) for (let x = 105; x < 125; x += 2) canaP.push([x + hash(x | 0, y * 5 | 0), y + hash(y * 7 | 0, x | 0)]);
-  const margemP = []; for (let x = -24; x < 125; x += 2.6) { const r = hash(x * 3 | 0, 5); margemP.push([x + r, 109.5 + r * 7, r]); }
+  const emMata = (x, y) => clsReal(x, y) === 1 && !(x >= 0 && y >= 0 && x < 100 && y < 100 && E.zona[M.cel(x, y)] !== 'fora');
+  const mataArv = []; { const sps = ['visgueiro', 'embauba', 'paupombo', 'louro', 'conduru', 'praiba', 'imbiriba', 'murici', 'carrapeta', 'sucupira', 'caja', 'jatoba', 'sambacuim', 'camboata']; for (let y = Y0 + 1; y < (REAL ? Y1 : -1); y += REAL ? 4 : 3.4) for (let x = X0 + 1; x < X1 - 1; x += REAL ? 4.2 : 3.6) { if (REAL && !emMata(x, y)) continue; const r = hash(x * 10 | 0, y * 10 | 0); const h = 9 + r * 10 + (hash(y * 3 | 0, x * 7 | 0) > .93 ? 6 : 0); mataArv.push({sp: sps[(hash(x * 31 | 0, y * 17 | 0) * sps.length) | 0], x: x + r * 2.4, y: y + hash(x | 0, y * 9 | 0) * 2, h, d: h * .72, id: x * 100 + y | 0, fora: 1}); } }
+  const canaP = [], casas = []; if (REAL) for (let y = Y0 + 2; y < Y1 - 2; y += 2.6) for (let x = X0 + 2; x < X1 - 2; x += 2.4) { const k = clsReal(x, y), d = x >= 0 && y >= 0 && x < 100 && y < 100; if (k === 4 && !(d && E.zona[M.cel(x, y)] !== 'fora')) canaP.push([x + hash(x | 0, y * 5 | 0), y + hash(y * 7 | 0, x | 0)]); if (k === 7 && !casas.some(c => Math.hypot(c[0] - x, c[1] - y) < 22)) casas.push([x, y]); }
+  else for (let y = 1; y < 99; y += 2.2) for (let x = 105; x < 125; x += 2) canaP.push([x + hash(x | 0, y * 5 | 0), y + hash(y * 7 | 0, x | 0)]);
+  const margemP = []; if (!REAL) for (let x = -24; x < 125; x += 2.6) { const r = hash(x * 3 | 0, 5); margemP.push([x + r, 109.5 + r * 7, r]); }
   function spr(c, k, X, Y, w, h, flip) { const q = A[k]; if (!q) return; if (flip) { c.save(); c.translate(X, Y); c.scale(-1, 1); c.drawImage(folha, q[0], q[1], q[2], q[3], -w / 2, -h, w, h); c.restore(); } else c.drawImage(folha, q[0], q[1], q[2], q[3], X - w / 2, Y - h, w, h); }
   const amarela = {}; // cópias amareladas das plantas novas, para fome de nutriente ou seca
   function tingida(k, cor) { const id = k + cor; if (amarela[id]) return amarela[id]; const q = A[k], c = document.createElement('canvas'); c.width = q[2]; c.height = q[3]; const x = c.getContext('2d'); x.drawImage(folha, q[0], q[1], q[2], q[3], 0, 0, q[2], q[3]); x.globalCompositeOperation = 'source-atop'; x.fillStyle = cor; x.fillRect(0, 0, q[2], q[3]); return amarela[id] = c; }
@@ -91,7 +111,7 @@ function criar(tela, E, folha, op) {
     c.drawImage(chao, ox, oy, chao.width / SC, chao.height / SC);
     const vx0 = cX - cena.width / 2 / s, vx1 = cX + cena.width / 2 / s, vy0 = cY - cena.height / 2 / s, vy1 = cY + cena.height / 2 / s, ve = (p, r, a) => p[0] + r > vx0 && p[0] - r < vx1 && p[1] - a < vy1 && p[1] + 12 > vy0;
     // riscos de água
-    const baldes = new Array(270); const poe = (d, f) => { const i = cl(d + 55 | 0, 0, 269); (baldes[i] || (baldes[i] = [])).push(f); };
+    const nb = REAL ? 440 : 270, d0 = REAL ? 110 : 55, baldes = new Array(nb); const poe = (d, f) => { const i = cl(d + d0 | 0, 0, nb - 1); (baldes[i] || (baldes[i] = [])).push(f); };
     // sombras num só caminho
     c.fillStyle = 'rgba(18,30,14,.26)'; c.beginPath(); const lista = [];
     for (const t of e.arv) { const p = P.p(t.x, t.y); if (!ve(p, 60, t.h * 8 + 20)) continue; lista.push(t); if (t.h > .8 && V.modo !== 'raiox') { const r = Math.sqrt((t.A || .5) / Math.PI) * .9; c.moveTo(p[0] + r * P.hz + 1.5 * r, p[1]); c.ellipse(p[0] + 1.5 * r, p[1] + .6 * r, r * P.hz, r * P.hz * (V.proj === 'iso' ? .5 : .42), 0, 0, 7); } }
@@ -127,8 +147,8 @@ function criar(tela, E, folha, op) {
     else if (k === 'img') spr(c, f[3], p[0], p[1], f[4], f[5]);
     else if (k === 'fant') { c.fillStyle = f[3] || 'rgba(255,255,255,.8)'; c.beginPath(); c.ellipse(p[0], p[1], 3, 1.6, 0, 0, 7); c.fill(); }
   }
-  function cercas(poe, e) { const lado = (x0, y0, x1, y1) => { const d = Math.hypot(x1 - x0, y1 - y0), n = Math.round(d / 5); for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n, y = y0 + (y1 - y0) * i / n; if (!e.cerca && hash(x | 0, y | 0) < .45) continue; poe(P.prof(x, y) + .2, ['post', x, y]); if (e.cerca && i < n) poe(P.prof(x, y), ['fio', x, y, x0 + (x1 - x0) * (i + 1) / n, y0 + (y1 - y0) * (i + 1) / n]); } }; if (e.lote) { const [a, b, c, d] = e.lote; lado(a, b, a, d); lado(c, b, c, d); lado(a, b, c, b); lado(a, d, c, d); return; } lado(0, 0, 0, 100); lado(100, 0, 100, 100); lado(0, 0, 100, 0); if (e.aceiro > 0) return; }
-  function sitio(poe) { const im = (k, x, y, w) => { const q = A[k]; if (q) poe(P.prof(x, y), ['img', x, y, k, w, w * q[3] / q[2]]); }; im('p-casinha1', -19, 32, 74); im('p-eq_lona', -18, 54, 78); im('t-caixadagua', -21, 41, 16); im('t-bananeira', -22, 24, 22); im('t-bananeira', -23, 27, 20); im('e-carroca', -16, 66, 24); im('oiti-folhas', -21, 72, 62); im('caja-folhas', -20, 12, 90); im('e-poco', -16, 41, 18); }
+  function cercas(poe, e) { const lado = (x0, y0, x1, y1) => { const d = Math.hypot(x1 - x0, y1 - y0), n = Math.round(d / 5); for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n, y = y0 + (y1 - y0) * i / n; if (!e.cerca && hash(x | 0, y | 0) < .45 || REAL && [1, 6].includes(clsReal(x, y))) continue; poe(P.prof(x, y) + .2, ['post', x, y]); if (e.cerca && i < n) poe(P.prof(x, y), ['fio', x, y, x0 + (x1 - x0) * (i + 1) / n, y0 + (y1 - y0) * (i + 1) / n]); } }; if (e.lote) { const [a, b, c, d] = e.lote; lado(a, b, a, d); lado(c, b, c, d); lado(a, b, c, b); lado(a, d, c, d); return; } lado(0, 0, 0, 100); lado(100, 0, 100, 100); lado(0, 0, 100, 0); if (e.aceiro > 0) return; }
+  function sitio(poe) { const im = (k, x, y, w) => { const q = A[k]; if (q) poe(P.prof(x, y), ['img', x, y, k, w, w * q[3] / q[2]]); }; if (REAL) { for (const c of casas) im('p-casinha1', c[0], c[1], 74); return; } im('p-casinha1', -19, 32, 74); im('p-eq_lona', -18, 54, 78); im('t-caixadagua', -21, 41, 16); im('t-bananeira', -22, 24, 22); im('t-bananeira', -23, 27, 20); im('e-carroca', -16, 66, 24); im('oiti-folhas', -21, 72, 62); im('caja-folhas', -20, 12, 90); im('e-poco', -16, 41, 18); }
 
   /* ---------- quadro ---------- */
   const paraTela = (x, y, h) => { const p = P.p(x, y, h), D = dpr(), s = V.z * D; return [(p[0] - V.cx) * s + tela.width / 2, (p[1] - V.cy) * s + tela.height / 2]; };
@@ -148,15 +168,16 @@ function criar(tela, E, folha, op) {
     g.setTransform(s, 0, 0, s, w / 2 - V.cx * s, h / 2 - V.cy * s);
     agua(t); if (V.anim) bichos(t); marcas(t); if (V.anim && V.E.chuva > 170 && V.chovendo) chuva(t, w, h, D);
   };
-  function agua(t) { g.strokeStyle = 'rgba(235,250,255,.55)'; g.lineWidth = .9; g.beginPath(); for (let i = 0; i < 26; i++) { const x = ((i * 23.7 + t * 1.6) % 148) - 24, y = 102 + (i * 1.7 % 5), a = P.p(x, y), b = P.p(x + 2.4, y); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); } g.stroke(); }
+  function agua(t) { if (REAL) return brilhoReal(t); g.strokeStyle = 'rgba(235,250,255,.55)'; g.lineWidth = .9; g.beginPath(); for (let i = 0; i < 26; i++) { const x = ((i * 23.7 + t * 1.6) % 148) - 24, y = 102 + (i * 1.7 % 5), a = P.p(x, y), b = P.p(x + 2.4, y); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); } g.stroke(); }
+  function brilhoReal(t) { g.strokeStyle = 'rgba(235,250,255,.6)'; g.lineWidth = 1.1; g.beginPath(); for (const r of REAL.rios) for (let i = 1; i < r.p.length; i++) { const a = r.p[i - 1], b = r.p[i], f = (t * .12 + i * .37) % .85, k = v => [a[0] + (b[0] - a[0]) * v, a[1] + (b[1] - a[1]) * v], p = k(f), q = k(f + .15); if (p[0] < X0 || p[1] < Y0 || p[0] > X1 || p[1] > Y1) continue; const u = P.p(p[0], p[1]), v = P.p(q[0], q[1]); g.moveTo(u[0], u[1]); g.lineTo(v[0], v[1]); } g.stroke(); }
   function chuva(t, w, h, D) { g.setTransform(1, 0, 0, 1, 0, 0); g.strokeStyle = 'rgba(220,235,245,.35)'; g.lineWidth = D; g.beginPath(); for (let i = 0; i < 70; i++) { const x = (i * 97.3 + t * 90) % (w + 60) - 30, y = (i * 61.7 + t * 900 * (1 + i % 3 * .2)) % (h + 40) - 20; g.moveTo(x, y); g.lineTo(x - 3 * D, y + 14 * D); } g.stroke(); }
   /* bichos: aparecem os que o motor diz que estão na área; o voo com semente é uma visita que aconteceu no mês */
   const TAM = {bemtevi: 9, sanhaco: 8, sabia: 9, saira: 8, asabranca: 10, garca: 18, queroquero: 11, sagui: 12, jacu: 18, cutia: 13, quati: 16, vaca: 34, tatu: 12, teiu: 14, capivara: 20, morpho: 7, prea: 9};
   const AVE = {bemtevi: 1, sanhaco: 1, sabia: 1, saira: 1, morpho: 1, jacu: 0, morcego: 1};
   V.refazBichos = function () { const e = V.E, l = [], f = e.fauna || {}, r = (a, b) => a + Math.random() * (b - a); const bota = (k, n) => { for (let i = 0; i < n; i++) l.push({k, x: r(5, 95), y: r(3, 95), h: 0, t: Math.random() * 9, e: Math.random() * 6, dx: 1}); };
     if (e.gado) { for (let i = 0; i < 5; i++) l.push({k: 'vaca', x: r(10, 90), y: r(25, 90), h: 0, t: 0, e: r(0, 6), dx: 1}); bota('queroquero', 2); }
-    for (const k in f) if (k !== 'morcego') bota(k, Math.max(1, Math.round(f[k] * (AVE[k] ? 3 : k === 'sagui' ? 3 : 1)))); bota('garca', 1); if (e.cobM > .3) bota('morpho', 2); if (e.cobM > .5) { bota('tatu', 1); bota('teiu', 1); } if (e.agua.brejo > 60) l.push({k: 'capivara', x: 20, y: 97, h: 0, t: 0, e: 3, dx: 1}); V.bichos = l; V.voos = []; };
-  V.mostrarVisitas = function () { const v = (V.E.visitas || []).filter(a => a.n > 0 && a.b !== 'morcego'); V.voos = v.slice(0, 7).map((a, i) => { const m = a.mae && V.E.arv.find(t => t.id === a.mae); return {b: a.b, sp: a.sp, de: m ? [m.x, m.y, m.h] : [a.x + (Math.random() - .5) * 20, -4, 14], pa: [a.x, a.y, 3], t0: null, at: i * .5}; }); };
+    for (const k in f) if (k !== 'morcego') bota(k, Math.max(1, Math.round(f[k] * (AVE[k] ? 3 : k === 'sagui' ? 3 : 1)))); if (!REAL || REAL.rios.length) bota('garca', 1); if (e.cobM > .3) bota('morpho', 2); if (e.cobM > .5) { bota('tatu', 1); bota('teiu', 1); } if (!REAL && e.agua.brejo > 60) l.push({k: 'capivara', x: 20, y: 97, h: 0, t: 0, e: 3, dx: 1}); V.bichos = l; V.voos = []; };
+  V.mostrarVisitas = function () { const v = (V.E.visitas || []).filter(a => a.n > 0 && a.b !== 'morcego'); V.voos = v.slice(0, 7).map((a, i) => { const m = a.mae && V.E.arv.find(t => t.id === a.mae); return {b: a.b, sp: a.sp, de: m ? [m.x, m.y, m.h] : REAL ? (q => [cl(q[0], X0, X1), cl(q[1], Y0, Y1), 12])(REAL.fonte.reduce((m, f) => !m || Math.hypot(f[0] - a.x, f[1] - a.y) < Math.hypot(m[0] - a.x, m[1] - a.y) ? f : m, null) || [a.x, -50]) : [a.x + (Math.random() - .5) * 20, -4, 14], pa: [a.x, a.y, 3], t0: null, at: i * .5}; }); };
   function bichoSpr(k, X, Y, passo, dir) { const w = TAM[k] || 10, q = A['b-' + k + (passo ? '-b' : '')]; if (!q) return; spr(g, 'b-' + k + (passo ? '-b' : ''), X, Y, w, w * q[3] / q[2], dir < 0); }
   let ant = 0;
   function bichos(t) { const dt = Math.min(.1, Math.max(0, t - ant)); ant = t; const e = V.E;

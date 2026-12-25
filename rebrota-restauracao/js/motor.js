@@ -73,6 +73,8 @@ const ZONAS = {
  margem: {n:'Margem do riacho',  comp:.4,  fert:.55, capim:.95, cap:120, desc:'Braquiária alta até a beira da água.'},
  brejo:  {n:'Nascente e brejo',  comp:.2,  fert:.6,  capim:.65, cap:220, desc:'Chão escuro e mole em volta do olho d’água.'}
 };
+// chão que existe mas não se planta (área real): mata em pé, água, construção ou fora da divisa. Fica escondido de quem percorre ZONAS
+Object.defineProperty(ZONAS, 'fora', {value: {n: 'Fora do plantio', comp: .4, fert: .4, capim: 0, cap: 100, desc: ''}, enumerable: false});
 function zonaDe(x, y) {
   if (y < 22) return 'mata';
   const borda = 60 + 6 * Math.sin(x / 11);
@@ -109,13 +111,14 @@ function criar(op) {
     arv: [], mortas: [], cap: new Float32Array(NC), comp: new Float32Array(NC), fert: new Float32Array(NC), eros: new Float32Array(NC),
     coroa: new Float32Array(NC), luzC: new Float32Array(NC), cob: new Float32Array(NC), zona: [], agua: {mata: 80, encosta: 40, margem: 100, brejo: 200},
     chuva: 60, seca: 0, enc: {mata: 0, encosta: 0, margem: 0, brejo: 0}, fauna: {}, ninhos: [], gado: true, cerca: false, aceiro: 0, palicada: false, poleiros: [],
-    log: [], mortes: {}, chegadas: {}, hist: [], paisagem: op.paisagem || 1, seco: 1, leuc: op.leucena === false ? 0 : 1};
+    real: op.real || null, clima: op.real && op.real.clima || null, log: [], mortes: {}, chegadas: {}, hist: [], paisagem: op.paisagem || 1, seco: 1, leuc: op.leucena === false ? 0 : 1};
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
-    const c = j * N + i, x = i * CEL + 1, y = j * CEL + 1, z = zonaDe(x, y), Z = ZONAS[z];
+    const c = j * N + i, x = i * CEL + 1, y = j * CEL + 1, z = E.real ? E.real.zona[c] : zonaDe(x, y), Z = ZONAS[z];
     E.zona[c] = z;
     const r = () => (rng(E) - .5);
     E.comp[c] = cl(Z.comp + r() * .25, 0, 1); E.fert[c] = cl(Z.fert + r() * .2, .05, 1); E.cap[c] = cl(Z.capim + r() * .25, .05, 1);
   }
+  if (E.real) return criarReal(E);
   // rasgo de erosão na encosta
   E.gully = []; { let x = 62, y = 30; while (y < 56) { E.gully.push(cel(x, y)); x += (rng(E) - .45) * 3; y += 2; } }
   for (const c of E.gully) { E.eros[c] = .8; E.cap[c] *= .2; }
@@ -131,6 +134,24 @@ function criar(op) {
   if (E.leuc) for (let i = 0; i < 5; i++) nova(E, 'leucena', 84 + rng(E) * 10, 62 + rng(E) * 8, 'regen', {h: 1 + rng(E) * 1.5, via: 'explode', idade: 20});
   luz(E);
   return E;
+}
+/* área real (real.js): capim, solo nu e distância da mata vêm do satélite; regenerantes, solo e formigueiros são estimados [N] */
+function criarReal(E) {
+  const T = E.real, livre = c => T.zona[c] !== 'fora'; E.gully = []; E.paisagem = T.paisagem; E.leuc = 0;
+  for (let c = 0; c < NC; c++) { if (!livre(c)) { E.cap[c] = 0; continue; } E.cap[c] = cl(T.cap[c] + (rng(E) - .5) * .2, .05, 1); E.fert[c] = cl(E.fert[c] + (T.fert || 0), .05, 1); if (T.cel[c] === 5) { E.eros[c] = .4; E.comp[c] = cl(E.comp[c] + .2, 0, 1); } }
+  for (let i = 0, q = 0; i < 200 && q < 4; i++) { const x = rng(E) * 100, y = rng(E) * 100; if (livre(cel(x, y))) { E.ninhos.push({x, y, f: 1, visto: 0}); q++; } }
+  for (let c = 0; c < NC; c++) if (livre(c)) { const z = E.zona[c], alto = T.cel[c] === 2; for (let q = poisson(E, T.reg[c] * 4); q > 0; q--) { let sp = null; for (let t = 0; t < 12 && !sp; t++) { const s = pick(E, DA_MATA); if (z === 'brejo' ? SP[s].enc >= 1.5 : z === 'encosta' ? SP[s].seca >= 1 : true) sp = s; }
+    const t = nova(E, sp || 'aroeira', (c % N + rng(E)) * CEL, ((c / N | 0) + rng(E)) * CEL, 'regen', {h: alto ? .4 + rng(E) * rng(E) * 3.6 : .2 + rng(E) * rng(E) * 1.4, via: 'mata', idade: 6 + rng(E) * (alto ? 50 : 30) | 0}); t.velha = 1; } }
+  luz(E); return E;
+}
+const plantavel = (E, c) => E.zona[c] !== 'fora';
+const area = E => E.real ? E.real.zona.reduce((a, z) => a + (z !== 'fora'), 0) : NC; // células de plantio
+/* onde cai a semente que sai da mata vizinha. Padrão: a mata é o lado de cima. Área real: qualquer beira de mata mapeada */
+function daBeira(E, esc) {
+  if (!E.real) return {x: rng(E) * 100, y: -Math.log(1 - rng(E) * .98) * esc};
+  const F = E.real.fonte; if (!F.length) return {x: -1, y: -1};
+  for (let i = 0; i < 5; i++) { const p = pick(E, F), a = rng(E) * 6.28, d = -Math.log(1 - rng(E) * .98) * esc + 3, x = p[0] + Math.cos(a) * d, y = p[1] + Math.sin(a) * d; if (x >= 0 && y >= 0 && x < LADO && y < LADO && plantavel(E, cel(x, y))) return {x, y}; }
+  return {x: -1, y: -1};
 }
 function nova(E, sp, x, y, orig, o) {
   o = o || {};
@@ -158,7 +179,7 @@ function luz(E) {
   }
   for (let c = 0; c < NC; c++) { // sombra da mata vizinha na borda
     let ac = 0; for (let l = NL - 1; l >= 0; l--) { const k = c * NL + l, v = PER[k]; PER[k] = ac + v * .5; ac = Math.min(ac + v, 3.1); }
-    const y = (c / N | 0) * CEL; E.luzC[c] = Math.exp(-ac) * (y < 4 ? .75 : 1); if (E.cob[c] > 1) E.cob[c] = 1;
+    const y = (c / N | 0) * CEL; E.luzC[c] = Math.exp(-ac) * ((E.real ? E.real.dm[c] < 6 : y < 4) ? .75 : 1); if (E.cob[c] > 1) E.cob[c] = 1;
   }
 }
 const luzEm = (E, x, y, h) => Math.exp(-PER[cel(x, y) * NL + camada(h * .8)]);
@@ -191,7 +212,7 @@ const KG = 2.15; // corrige a média do ano: as curvas são de campo com seca e 
 function passo(E, op) {
   op = op || {};
   const ev = []; E.mes++; if (E.mes > 12) { E.mes = 1; E.ano++; assunto(E, 'ano'); E.seco = cl(1 + gauss(E) * .16, .6, 1.4); if (E.seco < .78) ev.push({k: 'anoseco'}); } E.t++;
-  const m = E.mes; assunto(E, 'clima'); E.chuva = Math.round(CHUVA[m] * E.seco * cl(1 + gauss(E) * .3, .3, 1.9));
+  const m = E.mes; assunto(E, 'clima'); E.chuva = Math.round((E.clima || CHUVA)[m] * E.seco * cl(1 + gauss(E) * .3, .3, 1.9));
   for (const z in ZONAS) { const cap = ZONAS[z].cap; E.agua[z] = cl(E.agua[z] + E.chuva * (z === 'encosta' ? .75 : 1) - ETP * (.4 + .6 * E.agua[z] / cap), 0, cap); }
   E.enc.brejo = E.chuva > 150 ? 1 : E.chuva > 85 ? .5 : .15; E.enc.margem = E.chuva > 260 ? .6 : E.chuva > 200 ? .25 : 0;
   E.seca = E.chuva < 60 ? 1 - E.chuva / 90 : 0;
@@ -200,7 +221,7 @@ function passo(E, op) {
   const rc = E.chuva > 100 ? .16 : E.chuva > 60 ? .08 : .03;
   let cobM = 0;
   for (let c = 0; c < NC; c++) {
-    const S = 1 - E.luzC[c], z = E.zona[c]; cobM += E.cob[c];
+    if (!plantavel(E, c)) continue; const S = 1 - E.luzC[c], z = E.zona[c]; cobM += E.cob[c];
     let alvo = (z === 'brejo' ? .75 : 1) * Math.exp(-1.6 * S) * (S > .65 ? cl(1 - (S - .65) / .3, .03, 1) : 1) * (1 - .75 * E.eros[c]);
     if (E.gado) alvo = Math.min(alvo, .55);
     const g = E.cap[c]; E.cap[c] = g < alvo ? Math.min(alvo, g + rc * (g + .12) * 1.1) : g + (alvo - g) * .12;
@@ -211,7 +232,7 @@ function passo(E, op) {
     E.comp[c] = cl(E.comp[c] + (E.gado ? .004 : -.0015 * (1 + E.cob[c])), .05, 1);
     E.fert[c] = cl(E.fert[c] + .0012 * E.cob[c] - .002 * E.eros[c], .05, .85);
   }
-  cobM /= NC; E.cobM = cobM;
+  cobM /= area(E); E.cobM = cobM;
   assunto(E, 'terra');
   // a voçoroca cresce encosta acima se ninguém segura a enxurrada [C62]
   if (!E.palicada && E.chuva > 230 && rng(E) < .5) { const c = pick(E, E.gully), d = c + pick(E, [1, -1, N, -N]); if (d > 0 && d < NC && E.zona[d] === 'encosta' && E.cob[d] < .5 && !E.gully.includes(d)) { E.gully.push(d); E.eros[d] = .8; E.cap[d] *= .3; } }
@@ -262,7 +283,7 @@ function passo(E, op) {
 
   // --- fogo: vem do canavial e do pasto vizinhos, no tempo seco [C41-C43] ---
   assunto(E, 'fogo');
-  if (!op.semfogo && [10, 11, 12, 1, 2].includes(m) && E.chuva < 70) { let gm = 0; for (let c = 0; c < NC; c++) gm += E.cap[c]; gm /= NC;
+  if (!op.semfogo && [10, 11, 12, 1, 2].includes(m) && E.chuva < 70) { let gm = 0; for (let c = 0; c < NC; c++) gm += E.cap[c]; gm /= area(E);
     if (rng(E) < .022 * cl(gm * 1.6, .1, 1.3) * (E.aceiro > 0 ? .3 : 1)) { const q = fogo(E, mort); ev.push({k: 'fogo', n: q}); } }
   if (E.aceiro > 0) E.aceiro--;
 
@@ -271,7 +292,7 @@ function passo(E, op) {
   return ev;
 }
 function fogo(E, mort) { // entra pela direita e corre no capim seco
-  const q = new Set(), fila = []; for (let j = 12; j < 34; j++) fila.push(j * N + N - 1); let n = 0;
+  const q = new Set(), fila = []; if (E.real) { const b = []; for (let c = 0; c < NC; c++) { const i = c % N, j = c / N | 0; if (plantavel(E, c) && E.cap[c] >= .3 && (!i || !j || i === N - 1 || j === N - 1)) b.push(c); } if (b.length) { const c0 = pick(E, b); for (const c of b) if (Math.abs(c % N - c0 % N) + Math.abs((c / N | 0) - (c0 / N | 0)) < 10) fila.push(c); } } else for (let j = 12; j < 34; j++) fila.push(j * N + N - 1); let n = 0;
   while (fila.length && q.size < NC * .4) { const c = fila.shift(); if (q.has(c) || E.cap[c] < .3 || rng(E) > E.cap[c] * 1.05 || E.zona[c] === 'brejo') continue; q.add(c); const i = c % N, j = c / N | 0; if (i > 0) fila.push(c - 1); if (i < N - 1) fila.push(c + 1); if (j > 0) fila.push(c - N); if (j < N - 1) fila.push(c + N); }
   for (const c of q) E.cap[c] = .08;
   const v = []; for (const t of E.arv) { if (q.has(cel(t.x, t.y)) && rng(E) < (t.h < 2 ? .85 : t.h < 5 ? .55 : .2)) { mort(t, 'fogo'); n++; } else { if (q.has(cel(t.x, t.y))) t.qf = E.t; v.push(t); } } E.arv = v; E.queimou = {t: E.t, c: [...q]}; return n;
@@ -298,7 +319,7 @@ function presentes(E) { const hd = E.hd || 0, cob = E.cobM || 0, out = {}; for (
 function nasce(E, sp, x, y, via, mae, forca) { // a semente caiu: vira plântula?
   if (x < 0 || y < 0 || x >= LADO || y >= LADO) return null;
   if (E.arv.length > 7200) return null;
-  const c = cel(x, y), s = SP[sp], L = E.luzC[c], z = E.zona[c];
+  const c = cel(x, y), s = SP[sp], L = E.luzC[c], z = E.zona[c]; if (z === 'fora') return null;
   let p = Math.exp(-2.4 * E.cap[c]) * (forca || 1); // tirar metade do capim dá 2 a 3 vezes mais [B43]
   p *= s.g === 'P' ? cl((L - .12) / .5, 0, 1) : s.g === 'S' ? cl(L / .15, .15, 1) * (L > .8 ? .5 : 1) : (L > .7 ? .3 : 1);
   if (E.enc[z] > .4 && s.enc < 1) p *= .1; if (E.gado) p *= .4; if (E.eros[c] > .6) p *= .2; if (E.chuva < 60) p *= .35;
@@ -318,10 +339,10 @@ function dispersar(E, ev) {
       if (den.length && rng(E) < .45) { for (let j = 0; j < 4 && !(mae && temPar(mae.sp, k)); j++) mae = pick(E, den); sp = mae.sp; }
       else { const op = daMata.filter(s => f.v === 'cutia' ? SP[s].via === 'cutia' || SP[s].via === 'ave' : SP[s].via === 'ave'); if (!op.length) continue; const w = op.map(s => SP[s].mata || .8); let r = rng(E) * w.reduce((a, b) => a + b, 0), j = 0; while ((r -= w[j]) > 0) j++; sp = op[j]; }
       // onde larga: poleiro, copa ou chão perto da mata
-      let x, y; const perto = mae || {x: rng(E) * 100, y: 0};
+      let x, y; const perto = mae || (E.real ? (p => ({x: p[0], y: p[1]}))(E.real.fonte.length ? pick(E, E.real.fonte) : [50, -200]) : {x: rng(E) * 100, y: 0});
       if (E.poleiros.length && f.v === 'ave' && !f.g && rng(E) < cl(E.poleiros.length / (E.poleiros.length + pousos.length * .15), 0, .6)) { const p = pick(E, E.poleiros); x = p.x + gauss(E) * 1.2; y = p.y + gauss(E) * 1.2; }
       else if (pousos.length) { let b = null, bd = 1e9; for (let t = 0; t < 5; t++) { const p = pick(E, pousos), d = Math.hypot(p.x - perto.x, p.y - perto.y) / f.r + rng(E) * 1.2 - p.h * .03; if (d < bd) { bd = d; b = p; } } if (bd > 3) continue; x = b.x + gauss(E) * 2; y = b.y + gauss(E) * 2; }
-      else { x = rng(E) * 100; y = -Math.log(1 - rng(E) * .98) * 8; }
+      else { const p = daBeira(E, 8); x = p.x; y = p.y; }
       if (f.v === 'cutia' && mae) { const a = rng(E) * 6.28, d = 3 + rng(E) * f.r; x = mae.x + Math.cos(a) * d; y = mae.y + Math.sin(a) * d; }
       const n = SP[sp].sg ? 1 : 2 + (rng(E) * 3 | 0); let pegou = 0; if (mae && !mae.co) { mae.co = E.t; mae.coq = k; if (mae.o === 'plantio' && !E.prim.comeu) { E.prim.comeu = E.t; ev.push({k: 'prim', q: 'comeu', id: mae.id}); } }
       for (let q2 = 0; q2 < n; q2++) if (nasce(E, sp, x + gauss(E) * .8, y + gauss(E) * .8, k, mae, .55)) pegou++;
@@ -329,15 +350,15 @@ function dispersar(E, ev) {
     }
   }
   // vento, fruto que estoura e queda embaixo da mãe
-  for (const s of daMata) if (SP[s].via === 'vento') for (let i = poisson(E, 3); i > 0; i--) nasce(E, s, rng(E) * 100, -Math.log(1 - rng(E) * .98) * 14, 'vento', 0, .5);
+  for (const s of daMata) if (SP[s].via === 'vento') for (let i = poisson(E, 3); i > 0; i--) { const p = daBeira(E, 14); nasce(E, s, p.x, p.y, 'vento', 0, .5); }
   for (const t of frut) { const s = SP[t.sp]; const q = s.via === 'vento' ? .10 : s.exotica ? .5 : s.via === 'explode' ? .10 : .06; if (rng(E) < q) { const a = rng(E) * 6.28, d = s.via === 'vento' ? 4 - 14 * Math.log(1 - rng(E) * .98) : s.via === 'explode' ? 2 + rng(E) * 7 : 1 + rng(E) * 2.5; nasce(E, t.sp, t.x + Math.cos(a) * d, t.y + Math.sin(a) * d, s.via === 'vento' ? 'vento' : s.via === 'explode' ? 'estouro' : 'queda', t, .5); } }
   // chuva de sementes miúda da mata, muito perto da borda
-  for (let i = poisson(E, 5 * E.paisagem); i > 0; i--) { if (!daMata.length) break; nasce(E, pick(E, daMata), rng(E) * 100, rng(E) * rng(E) * 18, 'mata', 0, .6); }
+  for (let i = poisson(E, 5 * E.paisagem); i > 0; i--) { if (!daMata.length) break; const s = pick(E, daMata), p = E.real ? daBeira(E, 6) : {x: rng(E) * 100, y: rng(E) * rng(E) * 18}; nasce(E, s, p.x, p.y, 'mata', 0, .6); }
 }
 
 /* ---------- medir (a verdade) e amostrar (o que a equipe enxerga) ---------- */
 function medir(E, zona) {
-  let n = 0, cob = 0, cap = 0; for (let c = 0; c < NC; c++) if (!zona || E.zona[c] === zona) { n++; cob += E.cob[c]; cap += E.cap[c]; }
+  let n = 0, cob = 0, cap = 0; for (let c = 0; c < NC; c++) if (zona ? E.zona[c] === zona : plantavel(E, c)) { n++; cob += E.cob[c]; cap += E.cap[c]; }
   const ha = n * 4 / 1e4, R = {ha, cob: cob / n, capim: cap / n, vivas: 0, plantadas: 0, regen: 0, regenHa: 0, espRegen: 0, esp: 0, hdom: 0, inv: 0}, sr = new Set(), se = new Set(), hs = [];
   for (const t of E.arv) { if (zona && E.zona[cel(t.x, t.y)] !== zona) continue; R.vivas++; if (SP[t.sp].exotica) { R.inv++; continue; } if (t.h >= .5) se.add(t.sp); if (t.o === 'plantio') R.plantadas++; else if (t.h >= .5 && t.h < 6) { R.regen++; sr.add(t.sp); } if (t.h > 1.5) hs.push(t.h); }
   hs.sort((a, b) => b - a); R.hdom = hs.length ? hs[hs.length * .1 | 0] : 0; R.espRegen = sr.size; R.esp = se.size; R.regenHa = R.regen / ha; R.plantHa = R.plantadas / ha; return R;
@@ -350,7 +371,7 @@ function parcela(E, x, y, deitada, C) { C = C || 25; // 25 x 4 m, como na portar
 }
 
 /* ---------- ações do manejo ---------- */
-const dentro = (E, c, z) => !z || z === 'tudo' || E.zona[c] === z;
+const dentro = (E, c, z) => !z || z === 'tudo' ? plantavel(E, c) : E.zona[c] === z;
 const acoes = {
   cercar(E) { E.cerca = true; E.gado = false; },
   soltarGado(E) { if (!E.cerca) E.gado = true; },
@@ -384,6 +405,6 @@ const r2 = v => typeof v === 'number' ? +v.toFixed(2) : v;
 function exportar(E) { const o = {}; for (const k in E) if (!['arv', 'mortas', 'visitas'].includes(k)) o[k] = E[k] instanceof Float32Array ? Array.from(E[k], v => Math.round(v * 100)) : E[k]; const pa = t => CAMPOS.map(k => t[k] === undefined || t[k] === 0 || t[k] === '' ? 0 : r2(t[k])); o.arv = E.arv.map(pa); o.mortas = E.mortas.slice(-900).map(pa); return JSON.stringify(o); }
 function importar(s) { const o = typeof s === 'string' ? JSON.parse(s) : s; for (const k of ['cap', 'comp', 'fert', 'eros', 'coroa', 'luzC', 'cob']) o[k] = Float32Array.from(o[k], v => v / 100); const un = v => a => { const t = {v, L: 1, fx: 1, lim: '', sec: 0}; CAMPOS.forEach((k, i) => t[k] = a[i] === undefined ? 0 : a[i]); if (!t.via) t.via = ''; return t; }; o.arv = o.arv.map(un(1)); o.mortas = o.mortas.map(un(0)); o.visitas = []; if (o.base == null) o.base = o.sem; o.prim = o.prim || {}; luz(o); return o; }
 
-const API = {mist, temPar, SP, NATIVAS, DA_MATA, ZONAS, FAUNA, N, CEL, LADO, CHUVA, criar, passo, luz, luzPlanta, fatores, altura, areaCopa, medir, parcela, acoes, covas, plantar, semear, exportar, importar, zonaDe, cel, rng, pick, poisson, cl};
+const API = {plantavel, area, mist, temPar, SP, NATIVAS, DA_MATA, ZONAS, FAUNA, N, CEL, LADO, CHUVA, criar, passo, luz, luzPlanta, fatores, altura, areaCopa, medir, parcela, acoes, covas, plantar, semear, exportar, importar, zonaDe, cel, rng, pick, poisson, cl};
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else raiz.PradMotor = API;
 })(typeof self !== 'undefined' ? self : this);
