@@ -88,7 +88,7 @@ function avancaEtapa(){for(const l of [...G.lotes]){
  for(const pp of (G.prads&&G.prads.length?G.prads:[G.prad]))if(pp&&pp.fase==='acomp'){pp.alt+=.5;pp.regen+=150}
  for(const i in G.vasos||{})G.vasos[i].dia-=3;
  sfx('nivel');burst(G.px*TS,G.py*TS-20,20,['#6CC24A','#F2C230'],{tipo:'folha',up:60});OUT.clear();toast('Tudo cresceu uma etapa (modo teste).')}
-function barraTeste(){if(!TESTE||document.getElementById('testebar'))return;const d=document.createElement('div');d.id='testebar';
+function barraTeste(){if(typeof TESTE==='undefined'||!TESTE||document.getElementById('testebar'))return;const d=document.createElement('div');d.id='testebar';
  d.innerHTML='<button data-t="etapa">🌱 +1 etapa</button><button data-t="energia">⚡ Energia</button><button data-t="dia">☀ Passar dia</button>';document.body.appendChild(d);
  d.onclick=e=>{const b=e.target.closest('button');if(!b||!G||!document.getElementById('sheet').hidden)return;const k=b.dataset.t;
   if(k==='etapa')avancaEtapa();if(k==='energia'){G.energia=enMax();hud();toast('Energia cheia.')}if(k==='dia'){for(const a in G.slots)for(const s of G.slots[a])if(s.lote!=null)s.agua=Math.max(s.agua,80);dormir()}}}

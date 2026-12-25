@@ -15,7 +15,7 @@ function tremor(){if(SHAKE.t<=0)return[0,0];return[Math.round(rr(-SHAKE.f,SHAKE.
 function usar(tipo){USO.tipo=tipo;USO.t=.6}
 
 // sons novos
-function sfxExtra(k,c,t){
+function sfxExtra(k,c,t){if(typeof somToca==='function'&&SOM.novo&&SONS_DADOS[k])return;// já tocou em sfx() (sons.js)
  if(k==='comer'){for(let i=0;i<3;i++)ruido(t+i*.11,.06,.12,900)}
  else if(k==='moeda'){nota(n2f(95),t,.06,'square',.04);nota(n2f(100),t+.05,.12,'square',.04)}
  else if(k==='capina'){ruido(t,.12,.18,1800);ruido(t+.14,.1,.12,1500)}

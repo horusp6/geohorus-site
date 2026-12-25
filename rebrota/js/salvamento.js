@@ -6,7 +6,7 @@
    - Guarda uma cópia de segurança: o save do dia anterior, ou o jogo antigo antes de começar outro ou importar.
    - Exporta e importa o save em arquivo .json (ou como texto, para copiar e colar).
    Se um dia mudar o formato do save: aumente SAVE_VERSAO e escreva a conversão em MIGRA. */
-const VERSAO_JOGO='1.14.0';
+const VERSAO_JOGO='1.15.0';
 const SAVE_FORMATO='da-semente-a-muda';
 const SAVE_VERSAO=3;
 // Modo teste (teste.html ou endereço com ?teste): dinheiro infinito e tudo aberto, com save separado.
