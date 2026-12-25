@@ -46,6 +46,16 @@ header.top nav a:hover{color:#fff}
 .atual{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
 .atual i{width:8px;height:8px;border-radius:50%;background:var(--st-open);display:inline-block}
 
+.destaque-mapa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);margin-top:22px;background:var(--panel);border:2px solid var(--red);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 6px 22px rgba(0,0,0,.08);transition:transform .15s}
+.destaque-mapa:hover{transform:translateY(-2px)}
+.destaque-mapa img{width:100%;height:100%;min-height:200px;object-fit:cover;background:var(--soft);display:block}
+.dm-txt{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:22px 24px}
+.dm-sel{align-self:flex-start;font:700 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;background:var(--red);color:#fff;border-radius:999px;padding:3px 10px}
+.dm-txt strong{font:800 clamp(22px,3vw,30px)/1.15 var(--f-head)}
+.dm-txt>span:not(.dm-sel):not(.dm-btn){color:var(--muted);font-size:16px;line-height:1.45}
+.dm-btn{align-self:flex-start;background:var(--ink);color:var(--panel);font-weight:700;border-radius:10px;padding:11px 18px;margin-top:4px}
+.abas #t-mapa{color:var(--red)}
+@media (max-width:760px){.destaque-mapa{grid-template-columns:1fr}.destaque-mapa img{min-height:0;aspect-ratio:1200/630;height:auto}.dm-txt{padding:16px 18px}}
 .abas{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-top:22px;overflow-x:auto;scrollbar-width:none}
 .abas button{font:600 15px var(--f-body);color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;cursor:pointer;white-space:nowrap}
 .abas a{font:600 15px var(--f-body);color:var(--link);text-decoration:none;padding:10px 14px;white-space:nowrap}
@@ -220,6 +230,16 @@ footer p{margin:0 0 6px}
     <span class="atual" id="atual"><i></i><span id="atual-txt">carregando…</span></span>
   </div>
 
+  <a class="destaque-mapa" id="destaque-mapa" href="#mapa" hidden>
+    <img id="dm-img" alt="" width="1200" height="630" decoding="async">
+    <span class="dm-txt">
+      <span class="dm-sel" data-t="dm_sel">Novo</span>
+      <strong id="dm-tit" data-t="dm_tit">Mapa de editais de restauração</strong>
+      <span id="dm-sub" data-t="dm_sub">Veja no mapa as comunidades e os territórios do Brasil e quais editais abertos podem financiar a restauração em cada lugar. Busque pela sua cidade.</span>
+      <span class="dm-btn" data-t="dm_btn">Abrir o mapa</span>
+    </span>
+  </a>
+
   <div id="achados" hidden></div>
 
   <div id="radar-abas">
@@ -233,7 +253,7 @@ footer p{margin:0 0 6px}
     <a href="ferramentas.html" id="l-ferramentas" data-t="aba_ferramentas">Ferramentas</a>
     <a href="tendencias.html" id="l-tendencias" data-t="aba_tendencias">Tendências</a>
     <button role="tab" id="t-dados" aria-controls="p-dados" data-aba="dados"><span data-t="aba_dados">Dados abertos</span><span class="n" id="n-dados"></span></button>
-    <button role="tab" id="t-mapa" aria-controls="p-mapa" data-aba="mapa"><span data-t="aba_mapa">Mapa</span></button>
+    <button role="tab" id="t-mapa" aria-controls="p-mapa" data-aba="mapa"><span data-t="aba_mapa">Mapa de editais</span></button>
     <button role="tab" id="t-noticias" aria-controls="p-noticias" data-aba="noticias"><span data-t="aba_noticias">Notícias</span><span class="n" id="n-noticias"></span></button>
     <button role="tab" id="t-videos" aria-controls="p-videos" data-aba="videos"><span data-t="aba_videos">Videoaulas</span><span class="n" id="n-videos"></span></button>
   </div>
@@ -327,6 +347,6 @@ footer p{margin:0 0 6px}
 </div></footer>
 <script src="comum.js" defer></script>
 <script src="inicio.js" defer></script>
-<script src="radar-20261223.js" defer></script>
+<script src="radar-20261223b.js" defer></script>
 </body>
 </html>

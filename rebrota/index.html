@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Rebrota</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Jogo em pixel art sobre um viveiro de mudas nativas brasileiras: colete sementes, quebre a dormência, semeie, regue e venda mudas.">
+<meta name="author" content="Paulo Santos Neto">
+<meta name="theme-color" content="#2A1A0C">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Semente à Muda">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icones/icone-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<link rel="stylesheet" href="css/fontes.css">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="semjogo">
+<canvas id="game"></canvas>
+<div id="hud">
+  <div class="hrow">
+    <span class="pill" id="hDia"></span>
+    <span class="pill" id="hDin"></span>
+    <span class="pill" id="hNv"></span>
+    <span class="pill">Energia <span class="en"><i id="hEn"></i></span><b id="hEnN"></b></span>
+    <span class="pill" id="hReg"></span>
+    <button id="bGest">Gestão</button>
+    <button id="bMapa" class="hb">Mapa</button>
+    <button id="bMoc" class="hb">Mochila</button>
+    <button id="bSom" aria-label="Desligar som">♪</button>
+  </div>
+  <div id="obj"></div>
+</div>
+<div id="toast" class="hide"></div>
+<div id="ctrl">
+  <div id="joy"><div id="knob"></div></div>
+  <span id="keys">Setas ou WASD para andar · Espaço ou E para agir · I saiba mais · G gestão · M mapa · B mochila</span>
+  <div class="actw"><div id="prompt"></div><div class="actb"><button id="bInfo" aria-label="Saiba mais" hidden>?</button><button id="bAct" aria-label="Agir">A</button></div></div>
+</div>
+<div id="sheet" class="ov" hidden></div>
+<div id="mg" class="ov" hidden></div>
+<div id="info" class="ov" hidden></div>
+
+<!-- A ordem importa: dados primeiro, depois a lógica, por último o início do jogo -->
+<script src="js/especies.js"></script>
+<script src="js/jogo.js"></script>
+<script src="js/regioes.js"></script>
+<script src="js/viveiro2.js"></script>
+<script src="js/mochila.js"></script>
+<script src="js/vida.js"></script>
+<script src="js/juice.js"></script>
+<script src="js/ferramentas.js"></script>
+<script src="js/mapa.js"></script>
+<script src="js/personagens.js"></script>
+<script src="js/livros.js"></script>
+<script src="js/progresso.js"></script>
+<script src="js/prad.js"></script>
+<script src="js/frutas.js"></script>
+<script src="js/flores.js"></script>
+<script src="js/florzinha.js"></script>
+<script src="js/biomas.js"></script>
+<script src="js/recompensas.js"></script>
+<script src="js/mundo.js"></script>
+<script src="js/loja.js"></script>
+<script src="js/interiores.js"></script>
+<script src="js/agro2.js"></script>
+<script src="js/pradcampo.js"></script>
+<script src="js/prad2.js"></script>
+<script src="js/musica.js"></script>
+<script src="js/etapas.js"></script>
+<script src="js/natureza.js"></script>
+<script src="js/animacao.js"></script>
+<script src="js/base16.js"></script>
+<script src="js/especies2.js"></script>
+<script src="js/especies3.js"></script>
+<script src="js/arvores2.js"></script>
+<script src="js/fichas.js"></script>
+<script src="js/galpao2.js"></script>
+<script src="js/vendas.js"></script>
+<script src="js/colecoes.js"></script>
+<script src="js/mundo2.js"></script>
+<script src="js/prad3.js"></script>
+<script src="js/planejador.js"></script>
+<script src="js/vida2.js"></script>
+<script src="js/educacao.js"></script>
+<script src="js/ferr2.js"></script>
+<script src="js/prad4.js"></script>
+<script src="js/mundo3.js"></script>
+<script src="js/casa2.js"></script>
+<script src="js/revisao.js"></script>
+<script src="js/galpao3.js"></script>
+<script src="js/agroproc.js"></script>
+<script src="js/abelhas.js"></script>
+<script src="js/terreno.js"></script>
+<script src="js/casa3.js"></script>
+<script src="js/custom.js"></script>
+<script src="js/mover.js"></script>
+<script src="js/folclore.js"></script>
+<script src="js/niveis.js"></script>
+<script src="js/arte.js"></script>
+<script src="imagens/manifesto.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/sprites2.js"></script>
+<script src="js/v183.js"></script>
+<script src="js/v184.js"></script>
+<script src="js/sprites3.js"></script>
+<script src="js/v186.js"></script>
+<script src="imagens/pessoas.js"></script>
+<script src="js/pessoas.js"></script>
+<script src="js/detalhes.js"></script>
+<script src="js/sombras.js"></script>
+<script src="js/v190.js"></script>
+<script src="js/escritorio.js"></script>
+<script src="js/efeitos.js"></script>
+<script src="js/crescimento.js"></script>
+<script src="js/pragas.js"></script>
+<script src="js/meuviveiro.js"></script>
+<script src="js/economia.js"></script>
+<script src="js/quintal.js"></script>
+<script src="js/comunidades.js"></script>
+<script src="js/descobertas.js"></script>
+<script src="js/salvamento.js"></script>
+<script src="js/tutorial.js"></script>
+<script src="js/creditos.js"></script>
+<script src="js/personagem.js"></script>
+<script src="js/teste.js"></script>
+<script src="js/inicio.js"></script>
+<script src="js/tela.js"></script>
+<script src="js/boneco.js"></script>
+<script src="imagens/tileset.js"></script>
+<script src="imagens/px2.js"></script>
+<script src="js/pixelfino.js"></script>
+<script src="js/suave.js"></script>
+<script src="js/letra.js"></script>
+<script src="js/maos.js"></script>
+<script src="js/retrato.js"></script>
+<script src="js/amizade.js"></script>
+<script src="js/festas.js"></script>
+<script src="js/festasbr.js"></script>
+<script src="js/manha.js"></script>
+<script src="js/leve.js"></script>
+<script src="js/pradsolo.js"></script>
+<script src="js/boneco2.js"></script>
+<script src="js/criador.js"></script>
+<script src="js/amanha.js"></script>
+<script src="js/matas.js"></script>
+<script src="js/chegada.js"></script>
+<script src="js/regiao.js"></script>
+<script src="js/rumo.js"></script>
+</body>
+</html>

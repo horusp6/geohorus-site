@@ -37,7 +37,7 @@ for a, b in [(">Site da GEO HORUS<", ">GEO HORUS website<"), (">Mapa de editais<
              ('aria-pressed="false" lang="en">English', 'aria-pressed="true" lang="en">English')]:
     troca(a, b)
 # textos com data-t: pega o inglês do próprio radar.js (dicionário T.en; trocar o nome aqui quando o arquivo mudar), pra página já nascer toda em inglês (prévia, robô de busca, sem JS)
-bloco = re.search(r"^const T = \{.*?^\};", (R / "radar-20261223.js").read_text(encoding="utf-8"), re.S | re.M).group(0)
+bloco = re.search(r"^const T = \{.*?^\};", (R / "radar-20261223b.js").read_text(encoding="utf-8"), re.S | re.M).group(0)
 en = json.loads(subprocess.run(["node", "-e", bloco + "\nconst o={};for(const[k,v]of Object.entries(T.en))if(typeof v==='string')o[k]=v;console.log(JSON.stringify(o))"],
                                capture_output=True, text=True, check=True).stdout)
 def _tr(m):

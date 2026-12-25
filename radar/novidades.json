@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-22T16:55Z",
+ "atualizado": "2026-12-25T16:39Z",
  "_aviso": "Gerado pelo robô radar/scripts/atualizar_radar.py. Não editar à mão: para tirar um item, use 'ocultar' em fontes.json.",
  "temas": {
   "restauracao": "Restauração",
@@ -18,6 +18,32 @@
   "desmatamento": "Deforestation and fire"
  },
  "noticias": [
+  {
+   "titulo": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
+   "link": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/",
+   "data": "2026-12-23",
+   "fonte": "nasa",
+   "fonte_nome": "NASA",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "na"
+  },
+  {
+   "titulo": "A materialização dos sonhos: escolhas, coragem e ação para restaurar o mundo",
+   "link": "https://oeco.org.br/analises/a-materializacao-dos-sonhos-escolhas-coragem-e-acao-para-restaurar-o-mundo/",
+   "data": "2026-12-23",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "restauracao"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
   {
    "titulo": "Ibama e UNODC promovem simpósio nacional para fortalecer o combate ao desmatamento nos biomas brasileiros",
    "link": "https://www.gov.br/ibama/pt-br/assuntos/noticias/2026/ibama-e-unodc-promovem-simposio-nacional-para-fortalecer-o-combate-ao-desmatamento-nos-biomas-brasileiros",
@@ -1067,19 +1093,6 @@
    "area": "eu"
   },
   {
-   "titulo": "Planejamento Estratégico 2026-2029: Pacto se reúne para construir os próximos passos do movimento",
-   "link": "https://pactomataatlantica.org.br/planejamento-estrategico-2026-2029-pacto-se-reune-para-construir-os-proximos-passos-do-movimento/",
-   "data": "2026-11-25",
-   "fonte": "pacto",
-   "fonte_nome": "Pacto pela Restauração da Mata Atlântica",
-   "temas": [
-    "restauracao"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "br"
-  },
-  {
    "titulo": "Hurricane season wrap-up: El Nino fueled record number of Pacific storms but calmed Atlantic",
    "link": "https://www.noaa.gov/news-release/hurricane-season-wrap-up-el-nino-fueled-record-number-of-pacific-storms-but-calmed-atlantic",
    "data": "2026-11-24",
@@ -1255,6 +1268,34 @@
  ],
  "videos": [
   {
+   "titulo": "U.S. Spacewalk 102",
+   "link": "https://www.youtube.com/watch?v=0ZozwjqRTt4",
+   "data": "2026-12-24",
+   "fonte": "yt-nasa",
+   "fonte_nome": "NASA",
+   "temas": [
+    "restauracao"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "na",
+   "video_id": "0ZozwjqRTt4"
+  },
+  {
+   "titulo": "NASA: Best of 2026",
+   "link": "https://www.youtube.com/watch?v=blvm-NcYuoA",
+   "data": "2026-12-22",
+   "fonte": "yt-nasa",
+   "fonte_nome": "NASA",
+   "temas": [
+    "restauracao"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "na",
+   "video_id": "blvm-NcYuoA"
+  },
+  {
    "titulo": "Podcast Prosa Rural - Imagens aéreas para redesenho de agroecossistemas",
    "link": "https://www.youtube.com/watch?v=tCW5pT7yzUU",
    "data": "2026-12-21",
@@ -1281,6 +1322,20 @@
    "chamada": true,
    "area": "br",
    "video_id": "To8nfyNM-bY"
+  },
+  {
+   "titulo": "IRIDE satellite launch on Vega-C (Official broadcast)",
+   "link": "https://www.youtube.com/watch?v=Y4-I-_FLO8w",
+   "data": "2026-12-16",
+   "fonte": "yt-esa",
+   "fonte_nome": "European Space Agency",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu",
+   "video_id": "Y4-I-_FLO8w"
   },
   {
    "titulo": "Explore Aram Chaos on Mars with Mars Express",
@@ -1595,7 +1650,7 @@
   },
   {
    "fonte": "ibama",
-   "itens": 3
+   "itens": 0
   },
   {
    "fonte": "fapeal",
@@ -1619,7 +1674,7 @@
   },
   {
    "fonte": "oeco",
-   "itens": 8
+   "itens": 4
   },
   {
    "fonte": "esa",
@@ -1647,7 +1702,7 @@
   },
   {
    "fonte": "nasa",
-   "itens": 0
+   "itens": 1
   },
   {
    "fonte": "noaa",
@@ -1723,26 +1778,10 @@
   },
   {
    "fonte": "secult-go",
-   "itens": 1
+   "itens": 0
   },
   {
    "fonte": "social-go",
-   "itens": 0
-  },
-  {
-   "fonte": "fundect",
-   "itens": 0
-  },
-  {
-   "fonte": "semadesc-ms",
-   "itens": 0
-  },
-  {
-   "fonte": "fcms",
-   "itens": 0
-  },
-  {
-   "fonte": "sead-ms",
    "itens": 0
   },
   {
@@ -1782,6 +1821,10 @@
    "itens": 1
   },
   {
+   "fonte": "setrabes-rr",
+   "itens": 0
+  },
+  {
    "fonte": "inpe",
    "itens": 0
   },
@@ -1806,10 +1849,6 @@
    "itens": 0
   },
   {
-   "fonte": "fas",
-   "itens": 0
-  },
-  {
    "fonte": "yt-mapbiomas",
    "itens": 8
   },
@@ -1831,17 +1870,33 @@
   },
   {
    "fonte": "yt-esa",
-   "itens": 1
+   "itens": 2
   },
   {
    "fonte": "yt-nasa",
-   "itens": 0
+   "itens": 2
   }
  ],
  "fontes_erro": [
   {
-   "fonte": "setrabes-rr",
+   "fonte": "fundect",
    "motivo": "URLError: <urlopen error timed out>"
+  },
+  {
+   "fonte": "semadesc-ms",
+   "motivo": "URLError: <urlopen error timed out>"
+  },
+  {
+   "fonte": "fcms",
+   "motivo": "URLError: <urlopen error timed out>"
+  },
+  {
+   "fonte": "sead-ms",
+   "motivo": "URLError: <urlopen error timed out>"
+  },
+  {
+   "fonte": "fas",
+   "motivo": "HTTPError: HTTP Error 403: Forbidden"
   }
  ]
 }

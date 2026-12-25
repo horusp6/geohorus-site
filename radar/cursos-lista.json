@@ -1,6 +1,6 @@
 {
  "_como_editar": "Lista grande de cursos GRATUITOS com certificado, curso por curso (pedido do Paulo 19/12/2026). Só governo, órgão público, universidade pública, Sistema S ou organismo internacional. NÃO entram cursos de georreferenciamento, topografia, CAR, regularização fundiária (Reurb), drone/mapeamento de imóvel nem outorga/regularização de água pelo produtor: é serviço da GEO HORUS (regra do Paulo). 'areas' = profissões do filtro (lista em 'areas_lista'). 'inscricao': turma (tem data em inscricao_ate) ou imediata (começa quando quiser). Conferir na fonte e trocar 'conferido'. Onde procurar curso novo: fontes-cursos.json.",
- "atualizado": "2026-12-19",
+ "atualizado": "2026-12-23",
  "areas_lista": [
   {
    "id": "agronomia",
@@ -66,7 +66,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-243",
@@ -82,7 +82,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19",
+   "conferido": "2026-12-23",
    "destaque": "Lista do LinkedIn 20/12/2026"
   },
   {
@@ -99,7 +99,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-273",
@@ -114,7 +114,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-338",
@@ -129,7 +129,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-345",
@@ -145,7 +145,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-346",
@@ -161,7 +161,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-359",
@@ -176,7 +176,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-394",
@@ -191,7 +191,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-489",
@@ -207,7 +207,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-492",
@@ -222,7 +222,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-495",
@@ -238,7 +238,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-505",
@@ -253,7 +253,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-507",
@@ -268,7 +268,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-617",
@@ -284,7 +284,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-629",
@@ -299,7 +299,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-633",
@@ -315,7 +315,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-671",
@@ -330,7 +330,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-697",
@@ -345,7 +345,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-715",
@@ -362,7 +362,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19",
+   "conferido": "2026-12-23",
    "destaque": "Lista do LinkedIn 20/12/2026"
   },
   {
@@ -378,7 +378,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-757",
@@ -393,7 +393,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-761",
@@ -408,7 +408,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-777",
@@ -423,7 +423,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-779",
@@ -438,7 +438,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-784",
@@ -454,7 +454,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-785",
@@ -469,7 +469,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-796",
@@ -484,7 +484,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-822",
@@ -499,7 +499,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-823",
@@ -515,7 +515,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-824",
@@ -531,7 +531,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-825",
@@ -547,7 +547,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-827",
@@ -564,7 +564,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-829",
@@ -580,7 +580,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-840",
@@ -596,7 +596,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-842",
@@ -611,7 +611,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-845",
@@ -628,7 +628,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-864",
@@ -643,7 +643,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-865",
@@ -659,7 +659,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-867",
@@ -676,7 +676,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-869",
@@ -692,7 +692,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-873",
@@ -708,7 +708,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-901",
@@ -723,7 +723,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-913",
@@ -739,7 +739,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-919",
@@ -755,7 +755,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-930",
@@ -770,7 +770,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-933",
@@ -785,7 +785,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-940",
@@ -800,7 +800,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-976",
@@ -815,7 +815,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1012",
@@ -831,7 +831,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1015",
@@ -846,7 +846,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1017",
@@ -862,7 +862,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1019",
@@ -878,7 +878,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1024",
@@ -893,7 +893,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1027",
@@ -908,7 +908,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1033",
@@ -923,7 +923,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1036",
@@ -939,7 +939,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1038",
@@ -955,7 +955,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1049",
@@ -970,7 +970,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1055",
@@ -985,7 +985,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1056",
@@ -1002,7 +1002,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19",
+   "conferido": "2026-12-23",
    "destaque": "Lista do LinkedIn 20/12/2026"
   },
   {
@@ -1018,7 +1018,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1081",
@@ -1034,7 +1034,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1179",
@@ -1049,7 +1049,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1203",
@@ -1064,7 +1064,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1233",
@@ -1080,7 +1080,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1244",
@@ -1095,7 +1095,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1247",
@@ -1112,7 +1112,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19",
+   "conferido": "2026-12-23",
    "destaque": "Lista do LinkedIn 20/12/2026"
   },
   {
@@ -1128,7 +1128,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1296",
@@ -1144,7 +1144,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1308",
@@ -1160,7 +1160,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1312",
@@ -1176,7 +1176,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1330",
@@ -1191,7 +1191,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1339",
@@ -1206,7 +1206,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1354",
@@ -1221,7 +1221,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1355",
@@ -1237,7 +1237,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1356",
@@ -1253,7 +1253,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1357",
@@ -1268,7 +1268,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1358",
@@ -1284,7 +1284,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1359",
@@ -1299,7 +1299,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1371",
@@ -1316,7 +1316,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1377",
@@ -1331,7 +1331,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1384",
@@ -1346,7 +1346,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1394",
@@ -1361,7 +1361,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1399",
@@ -1377,7 +1377,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1410",
@@ -1393,7 +1393,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1444",
@@ -1409,7 +1409,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1446",
@@ -1425,7 +1425,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1448",
@@ -1442,7 +1442,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1451",
@@ -1457,7 +1457,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1471",
@@ -1473,7 +1473,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1500",
@@ -1488,7 +1488,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1501",
@@ -1505,7 +1505,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1505",
@@ -1522,7 +1522,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1508",
@@ -1538,7 +1538,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1510",
@@ -1554,7 +1554,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1512",
@@ -1569,7 +1569,24 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1513",
+   "nome": "Lei de Incentivo à Reciclagem no Transferegov.br",
+   "quem": "Ministério da Gestão e da Inovação (MGI)",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 10,
+   "areas": [
+    "ambiental",
+    "gestao"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1513",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-31",
+   "certificado": true,
+   "conferido": "2026-12-23",
+   "destaque": "Novo em 23/12/2026"
   },
   {
    "id": "evg-1539",
@@ -1585,7 +1602,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1547",
@@ -1600,7 +1617,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1549",
@@ -1617,7 +1634,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1551",
@@ -1632,7 +1649,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-31",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1561",
@@ -1648,7 +1665,42 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
+  },
+  {
+   "id": "evg-1562",
+   "nome": "Território Costeiro: Base para Planejamento e Decisão Pública",
+   "quem": "Ministério da Integração e Desenvolvimento Regional (MIDR)",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 20,
+   "areas": [
+    "ambiental",
+    "gestao",
+    "riscos"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1562",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-31",
+   "certificado": true,
+   "conferido": "2026-12-23",
+   "destaque": "Novo em 23/12/2026"
+  },
+  {
+   "id": "evg-1563",
+   "nome": "Transição Elétrica da Mobilidade Urbana: Transporte Coletivo e Micromobilidade",
+   "quem": "ITDP Brasil",
+   "escola": "Escola Virtual de Governo (EV.G)",
+   "horas": 10,
+   "areas": [
+    "civil",
+    "clima"
+   ],
+   "link": "https://www.escolavirtual.gov.br/curso/1563",
+   "inscricao": "turma",
+   "inscricao_ate": "2027-01-05",
+   "certificado": true,
+   "conferido": "2026-12-23",
+   "destaque": "Novo em 23/12/2026"
   },
   {
    "id": "evg-1564",
@@ -1664,7 +1716,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1565",
@@ -1679,7 +1731,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1581",
@@ -1694,7 +1746,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-05",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "evg-1612",
@@ -1709,7 +1761,7 @@
    "inscricao": "turma",
    "inscricao_ate": "2027-01-31",
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-dados-e-sensores-no-campo-a-base-da-ia",
@@ -1725,7 +1777,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19",
+   "conferido": "2026-12-23",
    "destaque": "Lista do LinkedIn 20/12/2026"
   },
   {
@@ -1742,7 +1794,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-inteligencia-artificial-na-gestao-da-producao",
@@ -1758,7 +1810,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-projetos-praticos-de-ia-no-agro",
@@ -1774,7 +1826,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-introducao-a-inteligencia-artificial-no-agro",
@@ -1790,7 +1842,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-inteligencia-artificial-no-campo",
@@ -1806,7 +1858,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-agricultura-de-precisao-em-diferentes-culturas",
@@ -1822,7 +1874,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19",
+   "conferido": "2026-12-23",
    "destaque": "Lista do LinkedIn 20/12/2026"
   },
   {
@@ -1838,7 +1890,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-agricultura-de-precisao-na-semeadura",
@@ -1853,7 +1905,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-agricultura-de-precisao-na-aplicacao-de-defensivos-agricolas",
@@ -1868,7 +1920,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-introducao-a-agricultura-de-precisao",
@@ -1884,7 +1936,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-agricultura-de-precisao-agricultura-digital-e-mecanizacao-agricola",
@@ -1899,7 +1951,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-agropecuaria-digital",
@@ -1915,7 +1967,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-implantacao-de-plantas-de-cobertura-do-solo",
@@ -1930,7 +1982,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-plantas-de-cobertura-para-conservacao-do-solo",
@@ -1946,7 +1998,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-manejo-e-conservacao-do-solo",
@@ -1962,7 +2014,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-monitoramento-da-umidade-do-solo",
@@ -1978,7 +2030,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-avaliacao-visual-da-qualidade-do-solo",
@@ -1993,7 +2045,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-fixacao-biologica-de-nitrogenio",
@@ -2008,7 +2060,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-sistema-de-plantio-direto",
@@ -2023,7 +2075,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-boas-praticas-agricolas",
@@ -2038,7 +2090,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-mudancas-climaticas-e-agricultura",
@@ -2054,7 +2106,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-introducao-a-agroecologia-e-a-producao-organica",
@@ -2070,7 +2122,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-producao-de-alimentos-em-sistemas-organicos",
@@ -2085,7 +2137,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-compostagem-para-fertilizacao-organica",
@@ -2101,7 +2153,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-tecnologia-uso-eficiente-da-agua-no-campo",
@@ -2117,7 +2169,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-qualidade-da-agua-na-irrigacao",
@@ -2133,7 +2185,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-rastreabilidade-vegetal",
@@ -2148,7 +2200,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-pos-colheita-de-graos",
@@ -2163,7 +2215,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-praticas-esg-no-meio-rural",
@@ -2180,7 +2232,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-agroenergia-transicao-energetica-sustentavel",
@@ -2196,7 +2248,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-energia-fotovoltaica",
@@ -2212,7 +2264,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-geolocalizacao-inventario-arvores-nativas",
@@ -2229,7 +2281,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-boas-praticas-na-conservacao-da-vegetacao",
@@ -2246,7 +2298,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-planejamento-para-conservacao-da-vegetacao",
@@ -2262,7 +2314,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-viveiro-de-mudas-para-uso-proprio-legislacao",
@@ -2278,7 +2330,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-florestas-plantadas",
@@ -2293,7 +2345,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-insercao-da-arvore-na-propriedade-rural-do-bioma-cerrado",
@@ -2309,7 +2361,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-insercao-da-arvore-na-propriedade-rural-do-bioma-mata-atlantica",
@@ -2325,7 +2377,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-sistema-de-integracao-lavoura-pecuaria-floresta",
@@ -2342,7 +2394,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-introducao-aos-sistemas-de-ilpf",
@@ -2359,7 +2411,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-particularidades-dos-sistemas-ilpf-nos-biomas-brasileiros",
@@ -2376,7 +2428,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-producao-de-mudas-e-manejo-produtivo-na-silvicultura",
@@ -2391,7 +2443,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-sistemas-de-cultivo-na-silvicultura-e-projetos-florestais",
@@ -2406,7 +2458,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-protecao-de-nascentes",
@@ -2423,7 +2475,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-plano-de-prevencao-de-incendios-florestais-em-propriedades-rurais",
@@ -2439,7 +2491,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-prevencao-e-controle-do-fogo-na-agricultura",
@@ -2455,7 +2507,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-comportamento-do-fogo",
@@ -2471,7 +2523,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-elementos-de-paisagem-e-processos-ecologicos-do-bioma-cerrado",
@@ -2488,7 +2540,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-elementos-de-paisagem-e-processos-ecologicos-do-bioma-mata-atlantica",
@@ -2505,7 +2557,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-educacao-ambiental",
@@ -2520,7 +2572,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-saneamento-basico-para-o-meio-rural",
@@ -2536,7 +2588,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-tratamento-de-dejetos-animais",
@@ -2552,7 +2604,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-cultivo-do-cacau-em-sistemas-sustentaveis",
@@ -2568,7 +2620,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-manejo-de-pastagens",
@@ -2584,7 +2636,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-recuperacao-de-pastagens-degradadas",
@@ -2601,7 +2653,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-pastagens",
@@ -2617,7 +2669,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-nutricao-animal",
@@ -2632,7 +2684,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-melhoramento-genetico-animal",
@@ -2647,7 +2699,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-reproducao-animal",
@@ -2662,7 +2714,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-sanidade-animal-e-tecnologias-gerenciais",
@@ -2677,7 +2729,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-manejo-racional-e-bem-estar-de-bovinos",
@@ -2692,7 +2744,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-gestao-produtiva-da-bovinocultura-de-leite",
@@ -2707,7 +2759,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-manejo-produtivo-na-piscicultura",
@@ -2723,7 +2775,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-meliponicultura-criacao-e-manejo-de-abelhas-sem-ferrao",
@@ -2739,7 +2791,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-implantacao-e-utilizacao-da-palma-forrageira",
@@ -2755,7 +2807,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-producao-e-comercializacao-da-carne-ovina",
@@ -2770,7 +2822,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-gestao-da-empresa-rural",
@@ -2786,7 +2838,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-credito-rural",
@@ -2802,7 +2854,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-seguro-rural",
@@ -2817,7 +2869,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-sistema-de-informacoes-e-analise-economico-financeira-rural",
@@ -2833,7 +2885,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-mercado-e-comercializacao-de-produtos-agricolas",
@@ -2848,7 +2900,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-reforma-tributaria-impactos-e-estrategias-para-o-agro",
@@ -2864,7 +2916,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   },
   {
    "id": "senar-indicacao-geografica",
@@ -2879,7 +2931,7 @@
    "inscricao": "imediata",
    "inscricao_ate": null,
    "certificado": true,
-   "conferido": "2026-12-19"
+   "conferido": "2026-12-23"
   }
  ]
 }
