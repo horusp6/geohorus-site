@@ -30,7 +30,17 @@ async function rebrotaRestauracao(url) {
 }
 ```
 
+## 3. A partir da versão 0.4.0 (área real)
+O jogo passa a ler satélite e mapas direto do navegador. Só esta rota precisa liberar três endereços; `REB_CSP` continua igual para o `/rebrota/`.
+No fim do arquivo, ao lado da função:
+```js
+const RR_CSP = REB_CSP.replace(/connect-src [^;]*/, "connect-src 'self' https://planetarycomputer.microsoft.com https://geoservicos.ibge.gov.br https://power.larc.nasa.gov");
+```
+E, dentro de `rebrotaRestauracao`, trocar `'content-security-policy': REB_CSP` por `'content-security-policy': RR_CSP`.
+Se `REB_CSP` for declarada depois desta linha, o Worker dá erro ao salvar: ponha `RR_CSP` logo abaixo dela.
+
 ## Conferência depois de publicar
 - `/rebrota-restauracao/` abre com o título "Rebrota Restauração Ecológica", os ícones do menu aparecem e o botão "1 mês" faz o mês andar.
 - `/rebrota-restauracao/img/atlas.webp` vem com `content-type: image/webp`; `/rebrota-restauracao/LEIA-ME-site.md` dá 404.
+- "Trazer uma área real": um exemplo abre, e um KML de teste termina a leitura em até 1 minuto (confere a CSP).
 - `/`, `/rebrota/`, `/radar/` e `/mapa-editais/` continuam iguais. Se algo quebrar: Rollback.
