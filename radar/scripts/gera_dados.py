@@ -218,6 +218,17 @@ L += [
     "Escolha a rede e a estação.","https://snirh.apambiente.pt/",N,
     quem_en="Portuguese Environment Agency",texto_en="Rainfall, river, reservoir and water quality data for Portugal.", como_en="Choose network and station.", pais="pt"),
 ]
+# --- entrou na varredura de 25/12/2026 ---
+L += [
+ it("mapbiomas-agua-mensal","dados","agua",BR,"MapBiomas Água: superfície de água mês a mês","MapBiomas (rede de universidades, ONGs e empresas)",
+    "Mapa mensal da água de superfície do Brasil desde 1985, em Landsat de 30 m: açude, lagoa, rio e várzea que enchem e secam. Em dezembro de 2026 ganhou o Monitor da Água, painel com os meses mais recentes.",
+    "No Monitor da Água, veja o mês e o município; para baixar o mapa (GeoTIFF), use Downloads na plataforma do MapBiomas ou o asset no Google Earth Engine.","https://plataforma.agua.mapbiomas.org/","2026-12-25",
+    quem_en="MapBiomas (network of universities, NGOs and tech firms)",
+    nome_en="MapBiomas Water: monthly surface water",
+    texto_en="Monthly surface-water maps of Brazil since 1985 (Landsat, 30 m). Since December 2026 a Water Monitor dashboard shows the latest months.",
+    como_en="Browse the Water Monitor; download GeoTIFFs from the MapBiomas platform Downloads or the Earth Engine asset.",
+    aviso="Monitor da Água em versão beta.", aviso_en="The Water Monitor is in beta."),
+]
 # ---------------- SOLO E GEOLOGIA ----------------
 L += [
  it("geosgb","dados","solo",BR,"GeoSGB","Serviço Geológico do Brasil (SGB)",
@@ -351,6 +362,6 @@ TEMAS = {
 PAISES = {"ue":["União Europeia","European Union"], "mundo":["Mundo todo","Worldwide"], "pt":["Portugal","Portugal"], "es":["Espanha","Spain"]}
 saida = {
  "_como_editar": "Ferramentas GIS gratuitas e onde baixar dados abertos (aba 'Dados e ferramentas' do Radar). Lista-mãe = base GEO HORUS de fontes; aqui fica só o recorte 'onde baixar'. Só link oficial (governo, universidade, organismo internacional, agência espacial ou projeto aberto reconhecido). 'conferido' = data em que o link abriu; null = não conferido (a página mostra ⚠️). 'areas' = br/eu; 'pais' (Europa) = ue/pt/es. status 'em_breve' = sem link ainda. Gerado por scripts/gera_dados.py.",
- "atualizado": "2026-12-18", "temas": TEMAS, "paises": PAISES, "itens": L}
+ "atualizado": "2026-12-25", "temas": TEMAS, "paises": PAISES, "itens": L}
 json.dump(saida, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(len(L), "itens;", sum(1 for x in L if "br" in x["areas"]), "BR;", sum(1 for x in L if "eu" in x["areas"]), "EU;", sum(1 for x in L if x["conferido"] is None and x.get("status")!="em_breve"), "sem conferir")
