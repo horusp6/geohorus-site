@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-25T16:39Z",
+ "atualizado": "2026-12-25T18:00Z",
  "_aviso": "Gerado pelo robô radar/scripts/atualizar_radar.py. Não editar à mão: para tirar um item, use 'ocultar' em fontes.json.",
  "temas": {
   "restauracao": "Restauração",
@@ -18,19 +18,6 @@
   "desmatamento": "Deforestation and fire"
  },
  "noticias": [
-  {
-   "titulo": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
-   "link": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/",
-   "data": "2026-12-23",
-   "fonte": "nasa",
-   "fonte_nome": "NASA",
-   "temas": [
-    "geo"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "na"
-  },
   {
    "titulo": "A materialização dos sonhos: escolhas, coragem e ação para restaurar o mundo",
    "link": "https://oeco.org.br/analises/a-materializacao-dos-sonhos-escolhas-coragem-e-acao-para-restaurar-o-mundo/",
@@ -71,19 +58,6 @@
    "area": "br"
   },
   {
-   "titulo": "Copernicus Sentinel-3B unavailability notice for Lunar Calibration planned on 24 December 2026 [DOY 358]",
-   "link": "https://dataspace.copernicus.eu/news/2026-12-22-copernicus-sentinel-3b-unavailability-notice-lunar-calibration-planned-24-december",
-   "data": "2026-12-22",
-   "fonte": "cdse",
-   "fonte_nome": "Copernicus Data Space",
-   "temas": [
-    "geo"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "eu"
-  },
-  {
    "titulo": "Pará quer mais 14 milhões de cabeças de gado, mas não avança na rastreabilidade desses animais",
    "link": "https://oeco.org.br/reportagens/para-quer-mais-14-milhoes-de-cabecas-de-gado-mas-nao-avanca-na-rastreabilidade-desses-animais/",
    "data": "2026-12-21",
@@ -94,19 +68,6 @@
    ],
    "regiao": false,
    "chamada": false,
-   "area": "br"
-  },
-  {
-   "titulo": "Empresa apoiada pelo Governo de Alagoas leva segundo lugar em prêmio nacional",
-   "link": "https://www.fapeal.br/2026/12/micelium-premiada-finep/",
-   "data": "2026-12-21",
-   "fonte": "fapeal",
-   "fonte_nome": "FAPEAL",
-   "temas": [
-    "editais"
-   ],
-   "regiao": true,
-   "chamada": true,
    "area": "br"
   },
   {
@@ -121,19 +82,6 @@
    "regiao": false,
    "chamada": false,
    "area": "br"
-  },
-  {
-   "titulo": "Copernicus Sentinel-1D Data Unavailability on 18 December 2026",
-   "link": "https://dataspace.copernicus.eu/news/2026-12-21-copernicus-sentinel-1d-data-unavailability-18-december-2026",
-   "data": "2026-12-21",
-   "fonte": "cdse",
-   "fonte_nome": "Copernicus Data Space",
-   "temas": [
-    "geo"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "eu"
   },
   {
    "titulo": "Ibama e Sesai realizam ação conjunta para avaliar a qualidade da água do rio Bacajá, no Pará",
@@ -154,19 +102,6 @@
    "data": "2026-12-19",
    "fonte": "agbrasil",
    "fonte_nome": "Agência Brasil (EBC)",
-   "temas": [
-    "editais"
-   ],
-   "regiao": false,
-   "chamada": true,
-   "area": "br"
-  },
-  {
-   "titulo": "Startup paranaense apoiada pela Fundação Araucária é finalista nacional no Prêmio Finep de Inovação 2026",
-   "link": "https://www.fappr.pr.gov.br/Noticia/Startup-paranaense-apoiada-pela-Fundacao-Araucaria-e-finalista-nacional-no-Premio-Finep-de",
-   "data": "2026-12-18",
-   "fonte": "fappr",
-   "fonte_nome": "Fundação Araucária (Paraná)",
    "temas": [
     "editais"
    ],
@@ -289,19 +224,6 @@
    ],
    "regiao": false,
    "chamada": false,
-   "area": "br"
-  },
-  {
-   "titulo": "Prêmio Jovem Cientista: mulheres vencem nas três categorias",
-   "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/premio-jovem-cientista-mulheres-vencem-nas-tres-categorias",
-   "data": "2026-12-17",
-   "fonte": "agbrasil",
-   "fonte_nome": "Agência Brasil (EBC)",
-   "temas": [
-    "editais"
-   ],
-   "regiao": false,
-   "chamada": true,
    "area": "br"
   },
   {
@@ -461,19 +383,6 @@
    "area": "br"
   },
   {
-   "titulo": "following Copernicus Sentinel-3A unavailability notice for IP Manoeuvre #168 planned on 16/12/2026 [DOY 350]",
-   "link": "https://dataspace.copernicus.eu/news/2026-12-15-following-copernicus-sentinel-3a-unavailability-notice-ip-manoeuvre-168-planned",
-   "data": "2026-12-15",
-   "fonte": "cdse",
-   "fonte_nome": "Copernicus Data Space",
-   "temas": [
-    "geo"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "eu"
-  },
-  {
    "titulo": "Região Norte passa de 100 dias sob ondas de calor em 2024, o maior total desde 1985",
    "link": "https://brasil.mapbiomas.org/regiao-norte-passa-de-100-dias-sob-ondas-de-calor-em-2024-o-maior-total-desde-1985/",
    "data": "2026-12-15",
@@ -485,32 +394,6 @@
    "regiao": false,
    "chamada": false,
    "area": "br"
-  },
-  {
-   "titulo": "O problema é que o Brasil ainda precisa de Marina Silva",
-   "link": "https://oeco.org.br/analises/o-problema-e-que-o-brasil-ainda-precisa-de-marina-silva/",
-   "data": "2026-12-15",
-   "fonte": "oeco",
-   "fonte_nome": "((o))eco",
-   "temas": [
-    "desmatamento"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "br"
-  },
-  {
-   "titulo": "NOAA academic partnership program honors the legacy of Congressman José E. Serrano",
-   "link": "https://www.noaa.gov/office-education/epp-msi/news/noaa-academic-partnership-program-honors-legacy-of-congressman-jos-e-serrano",
-   "data": "2026-12-15",
-   "fonte": "noaa",
-   "fonte_nome": "NOAA",
-   "temas": [
-    "restauracao"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "na"
   },
   {
    "titulo": "Many Shades of Lake Magadi",
@@ -526,32 +409,6 @@
    "area": "na"
   },
   {
-   "titulo": "Great Egret at NASA Kennedy",
-   "link": "https://www.nasa.gov/image-article/great-egret-at-nasa-kennedy/",
-   "data": "2026-12-15",
-   "fonte": "nasa-earth",
-   "fonte_nome": "NASA Earth",
-   "temas": [
-    "restauracao"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "na"
-  },
-  {
-   "titulo": "Copernicus Sentinel-3B unavailability notice for IP Manoeuvre #170 planned on 16/12/2026 [DOY 350]",
-   "link": "https://dataspace.copernicus.eu/news/2026-12-15-copernicus-sentinel-3b-unavailability-notice-ip-manoeuvre-170-planned-16122026-doy",
-   "data": "2026-12-15",
-   "fonte": "cdse",
-   "fonte_nome": "Copernicus Data Space",
-   "temas": [
-    "geo"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "eu"
-  },
-  {
    "titulo": "Conama abre consulta pública para ampliar transparência do licenciamento ambiental",
    "link": "https://oeco.org.br/salada-verde/conama-abre-consulta-publica-para-ampliar-transparencia-do-licenciamento-ambiental/",
    "data": "2026-12-15",
@@ -563,19 +420,6 @@
    "regiao": false,
    "chamada": false,
    "area": "br"
-  },
-  {
-   "titulo": "Canada invests in critical minerals recovery from historic mine sites in New Brunswick",
-   "link": "https://www.canada.ca/en/natural-resources-canada/news/2026/12/canada-invests-in-critical-minerals-recovery-from-historic-mine-sites-in-new-brunswick.html",
-   "data": "2026-12-15",
-   "fonte": "nrcan",
-   "fonte_nome": "Natural Resources Canada",
-   "temas": [
-    "restauracao"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "na"
   },
   {
    "titulo": "Fazendeiros são multados em R$108,8 milhões por queimadas e entram na mira do MPF no Pará",
@@ -734,19 +578,6 @@
    "area": "br"
   },
   {
-   "titulo": "Copernicus Sentinel-5 Precursor (S5P) – UPAS processor v3.0.2 operational switch",
-   "link": "https://dataspace.copernicus.eu/news/2026-12-10-copernicus-sentinel-5-precursor-s5p-upas-processor-v302-operational-switch",
-   "data": "2026-12-10",
-   "fonte": "cdse",
-   "fonte_nome": "Copernicus Data Space",
-   "temas": [
-    "geo"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "eu"
-  },
-  {
    "titulo": "Chamada aberta para serviço para criação de conteúdo e design para mídias sociais e comunicação digital",
    "link": "https://observatorioflorestal.org.br/chamada-aberta-para-servico-para-criacao-de-conteudo-e-design-para-midias-sociais-e-comunicacao-digital/",
    "data": "2026-12-10",
@@ -791,8 +622,7 @@
    "fonte": "nasa-earth",
    "fonte_nome": "NASA Earth",
    "temas": [
-    "geo",
-    "desmatamento"
+    "geo"
    ],
    "regiao": false,
    "chamada": false,
@@ -1067,9 +897,9 @@
    "area": "br"
   },
   {
-   "titulo": "Copernicus Sentinel-3A unavailability notice for IP Manoeuvre #167 planned on 03/12/2026 [DOY 337]",
-   "link": "https://dataspace.copernicus.eu/news/2026-12-2-copernicus-sentinel-3a-unavailability-notice-ip-manoeuvre-167-planned-03122026-doy",
-   "data": "2026-12-02",
+   "titulo": "Sentinel-5P O3 and CLOUD: UPAS 3.0.1 QA Value Issue and Temporary Filtering Recommendations until UPAS 3.0.2 Deployment",
+   "link": "https://dataspace.copernicus.eu/news/2026-11-30-sentinel-5p-o3-and-cloud-upas-301-qa-value-issue-and-temporary-filtering",
+   "data": "2026-11-30",
    "fonte": "cdse",
    "fonte_nome": "Copernicus Data Space",
    "temas": [
@@ -1093,6 +923,32 @@
    "area": "eu"
   },
   {
+   "titulo": "Planejamento Estratégico 2026-2029: Pacto se reúne para construir os próximos passos do movimento",
+   "link": "https://pactomataatlantica.org.br/planejamento-estrategico-2026-2029-pacto-se-reune-para-construir-os-proximos-passos-do-movimento/",
+   "data": "2026-11-25",
+   "fonte": "pacto",
+   "fonte_nome": "Pacto pela Restauração da Mata Atlântica",
+   "temas": [
+    "restauracao"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Pacto realiza capacitação de Regeneração Natural Assistida na região Nordeste",
+   "link": "https://pactomataatlantica.org.br/pacto-realiza-capacitacao-de-regeneracao-natural-assistida-na-regiao-nordeste/",
+   "data": "2026-11-25",
+   "fonte": "pacto",
+   "fonte_nome": "Pacto pela Restauração da Mata Atlântica",
+   "temas": [
+    "restauracao"
+   ],
+   "regiao": true,
+   "chamada": false,
+   "area": "br"
+  },
+  {
    "titulo": "Hurricane season wrap-up: El Nino fueled record number of Pacific storms but calmed Atlantic",
    "link": "https://www.noaa.gov/news-release/hurricane-season-wrap-up-el-nino-fueled-record-number-of-pacific-storms-but-calmed-atlantic",
    "data": "2026-11-24",
@@ -1104,6 +960,33 @@
    "regiao": false,
    "chamada": false,
    "area": "na"
+  },
+  {
+   "titulo": "Florestas que geram valor: painel debate CRA, certificação e serviços ecossistêmicos no III Seminário de Incentivos Econômicos para a Conservação da Natureza",
+   "link": "https://observatorioflorestal.org.br/florestas-que-geram-valor-painel-debate-cra-certificacao-e-servicos-ecossistemicos-no-iii-seminario-de-incentivos-economicos-para-a-conservacao-da-natureza/",
+   "data": "2026-11-19",
+   "fonte": "ocf",
+   "fonte_nome": "Observatório do Código Florestal",
+   "temas": [
+    "restauracao",
+    "car"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "New Copernicus Catalogue CSV interface",
+   "link": "https://dataspace.copernicus.eu/news/2026-11-17-new-copernicus-catalogue-csv-interface",
+   "data": "2026-11-18",
+   "fonte": "cdse",
+   "fonte_nome": "Copernicus Data Space",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "eu"
   },
   {
    "titulo": "2025 fire season: official data from 35 countries show how record season unfolded",
@@ -1143,16 +1026,22 @@
    "regiao": false,
    "chamada": false,
    "area": "eu"
+  },
+  {
+   "titulo": "Secretaria Estadual de Meio Ambiente lança edital de R$ 500 mil para fortalecer o turismo de observação de vida silvestre",
+   "link": "https://semas.pe.gov.br/secretaria-estadual-de-meio-ambiente-lanca-edital-de-r-500-mil-para-fortalecer-o-turismo-de-observacao-de-vida-silvestre-2/",
+   "data": "2026-10-28",
+   "fonte": "semas-pe",
+   "fonte_nome": "Semas Pernambuco",
+   "temas": [
+    "editais"
+   ],
+   "regiao": true,
+   "chamada": true,
+   "area": "br"
   }
  ],
  "editais_para_conferir": [
-  {
-   "titulo": "Empresa apoiada pelo Governo de Alagoas leva segundo lugar em prêmio nacional",
-   "link": "https://www.fapeal.br/2026/12/micelium-premiada-finep/",
-   "data": "2026-12-21",
-   "fonte_nome": "FAPEAL",
-   "visto_em": "2026-12-22"
-  },
   {
    "titulo": "Finep lança edital de R$ 50 milhões para cooperativas de reciclagem",
    "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/finep-lanca-edital-de-r-50-milhoes-para-cooperativas-de-reciclagem",
@@ -1161,25 +1050,11 @@
    "visto_em": "2026-12-19"
   },
   {
-   "titulo": "Startup paranaense apoiada pela Fundação Araucária é finalista nacional no Prêmio Finep de Inovação 2026",
-   "link": "https://www.fappr.pr.gov.br/Noticia/Startup-paranaense-apoiada-pela-Fundacao-Araucaria-e-finalista-nacional-no-Premio-Finep-de",
-   "data": "2026-12-18",
-   "fonte_nome": "Fundação Araucária (Paraná)",
-   "visto_em": "2026-12-18"
-  },
-  {
    "titulo": "A Fapesc Comunica a Segunda RETIFICAÇÃO ao Edital de Chamada Pública FAPESC/CNPQ/CAPES n.º 055/2026 Programa de Apoio à Fixação de Doutores no Brasil – PROFIX-CB",
    "link": "https://fapesc.sc.gov.br/a-fapesc-comunica-a-segunda-retificacao-ao-edital-de-chamada-publica-fapesc-cnpq-capes-n-o-055-2026-programa-de-apoio-a-fixacao-de-doutores-no-brasil-profix-cb/",
    "data": "2026-12-17",
    "fonte_nome": "Fapesc (Santa Catarina)",
    "visto_em": "2026-12-18"
-  },
-  {
-   "titulo": "Prêmio Jovem Cientista: mulheres vencem nas três categorias",
-   "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/premio-jovem-cientista-mulheres-vencem-nas-tres-categorias",
-   "data": "2026-12-17",
-   "fonte_nome": "Agência Brasil (EBC)",
-   "visto_em": "2026-12-17"
   },
   {
    "titulo": "Bahia Filmes lança três editais para fomentar o setor audiovisual baiano",
@@ -1268,20 +1143,6 @@
  ],
  "videos": [
   {
-   "titulo": "U.S. Spacewalk 102",
-   "link": "https://www.youtube.com/watch?v=0ZozwjqRTt4",
-   "data": "2026-12-24",
-   "fonte": "yt-nasa",
-   "fonte_nome": "NASA",
-   "temas": [
-    "restauracao"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "na",
-   "video_id": "0ZozwjqRTt4"
-  },
-  {
    "titulo": "NASA: Best of 2026",
    "link": "https://www.youtube.com/watch?v=blvm-NcYuoA",
    "data": "2026-12-22",
@@ -1336,20 +1197,6 @@
    "chamada": false,
    "area": "eu",
    "video_id": "Y4-I-_FLO8w"
-  },
-  {
-   "titulo": "Explore Aram Chaos on Mars with Mars Express",
-   "link": "https://www.youtube.com/watch?v=Q4gZugJKY0o",
-   "data": "2026-12-16",
-   "fonte": "yt-esa",
-   "fonte_nome": "European Space Agency",
-   "temas": [
-    "geo"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "eu",
-   "video_id": "Q4gZugJKY0o"
   },
   {
    "titulo": "Conexões entre território e atmosfera | MapBiomas Atmosfera",
@@ -1462,19 +1309,6 @@
    "chamada": true,
    "area": "br",
    "video_id": "QRGl73rqIW0"
-  },
-  {
-   "titulo": "Uso de imagens na composição das estatísticas",
-   "link": "https://www.youtube.com/watch?v=YsKeXxkOsgE",
-   "data": "2026-12-04",
-   "fonte": "yt-ibge",
-   "fonte_nome": "IBGE",
-   "temas": [
-    "geo"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "video_id": "YsKeXxkOsgE"
   },
   {
    "titulo": "Mineração no Brasil: dos dados históricos aos alertas em tempo real",
@@ -1654,7 +1488,7 @@
   },
   {
    "fonte": "fapeal",
-   "itens": 3
+   "itens": 2
   },
   {
    "fonte": "funbio",
@@ -1686,7 +1520,7 @@
   },
   {
    "fonte": "jrc",
-   "itens": 3
+   "itens": 2
   },
   {
    "fonte": "ec-ri",
@@ -1698,19 +1532,19 @@
   },
   {
    "fonte": "nasa-earth",
-   "itens": 3
+   "itens": 2
   },
   {
    "fonte": "nasa",
-   "itens": 1
+   "itens": 0
   },
   {
    "fonte": "noaa",
-   "itens": 3
+   "itens": 1
   },
   {
    "fonte": "nrcan",
-   "itens": 1
+   "itens": 0
   },
   {
    "fonte": "cfs",
@@ -1785,8 +1619,24 @@
    "itens": 0
   },
   {
+   "fonte": "fundect",
+   "itens": 0
+  },
+  {
+   "fonte": "semadesc-ms",
+   "itens": 0
+  },
+  {
+   "fonte": "fcms",
+   "itens": 0
+  },
+  {
+   "fonte": "sead-ms",
+   "itens": 0
+  },
+  {
    "fonte": "fappr",
-   "itens": 2
+   "itens": 1
   },
   {
    "fonte": "iat-pr",
@@ -1849,6 +1699,10 @@
    "itens": 0
   },
   {
+   "fonte": "fas",
+   "itens": 0
+  },
+  {
    "fonte": "yt-mapbiomas",
    "itens": 8
   },
@@ -1870,33 +1724,12 @@
   },
   {
    "fonte": "yt-esa",
-   "itens": 2
+   "itens": 0
   },
   {
    "fonte": "yt-nasa",
-   "itens": 2
+   "itens": 1
   }
  ],
- "fontes_erro": [
-  {
-   "fonte": "fundect",
-   "motivo": "URLError: <urlopen error timed out>"
-  },
-  {
-   "fonte": "semadesc-ms",
-   "motivo": "URLError: <urlopen error timed out>"
-  },
-  {
-   "fonte": "fcms",
-   "motivo": "URLError: <urlopen error timed out>"
-  },
-  {
-   "fonte": "sead-ms",
-   "motivo": "URLError: <urlopen error timed out>"
-  },
-  {
-   "fonte": "fas",
-   "motivo": "HTTPError: HTTP Error 403: Forbidden"
-  }
- ]
+ "fontes_erro": []
 }
