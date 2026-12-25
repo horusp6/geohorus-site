@@ -36,6 +36,69 @@
   "Imagens históricas",
   "Mapas e relevo (Brasil e mundo)"
  ],
+ "pacotes": [
+  {
+   "nome": "CAR, APP e marco de 2008",
+   "descricao": "Rios, nascentes e APP (FBDS), imagem do marco de 22/07/2008, imagem recente, declividade, UCs e bioma.",
+   "ids": [
+    "fbds_hidrografia",
+    "fbds_app_uso",
+    "ibge_drenagem",
+    "landsat_marco_2008",
+    "s2_l2a_recente",
+    "inpe_topodata",
+    "mma_cnuc",
+    "ibge_biomas"
+   ]
+  },
+  {
+   "nome": "Imagem de satélite mais nova",
+   "descricao": "Sentinel-2 e HLS sem nuvem na área, com NDVI, e o radar Sentinel-1 (enxerga através da nuvem).",
+   "ids": [
+    "s2_l2a_recente",
+    "hls_recente",
+    "s1_rtc_recente"
+   ]
+  },
+  {
+   "nome": "Licenciamento ambiental",
+   "descricao": "UCs, áreas prioritárias, cavernas, bioma, vegetação, risco geológico, desmatamento, mineração e outorgas.",
+   "ids": [
+    "mma_cnuc",
+    "icmbio_areas_prioritarias",
+    "icmbio_cavernas",
+    "ibge_biomas",
+    "ibge_vegetacao",
+    "sgb_suscetibilidade",
+    "inpe_prodes",
+    "anm_processos",
+    "ana_outorgas"
+   ]
+  },
+  {
+   "nome": "Relevo e água",
+   "descricao": "Modelos de relevo, declividade, rios, bacias e água superficial desde 1984.",
+   "ids": [
+    "cop_dem30",
+    "inpe_topodata",
+    "nasadem",
+    "ibge_drenagem",
+    "ibge_ottobacias",
+    "jrc_agua"
+   ]
+  },
+  {
+   "nome": "Uso do solo e floresta",
+   "descricao": "Uso do solo (Esri e ESA), floresta por radar (ALOS), perda florestal (Hansen) e desmatamento PRODES.",
+   "ids": [
+    "esri_lulc_anual",
+    "esa_worldcover",
+    "alos_fnf",
+    "hansen_gfc",
+    "inpe_prodes"
+   ]
+  }
+ ],
  "fontes": [
   {
    "id": "ibge_municipios",
@@ -938,8 +1001,9 @@
    "titulo": "Landsat Collection 2 Level-2 (Landsat 5 TM / Landsat 7 ETM+)",
    "palavras": "car marco temporal 2008 código florestal área consolidada app reserva legal histórico landsat 5",
    "abrangencia": "mundo",
-   "descricao": "Cena mais limpa na sua área o mais perto possível de 22/07/2008 (art. 3º, IV, da Lei 12.651/2012), dando preferência ao Landsat 5. Landsat 7 depois de 2003 tem listras sem dado (falha do SLC).",
-   "adicionado": "2026-12-25"
+   "descricao": "Cena mais limpa na sua área o mais perto possível de 22/07/2008 (art. 3º, IV, da Lei 12.651/2012), dando preferência ao Landsat 5. Landsat 7 depois de 2003 tem listras sem dado (falha do SLC). Se nenhuma cena sozinha estiver limpa, junta até 8 cenas da janela: cada pixel vem da data mais perto do marco sem nuvem (as datas usadas vão no relatório).",
+   "adicionado": "2026-12-25",
+   "preencher": true
   },
   {
    "id": "esri_lulc_anual",
