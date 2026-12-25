@@ -389,7 +389,7 @@ function tickMusica(){const c=AU.ctx;if(!c||!AU.on||c.state!=='running')return;c
   if(S.perc&&S.perc[i%8])ruido(t,.07,.1,i%8===0?300:1600);
   if(S.aves&&Math.random()<.035){const f=2300+Math.random()*1500;nota(f,t,.05,'sine',.025);nota(f*1.26,t+.07,.05,'sine',.025)}
   AU.next+=dur;AU.step++}}
-function sfx(k){const c=AU.ctx;if(!c||!AU.on)return;const t=c.currentTime+.01;
+function sfx(k){const c=AU.ctx;if(!c||!AU.on)return;if(typeof somToca==='function'&&somToca(k))return;const t=c.currentTime+.01;
  if(k==='regar')ruido(t,.45,.14,2600);
  else if(k==='coleta'){nota(n2f(76),t,.08,'square',.06);nota(n2f(83),t+.07,.12,'square',.06)}
  else if(k==='venda'){nota(n2f(88),t,.08,'square',.05);nota(n2f(93),t+.08,.22,'square',.05)}
