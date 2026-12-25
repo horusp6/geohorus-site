@@ -21,7 +21,7 @@ database_id = "COLAR_AQUI_O_ID_DO_D1"   # aparece ao criar o banco: wrangler d1 
 [vars]
 SITE = "https://geohorus.com"
 EDITAIS_URL = "https://raw.githubusercontent.com/horusp6/geohorus-site/main/mapa-editais/editais.json"
-REMETENTE = "alertas@geohorus.com"
+REMETENTE = "editais@alertas.geohorus.com"
 REMETENTE_NOME = "GEO HORUS · Alerta de editais"
 LIMITE_DIA = "280"          # Brevo grátis = 300 e-mails/dia; sobra margem para as confirmações
 ACEITE_VERSAO = "2026-12-21"

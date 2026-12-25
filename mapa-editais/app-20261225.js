@@ -82,6 +82,8 @@ function ics(e){const t=x=>String(x).replace(/[\\;,]/g,c=>'\\'+c).replace(/\n/g,
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));a.download='prazo-'+e.id+'.ics';
   document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
 const agenda=e=>e.status==='aberto'&&e.prazo?`<a class="btn" href="${esc(gcal(e))}" target="_blank" rel="noopener">Pôr no Google Agenda</a><button class="btn ics" type="button">Baixar .ics</button>`:'';
+/* ajuda: abre o WhatsApp da GEO HORUS já com o nome do edital (só para edital aberto ou contínuo) */
+const ajuda=e=>isOpen(e)?`<a class="btn wa" href="https://wa.me/5582988537763?text=${encodeURIComponent('Olá! Vi no mapa da GEO HORUS o edital "'+(e.nome||e.curto||'')+'" e quero ajuda para participar.')}" target="_blank" rel="noopener">Quero ajuda com este edital</a>`:'';
 const diasTag=e=>{const f=falta(e);return f?`<span class="dl${dias(e)<=7?' hot':''}">${f}</span>`:'';};
 const LIST={}; Object.entries(E.listas||{}).forEach(([k,byUf])=>{LIST[k]=new Set();Object.entries(byUf).forEach(([u,ms])=>ms.forEach(m=>LIST[k].add(u+'|'+norm(m))));});
 const inList=(k,uf,m)=>LIST[k]&&LIST[k].has(uf+'|'+norm(m));
@@ -112,6 +114,7 @@ const MUNL=Object.values(MUNS);
 R.forEach(r=>{r.ed=ED.filter(e=>serve(e,r.uf,r.m,r.b)).map(e=>e.id);r.open=r.ed.filter(id=>isOpen(EDB[id]));});
 document.getElementById('eyebrow').textContent=UFL.length+' estados · editais conferidos em '+dbr(atual);
 const st={uf:'ALL',types:new Set(['I','T']),tt:new Set(['restauracao']),q:'',ed:'',quem:'',ind:'none',chosen:false,fundo:'sat',lyr:{veg:false,rios:false,nasc:false,apcb:false,uc:false,ti:true,semi:false,rec:false,pasto:false,emb:false,estr:false,nomes:true}};
+window.GH_ST=st; // o alerta por e-mail (fim do arquivo) lê estado, tipos e público escolhidos
 /* chave nova (15/12): o mapa abre leve para todo mundo, só com as comunidades (pedido do Paulo) */
 const KEY='gh-mapa-editais5';
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s){st.ind=s.ind||'none'; if(s.types&&s.types.length) st.types=new Set(s.types); if(s.lyr) Object.assign(st.lyr,s.lyr); if(s.uf&&(s.uf==='ALL'||UFI[s.uf])) st.uf=s.uf; if(s.ed==='*') st.ed='*'; if(s.fundo==='sat'||s.fundo==='mapa') st.fundo=s.fundo; if(Array.isArray(s.tt)){const t=s.tt.filter(k=>TIPN[k]); if(t.length) st.tt=new Set(t);}}}catch(e){}
@@ -453,13 +456,29 @@ const edlist=document.getElementById('edlist');
   const d=document.createElement('article');d.className='ed';d._e=e;
   d.innerHTML=`<span class="st ${e.status}">${STL[e.status]}</span>${diasTag(e)}${tipTxt(e)}<h3>${esc(e.nome)}</h3>
   <dl><dt>Prazo</dt><dd>${esc(e.prazo_txt)}</dd><dt>Valor</dt><dd>${esc(e.valor)}</dd><dt>Quem pode</dt><dd>${esc(e.quem)}${pubTxt(e)}</dd><dt>Onde</dt><dd>${esc(e.onde_txt)}</dd><dt>Financia</dt><dd>${esc(e.financiador)}</dd></dl>
-  <div class="acts">${isOpen(e)&&n&&!soGov(e)?`<button class="btn" type="button">Ver ${fmt(n)} comunidades no mapa</button>`:''}<a class="btn" href="${esc(e.link)}" target="_blank" rel="noopener">Fonte oficial</a>${agenda(e)}</div>
+  <div class="acts">${isOpen(e)&&n&&!soGov(e)?`<button class="btn" type="button">Ver ${fmt(n)} comunidades no mapa</button>`:''}<a class="btn" href="${esc(e.link)}" target="_blank" rel="noopener">Fonte oficial</a>${agenda(e)}${ajuda(e)}</div>
   <div class="src">Fonte: ${esc(e.fonte)} · conferido em ${dbr(e.conferido)}</div>`;
   const bt=d.querySelector('button:not(.ics)'); if(bt) bt.onclick=()=>{st.ed=e.id;tiposDe(e).forEach(k=>st.tt.add(k));setQuem(st.quem);st.uf='ALL';syncUI();setTab('c');render(true);};
   const bi=d.querySelector('button.ics'); if(bi) bi.onclick=()=>ics(e);
   edlist.appendChild(d);
 });
 edlist.before(quemBar('q1',true));
+/* ---------- Dinheiro no estado: fontes permanentes (estados.json) ---------- */
+let DIN=null, dinLoading=false;
+const DINT=[['credito','Crédito (empréstimo)'],['pesquisa','Pesquisa e extensão'],['prefeitura','Para a prefeitura'],['psa','Pagamento por serviços ambientais'],['cultura','Cultura']];
+function renderDin(){
+  const box=document.getElementById('dinest'); if(!box) return;
+  if(st.uf==='ALL'){box.innerHTML='<p class="dinhint">Escolha um estado para ver também os bancos, fundos e programas permanentes dele (crédito, pesquisa, ICMS Ecológico).</p>';return;}
+  if(!DIN){ if(!dinLoading){dinLoading=true;fetch('estados.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{DIN=j||{ufs:{}};renderDin();}).catch(()=>{DIN={ufs:{}};});} box.innerHTML='';return; }
+  const L=(DIN.ufs||{})[st.uf]||[]; const nome=UFI[st.uf]?UFI[st.uf].nome:st.uf;
+  if(!L.length){box.innerHTML='';return;}
+  let h=`<details class="din"><summary>Dinheiro em ${esc(nome)}: fontes permanentes <small>(${L.length})</small></summary>`;
+  DINT.forEach(([k,lab])=>{const it=L.filter(x=>x.t===k); if(!it.length) return;
+    h+=`<h4>${lab}</h4><ul>`+it.map(x=>`<li>${x.l?`<a href="${esc(x.l)}" target="_blank" rel="noopener">${esc(x.n)}</a>`:`<b>${esc(x.n)}</b>`}<br>${esc(x.d)}${x.fonte?`<br><span class="src2">Fonte: ${esc(x.fonte)}</span>`:''}${x.conferir?(x.l?'<br><span class="warn">⚠️ o site não abriu para nós em 17/12; confira o endereço</span>':'<br><span class="warn">⚠️ não achamos o site oficial; procure pelo nome</span>'):''}</li>`).join('')+'</ul>';});
+  h+=`<p class="nt">Não são editais com prazo: são fontes fixas do estado. As regras mudam; confira no site oficial. Atualizado em ${dbr(DIN.atualizado)}.</p></details>`;
+  box.innerHTML=h;
+}
+renderDin();
 
 /* ---------- aba camadas ---------- */
 const DET=UFL.filter(u=>(UFI[u].camadas||[]).includes('rios')).join(', ')||'nenhum';
@@ -524,7 +543,7 @@ const eBox=document.getElementById('edchips');
 [['','Qualquer'],['*','Algum aberto agora'],...ED.filter(isOpen).filter(e=>R.some(r=>r.ed.includes(e.id))).map(e=>[e.id,e.curto])].forEach(([k,l])=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=l;b.dataset.k=k;b.onclick=()=>{st.ed=k;save();syncUI();segNow();render(false)};eBox.appendChild(b);});
 document.getElementById('q').addEventListener('focus',carregarGaz,{once:true});
 let tmr;document.getElementById('q').oninput=e=>{clearTimeout(tmr);tmr=setTimeout(()=>{st.q=e.target.value;render(st.q.trim()?'q':false)},250)};
-function syncUI(){
+function syncUI(){ try{renderDin();}catch(e){console.error(e);}
   ufSel.value=st.uf;
   eBox.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===st.ed));
   TYPES.forEach(t=>document.getElementById('t-'+t.k).checked=st.types.has(t.k));
@@ -682,7 +701,7 @@ function initEdModal(){
   const row=(e,isOld)=>{const n=R.filter(r=>r.ed.includes(e.id)).length; const d=document.createElement('article');d.className='er'+(isOld?' old':'');d._e=e;
     d.innerHTML=`<h3>${esc(e.nome)}</h3><span class="st ${e.status}">${isOld?'Encerrado':STL[e.status]}</span>${tipTxt(e)}
     <div class="meta"><b>Prazo:</b> ${esc(e.prazo_txt)}${isOld?'':' '+diasTag(e)}<br><b>Valor:</b> ${esc(e.valor)}<br><b>Quem pode:</b> ${esc(e.quem)}${pubTxt(e)||'<br>'}<b>Onde:</b> ${esc(e.onde_txt)}</div>
-    <div class="acts">${!isOld&&isOpen(e)&&n?`<button class="btn" type="button">Ver ${fmt(n)} lugares no mapa</button>`:''}<a class="btn" href="${esc(e.link)}" target="_blank" rel="noopener">Fonte oficial</a>${isOld?'':agenda(e)}</div>`;
+    <div class="acts">${!isOld&&isOpen(e)&&n?`<button class="btn" type="button">Ver ${fmt(n)} lugares no mapa</button>`:''}<a class="btn" href="${esc(e.link)}" target="_blank" rel="noopener">Fonte oficial</a>${isOld?'':agenda(e)+ajuda(e)}</div>`;
     const bi=d.querySelector('button.ics'); if(bi) bi.onclick=()=>ics(e);
     const bt=d.querySelector('button:not(.ics)'); if(bt) bt.onclick=()=>{st.ed=e.id;tiposDe(e).forEach(k=>st.tt.add(k));st.uf='ALL';st.types=new Set(['A','Q','T','I']);st.chosen=true;save();setQuem(st.quem);syncUI();segNow();setTab('c');M.hidden=true;render(true);};
     return d;};
@@ -697,3 +716,58 @@ function initEdModal(){
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!M.hidden) M.hidden=true;});
 }
 }
+
+/* ---------- Alerta por e-mail (grátis). Desligado enquanto a chave do Turnstile não for colada. ---------- */
+(function(){
+  const SITEKEY='0x4AAAAAAHBnPjrpMKTsu2y_'; // chave PÚBLICA do Turnstile (widget "Alerta de editais", geohorus.com); não é segredo
+  const API='/api/alertas/inscrever';
+  const ON=!/^COLAR/.test(SITEKEY);
+  const $=id=>document.getElementById(id);
+  const M=$('almodal'); if(!M) return;
+  const btns=[$('btn-alerta'),$('cta-alerta')].filter(Boolean);
+  if(!ON||EMBED){btns.forEach(b=>b.hidden=true);return;}
+  btns.forEach(b=>{b.hidden=false;b.addEventListener('click',abrir);});
+  let token='', wid=null, carregando=null;
+  function turnstile(){
+    if(window.turnstile) return Promise.resolve(window.turnstile);
+    if(carregando) return carregando;
+    carregando=new Promise((ok,erro)=>{const sc=document.createElement('script');
+      sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';sc.async=true;
+      sc.onload=()=>ok(window.turnstile);sc.onerror=()=>{carregando=null;erro(new Error('turnstile'));};document.head.appendChild(sc);});
+    return carregando;
+  }
+  function msg(t,ok){const m=$('al-msg');m.textContent=t;m.className='almsg'+(ok?' ok':t?' err':'');}
+  function abrir(){
+    const S=window.GH_ST||{};
+    if(S.uf&&S.uf!=='ALL'&&$('al-uf').querySelector('option[value="'+S.uf+'"]')) $('al-uf').value=S.uf;
+    if(S.tt) M.querySelectorAll('input[name="al-tipo"]').forEach(c=>c.checked=S.tt.has(c.value));
+    if(S.quem!==undefined) $('al-quem').value=S.quem||'';
+    msg('');M.hidden=false;$('al-email').focus();
+    turnstile().then(t=>{ if(wid===null) wid=t.render('#al-ts',{sitekey:SITEKEY,language:'pt-br',callback:v=>{token=v;},'expired-callback':()=>{token='';}}); })
+      .catch(()=>msg('Não consegui carregar a verificação anti-robô. Confira a internet e tente de novo.'));
+  }
+  function fechar(){M.hidden=true;}
+  $('al-x').addEventListener('click',fechar);
+  M.addEventListener('click',ev=>{if(ev.target===M)fechar();});
+  document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!M.hidden)fechar();});
+  $('al-form').addEventListener('submit',async ev=>{
+    ev.preventDefault();
+    const email=$('al-email').value.trim();
+    if(!/^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i.test(email)) return msg('Confira o e-mail.');
+    const tipos=[...M.querySelectorAll('input[name="al-tipo"]:checked')].map(c=>c.value);
+    if(!tipos.length) return msg('Marque pelo menos um tipo de edital.');
+    if(!$('al-ok').checked) return msg('Para receber, marque que leu o aviso de privacidade.');
+    if(!token) return msg('Espere a verificação anti-robô terminar (alguns segundos) e tente de novo.');
+    const uf=$('al-uf').value, go=$('al-go');
+    go.disabled=true;msg('Enviando…');
+    try{
+      const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},credentials:'omit',
+        body:JSON.stringify({email,ufs:uf?[uf]:[],tipos,quem:$('al-quem').value,aceite:true,turnstile:token})});
+      let d={}; try{d=await r.json();}catch(e){}
+      if(r.ok&&d.ok){msg(d.msg||'Pronto! Confira seu e-mail para confirmar.',true);$('al-form').reset();}
+      else msg(d.erro||'Não deu certo agora. Tente de novo mais tarde.');
+    }catch(e){msg('Sem conexão. Tente de novo.');}
+    finally{go.disabled=false;token='';if(window.turnstile&&wid!==null)try{window.turnstile.reset(wid);}catch(e){}}
+  });
+  try{if(new URLSearchParams(location.search).get('alerta')==='1') setTimeout(abrir,600);}catch(e){}
+})();

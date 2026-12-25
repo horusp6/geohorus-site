@@ -28,10 +28,12 @@ O aviso de privacidade em `/privacidade/` precisa ganhar um parágrafo sobre o a
 
 O Paulo cria as contas e cola as chaves; elas nunca entram no repositório nem no chat.
 
-1. **Brevo**: criar conta, autenticar o domínio geohorus.com (registros DKIM/SPF/DMARC que a Brevo mostrar, no DNS da Cloudflare),
-   criar a chave de API (SMTP & API → API keys).
-2. **Turnstile** (painel da Cloudflare → Turnstile → Add widget): domínio `geohorus.com`, modo "Managed".
-   Guarde a *site key* (pública) e a *secret key* (segredo).
+1. **Brevo** (FEITO 25/12/2026): conta grátis criada; subdomínio de envio `alertas.geohorus.com` autenticado
+   (TXT `alertas` com o brevo-code e CNAMEs `brevo1._domainkey.alertas` e `brevo2._domainkey.alertas`, só DNS, no Cloudflare;
+   o DMARC vem do `_dmarc.geohorus.com`). Remetente verificado: `editais@alertas.geohorus.com`. O domínio principal fica com o
+   Zoho (MX/SPF), por isso o envio usa o subdomínio. Falta só criar a chave de API (SMTP & API → API keys) na hora do passo 3.
+2. **Turnstile** (FEITO 25/12/2026): widget "Alerta de editais", domínio `geohorus.com`, modo "Managed". A *site key*
+   (pública) já está no `app-20261225.js`; a *secret key* fica no painel da Cloudflare e o Paulo cola no passo 3.
 3. No Predator, nesta pasta:
    ```
    npx wrangler login
