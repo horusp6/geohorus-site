@@ -7,7 +7,7 @@
 //   GET  /api/alertas/confirmar?t=TOKEN
 //   GET  /api/alertas/sair?t=TOKEN      (página com botão) | POST = descadastro em 1 clique (List-Unsubscribe)
 //   POST /api/alertas/m                 {e, o, uf, q, l}  contagem de uso do mapa (sem cookie, sem IP; só soma +1 no dia)
-//   GET  /api/alertas/numeros?chave=... resumo da contagem (só se o segredo PAINEL_CHAVE existir)
+//   GET  /api/alertas/numeros?dias=30  resumo da contagem; chave no cabeçalho x-painel-chave (só se o segredo PAINEL_CHAVE existir)
 // Agendamento diário: manda o resumo de quem está há 7 dias sem receber (grátis) ou 1 dia (pagos).
 
 const UFS = 'AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO'.split(' ');
@@ -25,7 +25,7 @@ export default {
       if (p === '/api/alertas/confirmar' && req.method === 'GET') return await confirmar(url, env);
       if (p === '/api/alertas/sair') return await sair(req, url, env);
       if (p === '/api/alertas/m' && req.method === 'POST') return await contar(req, env);
-      if (p === '/api/alertas/numeros' && req.method === 'GET') return await numeros(url, env);
+      if (p === '/api/alertas/numeros' && req.method === 'GET') return await numeros(req, url, env);
       return json({ ok: false, erro: 'não encontrado' }, 404);
     } catch (e) {
       console.error('erro', e && e.message);
@@ -58,9 +58,19 @@ async function contar(req, env) {
     ON CONFLICT (dia, evento, origem, uf, quem, lingua) DO UPDATE SET n = n + 1`).bind(dia, ev, o, uf, q, l).run();
   return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
 }
-async function numeros(url, env) {
-  const chave = url.searchParams.get('chave') || '';
-  if (!env.PAINEL_CHAVE || chave.length < 20 || chave !== env.PAINEL_CHAVE) return json({ ok: false, erro: 'não encontrado' }, 404);
+async function numeros(req, url, env) {
+  // a chave vem no cabeçalho (não fica em histórico nem em log de endereço); errar 10 vezes numa hora bloqueia o IP por 1 hora
+  const chave = req.headers.get('x-painel-chave') || '';
+  if (!env.PAINEL_CHAVE) return json({ ok: false, erro: 'não encontrado' }, 404);
+  const marca = 'painel-erro:' + (await sha(req.headers.get('cf-connecting-ip') || ''));
+  const umaHora = new Date(Date.now() - 36e5).toISOString();
+  const erros = await env.DB.prepare('SELECT COUNT(*) AS n FROM limites WHERE chave=? AND quando > ?').bind(marca, umaHora).first();
+  if (erros && erros.n >= 10) return json({ ok: false, erro: 'muitas tentativas' }, 429);
+  const certa = chave.length >= 20 && (await sha(chave)) === (await sha(env.PAINEL_CHAVE)); // compara os resumos, não o texto
+  if (!certa) {
+    await env.DB.prepare('INSERT INTO limites (chave, quando) VALUES (?, ?)').bind(marca, new Date().toISOString()).run();
+    return json({ ok: false, erro: 'não encontrado' }, 404);
+  }
   const dias = Math.min(Math.max(parseInt(url.searchParams.get('dias') || '30', 10) || 30, 1), 400);
   const desde = new Date(Date.now() - 3 * 3600e3 - dias * 864e5).toISOString().slice(0, 10);
   const r = await env.DB.prepare('SELECT dia, evento, origem, uf, quem, lingua, n FROM uso WHERE dia >= ? ORDER BY dia, evento').bind(desde).all();

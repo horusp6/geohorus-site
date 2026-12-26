@@ -1,0 +1,72 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Números do mapa de editais · GEO HORUS</title>
+<style>
+:root{--ink:#0B3439;--muted:#536C6B;--line:#D5E0DF;--bg:#F3F6F6;--ok:#1F7A4D;font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+body{margin:0;padding:20px;max-width:980px;margin-inline:auto}
+h1{font-size:22px;margin:0 0 4px}p{color:var(--muted);margin:4px 0 14px;line-height:1.45}
+form{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+input,select,button{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+button{background:var(--ink);color:#fff;border-color:var(--ink);cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0 22px}
+.c{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}.c b{display:block;font-size:24px}.c span{font-size:12px;color:var(--muted)}
+.c small{display:block;font-size:11px;color:var(--ok);margin-top:2px}
+h2{font-size:16px;margin:22px 0 8px}
+table{border-collapse:collapse;width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+th{font-size:12px;color:var(--muted);font-weight:600;background:#F8FBFB}
+.bar{display:inline-block;height:8px;background:#2E8C80;border-radius:4px;vertical-align:middle;margin-left:6px}
+#erro{color:#B23A2B}.wrap{overflow-x:auto}
+</style></head><body>
+<h1>Números do mapa de editais</h1>
+<p>Contagem anônima por dia (sem IP, sem cookie): quantas vezes o mapa abriu, a lista apareceu e os botões foram usados, com o site de onde veio a visita. Página só para a GEO HORUS: a chave fica só nesta aba do navegador.</p>
+<form id="f"><label for="k">Chave</label><input id="k" type="password" autocomplete="current-password" minlength="20" required>
+<select id="d" aria-label="Período"><option value="7">7 dias</option><option value="30" selected>30 dias</option><option value="90">90 dias</option><option value="365">1 ano</option></select>
+<button>Ver</button><span id="erro" role="alert"></span></form>
+<div id="out" hidden>
+<div class="cards" id="funil"></div>
+<h2>De onde vieram</h2><div class="wrap"><table id="t-origem"></table></div>
+<h2>Por estado</h2><div class="wrap"><table id="t-uf"></table></div>
+<h2>Quem vai pedir</h2><div class="wrap"><table id="t-quem"></table></div>
+<h2>Por dia</h2><div class="wrap"><table id="t-dia"></table></div>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const EV=[['abrir','Abriram o mapa'],['lista','Viram a lista'],['whats','Mandaram no WhatsApp'],['link','Copiaram o link'],['oficial','Abriram o edital oficial'],['mapa','Foram ao mapa'],['moldura','Pegaram o código do site'],['alerta_form','Abriram o alerta'],['alerta_ok','Pediram o alerta']];
+const QUEM={org:'Associação, ONG ou cooperativa',com:'Grupo comunitário ou família',pref:'Prefeitura ou consórcio',pub:'Órgão público',prod:'Produtor rural',pesq:'Universidade ou pesquisador',emp:'Empresa','':'(não escolheu)'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>n.toLocaleString('pt-BR');
+try{const k=sessionStorage.getItem('gh_painel'); if(k) $('k').value=k;}catch(e){}
+function tabela(el,linhas,cols,titulo){
+  const max=Math.max(1,...linhas.map(l=>l[1]||0));
+  el.innerHTML='<tr><th>'+esc(titulo)+'</th>'+cols.map(c=>'<th>'+esc(c[1])+'</th>').join('')+'</tr>'+
+    linhas.map(l=>'<tr><td>'+esc(l[0])+'</td>'+l.slice(1).map((v,i)=>'<td>'+fmt(v||0)+(i===0?'<span class="bar" style="width:'+Math.round(60*(v||0)/max)+'px"></span>':'')+'</td>').join('')+'</tr>').join('');
+}
+function agrupa(rows,chave,cols){const m=new Map();
+  for(const r of rows){const k=chave(r); if(!m.has(k)) m.set(k,Object.fromEntries(cols.map(c=>[c,0]))); const o=m.get(k); if(r.evento in o) o[r.evento]+=r.n;}
+  return [...m.entries()].map(([k,o])=>[k,...cols.map(c=>o[c])]).sort((a,b)=>(b[1]-a[1])||(b[2]-a[2]));}
+async function ver(ev){ if(ev) ev.preventDefault(); $('erro').textContent='';
+  const k=$('k').value.trim(); if(k.length<20){$('erro').textContent='A chave tem 20 letras ou mais.';return;}
+  let r; try{ r=await fetch('/api/alertas/numeros?dias='+encodeURIComponent($('d').value),{headers:{'x-painel-chave':k},cache:'no-store'}); }
+  catch(e){ $('erro').textContent='Sem conexão.'; return; }
+  if(r.status===429){$('erro').textContent='Muitas tentativas erradas. Espere 1 hora.';return;}
+  if(!r.ok){$('erro').textContent='Chave errada (ou a contagem ainda não foi ligada).';return;}
+  try{sessionStorage.setItem('gh_painel',k);}catch(e){}
+  const J=await r.json(), L=J.linhas||[];
+  const tot=Object.fromEntries(EV.map(([e])=>[e,0])); L.forEach(x=>{if(x.evento in tot) tot[x.evento]+=x.n;});
+  const pct=(a,b)=>b?Math.round(100*a/b)+'% de quem abriu':'';
+  $('funil').innerHTML=EV.map(([e,t])=>'<div class="c"><b>'+fmt(tot[e])+'</b><span>'+esc(t)+'</span>'+(e!=='abrir'&&tot.abrir?'<small>'+pct(tot[e],tot.abrir)+'</small>':'')+'</div>').join('')+
+    '<div class="c"><b>'+fmt(J.inscritos_confirmados||0)+'</b><span>Inscritos confirmados no alerta (total)</span></div>';
+  const C=['abrir','lista','whats','link','alerta_ok'], CN=[['abrir','Abriram'],['lista','Lista'],['whats','WhatsApp'],['link','Link'],['alerta_ok','Alerta']];
+  tabela($('t-origem'),agrupa(L,r=>r.origem||'(direto)',C),CN,'Origem');
+  tabela($('t-uf'),agrupa(L.filter(r=>r.uf),r=>r.uf,C),CN,'Estado');
+  tabela($('t-quem'),agrupa(L.filter(r=>r.evento!=='abrir'),r=>QUEM[r.quem]||r.quem,['lista','whats','link','oficial']),[['lista','Lista'],['whats','WhatsApp'],['link','Link'],['oficial','Edital oficial']],'Quem vai pedir');
+  tabela($('t-dia'),agrupa(L,r=>r.dia,C).sort((a,b)=>b[0].localeCompare(a[0])),CN,'Dia');
+  $('out').hidden=false;
+}
+$('f').addEventListener('submit',ver);
+if($('k').value) ver();
+})();
+</script>
+</body></html>

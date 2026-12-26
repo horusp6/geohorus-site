@@ -32,8 +32,9 @@ pessoa veio. Para cada divulgação, use um link com `?utm_source=nome` (ex.: `a
 Antes de publicar o worker.js com a contagem, rodar uma vez: `npx wrangler d1 execute geohorus-alertas --remote --file=migracao-2026-12-26.sql`.
 
 Ver os números:
-- pelo painel: `GET /api/alertas/numeros?chave=...&dias=30`, que só funciona se o segredo `PAINEL_CHAVE` existir
-  (`npx wrangler secret put PAINEL_CHAVE`, um texto aleatório de 20+ letras; a página `mapa-editais/numeros.html` lê com ele);
+- pelo painel: `GET /api/alertas/numeros?dias=30` com a chave no cabeçalho `x-painel-chave` (nunca no endereço); só funciona se o segredo `PAINEL_CHAVE` existir.
+  10 chaves erradas numa hora bloqueiam aquele IP por 1 hora
+  (`npx wrangler secret put PAINEL_CHAVE`, um texto aleatório de 20+ letras; a página `geohorus.com/mapa-editais/numeros.html` pede a chave e mostra o funil, as origens, os estados e os dias; não aparece no Google);
 - ou direto no banco: `npx wrangler d1 execute geohorus-alertas --remote --command "SELECT evento, origem, SUM(n) FROM uso WHERE dia >= '2027-01-05' GROUP BY 1,2 ORDER BY 3 DESC"`.
 
 ## Dados guardados (LGPD)
