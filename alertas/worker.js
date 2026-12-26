@@ -6,6 +6,8 @@
 //   POST /api/alertas/inscrever   {email, ufs[], tipos[], quem, aceite:true, turnstile}
 //   GET  /api/alertas/confirmar?t=TOKEN
 //   GET  /api/alertas/sair?t=TOKEN      (página com botão) | POST = descadastro em 1 clique (List-Unsubscribe)
+//   POST /api/alertas/m                 {e, o, uf, q, l}  contagem de uso do mapa (sem cookie, sem IP; só soma +1 no dia)
+//   GET  /api/alertas/numeros?chave=... resumo da contagem (só se o segredo PAINEL_CHAVE existir)
 // Agendamento diário: manda o resumo de quem está há 7 dias sem receber (grátis) ou 1 dia (pagos).
 
 const UFS = 'AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO'.split(' ');
@@ -22,6 +24,8 @@ export default {
       if (p === '/api/alertas/inscrever' && req.method === 'POST') return await inscrever(req, env);
       if (p === '/api/alertas/confirmar' && req.method === 'GET') return await confirmar(url, env);
       if (p === '/api/alertas/sair') return await sair(req, url, env);
+      if (p === '/api/alertas/m' && req.method === 'POST') return await contar(req, env);
+      if (p === '/api/alertas/numeros' && req.method === 'GET') return await numeros(url, env);
       return json({ ok: false, erro: 'não encontrado' }, 404);
     } catch (e) {
       console.error('erro', e && e.message);
@@ -32,6 +36,37 @@ export default {
     ctx.waitUntil(rodarEnvios(env));
   },
 };
+
+/* ---------------- contagem de uso do mapa (26/12/2026) ----------------
+   Soma +1 por dia, evento, origem da visita, estado, quem vai pedir e idioma. Não guarda IP, cookie, e-mail
+   nem nada que identifique a pessoa: só o total do dia. Serve para saber qual divulgação trouxe gente. */
+const EVENTOS = ['abrir', 'lista', 'whats', 'link', 'mapa', 'oficial', 'moldura', 'alerta_form', 'alerta_ok'];
+async function contar(req, env) {
+  const origem = req.headers.get('origin');
+  if (origem && origem !== env.SITE) return new Response(null, { status: 403 });
+  const txt = await req.text();
+  if (txt.length > 400) return new Response(null, { status: 413 });
+  let d; try { d = JSON.parse(txt); } catch { return new Response(null, { status: 400 }); }
+  const ev = EVENTOS.includes(d.e) ? d.e : null;
+  if (!ev) return new Response(null, { status: 400 });
+  const o = String(d.o || 'direto').toLowerCase().replace(/[^a-z0-9_.-]/g, '').slice(0, 40) || 'direto';
+  const uf = UFS.includes(d.uf) ? d.uf : '';
+  const q = QUEM.includes(d.q) ? d.q : '';
+  const l = d.l === 'en' ? 'en' : 'pt';
+  const dia = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10); // dia de Brasília
+  await env.DB.prepare(`INSERT INTO uso (dia, evento, origem, uf, quem, lingua, n) VALUES (?,?,?,?,?,?,1)
+    ON CONFLICT (dia, evento, origem, uf, quem, lingua) DO UPDATE SET n = n + 1`).bind(dia, ev, o, uf, q, l).run();
+  return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
+}
+async function numeros(url, env) {
+  const chave = url.searchParams.get('chave') || '';
+  if (!env.PAINEL_CHAVE || chave.length < 20 || chave !== env.PAINEL_CHAVE) return json({ ok: false, erro: 'não encontrado' }, 404);
+  const dias = Math.min(Math.max(parseInt(url.searchParams.get('dias') || '30', 10) || 30, 1), 400);
+  const desde = new Date(Date.now() - 3 * 3600e3 - dias * 864e5).toISOString().slice(0, 10);
+  const r = await env.DB.prepare('SELECT dia, evento, origem, uf, quem, lingua, n FROM uso WHERE dia >= ? ORDER BY dia, evento').bind(desde).all();
+  const ins = await env.DB.prepare('SELECT COUNT(*) AS n FROM inscritos WHERE confirmado = 1').first();
+  return json({ ok: true, desde, linhas: r.results || [], inscritos_confirmados: ins ? ins.n : 0 });
+}
 
 /* ---------------- inscrição ---------------- */
 async function inscrever(req, env) {

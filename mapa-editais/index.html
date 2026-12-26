@@ -435,6 +435,7 @@ a.mt{text-decoration:none;display:inline-block}
         </div>
       </div>
     </section>
+    <!--ESTADOS--><details class="seo pad"><summary>Editais por estado</summary><nav class="ests" aria-label="Editais por estado"><a href="ac.html">Acre</a> · <a href="al.html">Alagoas</a> · <a href="ap.html">Amapá</a> · <a href="am.html">Amazonas</a> · <a href="ba.html">Bahia</a> · <a href="ce.html">Ceará</a> · <a href="df.html">Distrito Federal</a> · <a href="es.html">Espírito Santo</a> · <a href="go.html">Goiás</a> · <a href="ma.html">Maranhão</a> · <a href="mt.html">Mato Grosso</a> · <a href="ms.html">Mato Grosso do Sul</a> · <a href="mg.html">Minas Gerais</a> · <a href="pa.html">Pará</a> · <a href="pb.html">Paraíba</a> · <a href="pr.html">Paraná</a> · <a href="pe.html">Pernambuco</a> · <a href="pi.html">Piauí</a> · <a href="rj.html">Rio de Janeiro</a> · <a href="rn.html">Rio Grande do Norte</a> · <a href="rs.html">Rio Grande do Sul</a> · <a href="ro.html">Rondônia</a> · <a href="rr.html">Roraima</a> · <a href="sc.html">Santa Catarina</a> · <a href="sp.html">São Paulo</a> · <a href="se.html">Sergipe</a> · <a href="to.html">Tocantins</a></nav></details><!--/ESTADOS-->
     <div class="cta pad">
       <p>Quer um diagnóstico assim para a sua comunidade, município ou proposta de edital?</p>
       <div class="row">
@@ -469,24 +470,52 @@ a.mt{text-decoration:none;display:inline-block}
 
 <div class="modal" id="welcome" role="dialog" aria-modal="true" aria-labelledby="w-t">
   <div class="sheet">
-    <h2 id="w-t">O que você quer ver no mapa?</h2>
-    <p class="sub">Escolha um ou mais grupos e, se quiser, um estado. O mapa mostra só o que você escolher, e fica mais leve. Dá para mudar depois no botão “Mudar o que vejo”.</p>
+    <h2 id="w-t">Tem edital aberto para você?</h2>
+    <p class="sub">Escolha o estado e quem vai pedir. A lista aparece na hora, sem cadastro.</p>
+    <div class="w2"><label class="group-label" for="w-uf">1. Qual é o seu estado?</label><select id="w-uf"><option>Carregando…</option></select></div>
+    <div class="w2"><div class="group-label" id="w-qt">2. Quem vai pedir?</div><div class="wq" id="w-qb" role="group" aria-labelledby="w-qt"><p class="sub">Carregando editais…</p></div></div>
+    <div class="or">ou procure pelo nome</div>
+    <form class="wsearch" id="w-form"><input id="w-q" class="search" type="search" placeholder="Ex.: Wassu Cocal, Xukuru, Muquém, Palmeira dos Índios" aria-label="Procurar pelo nome" autocomplete="off"><button class="btn" type="submit">Procurar</button></form>
+    <details class="wmais" id="w-mais"><summary>Mais opções: o que aparece no mapa</summary>
     <div class="opts" id="w-types"></div>
     <div class="wrow">
-      <div><div class="group-label">Estado</div><select id="w-uf" aria-label="Estado"><option>Carregando…</option></select></div>
-      <div style="display:grid;gap:8px">
-        <div><div class="group-label">Quem vai propor?</div><select id="w-quem" aria-label="Quem vai propor"></select></div>
-        <label class="chk"><input type="checkbox" id="w-open"><span>Só lugares com edital aberto agora</span></label>
-      </div>
+      <div><div class="group-label">Quem vai propor?</div><select id="w-quem" aria-label="Quem vai propor"></select></div>
+      <label class="chk"><input type="checkbox" id="w-open"><span>Só lugares com edital aberto agora</span></label>
     </div>
     <fieldset class="wamb"><legend>Tipos de edital <small>restauração vem marcado; marque os outros se quiser ver</small></legend><div class="wtip" id="w-tip"></div></fieldset>
     <fieldset class="wamb"><legend>Informações ambientais <small>começam desligadas; ligue só o que precisar</small></legend><div class="wambg" id="w-amb"></div></fieldset>
-    <div class="or">ou procure pelo nome</div>
-    <form class="wsearch" id="w-form"><input id="w-q" class="search" type="search" placeholder="Ex.: Wassu Cocal, Xukuru, Muquém, Palmeira dos Índios" aria-label="Procurar pelo nome" autocomplete="off"><button class="btn" type="submit">Procurar</button></form>
+    <button class="bigbtn" id="w-go" type="button" disabled>Carregando dados…</button>
+    </details>
     <div class="wfoot">
       <span class="upd">Última atualização: <b id="w-upd">…</b> · <button class="linkbtn" type="button" id="w-eds">ver editais cadastrados</button></span>
-      <button class="bigbtn" id="w-go" type="button" disabled>Carregando dados…</button>
+      <button class="linkbtn" type="button" id="w-so">Só ver o mapa</button>
     </div>
+  </div>
+</div>
+<div class="modal" id="res" role="dialog" aria-modal="true" aria-labelledby="res-t" hidden>
+  <div class="sheet rsheet">
+    <button class="x" type="button" aria-label="Fechar">×</button>
+    <div class="eyebrow" id="res-eyebrow"></div>
+    <h2 id="res-t"></h2>
+    <p class="sub" id="res-sub"></p>
+    <div class="rbar"><a class="bigbtn wabtn" id="res-wa" href="https://wa.me/" target="_blank" rel="noopener">Mandar no WhatsApp</a><button class="btn" type="button" id="res-link">Copiar o link</button></div>
+    <div id="res-body"></div>
+    <div class="racts">
+      <button class="btn solid" type="button" id="res-mapa">Ver no mapa</button>
+      <button class="btn" type="button" id="res-alerta" hidden>Receber os novos por e-mail (grátis)</button>
+      <button class="btn" type="button" id="res-din">Bancos e fundos permanentes do estado</button>
+      <button class="btn" type="button" id="res-trocar">Trocar o estado ou quem vai pedir</button>
+      <button class="linkbtn" type="button" id="res-embed">Colocar esta lista no site da sua organização</button>
+    </div>
+  </div>
+</div>
+<div class="modal" id="embmodal" role="dialog" aria-modal="true" aria-labelledby="emb-t" hidden>
+  <div class="sheet">
+    <button class="x" type="button" aria-label="Fechar">×</button>
+    <h2 id="emb-t">Colocar no seu site</h2>
+    <p class="sub">Copie o código e cole no site do sindicato, da associação ou da prefeitura. A lista aparece já no estado escolhido e se atualiza sozinha. É grátis.</p>
+    <textarea id="emb-code" rows="5" readonly spellcheck="false"></textarea>
+    <div class="rbar"><button class="bigbtn" type="button" id="emb-copy">Copiar o código</button></div>
   </div>
 </div>
 <div class="modal" id="edmodal" role="dialog" aria-modal="true" aria-labelledby="edm-t" hidden>
@@ -517,6 +546,58 @@ a.mt{text-decoration:none;display:inline-block}
     </form>
   </div>
 </div>
+<style>
+/* duas perguntas e a lista na hora (26/12) */
+.w2{display:grid;gap:6px}
+.w2 select{font:inherit;font-size:15px;padding:9px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);width:100%}
+.wq{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qopt{display:grid;gap:2px;text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px;cursor:pointer;font:inherit;min-height:52px}
+.qopt:hover,.qopt:focus-visible{border-color:var(--accent);background:var(--accent-soft)}
+.qopt .qn1{font-weight:600;font-size:13.5px;line-height:1.25}
+.qopt .qn2{font-family:var(--f-mono);font-size:11px;color:var(--st-open)}
+.qopt[data-k=""]{grid-column:1/-1}
+.wmais{border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:grid;gap:10px}
+.wmais[open]{padding-bottom:12px}
+.wmais summary{cursor:pointer;font-weight:600;font-size:13px}
+.rsheet{width:min(680px,100%);gap:12px}
+.rsheet h2{font-size:22px}
+.rbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.wabtn{background:#1f9d55;color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.rs{display:grid;gap:10px}
+.rs h4{margin:6px 0 0;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-family:var(--f-mono)}
+.rs h4 small{font-size:11px;color:var(--ink)}
+.rsd{margin:0;font-size:12.5px;color:var(--muted)}
+.rc{border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:6px;background:var(--bg)}
+.rc h3{margin:0;font-family:var(--f-head);font-weight:700;font-size:15.5px;line-height:1.25}
+.rc .rf{font-size:12px;color:var(--muted)}
+.rc .rt{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.rc dl{display:grid;grid-template-columns:76px 1fr;gap:3px 10px;margin:0;font-size:12.5px;line-height:1.4}
+.rc dt{color:var(--muted);font-family:var(--f-mono);font-size:11px;padding-top:1px}
+.rc dd{margin:0;min-width:0}
+.rc .acts{display:flex;flex-wrap:wrap;gap:8px}
+.ra summary{cursor:pointer;font-weight:600;font-size:13px}
+.ra ul{margin:6px 0 0;padding-left:18px;font-size:12.5px;line-height:1.45;display:grid;gap:4px}
+.rnote{margin:0;font-size:12px;color:var(--muted)}
+.racts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.md{font-size:10.5px;font-weight:700;border-radius:999px;padding:1px 7px;border:1px solid}
+.md-credito{border-color:#a15c00;color:#a15c00}.md-certificado{border-color:#5B6B7A;color:#5B6B7A}
+#emb-code{width:100%;box-sizing:border-box;font:12px var(--f-mono);padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.seo{flex-shrink:0;max-height:45vh;overflow:auto;font-size:12.5px;line-height:1.45;border-top:1px solid var(--line);padding-block:8px}
+.seo summary{cursor:pointer;font-weight:600;font-size:12.5px}
+.seo summary h2{display:inline;font-size:12.5px;margin:0;font-family:var(--f-body)}
+.seo ul{margin:6px 0;padding-left:18px}
+.seo p{margin:6px 0}
+.ests{font-size:12px;line-height:1.7;color:var(--muted)}
+.ests a{color:inherit}
+.ests h3{margin:8px 0 2px}
+@media (max-width:760px){
+  .wq{grid-template-columns:1fr}
+  .qopt[data-k=""]{grid-column:auto}
+  .rsheet{max-height:calc(100dvh - 16px)}
+  .rbar .bigbtn{flex:1 1 100%;justify-content:center;min-height:46px}
+  .racts .btn{flex:1 1 100%;min-height:42px}
+}
+</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" integrity="sha512-BwHfrr4c9kmRkLw6iXFdzcdWV/PGkVgiIyIWLLlTSXzWQzxuSg4DiQUCpauz/EWjgk5TYQqX/kvn9pG1NpYfqg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="app-20261225.js"></script>
+<script src="app-20261226.js"></script>
 </body></html>

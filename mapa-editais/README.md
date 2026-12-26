@@ -133,3 +133,16 @@ Só o editais.json mudou (64 editais).
 - Link `?edital=` de edital encerrado, fora do mapa ou que saiu da lista abre a janela com um aviso.
 - "Ver editais cadastrados", na tela inicial, voltou a abrir a lista.
 - JS = `app-20261222.js` (as versões `d` a `g` de 15/12 e o `europa.js` velho foram apagados em 25/12/2026).
+
+## Páginas por estado (26/12/2026)
+
+`al.html`, `pe.html` ... (27) são cópias do `index.html` geradas por `ferramentas/paginas_estados.py`, cada uma com
+título, descrição e prévia de link próprios (WhatsApp e Google leem sem JavaScript), a lista dos editais abertos no
+estado escrita no HTML e `window.GH_PAGE={uf}`. Abrem com o estado escolhido e perguntam só "quem vai pedir?";
+com `?quem=org` (ou `?quem=` vazio) abrem direto na lista. As imagens de prévia ficam em `img/estados/` (refazer com `--imagens`).
+
+**Sempre que mudar o `index.html` ou o nome do JS, rode `python3 -I mapa-editais/ferramentas/paginas_estados.py` antes do commit**,
+senão as páginas dos estados ficam com o JS antigo. O robô diário do Radar roda o mesmo script às 6h17 e grava se algo mudou
+(edital vencido sai, números da prévia mudam).
+
+O campo `modo` do `editais.json` separa empréstimo (`credito`) e certificado (`certificado`) do dinheiro que não se devolve.

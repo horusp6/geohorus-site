@@ -36,3 +36,15 @@ CREATE TABLE IF NOT EXISTS limites (
   quando TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_limites ON limites (chave, quando);
+
+-- Contagem de uso do mapa (26/12/2026): só totais por dia. Sem IP, cookie ou e-mail.
+CREATE TABLE IF NOT EXISTS uso (
+  dia     TEXT NOT NULL,             -- AAAA-MM-DD, dia de Brasília
+  evento  TEXT NOT NULL,             -- abrir | lista | whats | link | mapa | oficial | moldura | alerta_form | alerta_ok
+  origem  TEXT NOT NULL,             -- de onde veio a visita: whatsapp, linkedin, instagram, google, direto, site...
+  uf      TEXT NOT NULL DEFAULT '',
+  quem    TEXT NOT NULL DEFAULT '',
+  lingua  TEXT NOT NULL DEFAULT 'pt',
+  n       INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (dia, evento, origem, uf, quem, lingua)
+);
