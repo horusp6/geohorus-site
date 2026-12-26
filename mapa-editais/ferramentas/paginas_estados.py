@@ -182,6 +182,7 @@ def gerar_paginas():
         titulo, desc, org = textos(R, uf, nome, atual)
         h = base
         h = h.replace('<link rel="canonical" href="https://geohorus.com/mapa-editais/">', f'<link rel="canonical" href="{url}">', 1)
+        h = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">', '', h)  # o par pt/en é só da página principal
         h = trocar_meta(h, 'og:title', titulo)
         h = trocar_meta(h, 'og:description', desc)
         h = trocar_meta(h, 'og:url', url)
@@ -205,6 +206,12 @@ def gerar_paginas():
             p.write_text(h, encoding='utf-8')
             mudou.append(p.name)
     print('páginas que mudaram:', ', '.join(mudou) or 'nenhuma')
+    # a versão em inglês sai do mesmo index.html (python -I não põe a pasta do script no caminho: carrega pelo arquivo)
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('pagina_en', Path(__file__).resolve().parent / 'pagina_en.py')
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.gerar()
     return ufs, B
 
 

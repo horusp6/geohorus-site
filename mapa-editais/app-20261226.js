@@ -603,7 +603,7 @@ const deUF=uf=>(UF_NO.has(uf)?'do ':UF_NA.has(uf)?'da ':'de ')+ufNome(uf);
 function listaDe(){ const L=EDL.filter(okLista).sort((a,b)=>ORD[a.status]-ORD[b.status]||(a.prazo||'9').localeCompare(b.prazo||'9'));
   const ab=L.filter(isOpen); return {ab, din:ab.filter(e=>MODO(e)==='dinheiro'), cred:ab.filter(e=>MODO(e)==='credito'), cert:ab.filter(e=>MODO(e)==='certificado'), acomp:L.filter(e=>!isOpen(e))}; }
 function contaQuem(uf,quem,tt){ const s={uf:st.uf,quem:st.quem,tt:st.tt}; st.uf=uf; st.quem=quem; st.tt=tt||new Set(TIP.map(x=>x[0])); const n=EDL.filter(e=>okLista(e)&&isOpen(e)&&MODO(e)==='dinheiro').length; st.uf=s.uf; st.quem=s.quem; st.tt=s.tt; return n; }
-const prazoCurto=e=>e.status==='continuo'?(EN?'rolling':'fluxo contínuo'):e.prazo?(EN?'until ':'até ')+dbr(e.prazo).slice(0,5):(EN?'see the call':'ver edital');
+const prazoCurto=e=>e.status==='continuo'?(EN?'rolling':'fluxo contínuo'):e.prazo?(EN?'until '+(+e.prazo.slice(8,10))+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+e.prazo.slice(5,7)-1]:'até '+dbr(e.prazo).slice(0,5)):(EN?'see the call':'ver edital');
 function textoWhats(uf,quem){ const X=listaDe(), base=X.din.length?X.din:X.ab, nome=ufNome(uf);
   const tit=EN?`${nome}: ${base.length} open funding ${base.length===1?'call':'calls'}${quem?' for '+QFRASE_EN[quem]:''}`
     :X.din.length?`${nome}: ${X.din.length} ${X.din.length===1?'fonte de dinheiro aberta':'fontes de dinheiro abertas'}${quem?' para '+QFRASE[quem]:''}`

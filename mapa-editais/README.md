@@ -146,3 +146,16 @@ senão as páginas dos estados ficam com o JS antigo. O robô diário do Radar r
 (edital vencido sai, números da prévia mudam).
 
 O campo `modo` do `editais.json` separa empréstimo (`credito`) e certificado (`certificado`) do dinheiro que não se devolve.
+
+
+## Versão em inglês (26/12/2026)
+
+- `en.html` é o mesmo mapa em inglês. Sai do `index.html` pelo `ferramentas/pagina_en.py`, que o `paginas_estados.py`
+  chama no fim (o robô diário refaz junto). Textos fixos já vão traduzidos no HTML; o que o app escreve na hora
+  (pop-ups, listas, legendas) é traduzido pelo `en-<hash>.js`, gerado do dicionário `ferramentas/en.json`.
+- `en.json`: "textos" = frase inteira -> tradução; "regras" = expressão regular -> troca ($1, $2), aplicadas em ordem.
+  Texto novo no app? Acrescente no `en.json` e rode `python3 -I mapa-editais/ferramentas/paginas_estados.py`.
+  O nome do .js muda sozinho; apague o antigo um dia depois de publicar.
+- Os dados dos editais (nome, valor, prazo, quem pode) ficam em português, como o financiador publicou; a página avisa.
+- O alerta por e-mail fica escondido em inglês (os e-mails são em português). A Ficha em PDF sai em português.
+- Links: `en.html?uf=AL&quem=org&lista=1` abre direto na lista; o botão do WhatsApp e o "Copiar o link" já usam esse formato.
