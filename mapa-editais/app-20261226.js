@@ -578,7 +578,8 @@ const MED=(()=>{ let o='';
   if(!o){ let u=''; try{const P=new URLSearchParams(location.search); u=(P.get('utm_source')||'').toLowerCase().replace(/[^a-z0-9_.-]/g,'').slice(0,40);}catch(e){}
     let h=''; try{h=document.referrer?new URL(document.referrer).hostname:'';}catch(e){}
     o=u||origemDe(h); try{sessionStorage.setItem('gh_origem',o);}catch(e){} }
-  return {o, on:location.hostname==='geohorus.com'}; })();
+  // DESLIGADA na 1ª publicação (26/12): o geohorus-alertas com /api/alertas/m ainda não foi publicado. Para ligar: on:location.hostname==='geohorus.com'
+  return {o, on:false}; })();
 function medir(ev,x){ x=x||{};
   const uf=x.uf!==undefined?x.uf:(st.uf!=='ALL'?st.uf:''), q=x.quem!==undefined?x.quem:st.quem;
   const b=JSON.stringify({e:ev,o:MED.o,uf:uf==='ALL'?'':uf,q:q||'',l:EN?'en':'pt'});

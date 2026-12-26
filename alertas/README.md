@@ -20,23 +20,6 @@ Não mexe no Worker do site (`geohorus-site`).
 
 Limite: 280 envios por dia (a Brevo grátis dá 300/dia). Quem não couber fica para o dia seguinte.
 
-## Contagem de uso do mapa (26/12/2026)
-
-`POST /api/alertas/m` recebe do mapa `{e, o, uf, q, l}` e soma +1 na tabela `uso` (dia de Brasília, evento, origem, estado,
-quem vai pedir, idioma). Não guarda IP, cookie nem e-mail: só totais. Eventos: `abrir` (1 por visita), `lista` (viu a lista
-do resultado), `whats` (tocou em Mandar no WhatsApp), `link` (copiou ou compartilhou o link), `mapa` (foi da lista para o mapa),
-`oficial` (abriu um edital oficial pela lista), `moldura` (copiou o código para outro site), `alerta_form` e `alerta_ok`.
-A origem vem do `utm_source` do link (os links do botão de WhatsApp já levam `utm_source=whatsapp`) ou do site de onde a
-pessoa veio. Para cada divulgação, use um link com `?utm_source=nome` (ex.: `al.html?utm_source=linkedin`).
-
-Antes de publicar o worker.js com a contagem, rodar uma vez: `npx wrangler d1 execute geohorus-alertas --remote --file=migracao-2026-12-26.sql`.
-
-Ver os números:
-- pelo painel: `GET /api/alertas/numeros?dias=30` com a chave no cabeçalho `x-painel-chave` (nunca no endereço); só funciona se o segredo `PAINEL_CHAVE` existir.
-  10 chaves erradas numa hora bloqueiam aquele IP por 1 hora
-  (`npx wrangler secret put PAINEL_CHAVE`, um texto aleatório de 20+ letras; a página `geohorus.com/mapa-editais/numeros.html` pede a chave e mostra o funil, as origens, os estados e os dias; não aparece no Google);
-- ou direto no banco: `npx wrangler d1 execute geohorus-alertas --remote --command "SELECT evento, origem, SUM(n) FROM uso WHERE dia >= '2027-01-05' GROUP BY 1,2 ORDER BY 3 DESC"`.
-
 ## Dados guardados (LGPD)
 
 Só e-mail, filtros, datas e a versão do aviso aceito (`aceite_versao`). Nada de nome, telefone ou IP
