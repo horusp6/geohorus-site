@@ -1,7 +1,7 @@
 {
- "atualizado": "2026-12-20",
+ "atualizado": "2026-12-26",
  "versao": "prototipo-1",
- "aviso": "Protótipo: leis federais ambientais principais, resoluções do CONAMA mais usadas e leis estaduais de AL, PE, PB, SE e RN. Lista-mãe: base de legislação da GEO HORUS (15/12/2026), ampliada em 19 e 20/12/2026 com textos da Câmara dos Deputados, do Senado, do CONAMA e de órgãos e assembleias estaduais. O que tem ⚠️ ainda não foi conferido no Planalto ou no Diário Oficial. Sempre leia o texto oficial antes de citar.",
+ "aviso": "Protótipo: leis federais ambientais principais, resoluções do CONAMA mais usadas e leis estaduais de AL, PE, PB, SE e RN. Lista-mãe: base de legislação da GEO HORUS (15/12/2026), ampliada em 19, 20 e 26/12/2026 com textos da Câmara dos Deputados, do Senado, do CONAMA e de órgãos e assembleias estaduais. O que tem ⚠️ ainda não foi conferido no Planalto ou no Diário Oficial. Sempre leia o texto oficial antes de citar.",
  "temas": [
   {
    "id": "base",
@@ -551,10 +551,17 @@
       },
       {
        "de": "mai/2012",
-       "ate": "hoje",
+       "ate": "fev/2018",
        "norma": "Lei 12.651/2012, art. 4º, IV (redação da MP 571/2012, mantida pela Lei 12.727/2012)",
        "texto": "Entorno das nascentes e olhos d'água PERENES, qualquer que seja a situação topográfica, raio mínimo de 50 m.",
-       "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm",
+       "link": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm"
+      },
+      {
+       "de": "fev/2018",
+       "ate": "hoje",
+       "norma": "Lei 12.651/2012, art. 4º, IV (mesmo texto, com a interpretação do STF na ADI 4.903)",
+       "texto": "O STF fixou que o entorno das nascentes e dos olhos d'água INTERMITENTES também é APP. Raio mínimo de 50 m.",
+       "link": "https://legis.senado.leg.br/norma/26365654/publicacao/26365854",
        "atual": true
       }
      ]
@@ -1734,20 +1741,110 @@
    "uf": [
     "BR"
    ],
-   "ementa": "Parâmetros de APP: reservatório artificial (302); nascente, topo de morro, restinga, manguezal (303).",
+   "ementa": "Parâmetros de APP: reservatório artificial (302); nascente, olho d'água, topo de morro, restinga, manguezal (303, com a redação da 521/2026).",
+   "situacao": "vigente-alterada",
+   "assuntos": [
+    "app",
+    "nascentes",
+    "rios",
+    "car"
+   ],
+   "link": "https://conama.mma.gov.br/atos-normativos-sistema",
+   "conferido": {
+    "quando": "2026-12-26",
+    "onde": "PDF oficial do CONAMA (302 e 303) e Diário Oficial da União (alterações da 521)"
+   },
+   "pendente": "O catálogo oficial do CONAMA registra que a Resolução 500/2020, que revogava as duas, foi declarada inconstitucional (ADPFs 747 e 749) e que a 302 e a 303 voltaram a valer. ⚠️ Acórdãos não lidos no STF. Só se aplicam no que não contrariam a Lei 12.651.",
+   "resumo": "Duas resoluções juntas: a 302 trata da APP em volta de reservatório artificial e a 303 de APPs como nascente, topo de morro, restinga e manguezal. Em dezembro de 2026 a 521 mudou a 303: separou nascente de olho d'água e disse como medir os 50 m.",
+   "alteracoes": [
+    {
+     "norma": "Resolução CONAMA 341/2003",
+     "data": "2003",
+     "o_que": "Acrescenta considerandos à 303 (anotado no PDF oficial)."
+    },
+    {
+     "norma": "Resolução CONAMA 521/2026",
+     "data": "2026-12-22",
+     "o_que": "Separa nascente de olho d'água, diz como medir os 50 m, exclui a água só de chuva e trata do CAR (art. 3º-A). Em vigor desde 24/12/2026.",
+     "link": "https://www.in.gov.br/web/dou/-/resolucao-conama-n-521-de-22-de-dezembro-de-2026-752660051"
+    }
+   ],
+   "versoes": [
+    {
+     "dispositivo": "O que é nascente e olho d'água",
+     "assuntos": [
+      "nascentes",
+      "app"
+     ],
+     "textos": [
+      {
+       "de": "2002",
+       "ate": "dez/2026",
+       "norma": "Resolução CONAMA 303/2002, art. 2º, II (texto original)",
+       "texto": "Um conceito só para os dois: local onde a água subterrânea aflora naturalmente, mesmo que de forma intermitente.",
+       "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=299"
+      },
+      {
+       "de": "dez/2026",
+       "ate": "hoje",
+       "norma": "Resolução CONAMA 303/2002, art. 2º, II e II-A (redação da 521/2026)",
+       "texto": "Nascente: afloramento do lençol freático, perene ou intermitente, que dá início a um curso d'água. Olho d'água: o mesmo, mas não dá início a um curso d'água. Escoamento só de chuva não é nem um nem outro.",
+       "link": "https://www.in.gov.br/web/dou/-/resolucao-conama-n-521-de-22-de-dezembro-de-2026-752660051",
+       "atual": true
+      }
+     ]
+    },
+    {
+     "dispositivo": "APP de nascente e olho d'água: como medir",
+     "assuntos": [
+      "nascentes",
+      "app"
+     ],
+     "textos": [
+      {
+       "de": "2002",
+       "ate": "dez/2026",
+       "norma": "Resolução CONAMA 303/2002, art. 3º, II (texto original)",
+       "texto": "Raio mínimo de 50 m ao redor da nascente ou olho d'água, ainda que intermitente, de forma que proteja a bacia hidrográfica contribuinte.",
+       "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=299"
+      },
+      {
+       "de": "dez/2026",
+       "ate": "hoje",
+       "norma": "Resolução CONAMA 303/2002, art. 3º, II e II-A (redação da 521/2026)",
+       "texto": "Nascente e olho d'água pontual: raio mínimo de 50 m a partir do ponto onde a água sai. Olho d'água difuso (área encharcada): faixa mínima de 50 m a partir do limite externo da área na estação chuvosa. Saiu o trecho sobre a bacia contribuinte.",
+       "link": "https://www.in.gov.br/web/dou/-/resolucao-conama-n-521-de-22-de-dezembro-de-2026-752660051",
+       "atual": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T-086",
+   "pai": "F-070",
+   "rel": "altera",
+   "apelido": "Nascente e olho d'água (altera a 303)",
+   "tipo": "Resolução CONAMA",
+   "numero": "521/2026",
+   "data": "2026-12-22",
+   "esfera": "federal",
+   "uf": [
+    "BR"
+   ],
+   "ementa": "Altera a Resolução CONAMA nº 303, de 20 de março de 2002, que dispõe sobre parâmetros, definições e limites de Áreas de Preservação Permanente.",
    "situacao": "vigente",
    "assuntos": [
     "app",
     "nascentes",
-    "rios"
+    "car"
    ],
-   "link": "https://conama.mma.gov.br/atos-normativos-sistema",
+   "link": "https://www.in.gov.br/web/dou/-/resolucao-conama-n-521-de-22-de-dezembro-de-2026-752660051",
    "conferido": {
-    "quando": "2026-12-15",
-    "onde": "base de legislação da GEO HORUS"
+    "quando": "2026-12-26",
+    "onde": "Diário Oficial da União (in.gov.br), 24/12/2026, edição 242-C"
    },
-   "pendente": "Segundo a base de legislação da GEO HORUS, a revogação pela CONAMA 500/2020 foi anulada pelo STF (ADPFs 747, 748, 749) e só se aplicam no que não contrariam a Lei 12.651. ⚠️ Não conferido por mim no STF.",
-   "resumo": "Duas resoluções juntas: a 302 trata da APP em volta de reservatório artificial e a 303 de APPs como nascente, topo de morro, restinga e manguezal."
+   "resumo": "Separa nascente (dá início a um curso d'água) de olho d'água (não dá). Os dois têm APP de no mínimo 50 m, mesmo quando secam parte do ano. Em área encharcada, os 50 m contam da borda da mancha na estação chuvosa. Água só de chuva não conta. Não manda refazer os CAR já validados."
   },
   {
    "id": "F-071",
@@ -5417,13 +5514,13 @@
    "para": "F-052",
    "tipo": "sobrepoe",
    "onde": "Resoluções CONAMA 302 e 303/2002",
-   "texto": "As resoluções são anteriores ao Código Florestal de 2012 e tratam também de APP. Valem só no que não contrariam a lei.",
+   "texto": "As resoluções são de 2002, antes do Código Florestal de 2012, e tratam também de APP. A 303 ganhou texto novo em dezembro de 2026 (Resolução 521). Valem só no que não contrariam a lei.",
    "conferido": {
     "quando": "2026-12-15",
     "onde": "base de legislação da GEO HORUS"
    },
    "porque": "Resolução fica abaixo da lei: se a lei de 2012 regulou o mesmo ponto de outro jeito, vale a lei.",
-   "aviso": "⚠️ Situação no STF (ADPFs 747, 748, 749) segundo a base de legislação da GEO HORUS; ainda não conferida no STF."
+   "aviso": "⚠️ Situação no STF (ADPFs 747 e 749) segundo o catálogo oficial do CONAMA; acórdãos ainda não lidos no STF."
   },
   {
    "de": "F-071",
@@ -7337,6 +7434,45 @@
     "quando": "2026-12-20",
     "onde": "achado no texto inteiro da norma (texto compilado da ALEPE)"
    }
+  },
+  {
+   "de": "T-086",
+   "para": "F-043",
+   "tipo": "complementa",
+   "onde": "Lei 6.938, art. 6º, II, e art. 8º",
+   "texto": "Resolução do CONAMA, conselho criado no SISNAMA pela Lei 6.938.",
+   "porque": "O CONAMA é o órgão consultivo e deliberativo do SISNAMA e delibera sobre normas e padrões ambientais (Lei 6.938, art. 6º, II); entre suas competências está estabelecer normas e critérios para o licenciamento (art. 8º, I). Por isso as resoluções do CONAMA valem como norma técnica nacional, abaixo das leis.",
+   "link": "https://www.planalto.gov.br/ccivil_03/leis/l6938.htm",
+   "conferido": {
+    "quando": "2026-12-15",
+    "onde": "Planalto"
+   },
+   "base": true
+  },
+  {
+   "de": "T-086",
+   "para": "F-070",
+   "tipo": "altera",
+   "onde": "Resolução CONAMA 521/2026, art. 1º",
+   "texto": "Muda os arts. 2º e 3º da 303 (nascente, olho d'água e conjunto de morros) e acrescenta o art. 3º-A (CAR).",
+   "link": "https://www.in.gov.br/web/dou/-/resolucao-conama-n-521-de-22-de-dezembro-de-2026-752660051",
+   "conferido": {
+    "quando": "2026-12-26",
+    "onde": "Diário Oficial da União (in.gov.br), 24/12/2026, edição 242-C"
+   }
+  },
+  {
+   "de": "T-086",
+   "para": "F-052",
+   "tipo": "complementa",
+   "onde": "Resolução CONAMA 521/2026, art. 1º",
+   "texto": "Diz de onde medir os 50 m que o art. 4º, IV, do Código Florestal prevê, e inclui os intermitentes, como o STF já tinha fixado (ADI 4.903).",
+   "porque": "A lei dá o raio mínimo; a resolução detalha o ponto de partida da medida. A resolução não trata da recomposição de 15 m em área rural consolidada (art. 61-A, § 5º, da lei).",
+   "link": "https://www.in.gov.br/web/dou/-/resolucao-conama-n-521-de-22-de-dezembro-de-2026-752660051",
+   "conferido": {
+    "quando": "2026-12-26",
+    "onde": "Diário Oficial da União (in.gov.br), 24/12/2026, edição 242-C"
+   }
   }
  ],
  "tipos_relacao": [
@@ -7690,10 +7826,10 @@
    "blocos": 24
   },
   "F-070": {
-   "baixado": "2026-12-15",
-   "fonte": "PDF oficial do CONAMA",
-   "artigos": 10,
-   "blocos": 90
+   "baixado": "2026-12-26",
+   "fonte": "PDF oficial do CONAMA + DOU de 24/12/2026 (Resolução 521)",
+   "artigos": 11,
+   "blocos": 99
   },
   "F-071": {
    "baixado": "2026-12-15",
@@ -8378,11 +8514,17 @@
    "fonte": "texto compilado da ALEPE",
    "artigos": 43,
    "blocos": 312
+  },
+  "T-086": {
+   "baixado": "2026-12-26",
+   "fonte": "Diário Oficial da União (in.gov.br)",
+   "artigos": 2,
+   "blocos": 19
   }
  },
  "conama": {
   "arquivo": "conama.json",
-  "total": 525,
+  "total": 526,
   "consultado_em": "2026-12-15"
  },
  "resumo_nota": "Resumo em linguagem simples, escrito a partir da ementa e do texto oficial. Não substitui a leitura da norma.",
@@ -11205,6 +11347,51 @@
    "tipo": "remete",
    "texto": "Decreto estadual 52.986, Art. 6º cita o art. 26 da Lei estadual 16.688: A coordenação da Política de Educação Ambiental de Pernambuco- PEAPE cabe ao Órgão Gestor, nos termos do art. 26 da Lei nº 16.688, de 2019, sendo dirigido pelo …",
    "fonte": "texto inteiro da norma (texto compilado da ALEPE), lido em 2026-12-20"
+  },
+  {
+   "de": {
+    "n": "F-070",
+    "c": "res-3032002/art-3/inc-II"
+   },
+   "para": {
+    "n": "F-052",
+    "c": "art-4/inc-IV"
+   },
+   "tipo": "complementa",
+   "data": "2026-12-22",
+   "texto": "O inciso II da 303 mede os 50 m da nascente a partir do ponto onde a água sai.",
+   "porque": "O art. 4º, IV, do Código Florestal fixa o raio mínimo de 50 m; a resolução diz de onde medir.",
+   "fonte": "Diário Oficial da União de 24/12/2026 e texto da lei"
+  },
+  {
+   "de": {
+    "n": "F-070",
+    "c": "res-3032002/art-3/inc-II-A/ali-b"
+   },
+   "para": {
+    "n": "F-052",
+    "c": "art-4/inc-IV"
+   },
+   "tipo": "complementa",
+   "data": "2026-12-22",
+   "texto": "Olho d'água difuso: os 50 m contam do limite externo da área encharcada na estação chuvosa.",
+   "porque": "A lei fala em raio, que supõe um ponto. A resolução trata do caso em que a água sai espalhada.",
+   "fonte": "Diário Oficial da União de 24/12/2026 e texto da lei"
+  },
+  {
+   "de": {
+    "n": "F-070",
+    "c": "res-3032002/art-3-A"
+   },
+   "para": {
+    "n": "F-052",
+    "c": "art-29"
+   },
+   "tipo": "complementa",
+   "data": "2026-12-22",
+   "texto": "A análise do CAR continua, inclusive por procedimentos automatizados; não há revisão geral dos cadastros já validados.",
+   "porque": "O CAR foi criado pelo art. 29 do Código Florestal; o art. 3º-A da resolução evita que a mudança pare a análise.",
+   "fonte": "Diário Oficial da União de 24/12/2026 e texto da lei"
   }
  ]
 }

@@ -14,6 +14,12 @@ Link direto: `?q=palavra`, `?assunto=rios,fauna`, `?tema=florestas`, `?esfera=es
 
 Responsável técnico: Paulo Santos Neto, geógrafo · GEO HORUS · geohorus.com
 
+## Novidades v7 (26/12/2026): Resolução CONAMA 521/2026
+- Norma nova T-086 (521/2026, DOU de 24/12/2026, edição 242-C, conferida no DOU), ligada à 303 e ao Código Florestal. São 156 normas.
+- F-070 (302 e 303): texto da 303 atualizado com a redação da 521 (arts. 2º, 3º e 3º-A, cada trecho com a nota de quem mudou), mais a linha do tempo antes/depois. O texto antigo está em `_bruto/CONAMA-303-2002.txt`.
+- Código Florestal, linha do tempo da APP de nascente: entrou a interpretação do STF (ADI 4.903, 28/02/2018), que inclui as intermitentes. Conferida no acórdão publicado no site do Senado.
+- `conama.json`: a 521 foi acrescentada à mão (a lista do site do CONAMA é de 15/12/2026).
+
 ## Novidades v6 (20/12/2026): busca aprofundada
 - 74 normas novas (155 no total), 64 com texto inteiro; AL-091 e AL-097 também ganharam o texto.
 - Federais (26): resíduos sólidos (12.305 e Decreto 10.936), clima (12.187, Decreto 9.578, mercado de carbono 15.042), educação ambiental (9.795, Decreto 4.281), florestas públicas (11.284), PSA (14.119), agricultura familiar (11.326), PRA (14.595, Decreto 11.015), biodiversidade (13.123, Decreto 8.772), pesca (11.959), ação civil pública (7.347), acesso à informação ambiental (10.650), gerenciamento costeiro (7.661, Decreto 5.300), ESEC e APA (6.902), barragens (12.334), saneamento (11.445), Estatuto da Cidade (10.257), parcelamento do solo (6.766), Reurb (13.465), agrotóxicos (14.785). Fonte: Senado (dados abertos: ementa, data, regulamentos) e Câmara (texto atualizado; publicação original para 13.123, 10.650 e 11.959). Tudo com ⚠️ até conferir no Planalto, que bloqueia a nuvem. Script fora do repositório: `fetch_fed.py`.
