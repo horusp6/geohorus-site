@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-25T18:00Z",
+ "atualizado": "2026-12-26T15:44Z",
  "_aviso": "Gerado pelo robô radar/scripts/atualizar_radar.py. Não editar à mão: para tirar um item, use 'ocultar' em fontes.json.",
  "temas": {
   "restauracao": "Restauração",
@@ -1496,7 +1496,7 @@
   },
   {
    "fonte": "ocf",
-   "itens": 5
+   "itens": 3
   },
   {
    "fonte": "pacto",
@@ -1584,10 +1584,6 @@
   },
   {
    "fonte": "sasc-pi",
-   "itens": 0
-  },
-  {
-   "fonte": "fapema",
    "itens": 0
   },
   {
@@ -1731,5 +1727,10 @@
    "itens": 1
   }
  ],
- "fontes_erro": []
+ "fontes_erro": [
+  {
+   "fonte": "fapema",
+   "motivo": "URLError: <urlopen error timed out>"
+  }
+ ]
 }
