@@ -12,13 +12,13 @@ Portal público (geohorus.com/radar/) de geo e meio ambiente. A aba **Início** 
 
 - Para mudar o conteúdo, mexa só no JSON (cada um explica as regras em `_como_editar`). O que vence some sozinho.
 - As páginas são geradas: `python3 -I radar/scripts/gerar_portal.py`, depois `gerar_en.py` e `gerar_jobs.py`. O menu de `vagas.html` e `cursos.html` também sai do `gerar_portal.py`.
-- Código: `comum.js` (funções comuns), `inicio.js` (aba Início), `portal.js` (as páginas próprias), `radar-20261223b.js` (as abas). O site guarda `.js` por um dia: **mexeu num deles, salve com nome novo** e troque onde é chamado. O arquivo velho fica mais um ou dois dias e sai na limpeza semanal.
+- Código: `comum-20261226.js` (funções comuns), `inicio-20261226.js` (aba Início), `portal.js` (as páginas próprias), `radar-20261226.js` (as abas). O site guarda `.js` por um dia: **mexeu num deles, salve com nome novo** e troque onde é chamado. O arquivo velho fica mais um ou dois dias e sai na limpeza semanal.
 - Links diretos: `concursos.html?uf=AL`, `eventos.html?extra=resumo`, `ferramentas.html?cat=plugin`, `tendencias.html?tema=ia`, `/radar/?q=qgis`, e `#id` abre um item.
 
 
 | Arquivo | O que é | Quem mexe |
 |---|---|---|
-| `index.html` + `radar-20261223b.js` + `inicio.js` + `comum.js` | a página (sem biblioteca externa) | código |
+| `index.html` + `radar-20261226.js` + `inicio-20261226.js` + `comum-20261226.js` | a página (sem biblioteca externa) | código |
 | `../mapa-editais/editais.json` | editais conferidos. **É o mesmo arquivo do mapa**: o Radar só lê, não copia | conferência de 15 em 15 dias |
 | `fontes.json` | lista FECHADA de feeds oficiais e canais do YouTube, temas e palavras, e a lista `ocultar` | à mão, raramente |
 | `novidades.json` | notícias e vídeos encontrados | **só o robô** |
@@ -40,14 +40,14 @@ Portal público (geohorus.com/radar/) de geo e meio ambiente. A aba **Início** 
 - Todo texto em inglês passa pelo Humanizer antes de entrar.
 
 ## Listas longas (22/12/2026)
-- Editais, notícias, videoaulas, cursos e dados mostram 10 itens e um botão "Ver mais" (`emPartes` em `radar-20261223b.js`). O filtro sempre roda na lista inteira.
+- Editais, notícias, videoaulas, cursos e dados mostram 10 itens e um botão "Ver mais" (`emPartes` em `radar-20261226.js`). O filtro sempre roda na lista inteira.
 - O número da aba Editais conta só os **abertos agora** (com prazo ou fluxo contínuo), a mesma conta do mapa. Os "Para acompanhar" ficam num bloco separado. O texto no alto da aba explica a diferença para o mapa (itens com `"mapa": false`).
 - Link direto para um edital: `geohorus.com/radar/#edital-<id>` (id de `editais.json` ou `internacional.json`).
 
 ## Aba Mapa (13/12/2026)
 - Brasil e Europa (América do Norte ainda não tem). Desde 13/12 (pedido do Paulo) a aba já mostra o mapa pequeno e interativo também no celular, com botão "Ampliar o mapa" pra página cheia; o do Brasil abre em `?embed=1&edital=abertos` (sem o pop-up inicial). Europa: `/mapa-editais/europa.html?embed=1&lang=..` (~120 KB), mesma regra de carregar só no computador; no celular o botão abre em tela cheia.
 - Brasil: nada pesado carrega antes de abrir a aba: no computador (tela de 900 px ou mais, com mouse) a aba põe `/mapa-editais/?embed=1` numa moldura; no celular mostra uma imagem leve (`img/mapa-editais-previa.webp`, 60 KB, pelo jsDelivr) e o botão abre o mapa em tela cheia.
-- O número de editais abertos sai do mesmo `editais.json`; o de comunidades é fixo em `radar-20261223b.js` (N_COMUNIDADES) e muda quando a base do mapa mudar.
+- O número de editais abertos sai do mesmo `editais.json`; o de comunidades é fixo em `radar-20261226.js` (N_COMUNIDADES) e muda quando a base do mapa mudar.
 
 ## Como o robô funciona
 - `.github/workflows/radar-atualizar.yml` roda todo dia às 6h17 (Brasília) e grava só `radar/novidades.json` na main, se algo mudou. Também dá para rodar na hora pelo botão *Run workflow* na aba Actions.
@@ -97,3 +97,13 @@ Precisa do OK do Paulo. Depois do merge na main, falta a rota `/radar/*` no Work
 - Fora da lista por regra do Paulo: georreferenciamento, topografia, CAR, Reurb, drone/mapeamento de imóvel e outorga de água feita pelo produtor.
 - A aba Cursos grátis do Radar (só PT/Brasil) ganhou um cartão que leva para `cursos.html`.
 - Caixa de e-mail: ver `assinar-worker.md` (precisa de rota no Worker e de um KV). A política de privacidade já fala da lista (seção 3, âncora `#lista`).
+
+
+## Todos os países (26/12/2026)
+
+- Região nova `mundo` ("Todos os países" / "All countries"): Brasil, Europa e América do Norte juntos. É a região padrão
+  em inglês (`areaPadrao`); em português continua Brasil. Link: `?lang=en&r=mundo`.
+- Editais em `mundo`: os do `../mapa-editais/editais.json` (em português) mais todas as chamadas do `internacional.json`.
+- Aba Mapa em `mundo` mostra o mapa do Brasil; em inglês ele abre na versão em inglês (`../mapa-editais/en.html`).
+- Os .js ganharam data no nome (`comum-20261226.js`, `inicio-20261226.js`, `radar-20261226.js`). Apague `comum.js`,
+  `inicio.js` e `radar-20261223b.js` um dia depois de publicar.

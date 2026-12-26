@@ -1,6 +1,6 @@
 {
  "atualizado": "2026-12-21",
- "_como_atualizar": "Edite só este arquivo. status: aberto | continuo | acompanhar. 'onde' define em que comunidades o edital aparece: ufs (lista), biomas (lista), municipios_csv (arquivo uf;municipio); vazio {} = Brasil todo; so_lista=true = aparece só na aba Editais. Tudo junto precisa bater. Confira na fonte oficial e troque 'conferido'.",
+ "_como_atualizar": "Edite só este arquivo. status: aberto | continuo | acompanhar. 'onde' define em que comunidades o edital aparece: ufs (lista), biomas (lista), municipios_csv (arquivo uf;municipio); vazio {} = Brasil todo; so_lista=true = aparece só na aba Editais. Tudo junto precisa bater. Confira na fonte oficial e troque 'conferido'. 'modo' (opcional): credito = empréstimo, precisa pagar de volta; certificado = reconhecimento sem dinheiro; sem o campo = dinheiro que não se devolve (doação, prêmio, subvenção).",
  "editais": [
   {
    "id": "rec",
@@ -610,6 +610,7 @@
    "prazo": null,
    "prazo_txt": "fluxo contínuo, de graça; a análise leva até 3 meses",
    "valor": "não é dinheiro: é o reconhecimento como Ponto de Cultura, que abre a porta para editais e prêmios da Cultura Viva",
+   "modo": "certificado",
    "quem": "Coletivos culturais, grupos e organizações da sociedade civil com atuação cultural na comunidade",
    "publico": [
     "com",
@@ -635,6 +636,7 @@
    "onde_txt": "Brasil todo",
    "quem": "Bibliotecas comunitárias mantidas por OSC, associação, ONG, grupo de bairro ou coletivo cultural, com ou sem CNPJ, funcionando há 2 anos ou mais",
    "valor": "não é dinheiro: dá a certificação dupla (Biblioteca Comunitária no SNBP e Ponto de Cultura), que abre a porta para editais da Cultura Viva",
+   "modo": "certificado",
    "publico": [
     "org",
     "com"
@@ -958,6 +960,7 @@
    "onde_txt": "Brasil todo",
    "quem": "Pessoa jurídica de direito público (exceto União), como prefeituras, e de direito privado",
    "valor": "Empréstimo (reembolsável), a partir de R$ 20 milhões: serve mais a municípios grandes ou consórcios",
+   "modo": "credito",
    "publico": [
     "pref",
     "pub",
@@ -1218,6 +1221,7 @@
    "onde_txt": "Só prefeituras de Minas Gerais",
    "quem": "Prefeituras de Minas Gerais (o gestor se cadastra na plataforma do BDMG)",
    "valor": "Empréstimo: R$ 500 milhões no total, até 10 anos para pagar, 18 meses de carência; financia soluções baseadas na natureza contra eventos climáticos, esgoto, escolas, saúde, energia solar, máquinas e projetos ⚠️ regras conferidas só na notícia oficial (o site do BDMG bloqueia acesso automático)",
+   "modo": "credito",
    "publico": [
     "pref"
    ],
@@ -1245,7 +1249,9 @@
    "onde_txt": "Só o estado do Rio de Janeiro (vagas divididas por região)",
    "quem": "Artistas, pessoa física, do RJ: categoria A para quem nunca ganhou edital da Secretaria, categoria B para quem já ganhou",
    "valor": "R$ 10 mil por projeto, em parcela única; 600 vagas, R$ 6 milhões no total",
-   "publico": [],
+   "publico": [
+    "com"
+   ],
    "tipos": [
     "cultura"
    ],
@@ -1765,6 +1771,7 @@
    "onde_txt": "Área do Banco do Nordeste: os 9 estados do Nordeste e também o norte de Minas Gerais e do Espírito Santo",
    "quem": "Produtor rural, cooperativa e associação, empresa e microempreendedor. É empréstimo: precisa pagar de volta",
    "valor": "depende do projeto; a Programação FNE 2026 cita produção de sementes e mudas florestais entre os itens financiáveis",
+   "modo": "credito",
    "publico": [
     "prod",
     "org",
@@ -1799,6 +1806,7 @@
    "onde_txt": "Região Norte: Acre, Amazonas, Amapá, Pará, Rondônia, Roraima e Tocantins",
    "quem": "Produtor rural, cooperativa e associação, empresa. É empréstimo: precisa pagar de volta",
    "valor": "depende da linha e do projeto (ver a Programação do FNO no site do banco)",
+   "modo": "credito",
    "publico": [
     "prod",
     "org",
@@ -1830,6 +1838,7 @@
    "onde_txt": "Centro-Oeste: Distrito Federal, Goiás, Mato Grosso e Mato Grosso do Sul",
    "quem": "Produtor rural, cooperativa e associação, empresa. É empréstimo: precisa pagar de volta",
    "valor": "depende da linha e do projeto (ver a Programação Anual de Financiamento na Sudeco)",
+   "modo": "credito",
    "publico": [
     "prod",
     "org",
@@ -1854,6 +1863,7 @@
    "onde_txt": "Brasil todo",
    "quem": "Agricultor familiar com CAF (Cadastro da Agricultura Familiar), inclusive assentados da reforma agrária, quilombolas, indígenas, extrativistas e pescadores artesanais; também cooperativas e associações da agricultura familiar. É empréstimo",
    "valor": "depende da linha; no Plano Safra 2026/27 o Pronaf Bioeconomia vai até R$ 250 mil, a 2% ao ano, em até 10 anos",
+   "modo": "credito",
    "publico": [
     "prod",
     "com",
@@ -2002,13 +2012,17 @@
    "prazo_txt": "envio só de 04/01 a 31/01/2027 (horário de Greenwich); depois, de 01 a 31/05/2027 e de 15/09 a 15/10/2027",
    "onde": {},
    "onde_txt": "Brasil todo; o projeto precisa ser sobre uma espécie ameaçada",
-   "quem": "Projetos de campo para conservar uma espécie. ⚠️ quem pode propor está nos critérios do fundo, não conferido",
+   "quem": "Qualquer pessoa ou grupo que trabalhe direto na conservação de espécies (FAQ do fundo), como organização, pesquisador ou comunidade. Pedido em inglês, orçamento em dólar; não paga custo fixo da organização",
    "valor": "até 25 mil dólares por projeto",
-   "publico": [],
+   "publico": [
+    "org",
+    "com",
+    "pesq"
+   ],
    "tipos": [
     "restauracao"
    ],
-   "conferido": "2026-12-17"
+   "conferido": "2026-12-26"
   },
   {
    "id": "pollination",

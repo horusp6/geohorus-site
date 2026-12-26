@@ -37,7 +37,7 @@ for a, b in [(">Site da GEO HORUS<", ">GEO HORUS website<"), (">Mapa de editais<
              ('aria-pressed="false" lang="en">English', 'aria-pressed="true" lang="en">English')]:
     troca(a, b)
 # textos com data-t: pega o inglês do próprio .js das abas (dicionário T.en; trocar o nome aqui quando o arquivo mudar), pra página já nascer toda em inglês (prévia, robô de busca, sem JS)
-bloco = re.search(r"^const T = \{.*?^\};", (R / "radar-20261223b.js").read_text(encoding="utf-8"), re.S | re.M).group(0)
+bloco = re.search(r"^const T = \{.*?^\};", (R / "radar-20261226.js").read_text(encoding="utf-8"), re.S | re.M).group(0)
 en = json.loads(subprocess.run(["node", "-e", bloco + "\nconst o={};for(const[k,v]of Object.entries(T.en))if(typeof v==='string')o[k]=v;console.log(JSON.stringify(o))"],
                                capture_output=True, text=True, check=True).stdout)
 def _tr(m):
@@ -55,5 +55,9 @@ for a, b in [('vagas.html" id="l-vagas"', 'jobs.html" id="l-vagas"'), ('eventos.
              ('id="l-concursos"', 'id="l-concursos" hidden'), ('id="caixa-email"', 'id="caixa-email" hidden')]:  # concurso e lista por e-mail só existem em português
     troca(a, b)
 troca(">Privacidade<", ">Privacy<")
+# em inglês a região padrão é "Todos os países" (26/12): o botão vai para o começo, marcado
+_mundo = re.search(r'\n\s*<button type="button" data-area="mundo"[^\n]*</button>', e).group(0)
+e = e.replace(_mundo, '', 1)
+troca('<button type="button" data-area="br" aria-pressed="true"', _mundo.strip().replace('aria-pressed="false"', 'aria-pressed="true"') + '\n      <button type="button" data-area="br" aria-pressed="false"')
 (R / "en.html").write_text(e, encoding="utf-8")
 print("ok: radar/en.html")
