@@ -1249,7 +1249,9 @@
    "onde_txt": "Só o estado do Rio de Janeiro (vagas divididas por região)",
    "quem": "Artistas, pessoa física, do RJ: categoria A para quem nunca ganhou edital da Secretaria, categoria B para quem já ganhou",
    "valor": "R$ 10 mil por projeto, em parcela única; 600 vagas, R$ 6 milhões no total",
-   "publico": [],
+   "publico": [
+    "com"
+   ],
    "tipos": [
     "cultura"
    ],
@@ -2010,13 +2012,17 @@
    "prazo_txt": "envio só de 04/01 a 31/01/2027 (horário de Greenwich); depois, de 01 a 31/05/2027 e de 15/09 a 15/10/2027",
    "onde": {},
    "onde_txt": "Brasil todo; o projeto precisa ser sobre uma espécie ameaçada",
-   "quem": "Projetos de campo para conservar uma espécie. ⚠️ quem pode propor está nos critérios do fundo, não conferido",
+   "quem": "Qualquer pessoa ou grupo que trabalhe direto na conservação de espécies (FAQ do fundo), como organização, pesquisador ou comunidade. Pedido em inglês, orçamento em dólar; não paga custo fixo da organização",
    "valor": "até 25 mil dólares por projeto",
-   "publico": [],
+   "publico": [
+    "org",
+    "com",
+    "pesq"
+   ],
    "tipos": [
     "restauracao"
    ],
-   "conferido": "2026-12-17"
+   "conferido": "2026-12-26"
   },
   {
    "id": "pollination",

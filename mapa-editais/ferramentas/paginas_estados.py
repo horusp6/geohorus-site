@@ -56,8 +56,9 @@ class Regras:
     """Mesma regra do app (okLista): estado, quem vai pedir, todos os tipos."""
 
     def __init__(self, E, B, hoje):
-        self.ED = [e for e in E['editais'] if e.get('mapa') is not False
-                   and not (e['status'] == 'aberto' and e.get('prazo') and e['prazo'] < hoje)]
+        # a lista do estado leva também os prêmios e chamadas nacionais marcados "mapa": false (sem lugar no mapa),
+        # igual ao app (EDL)
+        self.ED = [e for e in E['editais'] if not (e['status'] == 'aberto' and e.get('prazo') and e['prazo'] < hoje)]
         self.LIST = {k: {u + '|' + norm(m) for u, ms in by.items() for m in ms} for k, by in (E.get('listas') or {}).items()}
         self.BIOUF = {}
         for r in B['rows']:

@@ -29,6 +29,7 @@ function start(B,E){
 const hoje=new Date(Date.now()-3*36e5).toISOString().slice(0,10); // dia em Brasília: edital que vence hoje fica até meia-noite daqui
 const NOMAP=e=>e.mapa===false; // prêmio ou chamada sem recorte de território: só na aba Editais do Radar
 const ED=E.editais.filter(e=>!NOMAP(e)&&!(e.status==='aberto'&&e.prazo&&e.prazo<hoje)); // prazo vencido some sozinho
+const EDL=E.editais.filter(e=>!(e.status==='aberto'&&e.prazo&&e.prazo<hoje)); // a lista do resultado também leva os prêmios e chamadas nacionais que não têm lugar no mapa
 const EDB=Object.fromEntries(ED.map(e=>[e.id,e]));
 const STL={aberto:'Aberto',continuo:'Fluxo contínuo',acompanhar:'Acompanhar'};
 const isOpen=e=>e.status==='aberto'||e.status==='continuo';
@@ -588,19 +589,20 @@ window.GH_MEDIR=medir;
 try{ const k='gh_aberto:'+location.pathname; if(!sessionStorage.getItem(k)){ sessionStorage.setItem(k,'1'); medir('abrir',{uf:PAGE_UF||'',quem:''}); } }catch(e){}
 
 /* ---------- endereço de cada estado (al.html, pe.html...) e texto pronto para o WhatsApp ---------- */
-const ufURL=(uf,quem,extra)=>{const u=new URL('https://geohorus.com/mapa-editais/'+(uf&&uf!=='ALL'?uf.toLowerCase()+'.html':''));
-  if(quem) u.searchParams.set('quem',quem); if(!uf||uf==='ALL') u.searchParams.set('lista','1');
+const ufURL=(uf,quem,extra)=>{const u=new URL('https://geohorus.com/mapa-editais/'+(EN?'en.html':uf&&uf!=='ALL'?uf.toLowerCase()+'.html':''));
+  if(EN&&uf&&uf!=='ALL') u.searchParams.set('uf',uf);
+  if(quem) u.searchParams.set('quem',quem); if(EN||!uf||uf==='ALL') u.searchParams.set('lista','1');
   Object.entries(extra||{}).forEach(([k,v])=>u.searchParams.set(k,v)); return u.toString();};
 const QFRASE={org:'associação, ONG ou cooperativa',com:'grupo comunitário, coletivo ou família',pref:'prefeitura ou consórcio',pub:'órgão público estadual ou federal',prod:'produtor rural',pesq:'universidade ou pesquisador',emp:'empresa'};
 const QFRASE_EN={org:'associations, NGOs and co-ops',com:'community groups and families',pref:'city governments',pub:'state and federal agencies',prod:'farmers',pesq:'universities and researchers',emp:'companies'};
 const QBOT=[['org','Associação, ONG ou cooperativa','Association, NGO or co-op'],['com','Grupo comunitário, coletivo ou família','Community group or family'],['pref','Prefeitura ou consórcio','City government'],['prod','Produtor rural','Farmer'],['pesq','Universidade ou pesquisador','University or researcher'],['emp','Empresa','Company'],['pub','Órgão público estadual ou federal','State or federal agency'],['','Ainda não sei: mostrar tudo','Not sure: show everything']];
 const ufNome=uf=>uf&&uf!=='ALL'&&UFI[uf]?UFI[uf].nome:(EN?'Brazil':'Brasil');
-const UF_NO=new Set('AC AP AM CE DF ES MA PA PR PI RJ RN RS TO'.split()), UF_NA=new Set(['BA','PB']);
+const UF_NO=new Set('AC AP AM CE DF ES MA PA PR PI RJ RN RS TO'.split(' ')), UF_NA=new Set(['BA','PB']);
 const deUF=uf=>(UF_NO.has(uf)?'do ':UF_NA.has(uf)?'da ':'de ')+ufNome(uf);
 /* a lista do resultado: tudo o que serve ao estado e a quem vai pedir, de todos os tipos (a não ser que a pessoa tenha escolhido tipos em "Mais opções") */
-function listaDe(){ const L=ED.filter(okLista).sort((a,b)=>ORD[a.status]-ORD[b.status]||(a.prazo||'9').localeCompare(b.prazo||'9'));
+function listaDe(){ const L=EDL.filter(okLista).sort((a,b)=>ORD[a.status]-ORD[b.status]||(a.prazo||'9').localeCompare(b.prazo||'9'));
   const ab=L.filter(isOpen); return {ab, din:ab.filter(e=>MODO(e)==='dinheiro'), cred:ab.filter(e=>MODO(e)==='credito'), cert:ab.filter(e=>MODO(e)==='certificado'), acomp:L.filter(e=>!isOpen(e))}; }
-function contaQuem(uf,quem,tt){ const s={uf:st.uf,quem:st.quem,tt:st.tt}; st.uf=uf; st.quem=quem; st.tt=tt||new Set(TIP.map(x=>x[0])); const n=ED.filter(e=>okLista(e)&&isOpen(e)&&MODO(e)==='dinheiro').length; st.uf=s.uf; st.quem=s.quem; st.tt=s.tt; return n; }
+function contaQuem(uf,quem,tt){ const s={uf:st.uf,quem:st.quem,tt:st.tt}; st.uf=uf; st.quem=quem; st.tt=tt||new Set(TIP.map(x=>x[0])); const n=EDL.filter(e=>okLista(e)&&isOpen(e)&&MODO(e)==='dinheiro').length; st.uf=s.uf; st.quem=s.quem; st.tt=s.tt; return n; }
 const prazoCurto=e=>e.status==='continuo'?(EN?'rolling':'fluxo contínuo'):e.prazo?(EN?'until ':'até ')+dbr(e.prazo).slice(0,5):(EN?'see the call':'ver edital');
 function textoWhats(uf,quem){ const X=listaDe(), base=X.din.length?X.din:X.ab, nome=ufNome(uf);
   const tit=EN?`${nome}: ${base.length} open funding ${base.length===1?'call':'calls'}${quem?' for '+QFRASE_EN[quem]:''}`
@@ -710,7 +712,7 @@ function fromURL(){
       :`<b>${esc(x.nome)}</b> já encerrou${x.prazo?' (prazo: '+dbr(x.prazo)+')':''}. Veja abaixo os que estão abertos agora.`);}
 }
 /* compartilhar o recorte que está na tela (mesmos parâmetros do link direto) */
-function shareURL(base){const u=new URL(base||'https://geohorus.com/mapa-editais/');
+function shareURL(base){const u=new URL(base||'https://geohorus.com/mapa-editais/'+(EN?'en.html':''));
   if(st.ed) u.searchParams.set('edital',st.ed==='*'?'abertos':st.ed);
   if(st.uf!=='ALL') u.searchParams.set('uf',st.uf);
   if(st.types.size&&st.types.size<4) u.searchParams.set('tipos',[...st.types].join(','));
@@ -855,7 +857,7 @@ function initEdModal(){
   const API='/api/alertas/inscrever';
   const ON=!/^COLAR/.test(SITEKEY);
   const $=id=>document.getElementById(id);
-  const M=$('almodal'); if(!M) return;
+  const M=$('almodal'); if(!M||EN) return; // o alerta manda e-mail só em português: fica fora da versão em inglês
   const btns=[$('btn-alerta'),$('cta-alerta')].filter(Boolean);
   if(!ON||EMBED){btns.forEach(b=>b.hidden=true);return;}
   btns.forEach(b=>{b.hidden=false;b.addEventListener('click',abrir);});
