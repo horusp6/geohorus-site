@@ -10,7 +10,7 @@ from pathlib import Path
 
 R = Path(__file__).resolve().parents[1]
 SITE = "https://geohorus.com/radar/"
-JS_COMUM, JS_PORTAL = "comum.js", "portal.js"  # mexeu no código? nome novo aqui (o site guarda .js por um dia)
+JS_COMUM, JS_PORTAL = "comum-20261226.js", "portal.js"  # mexeu no código? nome novo aqui (o site guarda .js por um dia)
 
 MENU = {
     "pt": [("inicio", "Início", "/radar/#inicio"), ("concursos", "Concursos", "concursos.html"), ("vagas", "Vagas", "vagas.html"), ("editais", "Editais", "/radar/#editais"),
