@@ -1,0 +1,633 @@
+{
+ "versao_catalogo": "2026-12-27",
+ "nota": "Fontes do mundo, dos Estados Unidos e da Europa para a página. Mesmo formato do catálogo do plugin, com dois tipos a mais: blocos (OpenStreetMap), wcs e o campo formato no WFS.",
+ "fontes": [
+  {
+   "id": "osm_rios",
+   "tema": "Água",
+   "nome": "Rios, córregos e canais (OpenStreetMap)",
+   "descricao": "Linhas com nome e tipo, do mundo todo.",
+   "nome_en": "Rivers, streams and canals (OpenStreetMap)",
+   "descricao_en": "Lines with name and type, worldwide.",
+   "adicionado": "2026-12-27",
+   "orgao": "OpenStreetMap",
+   "tipo": "blocos",
+   "url": "https://tiles.openfreemap.org/planet",
+   "abrangencia": "mundo",
+   "ano": "2026",
+   "link": "https://www.openstreetmap.org/copyright",
+   "licenca": "ODbL 1.0: citar © colaboradores do OpenStreetMap",
+   "titulo": "OpenStreetMap: waterways",
+   "camada": "waterway",
+   "geometria": "linha",
+   "campos": [
+    "class",
+    "intermittent"
+   ],
+   "max_km2": 20000,
+   "palavras": "rio drenagem river stream water"
+  },
+  {
+   "id": "osm_agua",
+   "tema": "Água",
+   "nome": "Lagos, represas e rios largos (OpenStreetMap)",
+   "descricao": "Polígonos de água, do mundo todo.",
+   "nome_en": "Lakes, reservoirs and wide rivers (OpenStreetMap)",
+   "descricao_en": "Water polygons, worldwide.",
+   "adicionado": "2026-12-27",
+   "orgao": "OpenStreetMap",
+   "tipo": "blocos",
+   "url": "https://tiles.openfreemap.org/planet",
+   "abrangencia": "mundo",
+   "ano": "2026",
+   "link": "https://www.openstreetmap.org/copyright",
+   "licenca": "ODbL 1.0: citar © colaboradores do OpenStreetMap",
+   "titulo": "OpenStreetMap: water",
+   "camada": "water",
+   "geometria": "area",
+   "classes": [
+    "lake",
+    "river",
+    "pond",
+    "dock",
+    "swimming_pool",
+    "reservoir"
+   ],
+   "campos": [
+    "class",
+    "intermittent"
+   ],
+   "max_km2": 20000,
+   "palavras": "lago represa lagoa lake reservoir"
+  },
+  {
+   "id": "osm_vias",
+   "tema": "Infraestrutura",
+   "nome": "Ruas, estradas e caminhos (OpenStreetMap)",
+   "descricao": "Da rodovia à trilha, com tipo e nome.",
+   "nome_en": "Streets, roads and tracks (OpenStreetMap)",
+   "descricao_en": "From motorways to paths, with name and type.",
+   "adicionado": "2026-12-27",
+   "orgao": "OpenStreetMap",
+   "tipo": "blocos",
+   "url": "https://tiles.openfreemap.org/planet",
+   "abrangencia": "mundo",
+   "ano": "2026",
+   "link": "https://www.openstreetmap.org/copyright",
+   "licenca": "ODbL 1.0: citar © colaboradores do OpenStreetMap",
+   "titulo": "OpenStreetMap: highways",
+   "camada": "transportation",
+   "geometria": "linha",
+   "classes": [
+    "motorway",
+    "trunk",
+    "primary",
+    "secondary",
+    "tertiary",
+    "minor",
+    "service",
+    "track",
+    "path",
+    "raceway"
+   ],
+   "campos": [
+    "class",
+    "subclass",
+    "ref",
+    "surface",
+    "oneway",
+    "brunnel"
+   ],
+   "max_km2": 5000,
+   "palavras": "rodovia rua estrada road street highway"
+  },
+  {
+   "id": "osm_ferrovias",
+   "tema": "Infraestrutura",
+   "nome": "Ferrovias (OpenStreetMap)",
+   "descricao": "Trilhos em uso, do mundo todo.",
+   "nome_en": "Railways (OpenStreetMap)",
+   "descricao_en": "Railway lines in use, worldwide.",
+   "adicionado": "2026-12-27",
+   "orgao": "OpenStreetMap",
+   "tipo": "blocos",
+   "url": "https://tiles.openfreemap.org/planet",
+   "abrangencia": "mundo",
+   "ano": "2026",
+   "link": "https://www.openstreetmap.org/copyright",
+   "licenca": "ODbL 1.0: citar © colaboradores do OpenStreetMap",
+   "titulo": "OpenStreetMap: railways",
+   "camada": "transportation",
+   "geometria": "linha",
+   "classes": [
+    "rail",
+    "transit"
+   ],
+   "campos": [
+    "class",
+    "subclass",
+    "brunnel"
+   ],
+   "max_km2": 20000,
+   "palavras": "trem ferrovia railway train"
+  },
+  {
+   "id": "osm_edificios",
+   "tema": "Infraestrutura",
+   "nome": "Prédios e casas (OpenStreetMap)",
+   "descricao": "Contorno das construções. Para áreas de até 1.000 km².",
+   "nome_en": "Buildings (OpenStreetMap)",
+   "descricao_en": "Building footprints. For areas up to 1,000 km².",
+   "adicionado": "2026-12-27",
+   "orgao": "OpenStreetMap",
+   "tipo": "blocos",
+   "url": "https://tiles.openfreemap.org/planet",
+   "abrangencia": "mundo",
+   "ano": "2026",
+   "link": "https://www.openstreetmap.org/copyright",
+   "licenca": "ODbL 1.0: citar © colaboradores do OpenStreetMap",
+   "titulo": "OpenStreetMap: buildings",
+   "camada": "building",
+   "geometria": "area",
+   "campos": [
+    "render_height"
+   ],
+   "max_km2": 1000,
+   "palavras": "casa predio construção building house"
+  },
+  {
+   "id": "osm_servicos",
+   "tema": "Infraestrutura",
+   "nome": "Escolas, saúde e serviços públicos (OpenStreetMap)",
+   "descricao": "Pontos de escolas, hospitais, polícia e outros.",
+   "nome_en": "Schools, health and public services (OpenStreetMap)",
+   "descricao_en": "Points for schools, hospitals, police and more.",
+   "adicionado": "2026-12-27",
+   "orgao": "OpenStreetMap",
+   "tipo": "blocos",
+   "url": "https://tiles.openfreemap.org/planet",
+   "abrangencia": "mundo",
+   "ano": "2026",
+   "link": "https://www.openstreetmap.org/copyright",
+   "licenca": "ODbL 1.0: citar © colaboradores do OpenStreetMap",
+   "titulo": "OpenStreetMap: amenities",
+   "camada": "poi",
+   "geometria": "ponto",
+   "classes": [
+    "school",
+    "college",
+    "hospital",
+    "pharmacy",
+    "doctors",
+    "police",
+    "fire_station",
+    "town_hall",
+    "library"
+   ],
+   "campos": [
+    "class",
+    "subclass"
+   ],
+   "max_km2": 2000,
+   "palavras": "escola hospital school health"
+  },
+  {
+   "id": "osm_limites",
+   "tema": "Limites e localidades",
+   "nome": "Limites administrativos (OpenStreetMap)",
+   "descricao": "Linhas de estados, condados, distritos e municípios.",
+   "nome_en": "Administrative boundaries (OpenStreetMap)",
+   "descricao_en": "Lines for states, counties, districts and municipalities.",
+   "adicionado": "2026-12-27",
+   "orgao": "OpenStreetMap",
+   "tipo": "blocos",
+   "url": "https://tiles.openfreemap.org/planet",
+   "abrangencia": "mundo",
+   "ano": "2026",
+   "link": "https://www.openstreetmap.org/copyright",
+   "licenca": "ODbL 1.0: citar © colaboradores do OpenStreetMap",
+   "titulo": "OpenStreetMap: administrative boundaries",
+   "camada": "boundary",
+   "geometria": "linha",
+   "nivel_max": 8,
+   "campos": [
+    "admin_level"
+   ],
+   "max_km2": 20000,
+   "palavras": "limite município county boundary"
+  },
+  {
+   "id": "osm_protegidas",
+   "tema": "Conservação e biodiversidade",
+   "nome": "Parques e áreas protegidas (OpenStreetMap)",
+   "descricao": "Parques, reservas e, na Europa, sítios Natura 2000.",
+   "nome_en": "Parks and protected areas (OpenStreetMap)",
+   "descricao_en": "Parks, reserves and, in Europe, Natura 2000 sites.",
+   "adicionado": "2026-12-27",
+   "orgao": "OpenStreetMap",
+   "tipo": "blocos",
+   "url": "https://tiles.openfreemap.org/planet",
+   "abrangencia": "mundo",
+   "ano": "2026",
+   "link": "https://www.openstreetmap.org/copyright",
+   "licenca": "ODbL 1.0: citar © colaboradores do OpenStreetMap",
+   "titulo": "OpenStreetMap: protected areas",
+   "camada": "park",
+   "geometria": "area",
+   "campos": [
+    "class"
+   ],
+   "max_km2": 20000,
+   "palavras": "parque reserva park protected natura 2000"
+  },
+  {
+   "id": "soilgrids",
+   "tema": "Solo, relevo e geologia",
+   "nome": "Solo: pH, argila, areia e carbono (SoilGrids, 250 m)",
+   "descricao": "Valores estimados para os primeiros 5 cm, no mundo todo.",
+   "nome_en": "Soil: pH, clay, sand and carbon (SoilGrids, 250 m)",
+   "descricao_en": "Estimated values for the top 5 cm, worldwide.",
+   "adicionado": "2026-12-27",
+   "orgao": "ISRIC",
+   "tipo": "wcs",
+   "url": "https://maps.isric.org/mapserv",
+   "link": "https://soilgrids.org/",
+   "abrangencia": "mundo",
+   "ano": "2020",
+   "titulo": "SoilGrids 2.0: soil properties at 250 m resolution",
+   "zero_vazio": true,
+   "licenca": "CC BY 4.0",
+   "crs": 4326,
+   "passo": 0.00225,
+   "max_km2": 50000,
+   "params": {
+    "SERVICE": "WCS",
+    "VERSION": "2.0.1",
+    "REQUEST": "GetCoverage",
+    "FORMAT": "image/tiff",
+    "SUBSETTINGCRS": "http://www.opengis.net/def/crs/EPSG/0/4326",
+    "OUTPUTCRS": "http://www.opengis.net/def/crs/EPSG/0/4326"
+   },
+   "eixos": [
+    "long",
+    "lat"
+   ],
+   "nodata": -32768,
+   "coberturas": [
+    {
+     "nome": "ph",
+     "id": "phh2o_0-5cm_mean",
+     "extra": {
+      "map": "/map/phh2o.map"
+     },
+     "fator": 0.1,
+     "rotulo": "pH em água",
+     "rotulo_en": "pH in water"
+    },
+    {
+     "nome": "argila",
+     "id": "clay_0-5cm_mean",
+     "extra": {
+      "map": "/map/clay.map"
+     },
+     "fator": 0.1,
+     "rotulo": "Argila (%)",
+     "rotulo_en": "Clay (%)"
+    },
+    {
+     "nome": "areia",
+     "id": "sand_0-5cm_mean",
+     "extra": {
+      "map": "/map/sand.map"
+     },
+     "fator": 0.1,
+     "rotulo": "Areia (%)",
+     "rotulo_en": "Sand (%)"
+    },
+    {
+     "nome": "carbono_solo",
+     "id": "soc_0-5cm_mean",
+     "extra": {
+      "map": "/map/soc.map"
+     },
+     "fator": 0.1,
+     "rotulo": "Carbono orgânico (g/kg)",
+     "rotulo_en": "Organic carbon (g/kg)"
+    }
+   ],
+   "palavras": "solo ph argila soil clay carbon"
+  },
+  {
+   "id": "naip",
+   "tema": "Satélite recente (nuvem medida na sua área)",
+   "nome": "Foto aérea dos EUA (NAIP, 60 cm)",
+   "descricao": "A mais nova que cobre a área, em cor natural e NDVI. Rende mais em área pequena.",
+   "nome_en": "Aerial photo, US (NAIP, 60 cm)",
+   "descricao_en": "The newest one that covers your area, in natural color plus NDVI. Works best on small areas.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "eua",
+   "orgao": "USDA",
+   "tipo": "stac",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1",
+   "link": "https://planetarycomputer.microsoft.com/dataset/naip",
+   "colecao": "naip",
+   "assinar": "pc",
+   "modo": "recente",
+   "dias_min": 2200,
+   "agrupar": "ano",
+   "ano": "2025",
+   "titulo": "National Agriculture Imagery Program (NAIP)",
+   "saidas": [
+    {
+     "nome": "cor_natural",
+     "bandas": [
+      "image"
+     ],
+     "canais": [
+      0,
+      1,
+      2
+     ],
+     "rotulo": "Cor natural",
+     "rotulo_en": "Natural color"
+    },
+    {
+     "nome": "ndvi",
+     "indice": [
+      "image",
+      "image"
+     ],
+     "canais": [
+      3,
+      0
+     ],
+     "rotulo": "NDVI"
+    }
+   ],
+   "palavras": "foto aerea aerial photo imagery naip"
+  },
+  {
+   "id": "usgs_3dep",
+   "tema": "Solo, relevo e geologia",
+   "nome": "Relevo dos EUA (USGS 3DEP, 10 m)",
+   "descricao": "Altitude do terreno e declividade.",
+   "nome_en": "Elevation, US (USGS 3DEP, 10 m)",
+   "descricao_en": "Bare-earth elevation and slope.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "eua",
+   "orgao": "USGS",
+   "tipo": "stac",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1",
+   "link": "https://www.usgs.gov/3d-elevation-program",
+   "colecao": "3dep-seamless",
+   "ativo": "data",
+   "assinar": "pc",
+   "modo": "mosaico",
+   "filtro_id": "-13$",
+   "declive": true,
+   "ano": "2023",
+   "titulo": "3D Elevation Program (3DEP), 1/3 arc-second",
+   "palavras": "relevo altitude elevation dem slope terrain"
+  },
+  {
+   "id": "nlcd_2021",
+   "tema": "Vegetação e uso do solo",
+   "nome": "Uso e cobertura da terra dos EUA (NLCD 2021, 30 m)",
+   "descricao": "16 classes, legenda oficial do NLCD.",
+   "nome_en": "Land cover, US (NLCD 2021, 30 m)",
+   "descricao_en": "16 classes, official NLCD legend.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "eua",
+   "orgao": "MRLC / USGS",
+   "tipo": "wcs",
+   "url": "https://www.mrlc.gov/geoserver/mrlc_download/wcs",
+   "link": "https://www.mrlc.gov/data",
+   "ano": "2021",
+   "data": "2021-01-01",
+   "titulo": "National Land Cover Database (NLCD) 2021",
+   "crs": 5070,
+   "passo": 30,
+   "max_km2": 20000,
+   "params": {
+    "service": "WCS",
+    "version": "2.0.1",
+    "request": "GetCoverage",
+    "format": "image/geotiff"
+   },
+   "eixos": [
+    "X",
+    "Y"
+   ],
+   "nodata": 0,
+   "coberturas": [
+    {
+     "nome": "",
+     "id": "mrlc_download__NLCD_2021_Land_Cover_L48",
+     "extra": {},
+     "rotulo": ""
+    }
+   ],
+   "palavras": "uso cobertura land cover nlcd"
+  },
+  {
+   "id": "usda_cdl",
+   "tema": "Vegetação e uso do solo",
+   "nome": "Culturas agrícolas dos EUA (CDL 2021, 30 m)",
+   "descricao": "O que foi plantado em cada talhão.",
+   "nome_en": "Crops, US (USDA CDL 2021, 30 m)",
+   "descricao_en": "What was planted in each field.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "eua",
+   "orgao": "USDA NASS",
+   "tipo": "stac",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1",
+   "link": "https://www.nass.usda.gov/Research_and_Science/Cropland/SARS1a.php",
+   "colecao": "usda-cdl",
+   "ativo": "cropland",
+   "assinar": "pc",
+   "modo": "mosaico",
+   "filtroAno": "2021",
+   "filtro_prop": {
+    "usda_cdl:type": "cropland"
+   },
+   "data": "2021-01-01",
+   "ano": "2021",
+   "titulo": "Cropland Data Layer (CDL) 2021",
+   "palavras": "cultura agricultura milho soja crop corn soybean"
+  },
+  {
+   "id": "nhd_rios",
+   "tema": "Água",
+   "nome": "Rios e córregos dos EUA (USGS NHD)",
+   "descricao": "Rede de drenagem detalhada.",
+   "nome_en": "Rivers and streams, US (USGS NHD)",
+   "descricao_en": "High-resolution stream network.",
+   "adicionado": "2026-12-27",
+   "tipo": "arcgis",
+   "abrangencia": "eua",
+   "orgao": "USGS",
+   "url": "https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/6",
+   "link": "https://www.usgs.gov/national-hydrography",
+   "ano": "2023",
+   "titulo": "National Hydrography Dataset (NHD): flowlines",
+   "max_km2": 8000,
+   "palavras": "rio river stream flowline"
+  },
+  {
+   "id": "nhd_agua",
+   "tema": "Água",
+   "nome": "Lagos e rios largos dos EUA (USGS NHD)",
+   "descricao": "Massas d'água em polígono.",
+   "nome_en": "Lakes and wide rivers, US (USGS NHD)",
+   "descricao_en": "Waterbody polygons.",
+   "adicionado": "2026-12-27",
+   "tipo": "arcgis",
+   "abrangencia": "eua",
+   "orgao": "USGS",
+   "url": "https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/12",
+   "urls_extras": [
+    "https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/9"
+   ],
+   "link": "https://www.usgs.gov/national-hydrography",
+   "ano": "2023",
+   "titulo": "National Hydrography Dataset (NHD): waterbodies and areas",
+   "max_km2": 8000,
+   "palavras": "lago lake waterbody"
+  },
+  {
+   "id": "wbd_bacias",
+   "tema": "Água",
+   "nome": "Bacias hidrográficas dos EUA (HUC 12)",
+   "descricao": "Microbacias inteiras que tocam a área.",
+   "nome_en": "Watersheds, US (HUC 12)",
+   "descricao_en": "Whole subwatersheds that touch your area.",
+   "adicionado": "2026-12-27",
+   "tipo": "arcgis",
+   "abrangencia": "eua",
+   "orgao": "USGS",
+   "url": "https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/6",
+   "link": "https://www.usgs.gov/national-hydrography/watershed-boundary-dataset",
+   "ano": "2023",
+   "titulo": "Watershed Boundary Dataset (WBD), HUC 12",
+   "manter_inteiras": true,
+   "max_km2": 50000,
+   "palavras": "bacia watershed huc"
+  },
+  {
+   "id": "nwi_wetlands",
+   "tema": "Água",
+   "nome": "Áreas úmidas dos EUA (NWI)",
+   "descricao": "Banhados, brejos e lagoas por tipo.",
+   "nome_en": "Wetlands, US (NWI)",
+   "descricao_en": "Marshes, swamps and ponds by type.",
+   "adicionado": "2026-12-27",
+   "tipo": "arcgis",
+   "abrangencia": "eua",
+   "orgao": "USFWS",
+   "url": "https://fwspublicservices.wim.usgs.gov/wetlandsmapservice/rest/services/Wetlands/MapServer/0",
+   "link": "https://www.fws.gov/program/national-wetlands-inventory",
+   "ano": "2025",
+   "titulo": "National Wetlands Inventory (NWI)",
+   "max_km2": 2500,
+   "palavras": "banhado brejo wetland"
+  },
+  {
+   "id": "tiger_vias",
+   "tema": "Infraestrutura",
+   "nome": "Ruas e rodovias dos EUA (Census TIGER)",
+   "descricao": "Com nome e classe da via.",
+   "nome_en": "Roads, US (Census TIGER)",
+   "descricao_en": "With road name and class.",
+   "adicionado": "2026-12-27",
+   "tipo": "arcgis",
+   "abrangencia": "eua",
+   "orgao": "US Census Bureau",
+   "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer/2",
+   "urls_extras": [
+    "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer/3",
+    "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer/8"
+   ],
+   "link": "https://www.census.gov/programs-surveys/geography/guidance/tiger-data-products-guide.html",
+   "ano": "2026",
+   "titulo": "TIGERweb: roads",
+   "max_km2": 2500,
+   "palavras": "rua rodovia road street"
+  },
+  {
+   "id": "tiger_ferrovias",
+   "tema": "Infraestrutura",
+   "nome": "Ferrovias dos EUA (Census TIGER)",
+   "descricao": "Linhas de trem com nome.",
+   "nome_en": "Railroads, US (Census TIGER)",
+   "descricao_en": "Named rail lines.",
+   "adicionado": "2026-12-27",
+   "tipo": "arcgis",
+   "abrangencia": "eua",
+   "orgao": "US Census Bureau",
+   "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer/9",
+   "link": "https://www.census.gov/programs-surveys/geography/guidance/tiger-data-products-guide.html",
+   "ano": "2026",
+   "titulo": "TIGERweb: railroads",
+   "max_km2": 50000,
+   "palavras": "trem railroad"
+  },
+  {
+   "id": "tiger_condados",
+   "tema": "Limites e localidades",
+   "nome": "Condados dos EUA (Census TIGER)",
+   "descricao": "Limites dos condados recortados na área.",
+   "nome_en": "Counties, US (Census TIGER)",
+   "descricao_en": "County boundaries clipped to your area.",
+   "adicionado": "2026-12-27",
+   "tipo": "arcgis",
+   "abrangencia": "eua",
+   "orgao": "US Census Bureau",
+   "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1",
+   "link": "https://www.census.gov/programs-surveys/geography/guidance/tiger-data-products-guide.html",
+   "ano": "2026",
+   "titulo": "TIGERweb: counties",
+   "max_km2": 50000,
+   "palavras": "condado county limite"
+  },
+  {
+   "id": "padus",
+   "tema": "Conservação e biodiversidade",
+   "nome": "Áreas protegidas dos EUA (PAD-US)",
+   "descricao": "Parques, florestas públicas e servidões.",
+   "nome_en": "Protected areas, US (PAD-US)",
+   "descricao_en": "Parks, public lands and easements.",
+   "adicionado": "2026-12-27",
+   "tipo": "arcgis",
+   "abrangencia": "eua",
+   "orgao": "USGS",
+   "url": "https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/PADUS_Protection_Status_by_GAP_Status_Code/FeatureServer/0",
+   "link": "https://www.usgs.gov/programs/gap-analysis-project/science/protected-areas",
+   "ano": "2024",
+   "titulo": "Protected Areas Database of the United States (PAD-US)",
+   "max_km2": 20000,
+   "palavras": "parque reserva park protected"
+  },
+  {
+   "id": "effis_queimadas",
+   "tema": "Desmatamento e fogo",
+   "nome": "Áreas queimadas na Europa (EFFIS)",
+   "descricao": "Incêndios mapeados desde 2016, com data e tamanho.",
+   "nome_en": "Burnt areas, Europe (EFFIS)",
+   "descricao_en": "Wildfires mapped since 2016, with date and size.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "europa",
+   "orgao": "Copernicus EFFIS",
+   "tipo": "wfs",
+   "formato": "geojson",
+   "url": "https://maps.effis.emergency.copernicus.eu/effis",
+   "link": "https://forest-fire.emergency.copernicus.eu/",
+   "ano": "2026",
+   "titulo": "European Forest Fire Information System (EFFIS): burnt areas",
+   "camadas": [
+    "ms:modis.ba.poly"
+   ],
+   "max_km2": 50000,
+   "palavras": "incendio fogo wildfire burnt area"
+  }
+ ]
+}
