@@ -350,10 +350,20 @@ const FAUNA = {
  sagui:    {n:'Sagui',          cob:.45, h:5,  peso:.9,  v:'ave', g:1, r:20},
  jacu:     {n:'Jacu',           cob:.8,  h:10, peso:.15,  v:'ave', g:1, r:35},
  cutia:    {n:'Cutia',          cob:.55, h:5,  peso:.6,  v:'cutia', g:1, r:18},
- quati:    {n:'Quati',          cob:.75, h:9,  peso:.2,  v:'cutia', g:1, r:40}
+ quati:    {n:'Quati',          cob:.75, h:9,  peso:.2,  v:'cutia', g:1, r:40},
+ raposa:   {n:'Raposinha',      cob:.12, h:0,  peso:.22, v:'cutia', g:1, r:55},
+ gamba:    {n:'Gambá',          cob:.2,  h:2.5,peso:.3,  v:'cutia', g:1, r:22},
+ teiu:     {n:'Teiú',           cob:.3,  h:0,  peso:.22, v:'cutia', g:1, r:22},
+ jabuti:   {n:'Jabuti',         cob:.55, h:5,  peso:.12, v:'cutia', g:1, r:14},
+ aracari:  {n:'Araçari',        cob:.5,  h:7,  peso:.4,  v:'ave', g:1, r:45}
 };
-// quem come o fruto de quem, só com fonte lida: fauna-e-fruto/especie-bicho.json. O que não está aqui aparece na tela sem nome de bicho
-const PAR = {aroeira: ['sabia', 'bemtevi', 'sanhaco'], embauba: ['morcego', 'sagui'], jenipapo: ['morcego'], araca: ['morcego'], jatoba: ['cutia']};
+// quem come o fruto de quem, só com fonte lida: fauna-e-fruto/especie-bicho.json e Atlantic Frugivory (Bello et al. 2017, doi 10.1002/ecy.1818),
+// mesma espécie de planta e mesmo grupo de bicho. O que não está aqui aparece na tela sem nome de bicho
+const PAR = {
+ aroeira: ['sabia', 'bemtevi', 'sanhaco', 'saira', 'jacu', 'sagui', 'raposa', 'quati', 'morcego', 'aracari'], embauba: ['morcego', 'sagui', 'saira', 'bemtevi', 'sanhaco', 'sabia', 'jacu', 'gamba', 'aracari'],
+ jenipapo: ['morcego', 'teiu', 'sanhaco'], araca: ['morcego', 'sanhaco', 'raposa', 'sagui', 'jacu'], jatoba: ['cutia'], inga: ['jacu'], pitanga: ['sabia', 'sanhaco', 'teiu', 'jacu', 'morcego', 'saira'],
+ paupombo: ['sabia', 'sanhaco', 'saira', 'bemtevi'], cafezinho: ['saira', 'sabia', 'bemtevi', 'sanhaco', 'jacu'], camboata: ['saira', 'sanhaco', 'sabia', 'bemtevi'], carrapeta: ['sabia', 'bemtevi', 'sanhaco'],
+ crindiuva: ['sabia', 'sanhaco', 'saira', 'bemtevi', 'jacu', 'morcego'], mundururu: ['bemtevi', 'saira', 'sanhaco', 'sabia'], murici: ['sanhaco', 'sabia'], sambacuim: ['sanhaco', 'jacu', 'sabia', 'saira']};
 const temPar = (sp, b) => !!(PAR[sp] && PAR[sp].includes(b));
 function presentes(E) { const hd = E.hd || 0, cob = E.cobM || 0, out = {}; for (const k in FAUNA) { const f = FAUNA[k]; let p = f.cob === 0 ? 1 : cl((cob - f.cob * .6) / (f.cob * .8), 0, 1) * (f.h ? cl(hd / f.h - .3, 0, 1) : 1); if (k === 'cutia' || k === 'quati') p *= .7 * E.paisagem; if (p > .05) out[k] = p; } return out; }
 function nasce(E, sp, x, y, via, mae, forca) { // a semente caiu: vira plântula?
@@ -375,7 +385,7 @@ function dispersar(E, ev) {
   for (const k in F) { const f = FAUNA[k], q = poisson(E, f.peso * F[k] * 14 * (.5 + .5 * E.paisagem) * (.1 + Math.min(1, frut.length / 80) * .35 + E.cobM * .85));
     if (!E.chegou) E.chegou = {}; if (q && !E.chegou[k]) { E.chegou[k] = E.t; ev.push({k: 'bicho', b: k}); }
     for (let i = 0; i < q; i++) {
-      let mae = null, sp = null; const den = frut.filter(t => f.v === 'cutia' ? true : (SP[t.sp].via === 'ave' || f.g && !SP[t.sp].sg));
+      let mae = null, sp = null; const den = frut.filter(t => f.v === 'cutia' ? SP[t.sp].via === 'cutia' || SP[t.sp].via === 'ave' : (SP[t.sp].via === 'ave' || f.g && !SP[t.sp].sg));
       if (den.length && rng(E) < .45) { for (let j = 0; j < 4 && !(mae && temPar(mae.sp, k)); j++) mae = pick(E, den); sp = mae.sp; }
       else { const op = daMata.filter(s => f.v === 'cutia' ? SP[s].via === 'cutia' || SP[s].via === 'ave' : SP[s].via === 'ave'); if (!op.length) continue; const w = op.map(s => SP[s].mata || .8); let r = rng(E) * w.reduce((a, b) => a + b, 0), j = 0; while ((r -= w[j]) > 0) j++; sp = op[j]; }
       // onde larga: poleiro, copa ou chão perto da mata
@@ -447,9 +457,9 @@ function semear(E, z, mix, porM2) { // muvuca: sementes misturadas direto no ch�
 /* ---------- salvar ---------- */
 const CAMPOS = ['id', 'sp', 'x', 'y', 'h', 'cp', 'id0', 'm', 'ind', 'o', 'desf', 'raiz', 'qg', 'qs', 'ad', 'adm', 'hg', 'lote', 'via', 'mae', 'velha', 'broca', 'cort', 'causa', 'quando', 'por', 'fl', 'co', 'coq', 'nf', 'nc', 'qf', 'mp', 'm2', 'rg'];
 const r2 = v => typeof v === 'number' ? +v.toFixed(2) : v;
-function exportar(E) { const o = {}; for (const k in E) if (!['arv', 'mortas', 'visitas'].includes(k)) o[k] = E[k] instanceof Float32Array ? Array.from(E[k], v => Math.round(v * 100)) : E[k]; const pa = t => CAMPOS.map(k => t[k] === undefined || t[k] === 0 || t[k] === '' ? 0 : r2(t[k])); o.arv = E.arv.map(pa); o.mortas = E.mortas.slice(-900).map(pa); return JSON.stringify(o); }
-function importar(s) { const o = typeof s === 'string' ? JSON.parse(s) : s; for (const k of ['cap', 'comp', 'fert', 'eros', 'coroa', 'luzC', 'cob']) o[k] = Float32Array.from(o[k], v => v / 100); const un = v => a => { const t = {v, L: 1, fx: 1, lim: '', sec: 0}; CAMPOS.forEach((k, i) => t[k] = a[i] === undefined ? 0 : a[i]); if (!t.via) t.via = ''; return t; }; o.arv = o.arv.map(un(1)); o.mortas = o.mortas.map(un(0)); o.visitas = []; if (o.base == null) o.base = o.sem; o.prim = o.prim || {}; luz(o); return o; }
+function exportar(E) { const o = {}; for (const k in E) if (!['arv', 'mortas'].includes(k)) o[k] = E[k] instanceof Float32Array ? Array.from(E[k], v => Math.round(v * 100)) : E[k]; const pa = t => CAMPOS.map(k => t[k] === undefined || t[k] === 0 || t[k] === '' ? 0 : r2(t[k])); o.arv = E.arv.map(pa); o.mortas = E.mortas.slice(-900).map(pa); return JSON.stringify(o); }
+function importar(s) { const o = typeof s === 'string' ? JSON.parse(s) : s; for (const k of ['cap', 'comp', 'fert', 'eros', 'coroa', 'luzC', 'cob']) o[k] = Float32Array.from(o[k], v => v / 100); const un = v => a => { const t = {v, L: 1, fx: 1, lim: '', sec: 0}; CAMPOS.forEach((k, i) => t[k] = a[i] === undefined ? 0 : a[i]); if (!t.via) t.via = ''; return t; }; o.arv = o.arv.map(un(1)); o.mortas = o.mortas.map(un(0)); o.visitas = o.visitas || []; if (o.base == null) o.base = o.sem; o.prim = o.prim || {}; luz(o); return o; }
 
-const API = {cortar, VERDES, verdeEm, SOLOS, soloEm, manchas, plantavel, area, mist, temPar, SP, NATIVAS, DA_MATA, ZONAS, FAUNA, N, CEL, LADO, CHUVA, criar, passo, luz, luzPlanta, fatores, altura, areaCopa, medir, parcela, acoes, covas, plantar, semear, exportar, importar, zonaDe, cel, rng, pick, poisson, cl};
+const API = {cortar, PAR, VERDES, verdeEm, SOLOS, soloEm, manchas, plantavel, area, mist, temPar, SP, NATIVAS, DA_MATA, ZONAS, FAUNA, N, CEL, LADO, CHUVA, criar, passo, luz, luzPlanta, fatores, altura, areaCopa, medir, parcela, acoes, covas, plantar, semear, exportar, importar, zonaDe, cel, rng, pick, poisson, cl};
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else raiz.PradMotor = API;
 })(typeof self !== 'undefined' ? self : this);

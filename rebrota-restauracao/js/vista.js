@@ -19,7 +19,7 @@ const janela = E => { REAL = E.real || null; if (REAL) { X0 = Y0 = -REAL.jan; X1
 
 function criar(tela, E, folha, op) {
   op = op || {}; janela(E);
-  const A = PRAD_ARTE, V = {E, z: op.z || 1, cx: 0, cy: 0, modo: 'normal', proj: op.proj || 'iso', sel: null, parcelas: [], bichos: [], marcas: [], anim: true, sujo: true, chaoSujo: true, dica: null, fantasmas: null, gente: null, velho: null, ocultas: null, semCerca: null, ocNinho: null, ocPol: 0, ocPal: 0, aceiro: 1, pinos: [], covas: [], ocCova: null, ocVerde: null, molhadas: null, metodo: null, zonaAcesa: null, onde: null, solta: null, adub: null, ocAdub: null};
+  const A = PRAD_ARTE, V = {E, z: op.z || 1, cx: 0, cy: 0, modo: 'normal', proj: op.proj || 'iso', sel: null, parcelas: [], marcas: [], anim: true, sujo: true, chaoSujo: true, dica: null, fantasmas: null, gente: null, velho: null, ocultas: null, semCerca: null, ocNinho: null, ocPol: 0, ocPal: 0, aceiro: 1, pinos: [], covas: [], ocCova: null, ocVerde: null, molhadas: null, metodo: null, zonaAcesa: null, onde: null, solta: null, adub: null, ocAdub: null};
   let P = PROJ[V.proj]; const g = tela.getContext('2d'), dpr = () => Math.min(op.dpr || (raiz.devicePixelRatio || 1), 2.5);
   const cena = document.createElement('canvas'), cg = cena.getContext('2d'), chao = document.createElement('canvas'), hg = chao.getContext('2d'), SC = op.sc || (REAL ? 1.25 : 1.6);
   let cz = 1, cX = 0, cY = 0, ox = 0, oy = 0, base = null; const fundo = document.createElement('canvas'), fg = fundo.getContext('2d');
@@ -113,13 +113,20 @@ function criar(tela, E, folha, op) {
   const amarela = {}; // cópias amareladas das plantas novas, para fome de nutriente ou seca
   function tingida(k, cor) { const id = k + cor; if (amarela[id]) return amarela[id]; const q = A[k], c = document.createElement('canvas'); c.width = q[2]; c.height = q[3]; const x = c.getContext('2d'); x.drawImage(folha, q[0], q[1], q[2], q[3], 0, 0, q[2], q[3]); x.globalCompositeOperation = 'source-atop'; x.fillStyle = cor; x.fillRect(0, 0, q[2], q[3]); return amarela[id] = c; }
   function clara(k, br, tom) { const id = 'cl' + k + br; if (amarela[id]) return amarela[id]; const q = A[k], c = document.createElement('canvas'); c.width = q[2]; c.height = q[3]; const x = c.getContext('2d'); x.drawImage(folha, q[0], q[1], q[2], q[3], 0, 0, q[2], q[3]); x.globalCompositeOperation = 'source-atop'; x.globalAlpha = br; x.fillStyle = tom; x.fillRect(0, 0, q[2], q[3]); return amarela[id] = c; }
+  /* em que época a árvore está: fruto, flor ou nada. Na área depende da idade e do porte; na mata vizinha, parte das adultas */
+  V.epocaDe = (t, mes) => { const s = SP[t.sp]; if (t.fora) { if (hash(t.id, 77) < .4) return ''; } else if (t.h <= s.H * .22 || (t.id0 + t.m) / 12 < s.mat * .8) return ''; return s.fr.includes(mes) ? 'fruto' : s.fl.includes(mes) ? 'flor' : ''; };
   function chaveArv(t, mes) { const s = SP[t.sp], h = t.h, tem = x => A[t.sp + x]; if (h < .32 && t.o !== 'plantio') return 't-plantula' + (h < .22 ? 1 : 2); if (h < .55) return t.o === 'plantio' ? 't-muda' + (h < .3 ? 1 : h < .45 ? 2 : 3) : 't-plantula3'; if (h < 1.5) return t.sp + '-a'; if (h < 3.2) return t.sp + '-b'; if (h < 5.5 && tem('-c')) return t.sp + '-c';
-    if (!t.fora && h > s.H * .22 && (t.id0 + t.m) / 12 >= s.mat * .8) { if (s.fr.includes(mes) && tem('-fruto')) return t.sp + '-fruto'; if (s.fl.includes(mes) && tem('-flor')) return t.sp + '-flor'; } return t.sp + '-folhas'; }
+    const x = V.epocaDe(t, mes); return x && tem('-' + x) ? t.sp + '-' + x : t.sp + '-folhas'; }
   function arvore(c, t, z, mes) { const p = P.p(t.x, t.y), k = chaveArv(t, mes), q = A[k]; if (!q) return; let H, W;
     if (t.h < .55) { H = (.75 + t.h) * P.vt; W = H * q[2] / q[3]; if (k[2] === 'm') { W *= 1.15; } } else { H = Math.max(1.1, t.h) * P.vt; const nat = H * q[2] / q[3], d = t.d || 2 * Math.sqrt((t.A || 1) / Math.PI); W = cl(d * P.hz, nat * .68, nat * 1.2); }
     const px = H * z; if (px < 2.2) return; const X = p[0], Y = p[1] + 1; let a = 1; if (V.modo === 'raiox' && t.h > 1.5) a = .22; if (CHAO[V.modo]) a = t.fora ? .5 : t.h > 1.5 ? .2 : .55; else if (V.modo === 'cresc' || V.modo === 'sint' || V.modo === 'bichos') a = t.fora ? .45 : .5; if (V.modo === 'filhas' && t.o === 'plantio') a = .28; if (t.desf > .4) a *= t.h > 1.5 ? .6 : .8; c.globalAlpha = a;
     const fome = t.h < 3 && (t.lim === 'solo' || t.lim === 'enc' || t.raiz > .4) && !t.fora, sede = t.h < 3 && t.lim === 'agua' && t.fx < .5 && !t.fora;
-    if ((fome || sede) && k[0] !== 't') { c.drawImage(tingida(k, sede ? 'rgba(150,110,50,.42)' : 'rgba(236,206,60,.42)'), X - W / 2, Y - H, W, H); } else spr(c, k, X, Y, W, H, t.id & 1); c.globalAlpha = 1; }
+    if ((fome || sede) && k[0] !== 't') { c.drawImage(tingida(k, sede ? 'rgba(150,110,50,.42)' : 'rgba(236,206,60,.42)'), X - W / 2, Y - H, W, H); } else spr(c, k, X, Y, W, H, t.id & 1); if (px > 16 && a > .5) enfeite(c, t, X, Y, W, H, z, mes, k); c.globalAlpha = 1; }
+
+  /* fruto e flor que se enxergam de longe: pontos na copa e caídos no chão */
+  function enfeite(c, t, X, Y, W, H, z, mes, k) { const x = V.epocaDe(t, mes); if (!x) return; const via = SP[t.sp].via, cor = x === 'fruto' ? via !== 'vento' && raiz.PradFauna.FRUTO[t.sp] : raiz.PradFauna.FLOR[t.sp]; if (!cor) return; const des = /-(fruto|flor)$/.test(k), n = cl(H * z / 9, 5, 16) | 0, r = Math.max(x === 'fruto' ? .9 : .7, (x === 'fruto' ? 1.7 : 1.3) / z);
+    if (!(des && H * z > 95)) { if (x === 'fruto') { c.fillStyle = 'rgba(30,14,8,.75)'; c.beginPath(); for (let i = 0; i < n; i++) { const u = hash(t.id, i * 7 + 1) * 6.28, v = Math.sqrt(hash(i * 13, t.id)), px = X + Math.cos(u) * v * W * .38, py = Y - H * .68 + Math.sin(u) * v * H * .24; c.moveTo(px + r * 1.35, py); c.arc(px, py, r * 1.35, 0, 7); } c.fill(); } c.fillStyle = cor; c.beginPath(); for (let i = 0; i < n; i++) { const u = hash(t.id, i * 7 + 1) * 6.28, v = Math.sqrt(hash(i * 13, t.id)), px = X + Math.cos(u) * v * W * .38, py = Y - H * .68 + Math.sin(u) * v * H * .24; c.moveTo(px + r, py); c.arc(px, py, r, 0, 7); } c.fill(); }
+    if (t.h > 1.8) { c.fillStyle = cor; c.beginPath(); for (let i = 0; i < (n >> 1) + 2; i++) { const u = hash(t.id + 5, i * 11) * 6.28, v = .3 + hash(i * 17, t.id) * .7, px = X + Math.cos(u) * v * W * .5, py = Y + Math.sin(u) * v * W * .22; c.moveTo(px + r * .8, py); c.ellipse(px, py, r * .8, r * .6, 0, 0, 7); } c.fill(); } }
 
   /* ---------- cena (guardada; só refaz quando algo muda) ---------- */
   function refaz() {
@@ -153,7 +160,7 @@ function criar(tela, E, folha, op) {
     if (e.lote) { const [a, b, c2, d] = e.lote; c.lineWidth = 2.2; c.strokeStyle = 'rgba(255,246,208,.9)'; c.beginPath(); [[a, b], [c2, b], [c2, d], [a, d]].forEach((q, i) => { const p = P.p(q[0], q[1]); i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); }); c.closePath(); c.stroke(); }
     for (const q of V.parcelas) { c.lineWidth = 2; c.strokeStyle = '#fff6d0'; c.fillStyle = 'rgba(255,240,170,.22)'; c.beginPath(); [[q.x, q.y], [q.x + q.w, q.y], [q.x + q.w, q.y + q.h], [q.x, q.y + q.h]].forEach((a, i) => { const p = P.p(a[0], a[1]); i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); }); c.closePath(); c.fill(); c.stroke(); }
     if (V.modo === 'cresc' || V.modo === 'sint') realce(c, lista);
-    if (V.modo === 'bichos') { const rg = (x, y, h, cor, k) => { const p = P.p(x, y, h); c.fillStyle = cor; c.strokeStyle = '#fff'; c.lineWidth = 1; c.beginPath(); c.arc(p[0], p[1], k, 0, 7); c.fill(); c.stroke(); }; for (const t of lista) if (t.fru && t.h > 1) rg(t.x, t.y, t.h * .7, '#ff5a8a', 3.4); for (const p of e.poleiros) rg(p.x, p.y, 3.6, '#ffe45c', 3); for (const n of e.ninhos) if (n.visto) rg(n.x, n.y, .5, '#ff7a2a', 5); }
+    if (V.modo === 'bichos') { const rg = (x, y, h, cor, k) => { const p = P.p(x, y, h); c.fillStyle = cor; c.strokeStyle = '#fff'; c.lineWidth = 1; c.beginPath(); c.arc(p[0], p[1], k, 0, 7); c.fill(); c.stroke(); }; for (const t of lista) if (t.h > 1 && V.epocaDe(t, e.mes) === 'fruto' && SP[t.sp].via !== 'vento') rg(t.x, t.y, t.h * .7, '#ff5a8a', 3.4); for (const p of e.poleiros) rg(p.x, p.y, 3.6, '#ffe45c', 3); for (const n of e.ninhos) if (n.visto) rg(n.x, n.y, .5, '#ff7a2a', 5); }
     if (V.modo === 'filhas') { for (const t of lista) if (t.o !== 'plantio' && t.h > .3 && !SP[t.sp].exotica) { const p = P.p(t.x, t.y, t.h * .5); c.fillStyle = t.mae ? '#ffd23c' : '#ff8a3c'; c.beginPath(); c.arc(p[0], p[1], 2.4, 0, 7); c.fill(); } }
     V.sujo = false; V.nCena = lista.length;
   }
@@ -188,6 +195,7 @@ function criar(tela, E, folha, op) {
   /* ---------- quadro ---------- */
   const paraTela = (x, y, h) => { const p = P.p(x, y, h), D = dpr(), s = V.z * D; return [(p[0] - V.cx) * s + tela.width / 2, (p[1] - V.cy) * s + tela.height / 2]; };
   V.paraTela = (x, y, h) => paraTela(x, y, h).map(v => v / dpr());
+  V.doTelaXY = (px, py) => [(px - tela.width / dpr() / 2) / V.z + V.cx, (py - tela.height / dpr() / 2) / V.z + V.cy]; // da tela para o desenho, sem descer ao chão
   V.doTela = (px, py) => { const D = dpr(); return P.inv((px * D - tela.width / 2) / (V.z * D) + V.cx, (py * D - tela.height / 2) / (V.z * D) + V.cy); };
   V.achar = (px, py) => { // árvore mais à frente cujo desenho cobre o toque
     let b = null, bd = -1; const D = dpr(), X = (px * D - tela.width / 2) / (V.z * D) + V.cx, Y = (py * D - tela.height / 2) / (V.z * D) + V.cy, fol = 9 / V.z;
@@ -198,29 +206,17 @@ function criar(tela, E, folha, op) {
   V.quadro = function (t) {
     const D = dpr(), w = Math.round(tela.clientWidth * D), h = Math.round(tela.clientHeight * D); if (!w || !h) return; if (tela.width !== w || tela.height !== h) { tela.width = w; tela.height = h; V.sujo = true; }
     const s = V.z * D, fx = (cX - V.cx) * s, fy = (cY - V.cy) * s, r = V.z / cz; const fora = Math.abs(fx) > w * .14 || Math.abs(fy) > h * .14;
-    if (V.sujo || V.chaoSujo || (r !== 1 && !V.pin) || (fora && !V.pin) || r > 1.7 || r < .6) { refaz(); return V.quadro(t); }
+    if (V.sujo || V.chaoSujo || (r !== 1 && !V.pin) || (fora && V.pin !== true) || r > 1.7 || r < .6) { refaz(); return V.quadro(t); }
     g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingEnabled = true; g.fillStyle = V.ceu || '#cfe3d4'; g.fillRect(0, 0, w, h); const cw = cena.width * r, ch = cena.height * r; g.drawImage(cena, w / 2 - cw / 2 + fx, h / 2 - ch / 2 + fy, cw, ch);
     g.setTransform(s, 0, 0, s, w / 2 - V.cx * s, h / 2 - V.cy * s);
-    agua(t); if (V.anim) bichos(t); if (V.gente) V.gente.quadro(g, P, V, t); marcas(t); if (V.anim && V.E.chuva > 170 && V.chovendo) chuva(t, w, h, D);
+    agua(t); if (V.anim) vida.quadro(g, t); if (V.gente) V.gente.quadro(g, P, V, t); marcas(t); if (V.anim && V.E.chuva > 170 && V.chovendo) chuva(t, w, h, D);
   };
   function agua(t) { if (REAL) return brilhoReal(t); g.strokeStyle = 'rgba(235,250,255,.55)'; g.lineWidth = .9; g.beginPath(); for (let i = 0; i < 26; i++) { const x = ((i * 23.7 + t * 1.6) % 148) - 24, y = 102 + (i * 1.7 % 5), a = P.p(x, y), b = P.p(x + 2.4, y); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); } g.stroke(); }
   function brilhoReal(t) { g.strokeStyle = 'rgba(235,250,255,.6)'; g.lineWidth = 1.1; g.beginPath(); for (const r of REAL.rios) for (let i = 1; i < r.p.length; i++) { const a = r.p[i - 1], b = r.p[i], f = (t * .12 + i * .37) % .85, k = v => [a[0] + (b[0] - a[0]) * v, a[1] + (b[1] - a[1]) * v], p = k(f), q = k(f + .15); if (p[0] < X0 || p[1] < Y0 || p[0] > X1 || p[1] > Y1) continue; const u = P.p(p[0], p[1]), v = P.p(q[0], q[1]); g.moveTo(u[0], u[1]); g.lineTo(v[0], v[1]); } g.stroke(); }
   function chuva(t, w, h, D) { g.setTransform(1, 0, 0, 1, 0, 0); g.strokeStyle = 'rgba(220,235,245,.35)'; g.lineWidth = D; g.beginPath(); for (let i = 0; i < 70; i++) { const x = (i * 97.3 + t * 90) % (w + 60) - 30, y = (i * 61.7 + t * 900 * (1 + i % 3 * .2)) % (h + 40) - 20; g.moveTo(x, y); g.lineTo(x - 3 * D, y + 14 * D); } g.stroke(); }
-  /* bichos: aparecem os que o motor diz que estão na área; o voo com semente é uma visita que aconteceu no mês */
-  const TAM = {bemtevi: 9, sanhaco: 8, sabia: 9, saira: 8, asabranca: 10, garca: 18, queroquero: 11, sagui: 12, jacu: 18, cutia: 13, quati: 16, vaca: 34, tatu: 12, teiu: 14, capivara: 20, morpho: 7, prea: 9};
-  const AVE = {bemtevi: 1, sanhaco: 1, sabia: 1, saira: 1, morpho: 1, jacu: 0, morcego: 1};
-  V.refazBichos = function () { const e = V.E, l = [], f = e.fauna || {}, r = (a, b) => a + Math.random() * (b - a); const bota = (k, n) => { for (let i = 0; i < n; i++) l.push({k, x: r(5, 95), y: r(3, 95), h: 0, t: Math.random() * 9, e: Math.random() * 6, dx: 1}); };
-    if (e.gado) { for (let i = 0; i < 5; i++) l.push({k: 'vaca', x: r(10, 90), y: r(25, 90), h: 0, t: 0, e: r(0, 6), dx: 1}); bota('queroquero', 2); }
-    for (const k in f) if (k !== 'morcego') bota(k, Math.max(1, Math.round(f[k] * (AVE[k] ? 3 : k === 'sagui' ? 3 : 1)))); if (!REAL || REAL.rios.length) bota('garca', 1); if (e.cobM > .3) bota('morpho', 2); if (e.cobM > .5) { bota('tatu', 1); bota('teiu', 1); } if (!REAL && e.agua.brejo > 60) l.push({k: 'capivara', x: 20, y: 97, h: 0, t: 0, e: 3, dx: 1}); V.bichos = l; V.voos = []; };
-  V.mostrarVisitas = function () { const v = (V.E.visitas || []).filter(a => a.n > 0 && a.b !== 'morcego'); V.voos = v.slice(0, 7).map((a, i) => { const m = a.mae && V.E.arv.find(t => t.id === a.mae); return {b: a.b, sp: a.sp, de: m ? [m.x, m.y, m.h] : REAL ? (q => [cl(q[0], X0, X1), cl(q[1], Y0, Y1), 12])(REAL.fonte.reduce((m, f) => !m || Math.hypot(f[0] - a.x, f[1] - a.y) < Math.hypot(m[0] - a.x, m[1] - a.y) ? f : m, null) || [a.x, -50]) : [a.x + (Math.random() - .5) * 20, -4, 14], pa: [a.x, a.y, 3], t0: null, at: i * .5}; }); };
-  function bichoSpr(k, X, Y, passo, dir) { let w = TAM[k] || 10; if (V.modo === 'bichos') { w *= 1.7; g.fillStyle = 'rgba(255,236,120,.45)'; g.strokeStyle = '#ffe45c'; g.lineWidth = 1.6; g.beginPath(); g.ellipse(X, Y - w * .3, w * .8, w * .6, 0, 0, 7); g.fill(); g.stroke(); } const q = A['b-' + k + (passo ? '-b' : '')]; if (!q) return; spr(g, 'b-' + k + (passo ? '-b' : ''), X, Y, w, w * q[3] / q[2], dir < 0); }
-  let ant = 0;
-  function bichos(t) { const dt = Math.min(.1, Math.max(0, t - ant)); ant = t; const e = V.E;
-    for (const b of V.bichos) { b.e -= dt; const ave = AVE[b.k];
-      if (b.e <= 0) { b.e = ave ? 4 + Math.random() * 6 : 3 + Math.random() * 5; if (ave && e.arv.length) { let q = null; for (let i = 0; i < 6; i++) { const a = e.arv[Math.random() * e.arv.length | 0]; if (a.h > 1.6 && (!q || a.h > q.h)) q = a; } if (b.k === 'morpho' || !q) b.al = [5 + Math.random() * 90, 5 + Math.random() * 90, 2 + Math.random() * 3]; else b.al = [q.x, q.y, q.h * .82]; } else b.al = [cl(b.x + (Math.random() - .5) * 16, 2, 98), cl(b.y + (Math.random() - .5) * 16, b.k === 'garca' || b.k === 'capivara' ? 92 : 3, 98), 0]; }
-      let anda = false; if (b.al) { const dx = b.al[0] - b.x, dy = b.al[1] - b.y, dh = b.al[2] - b.h, d = Math.hypot(dx, dy), v = (ave ? 14 : b.k === 'vaca' ? 1.2 : 2.6) * dt; if (d > .4) { anda = true; b.x += dx / d * Math.min(v, d); b.y += dy / d * Math.min(v, d); b.h += dh * Math.min(1, v / d * 1.3); b.dx = (dx - (V.proj === 'iso' ? dy : 0)) < 0 ? -1 : 1; } else b.h = b.al[2]; }
-      const p = P.p(b.x, b.y, b.h + (anda && ave ? 1.2 : 0)); if (!ave && !b.h) { g.fillStyle = 'rgba(20,20,10,.22)'; g.beginPath(); g.ellipse(p[0], p[1], (TAM[b.k] || 10) * .36, (TAM[b.k] || 10) * .13, 0, 0, 7); g.fill(); } bichoSpr(b.k, p[0], p[1], anda && Math.floor(t * (ave ? 9 : 4)) % 2, b.dx); }
-    for (const v of V.voos || []) { if (v.t0 === null) v.t0 = t + v.at; const u = (t - v.t0) / 2.6; if (u < 0 || u > 1.6) continue; const k = Math.min(1, u), x = v.de[0] + (v.pa[0] - v.de[0]) * k, y = v.de[1] + (v.pa[1] - v.de[1]) * k, h = v.de[2] + (v.pa[2] - v.de[2]) * k + Math.sin(k * 3.14) * 3; if (u <= 1) { const p = P.p(x, y, h); bichoSpr(v.b, p[0], p[1], Math.floor(t * 9) % 2, v.pa[0] - v.de[0]); } else { const q = P.p(v.pa[0], v.pa[1], 3 * (1.6 - u) / .6); g.fillStyle = '#ffdd55'; g.beginPath(); g.arc(q[0], q[1], 1.8, 0, 7); g.fill(); const p2 = P.p(v.pa[0], v.pa[1]); spr(g, 't-plantula2', p2[0], p2[1], 9, 9); } } }
+  /* bichos: aparecem os que o motor diz que estão na área (fauna.js) */
+  const vida = raiz.PradFauna.criar({A, V, P: () => P, E: () => V.E, mata: mataArv, spr, REAL: () => REAL, larg: () => tela.width / dpr(), alt: () => tela.height / dpr()}); V.vida = vida;
+  V.refazBichos = tudo => vida.acerta(tudo); V.chegando = []; V.mostrarVisitas = () => { vida.visitas(); for (const [k, n] of V.chegando.splice(0)) vida.chegou(k, n); };
   /* o lugar da proposta: acende as células, desenha o contorno e põe a legenda. V.onde = {cels, so (só o contorno), pts, previa, rot} */
   function acende(t) { const o = V.onde; if (!o) return; if (!o.p2) { const q = new Set(o.cels || []), a = o.p2 = new Path2D(), b = o.b2 = new Path2D(); let sx = 0, ty = 1e9; for (const c of q) { const x = c % N * 2, y = (c / N | 0) * 2, e = [P.p(x, y), P.p(x + 2, y), P.p(x + 2, y + 2), P.p(x, y + 2)]; if (!o.so) { a.moveTo(e[0][0], e[0][1]); for (let i = 1; i < 4; i++) a.lineTo(e[i][0], e[i][1]); a.closePath(); } const l = (u, v) => { b.moveTo(e[u][0], e[u][1]); b.lineTo(e[v][0], e[v][1]); }; if (!q.has(c - N) || c < N) l(0, 1); if (!q.has(c + 1) || c % N === N - 1) l(1, 2); if (!q.has(c + N)) l(2, 3); if (!q.has(c - 1) || c % N === 0) l(3, 0); sx += e[0][0]; ty = Math.min(ty, e[0][1]); } o.pos = q.size ? [sx / q.size, ty] : null; }
     const k = .5 + .5 * Math.sin(t * 3.4), z = 1 / V.z; if (!o.so) { g.fillStyle = `rgba(255,226,70,${(.2 + .24 * k).toFixed(2)})`; g.fill(o.p2); } g.lineJoin = 'round'; g.strokeStyle = 'rgba(40,24,6,.55)'; g.lineWidth = 5.5 * z; g.stroke(o.b2); g.strokeStyle = '#ffe45c'; g.lineWidth = (2.4 + k) * z; g.stroke(o.b2);
@@ -238,7 +234,7 @@ function criar(tela, E, folha, op) {
   V.trocarProj = n => { V.proj = n; };
   V.centrar = (x, y, z) => { const p = P.p(x, y, 2); V.cx = p[0]; V.cy = p[1]; if (z) V.z = z; };
   V.prender = () => { V.z = cl(V.z, .26, 4.2); V.cx = cl(V.cx, L[0] + 60, L[2] - 60); V.cy = cl(V.cy, L[1] + 20, L[3] - 20); };
-  V.limites = L; V.refazBichos();
+  V.limites = L; V.refazBichos(1);
   return V;
 }
 raiz.PradVista = {criar, alt};

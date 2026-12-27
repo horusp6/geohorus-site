@@ -2,10 +2,21 @@
 
 Jogo de gestão de um PRAD (viveiro, plantio, regeneração e monitoramento até o ano 20), irmão do **Rebrota** (`rebrota/`).
 
-- Origem: "Mata de Volta" 0.3 (23/12/2026). Aqui é a versão **0.7.0**; por enquanto esta pasta é o único lugar do código no GitHub.
+- Origem: "Mata de Volta" 0.3 (23/12/2026). Aqui é a versão **0.8.0**; por enquanto esta pasta é o único lugar do código no GitHub.
 - O jogo não usa servidor, não pede cadastro e não manda dados: o progresso fica no navegador (localStorage: `prad-gestao-1` a partida, `prad-gestao-real-1` a área real, `prad-jogador` os pontos, o nível e os equipamentos).
 - Exceção: ao trazer uma área real, o navegador pede imagens e mapas a três serviços públicos (Microsoft Planetary Computer, IBGE e NASA POWER). Vai só o retângulo em volta da área; o arquivo não sai do aparelho.
 - Quem serve a pasta é o Worker `geohorus-site`: rota em `rebrota-restauracao-worker.md`.
+
+## 0.8.0: bichos e frutas à vista (levar também para o projeto de origem)
+- **`js/fauna.js`** (novo): cada visita que o motor calcula no mês vira cena. O bicho chega da mata, pousa no pé, come, leva a semente e larga; se o motor fez nascer, a plantinha aparece. Entre uma visita e outra eles passeiam e voltam a comer. É só desenho: não muda a conta.
+- **Fruto e flor** (`V.epocaDe` e `enfeite` em `js/vista.js`): na época de cada espécie, só em árvore com idade e porte. A mata vizinha também floresce e frutifica (parte das adultas).
+- **Ver bicho**: a câmera acompanha um bicho e um cartão conta o que ele faz (chega, come, leva, larga, nasce). Tocar num bicho no mapa faz o mesmo.
+- **Mapa Bichos** mostra quem está dando fruta agora. **Caderno > Bichos** traz o calendário de frutos e o que cada bicho come.
+- **Cinco bichos novos no motor** (`FAUNA`): raposinha, gambá, teiú, jabuti e araçari. Também beija-flor, jataí e borboletas nas flores, só no desenho.
+- **Quem come o quê** (`PAR` em `js/motor.js`): de 5 para 15 árvores, com o Atlantic Frugivory (Bello et al. 2017, Ecology, doi 10.1002/ecy.1818): mesma espécie de planta e mesmo gênero de bicho. O jabuti segue sem par confirmado, e o jogo diz isso.
+- **Desenhos**: 16 bichos com poses, gerados por IA (Gemini) e juntados na folha por `ferramentas/juntar-bichos.py`.
+- **Metas**: tipos de bicho em "segunda" (3 para 8) e "livre" (8 para 12), porque agora há 14 no total.
+- **Números do jogo, não de norma**: cobertura que atrai cada bicho, frequência das visitas, tamanho dos bichos na tela (maiores que o real, para dar para ver).
 
 ## 0.7.0: a Iracema propõe, a pessoa aceita ou faz (levar também para o projeto de origem)
 - **Sete etapas** (`GU.ETAPAS`): diagnóstico, o que fazer, preparar a terra, mudas, plantio, cuidado e relatórios. O diagnóstico agora é um teste de cada vez, e cada um termina com um cartão "O que descobrimos".

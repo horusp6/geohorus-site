@@ -297,3 +297,8 @@
 @media (orientation:landscape) and (max-height:520px){.pg-pe{justify-content:flex-end}.prad .pg-nota,.prad.noviv .pg-nota{left:calc(min(300px,40%) + 22px);right:70px;top:8px;bottom:auto;width:auto;max-width:360px}.prad .pg-xp,.prad.noviv .pg-xp{left:calc(min(300px,40%) + 22px);bottom:auto;top:76px}.prad.semfolha .pg-toast,.prad.semfolha .pg-nota:not([hidden])~.pg-toast,.prad.noviv.semfolha .pg-toast{left:68%;top:70px;bottom:auto}.pg-faixa{top:58%}}
 .prad .pg-xp{bottom:calc(214px + env(safe-area-inset-bottom,0px))}
 @media (orientation:landscape) and (max-height:520px){.pg-leg.mini{left:calc(min(300px,40%) + 22px);bottom:76px}}
+
+/* 0.8: bichos e frutas */
+.pg-trilho{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-size:12px;font-weight:700;text-align:center;color:#8a7d68}.pg-trilho li{border-top:5px solid #e0d6bd;padding-top:4px}.pg-trilho li.on{border-color:var(--ouro);color:var(--tinta)}.pg-trilho li.ok{border-color:#5a9a5e;color:var(--tinta)}
+.pg-mom .pg-lin{border:0;padding:0;align-items:center}.pg-mom .pg-lin h2{margin:0}.pg-mom .pg-lin p{margin:2px 0 0;min-height:2.7em}
+.pg-cale{display:flex;flex-direction:column;gap:3px;margin:6px 0 14px;font-size:12.5px}.pg-cale>div{display:grid;grid-template-columns:minmax(86px,1.6fr) repeat(12,minmax(0,1fr));gap:2px;align-items:center}.pg-cale b{text-align:center;font-size:11px}.pg-cale b.hoje{background:var(--ouro);border-radius:4px}.pg-cale i{height:15px;border-radius:3px;background:#ebe2cb}.pg-cale i.hoje{outline:2px solid var(--ouro)}.pg-cale span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
