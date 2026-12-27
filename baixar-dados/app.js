@@ -50,6 +50,17 @@ const sat = L.layerGroup([L.tileLayer('https://tiles.maps.eox.at/wmts/1.0.0/s2cl
 const usgs = L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, maxNativeZoom: 16, bounds: [[17, -180], [72, -64]], attribution: 'USGS The National Map' });
 const webgl = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
 const ruas = webgl ? L.maplibreGL({ style: 'https://tiles.openfreemap.org/styles/liberty', attribution: '<a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/">OpenMapTiles</a>, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }) : L.layerGroup();
+/* Nomes e estradas por cima do satélite (pedido do Paulo, 27/12): o mesmo estilo do OpenFreeMap, só com as
+   camadas de estrada, limite e rótulo (sem prédios, terreno e ícones). Sem WebGL o satélite fica sem nomes. */
+const CAMADAS_NOMES = l => (l.type === 'symbol' && !/^(poi|housenumber|road_one_way|highway-shield|road_shield)/.test(l.id)) ||
+  (l.type === 'line' && /^(road_|boundary_|bridge_|tunnel_)/.test(l.id) && !/hatching|path_pedestrian/.test(l.id));
+if (webgl) fetch('https://tiles.openfreemap.org/styles/liberty').then(r => r.json()).then(st => {
+  st.layers = st.layers.filter(CAMADAS_NOMES);
+  for (const l of st.layers) if (l.type === 'line') { l.paint = { ...(l.paint || {}), 'line-opacity': 0.7 }; }
+  for (const l of st.layers) if (l.type === 'symbol' && l.paint) { l.paint['text-halo-color'] = 'rgba(0,0,0,0.75)'; l.paint['text-color'] = l.id.startsWith('label_') || l.id.startsWith('water') || l.id.startsWith('highway-name') || l.id.startsWith('waterway') ? '#fff' : l.paint['text-color']; }
+  mapa.createPane('nomes').style.zIndex = 250; mapa.getPane('nomes').style.pointerEvents = 'none'; // acima do satélite (tilePane = 200), abaixo da área desenhada
+  sat.addLayer(L.maplibreGL({ style: st, interactive: false, pane: 'nomes', attribution: '' }));
+}).catch(() => {}); // sem nomes se o OpenFreeMap não responder; o satélite continua
 (webgl ? ruas : sat).addTo(mapa);
 L.control.zoom({ position: 'topright', zoomInTitle: T('Aproximar'), zoomOutTitle: T('Afastar') }).addTo(mapa); L.control.layers({ ...(webgl ? { [T('Mapa')]: ruas } : {}), [T('Satélite')]: sat }, null, { collapsed: false }).addTo(mapa); L.control.scale({ imperial: GH.EN }).addTo(mapa);
 mapa.attributionControl.setPrefix('Leaflet');
@@ -154,7 +165,7 @@ const pesquisa = f => sem([f.nome, f.palavras, f.descricao, f.orgao, T(f.tema)].
 const porId = id => lista.fontes.find(f => f.id === id);
 function desenharKits() { $('kits').replaceChildren(...KITS[regiao()].map(([n, d, ids]) => [T(n), T(d), ids.filter(i => porId(i) && serve(porId(i)))]).filter(k => k[2].length).map(([n, d, ids]) => { const b = el('button', { type: 'button', className: 'kit' }, el('b', { textContent: n }), el('span', { textContent: d })); b.setAttribute('aria-pressed', ids.every(i => marcadas.has(i))); b.onclick = () => { const tira = ids.every(i => marcadas.has(i)); ids.forEach(i => tira ? marcadas.delete(i) : marcadas.add(i)); desenharLista(); atualizar(); }; return b; })); }
 function desenharLista() {
-  desenharPortais();
+  desenharPortais(); desenharLogin();
   const q = sem($('filtro').value).split(/\s+/).filter(Boolean), cont = [];
   for (const t of lista.temas) { const fs = lista.fontes.filter(f => f.tema === t && (serve(f) || (f.repasse && regiao() === 'brasil' && noEstado(f))) && q.every(p => pesquisa(f).includes(p))); if (!fs.length) continue;
     cont.push(el('h3', { textContent: T(t) })); for (const f of fs) { const ok = serve(f), c = el('input', { type: 'checkbox', checked: marcadas.has(f.id) && ok, disabled: !ok }); c.onchange = () => { c.checked ? marcadas.add(f.id) : marcadas.delete(f.id); atualizar(); };
@@ -178,6 +189,55 @@ function desenharPortais() {
     el('p', { className: 'dica', textContent: T('Muitos órgãos estaduais não deixam a página baixar direto. Abra o site e baixe por lá.') }), sel,
     uf ? (lista.length ? el('ul', { className: 'portais' }, ...lista) : el('p', { className: 'dica', textContent: T('Nenhum site encontrado para este estado.') })) : '',
     d ? el('p', { className: 'dica', textContent: T`Endereços conferidos em ${d}. Se um não abrir, procure o órgão pelo nome.` }) : '');
+  det.ontoggle = () => { box.dataset.aberto = det.open ? '1' : ''; }; box.replaceChildren(det);
+}
+/* Dados que precisam de login (NASA Earthdata e Google Earth Engine): passo a passo, mesmo arquivo do plugin
+   (dados-login.json). A busca no catálogo da NASA (CMR) não pede login; o arquivo abre numa aba nova e o
+   login é feito no site da NASA. Esta página não pede, não guarda e não manda senha nem token. */
+let comLogin = { dados: [] };
+const httpsOk = u => typeof u === 'string' && u.startsWith('https://');
+function desenharLogin() {
+  const box = $('login'), C = comLogin, N = C.nasa || {}, G = C.gee || {};
+  if (!(C.dados || []).length) { box.replaceChildren(); return; }
+  const passos = (tit, l) => [el('h3', { textContent: T(tit) }), el('ol', {}, ...(l || []).map(x => el('li', { textContent: T(x) })))];
+  const link = (txt, u) => httpsOk(u) ? el('a', { href: u, target: '_blank', rel: 'noopener noreferrer', className: 'botaoLink', textContent: T(txt) }) : '';
+  const dados = C.dados.filter(d => d && d.short_name), sel = el('select', { id: 'dadoLogin' }, ...dados.map((d, i) => el('option', { value: i, textContent: T(d.nome), selected: String(i) === box.dataset.dado })));
+  sel.setAttribute('aria-label', T('Dado'));
+  const d = dados[+sel.value || 0], info = el('p', { className: 'dica' }, T(d.serve), el('br'), el('b', { textContent: T('Arquivo:') + ' ' }), T(d.formato) + ' · ' + T('Centro de dados:') + ' ' + d.centro,
+    httpsOk(d.doi) ? ' · ' : '', httpsOk(d.doi) ? el('a', { href: d.doi, target: '_blank', rel: 'noopener noreferrer', textContent: T('referência (DOI)') }) : '');
+  const res = el('ul', { className: 'portais', id: 'resLogin' }), bt = el('button', { type: 'button', className: 'botaoLink', textContent: T('Procurar na minha área') });
+  bt.disabled = !area || d.busca === false; if (d.busca === false) bt.title = T('Este produto não traz a área certa no catálogo: use o Earthdata Search.');
+  bt.onclick = async () => {
+    if (!area || !httpsOk(C.cmr)) return; res.replaceChildren(el('li', { textContent: T('Procurando...') }));
+    try {
+      const j = await GH.pedirJson(C.cmr, { short_name: d.short_name, version: d.versao, bounding_box: area.bbox.map(x => x.toFixed(5)).join(), page_size: 30, sort_key: '-start_date' }, new AbortController().signal, 60);
+      const itens = ((j.feed || {}).entry || []).map(g => {
+        const ls = (g.links || []).filter(l => String(l.rel || '').endsWith('/data#') && httpsOk(l.href)).map(l => l.href);
+        let m = ls.filter(u => /\.(h5|nc|tif|tiff)$/i.test(u)); if (d.principal) m = [...m.filter(u => u.endsWith(d.principal)), ...m.filter(u => !u.endsWith(d.principal))];
+        const u = (m.length ? m : ls)[0]; return u ? el('li', {}, el('small', { textContent: String(g.time_start || '').slice(0, 10) + ' · ' }), el('a', { href: u, target: '_blank', rel: 'noopener noreferrer', textContent: g.title || u })) : null;
+      }).filter(Boolean);
+      res.replaceChildren(...(itens.length ? itens : [el('li', { textContent: T('Nenhum arquivo deste dado na sua área.') })]));
+    } catch (e) { res.replaceChildren(el('li', { className: 'erro', textContent: T`A busca na NASA falhou: ${e.message}` })); }
+  };
+  const eds = httpsOk(C.earthdata_search) && d.concept_id ? C.earthdata_search + '?p=' + encodeURIComponent(d.concept_id) + (area ? '&sb=' + area.bbox.map(x => x.toFixed(4)).join(',') : '') : '';
+  sel.onchange = () => { box.dataset.dado = sel.value; desenharLogin(); };
+  const copiar = el('button', { type: 'button', className: 'botaoLink', textContent: T('Copiar exemplo (NDVI na minha área)') }), aviso = el('p', { className: 'dica' });
+  copiar.disabled = !G.exemplo;
+  copiar.onclick = async () => {
+    const [x0, y0, x1, y1] = area ? area.bbox : [-36.4, -10, -35.9, -9.6], hoje = new Date(), antes = new Date(hoje - 365 * 864e5), r = v => Math.round(v * 1e5) / 1e5;
+    const cod = G.exemplo.replace(/\{(x0|y0|x1|y1|d0|d1)\}/g, (_, k) => ({ x0: r(x0), y0: r(y0), x1: r(x1), y1: r(y1), d0: antes.toISOString().slice(0, 10), d1: hoje.toISOString().slice(0, 10) })[k]).replace(/\{\{/g, '{').replace(/\}\}/g, '}');
+    try { await navigator.clipboard.writeText(cod); aviso.textContent = T('Copiado. Abra o Console Python do QGIS (Ctrl+Alt+P), cole e aperte Enter. O complemento "Google Earth Engine" precisa estar instalado e com login.'); }
+    catch { aviso.replaceChildren(el('pre', { textContent: cod })); }
+  };
+  const dt = C.conferido ? C.conferido.split('-').reverse().join('/') : '';
+  const det = el('details', { open: box.dataset.aberto === '1' }, el('summary', { textContent: T('Dados que precisam de login (NASA e Google)') }),
+    el('p', { className: 'dica', textContent: T('Alguns dados muito bons pedem uma conta grátis. Aqui está o passo a passo. A página não pede nem guarda sua senha: o login é feito no site de cada um.') }),
+    ...passos('Como baixar dados da NASA', N.passos_site || N.passos), el('p', { className: 'dica', textContent: T(N.uso || '') }),
+    el('p', {}, link('Criar conta grátis na NASA', N.conta), ' ', link('Token para scripts (avançado)', N.token)),
+    sel, info, el('p', {}, bt, ' ', eds ? link('Ver no Earthdata Search (mapa)', eds) : ''), area ? '' : el('p', { className: 'dica', textContent: T('Escolha a área no passo 1 para procurar arquivos.') }), res,
+    ...passos('Como usar o Google Earth Engine no QGIS', G.passos),
+    el('p', {}, link('Registrar no Earth Engine', G.registrar), ' ', link('Regras do uso não comercial', G.nao_comercial), ' ', link('Uso comercial (pago)', G.comercial), ' ', link('Cotas mensais', G.cotas), ' ', link('Complemento oficial no QGIS', G.plugin), ' ', link('Ajuda do complemento', G.plugin_ajuda)),
+    el('p', {}, copiar), aviso, dt ? el('p', { className: 'dica', textContent: T`Endereços e regras conferidos em ${dt}.` }) : '');
   det.ontoggle = () => { box.dataset.aberto = det.open ? '1' : ''; }; box.replaceChildren(det);
 }
 const escolhidas = () => lista.fontes.filter(f => marcadas.has(f.id) && serve(f));
@@ -293,7 +353,7 @@ if (GH.EN) $('unidade').onchange = () => { unMexida = true; GH.unidade = $('unid
 /* ---------- Início: a lista do plugin, publicada no site; se faltar, a cópia local ---------- */
 (async () => {
   const pega = async u => { const r = await fetch(u + (VERSAO && !u.startsWith('/') ? '?' + VERSAO : '')); if (!r.ok) throw new Error(u); return r.json(); }, D = window.GH_DADOS;
-  try { lista = GH.prepararLista(D ? D.fontes : await pega(GH.LISTA_URL).catch(() => pega('fontes.json')), D ? D.mundo : await pega('fontes-mundo.json')); GH.usarPadroes(D ? D.padroes : await pega('padroes-cartograficos.json'), D ? D.sgb : await pega('padroes-geologia-sgb.json')); municipios = GH.EN ? [] : D ? D.municipios : await pega('municipios.json'); portais = D ? D.portais || portais : await pega('portais-estaduais.json').catch(() => portais); }
+  try { lista = GH.prepararLista(D ? D.fontes : await pega(GH.LISTA_URL).catch(() => pega('fontes.json')), D ? D.mundo : await pega('fontes-mundo.json')); GH.usarPadroes(D ? D.padroes : await pega('padroes-cartograficos.json'), D ? D.sgb : await pega('padroes-geologia-sgb.json')); municipios = GH.EN ? [] : D ? D.municipios : await pega('municipios.json'); portais = D ? D.portais || portais : await pega('portais-estaduais.json').catch(() => portais); comLogin = D ? D.login || comLogin : await pega('dados-login.json').catch(() => comLogin); }
   catch (e) { console.error(e); msg(T('A lista de dados não abriu. Recarregue a página.'), true); return; }
   desenharFolhas(); desenharPadroes(); desenharLista(); atualizar(); GH.pronto = true;
 })();

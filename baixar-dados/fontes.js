@@ -69,10 +69,12 @@ async function camadaWfs(f, camada, [x0, y0, x1, y1], sinal, passo) {
   }
   return tudo;
 }
-async function camadaArcgis(url, [x0, y0, x1, y1], sinal, passo) {
+// campos: lista do catálogo (outFields) para deixar de fora colunas com dado pessoal (nome, CPF)
+async function camadaArcgis(url, [x0, y0, x1, y1], sinal, passo, campos) {
   const tudo = []; let paginar = true;
+  const outFields = /^(\*|[A-Za-z0-9_]+(,[A-Za-z0-9_]+)*)$/.test(campos || '') ? campos : '*';
   for (;;) {
-    const p = { where: '1=1', outFields: '*', f: 'geojson', geometry: [x0, y0, x1, y1].join(), geometryType: 'esriGeometryEnvelope', inSR: 4326, outSR: 4326, spatialRel: 'esriSpatialRelIntersects', returnGeometry: true };
+    const p = { where: '1=1', outFields, f: 'geojson', geometry: [x0, y0, x1, y1].join(), geometryType: 'esriGeometryEnvelope', inSR: 4326, outSR: 4326, spatialRel: 'esriSpatialRelIntersects', returnGeometry: true };
     if (paginar) Object.assign(p, { resultOffset: tudo.length, resultRecordCount: PAG });
     const j = await GH.pedirJson(url + '/query', p, sinal, 45).catch(e => { if (sinal.aborted || !e.demorou) throw e; return GH.pedirJson(url + '/query', p, sinal, 180); }); // servidor que empaca (USGS) costuma responder logo no segundo pedido
     if (j.error) { if (paginar && /agination/.test(j.error.message || '')) { paginar = false; continue; } throw new Error(j.error.message || T('erro no servidor')); }
@@ -111,7 +113,7 @@ GH.baixarVetor = async function (f, area, sinal, passo) {
     if (falhas.length) avisos.push(T`não veio: ${falhas.join('; ')}`);
     if (f.juntar) { const lim = brutas.some(b => b[1].limite), t = brutas.flatMap(b => b[1]); t.limite = lim; brutas.splice(0, brutas.length, ['', t]); }
   } else if (f.tipo === 'arcgis') {
-    const t = []; for (const r of await Promise.all([f.url, ...(f.urls_extras || [])].map(u => camadaArcgis(u, area.bbox, sinal, passo)))) { if (r.limite) t.limite = true; for (const x of r) t.push(x); }
+    const t = []; for (const r of await Promise.all([f.url, ...(f.urls_extras || [])].map(u => camadaArcgis(u, area.bbox, sinal, passo, f.campos)))) { if (r.limite) t.limite = true; for (const x of r) t.push(x); }
     brutas.push(['', t]);
   } else if (f.tipo === 'blocos') brutas.push(['', await GH.baixarOsm(f, area, sinal, passo)]);
   else if (f.tipo === 'gbif') brutas.push(['', await gbif(f, area.bbox, sinal, passo)]);

@@ -1,5 +1,5 @@
 {
- "versao_catalogo": "2026-12-27",
+ "versao_catalogo": "2026-12-28",
  "nota": "Catálogo de fontes do plugin GEO HORUS – Dados do Brasil. Cada fonte é uma entrada; para incluir uma nova fonte basta acrescentar um bloco aqui. Endereços conferidos em 13/12/2026.",
  "autores": {
   "IBGE": "INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA (IBGE)",
@@ -32,10 +32,15 @@
   "SEMAD/GO": "GOIÁS. Secretaria de Estado de Meio Ambiente e Desenvolvimento Sustentável (SEMAD)",
   "IDR-Paraná": "INSTITUTO DE DESENVOLVIMENTO RURAL DO PARANÁ (IDR-Paraná)",
   "IAT/PR": "PARANÁ. Instituto Água e Terra (IAT)",
-  "SDE/SC": "SANTA CATARINA. Secretaria de Estado do Desenvolvimento Econômico Sustentável (SDE)"
+  "SDE/SC": "SANTA CATARINA. Secretaria de Estado do Desenvolvimento Econômico Sustentável (SDE)",
+  "FUNAI": "FUNDAÇÃO NACIONAL DOS POVOS INDÍGENAS (FUNAI)",
+  "INCRA": "INSTITUTO NACIONAL DE COLONIZAÇÃO E REFORMA AGRÁRIA (INCRA)",
+  "IBAMA": "INSTITUTO BRASILEIRO DO MEIO AMBIENTE E DOS RECURSOS NATURAIS RENOVÁVEIS (IBAMA)",
+  "SFB": "SERVIÇO FLORESTAL BRASILEIRO (SFB)"
  },
  "temas": [
   "Limites e localidades",
+  "Fundiário: CAR, assentamentos, terras indígenas e embargos",
   "Água",
   "Solo, relevo e geologia",
   "Vegetação e uso do solo",
@@ -53,7 +58,7 @@
  "pacotes": [
   {
    "nome": "CAR, APP e marco de 2008",
-   "descricao": "Rios, nascentes e APP (FBDS), imagem do marco de 22/07/2008, imagem recente, declividade, UCs e bioma.",
+   "descricao": "Rios, nascentes e APP (FBDS), imagem do marco de 22/07/2008, imagem recente, declividade, UCs, bioma, imóveis vizinhos no CAR e embargos do IBAMA.",
    "ids": [
     "fbds_hidrografia",
     "fbds_app_uso",
@@ -62,7 +67,35 @@
     "s2_l2a_recente",
     "inpe_topodata",
     "mma_cnuc",
-    "ibge_biomas"
+    "ibge_biomas",
+    "ibama_embargos",
+    "car_imoveis_ac",
+    "car_imoveis_al",
+    "car_imoveis_am",
+    "car_imoveis_ap",
+    "car_imoveis_ba",
+    "car_imoveis_ce",
+    "car_imoveis_df",
+    "car_imoveis_es",
+    "car_imoveis_go",
+    "car_imoveis_ma",
+    "car_imoveis_mg",
+    "car_imoveis_ms",
+    "car_imoveis_mt",
+    "car_imoveis_pa",
+    "car_imoveis_pb",
+    "car_imoveis_pe",
+    "car_imoveis_pi",
+    "car_imoveis_pr",
+    "car_imoveis_rj",
+    "car_imoveis_rn",
+    "car_imoveis_ro",
+    "car_imoveis_rr",
+    "car_imoveis_rs",
+    "car_imoveis_sc",
+    "car_imoveis_se",
+    "car_imoveis_sp",
+    "car_imoveis_to"
    ]
   },
   {
@@ -78,7 +111,7 @@
   },
   {
    "nome": "Licenciamento ambiental",
-   "descricao": "UCs, áreas prioritárias, cavernas, bioma, vegetação, risco geológico, desmatamento, mineração e outorgas.",
+   "descricao": "UCs, áreas prioritárias, cavernas, terras indígenas, quilombos, assentamentos, embargos, bioma, vegetação, risco geológico, desmatamento, mineração e outorgas.",
    "ids": [
     "mma_cnuc",
     "icmbio_areas_prioritarias",
@@ -88,7 +121,11 @@
     "sgb_suscetibilidade",
     "inpe_prodes",
     "anm_processos",
-    "ana_outorgas"
+    "ana_outorgas",
+    "funai_terras_indigenas",
+    "incra_quilombolas",
+    "incra_assentamentos",
+    "ibama_embargos"
    ]
   },
   {
@@ -235,6 +272,639 @@
    "descricao": "Manchas urbanas da BC250.",
    "adicionado": "2026-12-13",
    "abrangencia": "brasil"
+  },
+  {
+   "id": "funai_terras_indigenas",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Terras indígenas – FUNAI",
+   "orgao": "FUNAI",
+   "tipo": "wfs",
+   "url": "https://cmr.funai.gov.br/geoserver/ows",
+   "camadas": [
+    "CMR-PUBLICO:lim_terra_indigena_a"
+   ],
+   "manter_inteiras": true,
+   "titulo": "Terras indígenas (todas as fases)",
+   "palavras": "terra indígena ti aldeia funai demarcação",
+   "descricao": "Terras indígenas inteiras que tocam a área, com fase da demarcação, etnia e superfície.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "brasil"
+  },
+  {
+   "id": "incra_assentamentos",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Assentamentos da reforma agrária – INCRA",
+   "orgao": "INCRA",
+   "tipo": "wfs",
+   "url": "https://cmr.funai.gov.br/geoserver/ows",
+   "camadas": [
+    "CMR-PUBLICO:lim_assentamento_rural_a"
+   ],
+   "manter_inteiras": true,
+   "titulo": "Projetos de assentamento (base do INCRA servida pelo Centro de Monitoramento Remoto da FUNAI)",
+   "palavras": "assentamento reforma agrária incra pa lote",
+   "descricao": "Projetos de assentamento inteiros que tocam a área. Cópia da base do INCRA mantida no servidor da FUNAI: confira a data no SIGEF/Acervo Fundiário.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "brasil"
+  },
+  {
+   "id": "incra_quilombolas",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Territórios quilombolas – INCRA",
+   "orgao": "INCRA",
+   "tipo": "wfs",
+   "url": "https://cmr.funai.gov.br/geoserver/ows",
+   "camadas": [
+    "CMR-PUBLICO:lim_quilombolas_a"
+   ],
+   "manter_inteiras": true,
+   "titulo": "Territórios quilombolas (base do INCRA servida pelo Centro de Monitoramento Remoto da FUNAI)",
+   "palavras": "quilombo quilombola comunidade tradicional incra",
+   "descricao": "Territórios quilombolas com processo no INCRA que tocam a área. Cópia mantida no servidor da FUNAI.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "brasil"
+  },
+  {
+   "id": "ibama_embargos",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Áreas embargadas – IBAMA",
+   "orgao": "IBAMA",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/SISCOM/publico/MapServer/3",
+   "manter_inteiras": true,
+   "campos": "objectid,num_tad,serie_tad,uf,municipio,nome_imovel,sit_desmatamento,tipo_area,num_auto_infracao,des_tipo_bioma,des_infracao,dat_embargo,qtd_area_desmatada,qtd_area_embargada",
+   "titulo": "Áreas embargadas pelo IBAMA (PAMGIA/SISCOM)",
+   "palavras": "embargo ibama infração desmatamento multa",
+   "descricao": "Polígonos embargados pelo IBAMA, com data, infração e área. Sem nome nem CPF/CNPJ do embargado.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "brasil"
+  },
+  {
+   "id": "car_imoveis_ac",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – AC",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/26",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Acre (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "AC",
+   "caixa": [
+    -74.08,
+    -11.25,
+    -66.53,
+    -7.01
+   ]
+  },
+  {
+   "id": "car_imoveis_al",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – AL",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/25",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Alagoas (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "AL",
+   "caixa": [
+    -38.34,
+    -10.6,
+    -35.05,
+    -8.72
+   ]
+  },
+  {
+   "id": "car_imoveis_am",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – AM",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/24",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Amazonas (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "AM",
+   "caixa": [
+    -73.9,
+    -9.92,
+    -56.0,
+    2.34
+   ]
+  },
+  {
+   "id": "car_imoveis_ap",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – AP",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/23",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Amapá (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "AP",
+   "caixa": [
+    -54.97,
+    -1.32,
+    -49.78,
+    4.61
+   ]
+  },
+  {
+   "id": "car_imoveis_ba",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – BA",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/22",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Bahia (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "BA",
+   "caixa": [
+    -46.66,
+    -18.44,
+    -37.24,
+    -8.45
+   ]
+  },
+  {
+   "id": "car_imoveis_ce",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – CE",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/21",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Ceará (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "CE",
+   "caixa": [
+    -41.51,
+    -7.96,
+    -37.15,
+    -2.7
+   ]
+  },
+  {
+   "id": "car_imoveis_df",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – DF",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/20",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Distrito Federal (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "DF",
+   "caixa": [
+    -48.38,
+    -16.15,
+    -47.21,
+    -15.4
+   ]
+  },
+  {
+   "id": "car_imoveis_es",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – ES",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/19",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Espírito Santo (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "ES",
+   "caixa": [
+    -41.97,
+    -21.4,
+    -39.57,
+    -17.79
+   ]
+  },
+  {
+   "id": "car_imoveis_go",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – GO",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/18",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Goiás (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "GO",
+   "caixa": [
+    -53.34,
+    -19.57,
+    -45.81,
+    -12.3
+   ]
+  },
+  {
+   "id": "car_imoveis_ma",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – MA",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/17",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Maranhão (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "MA",
+   "caixa": [
+    -48.86,
+    -10.36,
+    -41.7,
+    -0.95
+   ]
+  },
+  {
+   "id": "car_imoveis_mg",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – MG",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/16",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Minas Gerais (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "MG",
+   "caixa": [
+    -51.14,
+    -23.01,
+    -39.76,
+    -14.15
+   ]
+  },
+  {
+   "id": "car_imoveis_ms",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – MS",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/15",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Mato Grosso do Sul (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "MS",
+   "caixa": [
+    -58.27,
+    -24.17,
+    -50.83,
+    -17.07
+   ]
+  },
+  {
+   "id": "car_imoveis_mt",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – MT",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/14",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Mato Grosso (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "MT",
+   "caixa": [
+    -61.73,
+    -18.14,
+    -50.12,
+    -7.26
+   ]
+  },
+  {
+   "id": "car_imoveis_pa",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – PA",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/13",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Pará (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "PA",
+   "caixa": [
+    -59.0,
+    -9.94,
+    -45.96,
+    2.68
+   ]
+  },
+  {
+   "id": "car_imoveis_pb",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – PB",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/12",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Paraíba (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "PB",
+   "caixa": [
+    -38.87,
+    -8.4,
+    -34.7,
+    -5.93
+   ]
+  },
+  {
+   "id": "car_imoveis_pe",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – PE",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/11",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Pernambuco (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "PE",
+   "caixa": [
+    -41.46,
+    -9.58,
+    -34.73,
+    -7.17
+   ]
+  },
+  {
+   "id": "car_imoveis_pi",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – PI",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/10",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Piauí (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "PI",
+   "caixa": [
+    -46.11,
+    -11.02,
+    -40.27,
+    -2.66
+   ]
+  },
+  {
+   "id": "car_imoveis_pr",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – PR",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/9",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Paraná (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "PR",
+   "caixa": [
+    -54.72,
+    -26.82,
+    -48.0,
+    -22.43
+   ]
+  },
+  {
+   "id": "car_imoveis_rj",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – RJ",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/8",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Rio de Janeiro (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "RJ",
+   "caixa": [
+    -44.98,
+    -23.47,
+    -40.86,
+    -20.67
+   ]
+  },
+  {
+   "id": "car_imoveis_rn",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – RN",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/7",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Rio Grande do Norte (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "RN",
+   "caixa": [
+    -38.67,
+    -7.03,
+    -34.87,
+    -4.73
+   ]
+  },
+  {
+   "id": "car_imoveis_ro",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – RO",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/6",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Rondônia (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "RO",
+   "caixa": [
+    -66.91,
+    -13.79,
+    -59.68,
+    -7.88
+   ]
+  },
+  {
+   "id": "car_imoveis_rr",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – RR",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/5",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Roraima (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "RR",
+   "caixa": [
+    -64.91,
+    -1.68,
+    -58.8,
+    5.37
+   ]
+  },
+  {
+   "id": "car_imoveis_rs",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – RS",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/4",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Rio Grande do Sul (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "RS",
+   "caixa": [
+    -57.69,
+    -33.84,
+    -49.6,
+    -26.99
+   ]
+  },
+  {
+   "id": "car_imoveis_sc",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – SC",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/3",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Santa Catarina (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "SC",
+   "caixa": [
+    -53.94,
+    -29.46,
+    -48.27,
+    -25.88
+   ]
+  },
+  {
+   "id": "car_imoveis_se",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – SE",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/2",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Sergipe (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "SE",
+   "caixa": [
+    -38.34,
+    -11.67,
+    -36.3,
+    -9.41
+   ]
+  },
+  {
+   "id": "car_imoveis_sp",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – SP",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/1",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de São Paulo (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "SP",
+   "caixa": [
+    -53.21,
+    -25.41,
+    -44.07,
+    -19.69
+   ]
+  },
+  {
+   "id": "car_imoveis_to",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – TO",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/0",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Tocantins (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "TO",
+   "caixa": [
+    -50.84,
+    -13.57,
+    -45.6,
+    -5.07
+   ]
   },
   {
    "id": "ibge_drenagem",

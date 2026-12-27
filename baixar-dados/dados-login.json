@@ -1,0 +1,128 @@
+{
+ "_nota": "Dados que precisam de login (NASA Earthdata e Google Earth Engine). Mesmo arquivo no plugin e na página geohorus.com/baixar-dados. A busca na NASA (CMR) não pede login; só o download pede, no navegador do usuário. O plugin não guarda senha nem token.",
+ "conferido": "2026-12-27",
+ "cmr": "https://cmr.earthdata.nasa.gov/search/granules.json",
+ "earthdata_search": "https://search.earthdata.nasa.gov/search/granules",
+ "nasa": {
+  "conta": "https://urs.earthdata.nasa.gov/users/new",
+  "token": "https://urs.earthdata.nasa.gov/documentation/for_users/user_token",
+  "passos": [
+   "Crie a conta grátis no NASA Earthdata Login (botão abaixo). Leva 2 minutos: e-mail, usuário e senha. Confirme o e-mail.",
+   "Escolha um dado na lista e clique em \"Procurar na minha área\". A busca não pede login.",
+   "Dê dois cliques num arquivo da lista: ele abre no seu navegador, que pede o login da NASA na primeira vez. Se aparecer um pedido para autorizar o centro de dados (LP DAAC, NSIDC, ASF...), aceite.",
+   "Com o arquivo baixado, clique em \"Abrir arquivo baixado no QGIS\". Arquivos .h5 e .nc têm várias camadas dentro: o QGIS pergunta qual abrir.",
+   "Avançado: para baixar muitos arquivos por script (Python, biblioteca earthaccess), gere um token na sua conta Earthdata. Token é como senha: não mande para ninguém. Este plugin não pede nem guarda token."
+  ],
+  "uso": "Os dados da NASA são abertos e podem ser usados em trabalho pago. Cite o DOI de cada produto.",
+  "passos_site": [
+   "Crie a conta grátis no NASA Earthdata Login (botão abaixo). Leva 2 minutos: e-mail, usuário e senha. Confirme o e-mail.",
+   "Escolha um dado e clique em \"Procurar na minha área\". A busca não pede login.",
+   "Clique num arquivo da lista: ele abre numa aba nova, que pede o login da NASA na primeira vez. Se aparecer um pedido para autorizar o centro de dados (LP DAAC, NSIDC, ASF...), aceite.",
+   "Abra o arquivo baixado no QGIS (arraste para o mapa). Arquivos .h5 e .nc têm várias camadas dentro: o QGIS pergunta qual abrir.",
+   "Avançado: para baixar muitos arquivos por script (Python, biblioteca earthaccess), gere um token na sua conta Earthdata. Token é como senha: não mande para ninguém. Este plugin não pede nem guarda token."
+  ]
+ },
+ "dados": [
+  {
+   "id": "ecostress_lst",
+   "nome": "ECOSTRESS: temperatura da superfície (70 m)",
+   "centro": "LP DAAC",
+   "short_name": "ECO_L2T_LSTE",
+   "versao": "003",
+   "concept_id": "C3998139651-LPCLOUD",
+   "doi": "https://doi.org/10.5067/ECOSTRESS/ECO_L2T_LSTE.003",
+   "formato": "GeoTIFF (.tif), abre direto no QGIS",
+   "busca": true,
+   "serve": "Temperatura da superfície da estação espacial, em várias horas do dia. Ajuda a ver ilha de calor, estresse hídrico na cana e o efeito de resfriamento de uma mata restaurada.",
+   "principal": "_LST.tif"
+  },
+  {
+   "id": "gedi_l2a",
+   "nome": "GEDI L2A: altura da vegetação por laser (pontos de 25 m)",
+   "centro": "LP DAAC",
+   "short_name": "GEDI02_A",
+   "versao": "003",
+   "concept_id": "C3974616071-LPCLOUD",
+   "doi": "https://doi.org/10.5067/GEDI/GEDI02_A.003",
+   "formato": "HDF5 (.h5) com pontos ao longo da órbita; precisa converter para pontos (Python)",
+   "busca": true,
+   "serve": "Laser da estação espacial que mede a altura do dossel em pontos espalhados. Bom para conferir a altura de florestas e de áreas em restauração."
+  },
+  {
+   "id": "gedi_l4a",
+   "nome": "GEDI L4A: biomassa acima do solo (pontos de 25 m)",
+   "centro": "ORNL DAAC",
+   "short_name": "GEDI_L4A_AGB_Density_V2_1_2056",
+   "versao": "2.1",
+   "concept_id": "C2237824918-ORNL_CLOUD",
+   "doi": "https://doi.org/10.3334/ORNLDAAC/2056",
+   "formato": "HDF5 (.h5) com pontos; precisa converter para pontos (Python)",
+   "busca": true,
+   "serve": "Biomassa (t/ha) estimada a partir do laser GEDI. Base para carbono e para comparar áreas em restauração."
+  },
+  {
+   "id": "smap_umidade",
+   "nome": "SMAP: umidade do solo diária (9 km)",
+   "centro": "NSIDC",
+   "short_name": "SPL3SMP_E",
+   "versao": "006",
+   "concept_id": "C2938664763-NSIDC_CPRD",
+   "doi": "https://doi.org/10.5067/M20OXIZHY3RJ",
+   "formato": "HDF5 (.h5), grade de 9 km",
+   "busca": true,
+   "serve": "Umidade da camada de cima do solo, todo dia. Pixel grande (9 km): serve para a região, não para o talhão. Bom para acompanhar seca."
+  },
+  {
+   "id": "swot_agua",
+   "nome": "SWOT: máscara e altura da água (100 m e 250 m)",
+   "centro": "PO.DAAC",
+   "short_name": "SWOT_L2_HR_Raster_D",
+   "versao": "D",
+   "concept_id": "C3233944993-POCLOUD",
+   "doi": "",
+   "formato": "NetCDF (.nc)",
+   "busca": false,
+   "serve": "Satélite de altimetria que mede a superfície e a altura de rios, lagos e açudes. Os arquivos deste produto não trazem a área certa no catálogo, então procure pelo Earthdata Search (botão abaixo), que mostra o mapa."
+  },
+  {
+   "id": "nisar_gcov",
+   "nome": "NISAR: radar banda L, imagem geocodificada (GCOV)",
+   "centro": "ASF",
+   "short_name": "NISAR_L2_GCOV_V1",
+   "versao": "1",
+   "concept_id": "C3622241360-ASF",
+   "doi": "",
+   "formato": "HDF5 (.h5), arquivos grandes",
+   "busca": true,
+   "serve": "Radar novo da NASA com a Índia (banda L, passa pela nuvem e entra mais na vegetação que o Sentinel-1). Bom para estrutura de floresta, áreas alagadas e mudança na cobertura."
+  },
+  {
+   "id": "nisar_umidade",
+   "nome": "NISAR: umidade do solo (provisório)",
+   "centro": "ASF",
+   "short_name": "NISAR_L3_SME2_PROVISIONAL_V1",
+   "versao": "1",
+   "concept_id": "C2854344945-ASF",
+   "doi": "",
+   "formato": "HDF5 (.h5)",
+   "busca": true,
+   "serve": "Produto provisório (ainda em validação) de umidade do solo do NISAR. Use para testar, não para laudo."
+  }
+ ],
+ "gee": {
+  "registrar": "https://code.earthengine.google.com/register",
+  "nao_comercial": "https://earthengine.google.com/noncommercial/",
+  "comercial": "https://earthengine.google.com/commercial/",
+  "cotas": "https://developers.google.com/earth-engine/guides/noncommercial_tiers",
+  "plugin": "https://plugins.qgis.org/plugins/ee_plugin/",
+  "plugin_ajuda": "https://gee-community.github.io/qgis-earthengine-plugin/",
+  "passos": [
+   "Entre com sua conta Google e registre um projeto do Google Cloud para o Earth Engine (botão \"Registrar no Earth Engine\").",
+   "Na hora do registro, diga se o uso é não comercial (pesquisa, ensino, ONG) ou comercial. Não comercial é grátis: desde 27/04/2026 o nível Community dá 150 horas de processamento (EECU-hora) por mês, e o Contributor dá 1.000 com uma conta de faturamento ativa (sem cobrança do Earth Engine).",
+   "Trabalho pago para cliente (consultoria) é uso comercial: precisa do plano pago do Earth Engine. Leia as regras nos botões abaixo antes de usar.",
+   "No QGIS: menu Complementos > Gerenciar e instalar > procure \"Google Earth Engine\" (exige QGIS 3.44 ou mais novo). Depois siga o login do próprio complemento, explicado na ajuda dele (botão \"Ajuda do complemento\").",
+   "Clique em \"Copiar exemplo\" e cole no Console Python do QGIS (Ctrl+Alt+P). O exemplo monta a mediana Sentinel-2 do último ano e o NDVI só na sua área."
+  ],
+  "exemplo": "# Exemplo GEO HORUS: mediana Sentinel-2 sem nuvem e NDVI na sua área (Google Earth Engine)\n# Precisa do complemento \"Google Earth Engine\" instalado e com login feito.\nimport ee\nfrom ee_plugin import Map\n\narea = ee.Geometry.Rectangle([{x0}, {y0}, {x1}, {y1}])  # caixa da sua área (graus)\ns2 = (ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')\n      .filterBounds(area)\n      .filterDate('{d0}', '{d1}')\n      .filter(ee.Filter.lt('CLOUDY_PIXEL_PERCENTAGE', 20))\n      .median()\n      .clip(area))\nndvi = s2.normalizedDifference(['B8', 'B4']).rename('NDVI')\nMap.addLayer(s2, {{'bands': ['B4', 'B3', 'B2'], 'min': 0, 'max': 3000}}, 'Sentinel-2 mediana (GEE)')\nMap.addLayer(ndvi, {{'min': 0, 'max': 0.9, 'palette': ['#a0522d', '#ffffbf', '#1a9850']}}, 'NDVI (GEE)')\nMap.centerObject(area)\n"
+ }
+}
