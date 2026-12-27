@@ -190,7 +190,7 @@
   ],
   "dica": {
    "titulo": "Test your Sentinel download script before 12 January",
-   "texto": "The Copernicus Data Space is replacing the STAC catalogue that lists Sentinel images. The main address stays the same, but the search functions it accepts may differ. Point your script at stac.opensearch.dataspace.copernicus.eu/v1, run your usual query and compare the results with what you get today.",
+   "texto": "The Copernicus Data Space is replacing the STAC catalogue that lists Sentinel images. The main address stays the same, but the search functions it accepts may differ. The announcement gives a test address for the new one: point your script there, run your usual query and compare the results with what you get today.",
    "link": "https://dataspace.copernicus.eu/news/2026-12-9-replacement-current-stac-catalogue-api-sfeos-stac-api",
    "link_txt": "Copernicus announcement"
   },
