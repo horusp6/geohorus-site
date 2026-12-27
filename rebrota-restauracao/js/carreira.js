@@ -13,7 +13,7 @@ const GENTE = {tonho: 2, creusa: 2, kaua: 2, galego: 3, marluce: 3, toinho: 3, e
 const VERDE = {feijao: 2, amendoim: 2, porco: 3, guandu: 4}, METODO = {ilhas: 2, muvuca: 4}, PINTAR = 2;
 /* pontos por ação e quantas vezes contam na mesma partida */
 const PONTOS = {
-  teste: [6, 16, 'Teste da terra'], plano: [15, 1, 'Projeto montado'], aprov: [30, 1, 'Projeto aprovado'], obra: [12, 5, 'Obra pronta'], semente: [5, 8, 'Semente garantida'], semear: [6, 8, 'Canteiro semeado'], comprar: [4, 6, 'Mudas encomendadas'], sol: [5, 4, 'Mudas no sol'],
+  teste: [6, 16, 'Teste da terra'], plano: [15, 1, 'Projeto montado'], aprov: [30, 1, 'Projeto aprovado'], obra: [12, 5, 'Obra pronta'], semente: [5, 8, 'Semente garantida'], semear: [6, 8, 'Canteiro semeado'], comprar: [4, 6, 'Mudas encomendadas'], sol: [5, 4, 'Mudas no sol'], separar: [6, 4, 'Mudas escolhidas'], adubar: [8, 5, 'Covas adubadas'],
   trazer: [8, 3, 'Mudas na área'], cavar: [10, 6, 'Covas abertas'], plantar: [20, 8, 'Plantio feito'], capim: [8, 14, 'Capim limpo'], formiga: [6, 6, 'Formigueiro marcado'], isca: [8, 6, 'Isca posta'], regar: [10, 5, 'Mudas salvas da seca'], verde: [12, 5, 'Adubação verde'], colher: [15, 5, 'Colheita'], solo: [8, 4, 'Terra cuidada'],
   medir: [8, 5, 'Parcelas medidas'], relatorio: [25, 5, 'Relatório entregue'], cheio: [20, 5, 'Relatório nota dez'], bicho: [10, 9, 'Bicho novo na área'], prim: [15, 4, 'Primeira vez'], meta: [20, 5, 'Meta cumprida'], raiz: [3, 6, 'Olhou a raiz'], assumir: [15, 6, 'Assumiu a decisão'], contratar: [4, 5, 'Gente na equipe'], equip: [12, 8, 'Equipamento novo'], fim: [120, 1, 'Projeto cumprido'], quase: [50, 1, 'Projeto encerrado']
 };

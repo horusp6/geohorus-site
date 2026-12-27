@@ -2,10 +2,21 @@
 
 Jogo de gestão de um PRAD (viveiro, plantio, regeneração e monitoramento até o ano 20), irmão do **Rebrota** (`rebrota/`).
 
-- Origem: "Mata de Volta" 0.3 (23/12/2026). Aqui é a versão **0.6.0**; por enquanto esta pasta é o único lugar do código no GitHub.
+- Origem: "Mata de Volta" 0.3 (23/12/2026). Aqui é a versão **0.7.0**; por enquanto esta pasta é o único lugar do código no GitHub.
 - O jogo não usa servidor, não pede cadastro e não manda dados: o progresso fica no navegador (localStorage: `prad-gestao-1` a partida, `prad-gestao-real-1` a área real, `prad-jogador` os pontos, o nível e os equipamentos).
 - Exceção: ao trazer uma área real, o navegador pede imagens e mapas a três serviços públicos (Microsoft Planetary Computer, IBGE e NASA POWER). Vai só o retângulo em volta da área; o arquivo não sai do aparelho.
 - Quem serve a pasta é o Worker `geohorus-site`: rota em `rebrota-restauracao-worker.md`.
+
+## 0.7.0: a Iracema propõe, a pessoa aceita ou faz (levar também para o projeto de origem)
+- **Sete etapas** (`GU.ETAPAS`): diagnóstico, o que fazer, preparar a terra, mudas, plantio, cuidado e relatórios. O diagnóstico agora é um teste de cada vez, e cada um termina com um cartão "O que descobrimos".
+- **Cartão de proposta** (`cartao` em `js/tela.js`): o que, onde, por que e quanto custa, com "Aceitar", "Eu faço" e "Agora não". O dinheiro só sai no aceite.
+- **Lugar aceso no mapa** (`PI.onde` em `js/piloto.js`, `V.onde` em `js/vista.js`): contorno, área em m² e prévia das covas antes de aceitar.
+- **Chamar a Iracema para resolver** (`G.auto`): esta etapa ou o projeto todo, em qualquer projeto. "Retomar" devolve o comando. A escolha de quem joga vale para o projeto seguinte (`J.modo`).
+- **Preparo do solo** (`js/regras.js`): `descompactar` só no trecho duro (`duras`) e `adubar` nas covas, com a dose da análise. Os dois mudam o chão no mapa.
+- **Tela do viveiro** (`js/cena-viveiro.js`): cena própria, com gente semeando e separando muda, caixas na saída e caminhão. Dali saem a escolha das mudas (`separar`) e a compra do que faltou em outro viveiro (`orcarFalta`).
+- **Partida salva** de versões anteriores abre; o assunto novo (`preparo`) começa com quem joga.
+- **Números do jogo, não de norma**: custo e rendimento de soltar o chão e adubar, área mínima do trecho duro e quantidade de mudas por espécie.
+- `js/motor.js` não mudou.
 
 ## 0.6.0: mais fácil de começar, com níveis (levar também para o projeto de origem)
 | Arquivo novo | O que faz |

@@ -268,3 +268,32 @@
 @media (orientation:landscape) and (max-height:520px){.prad .pg-nota{left:10px;right:auto;margin:0;bottom:76px;width:min(330px,42%)}.prad .pg-obj .pg-ira>div>p{display:none}.prad .pg-nav.pouco{width:auto}.semfolha .pg-nota:not([hidden])~.pg-toast{bottom:150px}}
 @media (prefers-reduced-motion:reduce){.pg-xp.vai{animation-timing-function:steps(1)}}
 .prad:not(.semfolha) .pg-xp{display:none}
+
+/* ---------- 0.7: a proposta da Iracema, o lugar no mapa, chamar a Iracema e a tela do viveiro ---------- */
+.prad .pg-obj .pg-ira{align-items:center}.prad .pg-obj .pg-ira>img{width:42px;height:42px}
+.pg-fich{margin:1px 0 0;display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.3}.pg-fich>div{display:grid;grid-template-columns:52px 1fr;gap:6px}.pg-fich dt{color:#cfe3c8}.pg-fich dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.pg-planos{display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.28}.pg-planos>div{display:flex;gap:7px;align-items:flex-start}.pg-planos i{width:13px;height:13px;border-radius:4px;flex:none;margin-top:2px}
+.pg-faltam{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:13.5px}.pg-faltam>span{display:flex;align-items:center;gap:3px}
+.pg-esco{display:flex;flex-wrap:wrap;gap:6px}.prad .pg-esco button{min-height:40px;padding:5px 11px;border-radius:11px;background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:13.5px}.prad .pg-esco button[aria-pressed=true]{background:#fbf5e4;color:var(--mata)}
+.prad .pg-obj .pg-b[disabled]{background:rgba(255,255,255,.2);color:#cfe3c8}
+.prad .pg-cha{display:flex;align-items:center;gap:8px;min-height:40px;margin:3px -5px -4px;padding:3px 10px 3px 4px;border-radius:11px;background:rgba(0,0,0,.2);color:#e8d9a8;font-size:13.5px;font-weight:700;text-align:left}.pg-cha img{width:32px;height:32px;border-radius:9px;background:#fbf5e4;flex:none}.pg-cha span{flex:1}.pg-cha b{text-decoration:underline;text-underline-offset:3px}.prad .pg-cha.on{background:var(--ouro);color:#2b1c04}
+.prad .pg-obj.curto>p,.prad .pg-obj.curto>.pg-planos{display:none}
+.pg-leg.mini{padding:6px 10px;max-width:min(220px,60%)}.pg-leg.mini p,.pg-leg.mini small,.pg-leg.mini .pg-legt button{display:none}
+.pg-trilha ul{list-style:none;margin:3px 0 0;padding:0}.prad .pg-trilha ul li{display:block;font-size:13.5px;line-height:1.45;color:var(--tinta2)}.prad .pg-trilha ul li.ok{color:var(--mata2)}
+.pg-faixa{position:absolute;z-index:3;left:50%;top:54%;transform:translate(-50%,-50%);background:var(--ouro);color:#2b1c04;border-radius:18px;padding:12px 26px 14px;text-align:center;pointer-events:none;opacity:0;box-shadow:0 8px 28px rgba(30,24,12,.4);width:max-content;max-width:86%}.pg-faixa small{display:block;font-weight:700;font-size:14px}.pg-faixa b{font:400 26px/1.15 "PradPlaca",ui-rounded,system-ui,sans-serif}
+.pg-faixa.vai{animation:pgfaixa 2.2s ease-out}@keyframes pgfaixa{0%{opacity:0;transform:translate(-50%,-30%)}14%,74%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-66%)}}
+.pg-viv{position:absolute;left:0;right:0;bottom:0;margin:0 auto;width:min(720px,100%);background:var(--papel);border-radius:18px 18px 0 0;padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;box-shadow:0 -4px 18px rgba(30,24,12,.28)}
+.pg-vivt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.pg-vivt b{font:400 18px/1.15 "PradPlaca",ui-rounded,system-ui,sans-serif}.pg-vivt span{font-size:13.5px;color:var(--tinta2);font-weight:700}
+.pg-vivl{display:flex;gap:7px;overflow-x:auto;touch-action:pan-x;margin:0 -14px;padding:0 14px 2px;scrollbar-width:thin}
+.prad .pg-vivl button{flex:none;width:86px;min-height:86px;border-radius:12px;background:var(--papel2);border:2px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;padding:5px 3px;font-size:12px;line-height:1.15;text-align:center}.pg-vivl b{font-size:12.5px}.prad .pg-vivl .ok{border-color:#8fc79a;background:#dcebd3}.prad .pg-vivl .meio{border-color:var(--ouro)}.prad .pg-vivl .zero{border-color:var(--barro);background:#f5d6cc}.prad .pg-vivl .fora{opacity:.65}
+.pg-viv .pg-bts{margin:0}.prad .pg-viv .pg-bts .pg-b{flex:1 1 auto;font-size:14px;padding:7px 11px}
+.prad.noviv .pg-nota,.prad.noviv.semfolha .pg-toast{bottom:calc(var(--baseviv,180px) + 12px)}.prad.noviv .pg-xp{bottom:calc(var(--baseviv,180px) + 78px)}.prad:not(.semfolha) .pg-faixa{display:none}
+.prad .pg-dec[data-a=iraetapa]{border-color:var(--ouro);background:#fffaf0}
+@media (orientation:landscape) and (max-height:520px){.prad .pg-obj{max-height:calc(100% - 66px);overflow-y:auto;touch-action:pan-y}.prad .pg-obj:not(.curto)>p{display:block;font-size:12.5px}.pg-viv{left:auto;width:min(420px,58%);border-radius:18px 0 0 0;gap:5px;padding-top:7px}.prad .pg-vivl button{min-height:58px;width:78px}.pg-vivl .pg-ic{display:none}.prad .pg-viv .pg-bts .pg-b{min-height:40px;font-size:12.5px;padding:4px 8px}.pg-faixa{left:68%}}
+@media (prefers-reduced-motion:reduce){.pg-faixa.vai{animation-timing-function:steps(1)}}
+.prad .pg-obj .pg-bts .pg-b{font-size:14px;padding:7px 10px}.prad .pg-obj .pg-bts{gap:6px}.pg-cam7 i{width:12px}.pg-cam7 span{white-space:nowrap}.pg-vivt b{font-size:16px;white-space:nowrap}
+.prad .pg-vivl button{min-height:78px;width:80px}
+.prad.noviv.semfolha .pg-nota:not([hidden])~.pg-toast{bottom:calc(var(--baseviv,180px) + 92px)}
+@media (orientation:landscape) and (max-height:520px){.pg-pe{justify-content:flex-end}.prad .pg-nota,.prad.noviv .pg-nota{left:calc(min(300px,40%) + 22px);right:70px;top:8px;bottom:auto;width:auto;max-width:360px}.prad .pg-xp,.prad.noviv .pg-xp{left:calc(min(300px,40%) + 22px);bottom:auto;top:76px}.prad.semfolha .pg-toast,.prad.semfolha .pg-nota:not([hidden])~.pg-toast,.prad.noviv.semfolha .pg-toast{left:68%;top:70px;bottom:auto}.pg-faixa{top:58%}}
+.prad .pg-xp{bottom:calc(214px + env(safe-area-inset-bottom,0px))}
+@media (orientation:landscape) and (max-height:520px){.pg-leg.mini{left:calc(min(300px,40%) + 22px);bottom:76px}}
