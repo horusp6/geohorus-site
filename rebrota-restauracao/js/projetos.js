@@ -14,15 +14,23 @@ const MEDE = {
   altura: {n: 'Altura das árvores mais altas', v: r => r.hdom, f: v => v.toFixed(1).replace('.', ',') + ' m', s: 1}, bichos: {n: 'Tipos de bicho que já vieram', v: (r, G) => Object.keys(G.E.chegou || {}).length, f: num, s: 1},
   rel: {n: 'Relatórios entregues no prazo', v: (r, G) => Object.values(G.entregues).filter(e => !e.perdeu).length, f: num, s: 1}
 };
+/* do mais fácil ao mais difícil. nv: nível que destrava · km: distância até o viveiro · corte: só estas partes do sítio */
 const LISTA = {
-  quatro: {n: 'Quatro anos para recuperar', quem: 'Ministério Público', ic: 't-bandeirola', nivel: 'Prazo curto', d: 'O sítio assinou um acordo. Em quatro anos a mata tem de estar fechando, ou vem multa.', prazo: 48, valor: .9, caixa: 13000, marcos: [12, 24, 36], parcela: {12: .15, 24: .15, 36: .2}, metas: {cob: .5, capim: .45, regen: 900, rel: 3}},
-  oito: {n: 'Oito anos para virar mata', quem: 'Empresa que abriu uma estrada', ic: 't-placa', nivel: 'Prazo longo', d: 'É compensação: a empresa derrubou em outro lugar e paga por mata de verdade aqui. Mais tempo, meta mais alta.', prazo: 96, valor: 1.15, caixa: 14000, marcos: [12, 24, 36, 60, 84], parcela: {12: .1, 24: .1, 36: .1, 60: .1, 84: .1}, metas: {cob: .8, capim: .32, regen: 1300, altura: 8, rel: 5}},
-  livre: {n: 'A mata da família', quem: 'Dona Nininha', ic: 't-mata', nivel: 'Sem prazo', d: 'Ninguém cobra data. Ela quer ouvir o riacho e ver bicho de novo. Acaba quando as metas forem cumpridas.', prazo: 0, valor: 1, caixa: 14000, marcos: [12, 24, 36, 60], metas: {cob: .8, regen: 1500, esp: 20, altura: 10, bichos: 8}},
-  cinco: {n: 'Contrato de cinco anos', quem: 'Contratante do PRAD', ic: 't-mesa', nivel: 'O clássico', d: 'Quatro relatórios, aos 12, 24, 36 e 60 meses depois do plantio. Cada um paga conforme o resultado.', prazo: 0, contrato: 1, valor: 1, caixa: 14000, marcos: [12, 24, 36, 60], metas: {cob: .7, regen: 1000, esp: 10, rel: 4}}
+  primeira: {n: 'Um pedaço na beira da mata', quem: 'Dona Nininha', ic: 't-muda2', nivel: 'Começo', nv: 1, km: 4, d: 'Pouca área, já cercada, encostada na mata. As mudas estão prontas no viveiro do povoado.', corte: ['mata'], ini: 3, ligeiro: 1, cercado: 1, mudas: 75, prazo: 0, valor: .9, caixa: 6500, marcos: [12, 24], parcela: {12: .25, 24: .25}, metas: {cob: .5, capim: .35, rel: 1}},
+  segunda: {n: 'A encosta do gado', quem: 'Dona Nininha', ic: 'b-vaca', nivel: 'Fácil', nv: 2, km: 12, d: 'Agora entra a encosta, com gado solto e terra dura. É aqui que você aprende a fazer a própria muda.', corte: ['mata', 'encosta'], prazo: 0, valor: 1.15, caixa: 13000, marcos: [12, 24, 36], parcela: {12: .2, 24: .15, 36: .15}, metas: {cob: .55, capim: .4, rel: 2, bichos: 3}},
+  livre: {n: 'A mata da família', quem: 'Dona Nininha', ic: 't-mata', nivel: 'Médio', nv: 3, km: 35, d: 'Ninguém cobra data. Ela quer ouvir o riacho e ver bicho de novo. Acaba quando as metas forem cumpridas.', prazo: 0, valor: 1, caixa: 14000, marcos: [12, 24, 36, 60], metas: {cob: .8, regen: 1500, esp: 20, altura: 10, bichos: 8}},
+  cinco: {n: 'Contrato de cinco anos', quem: 'Contratante do PRAD', ic: 't-mesa', nivel: 'Exige mais', nv: 4, km: 20, d: 'Quatro relatórios, aos 12, 24, 36 e 60 meses depois do plantio. Cada um paga conforme o resultado.', prazo: 0, contrato: 1, valor: 1, caixa: 14000, marcos: [12, 24, 36, 60], metas: {cob: .7, regen: 1000, esp: 10, rel: 4}},
+  oito: {n: 'Oito anos para virar mata', quem: 'Empresa que abriu uma estrada', ic: 't-placa', nivel: 'Difícil', nv: 5, km: 60, d: 'É compensação: a empresa derrubou em outro lugar e paga por mata de verdade aqui. Mais tempo, meta mais alta.', prazo: 96, valor: 1.15, caixa: 14000, marcos: [12, 24, 36, 60, 84], parcela: {12: .1, 24: .1, 36: .1, 60: .1, 84: .1}, metas: {cob: .8, capim: .32, regen: 1300, altura: 8, rel: 5}},
+  quatro: {n: 'Quatro anos para recuperar', quem: 'Ministério Público', ic: 't-bandeirola', nivel: 'Muito difícil', nv: 6, km: 90, d: 'O sítio assinou um acordo. Em quatro anos a mata tem de estar fechando, ou vem multa.', prazo: 48, valor: .9, caixa: 13000, marcos: [12, 24, 36], parcela: {12: .15, 24: .15, 36: .2}, metas: {cob: .5, capim: .45, regen: 900, rel: 3}}
 };
 /* grava o projeto na partida nova. Área real sem mata perto recebe menos semente: a meta do que nasce sozinho acompanha */
 function comecar(G, id) { const P = LISTA[id] || LISTA.cinco, k = LISTA[id] ? id : 'cinco', E = G.E, metas = Object.assign({}, P.metas); if (E.real) { const f = .4 + .6 * Math.min(1, E.real.paisagem); if (metas.regen) metas.regen = Math.round(metas.regen * f / 50) * 50; if (metas.bichos) metas.bichos = 5; if (metas.esp) metas.esp = Math.min(metas.esp, 15); }
-  G.proj = {id: k, prazo: P.prazo, marcos: P.marcos, parcela: P.parcela || null, metas, contrato: P.contrato || 0, mais: 0}; G.valor = Math.round(G.valor * P.valor / 500) * 500; G.din = P.caixa; return G; }
+  G.proj = {id: k, km: E.real ? 15 : P.km, ligeiro: P.ligeiro || 0, prazo: P.prazo, marcos: P.marcos, parcela: P.parcela || null, metas, contrato: P.contrato || 0, mais: 0}; G.valor = Math.round(G.valor * P.valor / 500) * 500; G.din = P.caixa;
+  if (P.cercado) { M.acoes.cercar(E); G.obras.cerca = true; } if (E.corte && E.palicada) G.obras.palicada = true;
+  if (P.mudas) for (const sp of ['aroeira', 'inga', 'paupombo', 'pitanga', 'araca', 'paubrasil']) G.lotes.push(R.lote(G, {sp, n: P.mudas, rec: 't280', sub: 'comercial', ad: 'lenta', idade: 5, h: 32, pronta: 1, rust: 1, mat: 18, de: 'Viveiro do povoado'}));
+  return G; }
+/* o que a partida nova precisa saber antes de criar o terreno */
+const opcoes = id => { const P = LISTA[id] || {}; return {corte: P.corte, ini: P.ini}; };
 const dados = G => G.proj && LISTA[G.proj.id] || LISTA.cinco;
 let _r = null, _rt = ''; const med = G => { const k = G.E.base + '/' + G.E.t + '/' + G.E.arv.length + '/' + (G.hist || []).length; if (k !== _rt) { _r = M.medir(G.E); _rt = k; } return _r; };
 function metas(G) { const l = G.proj ? G.proj.metas : LISTA.cinco.metas, r = med(G); return Object.keys(l).map(k => { const d = MEDE[k], v = d.v(r, G), alvo = l[k], ok = d.s > 0 ? v >= alvo - 1e-6 : v <= alvo + 1e-6; return {k, n: d.n, v, alvo, ok, tv: d.f(v), ta: (d.s > 0 ? '' : 'até ') + d.f(alvo), p: M.cl(d.s > 0 ? v / alvo : v <= alvo ? 1 : (1 - v) / (1 - alvo), 0, 1)}; }); }
@@ -48,6 +56,6 @@ function pendencias(G, f, marco, r) { const l = [], a = marco ? R.avaliar(marco,
   if (!F.length) l.push({t: 'Falta dizer os próximos passos.'});
   if (!f.conc) l.push({t: 'Falta a conclusão.'}); else if (a) { const pior = Math.min(...a.map(x => x[2])); if (f.conc === 'sim' && pior < 2) l.push({t: `A conclusão diz que atingiu, mas “${a.find(x => x[2] === pior)[0].toLowerCase()}” ficou ${pior ? 'só no mínimo' : 'abaixo do mínimo'}.`, grave: 1}); if (f.conc === 'nao' && pior === 2) l.push({t: 'Os números estão todos adequados, e a conclusão diz o contrário.'}); }
   return l; }
-const API = {LISTA, MEDE, PROB, FAZER, CONC, REMEDIO, comecar, dados, metas, falta, confere, prorroga, real, servicos, pendencias};
+const API = {opcoes, LISTA, MEDE, PROB, FAZER, CONC, REMEDIO, comecar, dados, metas, falta, confere, prorroga, real, servicos, pendencias};
 if (nodo) module.exports = API; else raiz.PradProjetos = API;
 })(typeof self !== 'undefined' ? self : this);

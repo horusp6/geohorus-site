@@ -2,10 +2,24 @@
 
 Jogo de gestão de um PRAD (viveiro, plantio, regeneração e monitoramento até o ano 20), irmão do **Rebrota** (`rebrota/`).
 
-- Origem: "Mata de Volta" 0.3 (23/12/2026). Aqui é a versão **0.5.0**; por enquanto esta pasta é o único lugar do código no GitHub.
-- O jogo não usa servidor, não pede cadastro e não manda dados: o progresso fica no navegador (localStorage, chave `prad-gestao-1`; a área real usa outra, `prad-gestao-real-1`).
+- Origem: "Mata de Volta" 0.3 (23/12/2026). Aqui é a versão **0.6.0**; por enquanto esta pasta é o único lugar do código no GitHub.
+- O jogo não usa servidor, não pede cadastro e não manda dados: o progresso fica no navegador (localStorage: `prad-gestao-1` a partida, `prad-gestao-real-1` a área real, `prad-jogador` os pontos, o nível e os equipamentos).
 - Exceção: ao trazer uma área real, o navegador pede imagens e mapas a três serviços públicos (Microsoft Planetary Computer, IBGE e NASA POWER). Vai só o retângulo em volta da área; o arquivo não sai do aparelho.
 - Quem serve a pasta é o Worker `geohorus-site`: rota em `rebrota-restauracao-worker.md`.
+
+## 0.6.0: mais fácil de começar, com níveis (levar também para o projeto de origem)
+| Arquivo novo | O que faz |
+|---|---|
+| `js/piloto.js` | A Iracema toca o projeto pelo mesmo caminho de quem joga: recebe o passo do guia e faz |
+| `js/carreira.js` | Pontos (XP), seis níveis e o que cada um destrava. Vale de um projeto para o outro |
+| `js/maquinas.js` | Desenhos de trator, microtrator, caminhonete, drone e perfurador, em SVG |
+
+- **Quem decide** (`G.quem`): cada assunto (terra, projeto, mudas, plantio, cuidado, relatório) é da Iracema ou de quem joga. Na primeira partida só o teste da terra é de quem joga. Partida salva antes da 0.6 continua toda com quem joga.
+- **Projetos** (`js/projetos.js`): seis, do pedaço de 0,2 ha já cercado ao prazo de quatro anos. `nv` é o nível que abre, `km` a distância do viveiro, `corte` as partes do sítio que entram.
+- **Regras novas** (`js/regras.js`): covas antes do plantio (`cavar`), frete pela distância (`frete`), aguar na seca (`ACOES.regar`), adubação verde com colheita (`semearVerde`), equipamentos (`EQUIP`) e método pintado por pedaço (`G.pint`).
+- **Tocar no chão** abre o que dá para mandar fazer ali, com preço e diárias. Os avisos não param mais o jogo; só as decisões param.
+- **Números do jogo, não de norma**: XP, distâncias, preços, diárias, rendimento dos equipamentos, quilos e ciclo da adubação verde.
+- Sem corte e com a mesma semente, o motor dá o mesmo resultado da 0.5 (conferido).
 
 ## 0.5.0: equipe em campo, metas, relatório e guia (levar também para o projeto de origem)
 | Arquivo novo | O que faz |

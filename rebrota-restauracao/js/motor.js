@@ -126,7 +126,7 @@ const camada = h => { let i = 0; while (h > LIM[i]) i++; return i; };
 /* ---------- criar ---------- */
 function criar(op) {
   op = op || {};
-  const E = {v: 2, base: (op.semente || 12345) | 0, sem: (op.semente || 12345) | 0, prim: {}, mes: op.mes || 9, ano: 1, t: 0, prox: 1,
+  const E = {v: 2, base: (op.semente || 12345) | 0, sem: (op.semente || 12345) | 0, prim: {}, mes: op.ini || op.mes || 9, ini: op.ini || 0, ano: 1, t: 0, prox: 1,
     arv: [], mortas: [], cap: new Float32Array(NC), comp: new Float32Array(NC), fert: new Float32Array(NC), eros: new Float32Array(NC),
     coroa: new Float32Array(NC), luzC: new Float32Array(NC), cob: new Float32Array(NC), zona: [], agua: {mata: 80, encosta: 40, margem: 100, brejo: 200},
     chuva: 60, seca: 0, enc: {mata: 0, encosta: 0, margem: 0, brejo: 0}, fauna: {}, ninhos: [], gado: true, cerca: false, aceiro: 0, palicada: false, poleiros: [],
@@ -153,7 +153,7 @@ function criar(op) {
   } }
   if (E.leuc) for (let i = 0; i < 5; i++) nova(E, 'leucena', 84 + rng(E) * 10, 62 + rng(E) * 8, 'regen', {h: 1 + rng(E) * 1.5, via: 'explode', idade: 20});
   luz(E);
-  return E;
+  return op.corte ? cortar(E, op.corte) : E;
 }
 /* área real (area-real.js): capim, solo nu e distância da mata vêm do satélite; regenerantes, solo e formigueiros são estimados [N] */
 function criarReal(E, op) {
@@ -166,7 +166,10 @@ function criarReal(E, op) {
   luz(E); return E;
 }
 const plantavel = (E, c) => E.zona[c] !== 'fora';
-const area = E => E.real ? E.real.zona.reduce((a, z) => a + (z !== 'fora'), 0) : NC; // células de plantio
+const area = E => E.real || E.corte ? (E.real || E).zona.reduce((a, z) => a + (z !== 'fora'), 0) : NC; // células de plantio
+/* projeto menor: fica só com algumas partes do sítio; o resto continua pasto dos outros */
+function cortar(E, zs) { E.corte = zs.slice(); for (let c = 0; c < NC; c++) if (!zs.includes(E.zona[c])) { E.zona[c] = 'fora'; E.cap[c] = 0; E.eros[c] = 0; }
+  const dentroC = a => plantavel(E, cel(a.x, a.y)); E.arv = E.arv.filter(dentroC); E.ninhos = E.ninhos.filter(dentroC); E.gully = E.gully.filter(c => plantavel(E, c)); if (!E.gully.length) E.palicada = true; luz(E); return E; }
 /* onde cai a semente que sai da mata vizinha. Padrão: a mata é o lado de cima. Área real: qualquer beira de mata mapeada */
 function daBeira(E, esc) {
   if (!E.real) return {x: rng(E) * 100, y: -Math.log(1 - rng(E) * .98) * esc};
@@ -206,6 +209,19 @@ function luz(E) {
 const luzEm = (E, x, y, h) => Math.exp(-PER[cel(x, y) * NL + camada(h * .8)]);
 const luzPlanta = (E, t) => luzEm(E, t.x, t.y, t.h);
 
+/* ---------- adubação verde nas entrelinhas ----------
+   Leguminosa semeada entre as linhas: cobre o chão, segura o mato e devolve nitrogênio. A direção é da Embrapa (Documentos 122);
+   ciclo, cobertura, ganho e renda são do jogo [N]. E.av[zona] = {k: qual, i: idade em meses, f: quanto pegou} */
+const VERDES = {
+  feijao:   {n: 'Feijão-de-corda', c: 'Vigna unguiculata', m: 3, cob: .62, fert: .010, kg: 520, preco: 5.2, sem: 380, colhe: 5, d: 'Fica pronto em 3 meses. Cobre bem o chão e dá feijão para vender.'},
+  amendoim: {n: 'Amendoim', c: 'Arachis hypogaea', m: 4, cob: .7, fert: .012, kg: 700, preco: 5, sem: 620, colhe: 8, d: 'Leva 4 meses. Rasteiro, não disputa luz com a muda. Rende mais, mas dá mais trabalho para colher.'},
+  porco:    {n: 'Feijão-de-porco', c: 'Canavalia ensiformis', m: 5, cob: .95, fert: .026, kg: 0, preco: 0, sem: 520, colhe: 2, d: 'Não se vende. Fecha o chão, abafa o capim e é o que mais aduba: a equipe corta e deixa ali mesmo.'},
+  guandu:   {n: 'Guandu', c: 'Cajanus cajan', m: 8, cob: .8, fert: .02, kg: 380, preco: 5.5, sem: 340, colhe: 5, d: 'Arbusto que fica 8 meses. A raiz funda ajuda a afrouxar a terra dura, e o andu vai para a panela.'}
+};
+const crescido = (a, V) => cl((a.i + .6) / Math.min(3, V.m - .5), 0, 1);
+/* quanto do chão a adubação verde cobre neste ponto agora */
+function verdeEm(E, c) { const a = E.av && E.av[E.zona[c]]; if (!a) return 0; const V = VERDES[a.k]; return V.cob * a.f * crescido(a, V) * cl((E.luzC[c] - .2) / .4, 0, 1); }
+
 /* ---------- respostas ---------- */
 const fLuz = (s, L) => { const lc = s.lc; return L <= lc ? 0 : (1 - Math.exp(-2.2 * (L - lc))) / (1 - Math.exp(-2.2 * (1 - lc))); };
 function fatores(E, t) { // o que está ajudando ou freando esta planta agora
@@ -216,7 +232,7 @@ function fatores(E, t) { // o que está ajudando ou freando esta planta agora
   const g = E.cap[c], co = E.coroa[c]; F.capim = 1 - peq * g * (co > .3 ? .52 : .9);
   // água
   const so = soloEm(E, c), cap = ZONAS[z].cap, W = E.chuva >= ETP ? 1 : cl((E.agua[z] / cap * .75 + E.chuva / ETP * .5) * so.agua, 0, 1), grande = cl(h / 5, 0, 1);
-  let fa = .3 + .7 * W; fa = fa + (1 - fa) * (grande * .6 + s.seca * .12 + (t.hg > 0 ? .2 : 0)); F.agua = cl(fa, 0, 1);
+  let fa = .3 + .7 * W; fa = fa + (1 - fa) * (grande * .6 + s.seca * .12 + (t.hg > 0 ? .2 : 0)); if (t.rg > 0) fa = Math.max(fa, .85); F.agua = cl(fa, 0, 1);
   const e = E.enc[z]; if (e > 0) { const pen = s.enc >= 2 ? 0 : s.enc >= 1.5 ? .35 : s.enc >= 1 ? .4 : .8; F.enc = 1 - pen * e; } else F.enc = 1;
   if (z === 'brejo' && s.enc < 1) F.enc = Math.min(F.enc, .6);
   // solo: fertilidade, compactação (x 1-0,3c), adubo só pega em pioneira [F64-F69]
@@ -244,23 +260,26 @@ function passo(E, op) {
   for (let c = 0; c < NC; c++) {
     if (!plantavel(E, c)) continue; const S = 1 - E.luzC[c], z = E.zona[c]; cobM += E.cob[c];
     let alvo = (z === 'brejo' ? .75 : 1) * soloEm(E, c).capim * Math.exp(-1.6 * S) * (S > .65 ? cl(1 - (S - .65) / .3, .03, 1) : 1) * (1 - .75 * E.eros[c]);
+    const vd = E.av ? verdeEm(E, c) : 0; if (vd) alvo *= 1 - .75 * vd;
     if (E.gado) alvo = Math.min(alvo, .55);
     const g = E.cap[c]; E.cap[c] = g < alvo ? Math.min(alvo, g + rc * (g + .12) * 1.1) : g + (alvo - g) * .12;
     if (E.coroa[c] > 0) E.coroa[c] = Math.max(0, E.coroa[c] - (E.chuva > 100 ? .3 : .12));
     // solo
-    const nu = 1 - Math.max(E.cap[c], E.cob[c] * .9);
+    const nu = 1 - Math.max(E.cap[c], E.cob[c] * .9, vd);
     if (z === 'encosta') { const chu = E.chuva > 180 ? 1 : 0; E.eros[c] = cl(E.eros[c] + (nu > .6 ? .03 * chu : 0) * (E.palicada ? .08 : 1) - (E.cob[c] > .5 || E.cap[c] > .6 ? .008 : 0) - (E.palicada ? .012 : 0), 0, 1); }
     E.comp[c] = cl(E.comp[c] + (E.gado ? .004 : -.0015 * (1 + E.cob[c])), .05, 1);
     E.fert[c] = cl(E.fert[c] + .0012 * E.cob[c] - .002 * E.eros[c], .05, .85);
+    if (vd) { const V = VERDES[E.av[z].k]; E.fert[c] = cl(E.fert[c] + V.fert * vd, .05, .85); E.comp[c] = cl(E.comp[c] - (E.av[z].k === 'guandu' ? .014 : .006) * vd, .05, 1); }
   }
   cobM /= area(E); E.cobM = cobM;
+  if (E.av) for (const z in E.av) if (++E.av[z].i >= VERDES[E.av[z].k].m) ev.push({k: 'colhe', z});
   assunto(E, 'terra');
   // a voçoroca cresce encosta acima se ninguém segura a enxurrada [C62]
   if (!E.palicada && E.chuva > 230 && rng(E) < .5) { const c = pick(E, E.gully), d = c + pick(E, [1, -1, N, -N]); if (d > 0 && d < NC && E.zona[d] === 'encosta' && E.cob[d] < .5 && !E.gully.includes(d)) { E.gully.push(d); E.eros[d] = .8; E.cap[d] *= .3; } }
 
   // --- formiga ---
   for (const n of E.ninhos) n.f = cl(n.f + .025, 0, 1.4);
-  if (m === 11 && rng(E) < .5 && E.ninhos.length < 7) E.ninhos.push({x: rng(E) * 100, y: rng(E) * 60, f: .25, visto: 0}); // revoada da tanajura
+  if (m === 11 && rng(E) < .5 && E.ninhos.length < 7) { const x = rng(E) * 100, y = rng(E) * 60; if (!E.corte || plantavel(E, cel(x, y))) E.ninhos.push({x, y, f: .25, visto: 0}); } // revoada da tanajura
 
   luz(E);
   // --- árvore por árvore ---
@@ -276,14 +295,14 @@ function passo(E, op) {
     t.h = Math.min(s.H * cl(.8 + t.ind * .2, .7, 1.2), t.h + taxa * f * t.ind * KG * pegou);
     let pior = 1, qual = ''; for (const k in F) if (F[k] < pior) { pior = F[k]; qual = k; } t.lim = pior < .8 ? qual : ''; if (!t.m2 && t.h >= 2) t.m2 = E.t;
     t.cp += (cl(.35 + .75 * L, .4, 1) - t.cp) * .12; // copa apertada fica estreita
-    t.desf = Math.max(0, t.desf - .18); if (t.adm > 0) t.adm--; if (t.hg > 0) t.hg--;
+    t.desf = Math.max(0, t.desf - .18); if (t.adm > 0) t.adm--; if (t.hg > 0) t.hg--; if (t.rg > 0) t.rg--;
     if (s.enc < 1 && E.enc[z] > .4 && t.h < 4) t.raiz = cl(t.raiz + .13 * E.enc[z], 0, 1); else t.raiz = Math.max(0, t.raiz - .015);
 
     // risco de morrer neste mês, por causa
     const r = rng(E); let ac = 0; const cai = (p, nome) => { if (t.v && r >= ac && r < ac + p) mort(t, nome); ac += p; };
     const nova_ = t.o === 'plantio' && t.m <= 12, peq = cl(1 - t.h / 1.6, 0, 1), mole = t.o === 'plantio' ? 1 / t.qs : 1.1;
     if (nova_ && t.m <= 3) cai(.012 * mole * mole, t.qs < .8 ? 'mudaruim' : 'pegamento');
-    if (E.seca > 0 && peq > 0) cai(E.seca * peq * (.034 + (nova_ && t.m < 5 ? .06 : 0)) * (z === 'brejo' ? .15 : z === 'margem' ? .5 : z === 'encosta' ? 1.25 : 1) * [1.5, 1, .5][Math.round(s.seca)] * (t.hg > 0 ? .65 : 1) * mole / soloEm(E, c).agua, t.raiz > .4 ? 'raizpodre' : 'seca');
+    if (E.seca > 0 && peq > 0) cai(E.seca * peq * (.034 + (nova_ && t.m < 5 ? .06 : 0)) * (z === 'brejo' ? .15 : z === 'margem' ? .5 : z === 'encosta' ? 1.25 : 1) * [1.5, 1, .5][Math.round(s.seca)] * (t.hg > 0 ? .65 : 1) * (t.rg > 0 ? .2 : 1) * mole / soloEm(E, c).agua, t.raiz > .4 ? 'raizpodre' : 'seca');
     if (t.raiz > .25) cai((E.seca > 0 ? .1 : .025) * t.raiz, 'raizpodre');
     if (E.enc[z] > .4 && s.enc < 2 && t.h < 2) cai((s.enc < 1 ? .05 : .012) * E.enc[z], 'encharcou');
     if (t.h < 1.2) { const g = E.cap[c]; if (g > .6 && E.coroa[c] < .15 && !E.gado) cai((t.velha ? .006 : .06) * (g - .4) / .6 * (t.sp === 'cedro' ? 2 : 1) * peq, 'capim'); }
@@ -404,11 +423,16 @@ const acoes = {
   subsolar(E, z) { for (let c = 0; c < NC; c++) if (dentro(E, c, z)) E.comp[c] *= .45; },
   poleirar(E, z, n) { for (let i = 0, q = 0; i < 900 && q < n; i++) { const x = rng(E) * 100, y = rng(E) * 100; if (dentro(E, cel(x, y), z)) { E.poleiros.push({x, y}); q++; } } },
   invasora(E) { const a = E.arv.length; E.arv = E.arv.filter(t => !SP[t.sp].exotica || rng(E) < .06); return a - E.arv.length; },
+  /* aguar as mudas pequenas à mão: segura por dois meses */
+  regar(E, z) { let n = 0; for (const t of E.arv) if (t.o === 'plantio' && t.h < 2.5 && dentro(E, cel(t.x, t.y), z)) { t.rg = 2; n++; } return n; },
   adubar(E, z, forca, sp) { let n = 0; for (const t of E.arv) if (t.o === 'plantio' && t.h < 3 && dentro(E, cel(t.x, t.y), z)) { t.ad = forca; t.adm = 18; n++; } return n; }
 };
 /* covas de um arranjo: 'total' 3x2; 'adensa' nos vazios; 'ilhas' = nucleação em grupos de 13 */
 function covas(E, z, modo) {
-  const out = [], j = () => (rng(E) - .5) * .5, livre = (x, y, r) => !E.arv.some(t => (t.h > .4 || t.o === 'plantio') && !SP[t.sp].exotica && Math.abs(t.x - x) < r && Math.abs(t.y - y) < r);
+  const out = [], j = () => (rng(E) - .5) * .5, gu = {};
+  /* quem já ocupa o chão, guardado por quadrado de 2 m para a procura ser rápida */
+  for (const t of E.arv) if ((t.h > .4 || t.o === 'plantio') && !SP[t.sp].exotica) { const k = cel(t.x, t.y); (gu[k] = gu[k] || []).push(t.x, t.y); }
+  const livre = (x, y, r) => { const i = x / CEL | 0, l = y / CEL | 0; for (let b = l - 1; b <= l + 1; b++) for (let a = i - 1; a <= i + 1; a++) { const q = a >= 0 && b >= 0 && a < N && b < N && gu[b * N + a]; if (q) for (let u = 0; u < q.length; u += 2) if (Math.abs(q[u] - x) < r && Math.abs(q[u + 1] - y) < r) return false; } return true; };
   if (modo === 'total') for (let y = 1; y < 100; y += 3) for (let x = 1; x < 100; x += 2) { if (E.zona[cel(x, y)] === z && !E.gully.includes(cel(x, y)) && livre(x, y, .6)) out.push({x: x + j(), y: y + j()}); }
   if (modo === 'adensa') for (let y = 1.5; y < 100; y += 3) for (let x = 1.5; x < 100; x += 3) { if (E.zona[cel(x, y)] === z && !E.gully.includes(cel(x, y)) && livre(x, y, 1.5)) out.push({x: x + j(), y: y + j()}); }
   if (modo === 'ilhas') for (let y = 5; y < 100; y += 11) for (let x = 6; x < 100; x += 11) for (let a = 0; a < 13; a++) { const X = x + (a % 4) * 1.1 - 1.6, Y = y + (a / 4 | 0) * 1.1 - 1.6; if (X > 0 && Y > 0 && X < 100 && Y < 100 && E.zona[cel(X, Y)] === z && !E.gully.includes(cel(X, Y))) out.push({x: X, y: Y, il: 1}); }
@@ -421,11 +445,11 @@ function semear(E, z, mix, porM2) { // muvuca: sementes misturadas direto no ch�
   let n = 0; for (let c = 0; c < NC; c++) if (E.zona[c] === z) for (let i = poisson(E, porM2 * 4); i > 0; i--) { const sp = pick(E, mix), g = Math.exp(-2 * E.cap[c]) * (E.chuva > 90 ? 1 : .3) * (E.enc[z] > .4 && SP[sp].enc < 1 ? .1 : 1); if (rng(E) < g) { nova(E, sp, (c % N + rng(E)) * CEL, ((c / N | 0) + rng(E)) * CEL, 'semeadura', {h: .1, via: 'muvuca'}); n++; } } luz(E); return n; }
 
 /* ---------- salvar ---------- */
-const CAMPOS = ['id', 'sp', 'x', 'y', 'h', 'cp', 'id0', 'm', 'ind', 'o', 'desf', 'raiz', 'qg', 'qs', 'ad', 'adm', 'hg', 'lote', 'via', 'mae', 'velha', 'broca', 'cort', 'causa', 'quando', 'por', 'fl', 'co', 'coq', 'nf', 'nc', 'qf', 'mp', 'm2'];
+const CAMPOS = ['id', 'sp', 'x', 'y', 'h', 'cp', 'id0', 'm', 'ind', 'o', 'desf', 'raiz', 'qg', 'qs', 'ad', 'adm', 'hg', 'lote', 'via', 'mae', 'velha', 'broca', 'cort', 'causa', 'quando', 'por', 'fl', 'co', 'coq', 'nf', 'nc', 'qf', 'mp', 'm2', 'rg'];
 const r2 = v => typeof v === 'number' ? +v.toFixed(2) : v;
 function exportar(E) { const o = {}; for (const k in E) if (!['arv', 'mortas', 'visitas'].includes(k)) o[k] = E[k] instanceof Float32Array ? Array.from(E[k], v => Math.round(v * 100)) : E[k]; const pa = t => CAMPOS.map(k => t[k] === undefined || t[k] === 0 || t[k] === '' ? 0 : r2(t[k])); o.arv = E.arv.map(pa); o.mortas = E.mortas.slice(-900).map(pa); return JSON.stringify(o); }
 function importar(s) { const o = typeof s === 'string' ? JSON.parse(s) : s; for (const k of ['cap', 'comp', 'fert', 'eros', 'coroa', 'luzC', 'cob']) o[k] = Float32Array.from(o[k], v => v / 100); const un = v => a => { const t = {v, L: 1, fx: 1, lim: '', sec: 0}; CAMPOS.forEach((k, i) => t[k] = a[i] === undefined ? 0 : a[i]); if (!t.via) t.via = ''; return t; }; o.arv = o.arv.map(un(1)); o.mortas = o.mortas.map(un(0)); o.visitas = []; if (o.base == null) o.base = o.sem; o.prim = o.prim || {}; luz(o); return o; }
 
-const API = {SOLOS, soloEm, manchas, plantavel, area, mist, temPar, SP, NATIVAS, DA_MATA, ZONAS, FAUNA, N, CEL, LADO, CHUVA, criar, passo, luz, luzPlanta, fatores, altura, areaCopa, medir, parcela, acoes, covas, plantar, semear, exportar, importar, zonaDe, cel, rng, pick, poisson, cl};
+const API = {cortar, VERDES, verdeEm, SOLOS, soloEm, manchas, plantavel, area, mist, temPar, SP, NATIVAS, DA_MATA, ZONAS, FAUNA, N, CEL, LADO, CHUVA, criar, passo, luz, luzPlanta, fatores, altura, areaCopa, medir, parcela, acoes, covas, plantar, semear, exportar, importar, zonaDe, cel, rng, pick, poisson, cl};
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else raiz.PradMotor = API;
 })(typeof self !== 'undefined' ? self : this);

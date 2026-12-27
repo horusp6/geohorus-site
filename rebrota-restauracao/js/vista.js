@@ -19,7 +19,7 @@ const janela = E => { REAL = E.real || null; if (REAL) { X0 = Y0 = -REAL.jan; X1
 
 function criar(tela, E, folha, op) {
   op = op || {}; janela(E);
-  const A = PRAD_ARTE, V = {E, z: op.z || 1, cx: 0, cy: 0, modo: 'normal', proj: op.proj || 'iso', sel: null, parcelas: [], bichos: [], marcas: [], anim: true, sujo: true, chaoSujo: true, dica: null, fantasmas: null, gente: null, velho: null, ocultas: null, semCerca: null, ocNinho: null, ocPol: 0, ocPal: 0, aceiro: 1, pinos: []};
+  const A = PRAD_ARTE, V = {E, z: op.z || 1, cx: 0, cy: 0, modo: 'normal', proj: op.proj || 'iso', sel: null, parcelas: [], bichos: [], marcas: [], anim: true, sujo: true, chaoSujo: true, dica: null, fantasmas: null, gente: null, velho: null, ocultas: null, semCerca: null, ocNinho: null, ocPol: 0, ocPal: 0, aceiro: 1, pinos: [], covas: [], ocCova: null, ocVerde: null, molhadas: null, metodo: null, zonaAcesa: null};
   let P = PROJ[V.proj]; const g = tela.getContext('2d'), dpr = () => Math.min(op.dpr || (raiz.devicePixelRatio || 1), 2.5);
   const cena = document.createElement('canvas'), cg = cena.getContext('2d'), chao = document.createElement('canvas'), hg = chao.getContext('2d'), SC = op.sc || (REAL ? 1.25 : 1.6);
   let cz = 1, cX = 0, cY = 0, ox = 0, oy = 0, base = null; const fundo = document.createElement('canvas'), fg = fundo.getContext('2d');
@@ -38,6 +38,8 @@ function criar(tela, E, folha, op) {
     else if (k === 4) { tile(c, 'terra1', x, y, 1); losango(c, x, y, 'rgba(120,130,50,.35)'); }
     else if (k === 5 || k === 7) { tile(c, 'terra2', x, y, 1); losango(c, x, y, k === 7 ? 'rgba(190,176,150,.35)' : 'rgba(150,84,52,.18)'); }
     else { tile(c, r < .6 ? 'grama1' : r < .8 ? 'grama2' : 'grama4', x, y, 1); losango(c, x, y, k === 8 ? 'rgba(40,70,60,.35)' : k === 2 ? 'rgba(50,80,24,.25)' : 'rgba(120,110,30,.12)'); } }
+  /* a parte do sítio que ficou fora deste projeto: pasto, com o caminho da água */
+  function foraDoCorte(c, x, y, j, r) { tile(c, r < .6 ? 'grama1' : r < .8 ? 'grama2' : 'grama4', x, y, 1); losango(c, x, y, M.zonaDe && M.zonaDe(x + 1, y + 1) === 'brejo' ? 'rgba(52,84,60,.4)' : 'rgba(120,110,30,.2)'); }
   const naJanela = (x, y) => x >= X0 + .5 && y >= Y0 + .5 && x <= X1 - .5 && y <= Y1 - .5;
   function tracar(c, l) { let on = false; for (let i = 1; i < l.length; i++) for (let k = i > 1 ? 1 : 0; k <= 8; k++) { const x = l[i - 1][0] + (l[i][0] - l[i - 1][0]) * k / 8, y = l[i - 1][1] + (l[i][1] - l[i - 1][1]) * k / 8; if (!naJanela(x, y)) { on = false; continue; } const p = P.p(x, y); on ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); on = true; } }
   function rioReal(c) { c.setTransform(SC, 0, 0, SC, -ox * SC, -oy * SC); c.globalAlpha = 1; c.lineCap = 'butt'; c.lineJoin = 'round';
@@ -67,8 +69,8 @@ function criar(tela, E, folha, op) {
   function desenhaChao(so) {
     if (!base) fundoFixo(); const pes = pesoSolo(V.E), tudo = !so;
     hg.setTransform(1, 0, 0, 1, 0, 0); hg.globalAlpha = 1; hg.imageSmoothingEnabled = true; if (tudo) { hg.clearRect(0, 0, chao.width, chao.height); hg.drawImage(fundo, 0, 0); }
-    const e = V.E, seco = e.seca || 0; const suave = a => { const o = new Float32Array(N * N); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { let v = 0, n = 0; for (let b = -1; b < 2; b++) for (let d = -1; d < 2; d++) { const x = i + d, y = j + b; if (x < 0 || y < 0 || x >= N || y >= N) continue; const w = b || d ? 1 : 2; v += a[y * N + x] * w; n += w; } o[j * N + i] = v / n; } return o; }, sCob = suave(e.cob), sCap = suave(V.velho ? e.cap.map((v, c) => capDe(c)) : e.cap), terra = !!CHAO[V.modo], fosco = V.modo === 'cresc' || V.modo === 'sint' || V.modo === 'bichos';
-    for (const c of so || TODAS) { const j = c / N | 0, i = c % N, x = i * 2, y = j * 2, r = hash(i, j), z = e.zona[c]; if (z === 'fora') { chaoReal(hg, x, y); continue; } const g0 = sCap[c], cob = sCob[c], ar = pes ? pes[0][c] : 0, ba = pes ? pes[1][c] : 0, bo = pes ? pes[2][c] : 0, ca = pes ? pes[3][c] : 0, ralo = cl(1 - ar * .62 - ca * .55, .2, 1);
+    const e = V.E, seco = e.seca || 0, luzZ = V.zonaAcesa && V.zonaAcesa !== 'tudo' ? V.zonaAcesa : null; const suave = a => { const o = new Float32Array(N * N); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { let v = 0, n = 0; for (let b = -1; b < 2; b++) for (let d = -1; d < 2; d++) { const x = i + d, y = j + b; if (x < 0 || y < 0 || x >= N || y >= N) continue; const w = b || d ? 1 : 2; v += a[y * N + x] * w; n += w; } o[j * N + i] = v / n; } return o; }, sCob = suave(e.cob), sCap = suave(V.velho ? e.cap.map((v, c) => capDe(c)) : e.cap), terra = !!CHAO[V.modo], fosco = V.modo === 'cresc' || V.modo === 'sint' || V.modo === 'bichos';
+    for (const c of so || TODAS) { const j = c / N | 0, i = c % N, x = i * 2, y = j * 2, r = hash(i, j), z = e.zona[c]; if (z === 'fora') { if (REAL) chaoReal(hg, x, y); else foraDoCorte(hg, x, y, j, r); continue; } const g0 = sCap[c], cob = sCob[c], ar = pes ? pes[0][c] : 0, ba = pes ? pes[1][c] : 0, bo = pes ? pes[2][c] : 0, ca = pes ? pes[3][c] : 0, ralo = cl(1 - ar * .62 - ca * .55, .2, 1);
       tile(hg, r < .8 ? 'terra1' : 'terra2', x, y, 1);
       if (z === 'brejo') losango(hg, x, y, `rgba(52,42,34,${(.5 + .2 * e.enc.brejo).toFixed(2)})`); else if (z !== 'encosta') losango(hg, x, y, `rgba(74,52,34,${z === 'mata' ? .45 : .35})`); else losango(hg, x, y, `rgba(150,84,52,${(.1 + .18 * r).toFixed(2)})`);
       if (ar > .1) { if (A['c-brita'] && ar > .85 && r > .93) tile(hg, 'brita', x, y, .5); losango(hg, x, y, `rgba(${COR.areia},${(ar * (.72 + .2 * r)).toFixed(2)})`); } if (ba > .1) losango(hg, x, y, `rgba(${COR.barro},${(ba * (.55 + .2 * r)).toFixed(2)})`); if (bo > .1) losango(hg, x, y, `rgba(${COR.boa},${(bo * .6).toFixed(2)})`); if (ca > .1) { tile(hg, 'brita', x, y, ca * .9); losango(hg, x, y, `rgba(${COR.cascalho},${(ca * .28).toFixed(2)})`); }
@@ -80,6 +82,7 @@ function criar(tela, E, folha, op) {
       if (e.eros[c] > .35) { losango(hg, x, y, `rgba(96,38,20,${(e.eros[c] * .75).toFixed(2)})`); if (e.eros[c] > .6) losango(hg, x + .5, y + .5, 'rgba(60,22,14,.55)', 1); }
       if (seco > .2 && g0 > .2 && z !== 'brejo') losango(hg, x, y, `rgba(222,186,80,${(seco * .34 * g0).toFixed(2)})`);
       if (e.aceiro > 0 && !e.lote && !REAL && (i < 2 || i > N - 3) && c / (N * N) <= V.aceiro) { tile(hg, 'terra2', x, y, .85); losango(hg, x, y, 'rgba(170,110,66,.35)'); }
+      if (luzZ && !terra && z === luzZ) losango(hg, x, y, 'rgba(255,240,150,.22)');
       if (terra) { const v = camadaValor(c); if (v) losango(hg, x, y, v); } else if (fosco) losango(hg, x, y, 'rgba(14,24,16,.58)');
     }
     if (so) { hg.globalAlpha = 1; return; }
@@ -90,9 +93,10 @@ function criar(tela, E, folha, op) {
     if (V.divisas !== false) { hg.strokeStyle = 'rgba(255,248,220,.5)'; hg.lineWidth = 1.2; hg.setLineDash([5, 4]); hg.beginPath(); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const z = e.zona[j * N + i]; if (i < N - 1 && e.zona[j * N + i + 1] !== z) { const a = P.p(i * 2 + 2, j * 2), b = P.p(i * 2 + 2, j * 2 + 2); hg.moveTo(a[0], a[1]); hg.lineTo(b[0], b[1]); } if (j < N - 1 && e.zona[j * N + i + N] !== z) { const a = P.p(i * 2, j * 2 + 2), b = P.p(i * 2 + 2, j * 2 + 2); hg.moveTo(a[0], a[1]); hg.lineTo(b[0], b[1]); } } hg.stroke(); hg.setLineDash([]); }
     V.chaoSujo = false;
   }
-  const TODAS = Array.from({length: N * N}, (_, i) => i), CHAO = {solo: 1, fert: 1, comp: 1, agua: 1, luz: 1, capim: 1};
+  const TODAS = Array.from({length: N * N}, (_, i) => i), CHAO = {solo: 1, fert: 1, comp: 1, agua: 1, luz: 1, capim: 1, metodo: 1}, MCOR = {conducao: 'rgba(96,190,92,.88)', adensa: 'rgba(240,196,60,.9)', total: 'rgba(226,120,54,.9)', ilhas: 'rgba(92,140,226,.9)', muvuca: 'rgba(186,110,200,.88)'};
   const SOLOCOR = ['#c79a5e', '#ffe08a', '#d8452a', '#3b2416', '#b9bcc4'];
   function camadaValor(c) { const e = V.E, m = V.modo; const cor = (v, a, b) => { const q = [0, 1, 2].map(i => Math.round(a[i] + (b[i] - a[i]) * cl(v, 0, 1))); return `rgba(${q},.93)`; };
+    if (m === 'metodo') return V.metodo && MCOR[V.metodo(c)] || 'rgba(150,140,120,.75)';
     if (m === 'solo') return SOLOCOR[e.solo ? e.solo[c] : 0];
     if (m === 'agua') { const z = e.zona[c], u = e.agua[z] / M.ZONAS[z].cap * .8 * M.soloEm(e, c).agua + (e.enc[z] || 0) * .3; return cor(u, [236, 206, 140], [22, 78, 168]); }
     if (m === 'luz') return cor(1 - e.luzC[c], [255, 232, 130], [24, 52, 92]); if (m === 'capim') return cor(capDe(c), [120, 82, 52], [186, 226, 60]);
@@ -135,6 +139,9 @@ function criar(tela, E, folha, op) {
     if (s > .6) for (let c0 = 0; c0 < N * N; c0++) { const g0 = capDe(c0) * (e.solo ? [1, .8, 1, 1.1, .7][e.solo[c0]] : 1); if (g0 < .3) continue; const i = c0 % N, j = c0 / N | 0, r = hash(i * 3, j * 5); if (V.modo !== 'normal' && V.modo !== 'filhas') break; const x = i * 2 + r * 2, y = j * 2 + hash(j, i * 7) * 2; if (!ve(P.p(x, y), 14, 14)) continue; poe(prof(x, y), ['cap', x, y, g0, r]); if (g0 > .6 && s > 1.3) poe(prof(x - r, y + 1 - r), ['cap', cl(i * 2 + 2 - r * 1.7, 0, 99.5), cl(j * 2 + r * 1.6, 0, 99.5), g0 * .85, 1 - r]); }
     if (s > .5) for (const q of canaP) if (ve(P.p(q[0], q[1]), 14, 24)) poe(prof(q[0], q[1]), ['cana', q[0], q[1]]);
     for (const q of margemP) if (ve(P.p(q[0], q[1]), 40, 60)) poe(prof(q[0], q[1]), ['marg', q[0], q[1], q[2]]);
+    for (const q of V.covas || []) if (!(V.ocCova && V.ocCova.has(q[0] + '|' + q[1]))) { if (ve(P.p(q[0], q[1]), 8, 8)) poe(prof(q[0], q[1]) - .1, ['cova', q[0], q[1]]); }
+    for (const q of V.molhadas || []) if (ve(P.p(q[0], q[1]), 8, 8)) poe(prof(q[0], q[1]) - .2, ['molha', q[0], q[1]]);
+    if (e.av && s > .35) for (let c0 = 0; c0 < N * N; c0++) { const a = e.av[e.zona[c0]]; if (!a || V.ocVerde && V.ocVerde.has(c0) || V.modo !== 'normal') continue; const i = c0 % N, j = c0 / N | 0, k = cl((a.i + .5) / (M.VERDES[a.k].m - .5), .12, 1); if (e.cob[c0] > .7) continue; for (let u = 0; u < 3; u++) { const x = i * 2 + .35 + u * .65, y = j * 2 + 1 + (hash(i * 3 + u, j) - .5) * .3; if (ve(P.p(x, y), 10, 10)) poe(prof(x, y), ['verde', x, y, k, a.k]); } }
     for (const n of e.ninhos) if ((n.visto || V.verTudo) && !(V.ocNinho && V.ocNinho.has(n))) poe(prof(n.x, n.y), ['ninho', n.x, n.y, n.f]);
     for (const p of V.ocPol ? e.poleiros.slice(0, -V.ocPol) : e.poleiros) poe(prof(p.x, p.y), ['poleiro', p.x, p.y]);
     for (const t of e.mortas) if (e.t - t.quando < 20 && (t.h > 1 || t.o === 'plantio') && t.causa !== 'sombra') { const p = P.p(t.x, t.y); if (ve(p, 20, 30)) poe(prof(t.x, t.y), ['morta', t.x, t.y, t.h, t]); }
@@ -162,12 +169,17 @@ function criar(tela, E, folha, op) {
     else if (k === 'poleiro') { c.strokeStyle = '#6a4526'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(p[0], p[1] - 30); c.moveTo(p[0] - 7, p[1] - 27); c.lineTo(p[0] + 7, p[1] - 30); c.moveTo(p[0] - 5, p[1] - 21); c.lineTo(p[0] + 6, p[1] - 18); c.stroke(); }
     else if (k === 'morta') { if (f[3] < 1.5) spr(c, 't-mudamorta', p[0], p[1] + 2, 9, 9); else { const h = f[3] * P.vt; c.strokeStyle = 'rgba(92,72,54,.9)'; c.lineWidth = Math.max(.8, h * .02); c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(p[0], p[1] - h * .8); c.moveTo(p[0], p[1] - h * .5); c.lineTo(p[0] - h * .18, p[1] - h * .7); c.moveTo(p[0], p[1] - h * .6); c.lineTo(p[0] + h * .16, p[1] - h * .82); c.stroke(); } }
     else if (k === 'pal') { spr(c, 't-tora', p[0], p[1] + 3, 20, 12); }
+    else if (k === 'cova') { c.fillStyle = 'rgba(150,96,58,.95)'; c.beginPath(); c.ellipse(p[0] + 2.6, p[1] + .6, 3, 1.6, 0, 0, 7); c.fill(); c.fillStyle = '#2b1a10'; c.beginPath(); c.ellipse(p[0], p[1], 2.7, 1.5, 0, 0, 7); c.fill(); }
+    else if (k === 'molha') { c.fillStyle = 'rgba(40,58,84,.42)'; c.beginPath(); c.ellipse(p[0], p[1], 5.4, 2.8, 0, 0, 7); c.fill(); }
+    else if (k === 'verde') { const q = f[3], alto = f[4] === 'guandu' ? 9 : f[4] === 'porco' ? 5.6 : 4.2, h = 1.6 + alto * q, w = 2.4 + (f[4] === 'guandu' ? 4 : 5) * q; c.fillStyle = {feijao: '#5fa83a', amendoim: '#78b83e', porco: '#3f8f3a', guandu: '#8aa63c'}[f[4]]; c.beginPath(); c.ellipse(p[0], p[1] - h * .5, w * .5, h * .55, 0, 0, 7); c.fill(); c.fillStyle = 'rgba(255,255,220,.28)'; c.beginPath(); c.ellipse(p[0] - w * .12, p[1] - h * .72, w * .24, h * .22, 0, 0, 7); c.fill(); if (q > .55) { c.fillStyle = {feijao: '#e9e2f2', amendoim: '#ffd84a', porco: '#d98ad0', guandu: '#ffcf3a'}[f[4]]; c.fillRect(p[0] - .6, p[1] - h, 1.2, 1.2); c.fillRect(p[0] + w * .22, p[1] - h * .7, 1, 1); } }
     else if (k === 'post') { c.fillStyle = '#6b4a2c'; c.fillRect(p[0] - .9, p[1] - 10, 1.8, 10); c.fillStyle = '#8d6540'; c.fillRect(p[0] - .9, p[1] - 10, .8, 10); }
     else if (k === 'fio') { const q = P.p(f[3], f[4]); c.strokeStyle = 'rgba(70,66,60,.75)'; c.lineWidth = .5; c.beginPath(); for (const h of [3, 6, 9]) { c.moveTo(p[0], p[1] - h); c.lineTo(q[0], q[1] - h); } c.stroke(); }
     else if (k === 'img') spr(c, f[3], p[0], p[1], f[4], f[5]);
     else if (k === 'fant') { c.fillStyle = f[3] || 'rgba(255,255,255,.8)'; c.beginPath(); c.ellipse(p[0], p[1], 3, 1.6, 0, 0, 7); c.fill(); }
   }
-  function cercas(poe, e) { const lado = (x0, y0, x1, y1) => { const d = Math.hypot(x1 - x0, y1 - y0), n = Math.round(d / 5); for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n, y = y0 + (y1 - y0) * i / n, ok = e.cerca && !(V.semCerca && V.semCerca.has((x | 0) + ',' + (y | 0))); if (V._post) V._post.push([x, y]); if (!ok && hash(x | 0, y | 0) < .45 || REAL && [1, 6].includes(clsReal(x, y))) continue; poe(P.prof(x, y) + .2, ['post', x, y]); if (ok && i < n) poe(P.prof(x, y), ['fio', x, y, x0 + (x1 - x0) * (i + 1) / n, y0 + (y1 - y0) * (i + 1) / n]); } }; if (e.lote) { const [a, b, c, d] = e.lote; lado(a, b, a, d); lado(c, b, c, d); lado(a, b, c, b); lado(a, d, c, d); return; } lado(0, 0, 0, 100); lado(100, 0, 100, 100); lado(0, 0, 100, 0); if (e.aceiro > 0) return; }
+  function cercas(poe, e) { const lado = (x0, y0, x1, y1) => { const d = Math.hypot(x1 - x0, y1 - y0), n = Math.round(d / 5); for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n, y = y0 + (y1 - y0) * i / n, ok = e.cerca && !(V.semCerca && V.semCerca.has((x | 0) + ',' + (y | 0))); if (V._post) V._post.push([x, y]); if (!ok && hash(x | 0, y | 0) < .45 || REAL && [1, 6].includes(clsReal(x, y))) continue; poe(P.prof(x, y) + .2, ['post', x, y]); if (ok && i < n) poe(P.prof(x, y), ['fio', x, y, x0 + (x1 - x0) * (i + 1) / n, y0 + (y1 - y0) * (i + 1) / n]); } }; if (e.lote) { const [a, b, c, d] = e.lote; lado(a, b, a, d); lado(c, b, c, d); lado(a, b, c, b); lado(a, d, c, d); return; } if (e.corte) { const b = V.caixa || (V.caixa = caixa(e)); lado(0, 0, 0, b); lado(100, 0, 100, b); lado(0, b, 100, b); return; } lado(0, 0, 0, 100); lado(100, 0, 100, 100); lado(0, 0, 100, 0); if (e.aceiro > 0) return; }
+  /* até onde desce o pedaço do projeto */
+  function caixa(e) { let m = 0; for (let c = 0; c < N * N; c++) if (e.zona[c] !== 'fora') m = Math.max(m, (c / N | 0) * 2 + 2); return m; }
   function sitio(poe) { const im = (k, x, y, w) => { const q = A[k]; if (q) poe(P.prof(x, y), ['img', x, y, k, w, w * q[3] / q[2]]); }; if (REAL) { for (const c of casas) im('p-casinha1', c[0], c[1], 74); return; } im('p-casinha1', -19, 32, 74); im('p-eq_lona', -18, 54, 78); im('t-caixadagua', -21, 41, 16); im('t-bananeira', -22, 24, 22); im('t-bananeira', -23, 27, 20); im('e-carroca', -16, 66, 24); im('oiti-folhas', -21, 72, 62); im('caja-folhas', -20, 12, 90); im('e-poco', -16, 41, 18); }
 
   V.postes = () => { V._post = []; cercas(() => {}, V.E); const l = V._post; V._post = null; return l; }; // por onde passa a cerca, na ordem
