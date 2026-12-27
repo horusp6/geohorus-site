@@ -168,6 +168,10 @@ const mmPx = (Q, v) => v * Q.k ** .6 * Q.ppm; // espessuras crescem um pouco com
 
 /* ---------- Vetores ---------- */
 function nomeClasse(t, p) { for (const k of t.campos) { const v = p[k]; if (v != null && String(v).trim() && !/^(none|null|-)$/i.test(String(v).trim())) { const s = (t.por && p[t.por] ? p[t.por] + ': ' : '') + String(v).trim(); return s[0].toUpperCase() + s.slice(1); } } return T('Sem classe'); }
+/* Escala em que o dado foi feito: a escrita no nome ou descrição (ex.: 1:250.000) ou a conhecida das bases do IBGE e do SGB. */
+const ESCALA_DADO = { ibge_vegetacao: 250000, ibge_pedologia: 250000, ibge_geologia: 250000, ibge_geomorfologia: 250000, ibge_biomas: 250000, ibge_municipios: 250000, ibge_area_edificada: 250000, ibge_drenagem: 250000, ibge_massas_dagua: 250000, ibge_rodovias: 250000, ibge_energia: 250000, ibge_localidades: 250000, sgb_litoestratigrafia: 1000000 };
+const escalaDoDado = f => { if (!f) return 0; if (ESCALA_DADO[f.id]) return ESCALA_DADO[f.id]; const e = /1:\s?(\d{1,3}(?:\.\d{3})+|\d+)/.exec((f.nome || '') + ' ' + (f.descricao || '')); return e ? +e[1].replace(/\./g, '') : 0; };
+const quaseBranca = h => { const v = /^#?([0-9a-f]{6})$/i.exec(h || ''); if (!v) return false; const n = parseInt(v[1], 16); return .2126 * (n >> 16) + .7152 * (n >> 8 & 255) + .0722 * (n & 255) > 215; };
 function pintarTema(cx, Q, m) {
   const t = m.est, feats = m.vetores.flatMap(c => c.feats).filter(x => /Polygon/.test(x.geometry.type)), ha = new Map(), de = new Map(), certa = new Map(), OUTRAS = T('Outras classes'); // certa: cor oficial de cada classe
   for (const x of feats) { const of = t.oficial && t.oficial(x.properties), n = of ? of[0] : nomeClasse(t, x.properties); if (of) certa.set(n, of[1]); const ps = x.geometry.type === 'Polygon' ? [x.geometry.coordinates] : x.geometry.coordinates; de.set(x, n); ha.set(n, (ha.get(n) || 0) + ps.reduce((s, p) => s + p.reduce((q, a, i) => q + (i ? -1 : 1) * GH.areaAnelHa(a), 0), 0)); }
@@ -176,9 +180,13 @@ function pintarTema(cx, Q, m) {
   if (t.anos) { const anos = ordem.map(n => +n.slice(0, 4)).filter(isFinite).sort((a, b) => a - b), a0 = anos[0], a1 = anos[anos.length - 1], lar = Math.max(1, Math.ceil((a1 - a0 + 1) / 6)); for (const n of ordem) { const y = +n.slice(0, 4), i = Math.floor((y - a0) / lar), a = a0 + i * lar, b = Math.min(a1, a + lar - 1); grupo.set(n, isFinite(y) ? (a === b ? String(a) : T`${a} a ${b}`) : n); } const gs = [...new Set(grupo.values())].sort(); gs.forEach((g, i) => cor.set(g, mistura(['#FBD28A', '#E36A3D', '#6E1435'], gs.length > 1 ? i / (gs.length - 1) : .6))); }
   else ordem.forEach((n, i) => { grupo.set(n, i < MAX_CLASSES - 1 || ordem.length <= MAX_CLASSES ? n : OUTRAS); const f = t.cores && Object.keys(t.cores).find(q => n.endsWith(q)); cor.set(grupo.get(n), grupo.get(n) === OUTRAS ? '#B9BFBF' : certa.has(n) ? certa.get(n) : f ? t.cores[f] : /d['’´` ]?[áa]gua|^[áa]gua/i.test(n) ? '#6FAED1' : GH.CORES_CLASSE[i % GH.CORES_CLASSE.length]); });
   cx.save(); cx.globalCompositeOperation = Q.ctx.sombra ? 'multiply' : 'source-over'; for (const x of feats) { cx.fillStyle = cor.get(grupo.get(de.get(x))); traco(cx, Q, x.geometry); cx.fill('evenodd'); } cx.restore();
+  // Cor oficial quase branca (ex.: Agropecuária do IBGE, #E9E9E9) some sobre o relevo: ganha hachura cinza, também na legenda.
+  cx.save(); cx.strokeStyle = 'rgba(90,100,100,.55)'; cx.lineWidth = mmPx(Q, .12); const passoH = mmPx(Q, 1.3);
+  for (const x of feats) if (quaseBranca(cor.get(grupo.get(de.get(x))))) { cx.save(); traco(cx, Q, x.geometry); cx.clip('evenodd'); cx.beginPath(); for (let d = -Q.h; d < Q.w; d += passoH) { cx.moveTo(d, Q.h); cx.lineTo(d + Q.h, 0); } cx.stroke(); cx.restore(); }
+  cx.restore();
   cx.strokeStyle = 'rgba(11,52,57,.55)'; cx.lineWidth = mmPx(Q, .12); if (!t.anos) for (const x of feats) { traco(cx, Q, x.geometry); cx.stroke(); }
   const soma = new Map(); for (const [n, a] of ha) soma.set(grupo.get(n), (soma.get(grupo.get(n)) || 0) + a);
-  const its = [...soma].sort((a, b) => (a[0] === OUTRAS) - (b[0] === OUTRAS) || b[1] - a[1]).map(([n, a]) => ({ forma: 'area', cor: cor.get(n), nome: n, ha: a })); return t.anos ? its.sort((a, b) => a.nome < b.nome ? -1 : 1) : its;
+  const its = [...soma].sort((a, b) => (a[0] === OUTRAS) - (b[0] === OUTRAS) || b[1] - a[1]).map(([n, a]) => ({ forma: 'area', cor: cor.get(n), nome: n, ha: a, hachura: quaseBranca(cor.get(n)) })); return t.anos ? its.sort((a, b) => a.nome < b.nome ? -1 : 1) : its;
 }
 function pintarGeral(cx, Q, fontes, rot, padrao) {
   const leg = [], ordem = x => /Polygon/.test(x) ? 0 : /Line/.test(x) ? 1 : 2, lista = fontes.map((p, i) => { const fs = p.vetores.flatMap(c => c.feats), t = GH.tracoVetor(p.f.id, padrao) || { cor: GH.CORES_CLASSE[i % 14], nome: p.f.nome.split(' – ')[0], modo: 'vazio' }; return { p, fs, ...t, tipo: fs.length ? ordem(fs[0].geometry.type) : 0 }; }).filter(x => x.fs.length).sort((a, b) => a.tipo - b.tipo);
@@ -303,6 +311,9 @@ function folhaPdf(Q, area, m, legenda, imgUrl, op, extras) {
   // coluna 3 primeiro, para saber quanto sobra para a legenda: escala, norte, dados
   const z = GH.fusoDe(Q.epsg), fonte = m.tipo === 'geral' ? [...new Set(m.fontes.map(p => p.f.orgao))].map(o => o + ' (' + m.fontes.filter(p => p.f.orgao === o).map(p => (GH.tracoVetor(p.f.id, pd) || { nome: p.f.nome.split(' – ')[0] }).nome.toLowerCase()).join(', ') + ')').join('; ') + '.' : `${m.f.orgao}: ${(m.f.titulo || m.f.nome).replace(/\s*\([^)]*(escolha|ajustes)[^)]*\)/g, '')}.`;
   const ctx = []; if (m.f && m.data && /sentinel/i.test(m.f.nome + m.f.colecao + (m.f.titulo || ''))) ctx.push(T`Contém dados Copernicus Sentinel modificados, ${m.data.match(/\d{4}/)[0]}.`); if (Q.ctx.cita) ctx.push(Q.ctx.cita); if (Q.ctx.sombra) ctx.push(T('Relevo de fundo: Copernicus DEM, © DLR e.V. 2010-2014 e © Airbus Defence and Space GmbH 2014-2018, fornecido pelo COPERNICUS da União Europeia e ESA.'));
+  // Dado de escala pequena num mapa de detalhe (ex.: vegetação do IBGE 1:250.000 num imóvel a 1:10.000): avisa o limite.
+  const escDado = Math.max(0, ...(m.tipo === 'geral' ? m.fontes.map(p => escalaDoDado(p.f)) : m.f ? [escalaDoDado(m.f)] : []));
+  if (escDado >= 5 * Q.esc) ctx.push(T`Dado feito na escala 1:${num(escDado)}: manchas pequenas, matas estreitas e beiras de rio não aparecem nesta escala. Para o imóvel, confira na imagem de satélite e em campo.`);
   const el = pd.elementos, inf = [T`Projeção UTM, fuso ${z.fuso}, ${z.datum}, EPSG ${Q.epsg}.` + (nortes(Q, el) ? ' ' + nortes(Q, el) : ''), T`Fonte: ${fonte}`, est.norma, ...ctx, el.includes('aviso_exatidao') ? T('Sem classificação de exatidão (PEC, Decreto 89.817/1984).') : '', T('Mapa automático e ilustrativo: não substitui peça técnica assinada por profissional habilitado.')].filter(Boolean).flatMap(s => quebra(s, l, 'texto', 5.8)), ai = inf.length * 2.55 * k, rn = 8.2 * k, bloco = 2 * rn + 5 * k + ai + 5 * k;
   const [x3, l3, y3] = cols[2]; let yb = y3 ?? base - bloco - 1 * k; const topo3 = yb; norte(pdf, x3 + l3 - rn - 1 * k, yb + rn + 1.5 * k, rn); t(T`Escala 1:${num(Q.esc)}`, x3, yb + 5 * k, 'titulo', 10.5, TINTA); escalaGrafica(pdf, Q, x3, yb + 12.5 * k, l3 - 2 * rn - 5 * k); t(T`Válida impressa em ${Q.folha}, a 100%`, x3, yb + 18 * k, 'texto', 5.6, CINZA); yb += 2 * rn + 6.5 * k; t(inf, x3, yb, 'texto', 5.8, CINZA, { lineHeightFactor: 1.25 });
   // legenda
@@ -315,7 +326,7 @@ function folhaPdf(Q, area, m, legenda, imgUrl, op, extras) {
   return new Uint8Array(pdf.output('arraybuffer'));
 }
 function amostra(pdf, i, x, y, l, a, k) {
-  pdf.setLineWidth(.2 * k); if (i.forma === 'area') { pdf.setFillColor(i.claro ? mistura(['#FFFFFF', i.cor], .25) : i.cor); pdf.setDrawColor(i.claro ? i.cor : '#8A9A9A'); pdf.rect(x, y, l, a, 'FD'); return; }
+  pdf.setLineWidth(.2 * k); if (i.forma === 'area') { pdf.setFillColor(i.claro ? mistura(['#FFFFFF', i.cor], .25) : i.cor); pdf.setDrawColor(i.claro ? i.cor : '#8A9A9A'); pdf.rect(x, y, l, a, 'FD'); if (i.hachura) { pdf.setDrawColor('#7A8484'); pdf.setLineWidth(.12 * k); for (let d = 1.1 * k; d < l + a; d += 1.1 * k) { const u0 = Math.max(0, d - a), u1 = Math.min(l, d); pdf.line(x + u0, y + a - (d - u0), x + u1, y + a - (d - u1)); } } return; }
   if (i.forma === 'ponto') { pdf.setFillColor(i.cor); pdf.circle(x + l / 2, y + a / 2, .95 * k, 'F'); return; }
   pdf.setDrawColor(i.cor); if (i.forma === 'contorno') { pdf.setLineWidth(.65 * k); pdf.rect(x + .3 * k, y + .2 * k, l - .6 * k, a - .4 * k, 'S'); return; }
   pdf.setLineWidth(.45 * k); if (i.forma === 'tracejado') pdf.setLineDashPattern([1.1 * k, .6 * k], 0); pdf.line(x, y + a / 2, x + l, y + a / 2); pdf.setLineDashPattern([], 0);

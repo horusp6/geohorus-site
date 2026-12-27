@@ -6,7 +6,9 @@ const GH = window.GH, T = GH.T;
 GH.LISTA_URL = '/radar/plugin-fontes.json';
 
 /* Estas fontes não deixam outro site ler os arquivos: precisam de um repasse no servidor da GEO HORUS. */
-GH.PRECISA_REPASSE = new Set(['fbds_hidrografia', 'fbds_app_uso', 'bdc_cbers4a_wpm', 'cbers_wfi_recente', 'cbers_mux_recente']);
+GH.PRECISA_REPASSE = new Set(['fbds_hidrografia', 'fbds_app_uso', 'bdc_cbers4a_wpm', 'cbers_wfi_recente', 'cbers_mux_recente',
+  // dados estaduais cujos servidores recusam outro site (conferido em 27/12/2026: GO responde 403, PR não manda o cabeçalho CORS)
+  'go_ucs_estaduais', 'go_outorgas', 'go_area_queimada_2025', 'pr_solos', 'pr_microbacias', 'pr_licenciamento']);
 
 /* Mesmo dado, servidor que aceita o navegador (Planetary Computer, sem cadastro). */
 const PC = 'https://planetarycomputer.microsoft.com/api/stac/v1';
