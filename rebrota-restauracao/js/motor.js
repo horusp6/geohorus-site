@@ -135,7 +135,7 @@ function criar(op) {
   luz(E);
   return E;
 }
-/* área real (real.js): capim, solo nu e distância da mata vêm do satélite; regenerantes, solo e formigueiros são estimados [N] */
+/* área real (area-real.js): capim, solo nu e distância da mata vêm do satélite; regenerantes, solo e formigueiros são estimados [N] */
 function criarReal(E) {
   const T = E.real, livre = c => T.zona[c] !== 'fora'; E.gully = []; E.paisagem = T.paisagem; E.leuc = 0;
   for (let c = 0; c < NC; c++) { if (!livre(c)) { E.cap[c] = 0; continue; } E.cap[c] = cl(T.cap[c] + (rng(E) - .5) * .2, .05, 1); E.fert[c] = cl(E.fert[c] + (T.fert || 0), .05, 1); if (T.cel[c] === 5) { E.eros[c] = .4; E.comp[c] = cl(E.comp[c] + .2, 0, 1); } }

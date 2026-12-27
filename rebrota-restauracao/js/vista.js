@@ -6,7 +6,7 @@
 'use strict';
 const M = raiz.PradMotor, {SP, N, CEL} = M, cl = M.cl;
 const hash = (a, b) => { let h = (a * 374761393 + b * 668265263) | 0; h = (h ^ h >>> 13) * 1274126177 | 0; return ((h ^ h >>> 16) >>> 0) / 4294967296; };
-let REAL = null; // terreno da partida aberta, quando é uma área real (real.js)
+let REAL = null; // terreno da partida aberta, quando é uma área real (area-real.js)
 const altReal = (x, y) => { const T = REAL, m = T.nj - 1.001, u = cl((x + T.jan) / T.pas, 0, m), v = cl((y + T.jan) / T.pas, 0, m), i = u | 0, j = v | 0, f = u - i, g = v - j, c = j * T.nj + i, a = T.alt; return (a[c] * (1 - f) + a[c + 1] * f) * (1 - g) + (a[c + T.nj] * (1 - f) + a[c + T.nj + 1] * f) * g; };
 const clsReal = (x, y) => { const T = REAL, i = (x + T.jan) / 2 | 0, j = (y + T.jan) / 2 | 0; return i < 0 || j < 0 || i >= T.nc || j >= T.nc ? 0 : T.cls[j * T.nc + i]; };
 const alt = (x, y) => REAL ? altReal(x, y) : y > 100 ? -.8 : 12 * Math.pow(cl(1 - y / 104, 0, 1.24), 1.15) + .8 * Math.sin(x / 17) * cl(1 - y / 100, 0, 1);

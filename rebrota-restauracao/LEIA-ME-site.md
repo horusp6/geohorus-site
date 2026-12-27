@@ -12,7 +12,7 @@ A pessoa escolhe um KML/KMZ do Google Earth. O jogo lê os satélites, mostra o 
 
 | Arquivo | O que faz |
 |---|---|
-| `js/real.js` | Lê KML/KMZ, busca os dados, classifica o chão, calcula relevo e córregos, e monta o terreno do jogo |
+| `js/area-real.js` | Lê KML/KMZ, busca os dados, classifica o chão, calcula relevo e córregos, e monta o terreno do jogo |
 | `js/real-tela.js` | Tela de escolha, mapa e diagnóstico |
 | `js/exemplos-real.js` | Três exemplos prontos na ESEC de Murici (gerado, não editar à mão) |
 | `ferramentas/gerar-exemplos.js` | Gera o arquivo acima |
@@ -23,7 +23,7 @@ A pessoa escolhe um KML/KMZ do Google Earth. O jogo lê os satélites, mostra o 
 - Do satélite: mata, capim, lavoura, água e relevo. **Estimativa do jogo**: plantinhas nascendo, solo, compactação e formigueiros.
 - Limites: área de 0,1 ha a 4 km de ponta a ponta; cana nova e capim alto se confundem; córrego "sugerido pelo relevo" pode não existir; as espécies são da Mata Atlântica de Alagoas.
 - MapBiomas ainda não entra: os mapas não abrem direto no navegador. O caminho é deixar um recorte pronto.
-- **Antes de publicar**, a rota no Worker precisa de CSP própria (`rebrota-restauracao-worker.md`, parte 3). Sem ela, só os exemplos funcionam.
+- A leitura do KML depende da política de segurança (CSP) do site deixar o navegador acessar os três serviços. Hoje deixa; ver `rebrota-restauracao-worker.md`, parte 3.
 - Nunca pôr área de cliente ou imóvel identificável em `exemplos-real.js`: a pasta é pública.
 
 ## O que mudou da 0.3 para a 0.3.1 (levar também para o projeto de origem)

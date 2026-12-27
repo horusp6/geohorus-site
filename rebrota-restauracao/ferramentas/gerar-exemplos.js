@@ -3,7 +3,7 @@
    lista.json = [{"nome": "...", "sobre": "...", "kml": "caminho.kml"}]
    Só áreas públicas: nada de cliente, usina ou imóvel identificável. */
 'use strict';
-const fs = require('fs'), path = require('path'), zlib = require('zlib'), {execFileSync} = require('child_process'), Q = require('../js/real.js');
+const fs = require('fs'), path = require('path'), zlib = require('zlib'), {execFileSync} = require('child_process'), Q = require('../js/area-real.js');
 const z = b => zlib.deflateRawSync(b, {level: 9}).toString('base64');
 const jpeg = (rgb, w, h) => execFileSync('python3', ['-I', '-c', 'import sys,io;from PIL import Image;w,h=map(int,sys.argv[1:3]);b=io.BytesIO();Image.frombytes("RGB",(w,h),sys.stdin.buffer.read()).save(b,"JPEG",quality=82);sys.stdout.buffer.write(b.getvalue())', w, h], {input: Buffer.from(rgb), maxBuffer: 1e8}).toString('base64');
 (async () => {

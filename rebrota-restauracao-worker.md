@@ -31,8 +31,9 @@ async function rebrotaRestauracao(url) {
 ```
 
 ## 3. A partir da versão 0.4.0 (área real)
-O jogo passa a ler satélite e mapas direto do navegador. Só esta rota precisa liberar três endereços; `REB_CSP` continua igual para o `/rebrota/`.
-No fim do arquivo, ao lado da função:
+O jogo lê satélite e mapas direto do navegador. **Hoje não precisa mudar o Worker**: em 27/12/2026 a política que chega ao navegador
+(`frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests`) não limita `connect-src`, e a leitura foi testada com ela.
+Se um dia a política voltar a ser a `REB_CSP` do Worker (`connect-src 'self'`), a área real para de carregar. Aí esta rota precisa de:
 ```js
 const RR_CSP = REB_CSP.replace(/connect-src [^;]*/, "connect-src 'self' https://planetarycomputer.microsoft.com https://geoservicos.ibge.gov.br https://power.larc.nasa.gov");
 ```
