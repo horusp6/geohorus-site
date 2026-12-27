@@ -158,12 +158,6 @@
    "aviso": "© OpenStreetMap, SRTM; estilo OpenTopoMap (CC-BY-SA)."
   },
   {
-   "nome": "Carto claro (bom para mapa final)",
-   "url": "https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png",
-   "max": 20,
-   "aviso": "© OpenStreetMap, © CARTO."
-  },
-  {
    "nome": "Sentinel-2 sem nuvem 2016 (EOX)",
    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
    "max": 15,
