@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-26T15:44Z",
+ "atualizado": "2026-12-27T16:19Z",
  "_aviso": "Gerado pelo robô radar/scripts/atualizar_radar.py. Não editar à mão: para tirar um item, use 'ocultar' em fontes.json.",
  "temas": {
   "restauracao": "Restauração",
@@ -1567,14 +1567,6 @@
    "itens": 1
   },
   {
-   "fonte": "semas-pe",
-   "itens": 1
-  },
-  {
-   "fonte": "sas-pe",
-   "itens": 0
-  },
-  {
    "fonte": "sudema-pb",
    "itens": 0
   },
@@ -1584,6 +1576,10 @@
   },
   {
    "fonte": "sasc-pi",
+   "itens": 0
+  },
+  {
+   "fonte": "fapema",
    "itens": 0
   },
   {
@@ -1729,8 +1725,12 @@
  ],
  "fontes_erro": [
   {
-   "fonte": "fapema",
-   "motivo": "URLError: <urlopen error timed out>"
+   "fonte": "semas-pe",
+   "motivo": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+  },
+  {
+   "fonte": "sas-pe",
+   "motivo": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
   }
  ]
 }
