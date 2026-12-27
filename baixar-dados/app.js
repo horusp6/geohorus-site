@@ -44,8 +44,9 @@ let lista = { fontes: [], temas: [], autores: {} }, municipios = [], area = null
 
 /* ---------- Mapa ---------- */
 const mapa = L.map('mapa', { zoomControl: false, preferCanvas: true }).setView(...(GH.EN ? [[30, -20], 2] : [[-13.5, -51], 4]));
-/* Fundos de uso livre, também comercial: OpenFreeMap (OSM), Sentinel-2 cloudless 2017 (CC BY 4.0) e, nos EUA, foto do USGS. */
-const sat = L.layerGroup([L.tileLayer('https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2017_3857/default/g/{z}/{y}/{x}.jpg', { maxZoom: 19, maxNativeZoom: 14, attribution: '<a href="https://cloudless.eox.at">EOxCloudless</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2017)' })]);
+/* Fundos de uso livre, também comercial: OpenFreeMap (OSM), Sentinel-2 cloudless 2016 (CC BY 4.0) e, nos EUA, foto do USGS. */
+/* Mesmo fundo do plugin: mosaico de 2016 (CC BY 4.0). O de 2017 passou a vir em branco no Brasil (27/12/2026); os de 2018 em diante são não comerciais. */
+const sat = L.layerGroup([L.tileLayer('https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg', { maxZoom: 19, maxNativeZoom: 15, attribution: '<a href="https://s2maps.eu">Sentinel-2 cloudless 2016</a> by EOX IT Services GmbH (CC BY 4.0; contains modified Copernicus Sentinel data 2016)' })]);
 const usgs = L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, maxNativeZoom: 16, bounds: [[17, -180], [72, -64]], attribution: 'USGS The National Map' });
 const webgl = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
 const ruas = webgl ? L.maplibreGL({ style: 'https://tiles.openfreemap.org/styles/liberty', attribution: '<a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/">OpenMapTiles</a>, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }) : L.layerGroup();
@@ -65,7 +66,7 @@ function definirArea(nome, multi) {
   $('nomeArea').textContent = nome; $('notaArea').textContent = ''; $('tamArea').textContent = GH.areaTxt(a.ha) + (area.pais ? ', ' + GH.nomePais(area.pais) : '');
   $('semArea').hidden = true; $('comArea').hidden = false; $('p1').classList.add('feito'); desenharLista(); atualizar(); return true;
 }
-$('trocar').onclick = () => { area = null; if (camadaArea) camadaArea.remove(); $('semArea').hidden = false; $('comArea').hidden = true; $('p1').classList.remove('feito'); $('busca').value = ''; msg(T('Arraste o arquivo para o mapa ou abra aqui: KML, KMZ, GeoJSON ou shapefile em .zip. Ele não sai do seu computador.')); desenharLista(); atualizar(); $('busca').focus(); };
+$('trocar').onclick = () => { area = null; $('portais').dataset.uf = ''; if (camadaArea) camadaArea.remove(); $('semArea').hidden = false; $('comArea').hidden = true; $('p1').classList.remove('feito'); $('busca').value = ''; msg(T('Arraste o arquivo para o mapa ou abra aqui: KML, KMZ, GeoJSON ou shapefile em .zip. Ele não sai do seu computador.')); desenharLista(); atualizar(); $('busca').focus(); };
 
 let foco = -1, achados = [], unMexida = false;
 const lugarMundo = { mundo: true };
@@ -145,18 +146,40 @@ addEventListener('dragover', e => { e.preventDefault(); document.body.classList.
 addEventListener('drop', e => { e.preventDefault(); document.body.classList.remove('soltar'); if (e.dataTransfer.files[0] && !controle) lerArquivo(e.dataTransfer.files[0]); });
 
 /* ---------- Passo 2: dados ---------- */
-const regiao = () => area ? area.regiao : GH.EN ? 'mundo' : 'brasil', serve = f => !f.repasse && (f.abrangencia === 'mundo' || f.abrangencia === regiao());
+const regiao = () => area ? area.regiao : GH.EN ? 'mundo' : 'brasil';
+/* Dado estadual (tem "caixa", a caixa do estado): só aparece quando a área toca o estado, como no plugin. */
+const noEstado = f => !f.caixa || !area || (area.bbox[0] <= f.caixa[2] && area.bbox[2] >= f.caixa[0] && area.bbox[1] <= f.caixa[3] && area.bbox[3] >= f.caixa[1]);
+const alcance = f => f.caixa ? 'brasil' : f.abrangencia, serve = f => !f.repasse && (alcance(f) === 'mundo' || alcance(f) === regiao()) && noEstado(f);
 const pesquisa = f => sem([f.nome, f.palavras, f.descricao, f.orgao, T(f.tema)].join(' '));
 const porId = id => lista.fontes.find(f => f.id === id);
 function desenharKits() { $('kits').replaceChildren(...KITS[regiao()].map(([n, d, ids]) => [T(n), T(d), ids.filter(i => porId(i) && serve(porId(i)))]).filter(k => k[2].length).map(([n, d, ids]) => { const b = el('button', { type: 'button', className: 'kit' }, el('b', { textContent: n }), el('span', { textContent: d })); b.setAttribute('aria-pressed', ids.every(i => marcadas.has(i))); b.onclick = () => { const tira = ids.every(i => marcadas.has(i)); ids.forEach(i => tira ? marcadas.delete(i) : marcadas.add(i)); desenharLista(); atualizar(); }; return b; })); }
 function desenharLista() {
+  desenharPortais();
   const q = sem($('filtro').value).split(/\s+/).filter(Boolean), cont = [];
-  for (const t of lista.temas) { const fs = lista.fontes.filter(f => f.tema === t && (serve(f) || (f.repasse && regiao() === 'brasil')) && q.every(p => pesquisa(f).includes(p))); if (!fs.length) continue;
+  for (const t of lista.temas) { const fs = lista.fontes.filter(f => f.tema === t && (serve(f) || (f.repasse && regiao() === 'brasil' && noEstado(f))) && q.every(p => pesquisa(f).includes(p))); if (!fs.length) continue;
     cont.push(el('h3', { textContent: T(t) })); for (const f of fs) { const ok = serve(f), c = el('input', { type: 'checkbox', checked: marcadas.has(f.id) && ok, disabled: !ok }); c.onchange = () => { c.checked ? marcadas.add(f.id) : marcadas.delete(f.id); atualizar(); };
       cont.push(el('label', { className: 'fonte' + (ok ? '' : ' fora') }, c, el('span', {}, f.nome, el('small', { textContent: f.repasse ? T('Ainda não baixa pelo navegador.') : f.descricao || '' })))); } }
   $('lista').replaceChildren(...(cont.length ? cont : [el('p', { className: 'dica', textContent: T('Nada com esse nome. Tente uma palavra mais curta, como "rio" ou "solo".') })])); $('sumLista').textContent = T`Escolher na lista completa (${lista.fontes.filter(serve).length} conjuntos)`;
 }
 $('filtro').oninput = desenharLista;
+/* Onde achar mais dados do estado: só links para sites oficiais (o mesmo arquivo do plugin, portais-estaduais.json).
+   A página não lê esses sites; quem abre é o navegador da pessoa. */
+let portais = { sites: [] };
+const UFS = 'AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO'.split(' ');
+const TIPO_PORTAL = { geoportal: 'mapa on-line', downloads: 'arquivos para baixar', 'dados abertos': 'dados abertos', ZEE: 'zoneamento (ZEE)', atlas: 'atlas' };
+function desenharPortais() {
+  const box = $('portais'); if (regiao() !== 'brasil' || !portais.sites.length) { box.replaceChildren(); return; }
+  const m = area && /,\s*([A-Z]{2})$/.exec(area.nome || ''), uf = box.dataset.uf || (m && UFS.includes(m[1]) ? m[1] : '');
+  const sel = el('select', { id: 'ufPortal' }, el('option', { value: '', textContent: T('Escolha o estado') }), ...UFS.map(u => el('option', { value: u, textContent: u, selected: u === uf })));
+  sel.setAttribute('aria-label', T('Estado')); sel.onchange = () => { box.dataset.uf = sel.value; desenharPortais(); };
+  const lista = portais.sites.filter(x => x.uf === uf && /^https?:\/\//.test(x.url)).map(x => el('li', {}, el('a', { href: x.url, target: '_blank', rel: 'noopener noreferrer', textContent: x.nome }), el('small', { textContent: ' · ' + T(TIPO_PORTAL[x.tipo] || x.tipo) })));
+  const d = portais.conferido ? portais.conferido.split('-').reverse().join('/') : '';
+  const det = el('details', { open: box.dataset.aberto === '1' }, el('summary', { textContent: T('Onde achar mais dados do estado (sites oficiais)') }),
+    el('p', { className: 'dica', textContent: T('Muitos órgãos estaduais não deixam a página baixar direto. Abra o site e baixe por lá.') }), sel,
+    uf ? (lista.length ? el('ul', { className: 'portais' }, ...lista) : el('p', { className: 'dica', textContent: T('Nenhum site encontrado para este estado.') })) : '',
+    d ? el('p', { className: 'dica', textContent: T`Endereços conferidos em ${d}. Se um não abrir, procure o órgão pelo nome.` }) : '');
+  det.ontoggle = () => { box.dataset.aberto = det.open ? '1' : ''; }; box.replaceChildren(det);
+}
 const escolhidas = () => lista.fontes.filter(f => marcadas.has(f.id) && serve(f));
 const texto = id => $(id).selectedOptions[0] ? $(id).selectedOptions[0].textContent : '';
 function resumoOpcoes() { $('resumoOp').textContent = [texto('formato'), $('folha').value ? T`mapas em ${$('folha').value}` : T('sem mapas'), $('padrao').value ? texto('padrao') : GH.EN && !area ? T('regra de cada país') : GH.nomePadrao(GH.padraoDe('', area || { pais: 'BR' }))].join(', '); }
@@ -243,7 +266,7 @@ async function umaImagem(f, op, sinal, passo) {
   passo(T('gravando GeoTIFF'));
   for (const x of r.rasters) { const t = await GH.geotiff(x.bandas, x.grade, x.nodata, x.cores); zip.file(T('imagens') + '/' + x.nome + '.tif', t); bytes += t.length; }
   const vis = r.rasters.find(x => x.bandas.length === 3) || r.rasters[0], url = GH.previa(vis, area), [x0, y0, x1, y1] = area.bbox, grupo = L.layerGroup([L.imageOverlay(url, [[y0, x0], [y1, x1]], { className: vis.cores ? 'nitida' : '' })]);
-  const m = g.epsg === 4326 ? g.ry * 111320 : g.rx, res = m > 8 ? Math.round(m / 5) * 5 : Math.round(m), d = r.data ? GH.dataMapa(f.id, r.data) + ', ' : '';
+  const m = g.epsg === 4326 || g.epsg === 4674 ? g.ry * 111320 : g.rx, res = m > 8 ? Math.round(m / 5) * 5 : Math.round(m), d = r.data ? GH.dataMapa(f.id, r.data) + ', ' : '';
   return { resumo: d + T`pixel de ${m < 1 ? num(m, 1) : res} m` + (r.nuvem != null ? ', ' + T`${num(r.nuvem, 1)}% de nuvem na área` : '') + ', ' + (r.rasters.length > 1 ? T`${r.rasters.length} arquivos` + ', ' : '') + tam(bytes), avisos: r.avisos, camada: grupo, cenas: r.cenas, data: r.data, epsg: g.epsg, imagens: r.rasters.map(x => ({ caminho: T('imagens') + '/' + x.nome + '.tif', saida: x.saida || '', rotulo: x.rotulo, nBandas: x.bandas.length, nodata: x.nodata, grade: { ...x.grade, dentro: null } })), arquivos: r.rasters.map(x => x.nome + '.tif' + (x.rotulo ? ': ' + x.rotulo : '')) };
 }
 
@@ -270,7 +293,7 @@ if (GH.EN) $('unidade').onchange = () => { unMexida = true; GH.unidade = $('unid
 /* ---------- Início: a lista do plugin, publicada no site; se faltar, a cópia local ---------- */
 (async () => {
   const pega = async u => { const r = await fetch(u + (VERSAO && !u.startsWith('/') ? '?' + VERSAO : '')); if (!r.ok) throw new Error(u); return r.json(); }, D = window.GH_DADOS;
-  try { lista = GH.prepararLista(D ? D.fontes : await pega(GH.LISTA_URL).catch(() => pega('fontes.json')), D ? D.mundo : await pega('fontes-mundo.json')); GH.usarPadroes(D ? D.padroes : await pega('padroes-cartograficos.json'), D ? D.sgb : await pega('padroes-geologia-sgb.json')); municipios = GH.EN ? [] : D ? D.municipios : await pega('municipios.json'); }
+  try { lista = GH.prepararLista(D ? D.fontes : await pega(GH.LISTA_URL).catch(() => pega('fontes.json')), D ? D.mundo : await pega('fontes-mundo.json')); GH.usarPadroes(D ? D.padroes : await pega('padroes-cartograficos.json'), D ? D.sgb : await pega('padroes-geologia-sgb.json')); municipios = GH.EN ? [] : D ? D.municipios : await pega('municipios.json'); portais = D ? D.portais || portais : await pega('portais-estaduais.json').catch(() => portais); }
   catch (e) { console.error(e); msg(T('A lista de dados não abriu. Recarregue a página.'), true); return; }
   desenharFolhas(); desenharPadroes(); desenharLista(); atualizar(); GH.pronto = true;
 })();

@@ -40,6 +40,14 @@ let pool = null; const abertos = new Map();
 function descompressor() { if (pool === null) { try { pool = new GeoTIFF.Pool(Math.min(4, navigator.hardwareConcurrency || 2)); } catch { pool = undefined; } } return pool; }
 /* O geotiff.js 3.0.5 lê a lista de posições dos blocos na ordem de bytes do computador, mesmo em arquivo big-endian ("MM",
    como o GeoServer do NLCD entrega). Aqui essa lista é invertida antes, para a leitura dele dar certo. */
+/* Só inverte quando a leitura do geotiff.js deu posições fora do arquivo: o GeoTIFF do ES (2 blocos, "MM") ele lê certo,
+   e inverter quebrava a leitura (27/12/2026). */
+async function abrirBytes(b) {
+  const t = await GeoTIFF.fromArrayBuffer(b), fd = (await t.getImage(0)).fileDirectory;
+  const pos = (await fd.loadValue('TileOffsets')) || (await fd.loadValue('StripOffsets')) || [];
+  if (Array.from(pos).every(o => o > 0 && o < b.byteLength)) return t;
+  return GeoTIFF.fromArrayBuffer(ordemDosBytes(b));
+}
 function ordemDosBytes(b) {
   const v = new DataView(b); if (v.getUint16(0) !== 0x4D4D || v.getUint16(2) !== 42) return b;
   for (let ifd = v.getUint32(4); ifd;) {
@@ -55,7 +63,7 @@ function ordemDosBytes(b) {
 async function abrir(url, bytes, ndFixo) { // bytes: arquivo que já veio inteiro (WCS)
   const chave = url.split('?')[0];
   if (!abertos.has(chave)) abertos.set(chave, (async () => {
-    const t = bytes ? await GeoTIFF.fromArrayBuffer(ordemDosBytes(bytes)) : await GeoTIFF.fromUrl(url, { blockSize: 65536, cacheSize: 1000 } /* menor que a janela lida, a biblioteca baixa tudo de novo */), n = await t.getImageCount(), im = await t.getImage(0), fd = im.fileDirectory;
+    const t = bytes ? await abrirBytes(bytes) : await GeoTIFF.fromUrl(url, { blockSize: 65536, cacheSize: 1000 } /* menor que a janela lida, a biblioteca baixa tudo de novo */), n = await t.getImageCount(), im = await t.getImage(0), fd = im.fileDirectory;
     const mt = await fd.loadValue('ModelTransformation'), esc = (await fd.loadValue('ModelPixelScale')) || [mt[0], -mt[5]], tp = (await fd.loadValue('ModelTiepoint')) || [0, 0, 0, mt[3], mt[7], 0], paleta = await fd.loadValue('ColorMap'), k = im.getGeoKeys(), meio = k.GTRasterTypeGeoKey === 2 ? .5 : 0;
     const rx = esc[0], ry = esc[1], niveis = [{ im, f: 1, solto: !!bytes }]; // solto: o arquivo está na memória; passar os bytes aos ajudantes esvaziaria a cópia
     for (let i = 1; i < n; i++) { const o = await t.getImage(i), f = im.getWidth() / o.getWidth(); if (!(((await o.fileDirectory.loadValue('NewSubfileType')) || 0) & 4) && Math.abs(im.getHeight() / o.getHeight() / f - 1) < .05) niveis.push({ im: o, f }); }
@@ -329,7 +337,29 @@ GH.baixarImagem = async function (f, area, op, sinal, passo) {
 /* Relevo leve do quadro do mapa impresso (só para o sombreado de fundo). */
 GH.relevoFundo = async (quadro, sinal) => (await GH.baixarImagem({ id: 'fundo', tipo: 'stac', url: 'https://planetarycomputer.microsoft.com/api/stac/v1', colecao: 'cop-dem-glo-30', ativo: 'data', assinar: 'pc', modo: 'mosaico' }, Object.assign(quadro, { maxPx: 1.6e6 }), { dias: 0, nuvem: 100 }, sinal, () => {})).rasters[0];
 /* Servidores WCS: mandam um GeoTIFF já recortado no retângulo da área. */
+/* WCS 1.0.0 dos órgãos estaduais (mesma fonte e mesmo jeito do plugin, raster.wcs): a grade nativa vem do DescribeCoverage
+   e pede-se só a caixa da área, num GeoTIFF; o servidor recusa pedidos grandes, então o lado fica em até 4000 pixels. */
+async function wcs10(f, area, sinal, passo) {
+  const pede = async (q, tipo) => { for (let t = 0; ; t++) { try { const r = await fetch(f.url + '?' + new URLSearchParams(q), { signal: AbortSignal.any([sinal, AbortSignal.timeout(180000)]) }); if (!r.ok) throw new Error(T`o servidor respondeu com erro (${r.status})`); return tipo === 'xml' ? await r.text() : await r.arrayBuffer(); } catch (e) { if (sinal.aborted || t > 0) throw e.name === 'TypeError' || e.name === 'TimeoutError' ? new Error(T('o servidor não respondeu')) : e; await new Promise(s => setTimeout(s, 3000)); } } };
+  passo(T('lendo a grade da imagem'));
+  const x = new DOMParser().parseFromString(await pede({ service: 'WCS', version: '1.0.0', request: 'DescribeCoverage', coverage: f.cobertura }, 'xml'), 'application/xml');
+  const grade = x.getElementsByTagNameNS('*', 'RectifiedGrid')[0], ofs = grade ? [...grade.getElementsByTagNameNS('*', 'offsetVector')].map(o => o.textContent.trim().split(/\s+/).map(Number)) : [];
+  const srs = grade && grade.getAttribute('srsName') || '', epsg = +(srs.match(/(\d+)\s*$/) || [])[1];
+  if (ofs.length < 2 || !def(epsg)) throw new Error(T('o serviço não descreveu a grade da imagem'));
+  const rx = Math.abs(ofs[0][0]) || Math.abs(ofs[0][1]), ry = Math.abs(ofs[1][1]) || Math.abs(ofs[1][0]), p = proj4(def(4326), def(epsg)); let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const [ax, ay, bx, by] of area.arestas) for (const t of [0, .5]) { const [a, b] = p.forward([ax + t * (bx - ax), ay + t * (by - ay)]); x0 = Math.min(x0, a); x1 = Math.max(x1, a); y0 = Math.min(y0, b); y1 = Math.max(y1, b); }
+  x0 -= 2 * rx; x1 += 2 * rx; y0 -= 2 * ry; y1 += 2 * ry;
+  let w = Math.max(1, Math.ceil((x1 - x0) / rx)), h = Math.max(1, Math.ceil((y1 - y0) / ry)); const k = Math.max(w / 4000, h / 4000, 1); w = Math.max(1, Math.floor(w / k)); h = Math.max(1, Math.floor(h / k));
+  passo(T('lendo os pixels da área'));
+  const b = await pede({ service: 'WCS', version: '1.0.0', request: 'GetCoverage', coverage: f.cobertura, crs: 'EPSG:' + epsg, bbox: [x0, y0, x1, y1].join(','), width: w, height: h, format: 'GeoTIFF' }), v = new Uint8Array(b, 0, 2);
+  if (!(v[0] === v[1] && (v[0] === 0x49 || v[0] === 0x4D))) throw new Error(T('o serviço não devolveu a imagem'));
+  const u = 'wcs:' + f.id, s = await abrir(u, b); if (s.crs.epsg !== epsg) s.crs = { epsg, def: def(epsg) };
+  const g = criarGrade(s, area), r = await montar([u], g, sinal), nd = fechar(r, g); let n = 0, tot = 0;
+  for (let i = 0; i < g.dentro.length; i++) if (g.dentro[i]) { tot++; n += r.tem[i]; }
+  return { rasters: [{ nome: f.id, saida: '', rotulo: '', bandas: r.bandas, nodata: nd, cores: r.cores, grade: g }], data: '', cob: n / tot, cenas: f.cobertura, vazios: k >= 1.5 ? [T`área grande: pixel ${Math.round(k)} vezes maior que o original`] : [] };
+}
 async function wcs(f, area, sinal, passo) {
+  if (f.cobertura) return wcs10(f, area, sinal, passo);
   const p = proj4(def(4326), def(f.crs)); let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   for (const [ax, ay, bx, by] of area.arestas) for (const t of [0, .5]) { const [x, y] = p.forward([ax + t * (bx - ax), ay + t * (by - ay)]); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
   const m = 2 * f.passo, rasters = []; let g = null, cob = 1; passo(T('lendo os pixels da área'));

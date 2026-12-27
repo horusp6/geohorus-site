@@ -1,5 +1,5 @@
 {
- "versao_catalogo": "2026-12-26",
+ "versao_catalogo": "2026-12-27",
  "nota": "Catálogo de fontes do plugin GEO HORUS – Dados do Brasil. Cada fonte é uma entrada; para incluir uma nova fonte basta acrescentar um bloco aqui. Endereços conferidos em 13/12/2026.",
  "autores": {
   "IBGE": "INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA (IBGE)",
@@ -25,7 +25,14 @@
   "ESA/Copernicus": "EUROPEAN SPACE AGENCY",
   "INPE/BDC": "INSTITUTO NACIONAL DE PESQUISAS ESPACIAIS (INPE). Brazil Data Cube",
   "Chloris": "CHLORIS GEOSPATIAL",
-  "Impact Observatory": "IMPACT OBSERVATORY; VIZZUALITY"
+  "Impact Observatory": "IMPACT OBSERVATORY; VIZZUALITY",
+  "SEMAD/MG": "MINAS GERAIS. Secretaria de Estado de Meio Ambiente e Desenvolvimento Sustentável (SEMAD)",
+  "IEMA/ES": "ESPÍRITO SANTO. Instituto Estadual de Meio Ambiente e Recursos Hídricos (IEMA)",
+  "IJSN/ES": "INSTITUTO JONES DOS SANTOS NEVES (IJSN)",
+  "SEMAD/GO": "GOIÁS. Secretaria de Estado de Meio Ambiente e Desenvolvimento Sustentável (SEMAD)",
+  "IDR-Paraná": "INSTITUTO DE DESENVOLVIMENTO RURAL DO PARANÁ (IDR-Paraná)",
+  "IAT/PR": "PARANÁ. Instituto Água e Terra (IAT)",
+  "SDE/SC": "SANTA CATARINA. Secretaria de Estado do Desenvolvimento Econômico Sustentável (SDE)"
  },
  "temas": [
   "Limites e localidades",
@@ -35,6 +42,7 @@
   "Conservação e biodiversidade",
   "Desmatamento e fogo",
   "Infraestrutura",
+  "Dados estaduais (órgãos dos estados)",
   "Satélite recente (nuvem medida na sua área)",
   "Radar (enxerga através da nuvem)",
   "Imagens históricas",
@@ -146,60 +154,6 @@
  ],
  "mapas_fundo": [
   {
-   "nome": "Google Satélite",
-   "url": "https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}",
-   "max": 20,
-   "aviso": "Termos do Google: só para ver no QGIS, sem baixar nem publicar os blocos."
-  },
-  {
-   "nome": "Google Híbrido (satélite + nomes)",
-   "url": "https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}",
-   "max": 20,
-   "aviso": "Termos do Google: só para ver no QGIS, sem baixar nem publicar os blocos."
-  },
-  {
-   "nome": "Google Mapa",
-   "url": "https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}",
-   "max": 20,
-   "aviso": "Termos do Google: só para ver no QGIS, sem baixar nem publicar os blocos."
-  },
-  {
-   "nome": "Google Relevo",
-   "url": "https://mt1.google.com/vt/lyrs=p&x={x}&y={y}&z={z}",
-   "max": 20,
-   "aviso": "Termos do Google: só para ver no QGIS, sem baixar nem publicar os blocos."
-  },
-  {
-   "nome": "Esri Imagem de satélite (World Imagery)",
-   "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-   "max": 19,
-   "aviso": "Fonte: Esri, Maxar, Earthstar Geographics."
-  },
-  {
-   "nome": "Esri Topográfico",
-   "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
-   "max": 19,
-   "aviso": "Fonte: Esri."
-  },
-  {
-   "nome": "Esri Ruas",
-   "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
-   "max": 19,
-   "aviso": "Fonte: Esri."
-  },
-  {
-   "nome": "Esri Sombreamento do relevo",
-   "url": "https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}",
-   "max": 16,
-   "aviso": "Fonte: Esri."
-  },
-  {
-   "nome": "Bing Satélite",
-   "url": "https://ecn.t3.tiles.virtualearth.net/tiles/a{q}.jpeg?g=1",
-   "max": 19,
-   "aviso": "Termos da Microsoft: só para ver no QGIS."
-  },
-  {
    "nome": "OpenStreetMap",
    "url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
    "max": 19,
@@ -210,12 +164,6 @@
    "url": "https://tile.opentopomap.org/{z}/{x}/{y}.png",
    "max": 17,
    "aviso": "© OpenStreetMap, SRTM; estilo OpenTopoMap (CC-BY-SA)."
-  },
-  {
-   "nome": "Carto claro (bom para mapa final)",
-   "url": "https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png",
-   "max": 20,
-   "aviso": "© OpenStreetMap, © CARTO."
   },
   {
    "nome": "Sentinel-2 sem nuvem 2016 (EOX)",
@@ -2205,7 +2153,7 @@
    ],
    "titulo": "Chloris Global Biomass 2003–2019",
    "palavras": "biomassa carbono floresta estoque",
-   "descricao": "Biomassa lenhosa acima do solo por ano, em toneladas por pixel de cerca de 4,6 km (não é t/ha). Resolução grosseira: use para região, não para imóvel. Escolha o ano no ⚙.",
+   "descricao": "Biomassa lenhosa acima do solo por ano, em toneladas por pixel de cerca de 4,6 km (não é t/ha). Resolução grosseira: use para região, não para imóvel. Escolha o ano no ⚙. Licença CC BY-NC-SA 4.0: só uso não comercial.",
    "abrangencia": "mundo",
    "adicionado": "2026-12-26"
   },
@@ -2265,6 +2213,341 @@
    "descricao": "Quanto da biodiversidade original ainda resta em cada pixel (0 a 1).",
    "abrangencia": "mundo",
    "adicionado": "2026-12-26"
+  },
+  {
+   "id": "mg_ucs_estaduais",
+   "tema": "Dados estaduais (órgãos dos estados)",
+   "nome": "Unidades de conservação estaduais – MG",
+   "orgao": "SEMAD/MG",
+   "tipo": "wfs",
+   "url": "https://geoserver.meioambiente.mg.gov.br/ows",
+   "camadas": [
+    "IDE:ide_2010_mg_unidades_conservacao_estaduais_pol"
+   ],
+   "titulo": "Unidades de conservação (UCs) estaduais de Minas Gerais – IDE-Sisema",
+   "palavras": "uc unidade conservação parque estadual minas",
+   "descricao": "UCs estaduais inteiras que tocam a área (IEF).",
+   "adicionado": "2026-12-27",
+   "abrangencia": "MG",
+   "caixa": [
+    -51.05,
+    -22.93,
+    -39.85,
+    -14.23
+   ],
+   "manter_inteiras": true
+  },
+  {
+   "id": "mg_mata_atlantica_2019",
+   "tema": "Dados estaduais (órgãos dos estados)",
+   "nome": "Cobertura vegetal da Mata Atlântica 2019 – MG",
+   "orgao": "SEMAD/MG",
+   "tipo": "wfs",
+   "url": "https://geoserver.meioambiente.mg.gov.br/ows",
+   "camadas": [
+    "IDE:ide_0301_mg_cobertura_mata_atlantica_2019_lote1_pol",
+    "IDE:ide_0301_mg_cobertura_mata_atlantica_2019_lote2_pol",
+    "IDE:ide_0301_mg_cobertura_mata_atlantica_2019_lote3_pol"
+   ],
+   "titulo": "Cobertura vegetal da Mata Atlântica (2019) – IDE-Sisema",
+   "palavras": "vegetação mata atlântica cobertura remanescente minas",
+   "descricao": "Mapeamento da vegetação da Mata Atlântica mineira (3 lotes juntos).",
+   "adicionado": "2026-12-27",
+   "abrangencia": "MG",
+   "caixa": [
+    -51.05,
+    -22.93,
+    -39.85,
+    -14.23
+   ],
+   "juntar": true,
+   "pesado": true
+  },
+  {
+   "id": "mg_outorgas",
+   "tema": "Dados estaduais (órgãos dos estados)",
+   "nome": "Outorgas de uso da água (estaduais) – MG",
+   "orgao": "SEMAD/MG",
+   "tipo": "wfs",
+   "url": "https://geoserver.meioambiente.mg.gov.br/ows",
+   "camadas": [
+    "IDE:ide_2103_mg_outorgas_uso_recursos_hidricos_pto"
+   ],
+   "titulo": "Outorgas de direito de uso de recursos hídricos – IDE-Sisema",
+   "palavras": "outorga água captação poço igam minas",
+   "descricao": "Pontos de captação e lançamento outorgados pelo IGAM.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "MG",
+   "caixa": [
+    -51.05,
+    -22.93,
+    -39.85,
+    -14.23
+   ]
+  },
+  {
+   "id": "mg_declividade",
+   "tema": "Dados estaduais (órgãos dos estados)",
+   "nome": "Declividade em classes (TOPODATA) – MG",
+   "orgao": "SEMAD/MG",
+   "tipo": "wcs",
+   "url": "https://geoserver.meioambiente.mg.gov.br/ows",
+   "cobertura": "IDE:ide_0201_mg_decliv_topodata",
+   "titulo": "Declividade (classes) – IDE-Sisema",
+   "palavras": "declividade relevo app topo morro minas",
+   "descricao": "Classes de declividade de Minas Gerais (imagem, 30 m).",
+   "adicionado": "2026-12-27",
+   "abrangencia": "MG",
+   "caixa": [
+    -51.05,
+    -22.93,
+    -39.85,
+    -14.23
+   ]
+  },
+  {
+   "id": "es_ucs_estaduais",
+   "tema": "Dados estaduais (órgãos dos estados)",
+   "nome": "Unidades de conservação estaduais – ES",
+   "orgao": "IEMA/ES",
+   "tipo": "wfs",
+   "url": "https://ide.geobases.es.gov.br/geoserver/ows",
+   "camadas": [
+    "geonode:_2019_10_25_iema_ucs_estaduais"
+   ],
+   "titulo": "Unidades de conservação estaduais – IEMA (Geobases)",
+   "palavras": "uc unidade conservação parque estadual espírito santo",
+   "descricao": "UCs estaduais do Espírito Santo que tocam a área.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "ES",
+   "caixa": [
+    -41.88,
+    -21.31,
+    -28.84,
+    -17.89
+   ],
+   "manter_inteiras": true
+  },
+  {
+   "id": "es_uso_solo_2019",
+   "tema": "Dados estaduais (órgãos dos estados)",
+   "nome": "Uso do solo 2019–2020 (detalhado) – ES",
+   "orgao": "IJSN/ES",
+   "tipo": "wfs",
+   "url": "https://ide.geobases.es.gov.br/geoserver/ows",
+   "camadas": [
+    "geonode:ijsn_map_uso_solo_es_2019_20200"
+   ],
+   "titulo": "Mapeamento do uso do solo do Espírito Santo 2019–2020 – IJSN (Geobases)",
+   "palavras": "uso do solo cobertura pastagem café eucalipto espírito santo",
+   "descricao": "Uso e cobertura do solo em escala de detalhe, feito sobre ortofotos.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "ES",
+   "caixa": [
+    -41.88,
+    -21.31,
+    -28.84,
+    -17.89
+   ],
+   "pesado": true
+  },
+  {
+   "id": "es_fitofisionomia",
+   "tema": "Dados estaduais (órgãos dos estados)",
+   "nome": "Fitofisionomias da Mata Atlântica – ES",
+   "orgao": "IEMA/ES",
+   "tipo": "wfs",
+   "url": "https://ide.geobases.es.gov.br/geoserver/ows",
+   "camadas": [
+    "geonode:fitofisionomia_mt_atlantica"
+   ],
+   "titulo": "Fitofisionomia da Mata Atlântica – IEMA (Geobases)",
+   "palavras": "vegetação mata atlântica restinga floresta espírito santo",
+   "descricao": "Tipos de vegetação da Mata Atlântica capixaba.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "ES",
+   "caixa": [
+    -41.88,
+    -21.31,
+    -28.84,
+    -17.89
+   ]
+  },
+  {
+   "id": "es_mde_5m",
+   "tema": "Dados estaduais (órgãos dos estados)",
+   "nome": "Modelo digital de elevação 5 m (2007–2008) – ES",
+   "orgao": "IEMA/ES",
+   "tipo": "wcs",
+   "url": "https://ide.geobases.es.gov.br/geoserver/ows",
+   "cobertura": "geonode:iema_aerolvmto_2007_2008_mde_5m_es_w1",
+   "titulo": "Modelo Digital de Elevação (MDE) 2007–2008, 5 m – IEMA (Geobases)",
+   "palavras": "mde relevo altitude elevação 5 m espírito santo",
+   "descricao": "Relevo do aerolevantamento do IEMA, 5 m: muito mais detalhado que os de 30 m.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "ES",
+   "caixa": [
+    -41.88,
+    -21.31,
+    -28.84,
+    -17.89
+   ],
+   "pesado": true
+  },
+  {
+   "id": "go_ucs_estaduais",
+   "tema": "Dados estaduais (órgãos dos estados)",
+   "nome": "Unidades de conservação estaduais – GO",
+   "orgao": "SEMAD/GO",
+   "tipo": "wfs",
+   "url": "https://siga.meioambiente.go.gov.br/geoserver/ows",
+   "camadas": [
+    "geonode:ceuc_estadual"
+   ],
+   "titulo": "UC – Unidades de Conservação Estaduais – SEMAD Goiás (SIGA)",
+   "palavras": "uc unidade conservação parque estadual goiás",
+   "descricao": "UCs estaduais de Goiás que tocam a área.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "GO",
+   "caixa": [
+    -53.25,
+    -19.5,
+    -45.9,
+    -12.39
+   ],
+   "manter_inteiras": true
+  },
+  {
+   "id": "go_outorgas",
+   "tema": "Dados estaduais (órgãos dos estados)",
+   "nome": "Outorgas de uso da água – GO",
+   "orgao": "SEMAD/GO",
+   "tipo": "wfs",
+   "url": "https://siga.meioambiente.go.gov.br/geoserver/ows",
+   "camadas": [
+    "geonode:vw_usos_outorgados_publico"
+   ],
+   "titulo": "Usos outorgados do Estado de Goiás – SEMAD (SIGA)",
+   "palavras": "outorga água captação poço goiás",
+   "descricao": "Captações e usos de água outorgados pelo estado.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "GO",
+   "caixa": [
+    -53.25,
+    -19.5,
+    -45.9,
+    -12.39
+   ]
+  },
+  {
+   "id": "go_area_queimada_2025",
+   "tema": "Dados estaduais (órgãos dos estados)",
+   "nome": "Área queimada 2025 (MapBiomas) – GO",
+   "orgao": "SEMAD/GO",
+   "tipo": "wfs",
+   "url": "https://siga.meioambiente.go.gov.br/geoserver/ows",
+   "camadas": [
+    "geonode:cicatrizes_2025_mapbiomas"
+   ],
+   "titulo": "Área Queimada 2025 – MapBiomas Monitor do Fogo – SEMAD Goiás (SIGA)",
+   "palavras": "fogo queimada incêndio cicatriz 2025 goiás",
+   "descricao": "Cicatrizes de fogo de 2025 em Goiás.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "GO",
+   "caixa": [
+    -53.25,
+    -19.5,
+    -45.9,
+    -12.39
+   ]
+  },
+  {
+   "id": "pr_solos",
+   "tema": "Dados estaduais (órgãos dos estados)",
+   "nome": "Classes de solo – PR",
+   "orgao": "IDR-Paraná",
+   "tipo": "wfs",
+   "url": "https://geoserver.pr.gov.br/geoserver/ows",
+   "camadas": [
+    "emater:classes_solos_pol_p29192"
+   ],
+   "titulo": "Classes de Solo – IDR-Paraná (GeoServer PR)",
+   "palavras": "solo pedologia classe paraná",
+   "descricao": "Mapa de solos do Paraná.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "PR",
+   "caixa": [
+    -54.62,
+    -26.72,
+    -48.02,
+    -22.51
+   ]
+  },
+  {
+   "id": "pr_microbacias",
+   "tema": "Dados estaduais (órgãos dos estados)",
+   "nome": "Microbacias – PR",
+   "orgao": "IDR-Paraná",
+   "tipo": "wfs",
+   "url": "https://geoserver.pr.gov.br/geoserver/ows",
+   "camadas": [
+    "emater:microbacias_pol_p4674"
+   ],
+   "titulo": "Microbacias – IDR-Paraná (GeoServer PR)",
+   "palavras": "bacia microbacia hidrografia paraná",
+   "descricao": "Microbacias hidrográficas do Paraná.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "PR",
+   "caixa": [
+    -54.62,
+    -26.72,
+    -48.02,
+    -22.51
+   ]
+  },
+  {
+   "id": "pr_licenciamento",
+   "tema": "Dados estaduais (órgãos dos estados)",
+   "nome": "Licenciamentos ambientais (público) – PR",
+   "orgao": "IAT/PR",
+   "tipo": "wfs",
+   "url": "https://geoserver.pr.gov.br/geoserver/ows",
+   "camadas": [
+    "sema_iap:sqlvw_licenciamento_geo_sia_sga_publico_pto4674"
+   ],
+   "titulo": "Licenciamentos SIA e SGA – Público – IAT (GeoServer PR)",
+   "palavras": "licença licenciamento empreendimento iat paraná",
+   "descricao": "Empreendimentos com licença ambiental do IAT.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "PR",
+   "caixa": [
+    -54.62,
+    -26.72,
+    -48.02,
+    -22.51
+   ]
+  },
+  {
+   "id": "sc_nascentes_ana",
+   "tema": "Dados estaduais (órgãos dos estados)",
+   "nome": "Nascentes (ANA) – SC",
+   "orgao": "SDE/SC",
+   "tipo": "wfs",
+   "url": "https://sigsc.sc.gov.br/sigserver/SIGSC/ows",
+   "camadas": [
+    "SIGSC:ANA_nascente"
+   ],
+   "titulo": "ANA – nascentes – SIGSC Santa Catarina",
+   "palavras": "nascente água santa catarina",
+   "descricao": "Nascentes da base hidrográfica da ANA para SC.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "SC",
+   "caixa": [
+    -53.84,
+    -29.36,
+    -48.32,
+    -25.95
+   ]
   }
  ],
  "schema": 2
