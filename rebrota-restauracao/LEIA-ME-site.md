@@ -7,6 +7,18 @@ Jogo de gestão de um PRAD (viveiro, plantio, regeneração e monitoramento até
 - Exceção: ao trazer uma área real, o navegador pede imagens e mapas a três serviços públicos (Microsoft Planetary Computer, IBGE e NASA POWER). Vai só o retângulo em volta da área; o arquivo não sai do aparelho.
 - Quem serve a pasta é o Worker `geohorus-site`: rota em `rebrota-restauracao-worker.md`.
 
+## 0.9.0: ritmo, Seu Zuza, autonomia e banco de sementes
+Pedidos do Paulo (27/12): tempo mais lento, cada boneco fazendo a sua cova, um viveirista, níveis de autonomia e o banco de sementes em primeira pessoa.
+
+- **Cada um faz uma coisa por vez** (`js/turma.js`). Um ponto é uma cova, uma muda, um mourão ou uma célula de 2 x 2 m. A turma trabalha lado a lado, em fileiras (`umPorUm`, `reparte`). O ritmo de cada velocidade está em `RITMO`: segundos por cova, passo, duração do dia e quantos dias aparecem.
+- **Serviço grande passa em dias.** Quando não cabe na tela, ela escurece e aparece, por exemplo, "2 dias depois, +625 covas". Antes e depois disso, é um por um. O botão Adiantar continua.
+- **Tempo:** 45, 22, 8 ou 1,2 segundo por mês (`VEL`, em `js/tela.js`). O relógio espera a equipe. A câmera chega perto e acompanha a turma, até quem joga mexer no mapa (`pertoDaTurma`).
+- **Seu Zuza** (`js/autonomia.js`, `GUIAS.viveiro`) conduz o viveiro. É personagem fixo: não entra na folha nem muda a conta do jogo.
+- **Autonomia** (`js/autonomia.js`): um nível para a Iracema e outro para o Seu Zuza, em `G.aut`. Muito: faz e conta depois. Normal: toca a rotina e pergunta projeto, relatório, contratação e gasto acima de um quarto do caixa (mínimo de R$ 1.000). Sempre avisando: propõe e espera. Manual: não sugere, e o tempo não para por causa dele. Jogo salvo antes da 0.9 é convertido (`migra`).
+- **Banco de sementes** (`js/banco.js`): um pote por espécie, com o que há em `G.sem`. A tarja do rótulo mostra se a semente ainda está boa. Dali se manda colher, encomendar e semear. Entra pela casinha do viveiro ou pelo botão.
+- Desenhos novos: `img/banco.webp`, `pote.webp`, `maos.webp` e `zuza.webp`, feitos com IA (gemini-3-pro-image) e recortados.
+- As contas do motor não mudaram.
+
 ## 0.8.1: nem toda semente vira planta (levar também para o projeto de origem)
 
 - A tela escolhia de preferência as visitas que davam certo, e parecia que toda semente nascia. Agora mostra uma amostra sem escolha.
@@ -56,6 +68,8 @@ Jogo de gestão de um PRAD (viveiro, plantio, regeneração e monitoramento até
 |---|---|
 | `js/bonecos.js` | Desenha as pessoas da equipe (vem dos bonecos do Rebrota) |
 | `js/turma.js` | A equipe anda até o lugar e faz o serviço. Só mostra: a conta já foi feita por `regras.js`, que avisa por `R.ouvinte` |
+| `js/autonomia.js` | Os dois guias (Iracema e Seu Zuza) e quanto cada um decide sozinho |
+| `js/banco.js` | O banco de sementes por dentro, em primeira pessoa |
 | `js/projetos.js` | Os quatro projetos (4 anos, 8 anos, sem prazo e contrato de 5 anos), metas, prorrogação e conferência do relatório |
 | `js/guia.js` | O próximo passo: olha a partida e diz uma coisa só para fazer |
 | `js/relato.js` | O relatório que o jogador monta para o órgão ambiental |
