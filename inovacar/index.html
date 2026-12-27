@@ -2,40 +2,72 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Protótipos Solum · InovaCAR</title>
-<link rel="stylesheet" href="_comum/estilo-20261223.css">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Página fechada · Solum</title>
 <style>
-  main{max-width:980px;margin:0 auto;padding:1rem}
-  .grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1rem}
-  .grade .cartao{display:flex;flex-direction:column;gap:.4rem}
-  .grade .cartao .btn{margin-top:auto}
-  .d{font-size:.8rem;font-weight:800;color:var(--azul);letter-spacing:.05em}
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:grid;place-items:center;font:17px/1.5 system-ui,sans-serif;background:#f3f5f9;color:#17223a}
+main{width:min(26rem,calc(100% - 2.5rem));padding:2rem 0}
+h1{font-size:1.45rem;line-height:1.25;margin:0 0 .5rem}
+p{margin:0 0 1.25rem}
+label{display:block;font-weight:600;margin-bottom:.35rem}
+input{box-sizing:border-box;width:100%;min-height:48px;padding:.6rem .75rem;font:inherit;border:1px solid #5d6a85;border-radius:8px;background:#fff;color:#17223a}
+button{margin-top:.85rem;width:100%;min-height:48px;font:inherit;font-weight:600;border:0;border-radius:8px;background:#0c326f;color:#fff;cursor:pointer}
+button[disabled]{opacity:.65}
+:focus-visible{outline:3px solid #d08a00;outline-offset:2px}
+#aviso{margin:.9rem 0 0;min-height:1.5em;color:#8a2412}
+@media (prefers-color-scheme:dark){body{background:#111724;color:#e6ebf5}input{background:#1b2436;color:#e6ebf5;border-color:#8b9abb}button{background:#9dbcf5;color:#0b1a36}#aviso{color:#ffb4a2}}
 </style>
 </head>
 <body>
-<header class="topo"><span class="marca">SOLUM</span><h1>Protótipos para o InovaCAR · Ciclo 1 (Edital Enap 299/2026)</h1>
-<div class="acess"><button onclick="SolumAcess.menos()" aria-label="Diminuir texto">A−</button><button onclick="SolumAcess.mais()" aria-label="Aumentar texto">A+</button><button onclick="SolumAcess.contraste()" aria-label="Alto contraste">◐</button></div></header>
 <main>
-<p>Três protótipos, um para cada desafio, todos com dados públicos reais. Município de demonstração: <b>Correntes/PE</b> (troque quando soubermos o município da associação). Inscrições até <b>22/01/2027</b>; resultado final até 26/02/2027 (cronograma atualizado em 08/12/2026).</p>
-<div class="cartao"><b>O problema em um número</b><p>Em Alagoas, 86 % dos cadastros do CAR já tiveram a análise iniciada, mas cerca de 80 % deles estão parados esperando o produtor responder. No país são cerca de 1,3 milhão de cadastros nessa fila (CPI/PUC-Rio, "Onde Estamos 2026", dados de novembro de 2026).</p></div>
-<div class="grade">
-  <div class="cartao"><span class="d">DESAFIO 1 · RETIFICAÇÃO</span><h2 style="margin:.1rem 0">Solum Retifica</h2>
-    <p>O produtor recebe o aviso por WhatsApp ou SMS em linguagem simples, entende a pendência com áudio e resolve: concorda, ajusta a divisa no mapa ou no GPS, ou contesta com prova. Acerta com o vizinho, o celular confere o desenho sem internet (APP em metros, sem contar área em dobro) e envia o pacote. Módulo para o Meu Imóvel Rural.</p>
-    <p class="pequeno">6 sobreposições reais entre pequenos imóveis + APP sem mata · novo na v2: Avisos, Tradutor de pendências e Conferência sem internet.</p>
-    <a class="btn" href="D1_solum_retifica/index.html">Abrir o app →</a></div>
-  <div class="cartao"><span class="d">DESAFIO 2 · BASES DE REFERÊNCIA</span><h2 style="margin:.1rem 0">Mapa de Consenso</h2>
-    <p>Três mapas abertos votam pixel a pixel. Onde concordam, a referência é confiável; onde discordam, a analista olha. A régua de 2008 (Hansen) aponta perda de floresta depois de 22/07/2008, e a fila ordena os imóveis por prioridade.</p>
-    <p class="pequeno">ESA 2021 × ESA 2020 × FBDS · 150 pontos de validação para campo.</p>
-    <a class="btn" href="D2_mapa_consenso/index.html">Abrir o mapa →</a></div>
-  <div class="cartao"><span class="d">DESAFIO 3 · ACESSO AOS DADOS</span><h2 style="margin:.1rem 0">CAR por Recorte</h2>
-    <p>Consulta o CAR por município, por ponto ou por retângulo, com filtros antes de baixar, e entrega GeoJSON ou CSV por uma API aberta que responde em milissegundos, sem baixar o estado inteiro.</p>
-    <p class="pequeno">10 municípios de PE e AL já recortados.</p>
-    <a class="btn" href="D3_car_por_recorte/index.html">Abrir a consulta →</a></div>
-</div>
-<div class="cartao"><b>Como os três se ligam</b><p>Um núcleo de dados por município. O Recorte (D3) entrega os imóveis e vizinhos; o Consenso (D2) diz o que tem no terreno e onde há dúvida; o Retifica (D1) leva isso ao produtor, e as fotos e trilhas de campo voltam para validar o mapa.</p></div>
+<h1>Esta página é fechada</h1>
+<p>Digite a senha que você recebeu. Este aparelho lembra dela nas próximas vezes.</p>
+<form id="f">
+<label for="c">Senha</label>
+<input id="c" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+<button id="b">Abrir</button>
+</form>
+<p id="aviso" role="status"></p>
 </main>
-<script src="_comum/acess.js"></script>
+<script>
+(function(){
+var COFRE={"sal": "k7tmrMs2kwSX1eQ/6IVifw==", "iter": 600000, "iv": "2c+FLVF/KwRFMsdT", "d": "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"},CH='solum_inovacar_chave',$=function(i){return document.getElementById(i)};
+function de(s){return Uint8Array.from(atob(s),function(x){return x.charCodeAt(0)})}
+function para(b){return btoa(String.fromCharCode.apply(null,new Uint8Array(b)))}
+function le(){try{return localStorage.getItem(CH)}catch(e){return null}}
+function guarda(v){try{v?localStorage.setItem(CH,v):localStorage.removeItem(CH)}catch(e){}}
+// a senha não é guardada; só a chave que sai dela
+async function derivar(senha){
+  var s=senha.trim().toLowerCase().replace(/\s+/g,'-');
+  var k=await crypto.subtle.importKey('raw',new TextEncoder().encode(s),'PBKDF2',false,['deriveBits']);
+  return crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:de(COFRE.sal),iterations:COFRE.iter},k,256);
+}
+async function abrir(raw){
+  var k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']),z;
+  try{z=await crypto.subtle.decrypt({name:'AES-GCM',iv:de(COFRE.iv)},k,de(COFRE.d))}catch(e){throw new Error('senha')}
+  return new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+}
+async function tentar(obter,lembrada){
+  $('b').disabled=true;$('aviso').textContent='Abrindo…';
+  try{
+    if(!(window.crypto&&crypto.subtle&&window.DecompressionStream))throw new Error('navegador');
+    var raw=await obter(),h=await abrir(raw);
+    guarda(para(raw));document.open();document.write(h);document.close();
+  }catch(e){
+    $('b').disabled=false;
+    if(e.message==='senha'){guarda(null);$('aviso').textContent=lembrada?'':'Senha não confere. Veja se digitou inteira.'}
+    else if(e.message==='navegador')$('aviso').textContent='Este navegador é antigo demais. Abra no Chrome, Edge ou Safari atualizado.';
+    else $('aviso').textContent='Não consegui abrir. Recarregue a página e tente de novo.';
+  }
+}
+$('f').addEventListener('submit',function(e){e.preventDefault();var s=$('c').value;
+  if(!s.trim()){$('aviso').textContent='Digite a senha.';return}
+  tentar(function(){return derivar(s)},false)});
+var g=le(); if(g)tentar(async function(){return de(g)},true);
+})();
+</script>
 </body>
 </html>
