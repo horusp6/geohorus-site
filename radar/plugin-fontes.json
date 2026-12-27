@@ -146,30 +146,6 @@
  ],
  "mapas_fundo": [
   {
-   "nome": "Esri Imagem de satélite (World Imagery)",
-   "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-   "max": 19,
-   "aviso": "Fonte: Esri, Maxar, Earthstar Geographics."
-  },
-  {
-   "nome": "Esri Topográfico",
-   "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
-   "max": 19,
-   "aviso": "Fonte: Esri."
-  },
-  {
-   "nome": "Esri Ruas",
-   "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
-   "max": 19,
-   "aviso": "Fonte: Esri."
-  },
-  {
-   "nome": "Esri Sombreamento do relevo",
-   "url": "https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}",
-   "max": 16,
-   "aviso": "Fonte: Esri."
-  },
-  {
    "nome": "OpenStreetMap",
    "url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
    "max": 19,
@@ -180,12 +156,6 @@
    "url": "https://tile.opentopomap.org/{z}/{x}/{y}.png",
    "max": 17,
    "aviso": "© OpenStreetMap, SRTM; estilo OpenTopoMap (CC-BY-SA)."
-  },
-  {
-   "nome": "Carto claro (bom para mapa final)",
-   "url": "https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png",
-   "max": 20,
-   "aviso": "© OpenStreetMap, © CARTO."
   },
   {
    "nome": "Sentinel-2 sem nuvem 2016 (EOX)",
