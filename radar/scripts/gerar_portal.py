@@ -2,7 +2,7 @@
 """Gera as páginas do portal que leem listas em JSON: concursos.html, eventos.html, events.html, ferramentas.html,
 tools.html, tendencias.html e trends.html. Também atualiza o menu do Radar em vagas.html e cursos.html
 (entre as marcas <!-- menu --> e <!-- /menu -->). Não editar as páginas geradas à mão: mexer aqui.
-Uso: python3 -I radar/scripts/gerar_portal.py   e depois   python3 -I radar/scripts/gerar_jobs.py"""
+Uso: python3 -I radar/scripts/gerar_portal.py, depois gerar_jobs.py e por último gerar_listas.py (que grava as listas dentro do HTML)."""
 import html
 import json
 import re
@@ -226,6 +226,7 @@ def pagina(p):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap">
 <style>{CSS}</style>
+<!--DADOS--><!--/DADOS-->
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -245,8 +246,8 @@ def pagina(p):
   <div class="busca"><input type="search" id="busca" placeholder="{e(p['busca'])}" aria-label="{e(p['busca'])}"></div>
 {filtros}
   <p id="total" role="status"></p>
-  <div id="lista"></div>
-  <noscript><p class="aviso">{t('Esta lista precisa do JavaScript ligado no navegador.', 'This list needs JavaScript turned on in your browser.')}</p></noscript>
+  <div id="lista"><!--LISTA:lista--><!--/LISTA--></div>
+  <noscript><p class="aviso">{t('A busca e os filtros precisam do JavaScript ligado no navegador.', 'Search and filters need JavaScript turned on in your browser.')}</p></noscript>
   <p class="aviso">{p['aviso']}</p>{'' if en else EMAIL}
 </main>
 <footer><div class="wrap">

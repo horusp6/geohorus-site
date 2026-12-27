@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Gera radar/jobs.html (vagas em inglês, geohorus.com/radar/jobs.html) a partir de radar/vagas.html.
 Só troca os textos fixos; os cartões saem do vagas.js, que lê os campos *_en do vagas.json.
-Uso: python3 -I radar/scripts/gerar_jobs.py   (rodar sempre que mexer em radar/vagas.html)"""
+Uso: python3 -I radar/scripts/gerar_jobs.py   (rodar sempre que mexer em radar/vagas.html; depois, gerar_listas.py)"""
 import json
 import re
 from pathlib import Path
 
 R = Path(__file__).resolve().parents[1]
 e = (R / "vagas.html").read_text(encoding="utf-8")
+# as listas gravadas no HTML saem daqui e voltam no idioma certo com o gerar_listas.py
+e = re.sub(r"(<!--(LISTA:\w+|DADOS)-->).*?(<!--/(?:LISTA|DADOS)-->)", r"\1\3", e, flags=re.S)
 
 
 def troca(a, b):

@@ -9,7 +9,7 @@ on:
   workflow_dispatch:      # botão "Run workflow" para rodar na hora
 
 permissions:
-  contents: write # gravar só o radar/novidades.json e as páginas por estado do mapa (mapa-editais/??.html e index.html)
+  contents: write # gravar só o radar/novidades.json, as páginas por estado do mapa (mapa-editais/??.html e index.html), as listas do Radar (radar/*.html) e o sitemap.xml
   issues: write   # abrir um aviso (issue) quando aparecer edital novo para conferir; nada entra no mapa sozinho
 
 concurrency:
@@ -57,6 +57,10 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Mapa de editais: páginas por estado de $(date -u +%Y-%m-%d)"
           git push
+      - name: Listas dentro das páginas do Radar e mapa do site (o que venceu sai)
+        run: |
+          git pull --rebase --quiet origin "$GITHUB_REF_NAME" || true
+          bash radar/scripts/gravar_listas.sh
       - name: Avisar edital novo para conferir (no máximo 3 por dia)
         env:
           GH_TOKEN: ${{ github.token }}
