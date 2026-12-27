@@ -9,7 +9,7 @@ const M = raiz.PradMotor, R = raiz.PradRegras, X0 = 40, X1 = 60, Y0 = 2, Y1 = 22
 const dentro = (x, y) => x >= X0 && x < X1 && y >= Y0 && y < Y1;
 
 function novo() {
-  const G = R.novo({semente: 4, dinheiro: 5000, valor: 9000}), E = G.E = M.criar({semente: 4, mes: 11, leucena: false});
+  const G = R.novo({semente: 4, dinheiro: 5000, valor: 9000}), E = G.E = M.criar({semente: 4, mes: 11, leucena: false, manchas: false});
   E.t = 2; E.cerca = true; E.gado = false; E.palicada = true; E.gully = []; E.lote = [X0, Y0, X1, Y1];
   for (let c = 0; c < 2500; c++) { const x = c % 50 * 2 + 1, y = (c / 50 | 0) * 2 + 1, d = dentro(x, y); if (E.zona[c] === 'mata' && !d) E.zona[c] = 'encosta'; if (d) { E.zona[c] = 'mata'; E.fert[c] = .38; E.comp[c] = .5; E.cap[c] = .82; } E.eros[c] = 0; }
   let k = 0; E.arv = E.arv.filter(t => !dentro(t.x, t.y) || (t.h > .25 && t.h < .9 && k++ < 9)); E.ninhos = [{x: 63, y: 14, f: .75, visto: 0}];
