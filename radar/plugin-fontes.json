@@ -146,30 +146,6 @@
  ],
  "mapas_fundo": [
   {
-   "nome": "Google Satélite",
-   "url": "https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}",
-   "max": 20,
-   "aviso": "Termos do Google: só para ver no QGIS, sem baixar nem publicar os blocos."
-  },
-  {
-   "nome": "Google Híbrido (satélite + nomes)",
-   "url": "https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}",
-   "max": 20,
-   "aviso": "Termos do Google: só para ver no QGIS, sem baixar nem publicar os blocos."
-  },
-  {
-   "nome": "Google Mapa",
-   "url": "https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}",
-   "max": 20,
-   "aviso": "Termos do Google: só para ver no QGIS, sem baixar nem publicar os blocos."
-  },
-  {
-   "nome": "Google Relevo",
-   "url": "https://mt1.google.com/vt/lyrs=p&x={x}&y={y}&z={z}",
-   "max": 20,
-   "aviso": "Termos do Google: só para ver no QGIS, sem baixar nem publicar os blocos."
-  },
-  {
    "nome": "Esri Imagem de satélite (World Imagery)",
    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
    "max": 19,
@@ -192,12 +168,6 @@
    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}",
    "max": 16,
    "aviso": "Fonte: Esri."
-  },
-  {
-   "nome": "Bing Satélite",
-   "url": "https://ecn.t3.tiles.virtualearth.net/tiles/a{q}.jpeg?g=1",
-   "max": 19,
-   "aviso": "Termos da Microsoft: só para ver no QGIS."
   },
   {
    "nome": "OpenStreetMap",
