@@ -104,6 +104,25 @@ function manchas(E) { const S = E.solo = new Array(NC).fill(0), campo = [1, 2, 3
   for (let c = 0; c < NC; c++) { const s = SOLOS[S[c]]; if (!S[c] && E.zona[c] === 'fora') continue; E.fert[c] = cl(E.fert[c] + s.fert, .05, .85); E.comp[c] = cl(E.comp[c] + s.comp, .05, 1); if (!E.real) E.cap[c] = cl(E.cap[c] * (s.capim < 1 ? .5 + s.capim / 2 : 1), .05, 1); } return E; }
 const soloEm = (E, c) => SOLOS[E.solo ? E.solo[c] : 0];
 
+/* ---------- relevo ----------
+   Cada sítio tem o seu: morro na mata, um ombro na encosta, a grota do rasgo de erosão e a baixa da nascente. Presos à semente; formas do jogo [N].
+   Área real: a altura vem do modelo de elevação lido no satélite. Fica fora de E de propósito, porque dá para refazer sempre igual.
+   umi: quanto o lugar guarda de água em relação à média da parte (topo seca antes, baixa junta) · decl: declive, em metro por metro */
+const SITIO = {x0: -26, y0: -26, x1: 126, y1: 118};
+const liso = (a, b, v) => { v = cl((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
+function alturaSitio(b, x, y) { if (y > 100) return y < 108.5 ? -.8 : -.8 + 2.6 * liso(108.5, 118, y); const q = k => ruido(b + 5000, k, 0), sino = (cx, cy, rx, ry) => Math.exp(-(((x - cx) / rx) ** 2) - ((y - cy) / ry) ** 2), some = 1 - liso(74, 97, y);
+  let h = 13 * Math.pow(cl(1 - y / 104, 0, 1.24), 1.15); h += (7 + 4 * q(1)) * sino(70 + 22 * q(2), 2 + 16 * q(3), 25, 22) + (4 + 3 * q(4)) * sino(12 + 20 * q(5), 26 + 12 * q(6), 17, 15) - 2.6 * sino(16, 78, 24, 17) * liso(40, 70, y);
+  h += some * ((ruido(b + 5100, x / 23 + 9, y / 23 + 9) - .5) * 5.5 + (ruido(b + 5200, x / 9 + 9, y / 9 + 9) - .5) * 1.1); const eixo = 62 + (y - 30) * .09 + 2.4 * Math.sin(y / 9), d = (x - eixo) / (6 + y * .03); return h - 3 * Math.exp(-d * d) * liso(14, 36, y) * (1 - liso(66, 92, y)); }
+const _rel = new WeakMap();
+function relevo(E) { let R = _rel.get(E); if (R) return R; const T = E.real;
+  if (T) { let a = 1e9, b = -1e9; for (const v of T.alt) { a = Math.min(a, v); b = Math.max(b, v); } R = {a: T.alt, x0: -T.jan, y0: -T.jan, pas: T.pas, w: T.nj, h: T.nj}; }
+  else { const w = SITIO.x1 - SITIO.x0 + 1, h = SITIO.y1 - SITIO.y0 + 1, a = new Float32Array(w * h); for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) a[j * w + i] = alturaSitio(E.base, SITIO.x0 + i, SITIO.y0 + j); R = {a, x0: SITIO.x0, y0: SITIO.y0, pas: 1, w, h}; }
+  R.min = 1e9; R.max = -1e9; for (const v of R.a) { if (v < R.min) R.min = v; if (v > R.max) R.max = v; }
+  R.alt = (x, y) => { const u = cl((x - R.x0) / R.pas, 0, R.w - 1.001), v = cl((y - R.y0) / R.pas, 0, R.h - 1.001), i = u | 0, j = v | 0, f = u - i, g = v - j, c = j * R.w + i, a = R.a; return (a[c] * (1 - f) + a[c + 1] * f) * (1 - g) + (a[c + R.w] * (1 - f) + a[c + R.w + 1] * f) * g; };
+  const cota = R.cota = new Float32Array(NC), decl = R.decl = new Float32Array(NC), umi = R.umi = new Float32Array(NC); for (let c = 0; c < NC; c++) { const x = c % N * 2 + 1, y = (c / N | 0) * 2 + 1, h = cota[c] = R.alt(x, y); decl[c] = Math.hypot(R.alt(x + 2, y) - R.alt(x - 2, y), R.alt(x, y + 2) - R.alt(x, y - 2)) / 4; let m = 0; for (let k = 0; k < 8; k++) m += R.alt(x + 12 * Math.cos(k * .785), y + 12 * Math.sin(k * .785)) / 8; umi[c] = 1 + cl((m - h) / 2.5, -1, 1) * .14; }
+  for (const z of [...Object.keys(ZONAS), 'fora']) { let t = 0, n = 0; for (let c = 0; c < NC; c++) if (E.zona[c] === z) { t += umi[c]; n++; } if (n) for (let c = 0; c < NC; c++) if (E.zona[c] === z) umi[c] *= n / t; }
+  _rel.set(E, R); return R; }
+
 /* ---------- utilidades ---------- */
 function rng(E) { let t = (E.sem = (E.sem + 0x6D2B79F5) | 0); t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }
 const cl = (v, a, b) => v < a ? a : v > b ? b : v;
@@ -231,7 +250,7 @@ function fatores(E, t) { // o que está ajudando ou freando esta planta agora
   // capim: coroa limpa só o entorno; o capim em volta ainda pesa (altura x 0,56 em B03; abafada x 0,3 em C49)
   const g = E.cap[c], co = E.coroa[c]; F.capim = 1 - peq * g * (co > .3 ? .52 : .9);
   // água
-  const so = soloEm(E, c), cap = ZONAS[z].cap, W = E.chuva >= ETP ? 1 : cl((E.agua[z] / cap * .75 + E.chuva / ETP * .5) * so.agua, 0, 1), grande = cl(h / 5, 0, 1);
+  const so = soloEm(E, c), cap = ZONAS[z].cap, W = E.chuva >= ETP ? 1 : cl((E.agua[z] / cap * .75 + E.chuva / ETP * .5) * so.agua * relevo(E).umi[c], 0, 1), grande = cl(h / 5, 0, 1);
   let fa = .3 + .7 * W; fa = fa + (1 - fa) * (grande * .6 + s.seca * .12 + (t.hg > 0 ? .2 : 0)); if (t.rg > 0) fa = Math.max(fa, .85); F.agua = cl(fa, 0, 1);
   const e = E.enc[z]; if (e > 0) { const pen = s.enc >= 2 ? 0 : s.enc >= 1.5 ? .35 : s.enc >= 1 ? .4 : .8; F.enc = 1 - pen * e; } else F.enc = 1;
   if (z === 'brejo' && s.enc < 1) F.enc = Math.min(F.enc, .6);
@@ -266,7 +285,7 @@ function passo(E, op) {
     if (E.coroa[c] > 0) E.coroa[c] = Math.max(0, E.coroa[c] - (E.chuva > 100 ? .3 : .12));
     // solo
     const nu = 1 - Math.max(E.cap[c], E.cob[c] * .9, vd);
-    if (z === 'encosta') { const chu = E.chuva > 180 ? 1 : 0; E.eros[c] = cl(E.eros[c] + (nu > .6 ? .03 * chu : 0) * (E.palicada ? .08 : 1) - (E.cob[c] > .5 || E.cap[c] > .6 ? .008 : 0) - (E.palicada ? .012 : 0), 0, 1); }
+    if (z === 'encosta') { const chu = E.chuva > 180 ? 1 : 0; E.eros[c] = cl(E.eros[c] + (nu > .6 ? .03 * chu * cl(relevo(E).decl[c] / .16, .6, 1.5) : 0) * (E.palicada ? .08 : 1) - (E.cob[c] > .5 || E.cap[c] > .6 ? .008 : 0) - (E.palicada ? .012 : 0), 0, 1); }
     E.comp[c] = cl(E.comp[c] + (E.gado ? .004 : -.0015 * (1 + E.cob[c])), .05, 1);
     E.fert[c] = cl(E.fert[c] + .0012 * E.cob[c] - .002 * E.eros[c], .05, .85);
     if (vd) { const V = VERDES[E.av[z].k]; E.fert[c] = cl(E.fert[c] + V.fert * vd, .05, .85); E.comp[c] = cl(E.comp[c] - (E.av[z].k === 'guandu' ? .014 : .006) * vd, .05, 1); }
@@ -469,6 +488,6 @@ const r2 = v => typeof v === 'number' ? +v.toFixed(2) : v;
 function exportar(E) { const o = {}; for (const k in E) if (!['arv', 'mortas'].includes(k)) o[k] = E[k] instanceof Float32Array ? Array.from(E[k], v => Math.round(v * 100)) : E[k]; const pa = t => CAMPOS.map(k => t[k] === undefined || t[k] === 0 || t[k] === '' ? 0 : r2(t[k])); o.arv = E.arv.map(pa); o.mortas = E.mortas.slice(-900).map(pa); return JSON.stringify(o); }
 function importar(s) { const o = typeof s === 'string' ? JSON.parse(s) : s; for (const k of ['cap', 'comp', 'fert', 'eros', 'coroa', 'luzC', 'cob']) o[k] = Float32Array.from(o[k], v => v / 100); const un = v => a => { const t = {v, L: 1, fx: 1, lim: '', sec: 0}; CAMPOS.forEach((k, i) => t[k] = a[i] === undefined ? 0 : a[i]); if (!t.via) t.via = ''; return t; }; o.arv = o.arv.map(un(1)); o.mortas = o.mortas.map(un(0)); o.visitas = o.visitas || []; if (o.base == null) o.base = o.sem; o.prim = o.prim || {}; luz(o); return o; }
 
-const API = {CAI, cortar, PAR, VERDES, verdeEm, SOLOS, soloEm, manchas, plantavel, area, mist, temPar, SP, NATIVAS, DA_MATA, ZONAS, FAUNA, N, CEL, LADO, CHUVA, criar, passo, luz, luzPlanta, fatores, altura, areaCopa, medir, parcela, acoes, covas, plantar, semear, exportar, importar, zonaDe, cel, rng, pick, poisson, cl};
+const API = {CAI, relevo, cortar, PAR, VERDES, verdeEm, SOLOS, soloEm, manchas, plantavel, area, mist, temPar, SP, NATIVAS, DA_MATA, ZONAS, FAUNA, N, CEL, LADO, CHUVA, criar, passo, luz, luzPlanta, fatores, altura, areaCopa, medir, parcela, acoes, covas, plantar, semear, exportar, importar, zonaDe, cel, rng, pick, poisson, cl};
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else raiz.PradMotor = API;
 })(typeof self !== 'undefined' ? self : this);

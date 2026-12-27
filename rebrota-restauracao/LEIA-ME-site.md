@@ -2,10 +2,20 @@
 
 Jogo de gestão de um PRAD (viveiro, plantio, regeneração e monitoramento até o ano 20), irmão do **Rebrota** (`rebrota/`).
 
-- Origem: "Mata de Volta" 0.3 (23/12/2026). Aqui é a versão **0.8.1**; por enquanto esta pasta é o único lugar do código no GitHub.
+- Origem: "Mata de Volta" 0.3 (23/12/2026). Aqui é a versão **0.10.0**; por enquanto esta pasta é o único lugar do código no GitHub.
 - O jogo não usa servidor, não pede cadastro e não manda dados: o progresso fica no navegador (localStorage: `prad-gestao-1` a partida, `prad-gestao-real-1` a área real, `prad-jogador` os pontos, o nível e os equipamentos).
 - Exceção: ao trazer uma área real, o navegador pede imagens e mapas a três serviços públicos (Microsoft Planetary Computer, IBGE e NASA POWER). Vai só o retângulo em volta da área; o arquivo não sai do aparelho.
 - Quem serve a pasta é o Worker `geohorus-site`: rota em `rebrota-restauracao-worker.md`.
+
+## 0.10.0: relevo e giro da vista
+Pedido do Paulo (27/12): terreno com relevo, porque estava tudo plano, e girar a tela.
+
+- **Relevo** (`relevo` em `js/motor.js`): cada sítio tem morro, ombro de encosta, grota e baixada, presos à semente da partida. Formas do jogo, não de um lugar real. Fica fora do estado `E`, então o jogo salvo não muda. Na área real a altura vem do Copernicus DEM, em escala verdadeira.
+- **O que o relevo muda na conta** (números do jogo): no alto a terra seca antes e na baixa a água junta (até uns 15% em volta da média da parte); na ladeira sem planta a enxurrada cava mais. Simulação dos seis projetos com três sorteios: todas as metas cumpridas.
+- **Desenho** (`js/vista.js`): o chão é pintado visto de cima (`chao`), recebe a sombra do relevo (`relevar`) e é assentado no terreno em quadros (`assenta`). Por isso girar não repinta nada. A projeção é `isometrica()`, com `gira` e `volta` para passar do terreno à vista e de volta.
+- **Girar:** botão com bússola (um oitavo de volta por toque; a agulha vermelha é o norte), torcer com dois dedos, arrastar com o botão direito, teclas Q e E. No passo a passo fica parado. A foto do relatório sai sempre do mesmo lado.
+- Árvore de fora da área que ficaria na frente do plantio aparece quase transparente (`tapa`).
+- **Mapa Relevo:** cor pela altura, curvas de nível e declive médio.
 
 ## 0.9.0: ritmo, Seu Zuza, autonomia e banco de sementes
 Pedidos do Paulo (27/12): tempo mais lento, cada boneco fazendo a sua cova, um viveirista, níveis de autonomia e o banco de sementes em primeira pessoa.
