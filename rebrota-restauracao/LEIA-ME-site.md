@@ -2,10 +2,26 @@
 
 Jogo de gestão de um PRAD (viveiro, plantio, regeneração e monitoramento até o ano 20), irmão do **Rebrota** (`rebrota/`).
 
-- Origem: "Mata de Volta" 0.3 (23/12/2026). Aqui é a versão **0.4.0**; por enquanto esta pasta é o único lugar do código no GitHub.
+- Origem: "Mata de Volta" 0.3 (23/12/2026). Aqui é a versão **0.5.0**; por enquanto esta pasta é o único lugar do código no GitHub.
 - O jogo não usa servidor, não pede cadastro e não manda dados: o progresso fica no navegador (localStorage, chave `prad-gestao-1`; a área real usa outra, `prad-gestao-real-1`).
 - Exceção: ao trazer uma área real, o navegador pede imagens e mapas a três serviços públicos (Microsoft Planetary Computer, IBGE e NASA POWER). Vai só o retângulo em volta da área; o arquivo não sai do aparelho.
 - Quem serve a pasta é o Worker `geohorus-site`: rota em `rebrota-restauracao-worker.md`.
+
+## 0.5.0: equipe em campo, metas, relatório e guia (levar também para o projeto de origem)
+| Arquivo novo | O que faz |
+|---|---|
+| `js/bonecos.js` | Desenha as pessoas da equipe (vem dos bonecos do Rebrota) |
+| `js/turma.js` | A equipe anda até o lugar e faz o serviço. Só mostra: a conta já foi feita por `regras.js`, que avisa por `R.ouvinte` |
+| `js/projetos.js` | Os quatro projetos (4 anos, 8 anos, sem prazo e contrato de 5 anos), metas, prorrogação e conferência do relatório |
+| `js/guia.js` | O próximo passo: olha a partida e diz uma coisa só para fazer |
+| `js/relato.js` | O relatório que o jogador monta para o órgão ambiental |
+
+- **Solo em manchas** (`motor.js`, `SOLOS` e `manchas`): terra comum, areia, barro, terra preta e cascalho mudam água, fertilidade, compactação e vigor. Para o solo antigo, todo igual: `M.criar({manchas: false})`. Jogo salvo antes da 0.5 continua como era.
+- **Testes no ponto tocado** (`R.diagnosticar(G, z, k, {x, y})`): mede em volta do ponto, e o resultado da parte é a média dos pontos. Sem o ponto, vale a média da parte, como antes.
+- **Tempo**: 15, 8, 3 ou 0,9 segundo por mês (`VEL`, em `tela.js`). O tempo espera a equipe terminar.
+- **Mapas de destaque** (`V.modo`, em `vista.js`): solo, crescimento, sintropia, bichos, capim, água, sombra, fertilidade, solo duro, nascidas e por baixo da copa.
+- **Números do jogo, não de norma**: metas, prazos, preços, diárias, jeitos das pessoas e efeito de cada solo.
+- O relatório traz escrito que não vale como documento oficial.
 
 ## 0.4.0: jogar com uma área real (levar também para o projeto de origem)
 A pessoa escolhe um KML/KMZ do Google Earth. O jogo lê os satélites, mostra o diagnóstico e monta **um hectare** daquela área.
