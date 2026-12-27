@@ -16,8 +16,6 @@ const TESTES = {
 };
 const T = {solo: ['Análise de solo', 'mostra se a terra é boa e a dose de adubo'], comp: ['Trincheira', 'mostra se a raiz consegue descer'], agua: ['Água no inverno', 'mostra onde a muda afoga'], regen: ['Contar plantinhas', 'mostra se a mata já volta sozinha']};
 const faltas = (G, z) => Object.keys(T).filter(k => !G.diag[z][k]);
-/* de quem é cada assunto: quem joga assume um de cada vez */
-const ASSUNTO = {terra: ['Diagnóstico', 't-trado'], plano: ['O que fazer', 't-placa'], preparo: ['Preparar a terra', 't-enxada'], mudas: ['Mudas e viveiro', 't-saco3'], plantio: ['Plantar', 't-muda3'], cuidar: ['Cuidado', 't-regador'], conta: ['Relatórios e contas', 't-bandeirola']};
 const capRec = (G, q) => { const C = G.cuid || {}, v = Z.map(z => C['cap_' + z]).filter(a => a != null); return v.length ? Math[q || 'max'](...v) : null; };
 /* as partes onde o capim passou do ponto: uma só, ou a área toda */
 const capimEm = (G, lim) => { const l = Z.filter(z => M.medir(G.E, z).capim > lim); return l.length === 1 && Z.length > 1 ? l[0] : 'tudo'; };
@@ -30,7 +28,7 @@ function passo(G, o) {
   if (G.fase === 'diag' || G.fase === 'plano') { const z = Z.find(q => !G.plano[q].metodo || (R.plantaEm(G, q) || G.plano[q].metodo === 'muvuca') && G.plano[q].mix.length < 3); if (z || G.fase === 'plano') return P('plano', 'plano', 2, G.fase === 'plano' ? 'Corrija e envie de novo' : 'Decidir o que fazer em cada parte', G.fase === 'plano' ? `O órgão pediu: ${(G.exig || [])[0] || 'ajustes'}` : 'Com o diagnóstico na mão, dá para saber onde plantar tudo, onde só completar e onde a mata volta sozinha.', 'Montar o projeto', 'irplano', {k: z || Z[0]}); return P('plano', 'enviar', 2, 'Enviar o projeto', `Tudo escolhido. O órgão ambiental responde em ${G.proj && G.proj.ligeiro ? 'um mês' : 'até dois meses'}.`, 'Enviar ao órgão', 'enviar'); }
   if (E.gado && !E.cerca && cab('cercar')) return P('preparo', 'cercar', 3, 'Cercar a área', 'O gado come e pisa tudo o que nasce. Sem cerca, plantar é perder muda.', 'Mandar cercar', 'agirz', {k: 'cercar', z: 'tudo'});
   const sabe = (h, n) => Object.keys(G.eq).some(k => k !== 'voce' && (G.eq[k].h[h] || 0) >= n), noViv = G.lotes.length || G.ped.length || Object.keys(R.falta(G)).length;
-  if (!mk && !sabe('viveiro', 2) && G.fase !== 'campo' && !(G.proj && G.proj.ligeiro) && noViv) return P('mudas', 'viveirista', 4, 'Chamar alguém para o viveiro', 'Regar, semear e cuidar das mudas todo mês pede quem saiba. Você só paga os dias trabalhados.', 'Ver quem sabe', 'irequipe', {k: 'viveiro'});
+  if (!mk && !sabe('viveiro', 2) && G.fase !== 'campo' && !(G.proj && G.proj.ligeiro) && noViv) return P('mudas', 'viveirista', 4, 'Chamar ajuda para o viveiro', 'O Seu Zuza conduz, mas regar, semear e cuidar todo mês pede mais um par de mãos. Você só paga os dias trabalhados.', 'Ver quem sabe', 'irequipe', {k: 'viveiro'});
   if (mk) { const r = G.moni[G.moni.length - 1]; return r && E.t - r.t <= 2 ? P('conta', 'relatorio', 7, `Relatório de ${mk} meses`, 'A medição está pronta. Conte ao órgão o que foi feito, o que deu errado e o que vem agora.', 'Montar o relatório', 'irrel') : P('conta', 'medir', 7, 'Medir a área', `Está na hora do relatório de ${mk} meses. A equipe mede faixas sorteadas da área.`, 'Ir medir', 'irrel'); }
   const sol = G.lotes.some(l => l.pronta && !l.rust && !l.rt), prontas = G.lotes.filter(l => l.pronta && l.rust).reduce((a, l) => a + l.n, 0), vagas = Z.reduce((a, z) => a + R.vagas(G, z).length, 0), rm = M.medir(E), pode = G.fase === 'aprov' || G.fase === 'campo';
   const solta = () => { if (pula('descompactar') || R.idade(G) > 30) return null; const zs = Z.filter(q => R.duras(G, q).length > 20), z = zs.length === 1 ? zs[0] : 'tudo'; if (!zs.length || !mudasVem) return null; const b = R.orcarAcao(G, 'descompactar', z); if (b.nao || b.total > G.din * .3 || G.din - b.total < (G.proj && G.proj.ligeiro ? 1500 : 5000)) return null; return P('preparo', 'descompactar', 3, 'Soltar o chão duro', 'Ali a terra está socada. A raiz bate, entorta e a muda não vai para a frente.', 'Mandar soltar', 'agirz', {k: 'descompactar', z}); };
@@ -76,6 +74,6 @@ function trilha(G) { const h = G.feito || {}, todos = k => Z.every(z => G.diag[z
   ]; }
 /* terra pobre pede a que mais aduba; senão, a que dá colheita */
 function qualVerde(G, l) { const f = Z.reduce((a, z) => a + R.zE(G, z, 'fert'), 0) / Z.length; return f < .3 && l.includes('porco') ? 'porco' : l.includes('amendoim') && G.E.mes <= 6 ? 'amendoim' : l[0]; }
-const API = {TESTES, trilha, NA, passo, PLANTA, qualVerde, ASSUNTO, ETAPAS, faltas, TESTE: T};
+const API = {TESTES, trilha, NA, passo, PLANTA, qualVerde, ETAPAS, faltas, TESTE: T};
 if (nodo) module.exports = API; else raiz.PradGuia = API;
 })(typeof self !== 'undefined' ? self : this);
