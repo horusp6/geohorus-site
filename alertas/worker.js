@@ -8,6 +8,8 @@
 //   GET  /api/alertas/sair?t=TOKEN      (página com botão) | POST = descadastro em 1 clique (List-Unsubscribe)
 // Agendamento diário: manda o resumo de quem está há 7 dias sem receber (grátis) ou 1 dia (pagos).
 
+import { boletim, rodarBoletim, CRON_BOLETIM } from './boletim.js'; // newsletter semanal do Radar, /api/boletim/*
+
 const UFS = 'AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO'.split(' ');
 const TIPOS = ['restauracao', 'cultura', 'social', 'renda', 'cidade'];
 const QUEM = ['', 'org', 'com', 'pref', 'pub', 'prod', 'pesq', 'emp'];
@@ -22,6 +24,7 @@ export default {
       if (p === '/api/alertas/inscrever' && req.method === 'POST') return await inscrever(req, env);
       if (p === '/api/alertas/confirmar' && req.method === 'GET') return await confirmar(url, env);
       if (p === '/api/alertas/sair') return await sair(req, url, env);
+      if (p.startsWith('/api/boletim/')) return await boletim(req, url, env, ctx, UTIL);
       return json({ ok: false, erro: 'não encontrado' }, 404);
     } catch (e) {
       console.error('erro', e && e.message);
@@ -29,7 +32,7 @@ export default {
     }
   },
   async scheduled(evt, env, ctx) {
-    ctx.waitUntil(rodarEnvios(env));
+    ctx.waitUntil(evt.cron === CRON_BOLETIM ? rodarBoletim(env, UTIL) : rodarEnvios(env));
   },
 };
 
@@ -216,6 +219,7 @@ function resumoTxt(novos, fechando, env, sairLink, dia) {
 }
 
 /* ---------------- utilidades ---------------- */
+const UTIL = { json, esc, novoToken, sha, limitado, turnstileOk }; // emprestadas ao boletim.js
 async function enviar(env, para, assunto, html, texto, sairLink) {
   if (!env.BREVO_KEY) { console.error('BREVO_KEY ausente'); return false; }
   const headers = sairLink ? { 'List-Unsubscribe': `<${sairLink}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } : undefined;

@@ -46,7 +46,13 @@ troca("Remoto ou híbrido", "Remote or hybrid")
 bloco('  <p class="divulgar">', '  <section class="email"', '''  <p class="divulgar"><strong>Hiring in this field?</strong> Send the link to <a href="mailto:paulo@geohorus.com?subject=Vacancy%20for%20the%20Radar">paulo@geohorus.com</a>. Listing is free.</p>
 
 ''')
-bloco('  <section class="email"', '  <h2 class="sub">', "")  # a lista por e-mail só existe em português
+bloco('  <section class="email"', '  <h2 class="sub">', '''  <section class="email" id="receber" aria-labelledby="em-tit">
+    <h2 id="em-tit">Get the Radar by email</h2>
+    <p>Every Thursday: new jobs, funding calls, free courses, events and tools. You pick the topics and can leave with one click.</p>
+    <a class="em-ir" href="newsletter.html">Choose my topics</a>
+  </section>
+
+''')
 bloco('  <h2 class="sub">', "</main>", '''  <h2 class="sub">More on the Radar</h2>
   <div class="outras">
     <a href="/radar/en.html#editais"><strong>Open funding calls</strong><span>Restoration, environment and research, with deadlines.</span></a>

@@ -1,0 +1,344 @@
+{
+ "id": "2026-12-31",
+ "pt": {
+  "assunto": "107 vagas na CETESB, edital que aceita grupo sem CNPJ e o novo mapa da Mata Atlântica",
+  "previa": "Também: três cursos grátis com certificado, umidade do solo de 1 km no mundo todo e um plugin que põe foto de campo no mapa.",
+  "abertura": [
+   "Esta é a primeira edição do Radar por e-mail. Toda quinta eu separo o que apareceu na semana para quem trabalha com mapa e meio ambiente, com o prazo e o link de quem publicou.",
+   "Três prazos caem logo no começo de janeiro: o IKI Small Grants no dia 8, a CETESB e o IMA de Santa Catarina no dia 11."
+  ],
+  "dica": {
+   "titulo": "Confira seus projetos no novo mapa da Mata Atlântica",
+   "texto": "O IBGE e o MMA refizeram o mapa da área de aplicação da Lei nº 11.428/2006 (Lei da Mata Atlântica) em 1:250.000. O anterior, de 2012, era em 1:5.000.000. Baixe o vetor, abra no QGIS e rode uma interseção com as suas áreas: imóvel perto do limite antigo pode ter mudado de lado. O mapa mostra a vegetação original, então estar dentro dele não quer dizer que exista floresta hoje.",
+   "link": "https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/49115-lei-da-mata-atlantica-ganha-mapa-com-detalhamento-20-vezes-maior",
+   "link_txt": "Notícia do IBGE com o caminho do arquivo"
+  },
+  "blocos": [
+   {
+    "tema": "noticias",
+    "itens": [
+     {
+      "titulo": "Brasil tem 8,3 milhões de hectares de vegetação em recuperação",
+      "meta": "Sinaveg, INPE e MMA",
+      "texto": "É o primeiro número do sistema público que soma vegetação secundária vista por satélite e projetos de restauração, sem contar a mesma área duas vezes. Dá para filtrar por estado e município e baixar os dados no TerraBrasilis.",
+      "link": "https://www.gov.br/inpe/pt-br/assuntos/ultimas-noticias/inpe-assume-nova-frente-no-monitoramento-da-recuperacao-da-vegetacao-nativa-no-brasil"
+     },
+     {
+      "titulo": "Umidade do solo de 1 km agora cobre o mundo todo",
+      "meta": "Copernicus, dado grátis",
+      "texto": "Antes só havia para a Europa. A série começa em janeiro de 2015 e o dado diário sai em até 24 horas, o que ajuda em estudo de seca, irrigação e risco de fogo.",
+      "link": "https://land.copernicus.eu/en/news/from-the-surface-to-the-roots-copernicus-expands-soil-moisture-monitoring-worldwide"
+     }
+    ],
+    "mais": {
+     "texto": "Todas as novidades",
+     "link": "tendencias.html"
+    }
+   },
+   {
+    "tema": "ferramentas",
+    "itens": [
+     {
+      "titulo": "QGIS 4.4: instale ao lado da 3.44 e teste com calma",
+      "meta": "Vira versão de longa duração em 2027",
+      "texto": "A 4.4 saiu em novembro e deve assumir o lugar da 3.44 no fim de março. Abra nela uma cópia do seu projeto principal e veja quais complementos ainda não funcionam.",
+      "link": "https://www.qgis.org/project/visual-changelogs/visualchangelog44/"
+     },
+     {
+      "titulo": "ImportPhotos: suas fotos de campo viram pontos no mapa",
+      "meta": "Plugin grátis do QGIS",
+      "texto": "Lê a localização gravada na foto e cria a camada com data, altitude e direção. Bom para vistoria com dezenas de fotos de celular.",
+      "link": "https://plugins.qgis.org/plugins/ImportPhotos/"
+     }
+    ],
+    "mais": {
+     "texto": "97 ferramentas, por categoria",
+     "link": "ferramentas.html"
+    }
+   },
+   {
+    "tema": "cursos",
+    "itens": [
+     {
+      "titulo": "Geoinformação na SPU: conceitos, fundamentos e tecnologias",
+      "meta": "80 horas, inscrição até 5 de janeiro",
+      "texto": "Curso da Secretaria do Patrimônio da União na Escola Virtual de Governo, com certificado.",
+      "link": "https://www.escolavirtual.gov.br/curso/243"
+     },
+     {
+      "titulo": "Território costeiro: base para planejamento e decisão pública",
+      "meta": "20 horas, inscrição até 31 de janeiro",
+      "texto": "Curso novo do Ministério da Integração, também na Escola Virtual de Governo e com certificado.",
+      "link": "https://www.escolavirtual.gov.br/curso/1562"
+     },
+     {
+      "titulo": "Dados e sensores no campo: a base da IA",
+      "meta": "12 horas, começa na hora",
+      "texto": "Do Senar, on-line e com certificado.",
+      "link": "https://ead.senar.org.br/cursos/dados-e-sensores-no-campo-a-base-da-ia"
+     }
+    ],
+    "mais": {
+     "texto": "Mais de 180 cursos grátis, por área",
+     "link": "cursos.html"
+    }
+   },
+   {
+    "tema": "concursos",
+    "itens": [
+     {
+      "titulo": "CETESB: 107 vagas de analista ambiental, 4 para geografia",
+      "meta": "Inscrição até 11 de janeiro, R$ 8.971,98 em geografia",
+      "texto": "Também tem biologia, geologia e engenharias, em 12 regiões de São Paulo. Para geografia pedem bacharelado, CREA ativo e CNH B. Prova em 7 de março.",
+      "link": "https://www.concursosfcc.com.br/concursos/cetes126/index.html"
+     },
+     {
+      "titulo": "IMA de Santa Catarina reabre por uma semana",
+      "meta": "De 5 a 11 de janeiro, R$ 7.810 a R$ 12.300",
+      "texto": "Vaga para geógrafo, geólogo, biólogo e técnico de campo, e cadastro de reserva para as engenharias. A inscrição tinha sido suspensa em 19 de dezembro por problema técnico.",
+      "link": "https://concursos.furb.br/concurso/584-instituto-do-meio-ambiente-de-santa-catarina-concurso"
+     },
+     {
+      "titulo": "Governo do Distrito Federal: geoprocessamento e geografia",
+      "meta": "De 14 de janeiro a 5 de fevereiro, R$ 11.433,75",
+      "texto": "São 2 vagas em geoprocessamento e 4 em geografia, mais cadastro de reserva. Prova em 25 de abril.",
+      "link": "https://www.consulpam.com.br/"
+     }
+    ],
+    "mais": {
+     "texto": "Todos os concursos, por estado",
+     "link": "concursos.html"
+    }
+   },
+   {
+    "tema": "vagas",
+    "itens": [
+     {
+      "titulo": "Bolsa técnica em sensoriamento remoto e clima",
+      "meta": "FAPESP e USP, até 1º de fevereiro",
+      "texto": "Bolsa TT-IV-A em São Paulo, num projeto sobre calor, áreas verdes e saúde.",
+      "link": "https://oportunidades.fapesp.br/greencare4health-heat-resilient-green-commons-and-communities-of-green-care-for-intergenerational-health-equity/10077/"
+     },
+     {
+      "titulo": "Analista de projetos no Restaura Biomas",
+      "meta": "WRI Brasil, São Paulo",
+      "texto": "Vaga em restauração. O anúncio não informa prazo, então vale mandar logo.",
+      "link": "https://wri.wd501.myworkdayjobs.com/pt-BR/WRI/job/So-Paulo-Brazil/Project-Analyst-II--Analista-Pleno-_2026-JR100617"
+     }
+    ],
+    "mais": {
+     "texto": "Vagas no Brasil e fora",
+     "link": "vagas.html"
+    }
+   },
+   {
+    "tema": "editais",
+    "itens": [
+     {
+      "titulo": "Territórios de Direitos, do Fundo Brasil",
+      "meta": "Até R$ 100 mil por projeto, prazo 15 de fevereiro",
+      "texto": "Grupo sem CNPJ pode propor e só precisa de uma organização parceira na hora do contrato. Vale para Amazônia, Cerrado, Caatinga e Mata Atlântica. Comprovar experiência em justiça climática é eliminatório.",
+      "link": "https://www.fundobrasil.org.br/edital/territorios-de-direitos-democracia-direitos-humanos-e-justica-climatica/"
+     },
+     {
+      "titulo": "Fundo Mohamed bin Zayed, para espécies ameaçadas",
+      "meta": "Até US$ 25 mil, envio de 4 a 31 de janeiro",
+      "texto": "Para pessoa ou grupo que trabalhe direto com a espécie. O pedido é em inglês.",
+      "link": "https://www.speciesconservation.org/grants/timetable"
+     },
+     {
+      "titulo": "IKI Small Grants, do governo alemão",
+      "meta": "€ 60 mil a € 200 mil, registro até 8 de janeiro",
+      "texto": "Para organização sem fins lucrativos com 3 anos ou mais. O tema é solução baseada na natureza.",
+      "link": "https://iki-small-grants.de/funding/"
+     }
+    ],
+    "mais": {
+     "texto": "Editais no mapa, por estado",
+     "link": "/mapa-editais/"
+    }
+   },
+   {
+    "tema": "eventos",
+    "itens": [
+     {
+      "titulo": "SINAGEO: resumo até 8 de fevereiro",
+      "meta": "Foz do Iguaçu, 5 a 11 de junho",
+      "texto": "Simpósio nacional de geomorfologia: relevo, erosão, encosta e mapeamento.",
+      "link": "https://2027.sinageo.org.br/"
+     },
+     {
+      "titulo": "Simpósio Brasileiro de Sensoriamento Remoto vai a Fortaleza",
+      "meta": "25 a 28 de abril",
+      "texto": "O envio de trabalhos já fechou. Para assistir, o valor da inscrição ainda vai sair.",
+      "link": "https://www.sbsr.com.br/sbsr-2027/"
+     }
+    ],
+    "mais": {
+     "texto": "Agenda de 2027",
+     "link": "eventos.html"
+    }
+   }
+  ]
+ },
+ "en": {
+  "assunto": "Worldwide 1 km soil moisture, free lidar training and what closes in January",
+  "previa": "A Copernicus change that may break your Sentinel script, a remote job at UC Davis and up to $25,000 for species work.",
+  "abertura": [
+   "This is the first issue of the GEO HORUS Radar in English. Every Thursday I pick what is worth knowing if you work with maps and the environment, with deadlines and links to the source.",
+   "Four deadlines come up fast in January: IKI Small Grants on the 8th, IGARSS papers on the 11th, EGU abstracts on the 12th and the Horizon Europe nature call on the 14th."
+  ],
+  "dica": {
+   "titulo": "Test your Sentinel download script before 12 January",
+   "texto": "The Copernicus Data Space is replacing the STAC catalogue that lists Sentinel images. The main address stays the same, but the search functions it accepts may differ. Point your script at stac.opensearch.dataspace.copernicus.eu/v1, run your usual query and compare the results with what you get today.",
+   "link": "https://dataspace.copernicus.eu/news/2026-12-9-replacement-current-stac-catalogue-api-sfeos-stac-api",
+   "link_txt": "Copernicus announcement"
+  },
+  "blocos": [
+   {
+    "tema": "noticias",
+    "itens": [
+     {
+      "titulo": "Copernicus soil moisture at 1 km now covers the whole world",
+      "meta": "Free data, from January 2015",
+      "texto": "It used to cover Europe only. Daily files come out within 24 hours, which helps with drought, irrigation and fire risk work.",
+      "link": "https://land.copernicus.eu/en/news/from-the-surface-to-the-roots-copernicus-expands-soil-moisture-monitoring-worldwide"
+     },
+     {
+      "titulo": "Brazil has a public system for tracking recovering vegetation",
+      "meta": "Sinaveg, by INPE",
+      "texto": "The first figure is 8.3 million hectares. It adds up secondary vegetation seen by satellite and restoration projects without counting the same area twice. The page is in Portuguese.",
+      "link": "https://www.gov.br/inpe/pt-br/assuntos/ultimas-noticias/inpe-assume-nova-frente-no-monitoramento-da-recuperacao-da-vegetacao-nativa-no-brasil"
+     }
+    ],
+    "mais": {
+     "texto": "All the news",
+     "link": "trends.html"
+    }
+   },
+   {
+    "tema": "ferramentas",
+    "itens": [
+     {
+      "titulo": "Field boundaries from Sentinel-2, as an online service",
+      "meta": "Copernicus Data Space",
+      "texto": "Give it an area and a year between 2017 and 2025 and the Fields of the World model returns a 2.5 m image of likely field edges. Treat it as a first draft and check it against better imagery.",
+      "link": "https://dataspace.copernicus.eu/news/2026-12-16-new-cdse-marketplace-service-fields-world-openeo"
+     },
+     {
+      "titulo": "QGIS 4.4 is out: install it next to 3.44",
+      "meta": "Next long-term release",
+      "texto": "It should replace 3.44 as the long-term version in late March. Open a copy of your main project in it now and see which plugins do not work yet.",
+      "link": "https://www.qgis.org/project/visual-changelogs/visualchangelog44/"
+     }
+    ],
+    "mais": {
+     "texto": "97 tools, by category",
+     "link": "tools.html"
+    }
+   },
+   {
+    "tema": "cursos",
+    "itens": [
+     {
+      "titulo": "Spaceborne lidar and field data for biodiversity",
+      "meta": "NASA ARSET, online, 26 January and 2 February",
+      "texto": "Free advanced training on using GEDI data to measure tropical forest structure.",
+      "link": "https://www.earthdata.nasa.gov/learn/trainings"
+     },
+     {
+      "titulo": "InSAR for monitoring ground movement",
+      "meta": "NASA ARSET, online, 14 to 21 January",
+      "texto": "Also free. This one is taught in Spanish.",
+      "link": "https://www.earthdata.nasa.gov/learn/trainings"
+     }
+    ],
+    "mais": {
+     "texto": "More free courses",
+     "link": "en.html#cursos"
+    }
+   },
+   {
+    "tema": "vagas",
+    "itens": [
+     {
+      "titulo": "Geospatial Vegetation Data Scientist",
+      "meta": "FOCAL Lab, UC Davis, closes 31 January",
+      "texto": "Remote within the US, $57,000 to $79,727 a year. They want Python, vector and raster data, and GitHub.",
+      "link": "https://focal-lab.org/positions/geospatial-data-scientist/"
+     },
+     {
+      "titulo": "Head of Science and Programmes",
+      "meta": "Tyne Rivers Trust, England, closes 21 January",
+      "texto": "From £48,000 a year, working on rivers.",
+      "link": "https://www.tyneriverstrust.org/vacancies/"
+     },
+     {
+      "titulo": "PhD in remote sensing and Antarctic sea ice",
+      "meta": "Monash University, Melbourne, closes 25 January",
+      "texto": "AU$41,100 a year. Open to backgrounds in remote sensing, engineering, geoscience or geography, with some programming.",
+      "link": "https://www.egu.eu/jobs/8896/"
+     }
+    ],
+    "mais": {
+     "texto": "More jobs in Brazil and worldwide",
+     "link": "jobs.html"
+    }
+   },
+   {
+    "tema": "editais",
+    "itens": [
+     {
+      "titulo": "Mohamed bin Zayed Species Conservation Fund",
+      "meta": "Up to $25,000, apply from 4 to 31 January",
+      "texto": "For people and groups working directly on a threatened species, anywhere in the world.",
+      "link": "https://www.speciesconservation.org/grants/timetable"
+     },
+     {
+      "titulo": "IKI Small Grants, German government",
+      "meta": "€60,000 to €200,000, register by 8 January",
+      "texto": "For non-profits in developing and emerging countries with at least 3 years of work behind them. The theme is nature-based solutions.",
+      "link": "https://iki-small-grants.de/funding/"
+     },
+     {
+      "titulo": "Horizon Europe: nature restoration and biodiversity",
+      "meta": "About €108 million, closes 14 January",
+      "texto": "Five topics. The largest puts €60 million into six living labs on ecosystem restoration. Consortia are led from the EU or associated countries.",
+      "link": "https://www.ffg.at/en/europa/heu/nature/call2027-02-singlestage"
+     }
+    ],
+    "mais": {
+     "texto": "All funding calls",
+     "link": "en.html#editais"
+    }
+   },
+   {
+    "tema": "eventos",
+    "itens": [
+     {
+      "titulo": "EGU General Assembly: abstracts due 12 January",
+      "meta": "Vienna and online, 4 to 9 April",
+      "texto": "Climate, soils, water, geology and Earth observation.",
+      "link": "https://www.egu27.eu/"
+     },
+     {
+      "titulo": "IGARSS 2027: papers due 11 January",
+      "meta": "Reykjavik, 11 to 16 July",
+      "texto": "The IEEE symposium on geoscience and remote sensing.",
+      "link": "https://2027.ieeeigarss.org/"
+     },
+     {
+      "titulo": "SER2027, World Conference on Ecological Restoration",
+      "meta": "Lisbon, 30 August to 3 September",
+      "texto": "Abstracts are due 10 February. Early bird registration opens on 27 January.",
+      "link": "https://ser2027.org/"
+     }
+    ],
+    "mais": {
+     "texto": "2027 calendar",
+     "link": "events.html"
+    }
+   }
+  ]
+ }
+}

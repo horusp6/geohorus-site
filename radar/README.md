@@ -12,22 +12,23 @@ Portal público (geohorus.com/radar/) de geo e meio ambiente. A aba **Início** 
 
 - Para mudar o conteúdo, mexa só no JSON (cada um explica as regras em `_como_editar`). O que vence some sozinho.
 - As páginas são geradas: `python3 -I radar/scripts/gerar_portal.py`, depois `gerar_en.py` e `gerar_jobs.py`. O menu de `vagas.html` e `cursos.html` também sai do `gerar_portal.py`.
-- Código: `comum-20261226.js` (funções comuns), `inicio-20261226.js` (aba Início), `portal.js` (as páginas próprias), `radar-20261226b.js` (as abas). O site guarda `.js` por um dia: **mexeu num deles, salve com nome novo** e troque onde é chamado. O arquivo velho fica mais um ou dois dias e sai na limpeza semanal.
+- Código: `comum-20261226.js` (funções comuns), `inicio-20261227.js` (aba Início), `portal.js` (as páginas próprias), `radar-20261226b.js` (as abas). O site guarda `.js` por um dia: **mexeu num deles, salve com nome novo** e troque onde é chamado. O arquivo velho fica mais um ou dois dias e sai na limpeza semanal.
 - Links diretos: `concursos.html?uf=AL`, `eventos.html?extra=resumo`, `ferramentas.html?cat=plugin`, `tendencias.html?tema=ia`, `/radar/?q=qgis`, e `#id` abre um item.
 
 
 | Arquivo | O que é | Quem mexe |
 |---|---|---|
-| `index.html` + `radar-20261226b.js` + `inicio-20261226.js` + `comum-20261226.js` | a página (sem biblioteca externa) | código |
+| `index.html` + `radar-20261226b.js` + `inicio-20261227.js` + `comum-20261226.js` | a página (sem biblioteca externa) | código |
 | `../mapa-editais/editais.json` | editais conferidos. **É o mesmo arquivo do mapa**: o Radar só lê, não copia | conferência de 15 em 15 dias |
 | `fontes.json` | lista FECHADA de feeds oficiais e canais do YouTube, temas e palavras, e a lista `ocultar` | à mão, raramente |
 | `novidades.json` | notícias e vídeos encontrados | **só o robô** |
 | `internacional.json` | chamadas de financiamento da **Europa** e da **América do Norte**, lista curta com texto em pt e en, conferida na fonte oficial | à mão, de 15 em 15 dias (rotina do mapa de editais) |
 | `cursos.json` | cursos GRATUITOS de governo, órgão público, universidade ou organismo internacional (nada de concorrente privado); texto curto próprio + link oficial | à mão |
 | `dados.json` | aba **Dados abertos**: onde baixar dado aberto oficial, Brasil e Europa (`areas`, `tema`, `pais`). `conferido: null` aparece com ⚠️; `status: em_breve` aparece sem link. Lista-mãe = base GEO HORUS de fontes; aqui só o recorte "onde baixar" | gerado por `scripts/gera_dados.py` (15/12/2026; +5 itens de Cidades e Censo em 16/12) |
-| `cursos.html` + `cursos-20261223.js` + `cursos-lista.json` | **Lista grande de cursos grátis com certificado, curso por curso, com filtro por área** (pedido do Paulo 19/12/2026). Link direto por área: `geohorus.com/radar/cursos.html?area=agronomia` (ids em `areas_lista`). Turma com `inscricao_ate` vencida some sozinha | à mão, a cada 15 dias |
+| `cursos.html` + `cursos-20261227.js` + `cursos-lista.json` | **Lista grande de cursos grátis com certificado, curso por curso, com filtro por área** (pedido do Paulo 19/12/2026). Link direto por área: `geohorus.com/radar/cursos.html?area=agronomia` (ids em `areas_lista`). Turma com `inscricao_ate` vencida some sozinha | à mão, a cada 15 dias |
 | `fontes-cursos.json` | lista INTERNA de onde procurar curso novo (catálogos, como ler, o que fica de fora) | à mão |
-| `assinar-worker.md` | caixa "Receba a lista no e-mail": código da rota `/api/assinar` para o Worker e onde os e-mails ficam (KV) | publicar só com ok do Paulo |
+| `boletim.html` / `newsletter.html` + `boletim-20261227.js` | inscrição na **newsletter semanal por e-mail**, uma em português e outra em inglês, com escolha de assuntos. Geradas por `scripts/gerar_portal.py`. Envio, edições e regras: `../alertas/README.md` | edição nova toda quinta, só com ok do Paulo |
+| `assinar-worker.md` | APOSENTADO em 27/12/2026: era a caixa quinzenal (`/api/assinar` + KV), que terminou com 0 inscritos | não usar |
 | `plugin-fontes.json` | lista de fontes que o **plugin do QGIS** GEO HORUS baixa sozinho (`geohorus.com/radar/plugin-fontes.json`). Mesmo formato do `data/fontes.json` do repo do plugin; o plugin confere antes de usar (só tipos conhecidos, só https, sem IP ou rede interna). Mudou uma fonte: suba `versao_catalogo` | varredura de sexta (fonte oficial nova e baixável) |
 | `scripts/atualizar_radar.py` | o robô: lê as fontes, filtra por tema e grava `novidades.json` | código |
 | `scripts/conferir_links.py` | testa todos os links das listas e do mapa de editais; só lê, não muda nada | código |
@@ -96,7 +97,8 @@ Precisa do OK do Paulo. Depois do merge na main, falta a rota `/radar/*` no Work
 - Página `cursos.html` (10 por vez, com "Ver mais cursos"): 180 cursos (106 da EV.G, 74 do Senar Play) conferidos em 19/12, 12 áreas (agronomia, zootecnia, florestal, ambiental, biologia, recursos hídricos, civil, geografia/geoprocessamento, defesa civil, clima, dados, gestão pública), busca, filtros "até 20 horas" e "começa na hora".
 - Fora da lista por regra do Paulo: georreferenciamento, topografia, CAR, Reurb, drone/mapeamento de imóvel e outorga de água feita pelo produtor.
 - A aba Cursos grátis do Radar (só PT/Brasil) ganhou um cartão que leva para `cursos.html`.
-- Caixa de e-mail: ver `assinar-worker.md` (precisa de rota no Worker e de um KV). A política de privacidade já fala da lista (seção 3, âncora `#lista`).
+- E-mail: `boletim.html` (PT) e `newsletter.html` (EN), ver `../alertas/README.md`. A política de privacidade fala da newsletter na seção 3 (âncoras `#lista` e `#newsletter-en`).
+- `comum-20261226.js` ainda tem a função `email()` da caixa antiga, sem uso: tirar na próxima troca de nome.
 
 
 ## Todos os países (26/12/2026)

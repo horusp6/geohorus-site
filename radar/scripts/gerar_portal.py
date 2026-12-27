@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Gera as páginas do portal que leem listas em JSON: concursos.html, eventos.html, events.html, ferramentas.html,
-tools.html, tendencias.html e trends.html. Também atualiza o menu do Radar em vagas.html e cursos.html
+tools.html, tendencias.html, trends.html e a inscrição da newsletter (boletim.html e newsletter.html). Também atualiza o menu do Radar em vagas.html e cursos.html
 (entre as marcas <!-- menu --> e <!-- /menu -->). Não editar as páginas geradas à mão: mexer aqui.
 Uso: python3 -I radar/scripts/gerar_portal.py   e depois   python3 -I radar/scripts/gerar_jobs.py"""
 import html
@@ -110,13 +110,7 @@ summary{cursor:pointer;color:var(--agua);font-weight:600;padding:6px 0;width:fit
 .email{margin:30px 0 40px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
 .email h2{font:800 22px/1.2 var(--f-head);margin:0 0 6px}
 .email p{margin:0 0 12px;color:var(--muted);max-width:720px}
-.email form{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.email input[type=email]{flex:1 1 260px;font:16px var(--f-body);padding:11px 12px;border:1px solid var(--line);border-radius:10px}
-.email button{font:600 15px var(--f-body);background:var(--red);color:#fff;border:0;border-radius:10px;padding:13px 18px;cursor:pointer}
-.email button[disabled]{opacity:.6;cursor:wait}
-.email .ok{font-size:13.5px;color:var(--muted);flex-basis:100%;display:flex;gap:8px;align-items:flex-start}
-#em-msg{font-size:14px;margin:10px 0 0;font-weight:600}
-#em-msg.bom{color:#17633D} #em-msg.ruim{color:#9B1B21}
+.email .em-ir{display:inline-block;font:600 15px var(--f-body);background:var(--red);color:#fff;text-decoration:none;border-radius:10px;padding:13px 18px}
 footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:13px;color:var(--muted)}
 footer p{margin:0 0 6px}
 @media (max-width:700px){
@@ -129,18 +123,16 @@ footer p{margin:0 0 6px}
 }
 """
 
-EMAIL = """
+def email(en):
+    tit, txt, bt, arq = (("Get the Radar by email", "Every Thursday: new jobs, funding calls, free courses, events and tools. You pick the topics and can leave with one click.", "Choose my topics", "newsletter.html") if en else
+                         ("Receba o Radar no e-mail", "Toda quinta, o que saiu de novo em concursos, vagas, cursos, editais, eventos e ferramentas. Você escolhe os assuntos e sai com um clique.", "Escolher meus assuntos", "boletim.html"))
+    return f"""
   <section class="email" id="receber" aria-labelledby="em-tit">
-    <h2 id="em-tit">Receba o Radar no e-mail</h2>
-    <p>A cada 15 dias, concursos, vagas, cursos e editais novos, com o link oficial. Sem propaganda de terceiros e sem repassar o seu e-mail. Para sair, é só responder o e-mail.</p>
-    <form id="em-form" novalidate>
-      <input type="email" id="em-email" name="email" autocomplete="email" placeholder="seu@email.com" required aria-label="Seu e-mail">
-      <button type="submit" id="em-btn">Quero receber</button>
-      <label class="ok"><input type="checkbox" id="em-ok" required> <span>Aceito receber a lista da GEO HORUS neste e-mail. Li a <a href="/privacidade/#lista">política de privacidade</a>.</span></label>
-      <input type="text" name="site" id="em-site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-    </form>
-    <p id="em-msg" role="status"></p>
+    <h2 id="em-tit">{tit}</h2>
+    <p>{txt}</p>
+    <a class="em-ir" href="{arq}">{bt}</a>
   </section>"""
+
 
 mail = lambda assunto: f'<a href="mailto:paulo@geohorus.com?subject={assunto}">paulo@geohorus.com</a>'
 PAGINAS = [
@@ -247,7 +239,7 @@ def pagina(p):
   <p id="total" role="status"></p>
   <div id="lista"></div>
   <noscript><p class="aviso">{t('Esta lista precisa do JavaScript ligado no navegador.', 'This list needs JavaScript turned on in your browser.')}</p></noscript>
-  <p class="aviso">{p['aviso']}</p>{'' if en else EMAIL}
+  <p class="aviso">{p['aviso']}</p>{email(en)}
 </main>
 <footer><div class="wrap">
   <p>{e(p['rodape'])}</p>
@@ -263,6 +255,90 @@ def pagina(p):
 for p in PAGINAS:
     (R / p["arq"]).write_text(pagina(p), encoding="utf-8")
     print("ok: radar/" + p["arq"])
+
+# ---------- inscrição na newsletter: boletim.html (português) e newsletter.html (inglês) ----------
+# Os ids dos assuntos são os mesmos de TEMAS em alertas/boletim.js. Quem envia é o Worker geohorus-alertas.
+JS_BOLETIM = "boletim-20261227.js"
+ASSUNTOS = {
+    "pt": [("noticias", "Notícias e novidades", "Satélite, dado aberto, norma e programa que mudou"), ("ferramentas", "Ferramentas e plugins", "QGIS, Python, aplicativo de campo"),
+           ("cursos", "Cursos grátis", "Com certificado e prazo de inscrição"), ("concursos", "Concursos", "Geografia, ambiente e agrárias, com salário e taxa"),
+           ("vagas", "Vagas e bolsas", "Brasil e exterior"), ("editais", "Editais e chamadas", "Restauração, meio ambiente e pesquisa"), ("eventos", "Eventos", "Congressos e prazo de resumo")],
+    "en": [("noticias", "News", "Satellites, open data, software and rules"), ("ferramentas", "Tools and plugins", "QGIS, Python and field apps"),
+           ("cursos", "Free courses", "From NASA, ESA, FAO and universities"), ("vagas", "Jobs and PhDs", "GIS, remote sensing and environment"),
+           ("editais", "Funding calls", "Restoration, climate and research"), ("eventos", "Events", "Conferences and abstract deadlines")],
+}
+CSS_BOLETIM = """
+.assina{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;margin:24px 0 40px;align-items:start}
+.cx{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
+.cx h2{font:800 20px/1.25 var(--f-head);margin:0 0 6px}
+.cx p{margin:0 0 12px;color:var(--muted)}
+.cx fieldset{border:0;padding:0;margin:0 0 16px}
+.cx legend{font:600 15px var(--f-body);padding:0;margin-bottom:4px}
+.tema{display:grid;grid-template-columns:22px minmax(0,1fr);gap:0 10px;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}
+.tema input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--agua)}
+.tema b{font-weight:600} .tema span{grid-column:2;font-size:13.5px;color:var(--muted)}
+.cx .rot{display:block;font:600 15px var(--f-body);margin-bottom:6px}
+.cx input[type=email]{width:100%;font:16px var(--f-body);padding:12px 13px;border:1px solid #9DB4B2;border-radius:10px;color:var(--ink);background:#fff}
+.aceite{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);margin:14px 0}
+.aceite input{width:18px;height:18px;flex:none;margin:2px 0 0;accent-color:var(--agua)}
+.cx button{font:600 16px var(--f-body);background:var(--red);color:#fff;border:0;border-radius:10px;padding:14px 22px;cursor:pointer;margin-top:14px}
+.cx button[disabled]{opacity:.6;cursor:wait}
+#bo-msg{margin:12px 0 0;font-weight:600;color:var(--ink)} #bo-msg.bom{color:#17633D} #bo-msg.ruim{color:#9B1B21}
+#bo-ts{min-height:65px}
+.cx ul{margin:0 0 14px;padding-left:18px} .cx li{margin:6px 0}
+@media (max-width:800px){.assina{grid-template-columns:1fr}}
+"""
+
+
+def pagina_boletim(lingua):
+    en = lingua == "en"
+    t = lambda pt, ing: ing if en else pt
+    p = dict(arq=t("boletim.html", "newsletter.html"), par=t("newsletter.html", "boletim.html"), lingua=lingua, pagina="boletim", filtros=[], busca="", aviso="",
+             titulo=t("Radar GEO HORUS toda quinta no seu e-mail", "GEO HORUS Radar by email, every Thursday"),
+             desc=t("Newsletter semanal grátis de geoprocessamento e meio ambiente: concursos, vagas, cursos, editais, eventos, plugins e notícias. Você escolhe os assuntos.",
+                    "Free weekly newsletter on GIS and the environment: jobs, funding calls, free courses, events, tools and news. You pick the topics."),
+             sub=t("Um e-mail por semana com o que apareceu de bom em geoprocessamento e meio ambiente, com prazo e link de quem publicou. É grátis e você escolhe os assuntos.",
+                   "One email a week with what is worth knowing in GIS and the environment, with deadlines and links to the source. It is free and you pick the topics."),
+             rodape=t("Também existe uma newsletter em inglês, com vagas, chamadas e cursos de fora do Brasil. São listas separadas.",
+                      "There is a separate newsletter in Portuguese that covers Brazil in detail."))
+    temas = "\n".join(f'        <label class="tema"><input type="checkbox" name="tema" value="{i}" checked><b>{html.escape(n)}</b><span>{html.escape(d)}</span></label>' for i, n, d in ASSUNTOS[lingua])
+    corpo = f"""  <div class="assina">
+    <form class="cx" id="bo-form" novalidate>
+      <fieldset><legend>{t("O que você quer receber", "What would you like to receive?")}</legend>
+{temas}
+      </fieldset>
+      <label class="rot" for="bo-email">{t("Seu e-mail", "Your email")}</label>
+      <input type="email" id="bo-email" name="email" autocomplete="email" required>
+      <label class="aceite"><input type="checkbox" id="bo-ok" required> <span>{t('Aceito receber o Radar GEO HORUS por e-mail, uma vez por semana. Li a <a href="/privacidade/#lista">política de privacidade</a>.', 'I agree to receive the GEO HORUS Radar by email once a week. I have read the <a href="/privacidade/#newsletter-en">privacy notice</a>.')}</span></label>
+      <div id="bo-ts"></div>
+      <button type="submit" id="bo-btn">{t("Quero receber", "Sign me up")}</button>
+      <p id="bo-msg" role="status"></p>
+    </form>
+    <aside class="cx">
+      <h2>{t("Como funciona", "How it works")}</h2>
+      <ul>
+        <li>{t("Você confirma o e-mail e recebe na hora a última edição.", "Confirm your email and we send you the latest issue straight away.")}</li>
+        <li>{t("As próximas chegam na quinta de manhã. Se não houver nada dos seus assuntos na semana, não mandamos.", "New issues arrive on Thursday morning, Brazil time. If there is nothing on your topics that week, we send nothing.")}</li>
+        <li>{t("Todo e-mail tem link para trocar os assuntos ou sair.", "Every email has links to change your topics or unsubscribe.")}</li>
+        <li>{t("Seu endereço não é vendido nem repassado.", "We never sell or share your address.")}</li>
+      </ul>
+      <a class="btn leve" href="/api/boletim/ver?l={lingua}">{t("Ver a última edição", "Read the latest issue")}</a>
+    </aside>
+  </div>
+"""
+    s = pagina(p)
+    i, f = s.index('  <div class="busca">'), s.index("</main>")
+    s = s[:i] + corpo + s[f:]
+    s = re.sub(r'\n    <p class="quando"[^\n]*', "", s)
+    ts = "https://challenges.cloudflare.com"  # verificação anti-robô (Turnstile), só nesta página
+    s = s.replace("https://static.cloudflareinsights.com;", f"https://static.cloudflareinsights.com {ts}; frame-src {ts};", 1)
+    s = s.replace("</style>", CSS_BOLETIM + "</style>", 1)
+    return re.sub(r'<script src="[^"]*" defer></script>\n<script src="[^"]*" defer></script>', f'<script src="{JS_BOLETIM}" defer></script>', s)
+
+
+for l, arq in (("pt", "boletim.html"), ("en", "newsletter.html")):
+    (R / arq).write_text(pagina_boletim(l), encoding="utf-8")
+    print("ok: radar/" + arq)
 
 # menu nas páginas que já existiam: entra logo no começo do <main>, com o CSS junto
 for arq, ident in (("vagas.html", "vagas"), ("cursos.html", "cursos")):

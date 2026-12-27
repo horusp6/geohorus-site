@@ -99,13 +99,7 @@ summary{cursor:pointer;color:var(--agua);font-weight:600;padding:6px 0;width:fit
 .email{margin:30px 0 40px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
 .email h2{font:800 22px/1.2 var(--f-head);margin:0 0 6px}
 .email p{margin:0 0 12px;color:var(--muted);max-width:720px}
-.email form{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.email input[type=email]{flex:1 1 260px;font:16px var(--f-body);padding:11px 12px;border:1px solid var(--line);border-radius:10px}
-.email button{font:600 15px var(--f-body);background:var(--red);color:#fff;border:0;border-radius:10px;padding:13px 18px;cursor:pointer}
-.email button[disabled]{opacity:.6;cursor:wait}
-.email .ok{font-size:13.5px;color:var(--muted);flex-basis:100%;display:flex;gap:8px;align-items:flex-start}
-#em-msg{font-size:14px;margin:10px 0 0;font-weight:600}
-#em-msg.bom{color:#17633D} #em-msg.ruim{color:#9B1B21}
+.email .em-ir{display:inline-block;font:600 15px var(--f-body);background:var(--red);color:#fff;text-decoration:none;border-radius:10px;padding:13px 18px}
 footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:13px;color:var(--muted)}
 footer p{margin:0 0 6px}
 @media (max-width:700px){
@@ -142,14 +136,8 @@ footer p{margin:0 0 6px}
   <p class="aviso">Usa uma ferramenta boa que não está aqui? Conte para <a href="mailto:paulo@geohorus.com?subject=Ferramenta%20para%20o%20Radar">paulo@geohorus.com</a>.</p>
   <section class="email" id="receber" aria-labelledby="em-tit">
     <h2 id="em-tit">Receba o Radar no e-mail</h2>
-    <p>A cada 15 dias, concursos, vagas, cursos e editais novos, com o link oficial. Sem propaganda de terceiros e sem repassar o seu e-mail. Para sair, é só responder o e-mail.</p>
-    <form id="em-form" novalidate>
-      <input type="email" id="em-email" name="email" autocomplete="email" placeholder="seu@email.com" required aria-label="Seu e-mail">
-      <button type="submit" id="em-btn">Quero receber</button>
-      <label class="ok"><input type="checkbox" id="em-ok" required> <span>Aceito receber a lista da GEO HORUS neste e-mail. Li a <a href="/privacidade/#lista">política de privacidade</a>.</span></label>
-      <input type="text" name="site" id="em-site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-    </form>
-    <p id="em-msg" role="status"></p>
+    <p>Toda quinta, o que saiu de novo em concursos, vagas, cursos, editais, eventos e ferramentas. Você escolhe os assuntos e sai com um clique.</p>
+    <a class="em-ir" href="boletim.html">Escolher meus assuntos</a>
   </section>
 </main>
 <footer><div class="wrap">

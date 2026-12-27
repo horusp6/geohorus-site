@@ -6,12 +6,14 @@ compatibility_date = "2026-12-01"
 
 # Atende só /api/alertas/* no domínio do site; o resto continua no Worker geohorus-site.
 routes = [
-  { pattern = "geohorus.com/api/alertas/*", zone_name = "geohorus.com" }
+  { pattern = "geohorus.com/api/alertas/*", zone_name = "geohorus.com" },
+  { pattern = "geohorus.com/api/boletim/*", zone_name = "geohorus.com" }   # newsletter semanal do Radar (boletim.js)
 ]
 
 # Todo dia às 12:17 UTC (9:17 em Brasília). Cada pessoa recebe no máximo 1 e-mail por semana no plano grátis.
 [triggers]
-crons = ["17 12 * * *"]
+# A segunda linha é a newsletter: quinta a sábado, de 10 em 10 minutos, das 6h às 17h50 (Brasília). Tem de ser igual a CRON_BOLETIM.
+crons = ["17 12 * * *", "*/10 9-20 * * THU-SAT"]
 
 [[d1_databases]]
 binding = "DB"
@@ -25,6 +27,11 @@ REMETENTE = "editais@alertas.geohorus.com"
 REMETENTE_NOME = "GEO HORUS · Alerta de editais"
 LIMITE_DIA = "280"          # Brevo grátis = 300 e-mails/dia; sobra margem para as confirmações
 ACEITE_VERSAO = "2026-12-25"
+# Newsletter
+BOLETIM_URL = "https://raw.githubusercontent.com/horusp6/geohorus-site/main/boletim/"
+RESPONDER_PARA = "paulo@geohorus.com"
+LIMITE_DIA_BOLETIM = "200"  # por dia, quinta a sábado = até 600 pessoas por semana no plano grátis da Brevo
+ACEITE_VERSAO_BOLETIM = "2026-12-27"
 
 # Segredos (NUNCA neste arquivo). O Paulo cola no painel do Cloudflare ou com:
 #   wrangler secret put BREVO_KEY

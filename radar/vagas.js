@@ -131,40 +131,7 @@ function desenhar() {
   $('vg-lista').replaceChildren(...lista.map(cartao));
 }
 
-/* ---------- E-mail (só na página em português): manda para /api/assinar, no próprio site. ---------- */
-function email() {
-  const form = $('em-form');
-  if (!form) return;
-  const msg = $('em-msg');
-  form.addEventListener('submit', async (ev) => {
-    ev.preventDefault();
-    msg.className = ''; msg.textContent = '';
-    const em = $('em-email').value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { msg.className = 'ruim'; msg.textContent = 'Confira o e-mail digitado.'; return; }
-    if (!$('em-ok').checked) { msg.className = 'ruim'; msg.textContent = 'Marque a caixa de aceite para receber a lista.'; return; }
-    const btn = $('em-btn');
-    btn.disabled = true;
-    try {
-      const r = await fetch('/api/assinar', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ email: em, areas: [], origem: 'vagas', site: $('em-site').value }),
-      });
-      if (!r.ok) throw new Error(String(r.status));
-      form.reset();
-      msg.className = 'bom';
-      msg.textContent = 'Pronto! A próxima lista chega no seu e-mail.';
-    } catch (e) {
-      msg.className = 'ruim';
-      msg.textContent = 'Não deu para gravar agora. Tente de novo daqui a pouco ou escreva para paulo@geohorus.com.';
-    } finally {
-      btn.disabled = false;
-    }
-  });
-}
-
 async function iniciar() {
-  email();
   try {
     const r = await fetch('vagas.json', { cache: 'no-cache' });
     if (!r.ok) throw new Error(String(r.status));

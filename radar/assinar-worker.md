@@ -1,3 +1,6 @@
+> **APOSENTADO em 27/12/2026.** A caixa quinzenal virou a newsletter semanal (`boletim.html` e `newsletter.html`), com confirmação
+> e envio pelo Worker `geohorus-alertas`. Ver `../alertas/README.md`. A rota `/api/assinar` e o KV podem ser apagados depois de conferir que o KV segue vazio.
+
 # Caixa "Receba a lista no e-mail" (19/12/2026)
 
 A caixa fica em `radar/cursos.html` (e pode ir para outras páginas). Ela manda um POST para

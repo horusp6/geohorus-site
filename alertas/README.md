@@ -58,3 +58,38 @@ O Paulo cria as contas e cola as chaves; elas nunca entram no repositório nem n
 - Token de 48 caracteres hexadecimais (`crypto.getRandomValues`) para confirmar e sair; sair pede um clique (antivírus de e-mail não descadastra ninguém).
 - Páginas com CSP fechada, `noindex`, `X-Frame-Options: DENY`; respostas JSON `no-store`.
 - Segredos só como *secrets* do Worker.
+
+# Newsletter semanal Radar GEO HORUS (`boletim.js`)
+
+Duas listas separadas, português e inglês, na mesma conta da Brevo e no mesmo banco do alerta. Quem se inscreve
+escolhe os assuntos. O alerta de editais continua igual: são cadastros diferentes, e sair de um não tira do outro.
+
+## Como uma edição sai
+
+1. Escrever `../boletim/AAAA-MM-DD.json` (a data é a quinta do envio) com `pt` e `en`. O formato está no comentário de `montar()`.
+   Assunto só do Brasil não entra no inglês. Abrir cada link e conferir cada prazo.
+2. Mostrar ao Paulo e esperar o "pode publicar".
+3. Com o ok, pôr a edição na `main` e trocar o `id` em `../boletim/atual.json`. **Sem essa troca nada é enviado.**
+4. O cron roda de 10 em 10 minutos, das 6h às 17h50 de Brasília, de quinta a sábado, e manda 20 por vez, até 200 por dia
+   (`LIMITE_DIA_BOLETIM`; a Brevo grátis deixa 300 por dia, somando o alerta). Isso dá até 600 pessoas por semana sem pagar.
+5. A edição só sai na data dela ou até 2 dias depois. Edição velha nunca é reenviada.
+
+Quem confirma a inscrição recebe na hora a edição que está no ar. Quem só escolheu assuntos que não vieram na semana não recebe nada.
+Ver uma edição no navegador: `https://geohorus.com/api/boletim/ver?l=pt&ed=AAAA-MM-DD`.
+
+## Ligar (uma vez, pelo Predator, com o OK do Paulo)
+
+A ordem importa: banco, Worker e só então o site.
+
+```
+npx wrangler d1 execute geohorus-alertas --remote --file=migracao-2026-12-27-boletim.sql
+npx wrangler deploy
+```
+
+Depois, juntar o site na `main` (páginas, privacidade e `boletim/`) e testar com o próprio e-mail nas duas línguas.
+Os *secrets* são os mesmos do alerta e continuam valendo.
+
+## Limite conhecido
+
+O Worker grátis faz no máximo 50 chamadas externas por rodada. Por isso a newsletter manda 20 por vez. O cron do alerta de
+editais ainda tenta mandar todos numa rodada só e vai travar perto de 25 a 50 e-mails no mesmo dia: dividir antes de a lista chegar lá.

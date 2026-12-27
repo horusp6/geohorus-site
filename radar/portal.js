@@ -205,7 +205,6 @@
       $('atual-txt').textContent = L('sem conexão', 'offline');
     }
   }
-  P.email(PAG);
   const aqui = document.querySelector('.menu [aria-current]'); // no celular o menu rola de lado: mostra onde a pessoa está
   if (aqui) aqui.parentNode.scrollLeft = aqui.offsetLeft - aqui.parentNode.offsetLeft - 60;
   comecar();

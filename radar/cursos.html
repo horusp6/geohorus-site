@@ -122,14 +122,7 @@ footer p{margin:0 0 6px}
 .email{margin:30px 0 26px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
 .email h2{font:800 22px/1.2 var(--f-head);margin:0 0 6px}
 .email p{margin:0 0 12px;color:var(--muted);max-width:720px}
-.email form{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.email input[type=email]{flex:1 1 260px;font:15px var(--f-body);padding:11px 12px;border:1px solid var(--line);border-radius:10px}
-.email button{font:600 15px var(--f-body);background:var(--red);color:#fff;border:0;border-radius:10px;padding:11px 18px;cursor:pointer}
-.email button[disabled]{opacity:.6;cursor:wait}
-.email .ok{font-size:13px;color:var(--muted);flex-basis:100%;display:flex;gap:8px;align-items:flex-start}
-.email .ok input{margin-top:3px}
-#em-msg{font-size:14px;margin:10px 0 0;font-weight:600}
-#em-msg.bom{color:var(--st-open)} #em-msg.ruim{color:#9B1B21}
+.email .em-ir{display:inline-block;font:600 15px var(--f-body);background:var(--red);color:#fff;text-decoration:none;border-radius:10px;padding:13px 18px}
 .mais{display:flex;justify-content:center;margin:18px 0 0}
 .mais .btn{min-height:46px;font-size:15px;cursor:pointer}
 .card:focus{outline:2px solid var(--agua);outline-offset:2px}
@@ -171,15 +164,9 @@ footer p{margin:0 0 6px}
   <div class="mais"><button class="btn" type="button" id="cur-mais" hidden>Mostrar mais cursos</button></div>
 
   <section class="email" id="receber" aria-labelledby="em-tit">
-    <h2 id="em-tit">Receba a lista nova no e-mail</h2>
-    <p>A cada 15 dias, os cursos e editais novos da sua área, com o link oficial. Sem propaganda de terceiros e sem repassar o seu e-mail. Para sair, é só responder o e-mail.</p>
-    <form id="em-form" novalidate>
-      <input type="email" id="em-email" name="email" autocomplete="email" placeholder="seu@email.com" required aria-label="Seu e-mail">
-      <button type="submit" id="em-btn">Quero receber</button>
-      <label class="ok"><input type="checkbox" id="em-ok" required> <span>Aceito receber a lista da GEO HORUS neste e-mail. Li a <a href="/privacidade/#lista">política de privacidade</a>.</span></label>
-      <input type="text" name="site" id="em-site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-    </form>
-    <p id="em-msg" role="status"></p>
+    <h2 id="em-tit">Receba o Radar no e-mail</h2>
+    <p>Toda quinta, o que saiu de novo em concursos, vagas, cursos, editais, eventos e ferramentas. Você escolhe os assuntos e sai com um clique.</p>
+    <a class="em-ir" href="boletim.html">Escolher meus assuntos</a>
   </section>
 
   <h2 class="sub">Mais no Radar</h2>
@@ -200,6 +187,6 @@ footer p{margin:0 0 6px}
   <p>Lista feita à mão pela GEO HORUS só com cursos gratuitos de governo, Sistema S, universidades e órgãos públicos. Carga horária, prazo e certificado conferidos no site oficial na data indicada; confirme lá antes de se inscrever.</p>
   <p>GEO HORUS · Paulo Santos Neto, geógrafo · <a href="/">geohorus.com</a> · <a href="mailto:paulo@geohorus.com">paulo@geohorus.com</a> · <a href="/privacidade/">Privacidade</a></p>
 </div></footer>
-<script src="cursos-20261223.js" defer></script>
+<script src="cursos-20261227.js" defer></script>
 </body>
 </html>

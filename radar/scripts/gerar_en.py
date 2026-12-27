@@ -52,7 +52,11 @@ for a, b in [('vagas.html" id="l-vagas"', 'jobs.html" id="l-vagas"'), ('eventos.
              ('id="todas-novas" href="tendencias.html"', 'id="todas-novas" href="trends.html"'), ('id="todos-eventos" href="eventos.html"', 'id="todos-eventos" href="events.html"'),
              ('id="dad-ferr" href="ferramentas.html"', 'id="dad-ferr" href="tools.html"'),
              ('placeholder="Procurar em tudo (ex.: QGIS)" aria-label="Procurar em tudo"', 'placeholder="Search everything (e.g. QGIS)" aria-label="Search everything"'),
-             ('id="l-concursos"', 'id="l-concursos" hidden'), ('id="caixa-email"', 'id="caixa-email" hidden')]:  # concurso e lista por e-mail só existem em português
+             ('id="l-concursos"', 'id="l-concursos" hidden'),
+             ('<h2 id="cx-tit">Receba o Radar no e-mail<', '<h2 id="cx-tit">Get the Radar by email<'),
+             ('Toda quinta, o que saiu de novo em concursos, vagas, cursos, editais, eventos e ferramentas. Você escolhe os assuntos e sai com um clique.', 'Every Thursday: new jobs, funding calls, free courses, events and tools. You pick the topics and can leave with one click.'),
+             ('id="cx-ir" href="boletim.html">Escolher meus assuntos<', 'id="cx-ir" href="newsletter.html">Choose my topics<'),
+             ('id="hero-mail" href="boletim.html">Receba toda quinta no e-mail<', 'id="hero-mail" href="newsletter.html">Get it by email every Thursday<')]:  # concurso só existe em português; a newsletter em inglês é outra lista
     troca(a, b)
 troca(">Privacidade<", ">Privacy<")
 # em inglês a região padrão é "Todos os países" (26/12): o botão vai para o começo, marcado
