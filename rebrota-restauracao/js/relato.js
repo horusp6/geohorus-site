@@ -1,0 +1,30 @@
+/* ============================================================================
+   PradRelato: o relatório que o jogador monta para o órgão ambiental.
+   Ele marca o que fez, o que deu errado e o que vem agora, e escolhe a conclusão. O jogo põe os números medidos e as fotos.
+   Quem confere é PradProjetos.pendencias, comparando com o que aconteceu de verdade.
+   criar(o): o = {G, form, tut, foto(), r (medição), marco, u: {esc, num, pct, rs, mesAno, tabela, op_}}
+   ============================================================================ */
+(function (raiz) {
+'use strict';
+const R = raiz.PradRegras, PJ = raiz.PradProjetos, M = raiz.PradMotor;
+const nova = m => ({m, serv: {}, prob: {}, faz: {}, conc: ''});
+const ficha = (form, m) => form.rel && form.rel.m === m ? form.rel : form.rel = nova(m);
+
+/* a tela de montar, dentro da folha Projeto */
+function montar(G, form, m, u) { const f = ficha(form, m), sv = PJ.servicos(G), n = o => Object.values(o).filter(Boolean).length; const bl = (i, t, p, ok, h) => `<div class="pg-rel ${ok ? 'ok' : ''}"><h3><i>${ok ? '✓' : i}</i>${t}</h3><p class="pg-sub">${p}</p>${h}</div>`;
+  let h = (G.devol || {})[m] ? `<div class="pg-aviso2 ruim"><b>O órgão devolveu. Corrija:</b><ul class="pg-ul">${G.devol[m].map(a => `<li>${u.esc(a)}</li>`).join('')}</ul></div>` : '';
+  h += bl(1, 'O que foi feito', 'Marque o que entra no relatório.', n(f.serv), sv.length ? `<div class="pg-chips">${sv.map(s => u.op_('rserv', u.esc(s.n), `${u.esc(s.n)}${s.m ? ': ' + u.num(s.m) + ' mudas' : s.q > 1 ? ', ' + s.q + ' vezes' : ''}`, f.serv[s.n])).join('')}</div>${n(f.serv) < sv.length ? '<button class="pg-b claro" data-a="rtudo">Marcar tudo</button>' : ''}` : `<div class="pg-chips">${u.op_('rserv', 'nada', 'Nenhum serviço neste período', f.serv.nada)}</div>`);
+  h += bl(2, 'O que deu errado', 'O fiscal vai olhar o mesmo lugar. Esconder faz o relatório voltar.', n(f.prob), `<div class="pg-chips">${Object.keys(PJ.PROB).map(k => u.op_('rprob', k, PJ.PROB[k], f.prob[k])).join('')}</div>`);
+  h += bl(3, 'O que vem agora', 'Para cada problema, uma providência.', n(f.faz), `<div class="pg-chips">${Object.keys(PJ.FAZER).map(k => u.op_('rfaz', k, PJ.FAZER[k], f.faz[k])).join('')}</div>`);
+  h += bl(4, 'Conclusão', 'Olhe a tabela de medição antes de escolher.', !!f.conc, Object.keys(PJ.CONC).map(k => `<button class="pg-op" data-a="rconc" data-k="${k}" aria-pressed="${f.conc === k}"><span>${PJ.CONC[k]}</span></button>`).join(''));
+  const pronto = n(f.serv) && n(f.prob) && n(f.faz) && f.conc; return h + `<button class="pg-b cheio ouro" data-a="rver" ${pronto ? '' : 'disabled'}>${pronto ? 'Ver o relatório pronto' : 'Preencha as quatro partes'}</button>`; }
+
+/* os dados que ficam guardados e viram documento */
+function dados(G, f, m, r, foto) { const P = PJ.dados(G), sv = PJ.servicos(G); return {m, t: G.E.t, proj: P.n, quem: P.quem, lugar: G.E.real ? G.E.real.nome : 'Sítio Olho d’Água', ha: G.E.real ? G.E.real.ha : 1, serv: sv.filter(s => f.serv[s.n]).map(s => s.n + (s.m ? ` (${s.m} mudas)` : s.q > 1 ? ` (${s.q} vezes)` : '')), prob: Object.keys(f.prob).filter(k => f.prob[k]), faz: Object.keys(f.faz).filter(k => f.faz[k]), conc: f.conc, a: R.avaliar(m, r), n: r.n, regen: r.regen, erro: r.erro, viv: r.vivas, foto}; }
+const partes = d => [['Identificação', [`Projeto: ${d.proj}`, `Área: ${d.lugar}, ${String(d.ha.toFixed(2)).replace('.', ',')} hectare`, `Interessado: ${d.quem}`, `Período: ${d.m} meses depois do plantio`]], ['O que foi feito', d.serv.length ? d.serv : ['Nenhum serviço no período.']]];
+function texto(d, u) { const l = [`RELATÓRIO DE MONITORAMENTO, ${d.m} MESES`, '']; for (const [t, p] of partes(d)) l.push(t.toUpperCase(), ...p.map(x => '- ' + x), ''); l.push('MEDIÇÃO', `- ${d.n} parcelas de 25 x 4 m`, ...d.a.map(x => `- ${x[0]}: ${x[3] === 'pct' ? u.pct(x[1]) : u.num(x[1])} (${['crítico', 'mínimo', 'adequado'][x[2]]})`), `- Mudas plantadas vivas: ${u.pct(d.viv)}`, '', 'PROBLEMAS ENCONTRADOS', ...d.prob.map(k => '- ' + PJ.PROB[k]), '', 'PRÓXIMOS PASSOS', ...d.faz.map(k => '- ' + PJ.FAZER[k]), '', 'CONCLUSÃO', PJ.CONC[d.conc] + '.', '', 'Documento feito no jogo Rebrota Restauração Ecológica. Não vale como relatório oficial.'); return l.join('\n'); }
+function papel(G, d, u) { const li = l => `<ul>${l.map(x => `<li>${u.esc(x)}</li>`).join('')}</ul>`; return `<article class="pg-papel"><header><b>Relatório de monitoramento</b><span>${d.m} meses · ${u.mesAno(d.t)}</span></header>${partes(d).map(([t, p]) => `<h4>${t}</h4>${li(p)}`).join('')}${G.foto0 || d.foto ? `<h4>Antes e agora</h4><div class="pg-fotos">${G.foto0 ? `<figure><img src="${G.foto0}" alt="A área no começo"><figcaption>Começo</figcaption></figure>` : ''}${d.foto ? `<figure><img src="${d.foto}" alt="A área agora"><figcaption>${d.m} meses</figcaption></figure>` : ''}</div>` : ''}<h4>Medição em ${d.n} parcelas de 25 x 4 m</h4>${u.tabela(d.a)}<p>Mudas plantadas ainda vivas: ${u.pct(d.viv)}. Contagem de nativas nascendo com erro de ${u.num(d.erro)} por hectare.</p><h4>Problemas encontrados</h4>${li(d.prob.map(k => PJ.PROB[k]))}<h4>Próximos passos</h4>${li(d.faz.map(k => PJ.FAZER[k]))}<h4>Conclusão</h4><p>${PJ.CONC[d.conc]}.</p><footer>Documento do jogo. Não vale como relatório oficial.</footer></article>`; }
+/* arquivo que abre em qualquer navegador e dá para imprimir */
+const pagina = (G, d, u) => `<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Relatório de ${d.m} meses</title><style>body{font:16px/1.5 Georgia,serif;max-width:720px;margin:32px auto;padding:0 18px;color:#222}header{display:flex;justify-content:space-between;border-bottom:3px solid #1f4a33;padding-bottom:8px;font-size:20px}h4{color:#1f4a33;margin:20px 0 4px}table{width:100%;border-collapse:collapse}td{border-bottom:1px solid #ccc;padding:6px 0}td+td{text-align:right}.pg-fotos{display:flex;gap:12px}figure{margin:0;flex:1}img{width:100%}footer{margin-top:28px;font-size:13px;color:#666}</style>${papel(G, d, u)}</html>`;
+raiz.PradRelato = {montar, ficha, dados, texto, papel, pagina};
+})(typeof self !== 'undefined' ? self : this);

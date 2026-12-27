@@ -215,6 +215,7 @@ function criar(tela, E, folha, op) {
   V.sujar = ch => { V.sujo = true; if (ch) V.chaoSujo = true; };
   /* foto da área inteira, para o relatório: enquadra, desenha e volta como estava */
   V.retrato = (w, h) => { const a = [V.cx, V.cy, V.z, V.modo, V.gente, V.marcas, V.pinos, V.parcelas, V.alvo], tw = tela.width, th = tela.height; if (!tw || !th) return ''; const c = P.p(50, 50); V.cx = c[0]; V.cy = c[1] - 10; const D = dpr(); V.z = Math.min(tw / D / 1330, th / D / 800); V.modo = 'normal'; V.marcas = []; V.pinos = []; V.parcelas = []; V.alvo = null; V.chaoSujo = V.chaoSujo || a[3] !== 'normal'; refaz(); const o = document.createElement('canvas'); o.width = w; o.height = h; const x = o.getContext('2d'), e = V.z * D, lw = 1300 * e, lh = lw * h / w; x.imageSmoothingQuality = 'high'; x.drawImage(cena, (cena.width - lw) / 2, (cena.height - lh) / 2, lw, lh, 0, 0, w, h); [V.cx, V.cy, V.z, V.modo, V.gente, V.marcas, V.pinos, V.parcelas, V.alvo] = a; V.sujo = true; if (a[3] !== 'normal') V.chaoSujo = true; try { return o.toDataURL('image/jpeg', .72); } catch (q) { return ''; } };
+  Object.defineProperty(V, 'P', {get: () => P});
   V.trocarProj = n => { V.proj = n; };
   V.centrar = (x, y, z) => { const p = P.p(x, y, 2); V.cx = p[0]; V.cy = p[1]; if (z) V.z = z; };
   V.prender = () => { V.z = cl(V.z, .26, 4.2); V.cx = cl(V.cx, L[0] + 60, L[2] - 60); V.cy = cl(V.cy, L[1] + 20, L[3] - 20); };

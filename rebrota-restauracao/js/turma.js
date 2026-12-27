@@ -25,7 +25,7 @@ function criar(o) { // o: {V(), G(), mudou(), acabou(s), passo() → 1 é o norm
   T.chama = () => { const G = o.G(); if (!G) return; for (const k in G.eq) pessoa(k); for (const [k, p] of T.gente) if (!G.eq[k] && !p.rota) T.gente.delete(k); };
   T.ocupada = () => T.fila.length > 0;
   T.atual = () => T.fila.find(s => s.em) || T.fila[0] || null;
-  T.frase = s => { const n = s.quem.map(k => o.G().eq[k]).filter(Boolean).map(p => p.n === 'Você' ? 'você' : p.n.replace(/^(Seu|Dona) /, m => m)), av = s.quem.filter(k => k[0] === '_').length; const l = n.slice(0, 2); const resto = n.length - l.length + av; const q = l.concat(resto ? [resto === 1 ? (av ? 'um diarista' : 'mais uma pessoa') : `mais ${resto}`] : []); return `${JEITO[s.tipo].d}: ${q.length > 1 ? q.slice(0, -1).join(', ') + ' e ' + q[q.length - 1] : q[0]}`; };
+  T.frase = s => { const n = s.quem.map(k => o.G().eq[k]).filter(Boolean).map(p => p.n === 'Você' ? 'você' : p.n.replace(/^(Seu|Dona) /, m => m)), av = s.quem.filter(k => k[0] === '_').length; const l = n.slice(0, 2); const resto = n.length - l.length + av; const q = l.concat(resto ? [resto === 1 ? (av ? 'um diarista' : 'mais uma pessoa') : `mais ${resto}`] : []); if (!n.length) return `${JEITO[s.tipo].d}: ${av} ${av === 1 ? 'diarista' : 'diaristas'}`; return `${JEITO[s.tipo].d}: ${q.length > 1 ? q.slice(0, -1).join(', ') + ' e ' + q[q.length - 1] : q[0]}`; };
 
   /* ---------- por onde a turma passa ---------- */
   const celulas = z => { const E = o.G().E, l = []; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const c = j * N + i; if (z === 'tudo' || !z ? M.plantavel(E, c) : E.zona[c] === z) l.push(c); } return l; };
