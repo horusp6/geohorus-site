@@ -320,7 +320,7 @@ def pagina_boletim(lingua):
         <li>{t("Você confirma o e-mail e recebe na hora a última edição.", "Confirm your email and we send you the latest issue straight away.")}</li>
         <li>{t("As próximas chegam na quinta de manhã. Se não houver nada dos seus assuntos na semana, não mandamos.", "New issues arrive on Thursday morning, Brazil time. If there is nothing on your topics that week, we send nothing.")}</li>
         <li>{t("Todo e-mail tem link para trocar os assuntos ou sair.", "Every email has links to change your topics or unsubscribe.")}</li>
-        <li>{t("Seu endereço não é vendido nem repassado.", "We never sell or share your address.")}</li>
+        <li>{t("Seu endereço não é vendido. Quem faz o envio é a Brevo.", "We never sell your address. The emails go out through Brevo.")}</li>
       </ul>
       <a class="btn leve" href="/api/boletim/ver?l={lingua}">{t("Ver a última edição", "Read the latest issue")}</a>
     </aside>
