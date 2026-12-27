@@ -6,7 +6,7 @@
 <base href="/radar/">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- Segurança: a página só roda os próprios arquivos .js; imagens só daqui, das capas do YouTube e do jsDelivr (repositório do site); moldura só do próprio geohorus.com (mapa). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com https://cdn.jsdelivr.net; frame-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'; frame-ancestors 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com https://cdn.jsdelivr.net; frame-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>GEO HORUS Radar · jobs, funding calls, events, courses and tools for GIS and the environment</title>
 <meta name="description" content="GIS and environmental jobs, funding calls, events, free courses and tools, with deadlines and a link to every source. Updated every week by GEO HORUS.">
@@ -226,7 +226,8 @@ footer p{margin:0 0 6px}
     <input type="search" id="b-tudo" placeholder="Search everything (e.g. QGIS)" aria-label="Search everything">
     <div class="regioes" role="group" aria-label="Região">
       <span class="rot" data-t="ver">Show opportunities in:</span>
-      <button type="button" data-area="br" aria-pressed="true" data-t="area_br">Brazil</button>
+      <button type="button" data-area="mundo" aria-pressed="true" data-t="area_mundo">All countries</button>
+      <button type="button" data-area="br" aria-pressed="false" data-t="area_br">Brazil</button>
       <button type="button" data-area="eu" aria-pressed="false" data-t="area_eu">Europe</button>
       <button type="button" data-area="na" aria-pressed="false" data-t="area_na">North America</button>
     </div>
@@ -349,8 +350,8 @@ footer p{margin:0 0 6px}
   <p id="fontes"></p>
   <p>GEO HORUS · Paulo Santos Neto, <span data-t="geografo">geographer</span> · <a href="/">geohorus.com</a> · <a href="mailto:paulo@geohorus.com">paulo@geohorus.com</a> · <a href="/privacidade/">Privacy</a></p>
 </div></footer>
-<script src="comum.js" defer></script>
-<script src="inicio.js" defer></script>
-<script src="radar-20261223b.js" defer></script>
+<script src="comum-20261226.js" defer></script>
+<script src="inicio-20261226.js" defer></script>
+<script src="radar-20261226b.js" defer></script>
 </body>
 </html>

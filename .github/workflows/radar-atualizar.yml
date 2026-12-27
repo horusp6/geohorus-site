@@ -9,7 +9,7 @@ on:
   workflow_dispatch:      # botão "Run workflow" para rodar na hora
 
 permissions:
-  contents: write # gravar só o radar/novidades.json
+  contents: write # gravar só o radar/novidades.json e as páginas por estado do mapa (mapa-editais/??.html e index.html)
   issues: write   # abrir um aviso (issue) quando aparecer edital novo para conferir; nada entra no mapa sozinho
 
 concurrency:
@@ -39,6 +39,23 @@ jobs:
           # só este arquivo pode entrar no commit do robô
           test "$(git diff --cached --name-only)" = "radar/novidades.json"
           git commit -m "Radar: novidades de $(date -u +%Y-%m-%d)"
+          git push
+      - name: Páginas por estado do mapa de editais (edital vencido sai e os números da prévia mudam)
+        run: |
+          git pull --rebase --quiet origin "$GITHUB_REF_NAME" || true
+          python3 -I mapa-editais/ferramentas/paginas_estados.py
+          git add mapa-editais/index.html mapa-editais/??.html
+          if git diff --cached --quiet; then
+            echo "Páginas iguais."
+            exit 0
+          fi
+          # só as páginas do mapa podem entrar neste commit
+          if git diff --cached --name-only | grep -vqE '^mapa-editais/([a-z]{2}|index)\.html$'; then
+            echo "Arquivo inesperado no commit das páginas por estado"; exit 1
+          fi
+          git config user.name "radar-geohorus[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Mapa de editais: páginas por estado de $(date -u +%Y-%m-%d)"
           git push
       - name: Avisar edital novo para conferir (no máximo 3 por dia)
         env:

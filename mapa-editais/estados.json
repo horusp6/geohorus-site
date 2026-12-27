@@ -1,0 +1,521 @@
+{
+ "atualizado": "2026-12-17",
+ "_como": "t = pesquisa | credito | prefeitura | psa | cultura. n = nome, d = explicação curta, l = link oficial, conferir = true quando o site não abriu nem da nuvem nem do Predator em 17/12; l vazio = endereço não achado (só o nome).",
+ "ufs": {
+  "AL": [
+   {
+    "t": "pesquisa",
+    "n": "FAPEAL",
+    "d": "Fundação de amparo à pesquisa do estado: editais para universidades, institutos e pesquisadores (bolsas, projetos, extensão com comunidades e prefeituras como parceiras).",
+    "l": "https://www.fapeal.br/"
+   },
+   {
+    "t": "credito",
+    "n": "Desenvolve (Agência de Fomento de Alagoas)",
+    "d": "Banco ou agência de fomento do governo estadual: crédito (empréstimo) para empresas, cooperativas, produtores e, em vários estados, prefeituras.",
+    "l": "",
+    "conferir": true
+   },
+   {
+    "t": "prefeitura",
+    "n": "ICMS Verde acabou em Alagoas",
+    "d": "A Lei estadual 9.440/2024 revogou o ICMS Verde (3% do ICMS por desempenho ambiental); o STF manteve a lei em novembro de 2026 (ADI 7918). Hoje não há repasse ambiental do ICMS para os municípios de AL.",
+    "l": "https://movimentoeconomico.com.br/estados/alagoas/2026/11/05/stf-mantem-lei-que-extinguiu-icms-verde-e-alterou-repasse-em-alagoas/",
+    "fonte": "Movimento Econômico, 05/11/2026 (notícia)"
+   }
+  ],
+  "PE": [
+   {
+    "t": "pesquisa",
+    "n": "FACEPE",
+    "d": "Fundação de amparo à pesquisa do estado: editais para universidades, institutos e pesquisadores (bolsas, projetos, extensão com comunidades e prefeituras como parceiras).",
+    "l": "https://www.facepe.br/"
+   },
+   {
+    "t": "credito",
+    "n": "AGE (Agência de Empreendedorismo de Pernambuco)",
+    "d": "Banco ou agência de fomento do governo estadual: crédito (empréstimo) para empresas, cooperativas, produtores e, em vários estados, prefeituras.",
+    "l": "",
+    "conferir": true
+   },
+   {
+    "t": "prefeitura",
+    "n": "ICMS Ecológico",
+    "d": "Parte do ICMS repassado aos municípios depende de critérios ambientais (UCs e aterro). Base: Lei 11.899/2000. Ter UC, terra indígena ou boa gestão ambiental aumenta o repasse da prefeitura.",
+    "l": "https://goias.gov.br/imb/wp-content/uploads/sites/29/2026/02/Texto_para_Discussao_001_2026_Transferencias_Fiscais_Ecologicas.pdf",
+    "fonte": "Instituto Mauro Borges (GO), Texto para Discussão 001/2026"
+   }
+  ],
+  "BA": [
+   {
+    "t": "pesquisa",
+    "n": "FAPESB",
+    "d": "Fundação de amparo à pesquisa do estado: editais para universidades, institutos e pesquisadores (bolsas, projetos, extensão com comunidades e prefeituras como parceiras).",
+    "l": "https://www.ba.gov.br/fapesb/"
+   },
+   {
+    "t": "credito",
+    "n": "Desenbahia (Agência de Fomento do Estado da Bahia)",
+    "d": "Banco ou agência de fomento do governo estadual: crédito (empréstimo) para empresas, cooperativas, produtores e, em vários estados, prefeituras.",
+    "l": "https://www.desenbahia.ba.gov.br/"
+   },
+   {
+    "t": "cultura",
+    "n": "Fundo de Cultura da Bahia (FCBA)",
+    "d": "Parte do ICMS da Bahia vai para projetos culturais, sem reembolso, de pessoas físicas, grupos, entidades e órgãos públicos. A Secult abre os editais pelo FCBA ao longo do ano.",
+    "l": "https://www.ba.gov.br/cultura/40/fundo-de-cultura"
+   }
+  ],
+  "SE": [
+   {
+    "t": "pesquisa",
+    "n": "FAPITEC/SE",
+    "d": "Fundação de amparo à pesquisa do estado: editais para universidades, institutos e pesquisadores (bolsas, projetos, extensão com comunidades e prefeituras como parceiras).",
+    "l": "https://fapitec.se.gov.br/",
+    "conferir": true
+   },
+   {
+    "t": "credito",
+    "n": "Banese (Banco do Estado de Sergipe)",
+    "d": "Banco ou agência de fomento do governo estadual: crédito (empréstimo) para empresas, cooperativas, produtores e, em vários estados, prefeituras.",
+    "l": "",
+    "conferir": true
+   }
+  ],
+  "PB": [
+   {
+    "t": "pesquisa",
+    "n": "FAPESQ-PB",
+    "d": "Fundação de amparo à pesquisa do estado: editais para universidades, institutos e pesquisadores (bolsas, projetos, extensão com comunidades e prefeituras como parceiras).",
+    "l": "https://fapesq.rpp.br/",
+    "conferir": true
+   },
+   {
+    "t": "credito",
+    "n": "Empreender PB (crédito do Governo da Paraíba)",
+    "d": "Banco ou agência de fomento do governo estadual: crédito (empréstimo) para empresas, cooperativas, produtores e, em vários estados, prefeituras.",
+    "l": "https://empreenderpb.pb.gov.br/"
+   }
+  ],
+  "RN": [
+   {
+    "t": "pesquisa",
+    "n": "FAPERN",
+    "d": "Fundação de amparo à pesquisa do estado: editais para universidades, institutos e pesquisadores (bolsas, projetos, extensão com comunidades e prefeituras como parceiras).",
+    "l": "https://fapern.rn.gov.br/",
+    "conferir": true
+   },
+   {
+    "t": "credito",
+    "n": "AGN (Agência de Fomento do RN)",
+    "d": "Banco ou agência de fomento do governo estadual: crédito (empréstimo) para empresas, cooperativas, produtores e, em vários estados, prefeituras.",
+    "l": "https://www.desenvolvern.com.br/"
+   }
+  ],
+  "CE": [
+   {
+    "t": "pesquisa",
+    "n": "FUNCAP",
+    "d": "Fundação de amparo à pesquisa do estado: editais para universidades, institutos e pesquisadores (bolsas, projetos, extensão com comunidades e prefeituras como parceiras).",
+    "l": "https://www.ce.gov.br/funcap/"
+   },
+   {
+    "t": "prefeitura",
+    "n": "ICMS Ecológico",
+    "d": "Parte do ICMS repassado aos municípios depende de critérios ambientais (gestão de resíduos e coleta seletiva). Base: Lei 12.612/1996 e Lei 14.023/2007. Ter UC, terra indígena ou boa gestão ambiental aumenta o repasse da prefeitura.",
+    "l": "https://goias.gov.br/imb/wp-content/uploads/sites/29/2026/02/Texto_para_Discussao_001_2026_Transferencias_Fiscais_Ecologicas.pdf",
+    "fonte": "Instituto Mauro Borges (GO), Texto para Discussão 001/2026"
+   },
+   {
+    "t": "cultura",
+    "n": "Mapa Cultural do Ceará (editais da Secult e das prefeituras)",
+    "d": "Os editais de cultura do Governo do Ceará, inclusive o Mecenas (incentivo fiscal), e de muitas prefeituras cearenses abrem e recebem inscrição aqui.",
+    "l": "https://mapacultural.secult.ce.gov.br/"
+   }
+  ],
+  "PI": [
+   {
+    "t": "pesquisa",
+    "n": "FAPEPI",
+    "d": "Fundação de amparo à pesquisa do estado: editais para universidades, institutos e pesquisadores (bolsas, projetos, extensão com comunidades e prefeituras como parceiras).",
+    "l": "https://www.fapepi.pi.gov.br/"
+   },
+   {
+    "t": "credito",
+    "n": "Piauí Fomento",
+    "d": "Banco ou agência de fomento do governo estadual: crédito (empréstimo) para empresas, cooperativas, produtores e, em vários estados, prefeituras.",
+    "l": "",
+    "conferir": true
+   },
+   {
+    "t": "prefeitura",
+    "n": "ICMS Ecológico",
+    "d": "Parte do ICMS repassado aos municípios depende de critérios ambientais (resíduos, educação ambiental, desmatamento, UCs e política ambiental). Base: Lei 5.813/2008. Ter UC, terra indígena ou boa gestão ambiental aumenta o repasse da prefeitura.",
+    "l": "https://goias.gov.br/imb/wp-content/uploads/sites/29/2026/02/Texto_para_Discussao_001_2026_Transferencias_Fiscais_Ecologicas.pdf",
+    "fonte": "Instituto Mauro Borges (GO), Texto para Discussão 001/2026"
+   },
+   {
+    "t": "psa",
+    "n": "Programa Estadual de PSA (PEPSA)",
+    "d": "Lei 8.964/2026 criou o pagamento por serviços ambientais no Piauí (reserva legal, APP, áreas de desertificação, mananciais). Ainda sem chamada aberta: acompanhar.",
+    "l": "https://sapl.al.pi.leg.br/media/sapl/public/normajuridica/2026/7009/sei_0024248136_lei_8964.pdf"
+   }
+  ],
+  "MA": [
+   {
+    "t": "pesquisa",
+    "n": "FAPEMA",
+    "d": "Fundação de amparo à pesquisa do estado: editais para universidades, institutos e pesquisadores (bolsas, projetos, extensão com comunidades e prefeituras como parceiras).",
+    "l": "https://www.fapema.br/"
+   }
+  ],
+  "PA": [
+   {
+    "t": "pesquisa",
+    "n": "FAPESPA",
+    "d": "Fundação de amparo à pesquisa do estado: editais para universidades, institutos e pesquisadores (bolsas, projetos, extensão com comunidades e prefeituras como parceiras).",
+    "l": "https://www.fapespa.pa.gov.br/"
+   },
+   {
+    "t": "credito",
+    "n": "Banpará (Banco do Estado do Pará)",
+    "d": "Banco ou agência de fomento do governo estadual: crédito (empréstimo) para empresas, cooperativas, produtores e, em vários estados, prefeituras.",
+    "l": "https://www.banpara.b.br/"
+   },
+   {
+    "t": "prefeitura",
+    "n": "ICMS Ecológico",
+    "d": "Parte do ICMS repassado aos municípios depende de critérios ambientais (UCs, terras indígenas, vegetação nativa e desmatamento). Base: Lei 7.638/2012. Ter UC, terra indígena ou boa gestão ambiental aumenta o repasse da prefeitura.",
+    "l": "https://goias.gov.br/imb/wp-content/uploads/sites/29/2026/02/Texto_para_Discussao_001_2026_Transferencias_Fiscais_Ecologicas.pdf",
+    "fonte": "Instituto Mauro Borges (GO), Texto para Discussão 001/2026"
+   }
+  ],
+  "AM": [
+   {
+    "t": "pesquisa",
+    "n": "FAPEAM",
+    "d": "Fundação de amparo à pesquisa do estado: editais para universidades, institutos e pesquisadores (bolsas, projetos, extensão com comunidades e prefeituras como parceiras).",
+    "l": "https://www.fapeam.am.gov.br/"
+   },
+   {
+    "t": "credito",
+    "n": "AFEAM (Agência de Fomento do Amazonas)",
+    "d": "Banco ou agência de fomento do governo estadual: crédito (empréstimo) para empresas, cooperativas, produtores e, em vários estados, prefeituras.",
+    "l": "https://www.afeam.am.gov.br/"
+   }
+  ],
+  "AC": [
+   {
+    "t": "pesquisa",
+    "n": "FAPAC",
+    "d": "Fundação de amparo à pesquisa do estado: editais para universidades, institutos e pesquisadores (bolsas, projetos, extensão com comunidades e prefeituras como parceiras).",
+    "l": "https://fapac.ac.gov.br/"
+   },
+   {
+    "t": "prefeitura",
+    "n": "ICMS Ecológico",
+    "d": "Parte do ICMS repassado aos municípios depende de critérios ambientais (UCs, terras indígenas e produção rural sustentável). Base: Lei 1.530/2004. Ter UC, terra indígena ou boa gestão ambiental aumenta o repasse da prefeitura.",
+    "l": "https://goias.gov.br/imb/wp-content/uploads/sites/29/2026/02/Texto_para_Discussao_001_2026_Transferencias_Fiscais_Ecologicas.pdf",
+    "fonte": "Instituto Mauro Borges (GO), Texto para Discussão 001/2026"
+   }
+  ],
+  "AP": [
+   {
+    "t": "pesquisa",
+    "n": "FAPEAP",
+    "d": "Fundação de amparo à pesquisa do estado: editais para universidades, institutos e pesquisadores (bolsas, projetos, extensão com comunidades e prefeituras como parceiras).",
+    "l": "https://fapeap.portal.ap.gov.br/"
+   },
+   {
+    "t": "credito",
+    "n": "AFAP (Agência de Fomento do Amapá)",
+    "d": "Banco ou agência de fomento do governo estadual: crédito (empréstimo) para empresas, cooperativas, produtores e, em vários estados, prefeituras.",
+    "l": "",
+    "conferir": true
+   },
+   {
+    "t": "prefeitura",
+    "n": "ICMS Ecológico",
+    "d": "Parte do ICMS repassado aos municípios depende de critérios ambientais (unidades de conservação). Base: Lei 322/1996. Ter UC, terra indígena ou boa gestão ambiental aumenta o repasse da prefeitura.",
+    "l": "https://goias.gov.br/imb/wp-content/uploads/sites/29/2026/02/Texto_para_Discussao_001_2026_Transferencias_Fiscais_Ecologicas.pdf",
+    "fonte": "Instituto Mauro Borges (GO), Texto para Discussão 001/2026"
+   }
+  ],
+  "RR": [
+   {
+    "t": "pesquisa",
+    "n": "FAPERR",
+    "d": "Fundação de amparo à pesquisa do estado: editais para universidades, institutos e pesquisadores (bolsas, projetos, extensão com comunidades e prefeituras como parceiras).",
+    "l": "https://faperr.rr.gov.br/"
+   },
+   {
+    "t": "credito",
+    "n": "Desenvolve RR (Agência de Desenvolvimento de Roraima)",
+    "d": "Banco ou agência de fomento do governo estadual: crédito (empréstimo) para empresas, cooperativas, produtores e, em vários estados, prefeituras.",
+    "l": "https://desenvolve.rr.gov.br/"
+   }
+  ],
+  "RO": [
+   {
+    "t": "pesquisa",
+    "n": "FAPERO",
+    "d": "Fundação de amparo à pesquisa do estado: editais para universidades, institutos e pesquisadores (bolsas, projetos, extensão com comunidades e prefeituras como parceiras).",
+    "l": "https://fapero.ro.gov.br/",
+    "conferir": true
+   },
+   {
+    "t": "prefeitura",
+    "n": "ICMS Ecológico",
+    "d": "Parte do ICMS repassado aos municípios depende de critérios ambientais (unidades de conservação). Base: LC 147/1996. Ter UC, terra indígena ou boa gestão ambiental aumenta o repasse da prefeitura.",
+    "l": "https://goias.gov.br/imb/wp-content/uploads/sites/29/2026/02/Texto_para_Discussao_001_2026_Transferencias_Fiscais_Ecologicas.pdf",
+    "fonte": "Instituto Mauro Borges (GO), Texto para Discussão 001/2026"
+   }
+  ],
+  "TO": [
+   {
+    "t": "pesquisa",
+    "n": "FAPT",
+    "d": "Fundação de amparo à pesquisa do estado: editais para universidades, institutos e pesquisadores (bolsas, projetos, extensão com comunidades e prefeituras como parceiras).",
+    "l": "https://fapt.to.gov.br/",
+    "conferir": true
+   },
+   {
+    "t": "credito",
+    "n": "Agência de Fomento do Tocantins",
+    "d": "Banco ou agência de fomento do governo estadual: crédito (empréstimo) para empresas, cooperativas, produtores e, em vários estados, prefeituras.",
+    "l": "https://www.fomento.to.gov.br/"
+   },
+   {
+    "t": "prefeitura",
+    "n": "ICMS Ecológico",
+    "d": "Parte do ICMS repassado aos municípios depende de critérios ambientais (UCs e terras indígenas). Base: Lei 1.323/2002. Ter UC, terra indígena ou boa gestão ambiental aumenta o repasse da prefeitura.",
+    "l": "https://goias.gov.br/imb/wp-content/uploads/sites/29/2026/02/Texto_para_Discussao_001_2026_Transferencias_Fiscais_Ecologicas.pdf",
+    "fonte": "Instituto Mauro Borges (GO), Texto para Discussão 001/2026"
+   }
+  ],
+  "MT": [
+   {
+    "t": "pesquisa",
+    "n": "FAPEMAT",
+    "d": "Fundação de amparo à pesquisa do estado: editais para universidades, institutos e pesquisadores (bolsas, projetos, extensão com comunidades e prefeituras como parceiras).",
+    "l": "https://www.fapemat.mt.gov.br/"
+   },
+   {
+    "t": "credito",
+    "n": "Desenvolve MT (Agência de Fomento de Mato Grosso)",
+    "d": "Banco ou agência de fomento do governo estadual: crédito (empréstimo) para empresas, cooperativas, produtores e, em vários estados, prefeituras.",
+    "l": "",
+    "conferir": true
+   },
+   {
+    "t": "prefeitura",
+    "n": "ICMS Ecológico",
+    "d": "Parte do ICMS repassado aos municípios depende de critérios ambientais (saneamento, resíduos, UCs e terras indígenas). Base: LC 73/2000. Ter UC, terra indígena ou boa gestão ambiental aumenta o repasse da prefeitura.",
+    "l": "https://goias.gov.br/imb/wp-content/uploads/sites/29/2026/02/Texto_para_Discussao_001_2026_Transferencias_Fiscais_Ecologicas.pdf",
+    "fonte": "Instituto Mauro Borges (GO), Texto para Discussão 001/2026"
+   }
+  ],
+  "MS": [
+   {
+    "t": "pesquisa",
+    "n": "Fundect",
+    "d": "Fundação de amparo à pesquisa do estado: editais para universidades, institutos e pesquisadores (bolsas, projetos, extensão com comunidades e prefeituras como parceiras).",
+    "l": "https://www.fundect.ms.gov.br/"
+   },
+   {
+    "t": "prefeitura",
+    "n": "ICMS Ecológico",
+    "d": "Parte do ICMS repassado aos municípios depende de critérios ambientais (UCs, coleta seletiva e aterro). Base: LC 57/1991. Ter UC, terra indígena ou boa gestão ambiental aumenta o repasse da prefeitura.",
+    "l": "https://goias.gov.br/imb/wp-content/uploads/sites/29/2026/02/Texto_para_Discussao_001_2026_Transferencias_Fiscais_Ecologicas.pdf",
+    "fonte": "Instituto Mauro Borges (GO), Texto para Discussão 001/2026"
+   }
+  ],
+  "GO": [
+   {
+    "t": "pesquisa",
+    "n": "FAPEG",
+    "d": "Fundação de amparo à pesquisa do estado: editais para universidades, institutos e pesquisadores (bolsas, projetos, extensão com comunidades e prefeituras como parceiras).",
+    "l": "https://goias.gov.br/fapeg/"
+   },
+   {
+    "t": "credito",
+    "n": "GoiásFomento",
+    "d": "Banco ou agência de fomento do governo estadual: crédito (empréstimo) para empresas, cooperativas, produtores e, em vários estados, prefeituras.",
+    "l": "https://www.goiasfomento.com/"
+   },
+   {
+    "t": "prefeitura",
+    "n": "ICMS Ecológico",
+    "d": "Parte do ICMS repassado aos municípios depende de critérios ambientais (resíduos, educação ambiental, combate ao desmatamento). Base: LC 90/2011. Ter UC, terra indígena ou boa gestão ambiental aumenta o repasse da prefeitura.",
+    "l": "https://goias.gov.br/imb/wp-content/uploads/sites/29/2026/02/Texto_para_Discussao_001_2026_Transferencias_Fiscais_Ecologicas.pdf",
+    "fonte": "Instituto Mauro Borges (GO), Texto para Discussão 001/2026"
+   }
+  ],
+  "DF": [
+   {
+    "t": "pesquisa",
+    "n": "FAPDF",
+    "d": "Fundação de amparo à pesquisa do estado: editais para universidades, institutos e pesquisadores (bolsas, projetos, extensão com comunidades e prefeituras como parceiras).",
+    "l": "https://www.fap.df.gov.br/",
+    "conferir": true
+   },
+   {
+    "t": "credito",
+    "n": "BRB (Banco de Brasília)",
+    "d": "Banco ou agência de fomento do governo estadual: crédito (empréstimo) para empresas, cooperativas, produtores e, em vários estados, prefeituras.",
+    "l": "https://www.brb.com.br/"
+   }
+  ],
+  "MG": [
+   {
+    "t": "pesquisa",
+    "n": "FAPEMIG",
+    "d": "Fundação de amparo à pesquisa do estado: editais para universidades, institutos e pesquisadores (bolsas, projetos, extensão com comunidades e prefeituras como parceiras).",
+    "l": "https://fapemig.br/"
+   },
+   {
+    "t": "credito",
+    "n": "BDMG (Banco de Desenvolvimento de Minas Gerais)",
+    "d": "Banco ou agência de fomento do governo estadual: crédito (empréstimo) para empresas, cooperativas, produtores e, em vários estados, prefeituras.",
+    "l": "https://www.bdmg.mg.gov.br/"
+   },
+   {
+    "t": "prefeitura",
+    "n": "ICMS Ecológico",
+    "d": "Parte do ICMS repassado aos municípios depende de critérios ambientais (resíduos, UCs e terras indígenas). Base: Lei 18.030/2009. Ter UC, terra indígena ou boa gestão ambiental aumenta o repasse da prefeitura.",
+    "l": "https://goias.gov.br/imb/wp-content/uploads/sites/29/2026/02/Texto_para_Discussao_001_2026_Transferencias_Fiscais_Ecologicas.pdf",
+    "fonte": "Instituto Mauro Borges (GO), Texto para Discussão 001/2026"
+   }
+  ],
+  "ES": [
+   {
+    "t": "pesquisa",
+    "n": "FAPES",
+    "d": "Fundação de amparo à pesquisa do estado: editais para universidades, institutos e pesquisadores (bolsas, projetos, extensão com comunidades e prefeituras como parceiras).",
+    "l": "https://fapes.es.gov.br/"
+   },
+   {
+    "t": "credito",
+    "n": "Bandes (Banco de Desenvolvimento do Espírito Santo)",
+    "d": "Banco ou agência de fomento do governo estadual: crédito (empréstimo) para empresas, cooperativas, produtores e, em vários estados, prefeituras.",
+    "l": "https://www.bandes.com.br/"
+   }
+  ],
+  "RJ": [
+   {
+    "t": "pesquisa",
+    "n": "FAPERJ",
+    "d": "Fundação de amparo à pesquisa do estado: editais para universidades, institutos e pesquisadores (bolsas, projetos, extensão com comunidades e prefeituras como parceiras).",
+    "l": "https://www.faperj.br/"
+   },
+   {
+    "t": "credito",
+    "n": "AgeRio (Agência de Fomento do RJ)",
+    "d": "Banco ou agência de fomento do governo estadual: crédito (empréstimo) para empresas, cooperativas, produtores e, em vários estados, prefeituras.",
+    "l": "https://www.agerio.com.br/"
+   },
+   {
+    "t": "prefeitura",
+    "n": "ICMS Ecológico",
+    "d": "Parte do ICMS repassado aos municípios depende de critérios ambientais (UCs, APP, qualidade da água e resíduos). Base: Lei 5.100/2007. Ter UC, terra indígena ou boa gestão ambiental aumenta o repasse da prefeitura.",
+    "l": "https://goias.gov.br/imb/wp-content/uploads/sites/29/2026/02/Texto_para_Discussao_001_2026_Transferencias_Fiscais_Ecologicas.pdf",
+    "fonte": "Instituto Mauro Borges (GO), Texto para Discussão 001/2026"
+   }
+  ],
+  "SP": [
+   {
+    "t": "pesquisa",
+    "n": "FAPESP",
+    "d": "Fundação de amparo à pesquisa do estado: editais para universidades, institutos e pesquisadores (bolsas, projetos, extensão com comunidades e prefeituras como parceiras).",
+    "l": "https://fapesp.br/"
+   },
+   {
+    "t": "credito",
+    "n": "Desenvolve SP",
+    "d": "Banco ou agência de fomento do governo estadual: crédito (empréstimo) para empresas, cooperativas, produtores e, em vários estados, prefeituras.",
+    "l": "https://www.desenvolvesp.com.br/"
+   },
+   {
+    "t": "prefeitura",
+    "n": "ICMS Ecológico",
+    "d": "Parte do ICMS repassado aos municípios depende de critérios ambientais (UCs e reservatórios de água). Base: Lei 8.510/1993 e Lei 17.348/2021. Ter UC, terra indígena ou boa gestão ambiental aumenta o repasse da prefeitura.",
+    "l": "https://goias.gov.br/imb/wp-content/uploads/sites/29/2026/02/Texto_para_Discussao_001_2026_Transferencias_Fiscais_Ecologicas.pdf",
+    "fonte": "Instituto Mauro Borges (GO), Texto para Discussão 001/2026"
+   }
+  ],
+  "PR": [
+   {
+    "t": "pesquisa",
+    "n": "Fundação Araucária",
+    "d": "Fundação de amparo à pesquisa do estado: editais para universidades, institutos e pesquisadores (bolsas, projetos, extensão com comunidades e prefeituras como parceiras).",
+    "l": "https://www.fappr.pr.gov.br/"
+   },
+   {
+    "t": "credito",
+    "n": "Fomento Paraná",
+    "d": "Banco ou agência de fomento do governo estadual: crédito (empréstimo) para empresas, cooperativas, produtores e, em vários estados, prefeituras.",
+    "l": "https://www.fomento.pr.gov.br/"
+   },
+   {
+    "t": "credito",
+    "n": "BRDE (Banco Regional de Desenvolvimento do Extremo Sul)",
+    "d": "Banco de desenvolvimento dos 3 estados do Sul: crédito para empresas, cooperativas, produtores e municípios.",
+    "l": "https://www.brde.com.br/"
+   },
+   {
+    "t": "prefeitura",
+    "n": "ICMS Ecológico",
+    "d": "Parte do ICMS repassado aos municípios depende de critérios ambientais (UCs e mananciais). Base: LC 59/1991. Ter UC, terra indígena ou boa gestão ambiental aumenta o repasse da prefeitura.",
+    "l": "https://goias.gov.br/imb/wp-content/uploads/sites/29/2026/02/Texto_para_Discussao_001_2026_Transferencias_Fiscais_Ecologicas.pdf",
+    "fonte": "Instituto Mauro Borges (GO), Texto para Discussão 001/2026"
+   }
+  ],
+  "SC": [
+   {
+    "t": "pesquisa",
+    "n": "FAPESC",
+    "d": "Fundação de amparo à pesquisa do estado: editais para universidades, institutos e pesquisadores (bolsas, projetos, extensão com comunidades e prefeituras como parceiras).",
+    "l": "https://fapesc.sc.gov.br/"
+   },
+   {
+    "t": "credito",
+    "n": "Badesc (Agência de Fomento de Santa Catarina)",
+    "d": "Banco ou agência de fomento do governo estadual: crédito (empréstimo) para empresas, cooperativas, produtores e, em vários estados, prefeituras.",
+    "l": "https://www.badesc.gov.br/portal/"
+   },
+   {
+    "t": "credito",
+    "n": "BRDE (Banco Regional de Desenvolvimento do Extremo Sul)",
+    "d": "Banco de desenvolvimento dos 3 estados do Sul: crédito para empresas, cooperativas, produtores e municípios.",
+    "l": "https://www.brde.com.br/"
+   }
+  ],
+  "RS": [
+   {
+    "t": "pesquisa",
+    "n": "FAPERGS",
+    "d": "Fundação de amparo à pesquisa do estado: editais para universidades, institutos e pesquisadores (bolsas, projetos, extensão com comunidades e prefeituras como parceiras).",
+    "l": "https://fapergs.rs.gov.br/"
+   },
+   {
+    "t": "credito",
+    "n": "Badesul",
+    "d": "Banco ou agência de fomento do governo estadual: crédito (empréstimo) para empresas, cooperativas, produtores e, em vários estados, prefeituras.",
+    "l": "https://www.badesul.com.br/"
+   },
+   {
+    "t": "credito",
+    "n": "BRDE (Banco Regional de Desenvolvimento do Extremo Sul)",
+    "d": "Banco de desenvolvimento dos 3 estados do Sul: crédito para empresas, cooperativas, produtores e municípios.",
+    "l": "https://www.brde.com.br/"
+   },
+   {
+    "t": "prefeitura",
+    "n": "ICMS Ecológico",
+    "d": "Parte do ICMS repassado aos municípios depende de critérios ambientais (áreas protegidas, UCs e terras indígenas). Base: Lei 11.038/1997. Ter UC, terra indígena ou boa gestão ambiental aumenta o repasse da prefeitura.",
+    "l": "https://goias.gov.br/imb/wp-content/uploads/sites/29/2026/02/Texto_para_Discussao_001_2026_Transferencias_Fiscais_Ecologicas.pdf",
+    "fonte": "Instituto Mauro Borges (GO), Texto para Discussão 001/2026"
+   }
+  ]
+ }
+}

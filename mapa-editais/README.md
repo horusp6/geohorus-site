@@ -25,7 +25,7 @@ Responsável técnico: Paulo Santos Neto, geógrafo · GEO HORUS · geohorus.com
 
 - `europa.html` + `europa.js` + `europa.json` (98 KB): mapa simples dos 27 países da UE, cor = % da área terrestre protegida (Eurostat SDG_15_20, 2024; Natura 2000 + áreas nacionais), meta de 30% da UE. Clique no país mostra o número. Lista de chamadas vem de `../radar/internacional.json` (área `eu` ou `int`; prazo vencido some sozinho).
 - Contorno dos países: Eurostat/GISCO NUTS 2021 nível 0, 1:20 milhões (via eurostat/Nuts2json). Para atualizar o número de um país, trocar `prot` em `europa.json`.
-- 15/12/2026 (branch `claude/europa-melhorias`): o JS virou `europa-20261215.js` (`europa.js` velho fica 1 dia por causa do cache; depois pode apagar). Novidades:
+- 15/12/2026 (branch `claude/europa-melhorias`): o JS virou `europa-20261215.js` (`europa.js` velho apagado em 25/12/2026). Novidades:
   - Cores divergentes com corte na meta de 30% (laranja abaixo, verde acima; classes 20/25/30/35).
   - Projeção de áreas iguais ETRS89-LAEA (EPSG:3035), fórmulas elipsoidais de Snyder, conferida com pyproj (erro < 1 cm). Leaflet com CRS próprio; `enquadrar()` mede na projeção.
   - Quadro de Açores, Madeira e Canárias (`ilhas` em `europa.json`, GISCO 1:10 milhões, LAEA própria centrada em 33N 22W).
@@ -132,4 +132,30 @@ Só o editais.json mudou (64 editais).
 - Dia de hoje e dias que faltam contados pelo dia de Brasília (antes, depois das 21h o edital do dia já sumia, e o último dia aparecia como "falta 1 dia").
 - Link `?edital=` de edital encerrado, fora do mapa ou que saiu da lista abre a janela com um aviso.
 - "Ver editais cadastrados", na tela inicial, voltou a abrir a lista.
-- JS = `app-20261222.js` (`app-20261215g.js` fica 1 dia por causa do cache; `d`, `e` e `f` já podem ser apagados).
+- JS = `app-20261222.js` (as versões `d` a `g` de 15/12 e o `europa.js` velho foram apagados em 25/12/2026).
+
+## Páginas por estado (26/12/2026)
+
+`al.html`, `pe.html` ... (27) são cópias do `index.html` geradas por `ferramentas/paginas_estados.py`, cada uma com
+título, descrição e prévia de link próprios (WhatsApp e Google leem sem JavaScript), a lista dos editais abertos no
+estado escrita no HTML e `window.GH_PAGE={uf}`. Abrem com o estado escolhido e perguntam só "quem vai pedir?";
+com `?quem=org` (ou `?quem=` vazio) abrem direto na lista. As imagens de prévia ficam em `img/estados/` (refazer com `--imagens`).
+
+**Sempre que mudar o `index.html` ou o nome do JS, rode `python3 -I mapa-editais/ferramentas/paginas_estados.py` antes do commit**,
+senão as páginas dos estados ficam com o JS antigo. O robô diário do Radar roda o mesmo script às 6h17 e grava se algo mudou
+(edital vencido sai, números da prévia mudam).
+
+O campo `modo` do `editais.json` separa empréstimo (`credito`) e certificado (`certificado`) do dinheiro que não se devolve.
+
+
+## Versão em inglês (26/12/2026)
+
+- `en.html` é o mesmo mapa em inglês. Sai do `index.html` pelo `ferramentas/pagina_en.py`, que o `paginas_estados.py`
+  chama no fim (o robô diário refaz junto). Textos fixos já vão traduzidos no HTML; o que o app escreve na hora
+  (pop-ups, listas, legendas) é traduzido pelo `en-<hash>.js`, gerado do dicionário `ferramentas/en.json`.
+- `en.json`: "textos" = frase inteira -> tradução; "regras" = expressão regular -> troca ($1, $2), aplicadas em ordem.
+  Texto novo no app? Acrescente no `en.json` e rode `python3 -I mapa-editais/ferramentas/paginas_estados.py`.
+  O nome do .js muda sozinho; apague o antigo um dia depois de publicar.
+- Os dados dos editais (nome, valor, prazo, quem pode) ficam em português, como o financiador publicou; a página avisa.
+- O alerta por e-mail fica escondido em inglês (os e-mails são em português). A Ficha em PDF sai em português.
+- Links: `en.html?uf=AL&quem=org&lista=1` abre direto na lista; o botão do WhatsApp e o "Copiar o link" já usam esse formato.

@@ -595,8 +595,8 @@
    "comecar": "Carregue os municípios do seu estado com read_municipality.",
    "comecar_en": "Load the municipalities of your state with read_municipality.",
    "versao": "2.1.0",
-   "link": "https://ipeagit.github.io/geobr/",
-   "conferido": "2026-12-22"
+   "link": "https://ipea.github.io/geobr/",
+   "conferido": "2026-12-25"
   },
   {
    "id": "r-sf",

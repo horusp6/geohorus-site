@@ -1,0 +1,808 @@
+{
+ "textos": {
+  "Geoprocessamento · portfólio": "Geospatial analysis · portfolio",
+  "GEO HORUS Geoprocessamento · portfólio, voltar ao site": "GEO HORUS geospatial analysis · portfolio, back to the site",
+  "Filtros, editais e camadas": "Filters, funding calls and layers",
+  "Brasil": "Brazil",
+  "Comunidades, prefeituras e editais": "Communities, city governments and funding calls",
+  "Onde estão assentamentos, quilombos, territórios tradicionais e terras indígenas, o que resta de vegetação em volta e quais editais (restauração, cultura, renda, direitos e gestão pública) podem financiar cada lugar e cada prefeitura.": "Where Brazil's land-reform settlements, quilombos (Afro-Brazilian communities), traditional territories and Indigenous lands are, how much native vegetation is left around them, and which open funding calls (restoration, culture, income, rights and public management) can fund each place and each city government.",
+  "Comunidades": "Communities",
+  "Editais": "Funding calls",
+  "Camadas": "Layers",
+  "Mostrando: tudo": "Showing: everything",
+  "Mudar o que vejo": "Change what I see",
+  "Buscar: cidade, estado, aldeia, quilombo, assentamento": "Search: city, state, village, quilombo, settlement",
+  "Buscar município, estado, comunidade, aldeia ou povo": "Search a city, state, community, village or people",
+  "Estado": "State",
+  "Mais filtros: tipo e edital": "More filters: type and call",
+  "Tipo": "Type",
+  "Edital aberto que pode servir": "Open call that may fit",
+  "Resultados": "Results",
+  "Fundo do mapa": "Base map",
+  "Satélite com nomes de cidades e estradas": "Satellite with city and road names",
+  "Mapa simples (biomas)": "Simple map (biomes)",
+  "Potencial de restauração (colorir municípios)": "Restoration potential (color the municipalities)",
+  "Potencial de restauração: colorir municípios por": "Restoration potential: color municipalities by",
+  "Clique em qualquer ponto do mapa para ver os números do município.": "Click anywhere on the map to see the numbers for that municipality.",
+  "Escala 1:250.000.": "Scale 1:250,000.",
+  "Serve para escolher municípios e bacias, não para laudo de imóvel. Rios e nascentes estão subestimados, porque riachos pequenos não aparecem nessa escala. Para um projeto, o próximo passo é cruzar com o CAR dos imóveis e com imagem de satélite recente.": "Good for choosing municipalities and river basins, not for assessing a single property. Rivers and springs are underestimated, because small streams do not show at this scale. For a project, the next step is to cross it with the properties' rural registry (CAR) and recent satellite imagery.",
+  "Fontes.": "Sources.",
+  "Como citar.": "How to cite.",
+  "Quer um diagnóstico assim para a sua comunidade, município ou proposta de edital?": "Want an assessment like this for your community, municipality or grant proposal?",
+  "Falar no WhatsApp": "Talk on WhatsApp (Portuguese or English)",
+  "Paulo Santos Neto, geógrafo ·": "Paulo Santos Neto, geographer ·",
+  "Privacidade": "Privacy (in Portuguese)",
+  "Mapa": "Map",
+  "cadastrados": "listed",
+  "Copiar o link do que está na tela": "Copy the link to what is on screen",
+  "Compartilhar": "Share",
+  "Tela cheia ↗": "Full screen ↗",
+  "Última atualização:": "Last update:",
+  "Editais nesta área ·": "Calls in this area ·",
+  "Muda sozinho quando você move ou aproxima o mapa.": "Updates by itself when you move or zoom the map.",
+  "Aproxime para ver as nascentes estimadas": "Zoom in to see the estimated springs",
+  "Autoria": "Authorship",
+  "Legenda": "Legend",
+  "Tem edital aberto para você?": "Is there open funding for you in Brazil?",
+  "Escolha o estado e quem vai pedir. A lista aparece na hora, sem cadastro.": "Pick a Brazilian state and who will apply. The list shows up right away, no sign-up.",
+  "1. Qual é o seu estado?": "1. Which state?",
+  "2. Quem vai pedir?": "2. Who will apply?",
+  "Carregando…": "Loading…",
+  "Carregando editais…": "Loading calls…",
+  "ou procure pelo nome": "or search by name",
+  "Ex.: Wassu Cocal, Xukuru, Muquém, Palmeira dos Índios": "E.g. Wassu Cocal, Xukuru, Muquém, Palmeira dos Índios",
+  "Procurar pelo nome": "Search by name",
+  "Procurar": "Search",
+  "Mais opções: o que aparece no mapa": "More options: what shows on the map",
+  "Quem vai propor?": "Who will apply?",
+  "Quem vai propor": "Who will apply",
+  "Só lugares com edital aberto agora": "Only places with an open call now",
+  "Tipos de edital": "Types of call",
+  "restauração vem marcado; marque os outros se quiser ver": "restoration comes checked; check the others to see them",
+  "Informações ambientais": "Environmental layers",
+  "começam desligadas; ligue só o que precisar": "they start off; turn on only what you need",
+  "Carregando dados…": "Loading data…",
+  "ver editais cadastrados": "see the listed calls",
+  "Só ver o mapa": "Just show the map",
+  "Fechar": "Close",
+  "Mandar no WhatsApp": "Send on WhatsApp",
+  "Copiar o link": "Copy the link",
+  "Ver no mapa": "See on the map",
+  "Receber os novos por e-mail (grátis)": "Get new ones by e-mail (free)",
+  "Bancos e fundos permanentes do estado": "The state's permanent banks and funds",
+  "Trocar o estado ou quem vai pedir": "Change the state or who will apply",
+  "Colocar esta lista no site da sua organização": "Put this list on your organization's website",
+  "Colocar no seu site": "Put it on your website",
+  "Copie o código e cole no site do sindicato, da associação ou da prefeitura. A lista aparece já no estado escolhido e se atualiza sozinha. É grátis.": "Copy the code and paste it on your union's, association's or city's website. The list opens on the chosen state and updates by itself. It is free.",
+  "Copiar o código": "Copy the code",
+  "Editais cadastrados na plataforma": "Funding calls listed on the platform",
+  "Cada edital tem regras próprias de quem pode propor e de área. Sempre leia o edital oficial antes de montar uma proposta.": "Each call has its own rules on who can apply and where. Always read the official notice before writing a proposal.",
+  "Brasil todo": "All of Brazil",
+  "Brasil (todos os estados)": "Brazil (all states)",
+  "Qualquer um": "Anyone",
+  "Associação, ONG ou cooperativa": "Association, NGO or co-op",
+  "Grupo comunitário ou família": "Community group or family",
+  "Prefeitura ou consórcio de municípios": "City government or group of municipalities",
+  "Órgão público estadual ou federal": "State or federal agency",
+  "Produtor rural": "Farmer",
+  "Universidade ou pesquisador": "University or researcher",
+  "Empresa": "Company",
+  "Restauração e meio ambiente": "Restoration and environment",
+  "Cultura": "Culture",
+  "Direitos e social": "Rights and social",
+  "Renda e produção": "Income and production",
+  "Cidade e gestão pública": "Cities and public management",
+  "Todos os tipos": "All types",
+  "Os que escolhi": "The ones I chose",
+  "Assentamentos (Incra)": "Land-reform settlements (Incra)",
+  "Quilombos certificados": "Certified quilombos",
+  "Territórios tradicionais": "Traditional territories",
+  "Terras indígenas": "Indigenous lands",
+  "Assentamento da reforma agrária": "Land-reform settlement",
+  "Comunidade quilombola certificada": "Certified quilombo community",
+  "Território tradicional reconhecido": "Recognized traditional territory",
+  "Terra indígena": "Indigenous land",
+  "Assentamento": "Settlement",
+  "Quilombo": "Quilombo",
+  "Território trad.": "Traditional terr.",
+  "Situação oficial": "Official status",
+  "Bioma": "Biome",
+  "Povo": "People",
+  "Município": "Municipality",
+  "Editais abertos que podem servir": "Open calls that may fit",
+  "Para acompanhar": "To watch",
+  "Mostrar o território no mapa": "Show the territory on the map",
+  "Esconder o território": "Hide the territory",
+  "Contorno não encontrado": "Outline not found",
+  "Não deu para carregar agora": "Could not load it now",
+  "Ficha em PDF": "Fact sheet (PDF, in Portuguese)",
+  "Ver prazo, valor e link oficial": "See deadline, amount and official link",
+  "← Mostrar comunidades de todos os editais": "← Show communities for all calls",
+  "Nenhum edital cadastrado para esta área.": "No call listed for this area.",
+  "Nenhuma comunidade na tela. Mova ou afaste o mapa.": "No community on screen. Move or zoom out the map.",
+  "Procurar em tudo": "Search everything",
+  "Não achei esse nome. Tente só uma parte (ex.: \"Wassu\" em vez do nome inteiro) ou o nome do município.": "I could not find that name. Try only part of it (e.g. \"Wassu\" instead of the full name) or the municipality's name.",
+  "Nenhuma comunidade com esses filtros. Marque mais tipos ou mude o estado.": "No community with these filters. Check more types or change the state.",
+  "Escolha o que quer ver no pop-up para começar.": "Choose what you want to see in the pop-up to start.",
+  "Não consegui carregar os dados do mapa. Recarregue a página.": "Could not load the map data. Please reload the page.",
+  "Erro ao carregar. Recarregue a página.": "Loading error. Please reload the page.",
+  "Fluxo contínuo": "Rolling call",
+  "fluxo contínuo": "rolling",
+  "contínuo": "rolling",
+  "termina hoje": "ends today",
+  "termina amanhã": "ends tomorrow",
+  "Números do município": "Municipality figures",
+  "Importância · prioridade": "Importance · priority",
+  "Esfera · criação": "Level · created",
+  "Proteção integral": "Strict protection",
+  "Uso sustentável": "Sustainable use",
+  "Nascente estimada em área agrícola": "Estimated spring in farmland",
+  "Nascente estimada em vegetação nativa": "Estimated spring in native vegetation",
+  "Aproxime ou escolha um estado para ver vegetação, rios e municípios": "Zoom in or pick a state to see vegetation, rivers and municipalities",
+  "Aproxime mais para ver as pastagens": "Zoom in more to see pastures",
+  "Aproxime mais para ver a vegetação": "Zoom in more to see vegetation",
+  "Aproxime mais para ver os rios": "Zoom in more to see rivers",
+  "Aproxime mais para ver as nascentes estimadas": "Zoom in more to see estimated springs",
+  "Aproxime mais para ver as áreas embargadas": "Zoom in more to see embargoed areas",
+  "Limite da FUNAI (25/06/2025).": "Boundary from FUNAI, the federal Indigenous agency (25/06/2025).",
+  "Editais para a prefeitura": "Calls for the city government",
+  "Pôr no Google Agenda": "Add to Google Calendar",
+  "Baixar .ics": "Download .ics",
+  "Fonte oficial": "Official source",
+  "Quero ajuda para participar": "I want help to apply",
+  "Prazo": "Deadline",
+  "Valor": "Amount",
+  "Quem pode": "Who can apply",
+  "Onde": "Where",
+  "Prazo:": "Deadline:",
+  "Valor:": "Amount:",
+  "Quem pode:": "Who can apply:",
+  "Encerrado": "Closed",
+  "Aberto": "Open",
+  "Acompanhar": "Watch",
+  "Crédito (empréstimo)": "Credit (loan)",
+  "Pesquisa e extensão": "Research and extension",
+  "Para a prefeitura": "For the city government",
+  "Pagamento por serviços ambientais": "Payment for ecosystem services",
+  "Escolha um estado para ver também os bancos, fundos e programas permanentes dele (crédito, pesquisa, ICMS Ecológico).": "Pick a state to also see its permanent banks, funds and programs (credit, research, ecological tax transfer).",
+  "Municípios do Recaatingar": "Recaatingar municipalities",
+  "Lista oficial da FBDS: municípios da Caatinga com prioridade C4 ou C5. Só neles a área do projeto pode ficar.": "Official FBDS list: Caatinga municipalities with priority C4 or C5. The project area must be in one of them.",
+  "Município elegível": "Eligible municipality",
+  "Vegetação e uso da terra": "Vegetation and land use",
+  "Nascentes estimadas": "Estimated springs",
+  "Em área agrícola": "In farmland",
+  "Em vegetação nativa": "In native vegetation",
+  "Curso d’água": "Watercourse",
+  "Áreas prioritárias para a biodiversidade": "Priority areas for biodiversity",
+  "MMA, 2ª atualização (2018). Em rosa, onde a ação principal indicada é recuperar áreas degradadas.": "Ministry of Environment, 2nd update (2018). In pink, where the main action is to restore degraded land.",
+  "Ação: recuperação": "Action: restoration",
+  "Outras ações": "Other actions",
+  "Unidades de conservação": "Protected areas",
+  "MMA/CNUC, agosto de 2025. Aparecem ao aproximar o mapa ou escolher um estado.": "Ministry of Environment (CNUC), August 2025. They show when you zoom in or pick a state.",
+  "Pasto degradado": "Degraded pasture",
+  "Vigor das pastagens em 2023 (MapBiomas Coleção 9, LAPIG/UFG). Baixo vigor = pasto degradado. Vem do servidor do LAPIG e aparece ao aproximar o mapa.": "Pasture vigor in 2023 (MapBiomas Collection 9, LAPIG/UFG). Low vigor = degraded pasture. It comes from the LAPIG server and shows when you zoom in.",
+  "Baixo vigor (degradado)": "Low vigor (degraded)",
+  "Médio": "Medium",
+  "Alto": "High",
+  "Áreas embargadas": "Embargoed areas",
+  "Embargos ambientais públicos do Ibama e do ICMBio (PAMGIA/Ibama). Mostra só a área, sem nome de ninguém. Aparece ao aproximar o mapa.": "Public environmental embargoes by Ibama and ICMBio (PAMGIA/Ibama). Shows only the area, with no one's name. It shows when you zoom in.",
+  "Nomes das comunidades": "Community names",
+  "Rótulo pequeno ao lado de cada ponto, quando o mapa está aproximado.": "Small label next to each point when the map is zoomed in.",
+  "Rodovias e ruas por cima do satélite (Esri).": "Highways and streets over the satellite image (Esri).",
+  "Estradas": "Roads",
+  "Rios": "Rivers",
+  "Terras indígenas (limites)": "Indigenous lands (boundaries)",
+  "FUNAI, 25/06/2025 (redistribuída pelo IPEA).": "FUNAI, 25/06/2025 (redistributed by IPEA).",
+  "Limite do semiárido": "Semi-arid boundary",
+  "Delimitação SUDENE (2017).": "SUDENE boundary (2017).",
+  "Semiárido": "Semi-arid",
+  "Onde falta mata": "Where forest is missing",
+  "Onde a mata já está voltando": "Where forest is already coming back",
+  "Escolha um indicador para colorir os municípios (só nos estados já carregados).": "Pick an indicator to color the municipalities (only in states already loaded).",
+  "Nada (só o mapa)": "Nothing (just the map)",
+  "% de vegetação nativa": "% native vegetation",
+  "Quanto mais escuro o laranja, menos vegetação nativa resta. MapBiomas Coleção 11, ano 2025, todos os estados.": "The darker the orange, the less native vegetation is left. MapBiomas Collection 11, year 2025, all states.",
+  "APP de rio a recompor (ha, mínimo)": "Riverside protection area to restore (ha, minimum)",
+  "Nascentes estimadas em área agrícola": "Estimated springs in farmland",
+  "% de vegetação em regeneração": "% vegetation regrowing",
+  "Floresta (ombrófila / estacional)": "Forest (rain / seasonal)",
+  "Caatinga (savana-estépica)": "Caatinga (steppe savanna)",
+  "Cerrado (savana)": "Cerrado (savanna)",
+  "Mangue, restinga, várzea": "Mangrove, restinga, floodplain",
+  "Contato / refúgio": "Contact / refuge",
+  "Vegetação secundária (em regeneração)": "Secondary vegetation (regrowing)",
+  "Agropecuária": "Farming and pasture",
+  "Área urbana": "Urban area",
+  "Amazônia": "Amazon",
+  "Mata Atlântica": "Atlantic Forest",
+  "Pantanal": "Pantanal",
+  "Pampa": "Pampa",
+  "Caatinga": "Caatinga",
+  "Cerrado": "Cerrado",
+  "Município do Recaatingar": "Recaatingar municipality",
+  "Regeneração": "Regrowth",
+  "Cores da vegetação (IBGE)": "Vegetation colors (IBGE)",
+  "Nascente em área agrícola": "Spring in farmland",
+  "UC sustentável": "Sustainable-use area",
+  "UC integral": "Strict protected area",
+  "Limite de TI": "Indigenous land boundary",
+  "Pasto médio": "Medium pasture",
+  "Pasto bom": "Good pasture",
+  "Pasto degradado ": "Degraded pasture",
+  "Embargo Ibama": "Ibama embargo",
+  "Embargo ICMBio": "ICMBio embargo",
+  "Mata": "Forest",
+  "Vegetação": "Vegetation",
+  "Nascentes": "Springs",
+  "Prioritárias": "Priority areas",
+  "Algum aberto agora": "Any open now",
+  "Tudo": "Everything",
+  "aldeias e povos, com limites da FUNAI": "villages and peoples, with FUNAI boundaries",
+  "comunidades certificadas pela Palmares": "communities certified by the Palmares Foundation",
+  "reforma agrária (Incra) · são muitos pontos": "land reform (Incra) · many points",
+  "Reservas e territórios tradicionais": "Reserves and traditional territories",
+  "RESEX, RDS e territórios quilombolas": "extractive reserves and quilombo territories",
+  "Mostrar no mapa": "Show on the map",
+  "Escolha pelo menos um grupo": "Pick at least one group",
+  "restauração, clima, PSA, água": "restoration, climate, ecosystem payments, water",
+  "pontos de cultura, patrimônio, festas": "culture hubs, heritage, festivals",
+  "direitos, território, mulheres, juventude": "rights, territory, women, youth",
+  "cooperativas, produção, trabalho": "co-ops, production, work",
+  "para prefeituras: iluminação, defesa civil, saneamento": "for city governments: lighting, civil defense, sanitation",
+  "aparecem ao aproximar": "show when you zoom in",
+  "Ibama e ICMBio": "Ibama and ICMBio",
+  "Áreas prioritárias": "Priority areas",
+  "Esse edital não está mais na lista. Veja abaixo os que estão cadastrados agora.": "That call is no longer on the list. See below the ones listed now.",
+  "Ver esse edital no Radar": "See this call on the Radar",
+  "Link copiado": "Link copied",
+  "Link copiado:": "Link copied:",
+  "terras indígenas": "Indigenous lands",
+  "territórios tradicionais": "traditional territories",
+  "quilombos": "quilombos",
+  "assentamentos": "settlements",
+  "Encerrados recentemente": "Recently closed",
+  "Não são editais com prazo: são fontes fixas do estado. As regras mudam; confira no site oficial.": "These are not calls with a deadline: they are the state's standing sources. Rules change; check the official site.",
+  "Rios: IBGE BC250 (2025)": "Rivers: IBGE BC250 (2025)",
+  "Vegetação: IBGE (Base Contínua de Vegetação)": "Vegetation: IBGE (continuous vegetation base)",
+  "Pastagem: MapBiomas/LAPIG-UFG (vigor 2023)": "Pasture: MapBiomas/LAPIG-UFG (vigor 2023)",
+  "Embargos: Ibama e ICMBio (PAMGIA)": "Embargoes: Ibama and ICMBio (PAMGIA)",
+  "Imagem: Esri, Maxar, Earthstar Geographics e comunidade de usuários do GIS": "Imagery: Esri, Maxar, Earthstar Geographics and the GIS user community",
+  "Rótulos: Esri, HERE, Garmin, OpenStreetMap": "Labels: Esri, HERE, Garmin, OpenStreetMap",
+  "ir até o município": "go to the municipality",
+  "Curso d'água": "Watercourse",
+  "Rede de drenagem": "Drainage network",
+  "Área prioritária": "Priority area",
+  "Família": "Families",
+  "famílias": "families",
+  "Área": "Area",
+  "Editais abertos": "Open calls",
+  "Nenhum aberto agora": "None open now",
+  "sede do município": "municipal seat",
+  "Dinheiro para o projeto": "Money for your project",
+  "Empréstimo: precisa pagar de volta": "Loan: must be paid back",
+  "Não é dinheiro: é um certificado": "Not money: a certificate",
+  "Quero ajuda com este edital": "I want help with this call",
+  "Receber editais novos por e-mail": "Get new calls by e-mail (in Portuguese)",
+  "Receber editais novos por e-mail (grátis)": "Get new calls by e-mail (free, in Portuguese)",
+  "Grátis. No máximo um e-mail por semana, só com os editais novos e os prazos que estão acabando, filtrados pelo que você escolher aqui. Para parar, é um clique no fim de qualquer e-mail.": "Free. At most one e-mail a week, in Portuguese, with only the new calls and the deadlines that are ending, filtered by what you choose here. To stop, it is one click at the end of any e-mail.",
+  "aviso de privacidade": "privacy notice",
+  "Li o": "I have read the",
+  "e quero receber estes e-mails. Guardamos só o e-mail e os filtros, para mandar o alerta.": "and I want these e-mails. We keep only the e-mail and the filters, to send the alert.",
+  "Seu e-mail": "Your e-mail",
+  "Quero receber": "Sign me up",
+  "Ver em português": "Ver em português",
+  "E.g. Wassu Cocal, Xukuru, Muquém, Palmeira dos Índios": "E.g. Wassu Cocal, Xukuru, Muquém, Palmeira dos Índios",
+  "Cabeceiras da rede BC250. Aparecem ao aproximar o mapa. Por enquanto em: AL, PB, PE, SE.": "Headwaters of the BC250 drainage network. They show when you zoom in. For now in: AL, PB, PE, SE.",
+  "IBGE, Base Contínua de Vegetação, em todo o Brasil (aparece ao aproximar;": "IBGE continuous vegetation base, all of Brazil (shows when you zoom in;",
+  "legenda do IBGE": "IBGE legend",
+  "abertos": "open",
+  "aberto": "open",
+  "Nenhum aberto agora para este lugar.": "None open now for this place.",
+  "Conferido em": "Checked on",
+  "Conferidos em": "Checked on",
+  "Onde:": "Where:",
+  "Para quem:": "Who:"
+ },
+ "regras": [
+  [
+   "^(\\d+) estados · editais conferidos em (.+)$",
+   "$1 states · calls checked on $2"
+  ],
+  [
+   "^Editais conferidos em (\\S+)$",
+   "Calls checked on $1"
+  ],
+  [
+   "^(\\d+) abertos?$",
+   "$1 open"
+  ],
+  [
+   "^Editais abertos que podem servir$",
+   "Open calls that may fit"
+  ],
+  [
+   "^Editais abertos que podem servir · para (.+)$",
+   "Open calls that may fit · for $1"
+  ],
+  [
+   "^(Open calls that may fit · for )associação, ong ou cooperativa$",
+   "$1associations, NGOs and co-ops"
+  ],
+  [
+   "^(Open calls that may fit · for )grupo comunitário ou família$",
+   "$1community groups and families"
+  ],
+  [
+   "^(Open calls that may fit · for )prefeitura ou consórcio de municípios$",
+   "$1city governments"
+  ],
+  [
+   "^(Open calls that may fit · for )órgão público estadual ou federal$",
+   "$1state and federal agencies"
+  ],
+  [
+   "^(Open calls that may fit · for )produtor rural$",
+   "$1farmers"
+  ],
+  [
+   "^(Open calls that may fit · for )universidade ou pesquisador$",
+   "$1universities and researchers"
+  ],
+  [
+   "^(Open calls that may fit · for )empresa$",
+   "$1companies"
+  ],
+  [
+   "^Por que aparece: ",
+   "Why it shows: "
+  ],
+  [
+   "^(Why it shows: )o edital vale para (\\d+) estados, entre eles (.+)$",
+   "$1the call covers $2 states, including $3"
+  ],
+  [
+   "^(Why it shows: )o edital vale para os biomas (.+), e o lugar fica na (.+)$",
+   "$1the call covers the biomes $2, and the place is in the $3"
+  ],
+  [
+   "^(Why it shows: )o edital vale para o bioma (.+), e o lugar fica na (.+)$",
+   "$1the call covers the $2 biome, and the place is in the $3"
+  ],
+  [
+   "^(Why it shows: )o edital vale para os biomas (.+)$",
+   "$1the call covers the biomes $2"
+  ],
+  [
+   "^(Why it shows: )o edital vale para o bioma (.+)$",
+   "$1the call covers the $2 biome"
+  ],
+  [
+   "^(Why it shows: )o edital vale para todo o Brasil",
+   "$1the call covers all of Brazil"
+  ],
+  [
+   "^(Why it shows: )o edital vale para (.+)$",
+   "$1the call covers $2"
+  ],
+  [
+   "^(Why it shows: .*)Mata Atlântica",
+   "$1Atlantic Forest"
+  ],
+  [
+   "^(Why it shows: .*)Mata Atlântica",
+   "$1Atlantic Forest"
+  ],
+  [
+   "^(Why it shows: .*)Amazônia",
+   "$1Amazon"
+  ],
+  [
+   "^(Why it shows: .*)Amazônia",
+   "$1Amazon"
+  ],
+  [
+   "^Mostrando: (.*)\\btudo\\b",
+   "Mostrando: $1everything"
+  ],
+  [
+   "^Mostrando: (.*)terras indígenas",
+   "Mostrando: $1Indigenous lands"
+  ],
+  [
+   "^Mostrando: (.*)territórios tradicionais",
+   "Mostrando: $1traditional territories"
+  ],
+  [
+   "^Mostrando: (.*)assentamentos",
+   "Mostrando: $1settlements"
+  ],
+  [
+   "^Mostrando: (.*) · Brasil\\b",
+   "Mostrando: $1 · Brazil"
+  ],
+  [
+   "^Mostrando: (.*) · só com edital aberto",
+   "Mostrando: $1 · only with an open call"
+  ],
+  [
+   "^Mostrando: (.*) · editais de todos os tipos",
+   "Mostrando: $1 · calls of all types"
+  ],
+  [
+   "^Assentamento da reforma agrária · (.+)$",
+   "Land-reform settlement · $1"
+  ],
+  [
+   "^Comunidade quilombola certificada · (.+)$",
+   "Certified quilombo community · $1"
+  ],
+  [
+   "^Território tradicional reconhecido · (.+)$",
+   "Recognized traditional territory · $1"
+  ],
+  [
+   "^Terra indígena · (.+)$",
+   "Indigenous land · $1"
+  ],
+  [
+   "^Ver ([\\d.]+) lugares no mapa$",
+   "See $1 places on the map"
+  ],
+  [
+   "^Ver ([\\d.]+) comunidades no mapa$",
+   "See $1 communities on the map"
+  ],
+  [
+   "^fluxo contínuo · ([\\d.]+) lugares$",
+   "rolling · $1 places"
+  ],
+  [
+   "^até (\\S+) · ([\\d.]+) lugares$",
+   "until $1 · $2 places"
+  ],
+  [
+   "^([\\d.]+) lugares$",
+   "$1 places"
+  ],
+  [
+   "^([\\d.]+) de ([\\d.]+)$",
+   "$1 of $2"
+  ],
+  [
+   "^Mais (\\d+) editais abertos, prêmios ou chamadas sem ligação com um lugar, só na$",
+   "$1 more open calls, prizes or programs with no link to a place, only in the"
+  ],
+  [
+   "^Mais 1 edital aberto, prêmio ou chamada sem ligação com um lugar, só na$",
+   "1 more open call, prize or program with no link to a place, only in the"
+  ],
+  [
+   "^\\)\\. Em (.+) também com a nossa camada simplificada \\(mata, regeneração, agropecuária\\)\\.$",
+   "). In $1 also with our simplified layer (forest, regrowth, farming)."
+  ],
+  [
+   "^Rede de drenagem do IBGE \\(BC250\\) em todo o Brasil, ao aproximar o mapa\\. Em (.+) também os trechos em área agrícola e a APP estimada por município\\.$",
+   "IBGE drainage network (BC250) for all of Brazil, when you zoom in. In $1 also the stretches in farmland and the estimated riverside protection area per municipality."
+  ],
+  [
+   "Imagem: Esri, Maxar, Earthstar Geographics e comunidade de usuários do GIS",
+   "Imagery: Esri, Maxar, Earthstar Geographics and the GIS user community"
+  ],
+  [
+   "Rótulos: Esri",
+   "Labels: Esri"
+  ],
+  [
+   "Vegetação: IBGE \\(Base Contínua de Vegetação\\)",
+   "Vegetation: IBGE"
+  ],
+  [
+   "Rios: IBGE",
+   "Rivers: IBGE"
+  ],
+  [
+   "Pastagem: MapBiomas",
+   "Pasture: MapBiomas"
+  ],
+  [
+   "Embargos: Ibama e ICMBio",
+   "Embargoes: Ibama and ICMBio"
+  ],
+  [
+   "^Editais conferidos em (\\S+) · comunidades e camadas de (.+)$",
+   "Calls checked on $1 · communities and layers from $2"
+  ],
+  [
+   "^Estado · ([\\d.]+) comunidades e territórios no mapa$",
+   "State · $1 communities and territories on the map"
+  ],
+  [
+   "^Município · ([\\d.]+) comunidades e territórios no mapa$",
+   "Municipality · $1 communities and territories on the map"
+  ],
+  [
+   "^Município · 1 comunidade ou território no mapa$",
+   "Municipality · 1 community or territory on the map"
+  ],
+  [
+   "^Município · nenhuma comunidade no mapa; mostra o lugar$",
+   "Municipality · no community on the map; shows the place"
+  ],
+  [
+   "^Ir para (.+)$",
+   "Go to $1"
+  ],
+  [
+   "^Mostrando 200 de ([\\d.]+)\\. Filtre por estado, tipo ou busca para ver o restante\\.$",
+   "Showing 200 of $1. Filter by state, type or search to see the rest."
+  ],
+  [
+   "^Nada com os filtros de agora, mas achei$",
+   "Nothing with the current filters, but I found"
+  ],
+  [
+   "^em outros tipos ou estados\\.$",
+   "in other types or states."
+  ],
+  [
+   "^(.+): sede do município$",
+   "$1: municipal seat"
+  ],
+  [
+   "^Prefeitura de (.+)$",
+   "City government of $1"
+  ],
+  [
+   "^comunidades e territórios ·$",
+   "communities and territories ·"
+  ],
+  [
+   "^estados ·$",
+   "states ·"
+  ],
+  [
+   "^editais abertos ligados a lugares do mapa$",
+   "open calls linked to places on the map"
+  ],
+  [
+   "^(\\d+) (aberto|abertos) e (\\d+) para acompanhar( com esses filtros)?$",
+   "$1 open and $3 to watch$4"
+  ],
+  [
+   " com esses filtros$",
+   " with these filters"
+  ],
+  [
+   "^Nenhum edital com esses filtros\\. Troque o tipo ou quem vai propor\\.$",
+   "No call with these filters. Change the type or who will apply."
+  ],
+  [
+   "^Editais que alcançam os estados do mapa: .*",
+   "Calls that reach the states on the map: restoration and environment, and also culture, rights and income (choose the type above or in the opening pop-up). \"To watch\" are programs with no open call today. Call details are in Portuguese, as published by each funder."
+  ],
+  [
+   "^sem ligação com um lugar, só na$",
+   "with no link to a place, only in the"
+  ],
+  [
+   "^aba Editais do Radar$",
+   "Radar's funding tab"
+  ],
+  [
+   "^Mais (\\d+) editais abertos, prêmios ou chamadas$",
+   "$1 more open calls, prizes or programs"
+  ],
+  [
+   "^Mais 1 edital aberto, prêmio ou chamada$",
+   "1 more open call, prize or program"
+  ],
+  [
+   "^Fonte: (.+) · conferido em (.+)$",
+   "Source: $1 · checked on $2"
+  ],
+  [
+   "^Dinheiro em (.+): fontes permanentes$",
+   "Money in $1: standing sources"
+  ],
+  [
+   "^Atualizado em (.+)\\.$",
+   "Updated on $1."
+  ],
+  [
+   "^Não são editais com prazo: são fontes fixas do estado\\. As regras mudam; confira no site oficial\\. Atualizado em (.+)\\.$",
+   "These are not calls with a deadline: they are the state's standing sources. Rules change; check the official site. Updated on $1."
+  ],
+  [
+   "^⚠️ o site não abriu para nós em 17/12; confira o endereço$",
+   "⚠️ the site did not open for us on 17/12; check the address"
+  ],
+  [
+   "^⚠️ não achamos o site oficial; procure pelo nome$",
+   "⚠️ we did not find the official site; search by name"
+  ],
+  [
+   " está na lista oficial de municípios do edital",
+   " is on the call's official list of municipalities"
+  ],
+  [
+   "o edital vale para todo o Brasil",
+   "the call covers all of Brazil"
+  ],
+  [
+   "o edital vale para (\\d+) estados, entre eles (.+), e o lugar fica na (.+)$",
+   "the call covers $1 states, including $2, and the place is in $3"
+  ],
+  [
+   "^Veja tudo na aba Editais, com \\\"Quem vai propor\\?\\\" em Prefeitura\\.$",
+   "See everything in the Funding calls tab, with \"Who will apply?\" set to City government."
+  ],
+  [
+   "^Nenhum aberto agora",
+   "None open now"
+  ],
+  [
+   "^Cada edital tem regras próprias de quem pode propor e de área\\. Confira na aba Editais\\.(.*)$",
+   "Each call has its own rules on who can apply and where. Check the Funding calls tab.$1"
+  ],
+  [
+   " Projeto em terra indígena começa pela consulta à organização do povo e passa pela FUNAI\\.",
+   " A project on Indigenous land starts by consulting the people's own organization and goes through FUNAI."
+  ],
+  [
+   "^Ficha da comunidade · gerada em (.+)$",
+   "Community fact sheet · made on $1"
+  ],
+  [
+   "^Território quilombola (.+)$",
+   "Quilombo territory $1"
+  ],
+  [
+   "^IBGE, Censo 2022, territórios quilombolas oficialmente delimitados$",
+   "IBGE, 2022 Census, officially delimited quilombo territories"
+  ],
+  [
+   "^Carregando camadas de (.+)…?$",
+   "Loading layers for $1"
+  ],
+  [
+   " · só com edital aberto",
+   " · only with an open call"
+  ],
+  [
+   " · editais de todos os tipos",
+   " · calls of all types"
+  ],
+  [
+   "^os quatro grupos juntos, ([\\d.]+) pontos \\(mais pesado\\)$",
+   "all four groups together, $1 points (heavier)"
+  ],
+  [
+   "^(\\d+) (edital|editais) · (.+)$",
+   "$1 calls · $3"
+  ],
+  [
+   "^(\\d+) abertos agora$",
+   "$1 open now"
+  ],
+  [
+   "^1 aberto agora$",
+   "1 open now"
+  ],
+  [
+   "^(\\d+) cadastrados$",
+   "$1 listed"
+  ],
+  [
+   "^abertos com prazo$",
+   "open with a deadline"
+  ],
+  [
+   "^em fluxo contínuo$",
+   "rolling"
+  ],
+  [
+   "^para acompanhar$",
+   "to watch"
+  ],
+  [
+   "^Conferidos? em (.+)$",
+   "Checked on $1"
+  ],
+  [
+   "^Encerrados recentemente \\((\\d+)\\)$",
+   "Recently closed ($1)"
+  ],
+  [
+   "^Área prioritária (.+)$",
+   "Priority area $1"
+  ],
+  [
+   "^TI (.+)$",
+   "Indigenous land $1"
+  ],
+  [
+   "^ · área (.+)$",
+   " · area $1"
+  ],
+  [
+   " · área (regularizada|homologada|delimitada|declarada|encaminhada|em estudo)",
+   " · area $1"
+  ],
+  [
+   "A FUNAI tem (\\d+) registros para esta terra indígena, com situações diferentes \\(por exemplo, a área já regularizada e uma ampliação\\)\\. Por isso ela aparece (\\d+) vezes no mapa\\.",
+   "FUNAI has $1 records for this Indigenous land, with different statuses (for example, the already regularized area and an extension). That is why it shows $2 times on the map."
+  ],
+  [
+   "^(.+) · semiárido$",
+   "$1 · semi-arid"
+  ],
+  [
+   "^GEO HORUS\\. Mapa de comunidades e editais de restauração\\. Responsável técnico: Paulo Santos Neto, geógrafo\\. Editais conferidos em (.+?)\\. Disponível em: https://geohorus\\.com/mapa-editais/\\. Acesso em: (.+)$",
+   "GEO HORUS. Map of communities and restoration funding calls in Brazil. Technical lead: Paulo Santos Neto, geographer. Calls checked on $1. Available at: https://geohorus.com/mapa-editais/en.html. Accessed on: $2"
+  ],
+  [
+   "^Clique em qualquer ponto",
+   "Click anywhere"
+  ],
+  [
+   "\\bfaltam (\\d+) dias\\b",
+   "$1 days left"
+  ],
+  [
+   "\\bfalta 1 dia\\b",
+   "1 day left"
+  ],
+  [
+   "\\bfaltam (\\d+) meses\\b",
+   "$1 months left"
+  ],
+  [
+   "^até (\\d{2}/\\d{2}/\\d{4})",
+   "until $1"
+  ],
+  [
+   " · até (\\d{2}/\\d{2}/\\d{4})",
+   " · until $1"
+  ],
+  [
+   "^Os campos de editais estão em português",
+   "Call details are in Portuguese"
+  ],
+  [
+   "(^|· )Associação, ONG ou cooperativa(?= ·|$)",
+   "$1Association, NGO or co-op"
+  ],
+  [
+   "(^|· )Grupo comunitário ou família(?= ·|$)",
+   "$1Community group or family"
+  ],
+  [
+   "(^|· )Prefeitura ou consórcio de municípios(?= ·|$)",
+   "$1City government or group of municipalities"
+  ],
+  [
+   "(^|· )Órgão público estadual ou federal(?= ·|$)",
+   "$1State or federal agency"
+  ],
+  [
+   "(^|· )Produtor rural(?= ·|$)",
+   "$1Farmer"
+  ],
+  [
+   "(^|· )Universidade ou pesquisador(?= ·|$)",
+   "$1University or researcher"
+  ],
+  [
+   "(^|· )Empresa(?= ·|$)",
+   "$1Company"
+  ],
+  [
+   "^Mostrando: ",
+   "Showing: "
+  ],
+  [
+   "^até (\\d)",
+   "up to $1"
+  ]
+ ]
+}

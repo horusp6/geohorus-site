@@ -11,8 +11,8 @@
 const MAOS={janela:false,seq:0,seqAte:0,semSp:null,semAte:0};
 try{if(localStorage.getItem('viveiro-maos')==='janela')MAOS.janela=true}catch(e){}
 let MAO=null;const QUEDA=[];// frutos caindo da árvore
-const maosNota=(i,v=.09,w='triangle')=>{const c=AU.ctx;if(!c||!AU.on)return;nota(n2f(67+[0,2,4,7,9,12,14,16][Math.min(7,i)]),c.currentTime+.005,.13,w,v)};
-const maosTorto=()=>{const c=AU.ctx;if(c&&AU.on)nota(n2f(45),c.currentTime+.005,.07,'triangle',.07)};
+const maosNota=(i,v=.09,w='triangle')=>{const c=AU.ctx;if(!c||!AU.on)return;const m=67+[0,2,4,7,9,12,14,16][Math.min(7,i)];if(!somNota(m,v*4))nota(n2f(m),c.currentTime+.005,.13,w,v)};
+const maosTorto=()=>{const c=AU.ctx;if(c&&AU.on&&!somNota(50,.35,'marimba'))nota(n2f(45),c.currentTime+.005,.07,'triangle',.07)};
 function maosOlha(o){const cx=o.x+o.w/2,cy=o.y+o.h/2,dx=cx-G.px,dy=cy-(G.py-.3);G.dir=Math.abs(dx)>Math.abs(dy)+o.w/2?(dx>0?'right':'left'):(dy>0?'down':'up')}
 
 /* ===== regar ===== */
@@ -34,7 +34,7 @@ function maosToque(){const m=MAO;if(!m||m.k!=='ritmo')return;const p=m.t/m.dur;l
  if(b&&bd<=m.jan){b.ok=1;m.certos++;maosNota(m.certos,.1);m.pulo=.18;m.passo&&m.passo(m,true)}else if(b&&bd<m.jan*2.2){b.ok=-1;maosTorto()}}
 function maosTick(dt){const m=MAO;if(!m)return;m.t+=dt;if(m.pulo>0)m.pulo-=dt;
  if(m.k==='regar'){m.jato-=dt;const seg=A_BTN.segura&&!m.auto;if(!seg&&!m.auto){if(m.t<.24)m.auto=true;else return regarFim(m)}
-  if(m.jato<=0){m.jato=.24;if(typeof regaNova==='function'&&EFEITOS.on){usar('regador');regaNova();const c=AU.ctx;if(c&&AU.on)ruido(c.currentTime+.005,.26,.09,2600)}else juiceSfx('regar')}
+  if(m.jato<=0){m.jato=.24;if(typeof regaNova==='function'&&EFEITOS.on){usar('regador');regaNova();const c=AU.ctx;if(c&&AU.on&&!somToca('regar',{v:.55}))ruido(c.currentTime+.005,.26,.09,2600)}else juiceSfx('regar')}
   if(m.auto){m.v=Math.min(Math.max(78,m.ini),m.v+95*dt);if(m.v>=78)return regarFim(m)}else{m.v+=62*dt;if(m.v>=130){m.v=130;A_BTN.segura=false;return regarFim(m)}}
   return}
  // marcas que passaram sem toque: o serviço anda mesmo assim, só sem o capricho
@@ -67,7 +67,7 @@ function semearDireto(o,s,l){const cap=CAP[o.a],custo=o.a==='bancada'?Math.min(l
 /* ===== coletar ===== */
 {const mc0=mgColeta;mgColeta=function(sp,cb){const o=alvoAtual;if(MAOS.janela||!o||o.k!=='arvore')return mc0(sp,cb);
   const ph=safraFase(sp),pM=.66+.07*hab('mateiro')-(ph===1||ph===3?.14:0),cx=(o.x+o.w/2)*TS,pe=(o.y+o.h)*TS;
-  ritmo(o,{n:5,dur:2.6,nome:'coletar',passo:(m,ok)=>{m.chacoalha=.28;const n=ok?4:2;for(let i=0;i<n;i++)QUEDA.push({x:cx+rnd(-14,14),y:pe-rnd(28,44),vy:rnd(0,20),chao:pe+rnd(-2,7),sp,t:0,at:rnd(0,.12)});burst(cx+rnd(-10,10),pe-34,ok?6:3,['#4E9A3C','#7AB84A','#C8A040'],{v0:5,v1:20,up:0,g:30,vida:.9,tipo:'folha'});const c=AU.ctx;if(c&&AU.on)ruido(c.currentTime+.005,.16,.07,1900)}},
+  ritmo(o,{n:5,dur:2.6,nome:'coletar',passo:(m,ok)=>{m.chacoalha=.28;const n=ok?4:2;for(let i=0;i<n;i++)QUEDA.push({x:cx+rnd(-14,14),y:pe-rnd(28,44),vy:rnd(0,20),chao:pe+rnd(-2,7),sp,t:0,at:rnd(0,.12)});burst(cx+rnd(-10,10),pe-34,ok?6:3,['#4E9A3C','#7AB84A','#C8A040'],{v0:5,v1:20,up:0,g:30,vida:.9,tipo:'folha'});const c=AU.ctx;if(c&&AU.on&&!somToca('folhas'))ruido(c.currentTime+.005,.16,.07,1900)}},
    c=>{const bonus=(1+.1*hab('mateiro'))*(tem('podao')?1.12:1),ripe=Math.max(3,Math.round((8.5+2*c)*bonus*pM/.66)),r={ripe,verde:Math.max(0,Math.round((4-.7*c)*(ph===1?1.5:1))),podre:c>=3?0:1};for(const f of QUEDA)f.vai=1;cb(r)})}}
 {const dt0=drawTree;drawTree=function(c,o,t){const m=MAO;if(!m||m.o!==o||!(m.chacoalha>0))return dt0(c,o,t);m.chacoalha-=1/60;const dx=Math.round(Math.sin(t*46)*2*Math.min(1,m.chacoalha*6))/2;c.save();c.translate(dx,0);try{return dt0(c,o,t)}finally{c.restore()}}}
 
