@@ -300,7 +300,7 @@ function passo(E, op) {
 
     // risco de morrer neste mês, por causa
     const r = rng(E); let ac = 0; const cai = (p, nome) => { if (t.v && r >= ac && r < ac + p) mort(t, nome); ac += p; };
-    const nova_ = t.o === 'plantio' && t.m <= 12, peq = cl(1 - t.h / 1.6, 0, 1), mole = t.o === 'plantio' ? 1 / t.qs : 1.1;
+    if (t.o === 'regen' && FAUNA[t.via] && !t.velha && t.m <= 12) cai(CAI.ano1, 'acaso'); const nova_ = t.o === 'plantio' && t.m <= 12, peq = cl(1 - t.h / 1.6, 0, 1), mole = t.o === 'plantio' ? 1 / t.qs : 1.1;
     if (nova_ && t.m <= 3) cai(.012 * mole * mole, t.qs < .8 ? 'mudaruim' : 'pegamento');
     if (E.seca > 0 && peq > 0) cai(E.seca * peq * (.034 + (nova_ && t.m < 5 ? .06 : 0)) * (z === 'brejo' ? .15 : z === 'margem' ? .5 : z === 'encosta' ? 1.25 : 1) * [1.5, 1, .5][Math.round(s.seca)] * (t.hg > 0 ? .65 : 1) * (t.rg > 0 ? .2 : 1) * mole / soloEm(E, c).agua, t.raiz > .4 ? 'raizpodre' : 'seca');
     if (t.raiz > .25) cai((E.seca > 0 ? .1 : .025) * t.raiz, 'raizpodre');
@@ -364,15 +364,22 @@ const PAR = {
  jenipapo: ['morcego', 'teiu', 'sanhaco'], araca: ['morcego', 'sanhaco', 'raposa', 'sagui', 'jacu'], jatoba: ['cutia'], inga: ['jacu'], pitanga: ['sabia', 'sanhaco', 'teiu', 'jacu', 'morcego', 'saira'],
  paupombo: ['sabia', 'sanhaco', 'saira', 'bemtevi'], cafezinho: ['saira', 'sabia', 'bemtevi', 'sanhaco', 'jacu'], camboata: ['saira', 'sanhaco', 'sabia', 'bemtevi'], carrapeta: ['sabia', 'bemtevi', 'sanhaco'],
  crindiuva: ['sabia', 'sanhaco', 'saira', 'bemtevi', 'jacu', 'morcego'], mundururu: ['bemtevi', 'saira', 'sanhaco', 'sabia'], murici: ['sanhaco', 'sabia'], sambacuim: ['sanhaco', 'jacu', 'sabia', 'saira']};
+/* chance da semente largada por bicho num lugar perfeito, e morte da plantinha no primeiro ano. Calibrado para sobrar perto de
+   duas ou três em cada cem depois de um ano. Referência: semente posta à mão em restauração tropical germina em média 24% e vinga 11%
+   (Ceccon, González e Martorell 2016, meta-análise); a largada por bicho cai em qualquer lugar, então aqui fica abaixo disso [N] */
+const CAI = {miuda: .2, grande: .4, ano1: .05};
 const temPar = (sp, b) => !!(PAR[sp] && PAR[sp].includes(b));
 function presentes(E) { const hd = E.hd || 0, cob = E.cobM || 0, out = {}; for (const k in FAUNA) { const f = FAUNA[k]; let p = f.cob === 0 ? 1 : cl((cob - f.cob * .6) / (f.cob * .8), 0, 1) * (f.h ? cl(hd / f.h - .3, 0, 1) : 1); if (k === 'cutia' || k === 'quati') p *= .7 * E.paisagem; if (p > .05) out[k] = p; } return out; }
+let motivo = ''; // o que mais pesou contra a última semente que não pegou
 function nasce(E, sp, x, y, via, mae, forca) { // a semente caiu: vira plântula?
+  motivo = 'fora';
   if (x < 0 || y < 0 || x >= LADO || y >= LADO) return null;
   if (E.arv.length > 7200) return null;
   const c = cel(x, y), s = SP[sp], L = E.luzC[c], z = E.zona[c]; if (z === 'fora') return null;
-  let p = Math.exp(-2.4 * E.cap[c]) * (forca || 1); // tirar metade do capim dá 2 a 3 vezes mais [B43]
-  p *= s.g === 'P' ? cl((L - .12) / .5, 0, 1) : s.g === 'S' ? cl(L / .15, .15, 1) * (L > .8 ? .5 : 1) : (L > .7 ? .3 : 1);
-  if (E.enc[z] > .4 && s.enc < 1) p *= .1; if (E.gado) p *= .4; if (E.eros[c] > .6) p *= .2; if (E.chuva < 60) p *= .35;
+  let p = forca || 1, pior = .5; const pesa = (v, q) => { p *= v; if (v < pior) { pior = v; motivo = q; } }; motivo = 'sorte';
+  pesa(Math.exp(-2.4 * E.cap[c]), 'capim'); // tirar metade do capim dá 2 a 3 vezes mais [B43]
+  if (s.g === 'P') pesa(cl((L - .12) / .5, 0, 1), 'sombra'); else if (s.g === 'S') { pesa(cl(L / .15, .15, 1), 'sombra'); if (L > .8) pesa(.5, 'sol'); } else if (L > .7) pesa(.3, 'sol');
+  if (E.enc[z] > .4 && s.enc < 1) pesa(.1, 'agua'); if (E.gado) pesa(.4, 'gado'); if (E.eros[c] > .6) pesa(.2, 'enxurrada'); if (E.chuva < 60) pesa(.35, 'seca');
   if (rng(E) > p) return null;
   const t = nova(E, sp, x, y, 'regen', {h: .12 + rng(E) * .1, via, mae: mae ? mae.id : 0}); if (mae) { mae.nf = (mae.nf || 0) + 1; if (mae.o === 'plantio') t.mp = 1; } E.chegadas[via] = (E.chegadas[via] || 0) + 1; return t;
 }
@@ -394,9 +401,11 @@ function dispersar(E, ev) {
       else if (pousos.length) { let b = null, bd = 1e9; for (let t = 0; t < 5; t++) { const p = pick(E, pousos), d = Math.hypot(p.x - perto.x, p.y - perto.y) / f.r + rng(E) * 1.2 - p.h * .03; if (d < bd) { bd = d; b = p; } } if (bd > 3) continue; x = b.x + gauss(E) * 2; y = b.y + gauss(E) * 2; }
       else { const p = daBeira(E, 8); x = p.x; y = p.y; }
       if (f.v === 'cutia' && mae) { const a = rng(E) * 6.28, d = 3 + rng(E) * f.r; x = mae.x + Math.cos(a) * d; y = mae.y + Math.sin(a) * d; }
-      const n = SP[sp].sg ? 1 : 2 + (rng(E) * 3 | 0); let pegou = 0; if (mae && !mae.co) { mae.co = E.t; mae.coq = k; if (mae.o === 'plantio' && !E.prim.comeu) { E.prim.comeu = E.t; ev.push({k: 'prim', q: 'comeu', id: mae.id}); } }
-      for (let q2 = 0; q2 < n; q2++) if (nasce(E, sp, x + gauss(E) * .8, y + gauss(E) * .8, k, mae, .55)) pegou++;
-      if (E.visitas.length < 60) E.visitas.push({b: k, sp, mae: mae ? mae.id : 0, x: +x.toFixed(1), y: +y.toFixed(1), n: pegou});
+      // quantas sementes caem, e por que se perdem as que não pegam [N]
+      const n = SP[sp].sg ? 1 : 4 + (rng(E) * 5 | 0); let pegou = 0; const pq = {}; if (mae && !mae.co) { mae.co = E.t; mae.coq = k; if (mae.o === 'plantio' && !E.prim.comeu) { E.prim.comeu = E.t; ev.push({k: 'prim', q: 'comeu', id: mae.id}); } }
+      for (let q2 = 0; q2 < n; q2++) if (nasce(E, sp, x + gauss(E) * .8, y + gauss(E) * .8, k, mae, SP[sp].sg ? CAI.grande : CAI.miuda)) pegou++; else pq[motivo] = (pq[motivo] || 0) + 1;
+      E.sorte = E.sorte || {l: 0, n: 0}; E.sorte.l += n; E.sorte.n += pegou; const q = Object.keys(pq).sort((a, b) => pq[b] - pq[a])[0] || '';
+      if (E.visitas.length < 60) E.visitas.push({b: k, sp, mae: mae ? mae.id : 0, x: +x.toFixed(1), y: +y.toFixed(1), n: pegou, l: n, q});
     }
   }
   // vento, fruto que estoura e queda embaixo da mãe
@@ -460,6 +469,6 @@ const r2 = v => typeof v === 'number' ? +v.toFixed(2) : v;
 function exportar(E) { const o = {}; for (const k in E) if (!['arv', 'mortas'].includes(k)) o[k] = E[k] instanceof Float32Array ? Array.from(E[k], v => Math.round(v * 100)) : E[k]; const pa = t => CAMPOS.map(k => t[k] === undefined || t[k] === 0 || t[k] === '' ? 0 : r2(t[k])); o.arv = E.arv.map(pa); o.mortas = E.mortas.slice(-900).map(pa); return JSON.stringify(o); }
 function importar(s) { const o = typeof s === 'string' ? JSON.parse(s) : s; for (const k of ['cap', 'comp', 'fert', 'eros', 'coroa', 'luzC', 'cob']) o[k] = Float32Array.from(o[k], v => v / 100); const un = v => a => { const t = {v, L: 1, fx: 1, lim: '', sec: 0}; CAMPOS.forEach((k, i) => t[k] = a[i] === undefined ? 0 : a[i]); if (!t.via) t.via = ''; return t; }; o.arv = o.arv.map(un(1)); o.mortas = o.mortas.map(un(0)); o.visitas = o.visitas || []; if (o.base == null) o.base = o.sem; o.prim = o.prim || {}; luz(o); return o; }
 
-const API = {cortar, PAR, VERDES, verdeEm, SOLOS, soloEm, manchas, plantavel, area, mist, temPar, SP, NATIVAS, DA_MATA, ZONAS, FAUNA, N, CEL, LADO, CHUVA, criar, passo, luz, luzPlanta, fatores, altura, areaCopa, medir, parcela, acoes, covas, plantar, semear, exportar, importar, zonaDe, cel, rng, pick, poisson, cl};
+const API = {CAI, cortar, PAR, VERDES, verdeEm, SOLOS, soloEm, manchas, plantavel, area, mist, temPar, SP, NATIVAS, DA_MATA, ZONAS, FAUNA, N, CEL, LADO, CHUVA, criar, passo, luz, luzPlanta, fatores, altura, areaCopa, medir, parcela, acoes, covas, plantar, semear, exportar, importar, zonaDe, cel, rng, pick, poisson, cl};
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else raiz.PradMotor = API;
 })(typeof self !== 'undefined' ? self : this);

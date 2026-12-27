@@ -2,10 +2,18 @@
 
 Jogo de gestão de um PRAD (viveiro, plantio, regeneração e monitoramento até o ano 20), irmão do **Rebrota** (`rebrota/`).
 
-- Origem: "Mata de Volta" 0.3 (23/12/2026). Aqui é a versão **0.8.0**; por enquanto esta pasta é o único lugar do código no GitHub.
+- Origem: "Mata de Volta" 0.3 (23/12/2026). Aqui é a versão **0.8.1**; por enquanto esta pasta é o único lugar do código no GitHub.
 - O jogo não usa servidor, não pede cadastro e não manda dados: o progresso fica no navegador (localStorage: `prad-gestao-1` a partida, `prad-gestao-real-1` a área real, `prad-jogador` os pontos, o nível e os equipamentos).
 - Exceção: ao trazer uma área real, o navegador pede imagens e mapas a três serviços públicos (Microsoft Planetary Computer, IBGE e NASA POWER). Vai só o retângulo em volta da área; o arquivo não sai do aparelho.
 - Quem serve a pasta é o Worker `geohorus-site`: rota em `rebrota-restauracao-worker.md`.
+
+## 0.8.1: nem toda semente vira planta (levar também para o projeto de origem)
+
+- A tela escolhia de preferência as visitas que davam certo, e parecia que toda semente nascia. Agora mostra uma amostra sem escolha.
+- Cada bicho larga de 4 a 8 sementes miúdas, ou uma graúda. Umas 6 em cada 100 nascem, e cerca de 4 em cada 10 plantinhas passam do primeiro ano (números do jogo, em `CAI`, no motor.js). Referência: semente posta à mão em restauração tropical germina em média 24% e vinga 11% (Ceccon, González e Martorell, 2016, doi 10.1002/ldr.2421).
+- O cartão diz quantas caíram, quantas nasceram e o que mais pesou contra: capim, sombra, sol, água, gado, enxurrada, seca ou azar.
+- Caderno, aba Bichos: quantas de cada 100 sementes nasceram na partida.
+- Metas de nativas nascendo sozinhas, por hectare: livre 700, cinco 500, oito 800, quatro 450. Partida guardada com a meta antiga usa a menor.
 
 ## 0.8.0: bichos e frutas à vista (levar também para o projeto de origem)
 - **`js/fauna.js`** (novo): cada visita que o motor calcula no mês vira cena. O bicho chega da mata, pousa no pé, come, leva a semente e larga; se o motor fez nascer, a plantinha aparece. Entre uma visita e outra eles passeiam e voltam a comer. É só desenho: não muda a conta.
