@@ -15,6 +15,13 @@ const PADRAO_MUNDO = [
   ['Seca e calor', 'Vigor da vegetação, temperatura e água, da NASA', ['modis_ndvi_16d', 'modis_lst_8d', 'modis_et_anual']],
   ['Carbono', 'Biomassa e carbono na vegetação', ['hgb_carbono', 'modis_npp_anual']]
 ];
+/* Período das imagens recentes (pedido do Paulo, 28/12: "melhor imagem de jan 2025"): [início, fim] ou null (últimos dias). */
+function periodo() {
+  const m = $('periodo').value, a = +$('ano').value; if (!m || !(a >= 1984)) return null;
+  if (m === 'ano') return [`${a}-01-01`, `${a}-12-31`];
+  const k = +$('mes').value, fim = new Date(Date.UTC(a, k, 0)).getUTCDate(), mm = String(k).padStart(2, '0'); return [`${a}-${mm}-01`, `${a}-${mm}-${fim}`];
+}
+function mostrarPeriodo() { const m = $('periodo').value; $('rotMes').hidden = m !== 'mes'; $('rotAno').hidden = !m; }
 const IMAGEM = ['Imagem recente', 'Sentinel-2 sem nuvem e NDVI', ['s2_l2a_recente']], RIOS_OSM = ['Rios e lagos', 'Rede de rios e massas de água', ['osm_rios', 'osm_agua']];
 const KITS = {
   brasil: [
@@ -24,6 +31,11 @@ const KITS = {
     ['Relevo', 'Altitude e declividade de 30 m', ['cop_dem30', 'inpe_topodata']],
     ['Solo e geologia', 'Tipos de solo e de rocha, cores oficiais', ['ibge_pedologia', 'ibge_geologia']],
     ['Desmatamento e fogo', 'PRODES, focos de calor e perda florestal', ['inpe_prodes', 'inpe_focos', 'hansen_gfc']],
+    // 28/12/2026: mesmos pacotes novos do plugin 0.5 (os que funcionam no navegador)
+    ['Índices de vegetação', 'NDVI, EVI, SAVI, MSAVI, GNDVI, NDRE e NDMI de uma vez', ['s2_indices_vegetacao']],
+    ['Restauração e PRAD', 'Índices, marco de 2008, relevo, solo, uso e perda florestal', ['s2_indices_vegetacao', 'landsat_marco_2008', 'cop_dem30', 'ibge_pedologia', 'esri_lulc_anual', 'hansen_gfc', 'mma_cnuc']],
+    ['Bacia e nascentes', 'Relevo, rios, bacias, poços e água desde 1984', ['cop_dem30', 'ibge_drenagem', 'ibge_ottobacias', 'ibge_massas_dagua', 'sgb_siagas', 'jrc_agua']],
+    ['Plano diretor', 'Limites, setores e ruas do censo, edificações, área urbana, rodovias e risco', ['ibge_municipios', 'ibge_localidades', 'ibge_setores_2022', 'ibge_faces_logradouro_2022', 'edificacoes_contornos', 'ibge_areas_urbanizadas_2022', 'ibge_favelas_2022', 'ibge_rodovias', 'sgb_risco', 'sgb_suscetibilidade']],
     PADRAO_MUNDO[1], PADRAO_MUNDO[2], ...PADRAO_MUNDO.slice(4)
   ],
   eua: [
@@ -41,6 +53,8 @@ const KITS = {
   mundo: [IMAGEM, RIOS_OSM, ...PADRAO_MUNDO.slice(0, 4), ['Desmatamento e fogo', 'Perda florestal e área queimada', ['hansen_gfc', 'modis_queimadas_mes']], ['Áreas protegidas', 'Parques e reservas', ['osm_protegidas']], ...PADRAO_MUNDO.slice(4)]
 };
 let lista = { fontes: [], temas: [], autores: {} }, municipios = [], area = null, marcadas = new Set(), camadaArea = null, camadas = [], controle = null, zip = null, prontos = [];
+// pacote por profissão escolhido, estilo de cada camada (editor), camadas da pessoa ("Adicionar ao mapa") e serviços que não atenderam
+let pacote = null, estilos = {}, meus = [], fora = new Set();
 
 /* ---------- Mapa ---------- */
 const mapa = L.map('mapa', { zoomControl: false, preferCanvas: true }).setView(...(GH.EN ? [[30, -20], 2] : [[-13.5, -51], 4]));
@@ -121,35 +135,54 @@ async function municipio([cod, nome, uf]) {
 }
 
 /* Desenho: um clique por canto */
-let pts = [], rasc = null;
-const rascunho = () => { if (rasc) rasc.remove(); rasc = L.layerGroup([pts.length > 2 ? L.polygon(pts, { color: '#D8262E', weight: 3, fillOpacity: .12, interactive: false }) : L.polyline(pts, { color: '#D8262E', weight: 3, interactive: false }), ...pts.map(p => L.circleMarker(p, { radius: 5, color: '#fff', weight: 2, fillColor: '#D8262E', fillOpacity: 1, interactive: false }))]).addTo(mapa); $('concluir').disabled = pts.length < 3; $('txtDes').textContent = pts.length < 3 ? T('Clique nos cantos da área') : T`${pts.length} cantos marcados`; };
-const clicou = e => { pts.push(e.latlng.wrap()); rascunho(); };
-const pararDesenho = () => { mapa.off('click', clicou); mapa.doubleClickZoom.enable(); document.body.classList.remove('desenhando'); $('barraDes').hidden = true; if (rasc) rasc.remove(); pts = []; $('desenhar').textContent = T('Desenhar no mapa'); };
-$('desenhar').onclick = () => { if (document.body.classList.contains('desenhando')) return pararDesenho(); pts = []; mapa.on('click', clicou); mapa.doubleClickZoom.disable(); document.body.classList.add('desenhando'); $('barraDes').hidden = false; rascunho(); $('desenhar').textContent = T('Parar de desenhar'); $('mapa').scrollIntoView({ block: 'center' }); if (!mapa.hasLayer(sat)) { ruas.remove(); sat.addTo(mapa); } };
+let pts = [], rasc = null, modoDes = null; // modoDes: null = área de estudo; 'ponto' | 'linha' | 'area' = camada da pessoa
+const MINIMO = { ponto: 1, linha: 2, area: 3 };
+const rascunho = () => { if (rasc) rasc.remove(); const cor = modoDes ? $('meuCor').value : '#D8262E', m = modoDes || 'area', min = MINIMO[m];
+  rasc = L.layerGroup([...(m === 'ponto' ? [] : [m === 'area' && pts.length > 2 ? L.polygon(pts, { color: cor, weight: 3, fillOpacity: .12, interactive: false }) : L.polyline(pts, { color: cor, weight: 3, interactive: false })]), ...pts.map(p => L.circleMarker(p, { radius: m === 'ponto' ? 7 : 5, color: '#fff', weight: 2, fillColor: cor, fillOpacity: 1, interactive: false }))]).addTo(mapa);
+  $('concluir').disabled = pts.length < min; $('txtDes').textContent = m === 'ponto' ? (pts.length ? T`${pts.length} ponto(s) marcado(s)` : T('Clique onde fica cada ponto')) : m === 'linha' ? (pts.length < 2 ? T('Clique ao longo da linha') : T`${pts.length} vértices marcados`) : pts.length < 3 ? T('Clique nos cantos da área') : T`${pts.length} cantos marcados`; };
+// 'preclick': chega mesmo quando o clique cai num dado baixado (o popup do dado engole o 'click')
+const clicou = e => { pts.push(e.latlng.wrap()); rascunho(); setTimeout(() => mapa.closePopup()); };
+const pararDesenho = () => { mapa.off('preclick', clicou); mapa.doubleClickZoom.enable(); document.body.classList.remove('desenhando'); $('barraDes').hidden = true; if (rasc) rasc.remove(); pts = []; modoDes = null; $('desenhar').textContent = T('Desenhar no mapa'); };
+function comecarDesenho(modo) { if (document.body.classList.contains('desenhando')) pararDesenho(); pts = []; modoDes = modo; mapa.on('preclick', clicou); mapa.doubleClickZoom.disable(); document.body.classList.add('desenhando'); $('barraDes').hidden = false; rascunho(); if (!modo) $('desenhar').textContent = T('Parar de desenhar'); $('mapa').scrollIntoView({ block: 'center' }); if (!mapa.hasLayer(sat)) { ruas.remove(); sat.addTo(mapa); } }
+$('desenhar').onclick = () => document.body.classList.contains('desenhando') ? pararDesenho() : comecarDesenho(null);
 $('desfazer').onclick = () => { pts.pop(); rascunho(); };
-$('concluir').onclick = () => { const anel = pts.map(p => [p.lng, p.lat]); anel.push(anel[0]); let m; try { m = polygonClipping.union([anel]); } catch { m = [[anel]]; } if (definirArea(T('Área desenhada'), m)) pararDesenho(); };
+$('concluir').onclick = () => { if (modoDes) { const c = pts.map(p => [p.lng, p.lat]), g = modoDes === 'ponto' ? c.map(x => ({ type: 'Point', coordinates: x })) : [modoDes === 'linha' ? { type: 'LineString', coordinates: c } : { type: 'Polygon', coordinates: [[...c, c[0]]] }]; adicionarMeu($('meuNome').value, g.map(geometry => ({ type: 'Feature', properties: {}, geometry }))); pararDesenho(); return; } const anel = pts.map(p => [p.lng, p.lat]); anel.push(anel[0]); let m; try { m = polygonClipping.union([anel]); } catch { m = [[anel]]; } if (definirArea(T('Área desenhada'), m)) pararDesenho(); };
 
 /* Arquivo: lido aqui mesmo, sem envio */
+/* Lê o arquivo aqui mesmo (nada é enviado): limite de 30 MB, tipo conferido pelo conteúdo (PK = zip, { = GeoJSON, <kml),
+   .zip com no máximo 300 arquivos e 150 MB abertos (contra zip bomb), KML lido pelo DOMParser (sem entidades externas). */
+async function lerFeicoes(f) {
+  if (f.size > 30e6) throw new Error(T('o arquivo passa de 30 MB'));
+  const u8 = new Uint8Array(await f.arrayBuffer()), fs = [];
+  const deGeojson = j => { for (const x of [].concat(j)) for (const y of x.type === 'FeatureCollection' ? x.features : [x]) { const g = y.type === 'Feature' ? y.geometry : y; if (g) for (const h of g.type === 'GeometryCollection' ? g.geometries : [g]) fs.push({ type: 'Feature', properties: (y.type === 'Feature' && y.properties) || {}, geometry: h }); } };
+  if (u8[0] === 0x50 && u8[1] === 0x4B) { // zip: KMZ ou shapefile
+    const z = await JSZip.loadAsync(u8), nomes = Object.values(z.files).filter(x => !x.dir);
+    if (nomes.length > 300 || nomes.reduce((s, x) => s + ((x._data && x._data.uncompressedSize) || 0), 0) > 150e6) throw new Error(T('o .zip é grande demais'));
+    const kml = nomes.find(x => /\.kml$/i.test(x.name)); if (kml) fs.push(...deKml(await kml.async('string'))); else if (nomes.some(x => /\.shp$/i.test(x.name))) deGeojson(await shp(u8.buffer)); else throw new Error(T('não achei .kml nem .shp dentro dele'));
+  } else { const t = new TextDecoder().decode(u8).trim(); if (t.startsWith('{') || t.startsWith('[')) deGeojson(JSON.parse(t)); else if (/<kml/i.test(t)) fs.push(...deKml(t)); else throw new Error(T('use KML, KMZ, GeoJSON ou shapefile em .zip')); }
+  return fs.filter(x => x.geometry && Array.isArray(x.geometry.coordinates));
+}
 async function lerArquivo(f) {
   msg(T`Lendo ${f.name}…`);
   try {
-    if (f.size > 30e6) throw new Error(T('o arquivo passa de 30 MB'));
-    const u8 = new Uint8Array(await f.arrayBuffer()); let gs = [];
-    const deGeojson = j => { for (const x of [].concat(j)) for (const y of x.type === 'FeatureCollection' ? x.features : [x]) { const g = y.type === 'Feature' ? y.geometry : y; if (g) gs.push(...(g.type === 'GeometryCollection' ? g.geometries : [g])); } };
-    if (u8[0] === 0x50 && u8[1] === 0x4B) { // zip: KMZ ou shapefile
-      const z = await JSZip.loadAsync(u8), nomes = Object.values(z.files).filter(x => !x.dir);
-      if (nomes.length > 300 || nomes.reduce((s, x) => s + ((x._data && x._data.uncompressedSize) || 0), 0) > 150e6) throw new Error(T('o .zip é grande demais'));
-      const kml = nomes.find(x => /\.kml$/i.test(x.name)); if (kml) gs = deKml(await kml.async('string')); else if (nomes.some(x => /\.shp$/i.test(x.name))) deGeojson(await shp(u8.buffer)); else throw new Error(T('não achei .kml nem .shp dentro dele'));
-    } else { const t = new TextDecoder().decode(u8).trim(); if (t.startsWith('{') || t.startsWith('[')) deGeojson(JSON.parse(t)); else if (/<kml/i.test(t)) gs = deKml(t); else throw new Error(T('use KML, KMZ, GeoJSON ou shapefile em .zip')); }
+    const gs = (await lerFeicoes(f)).map(x => x.geometry);
     const pols = gs.flatMap(g => g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : []).map(p => p.map(a => a.map(c => [c[0], c[1]])));
     if (!pols.length) throw new Error(T('ele não tem polígono, só pontos ou linhas'));
     let m = pols; try { m = polygonClipping.union(...pols.map(p => [p])); } catch { /* fica como veio */ }
     definirArea(f.name.replace(/\.[^.]+$/, ''), m);
   } catch (e) { msg(T`Não deu para usar o arquivo: ${e.message}.`, true); }
 }
+/* KML: cada Placemark vira feição com o nome dele; pontos, linhas e polígonos (a área usa só os polígonos) */
 function deKml(t) {
-  const d = new DOMParser().parseFromString(t, 'text/xml'), co = n => n ? n.textContent.trim().split(/\s+/).map(s => s.split(',').map(Number)).filter(c => isFinite(c[0] + c[1])) : [];
-  return [...d.getElementsByTagNameNS('*', 'Polygon')].map(p => ({ type: 'Polygon', coordinates: ['outerBoundaryIs', 'innerBoundaryIs'].flatMap(b => [...p.getElementsByTagNameNS('*', b)].map(x => co(x.getElementsByTagNameNS('*', 'coordinates')[0]))).filter(a => a.length > 3) })).filter(g => g.coordinates.length);
+  const d = new DOMParser().parseFromString(t, 'text/xml'), co = n => n ? n.textContent.trim().split(/\s+/).map(s => s.split(',').map(Number).slice(0, 2)).filter(c => isFinite(c[0] + c[1])) : [], tag = (n, x) => [...n.getElementsByTagNameNS('*', x)], saida = [];
+  const marcas = tag(d, 'Placemark'), donos = marcas.length ? marcas : [d.documentElement];
+  for (const m of donos) {
+    const nome = (tag(m, 'name')[0] || {}).textContent || '', props = nome.trim() ? { nome: nome.trim().slice(0, 200) } : {};
+    for (const p of tag(m, 'Polygon')) { const c = ['outerBoundaryIs', 'innerBoundaryIs'].flatMap(b => tag(p, b).map(x => co(tag(x, 'coordinates')[0]))).filter(a => a.length > 3); if (c.length) saida.push({ type: 'Feature', properties: props, geometry: { type: 'Polygon', coordinates: c } }); }
+    for (const l of tag(m, 'LineString')) { const c = co(tag(l, 'coordinates')[0]); if (c.length > 1) saida.push({ type: 'Feature', properties: props, geometry: { type: 'LineString', coordinates: c } }); }
+    for (const p of tag(m, 'Point')) { const c = co(tag(p, 'coordinates')[0]); if (c.length) saida.push({ type: 'Feature', properties: props, geometry: { type: 'Point', coordinates: c[0] } }); }
+  }
+  return saida;
 }
 $('arquivo').onchange = e => { const f = e.target.files[0]; if (f) lerArquivo(f); e.target.value = ''; };
 $('rotArq').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('arquivo').click(); } };
@@ -164,15 +197,44 @@ const alcance = f => f.caixa ? 'brasil' : f.abrangencia, serve = f => !f.repasse
 const pesquisa = f => sem([f.nome, f.palavras, f.descricao, f.orgao, T(f.tema)].join(' '));
 const porId = id => lista.fontes.find(f => f.id === id);
 function desenharKits() { $('kits').replaceChildren(...KITS[regiao()].map(([n, d, ids]) => [T(n), T(d), ids.filter(i => porId(i) && serve(porId(i)))]).filter(k => k[2].length).map(([n, d, ids]) => { const b = el('button', { type: 'button', className: 'kit' }, el('b', { textContent: n }), el('span', { textContent: d })); b.setAttribute('aria-pressed', ids.every(i => marcadas.has(i))); b.onclick = () => { const tira = ids.every(i => marcadas.has(i)); ids.forEach(i => tira ? marcadas.delete(i) : marcadas.add(i)); desenharLista(); atualizar(); }; return b; })); }
+/* Pacotes por profissão (catálogo do plugin, grupo "profissao"): marcam os dados daquele trabalho e trazem as perguntas
+   que os Números da área respondem depois de baixar. Só no Brasil, como no plugin. */
+const idsPacote = p => GH.idsDaqui(p.ids).filter(i => porId(i) && serve(porId(i)));
+function desenharProfissao() {
+  const box = $('profissao'), ps = regiao() === 'brasil' ? (lista.pacotes || []).filter(p => p.grupo === 'profissao' && Array.isArray(p.ids)) : [];
+  if (box.dataset.r === regiao() + ps.length) return; box.dataset.r = regiao() + ps.length; if (!ps.length) { box.replaceChildren(); pacote = null; return; }
+  const s = el('select', { id: 'prof' }, el('option', { value: '', textContent: T('Escolha o seu trabalho (opcional)') }), ...ps.map((p, i) => el('option', { value: i, textContent: T(p.nome) }))), mais = el('div');
+  s.onchange = () => { if (pacote) idsPacote(pacote).forEach(i => marcadas.delete(i)); pacote = ps[s.value] || null; mais.replaceChildren();
+    if (pacote) { idsPacote(pacote).forEach(i => marcadas.add(i)); mais.append(el('p', { className: 'desc', textContent: T(pacote.descricao || '') }), ...(pacote.perguntas || []).length ? [el('p', { className: 'desc', textContent: T('Depois de baixar, os Números da área respondem:') }), el('ol', {}, ...pacote.perguntas.map(q => el('li', { textContent: T(q.texto) })))] : []); }
+    desenharLista(); atualizar(); };
+  box.replaceChildren(el('label', { className: 'regra' }, T('Pacote do seu trabalho: os dados que cada profissão precisa enxergar'), s), mais);
+}
 function desenharLista() {
-  desenharPortais(); desenharLogin();
+  desenharPortais(); desenharLogin(); desenharProfissao();
   const q = sem($('filtro').value).split(/\s+/).filter(Boolean), cont = [];
   for (const t of lista.temas) { const fs = lista.fontes.filter(f => f.tema === t && (serve(f) || (f.repasse && regiao() === 'brasil' && noEstado(f))) && q.every(p => pesquisa(f).includes(p))); if (!fs.length) continue;
     cont.push(el('h3', { textContent: T(t) })); for (const f of fs) { const ok = serve(f), c = el('input', { type: 'checkbox', checked: marcadas.has(f.id) && ok, disabled: !ok }); c.onchange = () => { c.checked ? marcadas.add(f.id) : marcadas.delete(f.id); atualizar(); };
-      cont.push(el('label', { className: 'fonte' + (ok ? '' : ' fora') }, c, el('span', {}, f.nome, el('small', { textContent: f.repasse ? T('Ainda não baixa pelo navegador.') : f.descricao || '' })))); } }
+      const info = el('div', { className: 'saber', hidden: true }), bt = el('button', { type: 'button', className: 'btSaber', textContent: T('ℹ Saber mais'), title: T('O que é, quem faz, como citar e a página oficial') });
+      bt.onclick = ev => { ev.preventDefault(); ev.stopPropagation(); if (!info.childElementCount) info.append(...saberMais(f)); info.hidden = !info.hidden; bt.setAttribute('aria-expanded', String(!info.hidden)); };
+      cont.push(el('label', { className: 'fonte' + (ok ? '' : ' fora') }, c, el('span', {}, f.nome, ' ', bt, el('small', { textContent: f.repasse ? T('Ainda não baixa pelo navegador.') : f.descricao || '' }))), info); } }
   $('lista').replaceChildren(...(cont.length ? cont : [el('p', { className: 'dica', textContent: T('Nada com esse nome. Tente uma palavra mais curta, como "rio" ou "solo".') })])); $('sumLista').textContent = T`Escolher na lista completa (${lista.fontes.filter(serve).length} conjuntos)`;
 }
 $('filtro').oninput = desenharLista;
+/* "Saber mais" de cada dado (igual à janela do plugin): quem faz, escala, ano, cobertura, como citar
+   e o link da página oficial ("pagina" no catálogo, conferida à mão). Sem página conferida, um link de
+   busca na internet, avisando que é só uma busca: nunca adivinhamos endereço. Links abrem em outra aba. */
+function saberMais(f) {
+  const lin = (k, v) => v ? el('div', {}, el('b', { textContent: T(k) + ': ' }), String(v)) : '',
+    cob = f.abrangencia === 'mundo' ? T('mundo inteiro') : (f.abrangencia && f.abrangencia !== 'brasil' ? T('só o estado') + ' ' + f.abrangencia : T('Brasil')),
+    busca = 'https://duckduckgo.com/?q=' + encodeURIComponent(((f.titulo || f.nome) + ' ' + f.orgao).trim()),
+    pag = [f.pagina, f.link].find(u => u && /^https:\/\//.test(u)),
+    link = pag
+      ? el('a', { href: pag, target: '_blank', rel: 'noopener noreferrer', textContent: T('🔗 Página oficial do dado') })
+      : el('span', {}, el('a', { href: busca, target: '_blank', rel: 'noopener noreferrer', textContent: T('🔎 Procurar a página oficial na internet') }), el('small', { textContent: ' ' + T('(ainda não conferimos a página oficial deste dado)') }));
+  return [f.titulo && f.titulo !== f.nome ? el('div', {}, el('i', { textContent: f.titulo })) : '', f.sobre ? el('p', { textContent: f.sobre }) : '',
+    lin('Quem faz', f.orgao), lin('Escala ou resolução', f.escala), lin('Ano', f.ano), lin('Cobertura', cob), lin('Licença', f.licenca),
+    el('div', {}, link), el('div', {}, el('b', { textContent: T('Como citar (ABNT, confira antes de usar)') + ': ' }), abnt(f))].filter(Boolean);
+}
 /* Onde achar mais dados do estado: só links para sites oficiais (o mesmo arquivo do plugin, portais-estaduais.json).
    A página não lê esses sites; quem abre é o navegador da pessoa. */
 let portais = { sites: [] };
@@ -244,32 +306,42 @@ const escolhidas = () => lista.fontes.filter(f => marcadas.has(f.id) && serve(f)
 const texto = id => $(id).selectedOptions[0] ? $(id).selectedOptions[0].textContent : '';
 function resumoOpcoes() { $('resumoOp').textContent = [texto('formato'), $('folha').value ? T`mapas em ${$('folha').value}` : T('sem mapas'), $('padrao').value ? texto('padrao') : GH.EN && !area ? T('regra de cada país') : GH.nomePadrao(GH.padraoDe('', area || { pais: 'BR' }))].join(', '); }
 $('opcoes').addEventListener('change', resumoOpcoes);
-function atualizar() { resumoOpcoes(); desenharKits(); const n = escolhidas().length, b = $('baixar'); $('p2').classList.toggle('feito', n > 0); $('rotAlvo').hidden = !escolhidas().some(GH.dataLivre); if (!$('rotAlvo').hidden && !$('rotAlvo').dataset.visto) { $('rotAlvo').dataset.visto = 1; $('ajustes').open = true; } b.disabled = !area || !n; b.textContent = !area ? T('Escolha a área') : !n ? T('Escolha os dados') : n > 1 ? T`Baixar ${n} conjuntos` : T('Baixar 1 conjunto'); }
+$('periodo').onchange = mostrarPeriodo; $('ano').value = new Date().getFullYear(); $('ano').max = new Date().getFullYear(); $('mes').value = new Date().getMonth() + 1;
+function avisarEscala() { // dado grosseiro para o tamanho da área (regra de Tobler, igual ao plugin)
+  const gs = area ? escolhidas().filter(f => GH.avisoEscala(f, area.ha)) : [], p = $('notaEscala'); p.hidden = !gs.length; if (!gs.length) return;
+  p.textContent = '⚠ ' + (gs.length === 1 ? T`${gs[0].nome} foi feito numa escala que não mostra detalhe numa área deste tamanho: serve como ideia geral. Para laudo ou projeto, confirme em campo ou com dado mais detalhado.` : T`${gs.length} dos dados escolhidos (como ${gs[0].nome}) foram feitos numa escala que não mostra detalhe numa área deste tamanho: servem como ideia geral. Para laudo ou projeto, confirme em campo ou com dado mais detalhado.`);
+}
+function atualizar() { resumoOpcoes(); desenharKits(); avisarEscala(); const n = escolhidas().length, b = $('baixar'); $('p2').classList.toggle('feito', n > 0); $('rotAlvo').hidden = !escolhidas().some(GH.dataLivre); if (!$('rotAlvo').hidden && !$('rotAlvo').dataset.visto) { $('rotAlvo').dataset.visto = 1; $('ajustes').open = true; } b.disabled = !area || !n; b.textContent = !area ? T('Escolha a área') : !n ? T('Escolha os dados') : n > 1 ? T`Baixar ${n} conjuntos` : T('Baixar 1 conjunto'); }
 
 /* ---------- Passo 3: baixar ---------- */
 const eImagem = f => ['stac', 'worldcover', 'hansen', 'wcs'].includes(f.tipo);
 $('baixar').onclick = async () => {
   if (document.body.classList.contains('desenhando')) pararDesenho();
-  const fila = escolhidas(), op = { dias: +$('dias').value, nuvem: +$('nuvem').value, alvo: $('alvo').value, formato: $('formato').value, folha: $('folha').value }, ini = Date.now(); controle = new AbortController(); const sinal = controle.signal;
+  let fila = escolhidas(); const op = { dias: +$('dias').value, nuvem: +$('nuvem').value, criterio: $('criterio').value, periodo: periodo(), alvo: $('alvo').value, formato: $('formato').value, folha: $('folha').value, crs: $('crs').value }, ini = Date.now(); controle = new AbortController(); const sinal = controle.signal; estilos = {}; $('numeros').hidden = true; $('foraAr').hidden = true;
   GH.limparCache(); GH.limparBlocos(); $('mapas').hidden = true; folhasProntas = {}; folhaAtual = ''; zip = new JSZip(); prontos = []; camadas.forEach(c => c.remove()); camadas = [];
   $('escolher').hidden = true; $('andamento').hidden = false; $('peEscolha').hidden = true; $('peAnda').hidden = false; $('salvar').hidden = true; $('voltar').textContent = T('Cancelar'); $('titAnd').textContent = T`Baixando ${area.nome}`; $('barra').style.width = '3%';
   const linhas = new Map(fila.map(f => { const p = el('p', { textContent: T('na fila') }), d = el('div', { className: 'item' }, el('span', { className: 'sinal' }), el('b', { textContent: f.nome }), el('span'), p); return [f.id, { d, p }]; })); $('itens').replaceChildren(...[...linhas.values()].map(l => l.d));
+  // serviço fora do ar: avisa antes e deixa por último (igual ao plugin 0.6)
+  $('titAnd').textContent = T('Conferindo se os serviços respondem…'); fora = await GH.sondar(fila).catch(() => new Set()); if (sinal.aborted) return; $('titAnd').textContent = T`Baixando ${area.nome}`;
+  const nf = fila.filter(f => fora.has(f.id)); fila = [...fila.filter(f => !fora.has(f.id)), ...nf]; $('itens').replaceChildren(...fila.map(f => linhas.get(f.id).d));
+  if (nf.length) { $('foraAr').hidden = false; $('foraAr').textContent = '⚠ ' + T`Parece fora do ar agora: ${nf.map(f => f.nome).join('; ')}. Fica(m) por último na fila; se não vier(em), tente mais tarde.`; }
   let feitos = 0; const um = async f => {
     const { d, p } = linhas.get(f.id), t0 = Date.now(); d.className = 'item anda'; d.querySelectorAll('p.av,button').forEach(x => x.remove()); p.className = ''; p.textContent = T('conectando');
     const passo = t => { if (!sinal.aborted) p.textContent = t; }; let r;
     try { r = eImagem(f) ? await umaImagem(f, op, sinal, passo) : await umVetor(f, op, sinal, passo); d.className = 'item ' + (r.vazio ? 'vazio' : 'ok'); }
     catch (e) { if (sinal.aborted) return; console.warn(f.id, e); r = { erro: e.message, avisos: [] }; d.className = 'item falha'; p.className = 'er'; }
     if (sinal.aborted) return;
-    p.textContent = r.erro ? T`Não veio: ${r.erro}.` : r.resumo; for (const a of r.avisos) d.append(el('p', { className: 'av', textContent: a[0].toUpperCase() + a.slice(1) + '.' }));
-    if (r.camada) { const c = el('input', { type: 'checkbox', checked: true }); c.onchange = () => c.checked ? r.camada.addTo(mapa) : r.camada.remove(); d.children[2].replaceChildren(el('label', { className: 'olho' }, c, T('ver'))); r.camada.addTo(mapa); camadas.push(r.camada); camadaArea.bringToFront(); }
+    p.textContent = r.erro ? (fora.has(f.id) ? T('Serviço fora do ar no momento; tente mais tarde.') + ' ' : '') + T`Não veio: ${r.erro}.` : r.resumo; for (const a of r.avisos) d.append(el('p', { className: 'av', textContent: a[0].toUpperCase() + a.slice(1) + '.' }));
+    if (r.camada) { const c = el('input', { type: 'checkbox', checked: true }); c.onchange = () => c.checked ? r.camada.addTo(mapa) : r.camada.remove(); d.children[2].replaceChildren(el('label', { className: 'olho' }, c, T('ver'))); r.camada.addTo(mapa); camadas.push(r.camada); camadaArea.bringToFront();
+      if (!r.vazio) { const be = el('button', { type: 'button', className: 'btEst', textContent: T('🎨 Estilo'), title: T('Cor, paleta e, no modo avançado, espessura, transparência, rótulo, vértices, classes, ordem e tabela') }); let caixa = null; be.onclick = () => { if (caixa) { caixa.hidden = !caixa.hidden; return; } caixa = editorEstilo(f, r); d.append(caixa); }; d.children[2].append(be); } }
     if (r.erro) { const b = el('button', { className: 'link', type: 'button', textContent: T('Tentar de novo') }); b.onclick = async () => { prontos.splice(prontos.findIndex(x => x.f === f), 1); feitos--; await um(f); fechar(); }; d.children[2].replaceChildren(b); }
     prontos.push({ f, ...r, seg: Math.round((Date.now() - t0) / 1000) }); feitos++; $('barra').style.width = 100 * feitos / fila.length + '%';
   };
   const correr = async (l, n) => { const q = [...l]; await Promise.all(Array.from({ length: n }, async () => { while (q.length && !sinal.aborted) await um(q.shift()); })); };
   await Promise.all([correr(fila.filter(f => !eImagem(f)), 3), correr(fila.filter(eImagem), 1)]); // uma imagem por vez: pesa na memória
-  const fechar = () => { if (sinal.aborted) return; const ok = prontos.filter(x => !x.erro && !x.vazio).length; $('titAnd').textContent = ok ? T`Pronto em ${tempo(Date.now() - ini)}` : T('Nada para salvar'); $('salvar').hidden = !ok; $('voltar').textContent = T('Escolher outros dados'); };
+  const fechar = () => { if (sinal.aborted) return; mostrarNumeros(); const ok = prontos.filter(x => !x.erro && !x.vazio).length; $('titAnd').textContent = ok ? T`Pronto em ${tempo(Date.now() - ini)}` : T('Nada para salvar'); $('salvar').hidden = !ok; $('voltar').textContent = T('Escolher outros dados'); };
   if (sinal.aborted) return;
-  if (op.folha && prontos.some(x => !x.erro && !x.vazio)) await montarMapas(op.folha, sinal);
+  mostrarNumeros(); if (op.folha && prontos.some(x => !x.erro && !x.vazio)) await montarMapas(op.folha, sinal);
   const auto = !sinal.aborted; fechar(); if (auto && !$('salvar').hidden) salvar();
 };
 
@@ -294,7 +366,7 @@ async function montarMapas(folha, geral) {
     for (const m of l) {
       st.textContent = T`Desenhando mapa ${n + 1} de ${l.length}: ${T(m.est.titulo)}`; await new Promise(r => setTimeout(r));
       try {
-        const r = await GH.fazerMapa(Q, area, m, zip, { autor: $('autor').value, padrao }, sinal); if (sinal.aborted) return; const nome = T('Mapa') + `_${String(++n).padStart(2, 0)}_${sem(r.titulo).replace(/[^a-z0-9]+/g, '_').replace(/_$/, '')}_${folha.replace(' ', '')}.pdf`, u = URL.createObjectURL(new Blob([r.pdf], { type: 'application/pdf' })); urlsMapa.push(u); zip.file(T('mapas') + '/' + nome, r.pdf);
+        const r = await GH.fazerMapa(Q, area, m, zip, { autor: $('autor').value, padrao, layout: layoutAtual(), estilos, meus }, sinal); if (sinal.aborted) return; const nome = T('Mapa') + `_${String(++n).padStart(2, 0)}_${sem(r.titulo).replace(/[^a-z0-9]+/g, '_').replace(/_$/, '')}_${folha.replace(' ', '')}.pdf`, u = URL.createObjectURL(new Blob([r.pdf], { type: 'application/pdf' })); urlsMapa.push(u); zip.file(T('mapas') + '/' + nome, r.pdf);
         cx.append(el('a', { className: 'cartao', href: u, target: '_blank', rel: 'noopener', title: T('Abrir o PDF') }, el('img', { src: r.miniatura, alt: '' }), el('b', { textContent: r.titulo }), el('span', { textContent: `1:${num(r.escala)}, ${tam(r.pdf.length)}` })));
       } catch (e) { if (sinal.aborted) return; console.warn('mapa', m.est.titulo, e); cx.append(el('p', { className: 'dica er', textContent: T`O mapa "${T(m.est.titulo)}" não saiu. Os dados dele estão no .zip.` })); }
     }
@@ -313,11 +385,12 @@ async function umVetor(f, op, sinal, passo) {
   let bytes = 0, n = 0; const grupo = L.layerGroup(), cor = PALETA[lista.fontes.indexOf(f) % PALETA.length];
   for (const c of cs) {
     n += c.feats.length; let arqs;
-    if (op.formato === 'shp') arqs = GH.shapefile(c.nome, c.feats); else if (op.formato === 'kml') arqs = { [c.nome + '.kml']: GH.kml(c.nome, c.feats) }; else arqs = { [c.nome + '.geojson']: JSON.stringify({ type: 'FeatureCollection', name: c.nome, features: c.feats }) };
+    if (op.formato === 'shp') arqs = GH.shapefile(c.nome, c.feats, sistemaShape(op.crs)); else if (op.formato === 'kml') arqs = { [c.nome + '.kml']: GH.kml(c.nome, c.feats) }; else arqs = { [c.nome + '.geojson']: JSON.stringify({ type: 'FeatureCollection', name: c.nome, features: c.feats }) };
     for (const [k, v] of Object.entries(arqs)) { zip.file(T('vetores') + '/' + k, v, { compression: 'DEFLATE' }); bytes += v.length; }
     L.geoJSON({ type: 'FeatureCollection', features: c.feats.length > 8000 ? c.feats.slice(0, 8000) : c.feats }, { style: x => /Point$/.test(x.geometry.type) ? {} : { color: cor, weight: 2, fillOpacity: .13 }, pointToLayer: (x, ll) => L.circleMarker(ll, { radius: 5, color: '#fff', weight: 1.5, fillColor: cor, fillOpacity: 1 }), onEachFeature: (x, l) => l.bindPopup(() => ficha(x.properties)) }).addTo(grupo);
   }
-  return { resumo: (n > 1 ? T`${num(n)} feições` : T('1 feição')) + (cs.length > 1 ? T` em ${cs.length} camadas` : '') + ', ' + tam(bytes), avisos, camada: grupo, arquivos: cs.map(c => c.nome + ' (' + num(c.feats.length) + ')'), vetores: cs };
+  const ae = GH.avisoEscala(f, area.ha); if (ae) avisos.push(ae); let numeros = []; try { numeros = GH.numerosVetor(f, cs, area); } catch (e) { console.warn('números', f.id, e); }
+  return { resumo: (n > 1 ? T`${num(n)} feições` : T('1 feição')) + (cs.length > 1 ? T` em ${cs.length} camadas` : '') + ', ' + tam(bytes), avisos, camada: grupo, cor, arquivos: cs.map(c => c.nome + ' (' + num(c.feats.length) + ')'), vetores: cs, numeros };
 }
 const ficha = p => el('dl', {}, ...Object.entries(p).filter(([, v]) => v != null && v !== '').slice(0, 25).flatMap(([k, v]) => [el('dt', { textContent: k }), el('dd', { textContent: typeof v === 'object' ? JSON.stringify(v) : v })]));
 
@@ -326,21 +399,24 @@ async function umaImagem(f, op, sinal, passo) {
   passo(T('gravando GeoTIFF'));
   for (const x of r.rasters) { const t = await GH.geotiff(x.bandas, x.grade, x.nodata, x.cores); zip.file(T('imagens') + '/' + x.nome + '.tif', t); bytes += t.length; }
   const vis = r.rasters.find(x => x.bandas.length === 3) || r.rasters[0], url = GH.previa(vis, area), [x0, y0, x1, y1] = area.bbox, grupo = L.layerGroup([L.imageOverlay(url, [[y0, x0], [y1, x1]], { className: vis.cores ? 'nitida' : '' })]);
+  let numeros = []; try { const pd = GH.padraoDe($('padrao').value, area); numeros = r.rasters.map(x => { const q = GH.numerosImagem(x, GH.estiloImagem(f.id, x.saida || '', x.rotulo, x.bandas.length, pd), area); if (q && r.rasters.length > 1) q.rotulo = x.rotulo || x.nome; return q; }).filter(Boolean); } catch (e) { console.warn('números', f.id, e); }
   const m = g.epsg === 4326 || g.epsg === 4674 ? g.ry * 111320 : g.rx, res = m > 8 ? Math.round(m / 5) * 5 : Math.round(m), d = r.data ? GH.dataMapa(f.id, r.data) + ', ' : '';
-  return { resumo: d + T`pixel de ${m < 1 ? num(m, 1) : res} m` + (r.nuvem != null ? ', ' + T`${num(r.nuvem, 1)}% de nuvem na área` : '') + ', ' + (r.rasters.length > 1 ? T`${r.rasters.length} arquivos` + ', ' : '') + tam(bytes), avisos: r.avisos, camada: grupo, cenas: r.cenas, data: r.data, epsg: g.epsg, imagens: r.rasters.map(x => ({ caminho: T('imagens') + '/' + x.nome + '.tif', saida: x.saida || '', rotulo: x.rotulo, nBandas: x.bandas.length, nodata: x.nodata, grade: { ...x.grade, dentro: null } })), arquivos: r.rasters.map(x => x.nome + '.tif' + (x.rotulo ? ': ' + x.rotulo : '')) };
+  return { resumo: d + T`pixel de ${m < 1 ? num(m, 1) : res} m` + (r.nuvem != null ? ', ' + T`${num(r.nuvem, 1)}% de nuvem na área` : '') + ', ' + (r.rasters.length > 1 ? T`${r.rasters.length} arquivos` + ', ' : '') + tam(bytes), avisos: r.avisos, camada: grupo, cenas: r.cenas, data: r.data, epsg: g.epsg, numeros, imagens: r.rasters.map(x => ({ caminho: T('imagens') + '/' + x.nome + '.tif', saida: x.saida || '', rotulo: x.rotulo, nBandas: x.bandas.length, nodata: x.nodata, grade: { ...x.grade, dentro: null } })), arquivos: r.rasters.map(x => x.nome + '.tif' + (x.rotulo ? ': ' + x.rotulo : '')) };
 }
 
 /* Referências ABNT e registro do que foi baixado, iguais aos do plugin */
 const MES = ['jan.', 'fev.', 'mar.', 'abr.', 'maio', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
-function abnt(f) { const h = new Date(), a = lista.autores[f.orgao] || f.orgao.toUpperCase(); if (GH.EN) return `${f.orgao}. ${f.titulo || f.nome}. ${f.ano || 'n.d.'}. Available at: ${f.urlOficial}. Accessed ${GH.data(h)}.`; return `${a}. ${f.titulo || f.nome}.${f.escala ? ' Escala ' + f.escala + '.' : ''} [S. l.]: ${f.orgao}, ${f.ano || '[s. d.]'}. Disponível em: ${f.urlOficial}. Acesso em: ${h.getDate()} ${MES[h.getMonth()]} ${h.getFullYear()}.`; }
+function abnt(f) { const h = new Date(), a = lista.autores[f.orgao] || f.orgao.toUpperCase(); if (GH.EN) return `${f.orgao}. ${f.titulo || f.nome}. ${f.ano ? f.ano + '.' : 'n.d.'} Available at: ${f.urlOficial}. Accessed ${GH.data(h)}.`; return `${a}. ${f.titulo || f.nome}.${f.escala ? ' Escala ' + f.escala + '.' : ''} [S. l.]: ${f.orgao}, ${f.ano || '[s. d.]'}. Disponível em: ${f.urlOficial}. Acesso em: ${h.getDate()} ${MES[h.getMonth()]} ${h.getFullYear()}.`; }
 function relatorio() {
+  const N = GH.montarNumeros(prontos, area, pacote); if (N.blocos.length) { const a = GH.arquivosNumeros(N, area, pacote); zip.file(T('NUMEROS_DA_AREA.html'), a.html); zip.file(T('NUMEROS_DA_AREA.csv'), a.csv); }
+  zip.remove(T('minhas_camadas')); for (const c of meus) { const n = 'minha_' + (sem(c.nome).replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 40) || 'camada'), fm = $('formato').value, arqs = fm === 'shp' ? GH.shapefile(n, c.feats, sistemaShape($('crs').value)) : fm === 'kml' ? { [n + '.kml']: GH.kml(c.nome, c.feats) } : { [n + '.geojson']: JSON.stringify({ type: 'FeatureCollection', name: c.nome, features: c.feats }) }; for (const [k, v] of Object.entries(arqs)) zip.file(T('minhas_camadas') + '/' + k, v); }
   const e = GH.escapar, refs = [...new Set(prontos.filter(x => !x.erro).map(x => abnt(x.f)))].sort();
   const lics = [...new Set(prontos.filter(x => !x.erro && x.f.licenca).map(x => `${x.f.orgao}: ${x.f.licenca}`))];
   zip.file(T('REFERENCIAS_ABNT.txt'), '\uFEFF' + T('Referências das fontes (montadas automaticamente: confira antes de usar)') + '\r\n\r\n' + refs.join('\r\n\r\n') + (lics.length ? '\r\n\r\n' + T('Licenças que pedem crédito:') + '\r\n' + lics.join('\r\n') : '') + '\r\n\r\n' + T('Dados reunidos em') + ' https://geohorus.com\r\n');
-  zip.file(T('FONTES_E_CITACOES.html'), `<!doctype html><html lang="${GH.EN ? 'en' : 'pt-BR'}"><meta charset="utf-8"><title>${T('Fontes')}: ${e(area.nome)}</title><style>body{font:15px/1.5 Arial,sans-serif;margin:2em auto;max-width:980px;padding:0 1em;color:#0B3439}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cfdcdb;padding:.5em .6em;vertical-align:top;text-align:left}th{background:#E3EEEC}small{color:#4F6968}</style><h1>${e(area.nome)}</h1><p>${GH.areaTxt(area.ha)}. ${T`Baixado em ${GH.data(new Date())}.`} ${T('Vetores em WGS 84 (EPSG:4326); imagens no sistema indicado em cada linha. Dados recortados no limite da área, menos bacias, unidades de conservação e processos minerários, que vêm inteiros.')}</p><table><tr><th>${T('Fonte')}</th><th>${T('Arquivos')}</th><th>${T('Situação')}</th></tr>${prontos.map(x => `<tr><td>${e(x.f.nome)}<br><small>${e(x.f.orgao)}</small></td><td>${(x.arquivos || []).map(e).join('<br>') || '-'}${x.epsg ? '<br><small>EPSG:' + x.epsg + '</small>' : ''}${x.cenas ? '<br><small>' + T('Cena') + ': ' + e(x.cenas) + '</small>' : ''}</td><td>${x.erro ? T`Não veio: ${e(x.erro)}.` : e(x.resumo)}${x.avisos.map(a => '<br><small>' + T('Atenção') + ': ' + e(a) + '</small>').join('')}</td></tr>`).join('')}</table><h2>${T('Referências (ABNT NBR 6023)')}</h2><p>${T('Montadas automaticamente. Confira título, ano e escala na página do órgão antes de usar em trabalho ou laudo.')}</p>${refs.map(r => '<p>' + e(r) + '</p>').join('')}<p><a href="https://geohorus.com/">geohorus.com</a></p></html>`);
+  zip.file(T('FONTES_E_CITACOES.html'), `<!doctype html><html lang="${GH.EN ? 'en' : 'pt-BR'}"><meta charset="utf-8"><title>${T('Fontes')}: ${e(area.nome)}</title><style>body{font:15px/1.5 Arial,sans-serif;margin:2em auto;max-width:980px;padding:0 1em;color:#0B3439}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cfdcdb;padding:.5em .6em;vertical-align:top;text-align:left}th{background:#E3EEEC}small{color:#4F6968}</style><h1>${e(area.nome)}</h1><p>${GH.areaTxt(area.ha)}. ${T`Baixado em ${GH.data(new Date())}.`} ${T('Vetores em WGS 84 (EPSG:4326); imagens no sistema indicado em cada linha. Dados recortados no limite da área, menos bacias, unidades de conservação e processos minerários, que vêm inteiros.')}${(() => { const x = $('formato').value === 'shp' && sistemaShape($('crs').value); return x ? ' ' + e(T`Os shapefiles foram gravados em ${$('crs').selectedOptions[0].textContent}${x.epsg ? ' (EPSG ' + x.epsg + ')' : ' (EPSG 4674)'}.`) : ''; })()}</p><table><tr><th>${T('Fonte')}</th><th>${T('Arquivos')}</th><th>${T('Situação')}</th></tr>${prontos.map(x => `<tr><td>${e(x.f.nome)}<br><small>${e(x.f.orgao)}</small></td><td>${(x.arquivos || []).map(e).join('<br>') || '-'}${x.epsg ? '<br><small>EPSG:' + x.epsg + '</small>' : ''}${x.cenas ? '<br><small>' + T('Cena') + ': ' + e(x.cenas) + '</small>' : ''}</td><td>${x.erro ? T`Não veio: ${e(x.erro)}.` : e(x.resumo)}${x.avisos.map(a => '<br><small>' + T('Atenção') + ': ' + e(a) + '</small>').join('')}</td></tr>`).join('')}</table><h2>${T('Referências (ABNT NBR 6023)')}</h2><p>${T('Montadas automaticamente. Confira título, ano e escala na página do órgão antes de usar em trabalho ou laudo.')}</p>${refs.map(r => '<p>' + e(r) + '</p>').join('')}<p><a href="https://geohorus.com/">geohorus.com</a></p></html>`);
 }
 async function salvar() {
-  const b = $('salvar'); b.disabled = true; b.textContent = T('Montando o .zip…'); relatorio(); const limite = GH.shapefile('area', [{ type: 'Feature', properties: { nome: area.nome, hectares: Math.round(area.ha * 100) / 100 }, geometry: { type: 'MultiPolygon', coordinates: area.multi } }]);
+  const b = $('salvar'); b.disabled = true; b.textContent = T('Montando o .zip…'); relatorio(); const limite = GH.shapefile('area', [{ type: 'Feature', properties: { nome: area.nome, hectares: Math.round(area.ha * 100) / 100 }, geometry: { type: 'MultiPolygon', coordinates: area.multi } }], sistemaShape($('crs').value));
   for (const [k, v] of Object.entries(limite)) zip.file(T('area') + '/' + k, v);
   const blob = await zip.generateAsync({ type: 'blob' }), a = el('a', { href: URL.createObjectURL(blob), download: sem(area.nome).replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 60) + '_geohorus.zip' }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4);
   b.disabled = false; b.textContent = T`Salvar de novo (.zip, ${tam(blob.size)})`;
@@ -350,11 +426,85 @@ $('voltar').onclick = () => { controle.abort(); controle = null; $('escolher').h
 
 if (GH.EN) $('unidade').onchange = () => { unMexida = true; GH.unidade = $('unidade').value; if (area) $('tamArea').textContent = GH.areaTxt(area.ha) + (area.pais ? ', ' + GH.nomePais(area.pais) : ''); if (folhaAtual && controle && prontos.length) montarMapas(folhaAtual, controle.signal); };
 
+/* ---------- Sistema de coordenadas dos shapefiles (modo avançado) ---------- */
+function sistemaShape(v) {
+  if (!area || !v || v === '4326') return null; if (v === '4674') return { prj: GH.prjDe(4674) };
+  const e = GH.epsgUtm(area), d = GH.defCrs(e), prj = GH.prjDe(e); if (!d || !prj) return null; const pj = proj4(GH.defCrs(4326), d); return { prj, fn: c => pj.forward([c[0], c[1]]), epsg: e };
+}
+
+/* ---------- Números da área (numeros.js) ---------- */
+function mostrarNumeros() { if (!area) return; const N = GH.montarNumeros(prontos, area, pacote); $('numeros').hidden = !N.blocos.length; if (N.blocos.length) GH.desenharNumeros($('listaNum'), N, el); }
+
+/* ---------- Estilo de cada camada: simples (cor ou paleta) e, no modo avançado, o resto ---------- */
+let tRefazer = 0;
+const refazer = () => { clearTimeout(tRefazer); tRefazer = setTimeout(() => { if (folhaAtual && controle && prontos.length) montarMapas(folhaAtual, controle.signal); }, 700); };
+function aplicarLeaflet(f, r) { // a prévia na tela acompanha o editor
+  const s = estilos[f.id] || {}, op = 1 - (s.transp || 0), cor = s.cor || r.cor;
+  if (r.vetores) r.camada.eachLayer(g => { if (g.setStyle) g.setStyle(x => /Point$/.test(x.geometry.type) ? { fillColor: cor, fillOpacity: op, opacity: op } : { color: cor, weight: s.espessura ? Math.max(1, s.espessura * 4) : 2, opacity: op, fillOpacity: .13 * op }); });
+  else r.camada.eachLayer(g => g.setOpacity && g.setOpacity(op));
+}
+function selPaleta(s, muda) { const x = el('select', {}, ...Object.entries(GH.PALETAS).map(([k, p]) => el('option', { value: k, textContent: T(p.nome) }))); x.value = s.paleta || 'oficial'; x.onchange = () => { s.paleta = x.value === 'oficial' ? undefined : x.value; muda(); }; return x; }
+function tabela(feats) { // até 100 linhas e 12 colunas; texto sempre por textContent
+  const cols = [...new Set(feats.slice(0, 100).flatMap(x => Object.keys(x.properties || {})))].slice(0, 12), linhas = feats.slice(0, 100);
+  return el('div', { className: 'tabela' }, el('table', {}, el('tr', {}, ...cols.map(c => el('th', { textContent: c }))), ...linhas.map(x => el('tr', {}, ...cols.map(c => { const v = (x.properties || {})[c]; return el('td', { textContent: v == null ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v), title: v == null ? '' : String(v) }); })))),
+    ...(feats.length > 100 ? [el('p', { className: 'dica', textContent: T`Mostrando 100 de ${num(feats.length)} feições. A tabela inteira está no arquivo do .zip.` })] : []));
+}
+function editorEstilo(f, r) {
+  const s = estilos[f.id] = estilos[f.id] || {}, caixa = el('div', { className: 'estilo' }), muda = () => { aplicarLeaflet(f, r); refazer(); };
+  const campo = (rot, inp, av, cls) => el('label', { className: [av ? 'so-av' : '', cls || ''].join(' ').trim() }, T(rot), inp);
+  const transp = el('input', { type: 'range', min: 0, max: 90, step: 5, value: Math.round((s.transp || 0) * 100) }); transp.oninput = () => { s.transp = +transp.value / 100; muda(); };
+  if (r.vetores) {
+    const feats = r.vetores.flatMap(c => c.feats), tema = GH.temaVetor(f.id) && feats.some(x => /Polygon/.test(x.geometry.type));
+    if (tema) caixa.append(campo('Cores das classes', selPaleta(s, muda)));
+    else { const c = el('input', { type: 'color', value: s.cor || (GH.tracoVetor(f.id, GH.padraoDe($('padrao').value, area)) || {}).cor || r.cor }); c.oninput = () => { s.cor = c.value; muda(); }; caixa.append(campo('Cor', c)); }
+    const esp = el('input', { type: 'number', min: .05, max: 3, step: .05, value: s.espessura ?? '', placeholder: T('automática') }); esp.onchange = () => { s.espessura = esp.value ? Math.min(3, Math.max(.05, +esp.value)) : undefined; muda(); };
+    const campos = [...new Set(feats.slice(0, 200).flatMap(x => Object.keys(x.properties || {})))], rot = el('select', {}, el('option', { value: '', textContent: T('Sem rótulo') }), ...campos.map(c => el('option', { value: c, textContent: c }))); rot.value = s.rotulo || ''; rot.onchange = () => { s.rotulo = rot.value || undefined; refazer(); };
+    const vert = el('input', { type: 'checkbox', checked: !!s.vertices }); vert.onchange = () => { s.vertices = vert.checked; refazer(); };
+    caixa.append(campo('Espessura da linha (mm)', esp, true), campo('Transparência', transp, true), campo('Rótulo no mapa (campo)', rot, true), el('label', { className: 'so-av lado' }, vert, T('Mostrar os vértices')));
+    if (!tema) { const ord = el('select', {}, ...[['', 'Automática'], ['0', 'Embaixo das outras'], ['15', 'No meio'], ['40', 'Por cima de todas']].map(([v, n]) => el('option', { value: v, textContent: T(n) }))); ord.value = s.ordem == null ? '' : String(s.ordem); ord.onchange = () => { s.ordem = ord.value === '' ? undefined : +ord.value; refazer(); }; caixa.append(campo('Ordem no mapa da área', ord, true)); }
+    const bt = el('button', { type: 'button', className: 'link so-av cheia', textContent: T('Ver a tabela de atributos') }); let tb = null; bt.onclick = () => { if (tb) { tb.hidden = !tb.hidden; return; } tb = tabela(feats); caixa.append(tb); }; caixa.append(bt);
+  } else if (r.imagens && r.imagens.length) {
+    const im = r.imagens[0], est = GH.estiloImagem(f.id, im.saida, im.rotulo, im.nBandas, GH.padraoDe($('padrao').value, area));
+    if (est.tipo === 'foto') caixa.append(el('p', { className: 'dica cheia', textContent: T('Foto em cores reais: no modo avançado dá para deixar transparente.') }));
+    else caixa.append(campo('Paleta de cores', selPaleta(s, muda)));
+    if (est.tipo === 'auto' || est.tipo === 'relevo') { const n = el('input', { type: 'number', min: 3, max: 12, step: 1, value: s.classes || '', placeholder: T('automático') }); n.onchange = () => { s.classes = n.value ? Math.min(12, Math.max(3, Math.round(+n.value))) : undefined; refazer(); }; caixa.append(campo('Número de classes', n, true)); }
+    caixa.append(campo('Transparência', transp, true));
+  }
+  caixa.append(el('p', { className: 'dica cheia', textContent: T('Muda a prévia na tela e os mapas para imprimir. Os arquivos do .zip ficam como vieram do órgão.') }));
+  return caixa;
+}
+
+/* ---------- Estilo do layout e o que entra no mapa ---------- */
+function layoutAtual() { const inclui = {}; for (const c of $('incluir').querySelectorAll('input')) inclui[c.value] = c.checked; return { estilo: $('estiloLayout').value, inclui }; }
+function desenharLayout() {
+  const s = $('estiloLayout'); s.replaceChildren(...Object.entries(GH.ESTILOS_LAYOUT).map(([k, e]) => el('option', { value: k, textContent: T(e.nome) })));
+  $('incluir').append(...GH.ITENS_LAYOUT.map(([k, n]) => el('label', {}, el('input', { type: 'checkbox', value: k }), T(n))));
+  const padrao = () => { const e = GH.ESTILOS_LAYOUT[s.value]; $('descLayout').textContent = T(e.desc); for (const c of $('incluir').querySelectorAll('input')) c.checked = !!e.inclui[c.value]; };
+  s.onchange = () => { padrao(); refazer(); }; $('incluir').onchange = refazer; padrao();
+}
+
+/* ---------- Adicionar ao mapa: camadas da pessoa (desenhadas ou abertas), em todos os mapas, com nome e cor ---------- */
+function adicionarMeu(nome, feats) {
+  feats = feats.filter(x => /^(Multi)?(Point|LineString|Polygon)$/.test(x.geometry.type)).slice(0, 20000); if (!feats.length) { $('msgMeus').textContent = T('Nada para adicionar: o arquivo não tem ponto, linha nem polígono.'); return; }
+  const cor = $('meuCor').value, c = { nome: (nome || '').trim().slice(0, 60) || T`Minha camada ${meus.length + 1}`, cor, feats };
+  c.camada = L.geoJSON({ type: 'FeatureCollection', features: feats }, { style: { color: cor, weight: 3, fillOpacity: .2 }, pointToLayer: (x, ll) => L.circleMarker(ll, { radius: 7, color: '#fff', weight: 2, fillColor: cor, fillOpacity: 1 }), onEachFeature: (x, l) => l.bindPopup(() => ficha({ [T('camada')]: c.nome, ...x.properties })) }).addTo(mapa);
+  meus.push(c); $('meuNome').value = ''; desenharMeus(); refazer(); $('msgMeus').textContent = T`“${c.nome}” entra em todos os mapas.` + (folhaAtual ? ' ' + T('Os mapas estão sendo refeitos.') : '');
+}
+function desenharMeus() { $('listaMeus').replaceChildren(...meus.map(c => { const x = el('button', { type: 'button', className: 'link', textContent: T('Tirar') }); x.onclick = () => { c.camada.remove(); meus.splice(meus.indexOf(c), 1); desenharMeus(); refazer(); }; const i = el('i'); i.style.background = c.cor; return el('li', {}, i, el('span', { textContent: `${c.nome} (${num(c.feats.length)})` }), x); })); }
+for (const b of document.querySelectorAll('#meus [data-modo]')) b.onclick = () => comecarDesenho(b.dataset.modo);
+$('meuArq').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; $('msgMeus').textContent = T`Lendo ${f.name}…`; try { adicionarMeu($('meuNome').value || f.name.replace(/\.[^.]+$/, ''), await lerFeicoes(f)); } catch (x) { $('msgMeus').textContent = T`Não deu para usar o arquivo: ${x.message}.`; } };
+$('rotMeuArq').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('meuArq').click(); } };
+
+/* ---------- Modo avançado (guardado só como preferência deste navegador) ---------- */
+const avancado = on => { document.body.classList.toggle('av', on); $('btAvancado').setAttribute('aria-pressed', on); try { localStorage.setItem('gh-avancado', on ? '1' : ''); } catch { /* sem armazenamento: só nesta visita */ } };
+$('btAvancado').onclick = () => avancado(!document.body.classList.contains('av'));
+try { if (localStorage.getItem('gh-avancado')) avancado(true); } catch { /* idem */ }
+
 /* ---------- Início: a lista do plugin, publicada no site; se faltar, a cópia local ---------- */
 (async () => {
   const pega = async u => { const r = await fetch(u + (VERSAO && !u.startsWith('/') ? '?' + VERSAO : '')); if (!r.ok) throw new Error(u); return r.json(); }, D = window.GH_DADOS;
   try { lista = GH.prepararLista(D ? D.fontes : await pega(GH.LISTA_URL).catch(() => pega('fontes.json')), D ? D.mundo : await pega('fontes-mundo.json')); GH.usarPadroes(D ? D.padroes : await pega('padroes-cartograficos.json'), D ? D.sgb : await pega('padroes-geologia-sgb.json')); municipios = GH.EN ? [] : D ? D.municipios : await pega('municipios.json'); portais = D ? D.portais || portais : await pega('portais-estaduais.json').catch(() => portais); comLogin = D ? D.login || comLogin : await pega('dados-login.json').catch(() => comLogin); }
   catch (e) { console.error(e); msg(T('A lista de dados não abriu. Recarregue a página.'), true); return; }
-  desenharFolhas(); desenharPadroes(); desenharLista(); atualizar(); GH.pronto = true;
+  desenharFolhas(); desenharPadroes(); desenharLayout(); desenharLista(); atualizar(); GH.pronto = true;
 })();
 }

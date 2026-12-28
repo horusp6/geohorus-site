@@ -128,6 +128,7 @@ const tira3d = c => typeof c[0] === 'number' ? [c[0], c[1]] : c.map(tira3d);
 
 /* Devolve a feição recortada na área, ou null se nada sobrar.
    inteira = true: mantém a feição completa quando ela toca a área. */
+GH.cortarLinha = (area, linha) => cortaLinha(area, linha); // usado pelos números da área
 GH.recortar = function (area, f, inteira) {
   if (!f.geometry || !f.geometry.coordinates || !f.geometry.coordinates.length) return null;
   const t = f.geometry.type, c = tira3d(f.geometry.coordinates);
@@ -173,14 +174,28 @@ GH.kml = function (nome, feats) {
 const WGS84_PRJ = 'GEOGCS["GCS_WGS_1984",DATUM["D_WGS_1984",SPHEROID["WGS_1984",6378137.0,298.257223563]],PRIMEM["Greenwich",0.0],UNIT["Degree",0.0174532925199433]]';
 
 /* Shapefile: um conjunto por tipo de geometria. Devolve {nome.ext: bytes}. */
-GH.shapefile = function (nome, feats) {
+/* Sistema de coordenadas do shapefile (modo avançado): WGS 84 (padrão), SIRGAS 2000 geográfico ou UTM do fuso da área.
+   O .prj é escrito no formato ESRI, que o QGIS e o ArcGIS reconhecem. */
+const GCS = { wgs: ['GCS_WGS_1984', 'D_WGS_1984', 'WGS_1984', 298.257223563], sirgas: ['GCS_SIRGAS_2000', 'D_SIRGAS_2000', 'GRS_1980', 298.257222101], nad83: ['GCS_North_American_1983', 'D_North_American_1983', 'GRS_1980', 298.257222101], etrs: ['GCS_ETRS_1989', 'D_ETRS_1989', 'GRS_1980', 298.257222101] };
+const gcs = k => { const [g, d, e, f] = GCS[k]; return `GEOGCS["${g}",DATUM["${d}",SPHEROID["${e}",6378137.0,${f}]],PRIMEM["Greenwich",0.0],UNIT["Degree",0.0174532925199433]]`; };
+GH.prjDe = function (epsg) {
+  if (epsg === 4326) return WGS84_PRJ; if (epsg === 4674) return gcs('sirgas');
+  const d = GH.defCrs(epsg), z = d && /zone=(\d+)/.exec(d); if (!z) return null; const sul = /\+south/.test(d), k = epsg >= 31965 && epsg <= 31985 ? 'sirgas' : epsg > 26900 && epsg <= 26923 ? 'nad83' : epsg >= 25828 && epsg <= 25838 ? 'etrs' : 'wgs';
+  const nome = { sirgas: 'SIRGAS_2000', nad83: 'NAD_1983', etrs: 'ETRS_1989', wgs: 'WGS_1984' }[k] + `_UTM_Zone_${z[1]}${sul ? 'S' : 'N'}`;
+  return `PROJCS["${nome}",${gcs(k)},PROJECTION["Transverse_Mercator"],PARAMETER["False_Easting",500000.0],PARAMETER["False_Northing",${sul ? '10000000.0' : '0.0'}],PARAMETER["Central_Meridian",${+z[1] * 6 - 183}.0],PARAMETER["Scale_Factor",0.9996],PARAMETER["Latitude_Of_Origin",0.0],UNIT["Meter",1.0]]`;
+};
+const mudaCoords = (c, fn) => typeof c[0] === 'number' ? fn(c) : c.map(x => mudaCoords(x, fn));
+/* sis (opcional): { prj, fn } — fn leva [lon, lat] para o sistema de saída */
+GH.shapefile = function (nome, feats, sis) {
+  if (sis && sis.fn) feats = feats.map(f => ({ ...f, geometry: { type: f.geometry.type, coordinates: mudaCoords(f.geometry.coordinates, sis.fn) } }));
+  const prj = (sis && sis.prj) || WGS84_PRJ;
   const grupos = { ponto: [], linha: [], poligono: [] }, saida = {};
   for (const f of feats) (/Point$/.test(f.geometry.type) ? grupos.ponto : /Line/.test(f.geometry.type) ? grupos.linha : grupos.poligono).push(f);
   const usados = Object.keys(grupos).filter(k => grupos[k].length);
-  for (const k of usados) Object.assign(saida, umShape(usados.length > 1 ? nome + '_' + k : nome, k, grupos[k]));
+  for (const k of usados) Object.assign(saida, umShape(usados.length > 1 ? nome + '_' + k : nome, k, grupos[k], prj));
   return saida;
 };
-function umShape(nome, tipo, feats) {
+function umShape(nome, tipo, feats, prj) {
   if (tipo === 'ponto') feats = feats.flatMap(f => f.geometry.type === 'Point' ? [f] : f.geometry.coordinates.map(c => ({ properties: f.properties, geometry: { type: 'Point', coordinates: c } })));
   const cod = { ponto: 1, linha: 3, poligono: 5 }[tipo];
   const orienta = (a, horario) => { let s = 0; for (let i = 0; i < a.length - 1; i++) s += (a[i + 1][0] - a[i][0]) * (a[i + 1][1] + a[i][1]); return (s > 0) === horario ? a : a.slice().reverse(); };
@@ -202,7 +217,7 @@ function umShape(nome, tipo, feats) {
   }
   const vs = new DataView(shp.buffer), vx = new DataView(shx.buffer); let o = 100;
   recs.forEach((r, i) => { vx.setInt32(100 + 8 * i, o / 2); vx.setInt32(104 + 8 * i, r.byteLength / 2); vs.setInt32(o, i + 1); vs.setInt32(o + 4, r.byteLength / 2); shp.set(new Uint8Array(r.buffer), o + 8); o += 8 + r.byteLength; });
-  return { [nome + '.shp']: shp, [nome + '.shx']: shx, [nome + '.dbf']: dbf(feats), [nome + '.prj']: WGS84_PRJ, [nome + '.cpg']: 'UTF-8' };
+  return { [nome + '.shp']: shp, [nome + '.shx']: shx, [nome + '.dbf']: dbf(feats), [nome + '.prj']: prj || WGS84_PRJ, [nome + '.cpg']: 'UTF-8' };
 }
 function dbf(feats) {
   const enc = new TextEncoder(), chaves = [...new Set(feats.flatMap(f => Object.keys(f.properties)))].slice(0, 250), nomes = new Set();

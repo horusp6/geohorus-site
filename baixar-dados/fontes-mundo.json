@@ -156,6 +156,35 @@
    "palavras": "casa predio construção building house"
   },
   {
+   "id": "osm_uso_solo",
+   "tema": "Vegetação e uso do solo",
+   "nome": "Uso do solo e vegetação (OpenStreetMap)",
+   "descricao": "Bairros, indústria, comércio, lavoura, mata, campo e áreas úmidas desenhados no OpenStreetMap.",
+   "nome_en": "Land use and vegetation (OpenStreetMap)",
+   "descricao_en": "Residential, industrial, retail, farmland, woods, grass and wetlands mapped in OpenStreetMap.",
+   "adicionado": "2026-12-28",
+   "orgao": "OpenStreetMap",
+   "tipo": "blocos",
+   "url": "https://tiles.openfreemap.org/planet",
+   "abrangencia": "mundo",
+   "ano": "2026",
+   "link": "https://www.openstreetmap.org/copyright",
+   "licenca": "ODbL 1.0: citar © colaboradores do OpenStreetMap",
+   "titulo": "OpenStreetMap: landuse e landcover",
+   "camada": "landuse",
+   "camadas": [
+    "landuse",
+    "landcover"
+   ],
+   "geometria": "area",
+   "campos": [
+    "class",
+    "subclass"
+   ],
+   "max_km2": 1500,
+   "palavras": "uso do solo bairro industria lavoura mata campo landuse landcover"
+  },
+  {
    "id": "osm_servicos",
    "tema": "Infraestrutura",
    "nome": "Escolas, saúde e serviços públicos (OpenStreetMap)",

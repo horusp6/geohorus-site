@@ -184,7 +184,8 @@ async function procurar(f, area, op, sinal, meses = 18) {
   const itens = [], modo = f.modo || 'mosaico';
   for (const col of f.colecoes || [f.colecao]) {
     const p = { collections: col, bbox: area.bbox.join(), limit: modo === 'mosaico' ? 100 : 200 };
-    if (modo === 'recente') { const fim = new Date(), ini = new Date(fim - 864e5 * Math.max(op.dias, f.dias_min || 0)); p.datetime = ini.toISOString().slice(0, 19) + 'Z/' + fim.toISOString().slice(0, 19) + 'Z'; }
+    if (modo === 'recente' && op.periodo) p.datetime = `${op.periodo[0]}T00:00:00Z/${op.periodo[1]}T23:59:59Z`; // um mês ou um ano escolhido
+    else if (modo === 'recente') { const fim = new Date(), ini = new Date(fim - 864e5 * Math.max(op.dias, f.dias_min || 0)); p.datetime = ini.toISOString().slice(0, 19) + 'Z/' + fim.toISOString().slice(0, 19) + 'Z'; }
     if (modo === 'data_alvo') { // poucos meses em volta da data: numa janela longa viriam só as cenas mais novas
       const perto = n => new Date(Date.parse(f.data_alvo) + n * meses * 30 * 864e5).toISOString().slice(0, 10), a = perto(-1), b = perto(1);
       p.datetime = `${a > f.janela[0] ? a : f.janela[0]}T00:00:00Z/${b < f.janela[1] ? b : f.janela[1]}T23:59:59Z`;
@@ -228,6 +229,17 @@ async function medirNuvem(f, cena, pts, area, sinal) {
   return { cob: n / pts.length, nuvem: n ? nuv / n : 1 };
 }
 
+/* Índices além do NDVI (mesmas fórmulas do plugin, stac.py), sobre a reflectância (0 a 1). Referências conferidas:
+   EVI: Huete et al. (2002); SAVI: Huete (1988), L = 0,5; MSAVI: Qi et al. (1994); GNDVI: Gitelson et al. (1996);
+   NDRE: Gitelson e Merzlyak (1994); CIgreen: Gitelson et al. (2003). A fórmula é escolhida pelo nome, nunca montada de texto. */
+const nd = (a, b) => (a - b) / (a + b);
+const FORMULAS = {
+  ndvi: ([n, r]) => nd(n, r), gndvi: ([n, g]) => nd(n, g), ndre: ([n, re]) => nd(n, re), ndmi: ([n, s]) => nd(n, s), nbr: ([n, s]) => nd(n, s), ndwi: ([g, n]) => nd(g, n),
+  evi: ([n, r, b]) => 2.5 * (n - r) / (n + 6 * r - 7.5 * b + 1),
+  savi: ([n, r]) => 1.5 * (n - r) / (n + r + 0.5),
+  msavi: ([n, r]) => (2 * n + 1 - Math.sqrt((2 * n + 1) ** 2 - 8 * (n - r))) / 2,
+  ci_green: ([n, g]) => n / g - 1
+};
 const saidasDe = f => f.saidas || Object.entries(f.ativos || { [f.ativo]: '' }).map(([a, nome]) => ({ nome, bandas: [a] }));
 const escala = (f, it, a) => { const x = ativo(f, it, a), b = (x['raster:bands'] || x['eo:bands'] || [{}])[0] || {}; return [b.scale || 1, b.offset ?? b.scale_add ?? 0]; }; // o INPE publica a escala em eo:bands
 
@@ -266,9 +278,18 @@ async function construir(f, lista, area, sinal, passo) {
   if (!feitos) throw new Error(T('nenhum pixel limpo nas cenas recentes'));
   const dias = usadas.map(u => u[0].dia).filter(Boolean).sort(), eti = !dias.length ? '' : dias.length > 1 ? `mosaico_${dias[0]}_a_${dias[dias.length - 1]}` : dias[0], it0 = usadas[0][0].itens[0], res = [], vazios = [];
   // índices primeiro: "fechar" escreve o valor vazio por cima das bandas
-  for (const s of [...saidas].sort((a, b) => (b.indice ? 1 : 0) - (a.indice ? 1 : 0))) {
+  const ehIndice = s => s.indice || s.formula ? 1 : 0;
+  for (const s of [...saidas].sort((a, b) => ehIndice(b) - ehIndice(a))) {
     let bandas, nd, cores = null;
-    if (s.indice) {
+    if (s.formula && FORMULAS[s.formula]) { // índice de vegetação por fórmula; fora da faixa válida vira vazio
+      const rs = s.bandas.map(k => acc[k]), es = s.bandas.map(k => escala(f, it0, k)), fn = FORMULAS[s.formula], [lo, hi] = s.faixa || [-1, 1], v = new Float32Array(g.w * g.h).fill(-9999), x = new Array(rs.length);
+      for (let i = 0; i < v.length; i++) {
+        if (limpo[i] !== 1 || rs.some(r => !r.tem[i])) continue;
+        for (let k = 0; k < rs.length; k++) x[k] = rs[k].bandas[0][i] * es[k][0] + es[k][1];
+        const q = fn(x); if (isFinite(q) && q >= lo && q <= hi) v[i] = q;
+      }
+      bandas = [v]; nd = -9999;
+    } else if (s.indice) {
       const [a, b] = s.indice.map(k => acc[k]), [ca, cb] = s.canais || [0, 0], [[sa, oa], [sb, ob]] = s.indice.map(k => escala(f, it0, k)), v = new Float32Array(g.w * g.h).fill(-9999);
       for (let i = 0; i < v.length; i++) if (limpo[i] === 1 && a.tem[i] && b.tem[i]) { const x = a.bandas[ca][i] * sa + oa, y = b.bandas[cb][i] * sb + ob, q = (x - y) / (x + y); if (isFinite(q)) v[i] = Math.max(-1, Math.min(1, q)); }
       bandas = [v]; nd = -9999;
@@ -302,14 +323,17 @@ GH.baixarImagem = async function (f, area, op, sinal, passo) {
     if (modo === 'mosaico') r = await construir(f, [{ dia: '', itens }], area, sinal, passo);
     else {
       const pts = GH.amostra(area), cs = cenas(f, itens, pts, op); if (!cs.length) throw new Error(T('nenhuma imagem cobre a área com os filtros de data e nuvem'));
-      const lim = op.nuvem / 100;
+      const lim = op.nuvem / 100, menos = op.criterio === 'menos_nuvem' && modo !== 'data_alvo'; // "a de menos nuvem no período": mede todas e fica com a mais limpa
+      if (menos && !f.mascara) cs.sort((a, b) => (a.itens[0].properties['eo:cloud_cover'] ?? 100) - (b.itens[0].properties['eo:cloud_cover'] ?? 100));
       if (f.mascara) {
         let melhor = null;
         // mede 4 cenas por vez, sem perder a ordem de preferência
-        for (let i = 0; i < Math.min(cs.length, MAX_CENAS) && !(melhor && melhor.boa); i += 4) {
+        for (let i = 0; i < Math.min(cs.length, MAX_CENAS) && !(melhor && melhor.boa && !menos); i += 4) {
           const lote = cs.slice(i, Math.min(i + 4, MAX_CENAS)); passo(T`medindo nuvem em ${GH.data(lote[0].dia)}`);
           const ms = await Promise.all(lote.map(c => medirNuvem(f, c, pts, area, sinal).catch(e => { if (sinal.aborted) throw e; return null; })));
-          for (let k = 0; k < lote.length; k++) { const m = ms[k]; if (!m) continue; const nota = m.cob * (1 - m.nuvem); lote[k].util = nota; const boa = m.cob >= .9 && m.nuvem <= lim; if (window.GH_DEPURAR) console.warn(f.id, lote[k].dia, lote[k].itens[0].properties.platform, m.cob.toFixed(2), m.nuvem.toFixed(2)); if (boa || !melhor || nota > melhor.nota) melhor = { nota, c: lote[k], ...m, boa }; if (boa) break; }
+          for (let k = 0; k < lote.length; k++) { const m = ms[k]; if (!m) continue; const nota = m.cob * (1 - m.nuvem); lote[k].util = nota; const boa = m.cob >= .9 && m.nuvem <= lim; if (window.GH_DEPURAR) console.warn(f.id, lote[k].dia, lote[k].itens[0].properties.platform, m.cob.toFixed(2), m.nuvem.toFixed(2));
+            if (menos) { const p = m.cob >= .9 ? 2 - m.nuvem : nota; if (!melhor || p > melhor.p) melhor = { nota, p, c: lote[k], ...m, boa }; continue; } // cobre a área: ganha a de menos nuvem
+            if (boa || !melhor || nota > melhor.nota) melhor = { nota, c: lote[k], ...m, boa }; if (boa) break; }
         }
         const boa = melhor && melhor.boa, cheias = modo === 'data_alvo' ? cs.filter(c => !(c.util < .1)).slice(0, MAX_MOSAICO_ALVO) : cs.filter(c => c.cob >= .9 && !(c.util < .05)).sort((a, b) => a.dia < b.dia ? 1 : -1).slice(0, MAX_MOSAICO);
         if (!boa && f.preencher && cheias.length > 1) { r = await construir(f, cheias, area, sinal, passo); avisos.push(modo === 'data_alvo' ? T`nenhuma data sozinha estava limpa: mosaico de ${r.nCenas} datas, cada pixel da data mais perto de ${GH.data(f.data_alvo)} sem nuvem` : T`nenhuma data sozinha estava limpa: mosaico de ${r.nCenas} datas, cada pixel da data mais nova sem nuvem`); }
