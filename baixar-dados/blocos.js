@@ -92,7 +92,9 @@ const TIPO_OSM = ['', 'node', 'way', 'relation'];
 /* Conector do catálogo: {tipo: 'blocos', camada, geometria: ponto|linha|area, classes, campos}. */
 GH.baixarOsm = async function (f, area, sinal, passo) {
   const b = await GH.blocos(area.bbox, 400, sinal, passo), cl = f.classes && new Set(f.classes), sub = f.subclasses && new Set(f.subclasses); passo(T('juntando os blocos'));
-  const l = GH.objetosOsm(b, f.camada, { ponto: 1, linha: 2, area: 3 }[f.geometria], p => (!cl || cl.has(p.class)) && (!sub || sub.has(p.subclass)) && (!f.nivel_max || p.admin_level <= f.nivel_max) && !p.maritime);
+  const quer = p => (!cl || cl.has(p.class)) && (!sub || sub.has(p.subclass)) && (!f.nivel_max || p.admin_level <= f.nivel_max) && !p.maritime;
+  // "camadas": mais de uma camada do bloco no mesmo dado (uso do solo = landuse + landcover)
+  const l = (f.camadas || [f.camada]).flatMap(c => GH.objetosOsm(b, c, { ponto: 1, linha: 2, area: 3 }[f.geometria], quer));
   const r = l.map(x => { const p = x.properties, v = { osm: typeof x.id === 'number' && x.id < 1e13 && TIPO_OSM[x.id % 10] ? TIPO_OSM[x.id % 10] + '/' + Math.floor(x.id / 10) : null, name: p.name ?? null }; for (const k of f.campos) v[k] = p[k] ?? null; return { type: 'Feature', properties: v, geometry: x.geometry }; });
   r.simplificado = b.z < 14; return r;
 };

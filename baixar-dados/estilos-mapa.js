@@ -16,6 +16,8 @@ const RAMPAS = {
   muda: ['#A6432F', '#DB8D64', '#F3D9BE', '#CFE3D0', '#7DB58C', '#2C7A4F']
 };
 const NDVI = [faixa(0, '#8A6A4F', 'Abaixo de 0'), faixa(.2, '#D6BC82', '0 a 0,2'), faixa(.4, '#F0E896', '0,2 a 0,4'), faixa(.6, '#A9CF78', '0,4 a 0,6'), faixa(.8, '#4F9B4E', '0,6 a 0,8'), faixa(Infinity, '#0F5B2C', 'Acima de 0,8')];
+const UMIDADE = [faixa(-.2, '#A6611A', 'Abaixo de -0,2: seco'), faixa(0, '#DFC27D', '-0,2 a 0'), faixa(.2, '#C7E9F1', '0 a 0,2'), faixa(.4, '#6BAED6', '0,2 a 0,4'), faixa(Infinity, '#08519C', 'Acima de 0,4: muito úmido ou água')];
+const NBR = [faixa(-.1, '#7F2704', 'Abaixo de -0,1: queimado ou solo'), faixa(.1, '#D94801', '-0,1 a 0,1'), faixa(.3, '#FDAE6B', '0,1 a 0,3'), faixa(.5, '#A1D99B', '0,3 a 0,5'), faixa(Infinity, '#238B45', 'Acima de 0,5: vegetação densa')];
 const EMBRAPA = [faixa(3, '#3A8F5C', '0 a 3%: plano'), faixa(8, '#A6CF7E', '3 a 8%: suave ondulado'), faixa(20, '#F3E08A', '8 a 20%: ondulado'), faixa(45, '#F0A35E', '20 a 45%: forte ondulado'), faixa(75, '#D2553F', '45 a 75%: montanhoso'), faixa(Infinity, '#7A2E3B', 'Acima de 75%: escarpado')];
 const FAO = [faixa(2, '#3A8F5C', '0 a 2%: plano'), faixa(5, '#A6CF7E', '2 a 5%: muito suave'), faixa(10, '#F3E08A', '5 a 10%: suave'), faixa(15, '#F4C36B', '10 a 15%: moderado'), faixa(30, '#F0A35E', '15 a 30%: moderado a forte'), faixa(60, '#D2553F', '30 a 60%: forte'), faixa(Infinity, '#7A2E3B', 'Acima de 60%: muito forte')];
 /* Nomes das classes de cada produto; a cor original vem de padroes-cartograficos.json. */
@@ -59,8 +61,13 @@ GH.estiloImagem = function (id, saida, rotulo, nBandas, padrao) {
 function estilo(id, saida, rotulo, nBandas, padrao) {
   if (id === 'naip') return nBandas >= 3 ? { titulo: 'Foto aérea', tipo: 'foto' } : { titulo: 'Vigor da vegetação (NDVI)', tipo: 'faixas', classes: NDVI, legenda: 'NDVI, de menor a maior vigor', nota: 'NDVI de foto aérea sem calibração: compare só dentro desta imagem.' };
   if (nBandas >= 3) return { titulo: /falsa/.test(saida) || /falsa/i.test(rotulo) ? 'Imagem de satélite em falsa cor' : id === 'landsat_marco_2008' ? 'Imagem do marco de 2008' : 'Imagem de satélite', tipo: 'foto', esticar: /falsa/.test(saida + rotulo), nota: /falsa/.test(saida) ? 'Falsa cor: vegetação aparece em vermelho.' : '' };
-  if (/ndvi/.test(saida) || id === 'bdc_s2_ndvi') return { titulo: 'Vigor da vegetação (NDVI)', tipo: 'faixas', classes: NDVI, legenda: 'NDVI, de menor a maior vigor' };
+  if ((/ndvi/.test(saida) && saida !== 'gndvi') || id === 'bdc_s2_ndvi') return { titulo: 'Vigor da vegetação (NDVI)', tipo: 'faixas', classes: NDVI, legenda: 'NDVI, de menor a maior vigor' };
   if (saida === 'evi') return { titulo: 'Vigor da vegetação (EVI)', tipo: 'faixas', classes: NDVI, legenda: 'EVI, de menor a maior vigor' };
+  if (saida === 'savi' || saida === 'msavi') return { titulo: saida === 'savi' ? 'Vigor da vegetação com correção do solo (SAVI)' : 'Vigor da vegetação com correção do solo (MSAVI)', tipo: 'faixas', classes: NDVI, legenda: 'De menor a maior vigor' };
+  if (saida === 'gndvi' || saida === 'ndre') return { titulo: saida === 'gndvi' ? 'Clorofila da vegetação (GNDVI)' : 'Clorofila e nitrogênio (NDRE)', tipo: 'faixas', classes: NDVI, legenda: 'De menos a mais clorofila' };
+  if (saida === 'ndmi' || saida === 'ndwi') return { titulo: saida === 'ndmi' ? 'Umidade da vegetação (NDMI)' : 'Água na superfície (NDWI)', tipo: 'faixas', classes: UMIDADE, legenda: 'Do mais seco ao mais úmido' };
+  if (saida === 'nbr') return { titulo: 'Área queimada (NBR)', tipo: 'faixas', classes: NBR, legenda: 'Valores baixos: queimado ou solo exposto' };
+  if (saida === 'ci_green') return { titulo: 'Índice de clorofila (CIgreen)', tipo: 'auto', cores: RAMPAS.verde, legenda: 'CIgreen' };
   if ((RELEVO.has(id) && saida !== 'declividade') || saida === 'altitude') return { titulo: 'Relevo e altitude', tipo: 'relevo', cores: HIPSO, un: 'm', legenda: 'Altitude (m)' };
   if (saida === 'declividade') return padrao.id === 'br_ibge' ? { titulo: 'Declividade do terreno', tipo: 'faixas', classes: EMBRAPA, legenda: 'Declividade, classes da Embrapa', norma: T('Classes: Embrapa, Sistema Brasileiro de Classificação de Solos. Cores: escolha da GEO HORUS.') } : { titulo: 'Declividade do terreno', tipo: 'faixas', classes: FAO, legenda: 'Declividade, classes da FAO', norma: T('Classes: FAO, Guidelines for soil description (2006). Cores: escolha da GEO HORUS.') };
   if (NOME_PRODUTO[id]) return id === 'usda_cdl' ? { ...usoDaTerra(id, { id: 'produto' }), titulo: 'Culturas agrícolas', legenda: 'Cultura' } : usoDaTerra(id, padrao);
@@ -126,7 +133,16 @@ const TEMAS = {
   nwi_wetlands: { titulo: 'Áreas úmidas', campos: ['WETLAND_TYPE'], cores: { 'Freshwater Emergent Wetland': '#7FC319', 'Freshwater Forested/Shrub Wetland': '#008737', 'Freshwater Pond': '#678BC0', Lake: '#12007C', Riverine: '#008FBF', 'Estuarine and Marine Deepwater': '#007C87', 'Estuarine and Marine Wetland': '#66C2A5', Other: '#B38753' }, legenda: 'Tipo de área úmida', citar: 'National Wetlands Inventory (USFWS)' },
   wbd_bacias: { titulo: 'Bacias hidrográficas', campos: ['name'], legenda: 'Microbacia (HUC 12)' },
   effis_queimadas: { titulo: 'Áreas queimadas', campos: ['FIREDATE'], anos: true, legenda: 'Ano do incêndio' },
-  padus: { titulo: 'Áreas protegidas', campos: ['MngTp_Desc'], legenda: 'Quem administra' }
+  padus: { titulo: 'Áreas protegidas', campos: ['MngTp_Desc'], legenda: 'Quem administra' },
+  // 28/12/2026: fontes novas do catálogo (SGB, Embrapa e OpenStreetMap), um mapa por tema como no plugin 0.6
+  sgb_geodiversidade: { titulo: 'Geodiversidade', campos: ['nome_unida', 'unigeo'], legenda: 'Unidade geológico-ambiental' },
+  sgb_hidrogeologia: { titulo: 'Água subterrânea', campos: ['potenc', 'dom'], legenda: 'Potencial hidrogeológico' },
+  sgb_litoestratigrafia_250k: { titulo: 'Unidades de rocha', campos: ['nome', 'sigla'], oficial: litologia, de: 'geologia_sgb', legenda: 'Unidade litoestratigráfica' },
+  embrapa_erodibilidade: { titulo: 'Erodibilidade do solo', campos: ['erod_um'], legenda: 'Erodibilidade (fator K)' },
+  embrapa_agua_disponivel: { titulo: 'Água disponível no solo', campos: ['c1_ord'], legenda: 'Classe de água disponível' },
+  embrapa_aptidao_agricola: { titulo: 'Aptidão agrícola', campos: ['apt_comp1'], legenda: 'Grupo de aptidão' },
+  embrapa_zae_cana: { titulo: 'Zoneamento da cana', campos: ['aptd_edafo'], legenda: 'Aptidão para cana' },
+  osm_uso_solo: { titulo: 'Uso do solo (OpenStreetMap)', campos: ['class'], legenda: 'Uso marcado no OpenStreetMap', citar: '© colaboradores do OpenStreetMap' }
 };
 GH.temaVetor = id => { const t = TEMAS[id]; return t && { ...t, clareia, norma: t.de ? T`Cores: ${citaLegenda(t.de)}.` + (t.variar ? ' ' + T('Unidades da mesma idade variam no tom.') : '') : t.citar ? T`Cores: ${t.citar}.` : T('Cores deste tema: escolha da GEO HORUS.') }; };
 
@@ -138,6 +154,8 @@ const TRACOS = {
   ibge_rodovias: ['#A33A2A', 'Rodovias e ferrovias', 'rodovia'], dnit_snv: ['#D8262E', 'Rodovias federais (SNV)'], ibge_energia: ['#6B5B95', 'Energia e dutos'], sgb_siagas: ['#1B5E9B', 'Poços'], ana_outorgas: ['#0E8C8C', 'Outorgas de água'], sgb_risco: ['#C2185B', 'Setores de risco'],
   icmbio_cavernas: ['#4A3728', 'Cavernas'], gbif_ocorrencias: ['#2E8B57', 'Registros de espécies'], inpe_focos: ['#E3501E', 'Focos de calor'], embrapa_perfis_solo: ['#8D6E3F', 'Perfis de solo'],
   osm_rios: ['#2B7BB9', 'Rios e córregos', 'agua_linha'], osm_agua: ['#5DA5D0', 'Lagos e rios largos', 'agua_area', 'cheia'], osm_vias: ['#A33A2A', 'Ruas e estradas', 'rodovia'], osm_ferrovias: ['#3A3A3A', 'Ferrovias', 'ferrovia'], osm_edificios: ['#4A4A4A', 'Prédios e casas', '', 'cheia'], osm_servicos: ['#6B5B95', 'Escolas, saúde e serviços'], osm_limites: ['#5A6B6C', 'Limites administrativos', 'limite'], osm_protegidas: ['#7B4EA0', 'Áreas protegidas', 'protegida'],
+  sgb_recursos_minerais: ['#B06A1C', 'Ocorrências minerais'], sgb_afloramentos: ['#6D4C41', 'Afloramentos descritos'], anp_pocos: ['#3E2723', 'Poços de petróleo e gás'], anp_infraestrutura: ['#6B5B95', 'Usinas de etanol e gasodutos'],
+  minfra_transportes: ['#37474F', 'Portos, ferrovias e aeródromos'], spu_terrenos_marinha: ['#00838F', 'Linha de preamar e terreno de marinha', '', 'so'], spu_mangue_praia_federal: ['#00897B', 'Mangue e praia federal'],
   nhd_rios: ['#2B7BB9', 'Rios e córregos', 'agua_linha'], nhd_agua: ['#5DA5D0', 'Lagos e rios largos', 'agua_area', 'cheia'], tiger_vias: ['#A33A2A', 'Ruas e estradas', 'rodovia'], tiger_ferrovias: ['#3A3A3A', 'Ferrovias', 'ferrovia'], tiger_condados: ['#5A6B6C', 'Condados', 'limite', 'so']
 };
 GH.tracoVetor = function (id, padrao) { const x = TRACOS[id]; if (!x) return null; const t = padrao.tracos[x[2]]; return { cor: t ? t.cor : x[0], borda: t && t.borda, nome: T(x[1]), modo: x[3] || 'vazio' }; };
