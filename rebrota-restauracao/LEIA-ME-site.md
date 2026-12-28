@@ -2,10 +2,24 @@
 
 Jogo de gestão de um PRAD (viveiro, plantio, regeneração e monitoramento até o ano 20), irmão do **Rebrota** (`rebrota/`).
 
-- Origem: "Mata de Volta" 0.3 (23/12/2026). Aqui é a versão **0.10.0**; por enquanto esta pasta é o único lugar do código no GitHub.
+- Origem: "Mata de Volta" 0.3 (23/12/2026). Aqui é a versão **0.11.0**; por enquanto esta pasta é o único lugar do código no GitHub.
 - O jogo não usa servidor, não pede cadastro e não manda dados: o progresso fica no navegador (localStorage: `prad-gestao-1` a partida, `prad-gestao-real-1` a área real, `prad-jogador` os pontos, o nível e os equipamentos).
 - Exceção: ao trazer uma área real, o navegador pede imagens e mapas a três serviços públicos (Microsoft Planetary Computer, IBGE e NASA POWER). Vai só o retângulo em volta da área; o arquivo não sai do aparelho.
 - Quem serve a pasta é o Worker `geohorus-site`: rota em `rebrota-restauracao-worker.md`.
+
+## 0.11.0: progressão e entendimento (levar também para o projeto de origem)
+Pedido do Paulo (27/12): o ritmo estava estranho, no sentido de progressão e de entender o que acontece. Tem de ser fácil e divertido para leigo e ter detalhe para quem é da área.
+
+- **Primeira muda logo no começo** (`R.primeira`): a pessoa planta a "Teimosa" antes de qualquer teste e acompanha a altura dela. Essa árvore não morre nos dois primeiros anos (campo `mi`, número do jogo) e não conta nas metas de plantio.
+- **Uma volta só no terreno**: os quatro testes viram uma caminhada, com quatro perguntas simples e as respostas aparecendo (`PI.darVolta`, `PI.achados`).
+- **Cinco fases** (`js/fases.js`): Pasto, Mudas no chão, Moita, Capoeira, Mata jovem. A cada troca, uma janela com antes e agora, o que mudou, por quê e o que vem. A barra "Mata de volta" parte de zero em cada partida. Fases e porcentagem são régua do jogo, não classificação oficial.
+- **Balanço a cada três meses**: quanto cresceu, quantas morreram e a maior causa, capim, planta nascendo sozinha e bicho novo.
+- **"Saber mais"** (`js/saiba.js`): valores técnicos e a fonte de cada passo, fechado para quem não quer. "Deixar sempre aberto" serve a quem é da área.
+- **Ritmo**: cenas curtas, cada pessoa cava, aduba e planta a própria cova, e meses sem nada para decidir passam mais depressa. Nas velocidades Lento e Voando nada muda sozinho.
+- **Menos cartões no primeiro projeto**: sem mudas no limite, covas e aceiro.
+- Com chuva, a Iracema sugere marcar os olheiros e esperar o chão secar, em vez de pôr isca molhada.
+- Fontes novas do "Saber mais": Moraes et al. (2013), manual técnico do Rio de Janeiro (cova, espaçamento e coroa); Guimarães et al., Embrapa (resistência do solo); Resolução CONAMA 28/1994 (estágios em Alagoas).
+- Conferido: os dois primeiros projetos jogados até o fim na tela e simulados com quatro sorteios. Nos demais, dois a três sorteios simulados. O projeto "quatro" perdeu a meta de capim em um de quatro sorteios, igual à 0.10.0. Falta celular de verdade.
 
 ## 0.10.0: relevo e giro da vista
 Pedido do Paulo (27/12): terreno com relevo, porque estava tudo plano, e girar a tela.

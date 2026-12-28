@@ -302,10 +302,10 @@ function passo(E, op) {
 
   luz(E);
   // --- árvore por árvore ---
-  const vivas = [], mort = (t, causa) => { t.v = 0; t.causa = causa; t.quando = E.t; E.mortes[causa] = (E.mortes[causa] || 0) + 1; if (t.h > .25 || t.o === 'plantio') E.mortas.push(t); if (t.o === 'plantio') ev.push({k: 'morte', causa, id: t.id, a: t}); };
+  const vivas = [], mort = (t, causa) => { if (t.mi > 0) return; t.v = 0; t.causa = causa; t.quando = E.t; E.mortes[causa] = (E.mortes[causa] || 0) + 1; if (t.h > .25 || t.o === 'plantio') E.mortas.push(t); if (t.o === 'plantio') ev.push({k: 'morte', causa, id: t.id, a: t}); };
   let brocas = 0, cortes = 0;
   for (const t of E.arv) {
-    const s = SP[t.sp], c = cel(t.x, t.y), z = E.zona[c]; t.m++;
+    const s = SP[t.sp], c = cel(t.x, t.y), z = E.zona[c]; t.m++; if (t.mi > 0) { t.mi--; E.coroa[c] = 1; } // a muda de quem joga é cuidada de perto nos dois primeiros anos [N]
     E.sem = mist(E.base, E.t, lugar(t)); const F = fatores(E, t), L = luzPlanta(E, t); t.L = L;
     // crescimento em altura: taxa da curva da espécie na altura atual, vezes os fatores
     let taxa = s.p * s.k * t.h * (Math.pow(s.H / t.h, 1 / s.p) - 1) / 12; if (t.h >= s.H * .995) taxa = 0;
@@ -483,7 +483,7 @@ function semear(E, z, mix, porM2) { // muvuca: sementes misturadas direto no ch�
   let n = 0; for (let c = 0; c < NC; c++) if (E.zona[c] === z) for (let i = poisson(E, porM2 * 4); i > 0; i--) { const sp = pick(E, mix), g = Math.exp(-2 * E.cap[c]) * (E.chuva > 90 ? 1 : .3) * (E.enc[z] > .4 && SP[sp].enc < 1 ? .1 : 1); if (rng(E) < g) { nova(E, sp, (c % N + rng(E)) * CEL, ((c / N | 0) + rng(E)) * CEL, 'semeadura', {h: .1, via: 'muvuca'}); n++; } } luz(E); return n; }
 
 /* ---------- salvar ---------- */
-const CAMPOS = ['id', 'sp', 'x', 'y', 'h', 'cp', 'id0', 'm', 'ind', 'o', 'desf', 'raiz', 'qg', 'qs', 'ad', 'adm', 'hg', 'lote', 'via', 'mae', 'velha', 'broca', 'cort', 'causa', 'quando', 'por', 'fl', 'co', 'coq', 'nf', 'nc', 'qf', 'mp', 'm2', 'rg'];
+const CAMPOS = ['id', 'sp', 'x', 'y', 'h', 'cp', 'id0', 'm', 'ind', 'o', 'desf', 'raiz', 'qg', 'qs', 'ad', 'adm', 'hg', 'lote', 'via', 'mae', 'velha', 'broca', 'cort', 'causa', 'quando', 'por', 'fl', 'co', 'coq', 'nf', 'nc', 'qf', 'mp', 'm2', 'rg', 'mi'];
 const r2 = v => typeof v === 'number' ? +v.toFixed(2) : v;
 function exportar(E) { const o = {}; for (const k in E) if (!['arv', 'mortas'].includes(k)) o[k] = E[k] instanceof Float32Array ? Array.from(E[k], v => Math.round(v * 100)) : E[k]; const pa = t => CAMPOS.map(k => t[k] === undefined || t[k] === 0 || t[k] === '' ? 0 : r2(t[k])); o.arv = E.arv.map(pa); o.mortas = E.mortas.slice(-900).map(pa); return JSON.stringify(o); }
 function importar(s) { const o = typeof s === 'string' ? JSON.parse(s) : s; for (const k of ['cap', 'comp', 'fert', 'eros', 'coroa', 'luzC', 'cob']) o[k] = Float32Array.from(o[k], v => v / 100); const un = v => a => { const t = {v, L: 1, fx: 1, lim: '', sec: 0}; CAMPOS.forEach((k, i) => t[k] = a[i] === undefined ? 0 : a[i]); if (!t.via) t.via = ''; return t; }; o.arv = o.arv.map(un(1)); o.mortas = o.mortas.map(un(0)); o.visitas = o.visitas || []; if (o.base == null) o.base = o.sem; o.prim = o.prim || {}; luz(o); return o; }
