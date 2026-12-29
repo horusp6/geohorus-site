@@ -355,13 +355,14 @@ async function montarMapas(folha, geral) {
   $('mapas').hidden = false; $('avisoImp').hidden = true; folhaAtual = folha; document.querySelectorAll('#folhas button').forEach(b => { b.setAttribute('aria-pressed', b.value === folha); }); $('salvar').disabled = true;
   urlsMapa.forEach(URL.revokeObjectURL); urlsMapa = []; cx.replaceChildren(); zip.remove(T('mapas')); let n = 0;
   try {
-    st.textContent = T`Preparando a folha ${folha}…`; const lay = layoutAtual(), chave = [folha, lay.estilo, lay.orient].join('|'); // o quadro muda com a folha, o estilo e a posição
+    st.textContent = T`Preparando a folha ${folha}…`; const lay = { ...layoutAtual(), n: l.length }, chave = [folha, lay.estilo, lay.orient, lay.estilo === 'paineis' ? l.length : ''].join('|'); // o quadro muda com a folha, o estilo, a posição e (painéis) o número de mapas
+    const alvo = lay.estilo === 'paineis' ? { i: 0, n: l.length, pdf: null } : null; // vários mapas numa folha: um PDF só
     const Q = folhasProntas[chave] || await GH.prepararFolha(area, folha, sinal, lay); GH.limparCache(); if (sinal.aborted) return; if (!Q.ctx.faltou.length) folhasProntas[chave] = Q;
     if (lay.fundo.tipo === 'satelite' || lay.fundo.tipo === 'ruas' || lay.fundo.det.ruas || lay.fundo.det.estradas) st.textContent = T('Buscando o fundo do mapa…'); await GH.prepararFundo(Q, area, lay.fundo, sinal); if (sinal.aborted) return;
     for (const m of l) {
       st.textContent = T`Desenhando mapa ${n + 1} de ${l.length}: ${T(m.est.titulo)}`; await new Promise(r => setTimeout(r));
       try {
-        const r = await GH.fazerMapa(Q, area, m, zip, { autor: $('autor').value, padrao, layout: lay, fundo: lay.fundo, estilos, meus }, sinal); if (sinal.aborted) return; const nome = T('Mapa') + `_${String(++n).padStart(2, 0)}_${sem(r.titulo).replace(/[^a-z0-9]+/g, '_').replace(/_$/, '')}_${folha.replace(' ', '')}.pdf`, u = URL.createObjectURL(new Blob([r.pdf], { type: 'application/pdf' })); urlsMapa.push(u); zip.file(T('mapas') + '/' + nome, r.pdf);
+        const r = await GH.fazerMapa(Q, area, m, zip, { autor: $('autor').value, padrao, layout: lay, fundo: lay.fundo, estilos, meus, alvo }, sinal); if (sinal.aborted) return; if (!r.pdf) continue; const nome = T('Mapa') + `_${String(++n).padStart(2, 0)}_${sem(r.titulo).replace(/[^a-z0-9]+/g, '_').replace(/_$/, '')}_${folha.replace(' ', '')}.pdf`, u = URL.createObjectURL(new Blob([r.pdf], { type: 'application/pdf' })); urlsMapa.push(u); zip.file(T('mapas') + '/' + nome, r.pdf);
         // cartão: clicar abre o PDF para imprimir; embaixo, salvar como PDF ou como imagem (PNG)
         const png = el('button', { type: 'button', className: 'bt', textContent: T('Imagem (PNG)'), title: T('Salvar como imagem, para pôr em trabalho, slide ou mensagem') }), dados = r.pdf;
         png.onclick = async () => { png.disabled = true; png.textContent = T('Gerando…'); try { baixar(await pdfParaPng(dados), nome.replace(/\.pdf$/, '.png')); png.textContent = T('Imagem (PNG)'); } catch (e) { console.warn('png', e); png.textContent = T('Não deu, tente de novo'); } finally { png.disabled = false; } };

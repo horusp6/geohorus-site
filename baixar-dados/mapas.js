@@ -65,11 +65,12 @@ function quadro(area, folha, lay) {
   // a composição escolhida diz onde fica o mapa; "auto" fica com a orientação que dá a maior escala
   const { S, inc } = layoutDe(lay), orient = (lay && lay.orient) || 'auto';
   for (const deitada of orient === 'paisagem' ? [true] : orient === 'retrato' ? [false] : [true, false]) {
-    const W = deitada ? F.l : F.a, H = deitada ? F.a : F.l, { q, enche } = geometria(S.comp || 'painel', deitada, W, H, k, m, inc.grade);
-    op.push({ deitada, W, H, q, esc: escalaRedonda(Math.max((x1 - x0) / (q.l * enche), (y1 - y0) / (q.a * enche)) * 1000) });
+    if (S.comp === 'social' && deitada && orient === 'auto') continue; // post é sempre em pé (4:5)
+    const W = S.comp === 'social' ? F.a : deitada ? F.l : F.a, H = S.comp === 'social' ? F.a * 1.25 : deitada ? F.a : F.l, G = geometria(S.comp || 'painel', S.comp === 'social' ? false : deitada, W, H, k, m, inc.grade, lay && lay.n), { q, enche, livre = [0, 0, 1, 1] } = G;
+    op.push({ ...G, deitada: S.comp === 'social' ? false : deitada, W, H, q, livre, esc: escalaRedonda(Math.max((x1 - x0) / (q.l * (livre[2] - livre[0]) * enche), (y1 - y0) / (q.a * (livre[3] - livre[1]) * enche)) * 1000) });
   }
   const o = op.length < 2 || op[0].esc <= op[1].esc ? op[0] : op[1], mm = o.esc / 1000, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-  const ux0 = cx - o.q.l * mm / 2, uy1 = cy + o.q.a * mm / 2;
+  const L = o.livre, ux0 = cx - o.q.l * mm * (L[0] + L[2]) / 2, uy1 = cy + o.q.a * mm * (L[1] + L[3]) / 2; // centro da área no centro da janela livre
   const dpi = Math.min(F.dpi, Math.sqrt((matchMedia('(pointer:coarse)').matches ? 5e6 : 11e6) / (o.q.l * o.q.a)) * 25.4), ppm = dpi / 25.4, w = Math.round(o.q.l * ppm), h = Math.round(o.q.a * ppm);
   const Q = { ...o, F, folha, k, m, epsg, prj, mm, ux0, uy1, ux1: ux0 + o.q.l * mm, uy0: uy1 - o.q.a * mm, w, h, ppm, mpx: o.q.l * mm / w };
   Q.px = (x, y) => [(x - ux0) / Q.mpx, (uy1 - y) / Q.mpx]; Q.geo = c => Q.px(...prj.forward(c)); // lon/lat -> pixel
@@ -366,6 +367,16 @@ function localizacao(pdf, Q, area, x, y, l, a) { // Brasil e estado, com a área
     pdf.setLineWidth(.12 * Q.k); for (const u of lista) for (const p of u[1]) { if (p[0].every(([q]) => q > b[2])) continue; const t = p[0].map(P); pdf.setFillColor(destaque && u === uf ? VERM : '#DDE5E4'); pdf.setDrawColor('#FFFFFF'); pdf.lines(t.slice(1).map((v, i) => [v[0] - t[i][0], v[1] - t[i][1]]), ...t[0], [1, 1], 'FD', true); } return P; };
   quadro(U, x, l * .46, true); const P = quadro([uf], x + l * .52, l * .48, false); marcaArea(pdf, Q, area, P); return uf[0];
 }
+/* Estados do Brasil numa caixa (X, Y, L, A): enquadra "lista" e pinta "todos" (recortados na caixa) com a cor de cada um. Devolve lon/lat -> mm. */
+function mapaUfs(pdf, Q, lista, todos, X, Y, L, A, cor) {
+  let b = [180, 90, -180, -90]; for (const u of lista) for (const p of u[1]) for (const [q, w] of p[0]) b = [Math.min(b[0], q), Math.min(b[1], w), Math.max(b[2], q), Math.max(b[3], w)]; if (b[2] > -34 && lista.length > 1) b[2] = -34.7;
+  const d = lista.length > 1 ? 0 : Math.max(b[2] - b[0], b[3] - b[1]) * .06; b = [b[0] - d, b[1] - d, b[2] + d, b[3] + d];
+  const c = Math.cos((b[1] + b[3]) / 2 * Math.PI / 180), s = Math.min(L / ((b[2] - b[0]) * c), A / (b[3] - b[1])), ox = X + (L - (b[2] - b[0]) * c * s) / 2, oy = Y + (A - (b[3] - b[1]) * s) / 2, P = ([q, w]) => [ox + (q - b[0]) * c * s, oy + (b[3] - w) * s];
+  pdf.saveGraphicsState(); pdf.rect(X, Y, L, A, null); pdf.clip(); pdf.discardPath(); pdf.setLineWidth(.12 * Q.k);
+  for (const u of todos) for (const p of u[1]) { if (lista.length > 1 && p[0].every(([q]) => q > b[2])) continue; const t = p[0].map(P); pdf.setFillColor(cor(u)); pdf.setDrawColor('#FFFFFF'); pdf.lines(t.slice(1).map((v, i) => [v[0] - t[i][0], v[1] - t[i][1]]), ...t[0], [1, 1], 'FD', true); }
+  pdf.restoreGraphicsState(); return P;
+}
+const cinzaHex = c => { if (typeof c !== 'string' || !/^#[0-9a-f]{6}$/i.test(c)) return c; const [r, g, b] = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), l = Math.round(.3 * r + .59 * g + .11 * b).toString(16).padStart(2, '0'); return '#' + l + l + l; };
 function marcaArea(pdf, Q, area, P) {
   const [ax, ay] = P([area.bbox[0], area.bbox[3]]), [bx, by] = P([area.bbox[2], area.bbox[1]]), r = .9 * Q.k; pdf.setFillColor(VERM); pdf.setDrawColor('#FFFFFF');
   if (bx - ax < 2 * r && by - ay < 2 * r) pdf.circle((ax + bx) / 2, (ay + by) / 2, r, 'FD'); else for (const p of area.multi) { const pas = Math.max(1, Math.floor(p[0].length / 400)), t = p[0].filter((_, i) => i % pas === 0).map(P); if (t.length > 2) pdf.lines(t.slice(1).map((v, i) => [v[0] - t[i][0], v[1] - t[i][1]]), ...t[0], [1, 1], 'F', true); }
@@ -388,6 +399,11 @@ GH.ESTILOS_LAYOUT = {
   prancha: { nome: 'Prancha de projeto (carimbo embaixo)', desc: 'Moldura dupla, mapa em cima e uma faixa embaixo com legenda, localização, escala e o carimbo do projeto (título, elaborado por, data, escala e folha).', comp: 'carimbo', moldura: true, titulo: 12, inclui: { grade: true, localizacao: true, legenda: true, escala: true, norte: true, fontes: true, numeros: true } },
   cientifico: { nome: 'Figura de artigo, TCC ou laudo', desc: 'O mapa ocupa a folha; legenda, escala, norte e localização ficam em quadros dentro dele, e a legenda da figura vai embaixo (Figura 1 – título; fonte), em letra com serifa e preto.', comp: 'figura', tinta: '#111111', destaque: '#111111', serifa: true, titulo: 10, inclui: { grade: true, localizacao: true, legenda: true, escala: true, norte: true, fontes: true, numeros: false } },
   apresentacao: { nome: 'Pôster e apresentação', desc: 'Faixa de título bem grande no alto, mapa no meio e um rodapé com a legenda e os números da área em destaque.', comp: 'poster', faixa: '#0F3D2E', titulo: 24, inclui: { grade: false, localizacao: true, legenda: true, escala: true, norte: true, fontes: true, numeros: true } },
+  localizacao: { nome: 'Localização da área de estudo (a, b, c)', desc: 'A "Figura 1" de artigo, TCC e dissertação: (a) Brasil com o estado, (b) o estado com a área e (c) o mapa do dado, ligados por linhas. Nada fica por cima do mapa.', comp: 'localizacao', titulo: 10, inclui: { grade: true, localizacao: true, legenda: true, escala: true, norte: true, fontes: true, numeros: false } },
+  paineis: { nome: 'Vários mapas numa folha (a, b, c, d)', desc: 'Todos os temas baixados da área lado a lado, na mesma escala, cada um com a sua legenda. Para artigo, relatório e para comparar.', comp: 'paineis', titulo: 13, inclui: { grade: false, localizacao: true, legenda: true, escala: true, norte: true, fontes: true, numeros: false } },
+  grafico: { nome: 'Relatório com gráfico de barras', desc: 'O mapa e, ao lado, quanto tem de cada classe num gráfico de barras, em hectares e %. Para relatório, prefeitura, cliente e público geral.', comp: 'grafico', faixa: TINTA, titulo: 15, inclui: { grade: false, localizacao: true, legenda: true, escala: true, norte: true, fontes: true, numeros: true } },
+  pb: { nome: 'Preto e branco (revista e impressora comum)', desc: 'Tons de cinza e traço preto: sai igual na impressora comum e nas revistas que cobram pela cor. Fica melhor com o fundo branco ou de relevo.', comp: 'figura', tinta: '#000000', destaque: '#000000', cinza: true, titulo: 10, inclui: { grade: true, localizacao: false, legenda: true, escala: true, norte: true, fontes: true, numeros: false } },
+  social: { nome: 'Post para Instagram e LinkedIn (4:5)', desc: 'Formato de post em pé (4:5): título grande, o mapa, o número principal da área e a marca pequena. Salve como imagem (PNG).', comp: 'social', faixa: '#0F3D2E', titulo: 22, inclui: { grade: false, localizacao: false, legenda: true, escala: true, norte: false, fontes: false, numeros: true } },
   simples: { nome: 'Mapa cheio (WhatsApp e cliente)', desc: 'O mapa ocupa a folha inteira, de ponta a ponta; título, legenda e escala ficam em quadros pequenos por cima. Sem grade, leitura rápida.', comp: 'cheio', titulo: 15, inclui: { grade: false, localizacao: false, legenda: true, escala: true, norte: true, fontes: false, numeros: false } }
 };
 GH.ITENS_LAYOUT = [['grade', 'Grade de coordenadas'], ['localizacao', 'Mapa de localização'], ['legenda', 'Legenda'], ['escala', 'Escala'], ['norte', 'Norte'], ['fontes', 'Fontes e notas técnicas'], ['numeros', 'Área e % de cada classe na legenda']];
@@ -395,26 +411,40 @@ GH.ORIENTACOES = [['auto', 'Automática (a que deixa o mapa maior)'], ['paisagem
 const layoutDe = l => { const S = GH.ESTILOS_LAYOUT[(l && l.estilo) || 'tecnico'] || GH.ESTILOS_LAYOUT.tecnico; return { S, inc: { ...S.inclui, ...((l && l.inclui) || {}) } }; };
 /* Onde fica o mapa na folha, para cada composição (mm; k = tamanho da folha em relação ao A4).
    "enche" é quanto do quadro a área ocupa: menos quando há quadros por cima do mapa. */
-function geometria(comp, deitada, W, H, k, m, grade) {
+function geometria(comp, deitada, W, H, k, m, grade, n) {
   const e = grade ? 5 * k : 1.5 * k;
+  // Figura 1 de artigo: (a) Brasil e (b) estado numa coluna à esquerda (deitada) ou numa linha no alto (em pé); (c) mapa
+  if (comp === 'localizacao') { const c = 18 * k, g = 7 * k; if (deitada) { const lc = (W - 2 * m) * .3; return { q: { x: m + lc + g, y: m + e, l: W - 2 * m - lc - g - e, a: H - 2 * m - 2 * e - c }, enche: .9 }; } const top = (H - 2 * m) * .21, band = (H - 2 * m) * .15; return { q: { x: m + e, y: m + top + g, l: W - 2 * m - 2 * e, a: H - 2 * m - top - g - 2 * e - band - c }, enche: .9 }; }
+  // relatório com gráfico: coluna à direita (deitada) ou faixa embaixo (em pé) com título, número-chave e barras
+  if (comp === 'grafico') { if (deitada) { const lc = (W - 2 * m) * .37; return { q: { x: m + e, y: m + e, l: W - 2 * m - lc - 2 * e - 5 * k, a: H - 2 * m - 2 * e }, enche: .92 }; } const band = (H - 2 * m) * .38; return { q: { x: m + e, y: m + e, l: W - 2 * m - 2 * e, a: H - 2 * m - 2 * e - band }, enche: .92 }; }
+  // post 4:5: faixa de título no alto e números embaixo
+  if (comp === 'social') { const t = 42 * k, r = 54 * k; return { q: { x: m, y: m + t, l: W - 2 * m, a: H - 2 * m - t - r }, enche: .9 }; }
+  // vários mapas numa folha: grade de até 6 painéis por página, cada um com rótulo em cima e legenda embaixo
+  if (comp === 'paineis') {
+    const N = Math.min(6, Math.max(1, n || 4)), [cols, rows] = deitada ? (N === 1 ? [1, 1] : N === 2 ? [2, 1] : N === 3 ? [3, 1] : N === 4 ? [2, 2] : [3, 2]) : (N === 1 ? [1, 1] : N === 2 ? [1, 2] : N === 3 ? [1, 3] : N === 4 ? [2, 2] : [2, 3]);
+    const top = 15 * k, bot = 30 * k, g = 6 * k, cw = (W - 2 * m - (cols - 1) * g) / cols, ch = (H - 2 * m - top - bot - (rows - 1) * g) / rows, lab = 5.5 * k, leg = Math.max(17 * k, ch * .27), ma = ch - lab - leg, celulas = [];
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) celulas.push({ x: m + c * (cw + g), y: m + top + r * (ch + g) + lab });
+    return { q: { x: celulas[0].x, y: celulas[0].y, l: cw, a: ma }, enche: .9, celulas, cel: { leg, lab } };
+  }
   if (comp === 'carimbo') { const z = (deitada ? 47 : 64) * k, d = 2.2 * k; return { q: { x: m + e + d, y: m + e + d, l: W - 2 * m - 2 * e - 2 * d, a: H - 2 * m - 2 * e - 2 * d - z }, enche: .93 }; }
-  if (comp === 'figura') { const c = 15 * k; return { q: { x: m + e, y: m + e, l: W - 2 * m - 2 * e, a: H - 2 * m - 2 * e - c }, enche: .7 }; }
+  // REGRA (Paulo, 29/12): nenhum quadro pode cobrir a área. Nas composições com quadros por cima do mapa, a área
+  // fica dentro de uma "janela livre" (frações do quadro) e os quadros só vão para fora dela.
+  if (comp === 'figura') { const c = 15 * k; return { q: { x: m + e, y: m + e, l: W - 2 * m - 2 * e, a: H - 2 * m - 2 * e - c }, enche: .94, livre: [0, 0, 1, deitada ? .68 : .7] }; }
   if (comp === 'poster') { const t = 26 * k, r = (deitada ? 34 : 50) * k; return { q: { x: m, y: m + t + 3 * k, l: W - 2 * m, a: H - 2 * m - t - r - 6 * k }, enche: .9 }; }
-  if (comp === 'cheio') { const b = m * .6; return { q: { x: b, y: b, l: W - 2 * b, a: H - 2 * b }, enche: .66 }; }
+  if (comp === 'cheio') { const b = m * .6; return { q: { x: b, y: b, l: W - 2 * b, a: H - 2 * b }, enche: .94, livre: deitada ? [.33, 0, 1, 1] : [0, .15, 1, .7] }; }
   const pn = LARG_PAINEL * k, pa = ALT_PAINEL * k; // painel ao lado (paisagem) ou embaixo (retrato)
   return { q: deitada ? { x: m + e, y: m + e, l: W - 2 * m - 2 * e - pn, a: H - 2 * m - 2 * e } : { x: m + e, y: m + e, l: W - 2 * m - 2 * e, a: H - 2 * m - 2 * e - pa }, enche: .93 };
 }
 
 function folhaPdf(Q, area, m, legenda, imgUrl, op, extras) {
-  const pdf = novoPdf(Q), k = Q.k, q = Q.q, hoje = GH.data(new Date()), est = m.est, pd = op.padrao, { S, inc } = layoutDe(op.layout), INK = S.tinta || TINTA, DEST = S.destaque || VERM; pdf.setProperties({ title: T(est.titulo) + ' - ' + area.nome, creator: 'geohorus.com' });
+  // "vários mapas numa folha": cada mapa entra num painel da mesma folha (op.alvo guarda a folha entre um mapa e outro)
+  const A = op.alvo, P6 = Q.celulas ? Q.celulas.length : 1, ci = A ? A.i % P6 : 0; if (A && Q.celulas) { if (!A.pdf) A.pdf = novoPdf(Q); else if (ci === 0) A.pdf.addPage([Q.W, Q.H], Q.deitada ? 'landscape' : 'portrait'); Q.q.x = Q.celulas[ci].x; Q.q.y = Q.celulas[ci].y; }
+  const pdf = A && Q.celulas ? A.pdf : novoPdf(Q), k = Q.k, q = Q.q, hoje = GH.data(new Date()), est = m.est, pd = op.padrao, { S, inc } = layoutDe(op.layout), INK = S.tinta || TINTA, DEST = S.destaque || VERM; pdf.setProperties({ title: T(est.titulo) + ' - ' + area.nome, creator: 'geohorus.com' });
   // fontes da marca (Oswald e Nunito Sans) ou serifada (Times) na figura de artigo
   const FONTE = S.serifa ? { titulo: ['times', 'bold'], texto: ['times', 'normal'], forte: ['times', 'bold'] } : { titulo: ['titulo', 'normal'], texto: ['texto', 'normal'], forte: ['forte', 'normal'] };
   const fonte = f => { const [n, s] = FONTE[f] || [f, 'normal']; pdf.setFont(n, s); };
   const t = (s, x, y, f, tam, cor, o) => { fonte(f); pdf.setFontSize(tam * k); pdf.setTextColor(cor || INK); pdf.text(s, x, y, o); };
   const quebra = (s, l, f, tam) => { fonte(f); pdf.setFontSize(tam * k); return pdf.splitTextToSize(s, l); }, sub = (s, x, y, cor) => { t(s, x, y, 'titulo', 8.2, cor || INK); return y + 3.6 * k; };
-  const mascara = (() => { const f = Math.max(1, Q.w / 360), c = document.createElement('canvas'); c.width = Math.ceil(Q.w / f); c.height = Math.ceil(Q.h / f); const x = c.getContext('2d'); x.scale(1 / f, 1 / f); caminhoArea(x, Q, area); x.fill('evenodd'); return { d: x.getImageData(0, 0, c.width, c.height).data, w: c.width, h: c.height }; })();
-  // quanto da área (0 a 1 da caixa) fica embaixo de um quadro posto em (X, Y) com largura L e altura A, em mm da folha
-  const tapa = (X, Y, L, A) => { const M = mascara, x0 = Math.max(0, Math.floor((X - q.x) / q.l * M.w)), x1 = Math.min(M.w, Math.ceil((X + L - q.x) / q.l * M.w)), y0 = Math.max(0, Math.floor((Y - q.y) / q.a * M.h)), y1 = Math.min(M.h, Math.ceil((Y + A - q.y) / q.a * M.h)); let n = 0, t = 0; for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++, t++) if (M.d[4 * (y * M.w + x) + 3] > 0) n++; return t ? n / t : 0; };
   const caixa = (x, y, l, a) => { pdf.setFillColor('#FFFFFF'); pdf.setDrawColor(S.serifa ? '#111111' : '#9AA8A8'); pdf.setLineWidth(.2 * k); pdf.rect(x, y, l, a, 'FD'); };
   const autor = (op.autor || '').trim().slice(0, 60), comp = S.comp || 'painel';
   // corpo do mapa, rótulos, grade e moldura do mapa
@@ -434,6 +464,7 @@ function folhaPdf(Q, area, m, legenda, imgUrl, op, extras) {
   const notas = (inc.fontes ? [T`Projeção UTM, fuso ${z.fuso}, ${z.datum}, EPSG ${Q.epsg}.` + (nortes(Q, el) ? ' ' + nortes(Q, el) : ''), T`Fonte: ${fonteDado}`, est.norma, ...ctx, el.includes('aviso_exatidao') ? T('Sem classificação de exatidão (PEC, Decreto 89.817/1984).') : '', aviso] : [T`Fonte: ${fonteDado}`, ...ctx.filter(c => /Copernicus|EOX|OpenStreetMap|IBGE/.test(c)).slice(0, 2), aviso]).filter(Boolean);
   const contorno = { forma: 'contorno', cor: Q.corArea, nome: T('Limite da área') };
   const its = [...legenda, contorno, ...(m.vias ? [{ forma: 'linha', cor: GH.tracoBase(pd, 'rodovia'), nome: T('Estradas principais') }] : []), ...(m.ruas ? [{ forma: 'linha', cor: '#9AA3A3', nome: T('Ruas e caminhos') }] : []), ...(m.temRios && !legenda.some(i => i.nome === T('Rios e córregos')) ? [{ forma: 'linha', cor: GH.tracoBase(pd, 'agua_linha'), nome: T('Rios e córregos') }] : []), ...(m.lagos ? [{ forma: 'area', cor: GH.tracoBase(pd, 'agua_area'), nome: T('Lagos e mar') }] : []), ...(m.temLimites ? [{ forma: 'tracejado', cor: Q.corLimite, nome: T(Q.ctx.brasil ? 'Limite de município' : 'Limite administrativo') }] : []), ...(op.meusLegenda || [])].map(i => inc.numeros ? i : { ...i, ha: 0, txt: i.ha ? '' : i.txt }), tot = Math.max(area.ha, legenda.reduce((s, i) => s + (i.ha || 0), 0));
+  if (S.cinza) for (const i of its) i.cor = cinzaHex(i.cor); // preto e branco: amostras da legenda em tons de cinza
   const subtitulo = () => [area.nome, GH.areaTxt(area.ha), m.data ? GH.dataMapa(m.f.id, m.data) : ''].filter(Boolean);
 
   // ---------- blocos que as composições usam ----------
@@ -486,15 +517,14 @@ function folhaPdf(Q, area, m, legenda, imgUrl, op, extras) {
     return fim();
   }
   if (comp === 'figura') {
-    // quadros brancos dentro do mapa. A legenda (o maior) vai para o canto que menos tapa a área; a escala fica
-    // no outro canto da mesma linha, a localização em cima/embaixo do lado da legenda e o norte no canto que sobra.
-    const p = 3 * k, b = 2.2 * k, lw = Math.min(q.l * .36, 70 * k), lh = inc.legenda ? legendaEm(0, 0, lw, q.a * .6 - 2 * p - 5 * k, 1, 7, false) + 5 * k + 2 * b : 0;
-    const cantoX = (dir, w) => dir ? q.x + q.l - p - w : q.x + p, cantoY = (baixo, h) => baixo ? q.y + q.a - p - h : q.y + p;
-    const opc = [[0, 1], [1, 1], [0, 0], [1, 0]].map(([d, bx]) => ({ d, bx, t: tapa(cantoX(d, lw + 2 * b), cantoY(bx, lh), lw + 2 * b, lh) })), C = inc.legenda ? opc.reduce((a, o) => o.t < a.t - .02 ? o : a) : opc[0];
-    if (inc.localizacao) { const lw2 = Math.min(q.l * .3, 52 * k), la = lw2 * .46, X = cantoX(C.d, lw2 + 2 * b), Y = cantoY(!C.bx, la + 2 * b); caixa(X, Y, lw2 + 2 * b, la + 2 * b); localizacao(pdf, Q, area, X + b, Y + b, lw2, la); }
-    if (inc.norte) { const r = 7 * k, w = 2 * r + 2 * b, h = w + 2 * k, X = cantoX(!C.d, w), Y = cantoY(!C.bx, h); caixa(X, Y, w, h); norte(pdf, X + r + b, Y + r + b + 1 * k, r * .9, INK); }
-    if (inc.escala) { const ew = Math.min(q.l * .3, 62 * k), ea = 15 * k, X = cantoX(!C.d, ew + 2 * b), Y = cantoY(C.bx, ea); caixa(X, Y, ew + 2 * b, ea); t(T`Escala 1:${num(Q.esc)}`, X + b, Y + 4.6 * k, 'titulo', 8.5, INK); escalaGrafica(pdf, Q, X + b, Y + 10.5 * k, ew, INK); }
-    if (inc.legenda) { const X = cantoX(C.d, lw + 2 * b), Y = cantoY(C.bx, lh); caixa(X, Y, lw + 2 * b, lh); legendaEm(X + b, sub(est.legenda ? T(est.legenda) : T('Legenda'), X + b, Y + b + 2.6 * k), lw, Y + lh - b, 1, 7); }
+    // quadros brancos na faixa de baixo do mapa, fora da janela livre onde está a área (nada cobre a área):
+    // legenda à esquerda, localização no meio, escala e norte à direita
+    const p = 3 * k, b = 2.2 * k, fy = q.y + q.a * Q.livre[3] + p, fh = q.y + q.a - p - fy, g = 3 * k;
+    const lw = Math.min(q.l * (inc.localizacao ? .42 : .55), 90 * k), cols = lw > 60 * k && its.length > 5 ? 2 : 1;
+    if (inc.legenda) { const lh = Math.min(fh, legendaEm(0, 0, lw, fh - 5 * k - 2 * b, cols, 7, false) + 5 * k + 2 * b); caixa(q.x + p, fy, lw + 2 * b, lh); legendaEm(q.x + p + b, sub(est.legenda ? T(est.legenda) : T('Legenda'), q.x + p + b, fy + b + 2.6 * k), lw, fy + lh - b, cols, 7); }
+    const ew = Math.min(q.l * .26, 62 * k), r = 6.5 * k, xe = q.x + q.l - p - ew - 2 * b;
+    if (inc.escala || inc.norte) { const eh = Math.min(fh, 2 * r + 2 * b + 14 * k); caixa(xe, fy, ew + 2 * b, eh); if (inc.norte) norte(pdf, xe + ew + b - r, fy + b + r + 1.5 * k, r * .9, INK); if (inc.escala) { t(T`Escala 1:${num(Q.esc)}`, xe + b, fy + eh - 9 * k, 'titulo', 8.5, INK); escalaGrafica(pdf, Q, xe + b, fy + eh - 3.5 * k, ew, INK); } }
+    if (inc.localizacao) { const x0 = q.x + p + (inc.legenda ? lw + 2 * b + g : 0), x1 = (inc.escala || inc.norte ? xe - g : q.x + q.l - p), lw2 = Math.min(x1 - x0 - 2 * b, (fh - 2 * b) / .46); if (lw2 > 20 * k) { const la = Math.min(fh - 2 * b, lw2 * .46); caixa(x0, fy, lw2 + 2 * b, la + 2 * b); localizacao(pdf, Q, area, x0 + b, fy + b, lw2, la); } }
     // legenda da figura, embaixo: "Figura 1 – título: local." e as fontes
     let y = q.y + q.a + (inc.grade ? 6.5 * k : 4 * k); const cap = quebra(T`Figura 1 – ${T(est.titulo)}: ${subtitulo().join(', ')}.`, q.l, 'forte', 9); t(cap, q.x, y + 2.5 * k, 'forte', 9, INK); y += cap.length * 3.9 * k + 1.6 * k;
     notas.splice(0, notas.length, ...notas.filter(n => n !== aviso), aviso);
@@ -515,20 +545,98 @@ function folhaPdf(Q, area, m, legenda, imgUrl, op, extras) {
     return fim();
   }
   if (comp === 'cheio') {
-    // quadros pequenos por cima do mapa: título no alto, legenda embaixo e o bloco escala+créditos+selo no outro
-    // canto de baixo. Cada um vai para o lado que menos tapa a área.
-    const p = 4 * k, b = 3 * k, tw = Math.min(q.l * .42, 92 * k), ht = (() => { const lin = quebra(T(est.titulo), tw, 'titulo', S.titulo), [nome, ...resto] = subtitulo(); return S.titulo * .36 * k + lin.length * S.titulo * .397 * k - .6 * k + quebra(nome, tw, 'forte', 8.5).length * 3.5 * k + 3.6 * k * resto.length - 1.5 * k; })(); // mesma conta do tituloEm, sem a marca
-    const ladoX = (dir, w) => dir ? q.x + q.l - p - w : q.x + p, melhor = (w, h, y) => tapa(ladoX(1, w), y, w, h) < tapa(ladoX(0, w), y, w, h) - .02 ? 1 : 0;
-    const dT = melhor(tw + 2 * b, ht + 2 * b, q.y + p), tX = ladoX(dT, tw + 2 * b); caixa(tX, q.y + p, tw + 2 * b, ht + 2 * b); tituloEm(tX + b, q.y + p + b, tw, S.titulo, S.faixa || INK, DEST);
-    const lw = Math.min(q.l * .34, 72 * k), lh = inc.legenda ? legendaEm(0, 0, lw, q.a * .55, 1, 7.6, false) + 5 * k + 2 * b : 0, dL = inc.legenda ? melhor(lw + 2 * b, lh, q.y + q.a - p - lh) : 0;
-    // bloco da escala, créditos curtos e selo GEO HORUS, no canto de baixo que a legenda não usou
-    const ew = Math.min(q.l * .3, 66 * k), ex = ladoX(1 - dL, ew + 2 * b), cred = quebra(notas.slice(0, -1).join(' ') + ' ' + aviso, ew + 2 * b - 2.4 * k, 'texto', 4.8).slice(0, 5), hc = cred.length * 2.12 * k + 2.4 * k, hs = 5 * k;
-    const ea = altEscala + 2 * b, ey = q.y + q.a - p - hs - hc - (altEscala ? ea : 0);
+    // quadros por cima do mapa, todos fora da janela livre onde está a área (nada cobre a área).
+    // Deitado: coluna à esquerda com título, legenda e, embaixo, escala, créditos e selo.
+    // Em pé: título numa faixa no alto; legenda (esquerda) e escala com créditos (direita) na faixa de baixo.
+    const p = 4 * k, b = 3 * k, L = Q.livre, colW = Q.deitada ? q.l * L[0] - 2 * p : 0;
+    const tw = Q.deitada ? colW - 2 * b : Math.min(q.l * .6, 110 * k), ht = (() => { const lin = quebra(T(est.titulo), tw, 'titulo', S.titulo), [nome, ...resto] = subtitulo(); return S.titulo * .36 * k + lin.length * S.titulo * .397 * k - .6 * k + quebra(nome, tw, 'forte', 8.5).length * 3.5 * k + 3.6 * k * resto.length - 1.5 * k; })();
+    caixa(q.x + p, q.y + p, tw + 2 * b, ht + 2 * b); tituloEm(q.x + p + b, q.y + p + b, tw, S.titulo, S.faixa || INK, DEST);
+    const ew = Q.deitada ? colW - 2 * b : Math.min(q.l * .38, 70 * k), ex = Q.deitada ? q.x + p : q.x + q.l - p - ew - 2 * b;
+    const cred = quebra(notas.slice(0, -1).join(' ') + ' ' + aviso, ew + 2 * b - 2.4 * k, 'texto', 4.8).slice(0, 6), hc = cred.length * 2.12 * k + 2.4 * k, hs = 5 * k, ea = altEscala ? altEscala + 2 * b : 0, ey = q.y + q.a - p - hs - hc - ea;
     if (altEscala) { caixa(ex, ey, ew + 2 * b, ea); escalaEm(ex + b, ey + b - 1 * k, ew); }
     pdf.setFillColor('#FFFFFF'); pdf.rect(ex, q.y + q.a - p - hs - hc, ew + 2 * b, hc + hs, 'F'); t(cred, ex + 1.2 * k, q.y + q.a - p - hs - hc + 2.6 * k, 'texto', 4.8, CINZA, { lineHeightFactor: 1.2 });
     selo(ex + ew + 2 * b - 1.2 * k, q.y + q.a - p - 1.5 * k, CINZA, true);
-    if (inc.legenda) { const X = ladoX(dL, lw + 2 * b), ly = q.y + q.a - p - lh; caixa(X, ly, lw + 2 * b, lh); legendaEm(X + b, sub(T('Legenda'), X + b, ly + b + 2.6 * k), lw, ly + lh - b, 1, 7.6); }
+    if (inc.legenda) {
+      const lx = q.x + p, ly = Q.deitada ? q.y + p + ht + 2 * b + 3 * k : q.y + q.a * L[3] + p, lw = Q.deitada ? colW - 2 * b : ex - 3 * k - lx - 2 * b, fimL = Q.deitada ? ey - 3 * k : q.y + q.a - p;
+      const lh = Math.min(fimL - ly, legendaEm(0, 0, lw, fimL - ly - 5 * k - 2 * b, lw > 90 * k ? 2 : 1, 7.6, false) + 5 * k + 2 * b);
+      caixa(lx, ly, lw + 2 * b, lh); legendaEm(lx + b, sub(T('Legenda'), lx + b, ly + b + 2.6 * k), lw, ly + lh - b, lw > 90 * k ? 2 : 1, 7.6);
+    }
     return fim();
+  }
+
+  if (comp === 'localizacao') {
+    // Figura 1 de artigo: (a) Brasil com o estado, (b) estado com a área e o quadro do mapa, (c) o mapa; linhas ligam os níveis
+    const g = 7 * k, U = GH.RECURSOS_MAPA.ufs, uf = area.regiao === 'brasil' ? ufDe(area) : null; let Pa, Pb, Z, B;
+    const Ar = Q.deitada ? { x: Q.m, y: q.y, l: q.x - g - Q.m, a: (q.a - 2 * g) * .3 } : { x: q.x, y: Q.m, l: (q.l - g) / 2, a: q.y - g - Q.m };
+    B = Q.deitada ? { x: Q.m, y: Ar.y + Ar.a + g, l: Ar.l, a: Ar.a } : { x: Ar.x + Ar.l + g, y: Ar.y, l: Ar.l, a: Ar.a };
+    Z = Q.deitada ? { x: Q.m, y: B.y + B.a + g, l: Ar.l, b: q.y + q.a } : { x: q.x, y: q.y + q.a + (inc.grade ? 7.5 * k : 4 * k), l: q.l, b: Q.H - Q.m - 18 * k };
+    const moldura = R => { pdf.setDrawColor(INK); pdf.setLineWidth(.25 * k); pdf.rect(R.x, R.y, R.l, R.a); };
+    const letra = (s, x, y) => { pdf.setFillColor('#FFFFFF'); pdf.setDrawColor(INK); pdf.setLineWidth(.2 * k); pdf.rect(x, y, 5.6 * k, 5.6 * k, 'FD'); t(s, x + 2.8 * k, y + 4.2 * k, 'forte', 9, INK, { align: 'center' }); };
+    const ext = [[Q.ux0, Q.uy0], [Q.ux1, Q.uy0], [Q.ux1, Q.uy1], [Q.ux0, Q.uy1]].map(c => Q.prj.inverse(c)), caixaDe = pts => [Math.min(...pts.map(p => p[0])), Math.min(...pts.map(p => p[1])), Math.max(...pts.map(p => p[0])), Math.max(...pts.map(p => p[1]))];
+    if (uf) {
+      Pa = mapaUfs(pdf, Q, U, U, Ar.x, Ar.y, Ar.l, Ar.a, u => u === uf ? DEST : '#DDE5E4');
+      Pb = mapaUfs(pdf, Q, [uf], U, B.x, B.y, B.l, B.a, u => u === uf ? '#E4EAE9' : '#F4F6F5'); marcaArea(pdf, Q, area, Pb);
+      const [e0, f0, e1, f1] = caixaDe(ext.map(Pb)), r = Math.max(1.2 * k, 0), ex = [(e0 + e1) / 2 - Math.max(e1 - e0, r) / 2, (f0 + f1) / 2 - Math.max(f1 - f0, r) / 2, Math.max(e1 - e0, r), Math.max(f1 - f0, r)];
+      pdf.setDrawColor(INK); pdf.setLineWidth(.3 * k); pdf.rect(...ex); moldura(Ar); moldura(B);
+      const [u0, v0, u1, v1] = caixaDe(uf[1].flatMap(p => p[0].filter((_, i) => i % 20 === 0)).map(Pa)); pdf.setLineWidth(.25 * k); pdf.rect(u0, v0, u1 - u0, v1 - v0);
+      pdf.setDrawColor('#6F8283'); pdf.setLineWidth(.18 * k); pdf.setLineDashPattern([.8 * k, .6 * k], 0);
+      if (Q.deitada) { pdf.line(u0, v1, B.x, B.y); pdf.line(u1, v1, B.x + B.l, B.y); pdf.line(ex[0] + ex[2], ex[1], q.x, q.y); pdf.line(ex[0] + ex[2], ex[1] + ex[3], q.x, q.y + q.a); }
+      else { pdf.line(u1, v0, B.x, B.y); pdf.line(u1, v1, B.x, B.y + B.a); pdf.line(ex[0], ex[1] + ex[3], q.x, q.y); pdf.line(ex[0] + ex[2], ex[1] + ex[3], q.x + q.l, q.y); }
+      pdf.setLineDashPattern([], 0);
+    } else { localizacao(pdf, Q, area, Ar.x + 1 * k, Ar.y + 1 * k, Ar.l - 2 * k, Ar.a - 2 * k); moldura(Ar); B = null; }
+    letra('a', Ar.x, Ar.y); if (B) letra('b', B.x, B.y); letra('c', q.x, q.y);
+    // legenda, escala e norte: embaixo da coluna (deitada) ou na faixa sob o mapa (em pé)
+    if (Q.deitada) { const fimL = Z.b - altEscala - 2 * k; if (inc.legenda) legendaEm(Z.x, sub(est.legenda ? T(est.legenda) : T('Legenda'), Z.x, Z.y + 3 * k), Z.l, fimL, 2, 7); escalaEm(Z.x, Z.b - altEscala, Z.l); }
+    else { if (inc.legenda) legendaEm(Z.x, sub(est.legenda ? T(est.legenda) : T('Legenda'), Z.x, Z.y + 3 * k), Z.l * .6, Z.b, 2, 7); escalaEm(Z.x + Z.l * .66, Z.y + 1 * k, Z.l * .34); }
+    // legenda da figura (o que é cada letra) e fontes
+    let y = Q.deitada ? q.y + q.a + (inc.grade ? 7.5 * k : 4 * k) + 1.5 * k : Z.b + 3.5 * k;
+    const cap = quebra(T`Figura 1 – Localização da área de estudo.` + ' ' + (uf ? T`(a) Brasil, com o estado em destaque; (b) ${uf[0]}, com a área em destaque e o recorte do mapa; (c) ${T(est.titulo)}: ${subtitulo().join(', ')}.` : T`(a) Localização; (c) ${T(est.titulo)}: ${subtitulo().join(', ')}.`), Q.W - 2 * Q.m, 'forte', 8.5);
+    t(cap, Q.m, y, 'forte', 8.5, INK); y += cap.length * 3.6 * k; notas.splice(0, notas.length, ...notas.filter(n => n !== aviso), aviso); notasEm(Q.m, y + .5 * k, Q.W - 2 * Q.m - 60 * k, 5.4, CINZA, Q.H - Q.m * .35); selo(Q.W - Q.m, Q.H - Q.m * .45, CINZA, true);
+    return fim();
+  }
+  if (comp === 'grafico') {
+    // relatório: título, número-chave e um gráfico de barras com a área de cada classe (da maior para a menor)
+    const g = 6 * k, R = Q.deitada ? { x: q.x + q.l + 7 * k, y: q.y, l: Q.W - Q.m - (q.x + q.l + 7 * k), b: q.y + q.a } : { x: q.x, y: q.y + q.a + 7 * k, l: q.l, b: Q.H - Q.m };
+    const C1 = Q.deitada ? { x: R.x, l: R.l } : { x: R.x, l: R.l * .42 }, C2 = Q.deitada ? C1 : { x: R.x + R.l * .42 + g, l: R.l * .58 - g };
+    let y = tituloEm(C1.x, R.y, C1.l, S.titulo, S.faixa || INK, DEST) + 2 * k;
+    pdf.setFillColor('#EEF3F1'); pdf.rect(C1.x, y, C1.l, 15 * k, 'F'); t(T('Área estudada'), C1.x + 3 * k, y + 5 * k, 'texto', 6.5, CINZA); t(GH.areaTxt(area.ha), C1.x + 3 * k, y + 12.4 * k, 'titulo', 16, S.faixa || INK); y += 19 * k;
+    const cl = legenda.filter(i => i.ha).sort((a, b) => b.ha - a.ha), resto = its.filter(i => !i.ha || !legenda.includes(i)).filter(i => !cl.some(c => c.nome === i.nome)), yG = Q.deitada ? y : R.y;
+    let y2 = yG; if (cl.length) {
+      y2 = sub(T('Quanto tem de cada classe'), C2.x, yG + 1 * k) + .5 * k; const lim = Q.deitada ? R.b - 58 * k : R.b - 16 * k, n = Math.max(1, Math.min(cl.length, Math.floor((lim - y2) / (4.6 * k)))), hb = Math.min(5.4 * k, (lim - y2) / n), nw = C2.l * .4, vw = 24 * k, bw = C2.l - nw - vw - 2 * k;
+      cl.slice(0, n).forEach((c, i) => { const yy = y2 + i * hb, nome = quebra(c.nome, nw - 2 * k, 'texto', 6.4)[0]; t(nome, C2.x, yy + hb * .62, 'texto', 6.4, INK); pdf.setFillColor(typeof c.cor === 'string' ? c.cor : '#8FA6A3'); pdf.rect(C2.x + nw, yy + hb * .18, Math.max(.4 * k, bw * c.ha / cl[0].ha), hb * .62, 'F'); t(`${GH.unidade === 'us' ? num(c.ha * 2.4710538, 0) + ' ac' : num(c.ha, c.ha < 100 ? 1 : 0) + ' ha'} · ${num(100 * c.ha / tot, c.ha / tot < .1 ? 1 : 0)}%`, C2.x + C2.l, yy + hb * .62, 'forte', 6.4, INK, { align: 'right' }); });
+      y2 += n * hb + (cl.length > n ? 3 * k : 0); if (cl.length > n) t(T`e mais ${cl.length - n} classes menores`, C2.x, y2, 'texto', 6, CINZA); y2 += 3 * k;
+    } else if (inc.legenda) y2 = legendaEm(C2.x, sub(T('Legenda'), C2.x, yG + 1 * k), C2.l, R.b - 40 * k, 1, 7.2);
+    // o resto da legenda (limite, rios, estradas...) em linha curta
+    let yr = Q.deitada ? y2 + 1 * k : y; for (const i of resto.slice(0, 6)) { const X = C1.x, Y = yr; amostra(pdf, i, X, Y, 5 * k, 2.5 * k, k); t(quebra(i.nome, C1.l - 8 * k, 'texto', 6.4)[0], X + 7 * k, Y + 2.2 * k, 'texto', 6.4, INK); yr += 3.8 * k; }
+    let ye = escalaEm(C1.x, yr + 2 * k, C1.l); if (inc.localizacao && !Q.deitada && ye + 16 * k < R.b - 10 * k && localizacao(pdf, Q, area, C1.x, ye + 1 * k, C1.l, 15 * k)) ye += 17 * k;
+    notasEm(Q.deitada ? C1.x : C2.x, Q.deitada ? ye + 1.5 * k : Math.max(y2, ye) + 1.5 * k, Q.deitada ? C1.l : C2.l, 5, CINZA, R.b - 4 * k); selo(R.x + R.l, R.b - .5 * k, CINZA, true);
+    return fim();
+  }
+  if (comp === 'social') {
+    // post 4:5: fundo de cor em volta do mapa, título grande, número principal e marca pequena
+    const cor = S.faixa || '#0F3D2E', cl = legenda.filter(i => i.ha).sort((a, b) => b.ha - a.ha); pdf.setFillColor(cor); pdf.rect(0, 0, Q.W, q.y, 'F'); pdf.rect(0, q.y + q.a, Q.W, Q.H - q.y - q.a, 'F'); pdf.rect(0, q.y, q.x, q.a, 'F'); pdf.rect(q.x + q.l, q.y, Q.W - q.x - q.l, q.a, 'F');
+    const tl = quebra(T(est.titulo), Q.W - 2 * Q.m, 'titulo', S.titulo).slice(0, 2); t(tl, Q.m, Q.m + S.titulo * .4 * k, 'titulo', S.titulo, '#FFFFFF', { lineHeightFactor: 1.05 }); t(subtitulo()[0], Q.m, Q.m + S.titulo * .4 * k + tl.length * S.titulo * .37 * k + 3 * k, 'forte', 11, '#CFE0DD');
+    let y = q.y + q.a + 9 * k; t(GH.areaTxt(area.ha), Q.m, y + 6 * k, 'titulo', 24, '#FFFFFF'); t(T('área analisada'), Q.m, y + 11 * k, 'texto', 8, '#CFE0DD');
+    if (cl.length && inc.numeros) { const x = Q.W * .45; cl.slice(0, 4).forEach((c, i) => { const yy = y + i * 5.2 * k; pdf.setFillColor(typeof c.cor === 'string' ? c.cor : '#8FA6A3'); pdf.rect(x, yy, 3.6 * k, 3.6 * k, 'F'); t(quebra(c.nome, Q.W - Q.m - x - 26 * k, 'texto', 8)[0], x + 5.5 * k, yy + 3 * k, 'texto', 8, '#FFFFFF'); t(num(100 * c.ha / tot, c.ha / tot < .1 ? 1 : 0) + '%', Q.W - Q.m, yy + 3 * k, 'titulo', 11, '#FFFFFF', { align: 'right' }); }); }
+    else if (inc.legenda) its.slice(0, 4).forEach((i, n) => { const x = Q.W * .45, yy = y + n * 5.2 * k; amostra(pdf, i, x, yy, 5 * k, 3 * k, k); t(quebra(i.nome, Q.W - Q.m - x - 8 * k, 'texto', 8)[0], x + 7 * k, yy + 2.8 * k, 'texto', 8, '#FFFFFF'); });
+    if (inc.escala) escalaGrafica(pdf, Q, Q.m, Q.H - Q.m - 13 * k, 40 * k, '#9FC3BC');
+    t(quebra([T`Fonte: ${fonteDado}`, ...(op.citaFundo || [])].join(' '), Q.W - 2 * Q.m - 50 * k, 'texto', 4.6).slice(0, 3), Q.m, Q.H - Q.m - 6.5 * k, 'texto', 4.6, '#9FBDB8', { lineHeightFactor: 1.2 }); selo(Q.W - Q.m, Q.H - Q.m * .6, '#CFE0DD', true);
+    return fim();
+  }
+  if (comp === 'paineis') {
+    // um painel por mapa: letra e título em cima, legenda embaixo; no fim de cada página, escala, norte, localização e fontes
+    const C = Q.celulas[ci], cw = q.l, L = Q.cel, letraP = String.fromCharCode(97 + A.i);
+    if (ci === 0) { const tt = quebra(T`Mapas da área: ${area.nome}`, Q.W - 2 * Q.m - 30 * k, 'titulo', S.titulo)[0]; t(tt, Q.m, Q.m + 6 * k, 'titulo', S.titulo, S.faixa || INK); t([GH.areaTxt(area.ha), hoje].join(' · '), Q.m, Q.m + 11 * k, 'texto', 7.5, CINZA); t(Q.folha, Q.W - Q.m, Q.m + 6 * k, 'titulo', 12, INK, { align: 'right' }); A.notas = new Set(); }
+    t(letraP, q.x, q.y - 1.4 * k, 'forte', 9, INK); t(quebra(T(est.titulo), cw - 6 * k, 'titulo', 8.5)[0], q.x + 4.5 * k, q.y - 1.4 * k, 'titulo', 8.5, INK);
+    if (inc.legenda) legendaEm(q.x, q.y + q.a + 3 * k, cw, q.y + q.a + L.leg - 1 * k, cw > 110 * k ? 2 : 1, 6.4);
+    for (const n of notas) if (n !== aviso && !/^Projeção|^Proyección|^Projection/.test(n)) A.notas.add(n);
+    A.i++; const fimPag = A.i === A.n || ci === P6 - 1; if (!fimPag) return null;
+    // rodapé da página: escala (a mesma em todos os painéis), localização, fontes e selo
+    const ry = Q.H - Q.m - 26 * k; pdf.setDrawColor('#C9D6D5'); pdf.setLineWidth(.2 * k); pdf.line(Q.m, ry - 2 * k, Q.W - Q.m, ry - 2 * k);
+    const ew = Math.min(70 * k, (Q.W - 2 * Q.m) * .3); escalaEm(Q.m, ry, ew); t(T`Mesma escala em todos os painéis.`, Q.m, ry + altEscala + 1 * k, 'texto', 5.6, CINZA);
+    let xn = Q.m + ew + 6 * k; if (inc.localizacao && localizacao(pdf, Q, area, xn, ry, 40 * k, 18 * k)) xn += 46 * k;
+    const ns = [T`Projeção UTM, fuso ${z.fuso}, ${z.datum}, EPSG ${Q.epsg}.`, ...A.notas, aviso]; t(quebra(ns.join(' '), Q.W - Q.m - xn, 'texto', 5).slice(0, 7), xn, ry + 1.5 * k, 'texto', 5, CINZA, { lineHeightFactor: 1.2 }); selo(Q.W - Q.m, Q.H - Q.m * .45, CINZA, true);
+    return A.i === A.n ? fim() : null;
   }
 
   // painel (padrão GEO HORUS): painel à direita (paisagem) ou embaixo (retrato)
@@ -581,8 +689,15 @@ GH.fazerMapa = async function (Q, area, m, zip, op, sinal) {
   m.temRios = det.rios && Q.ctx.rios.length > 0; if (m.temRios) for (const x of Q.ctx.rios) { traco(cx, Q, x.geometry); if (claro) { cx.strokeStyle = 'rgba(255,255,255,.6)'; cx.lineWidth = mmPx(Q, .55); cx.stroke(); } cx.strokeStyle = azul; cx.lineWidth = mmPx(Q, .28); cx.stroke(); }
   const meusLegenda = pintarMeus(cx, Q, op.meus, extras);
   Q.corArea = claro ? '#F2C230' : TINTA; caminhoArea(cx, Q, area); cx.strokeStyle = claro ? 'rgba(11,52,57,.8)' : 'rgba(255,255,255,.9)'; cx.lineWidth = mmPx(Q, 1.1); cx.stroke(); cx.strokeStyle = Q.corArea; cx.lineWidth = mmPx(Q, .6); cx.stroke();
+  if (layoutDe(op.layout).S.cinza) { const d = cx.getImageData(0, 0, Q.w, Q.h), D = d.data; for (let i = 0; i < D.length; i += 4) { const l = .3 * D[i] + .59 * D[i + 1] + .11 * D[i + 2]; D[i] = D[i + 1] = D[i + 2] = l; } cx.putImageData(d, 0, 0); } // preto e branco
   const pdf = folhaPdf(Q, area, m, legenda, cv.toDataURL('image/jpeg', .9), { ...op, meusLegenda, citaFundo: cita }, extras);
   const mi = document.createElement('canvas'), e = 480 / Math.max(Q.w, Q.h); mi.width = Math.round(Q.w * e); mi.height = Math.round(Q.h * e); const cm = mi.getContext('2d'); cm.imageSmoothingQuality = 'high'; cm.drawImage(cv, 0, 0, mi.width, mi.height); const miniatura = mi.toDataURL('image/jpeg', .85); cv.width = cv.height = 0;
+  if (op.alvo) { // vários mapas numa folha: a miniatura é uma grade com todos os painéis
+    const A = op.alvo; (A.minis = A.minis || []).push(mi); if (!pdf) return { pdf: null };
+    const n = A.minis.length, c = Math.ceil(Math.sqrt(n)), r = Math.ceil(n / c), g = document.createElement('canvas'); g.width = 480; g.height = 360; const gx = g.getContext('2d'); gx.fillStyle = '#fff'; gx.fillRect(0, 0, 480, 360);
+    A.minis.forEach((x, i) => { const w = 480 / c - 6, h = 360 / r - 6, s = Math.min(w / x.width, h / x.height); gx.drawImage(x, (i % c) * 480 / c + 3, Math.floor(i / c) * 360 / r + 3, x.width * s, x.height * s); });
+    return { pdf, miniatura: g.toDataURL('image/jpeg', .85), titulo: T`${n} mapas da área numa folha`, escala: Q.esc, folha: Q.folha, legenda };
+  }
   return { pdf, miniatura, titulo: T(m.est.titulo), escala: Q.esc, folha: Q.folha, legenda };
 };
 }
