@@ -1,6 +1,6 @@
 {
  "_como_editar": "Lista feita à mão, toda semana. Só entra vaga com página aberta e lida no dia (campo conferido) e empregador com nome. Vaga com prazo some sozinha no dia seguinte ao prazo; vaga sem prazo some 21 dias depois de 'conferido' se ninguém conferir de novo. Datas em AAAA-MM-DD. Campos *_en = texto em inglês. regiao: br ou mundo. continente (só quando regiao é mundo, obrigatório): eu Europa, na América do Norte, al América Latina, as Ásia, af África, oc Oceania; sem ele a vaga só aparece em Tudo. tipo: emprego, concurso, bolsa. modo: remoto, hibrido, presencial. Não inventar salário, visto nem prazo: se a página não diz, o campo fica de fora.",
- "atualizado": "2026-12-28",
+ "atualizado": "2026-12-29",
  "areas_lista": [
   {
    "id": "geo",
@@ -42,24 +42,25 @@
    "local": "Brasília, DF",
    "tipo": "concurso",
    "areas": [
+    "ambiental",
     "geo"
    ],
-   "titulo": "Analista de Planejamento Urbano: Geoprocessamento e Geografia",
-   "titulo_en": "Urban Planning Analyst: Geoprocessing and Geography",
+   "titulo": "Analista de Planejamento Urbano: engenharias, Arquitetura, Agronomia, Geografia, Geologia, Geoprocessamento e técnicos",
+   "titulo_en": "Urban Planning Analyst: engineering, Architecture, Agronomy, Geography, Geology, Geoprocessing and technicians",
    "empregador": "Governo do Distrito Federal (SEEC)",
    "empregador_en": "Federal District Government (SEEC)",
-   "paga": "R$ 11.433,75 por mês, 40 h",
-   "paga_en": "R$ 11,433.75 a month, 40 h/week",
-   "pede": "Geoprocessamento: graduação em Geografia ou tecnólogo em Geoprocessamento",
-   "pede_en": "Geoprocessing: degree in Geography or a technologist degree in Geoprocessing",
+   "paga": "R$ 11.433,75 (especialista) ou R$ 7.122,26 (técnico) por mês, 40 h",
+   "paga_en": "R$ 11,433.75 (specialist) or R$ 7,122.26 (technician) a month, 40 h/week",
+   "pede": "Especialista: graduação da área e registro no conselho. Técnico: curso técnico da área e graduação em qualquer curso",
+   "pede_en": "Specialist: degree in the field and professional registration. Technician: technical course in the field plus any degree",
    "abre": "2027-01-14",
    "prazo": "2027-02-05",
-   "obs": "Geoprocessamento: 2 vagas + 12 de reserva. Geografia: 4 + 8. Prova em 25/04/2027.",
-   "obs_en": "Geoprocessing: 2 posts + 12 on the reserve list. Geography: 4 + 8. Exam on 25 April 2027, in Portuguese.",
+   "obs": "217 vagas: 34 Arquitetura, 34 Eng. Civil, 10 Agronomia, 5 Eng. Ambiental, 4 Geografia, 3 Eng. Florestal, 3 Agrimensura, 2 Geoprocessamento, 2 Geologia, 19 técnico em topografia e outras. Prova em 25/04/2027.",
+   "obs_en": "217 posts: 34 Architecture, 34 Civil Eng., 10 Agronomy, 5 Environmental Eng., 4 Geography, 3 Forestry, 3 Surveying, 2 Geoprocessing, 2 Geology, 19 topography technicians and others. Exam on 25 April 2027, in Portuguese.",
    "link": "https://www.consulpam.com.br/",
    "fonte": "Edital (Consulpam) e Direção Concursos",
    "entrou": "2026-12-21",
-   "conferido": "2026-12-28"
+   "conferido": "2026-12-29"
   },
   {
    "id": "cetesb-2026",
@@ -73,21 +74,21 @@
     "ambiental",
     "geo"
    ],
-   "titulo": "Analista Ambiental: Geografia, Biologia, Geologia, engenharias e outras",
-   "titulo_en": "Environmental Analyst: Geography, Biology, Geology, engineering and others",
+   "titulo": "Analista Ambiental: engenharias, Biologia, Química, Geografia, Geologia, Agronomia e outras",
+   "titulo_en": "Environmental Analyst: engineering, Biology, Chemistry, Geography, Geology, Agronomy and others",
    "empregador": "CETESB",
    "empregador_en": "CETESB, São Paulo environmental agency",
-   "paga": "Geografia: R$ 8.971,98 por mês",
-   "paga_en": "Geography post: R$ 8,971.98 a month",
-   "pede": "Geografia: bacharelado, CREA ativo e CNH B",
-   "pede_en": "Geography post: bachelor's degree, active CREA registration and driving licence",
+   "paga": "R$ 8.971,98 (Biologia, Geografia, Oceanografia) ou R$ 12.023,52 (engenharias, Geologia, Química) por mês",
+   "paga_en": "R$ 8,971.98 (Biology, Geography, Oceanography) or R$ 12,023.52 (engineering, Geology, Chemistry) a month",
+   "pede": "Graduação da área, registro no conselho (menos Oceanografia) e CNH B",
+   "pede_en": "Degree in the field, professional registration (except Oceanography) and driving licence",
    "prazo": "2027-01-11",
-   "obs": "107 vagas no total, 4 para Geografia. Prova em 07/03/2027.",
-   "obs_en": "107 posts in total, 4 for Geography. Exam on 7 March 2027, in Portuguese.",
+   "obs": "107 vagas: 22 Eng. Ambiental, 13 Biologia, 8 Química, 4 Geografia, 3 Geologia, 3 Agronomia, 3 técnico em meio ambiente e outras. Prova em 07/03/2027.",
+   "obs_en": "107 posts: 22 Environmental Eng., 13 Biology, 8 Chemistry, 4 Geography, 3 Geology, 3 Agronomy, 3 environmental technicians and others. Exam on 7 March 2027, in Portuguese.",
    "link": "https://www.concursosfcc.com.br/",
    "fonte": "Edital (FCC) e Direção Concursos",
    "entrou": "2026-12-21",
-   "conferido": "2026-12-27"
+   "conferido": "2026-12-29"
   },
   {
    "id": "wri-restaura",
