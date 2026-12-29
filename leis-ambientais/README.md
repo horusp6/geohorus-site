@@ -66,3 +66,11 @@ Responsável técnico: Paulo Santos Neto, geógrafo · GEO HORUS · geohorus.com
 - Junta as 520 resoluções do `conama.json` que têm link (6 sem link ficam de fora).
 - "Sem revogação registrada" não quer dizer "em vigor". Quando a norma está no mapa, aparece também a situação da base.
 - Refazer: scripts fora do repo (`tools/indice/senado.py` → `filtrar.py` → `extra.py` → `montar.py`).
+
+## Cores e jeitos de ver (29/12/2026, só na branch)
+
+- Botão "🎨 Cores" e seletor "Pintar por" na Rede: pintar o mapa, a árvore e a rede por **tema**, **o que já li** (não li / li alguns artigos / lida / entendida), **quantas vezes revisei** (0, 1, 2, 3+) ou **nota no simulado** (últimas 10 perguntas de cada lei: <50%, 50–79%, ≥80%).
+- Cada tema e cada nível pode ter a cor trocada (input de cor); "Voltar às cores originais".
+- Legenda com quantas leis há em cada nível; "Visão geral" em Meus estudos com barras por modo.
+- Ficha da lei: botão "🔁 Revisei hoje" (uma por dia, toca de novo para desfazer). Painel da rede mostra o estudo da lei.
+- Dados novos no localStorage: `EST.rev` (datas das revisões), `EST.simLei` (acertos por lei), `EST.cor` (modo e cores). Entram no "Baixar/Restaurar meus estudos" (restauração só aceita cor #rrggbb e leis da base).

@@ -417,6 +417,25 @@ abbr.def{text-decoration:underline dotted 2px;text-underline-offset:3px;text-dec
  .ferr:has(.lk.on) .lk:not(.on){display:none}
  .b.ativo .ferr .lk{display:inline-block!important}
 }
+
+/* cores pelo estudo */
+.leg-est{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--ink);align-items:center;margin-top:6px;padding:6px 10px;background:#F4F8F7;border:1px solid #D5E0DE;border-radius:10px}
+.leg-est span{display:inline-flex;align-items:center;gap:6px}
+.leg-est .lnk{margin-left:auto}
+.sw-est{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.cor-grade{display:grid;gap:6px;margin:6px 0 10px}
+.cor-lin{display:flex;align-items:center;gap:10px;padding:6px 8px;border:1px solid #E1E9E7;border-radius:10px;cursor:pointer}
+.cor-lin input[type=color]{width:40px;height:32px;border:0;padding:0;background:none;cursor:pointer}
+.cor-lin small{margin-left:auto}
+.pf-op.on{border-color:#0B5560;background:#E4F1EE}
+.rp-est{font-size:12.5px;margin:4px 0 6px;opacity:.9}
+.rd-cor{display:flex;align-items:center;gap:6px}
+.rd-cor select{font:inherit;font-size:12.5px;padding:3px 6px;border-radius:8px;color:#10292C;background:#fff;border:1px solid #9FCFC6}
+.vg-est{display:grid;gap:8px;margin:6px 0}
+.vg-lin{display:grid;gap:4px;text-align:left;border:1px solid #D5E0DE;background:#fff;border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;color:#10292C}
+.vg-lin small{color:#566563;font-size:12px}
+.vg-barra{display:flex;height:12px;border-radius:6px;overflow:hidden;background:#E5ECEA}
+.vg-barra i{display:block;height:100%}
 </style></head><body>
 <header class="capa"><div class="dentro">
  <div class="marca"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="19" r="2"/><path d="M6 6l4 4M18 6l-4 4M6 18l4-4M18 18l-4-4"/></svg>GEO HORUS · PROTÓTIPO</div>
@@ -432,6 +451,7 @@ abbr.def{text-decoration:underline dotted 2px;text-underline-offset:3px;text-dec
   <button class="bt" id="btnFoco" title="Escolher o seu foco">⭐ <span class="txt-longo">Meu </span>foco</button>
   <button class="bt" id="btnEstudo" title="Leis lidas e acompanhadas">📚 Meus estudos</button>
   <button class="bt" id="btnSimulado" title="Simulado com o que você marcou como lido ou entendido">🎯 Simulado</button>
+  <button class="bt" id="btnCores" title="Pintar o mapa e a rede pelo tema ou pelo seu estudo, e escolher as cores">🎨 Cores</button>
   <button class="bt" id="btnConama" title="Catálogo completo das resoluções do CONAMA">📜 <span class="txt-longo">Todas do </span>CONAMA</button>
   <button class="bt forte" id="btnHier" title="Como uma lei se sobrepõe à outra">⚖ <span class="txt-longo">Quem vale mais?</span><span class="txt-curto">Hierarquia</span></button>
   <div class="filtros" id="filtros">
@@ -445,6 +465,7 @@ abbr.def{text-decoration:underline dotted 2px;text-underline-offset:3px;text-dec
  </div>
  <div class="chips" id="chips" aria-label="Assuntos"></div>
  <div class="legenda" id="legenda" aria-hidden="true"></div>
+ <div class="leg-est" id="legEstudo" hidden aria-live="polite"></div>
 </div></div>
 <main class="palco">
  <div id="mapa" aria-label="Mapa mental das normas">
@@ -462,6 +483,7 @@ abbr.def{text-decoration:underline dotted 2px;text-underline-offset:3px;text-dec
    <label><input type="checkbox" id="oArts"> <i class="ln tr"></i>Entre artigos</label>
    <label><input type="checkbox" id="oArvore"> <i class="ln fn"></i>Lei-mãe (da árvore)</label>
    <label><input type="checkbox" id="oNomes"> Nomes das leis</label>
+   <label class="rd-cor">Pintar por <select id="rCorModo" aria-label="Pintar a rede por"><option value="tema">Tema</option><option value="leitura">O que já li</option><option value="revisao">Revisões</option><option value="simulado">Nota no simulado</option></select></label>
    <p class="rd-como">● federal &nbsp;◯ estadual &nbsp;◌ revogada<br>Tamanho = quantas ligações</p>
   </details>
   <div class="rd-dica" id="rdDica" hidden></div>
