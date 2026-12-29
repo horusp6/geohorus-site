@@ -41,7 +41,8 @@
   ['ent', 'arts', 'notas'].forEach((k) => { if (!EST[k] || typeof EST[k] !== 'object') EST[k] = {}; }); // entendidas, marcas por artigo, anotações
   if (!Array.isArray(EST.sims)) EST.sims = []; // histórico de simulados
   const salvar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(EST)); } catch (e) { } };
-  const hojeISO = () => new Date().toISOString().slice(0, 10);
+  // data LOCAL (no Brasil o dia não pode virar às 21h, como acontecia com a data em UTC)
+  const hojeISO = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   // data da última mudança conhecida da norma (alteração mais recente, revogação ou a própria data)
   function ultimaMudanca(n) {
     let d = n.data || '';
@@ -1067,22 +1068,24 @@
     // nomes dos grupos
     const fonte = 'system-ui, -apple-system, Segoe UI, sans-serif';
     const algumEstudo = Object.keys(EST.lidas).length + Object.keys(EST.ent).length > 0;
+    // nomes dos temas: calculados antes (para os nomes das leis desviarem deles) e desenhados por cima, no fim
+    const ocup = [], rotTemas = [], fonteTema = `700 ${CEL() ? 11 : 12}px ${fonte}`;
     if (REDE.halos && !REDE.isolar) {
-      g.textAlign = 'center'; g.textBaseline = 'bottom'; g.font = `700 ${CEL() ? 11 : 12}px ${fonte}`;
+      g.font = fonteTema;
       REDE.halos.forEach((h) => {
         const sx = REDE.x + h.x * k, sy = REDE.y + (h.y - h.r) * k + 14;
-        g.globalAlpha = foco ? 0.35 : 0.95; g.fillStyle = h.cor;
-        if (REDE.tema === 'escuro') g.fillStyle = clarear(h.cor);
+        let cor = REDE.tema === 'escuro' ? clarear(h.cor) : h.cor;
         const pg = algumEstudo ? progressoTema(h.tm) : null;
         const tx = (TEMA[h.tm] ? TEMA[h.tm].nome.toUpperCase() : h.tm) + (pg && pg.pct ? ` · ${pg.pct}%` + (pg.selo ? ' ★' : '') : ''), tw = g.measureText(tx).width;
-        if (pg && pg.pct === 100) g.fillStyle = REDE.tema === 'escuro' ? '#FFE08A' : '#8A6200';
-        g.fillText(tx, Math.max(tw / 2 + 6, Math.min(REDE.w - tw / 2 - 6, sx)), sy);
+        if (pg && pg.pct === 100) cor = REDE.tema === 'escuro' ? '#FFE08A' : '#8A6200';
+        const x = Math.max(tw / 2 + 6, Math.min(REDE.w - tw / 2 - 6, sx));
+        rotTemas.push({ tx, x, y: sy, cor });
+        if (!foco) ocup.push([x - tw / 2 - 4, sy - 16, x + tw / 2 + 4, sy + 3]);
       });
     }
     // nomes das leis: os mais importantes primeiro, sem encavalar
     const perto = (no) => foco && (no.id === foco.id || foco.viz.has(no.id));
     const prio = (no) => (foco && no.id === foco.id ? 1e6 : 0) + (perto(no) ? 1e5 : 0) + (achou && achou.has(no.id) ? 1e4 : 0) + no.grau;
-    const ocup = [];
     g.textAlign = 'center'; g.textBaseline = 'top';
     REDE.nos.slice().sort((a, b) => prio(b) - prio(a)).forEach((no) => {
       const pp = perto(no);
@@ -1101,6 +1104,11 @@
       ocup.push(r);
       g.globalAlpha = 1; g.lineJoin = 'round'; g.lineWidth = 4; g.strokeStyle = pal.contorno; g.strokeText(txt, sx, sy);
       g.fillStyle = pal.texto; g.fillText(txt, sx, sy);
+    });
+    g.textAlign = 'center'; g.textBaseline = 'bottom'; g.font = fonteTema; g.lineJoin = 'round';
+    rotTemas.forEach((r) => {
+      g.globalAlpha = foco ? 0.35 : 1; g.lineWidth = 4; g.strokeStyle = pal.contorno; g.strokeText(r.tx, r.x, r.y);
+      g.fillStyle = r.cor; g.fillText(r.tx, r.x, r.y);
     });
     g.globalAlpha = 1;
   }

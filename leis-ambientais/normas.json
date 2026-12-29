@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-26",
+ "atualizado": "2026-12-29",
  "versao": "prototipo-1",
  "aviso": "Protótipo: leis federais ambientais principais, resoluções do CONAMA mais usadas e leis estaduais de AL, PE, PB, SE e RN. Lista-mãe: base de legislação da GEO HORUS (15/12/2026), ampliada em 19, 20 e 26/12/2026 com textos da Câmara dos Deputados, do Senado, do CONAMA e de órgãos e assembleias estaduais. O que tem ⚠️ ainda não foi conferido no Planalto ou no Diário Oficial. Sempre leia o texto oficial antes de citar.",
  "temas": [
@@ -679,8 +679,8 @@
    ],
    "link": "https://www2.ima.al.gov.br/wp-content/uploads/2025/10/Instrucao-Normativa-No-02.2023-Dispoe-sobre-Cadastro-Ambiental-Rural-CAR-1.pdf",
    "conferido": {
-    "quando": "2026-12-15",
-    "onde": "IMA/AL (base GEO HORUS)"
+    "quando": "2026-12-29",
+    "onde": "PDF oficial do IMA/AL (texto lido em 29/12/2026)"
    },
    "porque_ligacao": "O Código Florestal manda União, estados e DF implantarem os Programas de Regularização Ambiental (art. 59), e a Constituição dá aos estados competência para suplementar as normas gerais federais (art. 24, § 2º). Por isso o IMA/AL detalha o CAR e o PRA em Alagoas. O estado não reescreve a lei federal: completa a regra geral para o seu território.",
    "resumo": "Regras do CAR em Alagoas e criação do PRA estadual, com os procedimentos gerais. O recurso em 2ª instância vai ao CEPRAM (art. 53)."
@@ -704,10 +704,10 @@
     "car",
     "pra"
    ],
-   "link": "https://legis.alepe.pe.gov.br/",
+   "link": "https://legis.alepe.pe.gov.br/texto.aspx?id=28177&tipo=TEXTOATUALIZADO",
    "conferido": {
-    "quando": "2026-12-15",
-    "onde": "Alepe (base GEO HORUS)"
+    "quando": "2026-12-29",
+    "onde": "ALEPE (texto atualizado)"
    },
    "porque_ligacao": "O Código Florestal manda os estados implantarem os PRAs (art. 59) e a Constituição dá aos estados competência suplementar (art. 24, § 2º). Por isso Pernambuco regulamenta o CAR e o PRA no estado, completando a regra geral federal.",
    "resumo": "Regras do CAR e do PRA em Pernambuco."
@@ -1133,7 +1133,7 @@
     "mata-atlantica",
     "restauracao"
    ],
-   "link": "https://snif.florestal.gov.br/pt-br/legislacao-florestal/461-resolucoes-do-conselho-nacional-do-meio-ambiente",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=135",
    "conferido": {
     "quando": "2026-12-15",
     "onde": "SNIF/SFB (base GEO HORUS)"
@@ -1159,7 +1159,7 @@
    "assuntos": [
     "mata-atlantica"
    ],
-   "link": "https://snif.florestal.gov.br/pt-br/legislacao-florestal/461-resolucoes-do-conselho-nacional-do-meio-ambiente",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=519",
    "conferido": {
     "quando": "2026-12-15",
     "onde": "SNIF/SFB (base GEO HORUS)"
@@ -1185,7 +1185,7 @@
     "mata-atlantica",
     "restauracao"
    ],
-   "link": "https://snif.florestal.gov.br/pt-br/legislacao-florestal/461-resolucoes-do-conselho-nacional-do-meio-ambiente",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=169",
    "conferido": {
     "quando": "2026-12-15",
     "onde": "SNIF/SFB (base GEO HORUS)"
@@ -1212,7 +1212,7 @@
     "mata-atlantica",
     "restauracao"
    ],
-   "link": "https://snif.florestal.gov.br/pt-br/legislacao-florestal/461-resolucoes-do-conselho-nacional-do-meio-ambiente",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=172",
    "conferido": {
     "quando": "2026-12-15",
     "onde": "SNIF/SFB (base GEO HORUS)"
@@ -1322,8 +1322,8 @@
    ],
    "link": "https://www.planalto.gov.br/ccivil_03/leis/l9605.htm",
    "conferido": {
-    "quando": "2026-12-15",
-    "onde": "Planalto"
+    "quando": "2026-12-29",
+    "onde": "Planalto e Câmara dos Deputados"
    },
    "alteracoes": [
     {
@@ -1331,9 +1331,15 @@
      "data": "2024-07-31",
      "o_que": "Nova redação do art. 41 (incêndio em qualquer vegetação, não só mata ou floresta).",
      "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14944.htm"
+    },
+    {
+     "norma": "Lei 15.587/2026",
+     "data": "2026-12-15",
+     "o_que": "Muda os crimes contra a fauna: penas maiores no art. 29, novo art. 29-A (comércio e tráfico de animais), revoga o art. 31 e acrescenta parágrafos ao art. 32.",
+     "link": "https://www2.camara.leg.br/legin/fed/lei/1998/lei-9605-12-fevereiro-1998-365397-normaatualizada-pl.html"
     }
    ],
-   "pendente": "Outras alterações ainda não listadas aqui.",
+   "pendente": "⚠️ Arts. 29 a 32 atualizados pelo texto da Câmara dos Deputados com a Lei 15.587, de 15/12/2026 (o texto do Planalto que tínhamos era anterior). Confira no Planalto antes de citar. Outras alterações podem não estar listadas aqui.",
    "versoes": [
     {
      "dispositivo": "Crime de incêndio (art. 41)",
@@ -1537,7 +1543,7 @@
    "assuntos": [
     "licenciamento"
    ],
-   "link": "https://conama.mma.gov.br/atos-normativos-sistema",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=745",
    "conferido": {
     "quando": "2026-12-15",
     "onde": "base de legislação da GEO HORUS"
@@ -1562,7 +1568,7 @@
    "assuntos": [
     "licenciamento"
    ],
-   "link": "https://conama.mma.gov.br/atos-normativos-sistema",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=237",
    "conferido": {
     "quando": "2026-12-15",
     "onde": "base de legislação da GEO HORUS"
@@ -1588,7 +1594,7 @@
     "licenciamento",
     "uc-snuc"
    ],
-   "link": "https://conama.mma.gov.br/atos-normativos-sistema",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=622",
    "conferido": {
     "quando": "2026-12-15",
     "onde": "base de legislação da GEO HORUS"
@@ -1613,7 +1619,7 @@
     "licenciamento",
     "uc-snuc"
    ],
-   "link": "https://www.lex.com.br/resolucao-conama-no-508-de-29-de-julho-de-2025/",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=838",
    "conferido": {
     "quando": "2026-12-15",
     "onde": "base de legislação da GEO HORUS"
@@ -1638,7 +1644,7 @@
    "assuntos": [
     "licenciamento"
    ],
-   "link": "https://conama.mma.gov.br/atos-normativos-sistema",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=670",
    "conferido": {
     "quando": "2026-12-15",
     "onde": "base de legislação da GEO HORUS"
@@ -1652,22 +1658,22 @@
    "apelido": "Enquadramento do licenciamento em Alagoas",
    "tipo": "Resolução CEPRAM",
    "numero": "01/2024",
-   "data": "2024",
+   "data": "2024-05-14",
    "esfera": "estadual",
    "uf": [
     "AL"
    ],
-   "ementa": "Enquadramento das atividades no licenciamento estadual (porte e potencial poluidor); base da LAC (IMA+).",
+   "ementa": "Altera a Resolução 10/2018 que define os procedimentos dos processos de licenciamento de competência estadual, aprova a Listagem das Atividades Consideradas Potencialmente Causadoras de Degradação Ambiental passíveis de licenciamento ambiental pelo IMA/AL, e dá outras providências.",
    "situacao": "vigente",
    "assuntos": [
     "licenciamento"
    ],
-   "link": "https://www2.ima.al.gov.br/",
+   "link": "https://diario.imprensaoficial.al.gov.br/apinova/api/editions/viewPdf/49940",
    "conferido": {
-    "quando": "2026-12-15",
-    "onde": "base de legislação da GEO HORUS"
+    "quando": "2026-12-29",
+    "onde": "Diário Oficial do Estado de Alagoas, 04/06/2024"
    },
-   "pendente": "Data exata do dia e mês a conferir; adequação à Lei 15.190 a conferir (base de legislação da GEO HORUS).",
+   "pendente": "Aprovada pelo CEPRAM em 14/05/2024 e publicada no Diário Oficial de AL (republicada por incorreção em 04/06/2024, p. 32-33). Os anexos (lista de atividades e roteiros dos estudos) estão só no PDF do Diário Oficial. Adequação à Lei 15.190/2025 (licenciamento) a conferir.",
    "resumo": "Enquadra as atividades no licenciamento de Alagoas por porte e potencial poluidor. É a base da LAC no IMA+."
   },
   {
@@ -1687,12 +1693,12 @@
    "assuntos": [
     "licenciamento"
    ],
-   "link": "https://www.normasbrasil.com.br/norma/decreto-41560-2021-pb_420581.html",
+   "link": "https://auniao.pb.gov.br/servicos/doe/2021/setembro/diario-oficial-22-09-2021.pdf",
    "conferido": {
-    "quando": "2026-12-15",
-    "onde": "base de legislação da GEO HORUS"
+    "quando": "2026-12-29",
+    "onde": "Diário Oficial do Estado da Paraíba"
    },
-   "pendente": "Link da base é de site privado; trocar pelo DOE-PB.",
+   "pendente": "⚠️ Texto da republicação por incorreção no Diário Oficial da Paraíba de 22/09/2021 (a primeira publicação, de 28/08/2021, tinha erros). Não conferi se houve alterações depois; confira antes de citar.",
    "resumo": "Licenciamento ambiental feito pelo governo da Paraíba (Lei 4.335/1981)."
   },
   {
@@ -1713,19 +1719,18 @@
     "licenciamento",
     "sisnama"
    ],
-   "link": "https://www.normasbrasil.com.br/norma/lei-complementar-272-2004-rn_152206.html",
+   "link": "https://www.al.rn.leg.br/storage/legislacao/2019/07/12/9e549d2e5f3ecdace24a5d37d934857a.pdf",
    "conferido": {
-    "quando": "2026-12-15",
-    "onde": "base de legislação da GEO HORUS"
+    "quando": "2026-12-29",
+    "onde": "Assembleia Legislativa do RN (PDF)"
    },
-   "pendente": "Link da base é de site privado; trocar pelo DOE-RN.",
+   "pendente": "⚠️ Texto original (republicado por incorreção). Foi alterada depois, entre outras, pelas Leis Complementares 291/2005 e 336/2006; confira a redação atual antes de citar. As tabelas de preços das licenças (anexos) estão só no PDF.",
    "resumo": "Política e Sistema Estadual do Meio Ambiente do Rio Grande do Norte; o licenciamento é feito pelo IDEMA.",
    "alteracoes": [
     {
      "data": "2008-12-26",
      "norma": "Lei Complementar estadual 380/2008",
-     "o_que": "altera a LC 272/2004 (inclusive o nome do IDEMA)",
-     "link": "https://www.normasbrasil.com.br/norma/lei-complementar-380-2008-rn_152540.html"
+     "o_que": "altera a LC 272/2004 (inclusive o nome do IDEMA) (⚠️ não achei o texto desta lei complementar em site oficial; confira na Assembleia do RN)"
     }
    ]
   },
@@ -1749,7 +1754,7 @@
     "rios",
     "car"
    ],
-   "link": "https://conama.mma.gov.br/atos-normativos-sistema",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=298",
    "conferido": {
     "quando": "2026-12-26",
     "onde": "PDF oficial do CONAMA (302 e 303) e Diário Oficial da União (alterações da 521)"
@@ -1863,7 +1868,7 @@
    "assuntos": [
     "app"
    ],
-   "link": "https://conama.mma.gov.br/atos-normativos-sistema",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=480",
    "conferido": {
     "quando": "2026-12-15",
     "onde": "base de legislação da GEO HORUS"
@@ -1889,7 +1894,7 @@
     "app",
     "restauracao"
    ],
-   "link": "https://conama.mma.gov.br/atos-normativos-sistema",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=625",
    "conferido": {
     "quando": "2026-12-15",
     "onde": "base de legislação da GEO HORUS"
@@ -1914,12 +1919,13 @@
    "assuntos": [
     "restauracao"
    ],
-   "link": "https://www.gov.br/ibama/pt-br/acesso-a-informacao/legislacao",
+   "link": "https://www.ibama.gov.br/component/legislacao/?view=legislacao&legislacao=139412",
    "conferido": {
-    "quando": "2026-12-15",
-    "onde": "base de legislação da GEO HORUS"
+    "quando": "2026-12-29",
+    "onde": "página de legislação do Ibama"
    },
-   "resumo": "Como fazer, analisar e acompanhar o PRAD (Projeto de Recuperação de Área Degradada ou Alterada)."
+   "resumo": "Como fazer, analisar e acompanhar o PRAD (Projeto de Recuperação de Área Degradada ou Alterada).",
+   "pendente": "⚠️ Texto da página de legislação do Ibama, que avisa não substituir a versão certificada (Diário Oficial). As tabelas dos anexos aparecem em linhas, com as colunas separadas por |. Não conferi se houve alterações depois; confira antes de citar."
   },
   {
    "id": "F-064",
@@ -1962,12 +1968,13 @@
    "assuntos": [
     "car"
    ],
-   "link": "https://www.gov.br/car/pt-br/central-de-conteudo",
+   "link": "https://car.gov.br/leis/IN_CAR.pdf",
    "conferido": {
-    "quando": "2026-12-15",
-    "onde": "base de legislação da GEO HORUS"
+    "quando": "2026-12-29",
+    "onde": "PDF do site do CAR"
    },
-   "resumo": "Procedimentos para operar o SICAR e o CAR: definições, inscrição e retificação."
+   "resumo": "Procedimentos para operar o SICAR e o CAR: definições, inscrição e retificação.",
+   "pendente": "⚠️ Texto do PDF publicado no site do CAR (car.gov.br), com data de 6 de maio de 2014. Não comparei com o Diário Oficial da União nem conferi se houve alterações depois; confira antes de citar."
   },
   {
    "id": "PE-106",
@@ -1986,12 +1993,13 @@
    "assuntos": [
     "pra"
    ],
-   "link": "https://www2.cprh.pe.gov.br/",
+   "link": "https://www2.cprh.pe.gov.br/wp-content/uploads/2021/01/Instrucao-Normativa-CPRH-04_2017.pdf",
    "conferido": {
-    "quando": "2026-12-15",
-    "onde": "base de legislação da GEO HORUS"
+    "quando": "2026-12-29",
+    "onde": "PDF oficial da CPRH"
    },
-   "resumo": "Definições usadas pela CPRH no PRA de Pernambuco."
+   "resumo": "Definições usadas pela CPRH no PRA de Pernambuco.",
+   "pendente": "Os anexos (modelo de requerimento, termo de referência do PRADA e listas de espécies nativas e exóticas) estão só no PDF da CPRH."
   },
   {
    "id": "RN-118",
@@ -2011,7 +2019,7 @@
     "mata-atlantica",
     "flora"
    ],
-   "link": "https://snif.florestal.gov.br/pt-br/legislacao-florestal/461-resolucoes-do-conselho-nacional-do-meio-ambiente",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=173",
    "conferido": {
     "quando": "2026-12-15",
     "onde": "base de legislação da GEO HORUS"
@@ -2036,7 +2044,7 @@
     "mata-atlantica",
     "flora"
    ],
-   "link": "https://www.normasbrasil.com.br/norma/resolucao-391-2007_105852.html",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=525",
    "conferido": {
     "quando": "2026-12-15",
     "onde": "base de legislação da GEO HORUS"
@@ -2062,7 +2070,7 @@
     "mata-atlantica",
     "flora"
    ],
-   "link": "https://snif.florestal.gov.br/pt-br/legislacao-florestal/461-resolucoes-do-conselho-nacional-do-meio-ambiente",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=175",
    "conferido": {
     "quando": "2026-12-15",
     "onde": "base de legislação da GEO HORUS"
@@ -2124,23 +2132,23 @@
    "rel": "aplica em Alagoas",
    "apelido": "APA de Murici",
    "tipo": "Lei estadual (AL)",
-   "numero": "5.904",
-   "data": "1997",
+   "numero": "5.907",
+   "data": "1997-03-14",
    "esfera": "estadual",
    "uf": [
     "AL"
    ],
-   "ementa": "Cria a Área de Proteção Ambiental (APA) de Murici.",
+   "ementa": "Dispõe sobre a criação da Área de Proteção Ambiental de Murici, Colônia de Leopoldina, Ibateguara, Novo Lino, Joaquim Gomes, União dos Palmares, Branquinha, Messias e São José da Laje.",
    "situacao": "vigente",
    "assuntos": [
     "uc-snuc"
    ],
-   "link": "https://www2.ima.al.gov.br/legislacao/leis-estaduais",
+   "link": "https://www2.ima.al.gov.br/wp-content/uploads/legislacao/leis-estaduais/Lei%20n.%205904-97%20-%20APA%20de%20Murici.pdf",
    "conferido": {
-    "quando": "2026-12-15",
-    "onde": "base de legislação da GEO HORUS"
+    "quando": "2026-12-29",
+    "onde": "PDF do IMA/AL (lido na imagem)"
    },
-   "pendente": "Dia e mês a conferir (a base de legislação da GEO HORUS traz só o ano).",
+   "pendente": "⚠️ Texto transcrito por leitura de imagem do PDF digitalizado do IMA/AL e conferido com a imagem. O arquivo do IMA se chama \"Lei n. 5904-97\", mas o texto impresso diz Lei nº 5.907, de 14 de março de 1997 (o número foi corrigido aqui). O Anexo Único (memorial descritivo da demarcação) está só no PDF.",
    "resumo": "Cria a Área de Proteção Ambiental (APA) de Murici."
   },
   {
@@ -2160,12 +2168,12 @@
    "assuntos": [
     "agua"
    ],
-   "link": "https://cnrh.mdr.gov.br/",
+   "link": "https://www.gov.br/mdr/pt-br/assuntos/seguranca-hidrica/cnrh/deliberacoes-cnrh-1/resolucoes/resolucao_16-alterada.pdf",
    "conferido": {
-    "quando": "2026-12-15",
-    "onde": "base de legislação da GEO HORUS"
+    "quando": "2026-12-29",
+    "onde": "gov.br/mdr (CNRH)"
    },
-   "pendente": "Número e data seguros (base de legislação da GEO HORUS); texto e alterações ainda a reler antes de citar.",
+   "pendente": "Texto com as alterações (inclui a Resolução CNRH 225/2021), publicado pelo Ministério da Integração e do Desenvolvimento Regional.",
    "resumo": "Critérios gerais para conceder outorga de direito de uso da água."
   },
   {
@@ -2187,10 +2195,10 @@
    ],
    "link": "https://progestao.ana.gov.br/panorama-dos-estados/al/lei-no5-965-97_al.pdf",
    "conferido": {
-    "quando": "2026-12-15",
-    "onde": "base de legislação da GEO HORUS"
+    "quando": "2026-12-29",
+    "onde": "PDF da ANA (Progestão)"
    },
-   "pendente": "Conferir alterações (base de legislação da GEO HORUS).",
+   "pendente": "⚠️ Texto original de 1997, na cópia publicada pela ANA. Pode ter tido mudanças depois; confira antes de citar.",
    "resumo": "Política de Recursos Hídricos de Alagoas; a outorga é feita pela SEMARH."
   },
   {
@@ -2200,7 +2208,7 @@
    "apelido": "Política de Recursos Hídricos da Paraíba",
    "tipo": "Lei estadual (PB)",
    "numero": "6.308",
-   "data": "1996",
+   "data": "1996-07-02",
    "esfera": "estadual",
    "uf": [
     "PB"
@@ -2210,12 +2218,12 @@
    "assuntos": [
     "agua"
    ],
-   "link": "https://transparencia.pb.gov.br/conselhos-estaduais/conselho-estadual-de-recursos-hidricos/legislacao/lei-no-6-308-96-politica-estadual-atualizada.pdf",
+   "link": "https://www.aesa.pb.gov.br/assets/uploads/2024/09/lei_E_11.pdf",
    "conferido": {
-    "quando": "2026-12-15",
-    "onde": "base de legislação da GEO HORUS"
+    "quando": "2026-12-29",
+    "onde": "PDF da AESA (Governo da Paraíba)"
    },
-   "pendente": "Dia e mês a conferir (a base traz só o ano).",
+   "pendente": "⚠️ Texto atualizado publicado pela AESA (alterações de 1997, 2001, 2007 e 2011). Não confirmei se houve mudança depois disso; confira antes de citar.",
    "resumo": "Política de Recursos Hídricos da Paraíba; a outorga é feita pela AESA."
   },
   {
@@ -2261,12 +2269,12 @@
     "crimes",
     "pra"
    ],
-   "link": "https://www.gov.br/ibama/pt-br/acesso-a-informacao/legislacao",
+   "link": "https://www.ibama.gov.br/component/legislacao/?view=legislacao&legislacao=134147",
    "conferido": {
-    "quando": "2026-12-15",
-    "onde": "base de legislação da GEO HORUS"
+    "quando": "2026-12-29",
+    "onde": "página do Ibama e Diário Oficial da União"
    },
-   "pendente": "Vigência a conferir (base de legislação da GEO HORUS).",
+   "pendente": "⚠️ Artigos da página de legislação do Ibama; o anexo foi refeito pelo Diário Oficial da União (07/08/2014), porque na página do Ibama ele está embaralhado. Não conferi se houve alterações depois; confira antes de citar.",
    "resumo": "Suspende sanções por supressão de vegetação feita antes de 22/07/2008 quando o dono adere ao PRA."
   },
   {
@@ -3007,12 +3015,12 @@
    "assuntos": [
     "residuos"
    ],
-   "link": "https://legis.senado.leg.br/norma/35443315",
+   "link": "https://www2.camara.leg.br/legin/fed/decret/2022/decreto-10936-12-janeiro-2022-792233-norma-pe.html",
    "conferido": {
-    "quando": "2026-12-20",
-    "onde": "Senado Federal (dados abertos)"
+    "quando": "2026-12-29",
+    "onde": "Câmara dos Deputados (legislação informatizada) e Senado (dados abertos)"
    },
-   "pendente": "⚠️ Só a ementa e a data (Senado, dados abertos). Texto ainda não copiado: abrir no Planalto."
+   "pendente": "⚠️ Texto da publicação original (Câmara dos Deputados): pode não ter as mudanças posteriores. Conferir no Planalto antes de citar."
   },
   {
    "id": "T-025",
@@ -3059,12 +3067,12 @@
    "assuntos": [
     "clima"
    ],
-   "link": "https://legis.senado.leg.br/norma/30711541",
+   "link": "https://www2.camara.leg.br/legin/fed/decret/2018/decreto-9578-22-novembro-2018-787358-norma-pe.html",
    "conferido": {
-    "quando": "2026-12-20",
-    "onde": "Senado Federal (dados abertos)"
+    "quando": "2026-12-29",
+    "onde": "Câmara dos Deputados (legislação informatizada) e Senado (dados abertos)"
    },
-   "pendente": "⚠️ Só a ementa e a data (Senado, dados abertos). Texto ainda não copiado: abrir no Planalto."
+   "pendente": "⚠️ Texto copiado da Câmara dos Deputados (texto atualizado). Conferir no Planalto antes de citar."
   },
   {
    "id": "T-031",
@@ -3085,12 +3093,12 @@
    "assuntos": [
     "clima"
    ],
-   "link": "https://legis.senado.leg.br/norma/39923461",
+   "link": "https://www2.camara.leg.br/legin/fed/lei/2024/lei-15042-11-dezembro-2024-796690-norma-pl.html",
    "conferido": {
-    "quando": "2026-12-20",
-    "onde": "Senado Federal (dados abertos)"
+    "quando": "2026-12-29",
+    "onde": "Câmara dos Deputados (legislação informatizada) e Senado (dados abertos)"
    },
-   "pendente": "⚠️ Só a ementa e a data (Senado, dados abertos). Texto ainda não copiado: abrir no Planalto."
+   "pendente": "⚠️ Texto copiado da Câmara dos Deputados (texto atualizado). Conferir no Planalto antes de citar."
   },
   {
    "id": "T-026",
@@ -3138,12 +3146,12 @@
    "assuntos": [
     "educacao"
    ],
-   "link": "https://legis.senado.leg.br/norma/404158",
+   "link": "https://www2.camara.leg.br/legin/fed/decret/2002/decreto-4281-25-junho-2002-459149-norma-pe.html",
    "conferido": {
-    "quando": "2026-12-20",
-    "onde": "Senado Federal (dados abertos)"
+    "quando": "2026-12-29",
+    "onde": "Câmara dos Deputados (legislação informatizada) e Senado (dados abertos)"
    },
-   "pendente": "⚠️ Só a ementa e a data (Senado, dados abertos). Texto ainda não copiado: abrir no Planalto."
+   "pendente": "⚠️ Texto da publicação original (Câmara dos Deputados): pode não ter as mudanças posteriores. Conferir no Planalto antes de citar."
   },
   {
    "id": "T-027",
@@ -3273,12 +3281,12 @@
     "pra",
     "car"
    ],
-   "link": "https://legis.senado.leg.br/norma/35622949",
+   "link": "https://www2.camara.leg.br/legin/fed/decret/2022/decreto-11015-29-marco-2022-792432-norma-pe.html",
    "conferido": {
-    "quando": "2026-12-20",
-    "onde": "Senado Federal (dados abertos)"
+    "quando": "2026-12-29",
+    "onde": "Câmara dos Deputados (legislação informatizada) e Senado (dados abertos)"
    },
-   "pendente": "⚠️ Só a ementa e a data (Senado, dados abertos). Texto ainda não copiado: abrir no Planalto."
+   "pendente": "⚠️ Texto da publicação original (Câmara dos Deputados): pode não ter as mudanças posteriores. Conferir no Planalto antes de citar."
   },
   {
    "id": "T-028",
@@ -3327,12 +3335,12 @@
    "assuntos": [
     "biodiversidade"
    ],
-   "link": "https://legis.senado.leg.br/norma/414666",
+   "link": "https://www2.camara.leg.br/legin/fed/decret/2016/decreto-8772-11-maio-2016-783077-norma-pe.html",
    "conferido": {
-    "quando": "2026-12-20",
-    "onde": "Senado Federal (dados abertos)"
+    "quando": "2026-12-29",
+    "onde": "Câmara dos Deputados (legislação informatizada) e Senado (dados abertos)"
    },
-   "pendente": "⚠️ Só a ementa e a data (Senado, dados abertos). Texto ainda não copiado: abrir no Planalto."
+   "pendente": "⚠️ Texto copiado da Câmara dos Deputados (texto atualizado). Conferir no Planalto antes de citar."
   },
   {
    "id": "T-035",
@@ -3461,12 +3469,12 @@
    "assuntos": [
     "costa"
    ],
-   "link": "https://legis.senado.leg.br/norma/408225",
+   "link": "https://www2.camara.leg.br/legin/fed/decret/2004/decreto-5300-7-dezembro-2004-535018-norma-pe.html",
    "conferido": {
-    "quando": "2026-12-20",
-    "onde": "Senado Federal (dados abertos)"
+    "quando": "2026-12-29",
+    "onde": "Câmara dos Deputados (legislação informatizada) e Senado (dados abertos)"
    },
-   "pendente": "⚠️ Só a ementa e a data (Senado, dados abertos). Texto ainda não copiado: abrir no Planalto."
+   "pendente": "⚠️ Texto da publicação original (Câmara dos Deputados): pode não ter as mudanças posteriores. Conferir no Planalto antes de citar."
   },
   {
    "id": "T-037",
@@ -4936,7 +4944,7 @@
    "apelido": "SUDEMA vira autarquia (PB)",
    "tipo": "Lei estadual (PB)",
    "numero": "6.757",
-   "data": "1999",
+   "data": "1999-07-08",
    "uf": [
     "PB"
    ],
@@ -4949,12 +4957,12 @@
    ],
    "link": "https://sapl.al.pb.leg.br/media/sapl/public/normajuridica/1999/6516/6516_texto_integral.pdf",
    "conferido": {
-    "quando": "2026-12-20",
-    "onde": "PDF da Assembleia Legislativa da Paraíba (sapl.al.pb.leg.br)"
+    "quando": "2026-12-29",
+    "onde": "PDF da Assembleia Legislativa da Paraíba (lido na imagem)"
    },
    "esfera": "estadual",
    "orgao": "Assembleia Legislativa / Governo da Paraíba",
-   "pendente": "⚠️ PDF digitalizado (imagem): só a ementa e a data foram copiadas; abrir o PDF para ler o texto. Vigência não conferida."
+   "pendente": "⚠️ Texto transcrito por leitura de imagem do PDF digitalizado da Assembleia Legislativa da Paraíba e conferido com a imagem. Se houver dúvida em algum trecho, confira no PDF. Publicada no DOE de 09/07/1999 e republicada por incorreção (art. 7º, VIII, da Lei 4.335/81)."
   },
   {
    "id": "T-079",
@@ -4976,12 +4984,12 @@
    ],
    "link": "https://sapl.al.pb.leg.br/media/sapl/public/normajuridica/2001/6739/6739_texto_integral.pdf",
    "conferido": {
-    "quando": "2026-12-20",
-    "onde": "PDF da Assembleia Legislativa da Paraíba (sapl.al.pb.leg.br)"
+    "quando": "2026-12-29",
+    "onde": "PDF da Assembleia Legislativa da Paraíba (lido na imagem)"
    },
    "esfera": "estadual",
    "orgao": "Assembleia Legislativa / Governo da Paraíba",
-   "pendente": "⚠️ PDF digitalizado (imagem): só a ementa e a data foram copiadas; abrir o PDF para ler o texto. Vigência não conferida."
+   "pendente": "⚠️ Texto transcrito por leitura de imagem do PDF digitalizado da Assembleia Legislativa da Paraíba e conferido com a imagem. Se houver dúvida em algum trecho, confira no PDF. Cita o Código Florestal de 1965 (Lei 4.771), já revogado pela Lei 12.651/2012."
   },
   {
    "id": "T-080",
@@ -5002,12 +5010,12 @@
    ],
    "link": "https://sapl.al.pb.leg.br/media/sapl/public/normajuridica/2012/10452/10452_texto_integral.pdf",
    "conferido": {
-    "quando": "2026-12-20",
-    "onde": "PDF da Assembleia Legislativa da Paraíba (sapl.al.pb.leg.br)"
+    "quando": "2026-12-29",
+    "onde": "PDF da Assembleia Legislativa da Paraíba (lido na imagem)"
    },
    "esfera": "estadual",
    "orgao": "Assembleia Legislativa / Governo da Paraíba",
-   "pendente": "⚠️ PDF digitalizado (imagem): só a ementa e a data foram copiadas; abrir o PDF para ler o texto. Vigência não conferida."
+   "pendente": "⚠️ Texto transcrito por leitura de imagem do PDF digitalizado da Assembleia Legislativa da Paraíba e conferido com a imagem. Se houver dúvida em algum trecho, confira no PDF."
   }
  ],
  "relacoes": [
@@ -5856,7 +5864,7 @@
    "tipo": "remete",
    "onde": "Resolução CONAMA 28/1994, Art. 3o",
    "texto": "Art. 3o Os estágios em regeneração da vegetação secundária a que se refere o artigo 6o do Decreto no 750/93, passam a ser assim definidos, em suas delimitações para o Estado, estabelecidas pelo Mapa de Vegetação do Brasil - IBGE - 1988:",
-   "link": "https://snif.florestal.gov.br/pt-br/legislacao-florestal/461-resolucoes-do-conselho-nacional-do-meio-ambiente",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=169",
    "conferido": {
     "quando": "2026-12-20",
     "onde": "achado no texto inteiro da norma (PDF oficial do CONAMA)"
@@ -6036,7 +6044,7 @@
    "tipo": "remete",
    "onde": "Resolução CONAMA 001/1986, art. 2",
    "texto": "156 Decreto revogado pelo Decreto no 99.274, de 6 de junho de 1990. 157 A Secretaria Especial do Meio Ambiente – SEMA, vinculada ao Ministério do Interior, foi extinta pela",
-   "link": "https://conama.mma.gov.br/atos-normativos-sistema",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=745",
    "conferido": {
     "quando": "2026-12-20",
     "onde": "achado no texto inteiro da norma (PDF oficial do CONAMA)"
@@ -6048,7 +6056,7 @@
    "tipo": "remete",
    "onde": "Resolução CONAMA 237/1997, art. 5",
    "texto": "II - localizados ou desenvolvidos nas florestas e demais formas de vegetação natural de preservação permanente relacionadas no artigo 2o da Lei nº 4.771, de 15 de setembro de 1965, e em todas as que assim forem consideradas por normas federais, estaduais ou…",
-   "link": "https://conama.mma.gov.br/atos-normativos-sistema",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=237",
    "conferido": {
     "quando": "2026-12-20",
     "onde": "achado no texto inteiro da norma (PDF oficial do CONAMA)"
@@ -6060,7 +6068,7 @@
    "tipo": "remete",
    "onde": "Resolução CONAMA 508/2025, art. 1",
    "texto": "§ 10. No caso de instalação de redes de abastecimento de água, esgoto, energia e infraestrutura urbana em geral em unidades de conservação onde estes equipamentos são admitidos, o empreendedor deverá obter aprovação do órgão gestor da unidade de conservação…",
-   "link": "https://www.lex.com.br/resolucao-conama-no-508-de-29-de-julho-de-2025/",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=838",
    "conferido": {
     "quando": "2026-12-20",
     "onde": "achado no texto inteiro da norma (PDF oficial do CONAMA)"
@@ -6240,7 +6248,7 @@
    "tipo": "remete",
    "onde": "Resolução CONAMA 10/1993, Art. 1o",
    "texto": "Art. 1o Para efeito desta Resolução e considerando o que dispõem os artigos 3o, 6o e 7o do Decreto nº 750, de 10 de fevereiro de 1993, são estabelecidos os seguintes parâmetros básicos para análise dos estágios de sucessão da Mata Atlântica:",
-   "link": "https://snif.florestal.gov.br/pt-br/legislacao-florestal/461-resolucoes-do-conselho-nacional-do-meio-ambiente",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=135",
    "conferido": {
     "quando": "2026-12-20",
     "onde": "achado no texto inteiro da norma (PDF oficial do CONAMA)"
@@ -6252,7 +6260,7 @@
    "tipo": "remete",
    "onde": "Resolução CONAMA 10/1993, art. 4",
    "texto": "Biomas desta Resolução, respeitada a legislação protetora pertinente em especial a Lei nº 4.771, de 15 de setembro de 1965, a Lei nº 5.197, de 3 de janeiro de 1967, a Lei nº 6.902, de 27 de abril de 1981, a Lei nº 6.938, de 31 de agosto de 1981, e a…",
-   "link": "https://snif.florestal.gov.br/pt-br/legislacao-florestal/461-resolucoes-do-conselho-nacional-do-meio-ambiente",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=135",
    "conferido": {
     "quando": "2026-12-20",
     "onde": "achado no texto inteiro da norma (PDF oficial do CONAMA)"
@@ -6264,7 +6272,7 @@
    "tipo": "remete",
    "onde": "Resolução CONAMA 10/1993, art. 4",
    "texto": "Biomas desta Resolução, respeitada a legislação protetora pertinente em especial a Lei nº 4.771, de 15 de setembro de 1965, a Lei nº 5.197, de 3 de janeiro de 1967, a Lei nº 6.902, de 27 de abril de 1981, a Lei nº 6.938, de 31 de agosto de 1981, e a…",
-   "link": "https://snif.florestal.gov.br/pt-br/legislacao-florestal/461-resolucoes-do-conselho-nacional-do-meio-ambiente",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=135",
    "conferido": {
     "quando": "2026-12-20",
     "onde": "achado no texto inteiro da norma (PDF oficial do CONAMA)"
@@ -6276,7 +6284,7 @@
    "tipo": "remete",
    "onde": "Resolução CONAMA 10/1993, art. 4",
    "texto": "Biomas desta Resolução, respeitada a legislação protetora pertinente em especial a Lei nº 4.771, de 15 de setembro de 1965, a Lei nº 5.197, de 3 de janeiro de 1967, a Lei nº 6.902, de 27 de abril de 1981, a Lei nº 6.938, de 31 de agosto de 1981, e a…",
-   "link": "https://snif.florestal.gov.br/pt-br/legislacao-florestal/461-resolucoes-do-conselho-nacional-do-meio-ambiente",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=135",
    "conferido": {
     "quando": "2026-12-20",
     "onde": "achado no texto inteiro da norma (PDF oficial do CONAMA)"
@@ -6288,7 +6296,7 @@
    "tipo": "remete",
    "onde": "Resolução CONAMA 369/2006, art. 1",
    "texto": "§ 1o É vedada a intervenção ou supressão de vegetação em APP de nascentes, veredas, manguezais e dunas originalmente providas de vegetação, previstas nos incisos II, IV, X e XI do art. 3o da Resolução CONAMA no 303, de 20 de março de 2002, salvo nos casos de…",
-   "link": "https://conama.mma.gov.br/atos-normativos-sistema",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=480",
    "conferido": {
     "quando": "2026-12-20",
     "onde": "achado no texto inteiro da norma (PDF oficial do CONAMA)"
@@ -6300,7 +6308,7 @@
    "tipo": "remete",
    "onde": "Resolução CONAMA 369/2006, art. 1",
    "texto": "§ 3o A autorização para intervenção ou supressão de vegetação em APP de nascente, definida no inciso II do art. 3o da Resolução CONAMA no 303, de 2002, fica condicionada à outorga do direito de uso de recurso hídrico, conforme o disposto no art. 12 da Lei no…",
-   "link": "https://conama.mma.gov.br/atos-normativos-sistema",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=480",
    "conferido": {
     "quando": "2026-12-20",
     "onde": "achado no texto inteiro da norma (PDF oficial do CONAMA)"
@@ -6312,7 +6320,7 @@
    "tipo": "remete",
    "onde": "Resolução CONAMA 369/2006, art. 5",
    "texto": "§ 1o Para os empreendimentos e atividades sujeitos ao licenciamento ambiental, as medidas ecológicas, de caráter mitigador e compensatório, previstas neste artigo, serão definidas no âmbito do referido processo de licenciamento, sem prejuízo, quando for o caso,…",
-   "link": "https://conama.mma.gov.br/atos-normativos-sistema",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=480",
    "conferido": {
     "quando": "2026-12-20",
     "onde": "achado no texto inteiro da norma (PDF oficial do CONAMA)"
@@ -6324,7 +6332,7 @@
    "tipo": "remete",
    "onde": "Resolução CONAMA 369/2006, art. 9",
    "texto": "V - ocupações consolidadas, até 10 de julho de 2001, conforme definido na Lei no 10.257, de 10 de julho de 2001 e Medida Provisória no 2.220, de 4 de setembro de 2001;",
-   "link": "https://conama.mma.gov.br/atos-normativos-sistema",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=480",
    "conferido": {
     "quando": "2026-12-20",
     "onde": "achado no texto inteiro da norma (PDF oficial do CONAMA)"
@@ -6336,7 +6344,7 @@
    "tipo": "remete",
    "onde": "Resolução CONAMA 369/2006, Art. 14.",
    "texto": "Art. 14. O não-cumprimento ao disposto nesta Resolução sujeitará os infratores, dentre outras, às penalidades e sanções, respectivamente, previstas na Lei no 9.605, de 12 de fevereiro de 1998 e no Decreto no 3.179, de 21 de setembro de 1999.",
-   "link": "https://conama.mma.gov.br/atos-normativos-sistema",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=480",
    "conferido": {
     "quando": "2026-12-20",
     "onde": "achado no texto inteiro da norma (PDF oficial do CONAMA)"
@@ -6624,7 +6632,7 @@
    "tipo": "remete",
    "onde": "Resolução CONAMA 31/1994, Art. 3o",
    "texto": "Art. 3o Os estágios de regeneração da vegetação secundária a que se refere o artigo 6o do Decreto no 750/93, passam a ser assim definidos:",
-   "link": "https://snif.florestal.gov.br/pt-br/legislacao-florestal/461-resolucoes-do-conselho-nacional-do-meio-ambiente",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=172",
    "conferido": {
     "quando": "2026-12-20",
     "onde": "achado no texto inteiro da norma (PDF oficial do CONAMA)"
@@ -6636,7 +6644,7 @@
    "tipo": "remete",
    "onde": "Resolução CONAMA 32/1994, Art. 3o",
    "texto": "Art. 3o Os estágios em regeneração da vegetação secundária a que se refere o artigo 6o do Decreto nº 750/93, passam a ser assim definidos:",
-   "link": "https://snif.florestal.gov.br/pt-br/legislacao-florestal/461-resolucoes-do-conselho-nacional-do-meio-ambiente",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=173",
    "conferido": {
     "quando": "2026-12-20",
     "onde": "achado no texto inteiro da norma (PDF oficial do CONAMA)"
@@ -6648,7 +6656,7 @@
    "tipo": "remete",
    "onde": "Resolução CONAMA 34/1994, Art. 3o",
    "texto": "Art. 3o Os estágios em regeneração da vegetação secundária a que se refere o artigo 6o do Decreto no 750/93, passam a ser assim definidos:",
-   "link": "https://snif.florestal.gov.br/pt-br/legislacao-florestal/461-resolucoes-do-conselho-nacional-do-meio-ambiente",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=175",
    "conferido": {
     "quando": "2026-12-20",
     "onde": "achado no texto inteiro da norma (PDF oficial do CONAMA)"
@@ -7009,7 +7017,7 @@
    "tipo": "remete",
    "onde": "Resolução CONAMA 10/1993, art. 6",
    "texto": "jo, Zoneamento Ecológico-Econômico ou Plano Diretor de acordo com as categorias de manejo. Inexistindo estes instrumentos legais ou deles não constando a área de entorno, o licenciamento se dará sem prejuízo da aplicação do disposto no artigo 2o da…",
-   "link": "https://snif.florestal.gov.br/pt-br/legislacao-florestal/461-resolucoes-do-conselho-nacional-do-meio-ambiente",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=135",
    "conferido": {
     "quando": "2026-12-20",
     "onde": "achado no texto inteiro da norma (PDF oficial do CONAMA)"
@@ -7021,7 +7029,7 @@
    "tipo": "remete",
    "onde": "Resolução CONAMA 388/2007, art. 1",
    "texto": "I - Resolução no 10, de 1o de outubro de 1993 - que estabelece os parâmetros para análise dos estágios de sucessão da Mata Atlântica;",
-   "link": "https://snif.florestal.gov.br/pt-br/legislacao-florestal/461-resolucoes-do-conselho-nacional-do-meio-ambiente",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=519",
    "conferido": {
     "quando": "2026-12-20",
     "onde": "achado no texto inteiro da norma (PDF oficial do CONAMA)"
@@ -7033,7 +7041,7 @@
    "tipo": "remete",
    "onde": "Resolução CONAMA 388/2007, art. 1",
    "texto": "XIII - Resolução no 32, de 7 de dezembro de 1994 - que define vegetação primária e secundária nos estágios inicial, médio e avançado de regeneração da Mata Atlântica, a fim de orientar os procedimentos de licenciamento de atividades florestais no estado do Rio…",
-   "link": "https://snif.florestal.gov.br/pt-br/legislacao-florestal/461-resolucoes-do-conselho-nacional-do-meio-ambiente",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=519",
    "conferido": {
     "quando": "2026-12-20",
     "onde": "achado no texto inteiro da norma (PDF oficial do CONAMA)"
@@ -7045,7 +7053,7 @@
    "tipo": "remete",
    "onde": "Resolução CONAMA 388/2007, art. 1",
    "texto": "XV - Resolução no 34, de 7 de dezembro de 1994 - que define vegetação primária e secundária nos estágios inicial, médio e avançado de regeneração da Mata Atlântica, a fim de orientar os procedimentos de licenciamento de atividades florestais no estado de Sergipe;",
-   "link": "https://snif.florestal.gov.br/pt-br/legislacao-florestal/461-resolucoes-do-conselho-nacional-do-meio-ambiente",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=519",
    "conferido": {
     "quando": "2026-12-20",
     "onde": "achado no texto inteiro da norma (PDF oficial do CONAMA)"
@@ -7057,7 +7065,7 @@
    "tipo": "remete",
    "onde": "Resolução CONAMA 429/2011, art. 5",
    "texto": "V – a restrição do uso da área para pastejo de animais domésticos, ressalvado o disposto no art. 11 da Resolução CONAMA Nº 369/06;",
-   "link": "https://conama.mma.gov.br/atos-normativos-sistema",
+   "link": "https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=625",
    "conferido": {
     "quando": "2026-12-20",
     "onde": "achado no texto inteiro da norma (PDF oficial do CONAMA)"
@@ -7721,13 +7729,13 @@
    "baixado": "2026-12-15",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 6,
-   "blocos": 43
+   "blocos": 46
   },
   "F-043": {
    "baixado": "2026-12-15",
    "fonte": "Planalto",
-   "artigos": 37,
-   "blocos": 194
+   "artigos": 41,
+   "blocos": 201
   },
   "F-044": {
    "baixado": "2026-12-15",
@@ -7739,7 +7747,7 @@
    "baixado": "2026-12-15",
    "fonte": "Planalto",
    "artigos": 67,
-   "blocos": 437
+   "blocos": 440
   },
   "F-046": {
    "baixado": "2026-12-15",
@@ -7769,13 +7777,13 @@
    "baixado": "2026-12-15",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 2,
-   "blocos": 25
+   "blocos": 18
   },
   "F-051": {
    "baixado": "2026-12-15",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 8,
-   "blocos": 46
+   "blocos": 48
   },
   "F-052": {
    "baixado": "2026-12-15",
@@ -7793,7 +7801,7 @@
    "baixado": "2026-12-15",
    "fonte": "Planalto",
    "artigos": 23,
-   "blocos": 70
+   "blocos": 71
   },
   "F-064": {
    "baixado": "2026-12-15",
@@ -7805,7 +7813,7 @@
    "baixado": "2026-12-15",
    "fonte": "Planalto",
    "artigos": 51,
-   "blocos": 169
+   "blocos": 176
   },
   "F-067": {
    "baixado": "2026-12-15",
@@ -7817,43 +7825,43 @@
    "baixado": "2026-12-15",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 10,
-   "blocos": 67
+   "blocos": 70
   },
   "F-069": {
    "baixado": "2026-12-15",
    "fonte": "PDF oficial do CONAMA",
-   "artigos": 1,
-   "blocos": 24
+   "artigos": 2,
+   "blocos": 22
   },
   "F-070": {
    "baixado": "2026-12-26",
    "fonte": "PDF oficial do CONAMA + DOU de 24/12/2026 (Resolução 521)",
-   "artigos": 11,
-   "blocos": 99
+   "artigos": 12,
+   "blocos": 100
   },
   "F-071": {
    "baixado": "2026-12-15",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 18,
-   "blocos": 136
+   "blocos": 147
   },
   "F-072": {
    "baixado": "2026-12-15",
    "fonte": "PDF oficial do CONAMA",
-   "artigos": 5,
-   "blocos": 55
+   "artigos": 9,
+   "blocos": 56
   },
   "F-075": {
-   "baixado": "2026-12-15",
-   "fonte": "Planalto",
-   "artigos": 87,
-   "blocos": 347
+   "baixado": "2026-12-29",
+   "fonte": "Planalto (arts. 29 a 32 pela Câmara dos Deputados, texto atualizado)",
+   "artigos": 88,
+   "blocos": 369
   },
   "F-076": {
    "baixado": "2026-12-15",
    "fonte": "Planalto",
-   "artigos": 173,
-   "blocos": 674
+   "artigos": 178,
+   "blocos": 717
   },
   "F-078": {
    "baixado": "2026-12-15",
@@ -7883,7 +7891,7 @@
    "baixado": "2026-12-15",
    "fonte": "Planalto",
    "artigos": 62,
-   "blocos": 246
+   "blocos": 247
   },
   "H-003": {
    "baixado": "2026-12-15",
@@ -7931,31 +7939,31 @@
    "baixado": "2026-12-15",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 4,
-   "blocos": 38
+   "blocos": 41
   },
   "PE-110": {
    "baixado": "2026-12-15",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 5,
-   "blocos": 42
+   "blocos": 43
   },
   "RN-118": {
    "baixado": "2026-12-15",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 6,
-   "blocos": 45
+   "blocos": 48
   },
   "SE-139": {
    "baixado": "2026-12-15",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 6,
-   "blocos": 43
+   "blocos": 45
   },
   "T-001": {
    "baixado": "2026-12-15",
    "fonte": "Planalto",
    "artigos": 38,
-   "blocos": 89
+   "blocos": 90
   },
   "T-002": {
    "baixado": "2026-12-15",
@@ -7966,80 +7974,80 @@
   "T-003": {
    "baixado": "2026-12-15",
    "fonte": "Planalto",
-   "artigos": 45,
-   "blocos": 236
+   "artigos": 50,
+   "blocos": 243
   },
   "AL-092": {
    "baixado": "2026-12-19",
    "fonte": "PDF oficial publicado pelo IMA/AL",
    "artigos": 50,
-   "blocos": 229
+   "blocos": 241
   },
   "T-010": {
    "baixado": "2026-12-19",
    "fonte": "PDF oficial publicado pelo IMA/AL",
-   "artigos": 26,
-   "blocos": 68
+   "artigos": 22,
+   "blocos": 65
   },
   "T-011": {
    "baixado": "2026-12-19",
    "fonte": "PDF oficial publicado pelo IMA/AL",
-   "artigos": 14,
-   "blocos": 33
+   "artigos": 13,
+   "blocos": 32
   },
   "T-012": {
    "baixado": "2026-12-19",
    "fonte": "PDF oficial publicado pelo IMA/AL",
    "artigos": 51,
-   "blocos": 203
+   "blocos": 204
   },
   "T-013": {
    "baixado": "2026-12-19",
    "fonte": "PDF oficial publicado pelo IMA/AL",
    "artigos": 24,
-   "blocos": 69
+   "blocos": 77
   },
   "T-014": {
    "baixado": "2026-12-19",
    "fonte": "PDF oficial publicado pelo IMA/AL",
    "artigos": 69,
-   "blocos": 336
+   "blocos": 357
   },
   "T-015": {
    "baixado": "2026-12-19",
    "fonte": "PDF oficial publicado pelo IMA/AL",
    "artigos": 57,
-   "blocos": 147
+   "blocos": 159
   },
   "T-016": {
    "baixado": "2026-12-19",
    "fonte": "PDF oficial publicado pelo IMA/AL",
    "artigos": 15,
-   "blocos": 122
+   "blocos": 132
   },
   "T-017": {
    "baixado": "2026-12-19",
    "fonte": "PDF oficial publicado pelo IMA/AL",
    "artigos": 83,
-   "blocos": 309
+   "blocos": 342
   },
   "T-018": {
    "baixado": "2026-12-19",
    "fonte": "PDF oficial publicado pelo IMA/AL",
    "artigos": 47,
-   "blocos": 109
+   "blocos": 113
   },
   "T-019": {
    "baixado": "2026-12-19",
    "fonte": "PDF oficial publicado pelo IMA/AL",
    "artigos": 43,
-   "blocos": 208
+   "blocos": 234
   },
   "T-020": {
    "baixado": "2026-12-19",
    "fonte": "PDF oficial publicado pelo IMA/AL",
    "artigos": 23,
-   "blocos": 54
+   "blocos": 61
   },
   "T-021": {
    "baixado": "2026-12-19",
@@ -8050,20 +8058,20 @@
   "T-022": {
    "baixado": "2026-12-19",
    "fonte": "PDF oficial publicado pelo IMA/AL",
-   "artigos": 35,
-   "blocos": 101
+   "artigos": 34,
+   "blocos": 100
   },
   "PE-107": {
    "baixado": "2026-12-19",
    "fonte": "Texto compilado da Assembleia Legislativa de PE (ALEPE)",
-   "artigos": 79,
-   "blocos": 370
+   "artigos": 80,
+   "blocos": 369
   },
   "PE-108": {
    "baixado": "2026-12-19",
    "fonte": "Texto compilado da Assembleia Legislativa de PE (ALEPE)",
    "artigos": 72,
-   "blocos": 381
+   "blocos": 380
   },
   "PE-109": {
    "baixado": "2026-12-19",
@@ -8075,13 +8083,13 @@
    "baixado": "2026-12-19",
    "fonte": "Texto compilado da Assembleia Legislativa de PE (ALEPE)",
    "artigos": 58,
-   "blocos": 366
+   "blocos": 352
   },
   "T-024": {
    "baixado": "2026-12-19",
    "fonte": "Texto compilado da Assembleia Legislativa de PE (ALEPE)",
    "artigos": 32,
-   "blocos": 189
+   "blocos": 186
   },
   "H-010": {
    "baixado": "2026-12-19",
@@ -8099,13 +8107,13 @@
    "baixado": "2026-12-19",
    "fonte": "PDF publicado pela ADEMA",
    "artigos": 114,
-   "blocos": 390
+   "blocos": 401
   },
   "SE-137": {
    "baixado": "2026-12-19",
    "fonte": "PDF da Assembleia Legislativa de SE",
-   "artigos": 60,
-   "blocos": 239
+   "artigos": 59,
+   "blocos": 255
   },
   "RN-115": {
    "baixado": "2026-12-19",
@@ -8117,7 +8125,7 @@
    "baixado": "2026-12-19",
    "fonte": "Texto compilado da Assembleia Legislativa de PE (ALEPE)",
    "artigos": 81,
-   "blocos": 387
+   "blocos": 384
   },
   "F-084": {
    "baixado": "2026-12-20",
@@ -8164,8 +8172,8 @@
   "T-028": {
    "baixado": "2026-12-20",
    "fonte": "Câmara dos Deputados (publicação original)",
-   "artigos": 43,
-   "blocos": 292
+   "artigos": 50,
+   "blocos": 334
   },
   "T-035": {
    "baixado": "2026-12-20",
@@ -8182,8 +8190,8 @@
   "T-030": {
    "baixado": "2026-12-20",
    "fonte": "Câmara dos Deputados (publicação original)",
-   "artigos": 8,
-   "blocos": 29
+   "artigos": 10,
+   "blocos": 31
   },
   "T-036": {
    "baixado": "2026-12-20",
@@ -8206,8 +8214,8 @@
   "T-032": {
    "baixado": "2026-12-20",
    "fonte": "Câmara dos Deputados (texto atualizado)",
-   "artigos": 80,
-   "blocos": 513
+   "artigos": 83,
+   "blocos": 515
   },
   "T-033": {
    "baixado": "2026-12-20",
@@ -8225,7 +8233,7 @@
    "baixado": "2026-12-20",
    "fonte": "Câmara dos Deputados (texto atualizado)",
    "artigos": 111,
-   "blocos": 985
+   "blocos": 986
   },
   "T-034": {
    "baixado": "2026-12-20",
@@ -8236,32 +8244,32 @@
   "T-043": {
    "baixado": "2026-12-20",
    "fonte": "PDF oficial do CONAMA",
-   "artigos": 48,
-   "blocos": 284
+   "artigos": 50,
+   "blocos": 317
   },
   "T-044": {
    "baixado": "2026-12-20",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 32,
-   "blocos": 123
+   "blocos": 137
   },
   "T-045": {
    "baixado": "2026-12-20",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 37,
-   "blocos": 103
+   "blocos": 110
   },
   "T-046": {
    "baixado": "2026-12-20",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 15,
-   "blocos": 40
+   "blocos": 42
   },
   "T-047": {
    "baixado": "2026-12-20",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 42,
-   "blocos": 160
+   "blocos": 175
   },
   "T-048": {
    "baixado": "2026-12-20",
@@ -8273,25 +8281,25 @@
    "baixado": "2026-12-20",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 12,
-   "blocos": 51
+   "blocos": 54
   },
   "H-011": {
    "baixado": "2026-12-20",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 15,
-   "blocos": 53
+   "blocos": 54
   },
   "T-050": {
    "baixado": "2026-12-20",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 9,
-   "blocos": 173
+   "blocos": 192
   },
   "T-051": {
    "baixado": "2026-12-20",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 9,
-   "blocos": 83
+   "blocos": 85
   },
   "T-052": {
    "baixado": "2026-12-20",
@@ -8303,55 +8311,55 @@
    "baixado": "2026-12-20",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 21,
-   "blocos": 78
+   "blocos": 79
   },
   "T-054": {
    "baixado": "2026-12-20",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 32,
-   "blocos": 109
+   "blocos": 118
   },
   "T-055": {
    "baixado": "2026-12-20",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 29,
-   "blocos": 132
+   "blocos": 142
   },
   "T-056": {
    "baixado": "2026-12-20",
    "fonte": "PDF oficial do CONAMA",
-   "artigos": 20,
-   "blocos": 67
+   "artigos": 19,
+   "blocos": 66
   },
   "T-057": {
    "baixado": "2026-12-20",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 28,
-   "blocos": 70
+   "blocos": 72
   },
   "T-058": {
    "baixado": "2026-12-20",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 11,
-   "blocos": 39
+   "blocos": 42
   },
   "T-059": {
    "baixado": "2026-12-20",
    "fonte": "PDF oficial do CONAMA",
-   "artigos": 5,
-   "blocos": 11
+   "artigos": 6,
+   "blocos": 12
   },
   "T-060": {
    "baixado": "2026-12-20",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 17,
-   "blocos": 33
+   "blocos": 34
   },
   "H-012": {
    "baixado": "2026-12-20",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 9,
-   "blocos": 12
+   "blocos": 13
   },
   "H-013": {
    "baixado": "2026-12-20",
@@ -8369,37 +8377,37 @@
    "baixado": "2026-12-20",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 25,
-   "blocos": 142
+   "blocos": 99
   },
   "T-063": {
    "baixado": "2026-12-20",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 6,
-   "blocos": 21
+   "blocos": 25
   },
   "T-064": {
    "baixado": "2026-12-20",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 8,
-   "blocos": 36
+   "blocos": 35
   },
   "T-065": {
    "baixado": "2026-12-20",
    "fonte": "PDF oficial do CONAMA",
-   "artigos": 34,
-   "blocos": 130
+   "artigos": 33,
+   "blocos": 131
   },
   "T-066": {
    "baixado": "2026-12-20",
    "fonte": "PDF oficial do CONAMA",
-   "artigos": 39,
-   "blocos": 173
+   "artigos": 37,
+   "blocos": 175
   },
   "H-014": {
    "baixado": "2026-12-20",
    "fonte": "PDF oficial do CONAMA",
-   "artigos": 27,
-   "blocos": 229
+   "artigos": 31,
+   "blocos": 269
   },
   "T-067": {
    "baixado": "2026-12-20",
@@ -8429,25 +8437,25 @@
    "baixado": "2026-12-20",
    "fonte": "PDF oficial do IMA/AL",
    "artigos": 31,
-   "blocos": 143
+   "blocos": 159
   },
   "T-072": {
    "baixado": "2026-12-20",
    "fonte": "PDF oficial do IMA/AL",
    "artigos": 9,
-   "blocos": 13
+   "blocos": 14
   },
   "T-073": {
    "baixado": "2026-12-20",
    "fonte": "PDF oficial do IMA/AL",
    "artigos": 65,
-   "blocos": 297
+   "blocos": 329
   },
   "T-074": {
    "baixado": "2026-12-20",
    "fonte": "PDF oficial do IMA/AL",
    "artigos": 9,
-   "blocos": 22
+   "blocos": 24
   },
   "T-075": {
    "baixado": "2026-12-20",
@@ -8458,8 +8466,8 @@
   "T-076": {
    "baixado": "2026-12-20",
    "fonte": "PDF oficial do IMA/AL",
-   "artigos": 16,
-   "blocos": 32
+   "artigos": 12,
+   "blocos": 29
   },
   "T-077": {
    "baixado": "2026-12-20",
@@ -8470,20 +8478,20 @@
   "AL-091": {
    "baixado": "2026-12-20",
    "fonte": "PDF oficial do IMA/AL",
-   "artigos": 21,
-   "blocos": 62
+   "artigos": 19,
+   "blocos": 60
   },
   "AL-097": {
-   "baixado": "2026-12-20",
-   "fonte": "PDF oficial do IMA/AL",
-   "artigos": 62,
-   "blocos": 433
+   "baixado": "2026-12-29",
+   "fonte": "PDF publicado pela ANA (Progestão)",
+   "artigos": 72,
+   "blocos": 457
   },
   "T-081": {
    "baixado": "2026-12-20",
    "fonte": "texto compilado da ALEPE",
    "artigos": 29,
-   "blocos": 170
+   "blocos": 161
   },
   "T-082": {
    "baixado": "2026-12-20",
@@ -8495,7 +8503,7 @@
    "baixado": "2026-12-20",
    "fonte": "texto compilado da ALEPE",
    "artigos": 20,
-   "blocos": 113
+   "blocos": 110
   },
   "T-084": {
    "baixado": "2026-12-20",
@@ -8507,7 +8515,7 @@
    "baixado": "2026-12-20",
    "fonte": "texto compilado da ALEPE",
    "artigos": 45,
-   "blocos": 151
+   "blocos": 147
   },
   "H-015": {
    "baixado": "2026-12-20",
@@ -8520,6 +8528,138 @@
    "fonte": "Diário Oficial da União (in.gov.br)",
    "artigos": 2,
    "blocos": 19
+  },
+  "T-031": {
+   "baixado": "2026-12-29",
+   "fonte": "Câmara dos Deputados (texto atualizado)",
+   "artigos": 58,
+   "blocos": 398
+  },
+  "T-040": {
+   "baixado": "2026-12-29",
+   "fonte": "Câmara dos Deputados (texto atualizado)",
+   "artigos": 26,
+   "blocos": 167
+  },
+  "T-042": {
+   "baixado": "2026-12-29",
+   "fonte": "Câmara dos Deputados (texto atualizado)",
+   "artigos": 126,
+   "blocos": 903
+  },
+  "F-061": {
+   "baixado": "2026-12-29",
+   "fonte": "Câmara dos Deputados (publicação original)",
+   "artigos": 15,
+   "blocos": 59
+  },
+  "T-038": {
+   "baixado": "2026-12-29",
+   "fonte": "Câmara dos Deputados (publicação original)",
+   "artigos": 92,
+   "blocos": 438
+  },
+  "T-039": {
+   "baixado": "2026-12-29",
+   "fonte": "Câmara dos Deputados (publicação original)",
+   "artigos": 9,
+   "blocos": 51
+  },
+  "T-041": {
+   "baixado": "2026-12-29",
+   "fonte": "Câmara dos Deputados (publicação original)",
+   "artigos": 40,
+   "blocos": 224
+  },
+  "AL-093": {
+   "baixado": "2026-12-29",
+   "fonte": "PDF oficial do IMA/AL",
+   "artigos": 55,
+   "blocos": 134
+  },
+  "AL-094": {
+   "baixado": "2026-12-29",
+   "fonte": "Diário Oficial do Estado de Alagoas (04/06/2024, republicação)",
+   "artigos": 12,
+   "blocos": 31
+  },
+  "AL-101": {
+   "baixado": "2026-12-29",
+   "fonte": "PDF digitalizado do IMA/AL (transcrito por leitura de imagem)",
+   "artigos": 6,
+   "blocos": 17
+  },
+  "PB-123": {
+   "baixado": "2026-12-29",
+   "fonte": "PDF digitalizado da Assembleia Legislativa da PB (transcrito por leitura de imagem)",
+   "artigos": 10,
+   "blocos": 67
+  },
+  "T-079": {
+   "baixado": "2026-12-29",
+   "fonte": "PDF digitalizado da Assembleia Legislativa da PB (transcrito por leitura de imagem)",
+   "artigos": 10,
+   "blocos": 24
+  },
+  "T-080": {
+   "baixado": "2026-12-29",
+   "fonte": "PDF digitalizado da Assembleia Legislativa da PB (transcrito por leitura de imagem)",
+   "artigos": 10,
+   "blocos": 41
+  },
+  "PB-127": {
+   "baixado": "2026-12-29",
+   "fonte": "PDF da AESA (Governo da Paraíba), texto com as alterações",
+   "artigos": 32,
+   "blocos": 206
+  },
+  "PE-105": {
+   "baixado": "2026-12-29",
+   "fonte": "Texto compilado da Assembleia Legislativa de PE (ALEPE)",
+   "artigos": 72,
+   "blocos": 321
+  },
+  "RN-113": {
+   "baixado": "2026-12-29",
+   "fonte": "PDF da Assembleia Legislativa do RN",
+   "artigos": 72,
+   "blocos": 377
+  },
+  "F-081": {
+   "baixado": "2026-12-29",
+   "fonte": "PDF do Conselho Nacional de Recursos Hídricos (Ministério da Integração), com alterações",
+   "artigos": 33,
+   "blocos": 111
+  },
+  "PE-106": {
+   "baixado": "2026-12-29",
+   "fonte": "PDF oficial da CPRH",
+   "artigos": 7,
+   "blocos": 13
+  },
+  "F-057": {
+   "baixado": "2026-12-29",
+   "fonte": "PDF publicado no site do CAR (car.gov.br)",
+   "artigos": 65,
+   "blocos": 203
+  },
+  "F-073": {
+   "baixado": "2026-12-29",
+   "fonte": "Página de legislação do Ibama",
+   "artigos": 87,
+   "blocos": 839
+  },
+  "F-077": {
+   "baixado": "2026-12-29",
+   "fonte": "Página de legislação do Ibama (anexo conferido no Diário Oficial da União de 07/08/2014, seção 1, p. 201 e 202)",
+   "artigos": 11,
+   "blocos": 66
+  },
+  "PB-122": {
+   "baixado": "2026-12-29",
+   "fonte": "Diário Oficial do Estado da Paraíba de 22/09/2021 (republicação por incorreção)",
+   "artigos": 21,
+   "blocos": 151
   }
  },
  "conama": {
