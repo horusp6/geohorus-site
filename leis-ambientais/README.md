@@ -1,3 +1,6 @@
+# Horus Lex · Leis ambientais em mapa, rede e simulado (GEO HORUS)
+
+(Antes: "Leis ambientais em mapa mental". Nome escolhido pelo Paulo em 29/12/2026.)
 # Leis ambientais em mapa mental (protótipo)
 
 Página planejada: geohorus.com/leis-ambientais/ . **Ainda não está no ar** (branch `claude/leis-ambientais-mapa-mental`). Publicar só com o OK do Paulo e pelo Predator; o Worker do site precisa de uma rota nova `/leis-ambientais/*` (igual à do Radar: html/js/json da main).

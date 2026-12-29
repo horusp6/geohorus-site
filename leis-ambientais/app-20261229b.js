@@ -1550,7 +1550,7 @@
     mostrarFicha();
   }
   function baixarLigacoes() {
-    const dados = { site: 'Leis ambientais em mapa mental · GEO HORUS', gerado_em: hojeISO(), ligacoes: EST.ligArt.map((l) => Object.assign({}, l, { de_texto: refPonta(l.de), para_texto: refPonta(l.para) })) };
+    const dados = { site: 'Horus Lex · GEO HORUS', gerado_em: hojeISO(), ligacoes: EST.ligArt.map((l) => Object.assign({}, l, { de_texto: refPonta(l.de), para_texto: refPonta(l.para) })) };
     const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify(dados, null, 1)], { type: 'application/json' })), download: 'minhas-ligacoes-leis.json' });
     document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
@@ -2476,7 +2476,7 @@
     });
   }
   function baixarEstudos() {
-    const dados = Object.assign({ site: 'Leis ambientais em mapa mental · GEO HORUS', gerado_em: hojeISO(), formato: CHAVE }, EST);
+    const dados = Object.assign({ site: 'Horus Lex · GEO HORUS', gerado_em: hojeISO(), formato: CHAVE }, EST);
     const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify(dados, null, 1)], { type: 'application/json' })), download: 'meus-estudos-leis-ambientais.json' });
     document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
