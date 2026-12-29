@@ -1999,7 +1999,7 @@
     "onde": "PDF oficial da CPRH"
    },
    "resumo": "Definições usadas pela CPRH no PRA de Pernambuco.",
-   "pendente": "Os anexos (modelo de requerimento, termo de referência do PRADA e listas de espécies nativas e exóticas) estão só no PDF da CPRH."
+   "pendente": "⚠️ Anexos (modelo de requerimento, termo de referência e as 3 tabelas de espécies) passados do PDF da CPRH para texto; nas tabelas, as colunas aparecem separadas por |. Confira no PDF da CPRH antes de usar a lista de espécies."
   },
   {
    "id": "RN-118",
@@ -7729,7 +7729,7 @@
    "baixado": "2026-12-15",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 6,
-   "blocos": 46
+   "blocos": 44
   },
   "F-043": {
    "baixado": "2026-12-15",
@@ -7759,19 +7759,19 @@
    "baixado": "2026-12-15",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 12,
-   "blocos": 64
+   "blocos": 62
   },
   "F-048": {
    "baixado": "2026-12-15",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 21,
-   "blocos": 98
+   "blocos": 96
   },
   "F-049": {
    "baixado": "2026-12-15",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 10,
-   "blocos": 53
+   "blocos": 51
   },
   "F-050": {
    "baixado": "2026-12-15",
@@ -7783,7 +7783,7 @@
    "baixado": "2026-12-15",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 8,
-   "blocos": 48
+   "blocos": 46
   },
   "F-052": {
    "baixado": "2026-12-15",
@@ -7825,25 +7825,25 @@
    "baixado": "2026-12-15",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 10,
-   "blocos": 70
+   "blocos": 69
   },
   "F-069": {
    "baixado": "2026-12-15",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 2,
-   "blocos": 22
+   "blocos": 20
   },
   "F-070": {
    "baixado": "2026-12-26",
    "fonte": "PDF oficial do CONAMA + DOU de 24/12/2026 (Resolução 521)",
    "artigos": 12,
-   "blocos": 100
+   "blocos": 97
   },
   "F-071": {
    "baixado": "2026-12-15",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 18,
-   "blocos": 147
+   "blocos": 145
   },
   "F-072": {
    "baixado": "2026-12-15",
@@ -7939,25 +7939,25 @@
    "baixado": "2026-12-15",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 4,
-   "blocos": 41
+   "blocos": 39
   },
   "PE-110": {
    "baixado": "2026-12-15",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 5,
-   "blocos": 43
+   "blocos": 41
   },
   "RN-118": {
    "baixado": "2026-12-15",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 6,
-   "blocos": 48
+   "blocos": 46
   },
   "SE-139": {
    "baixado": "2026-12-15",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 6,
-   "blocos": 45
+   "blocos": 43
   },
   "T-001": {
    "baixado": "2026-12-15",
@@ -8275,7 +8275,7 @@
    "baixado": "2026-12-20",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 2,
-   "blocos": 3
+   "blocos": 5
   },
   "T-049": {
    "baixado": "2026-12-20",
@@ -8359,7 +8359,7 @@
    "baixado": "2026-12-20",
    "fonte": "PDF oficial do CONAMA",
    "artigos": 9,
-   "blocos": 13
+   "blocos": 12
   },
   "H-013": {
    "baixado": "2026-12-20",
@@ -8527,7 +8527,7 @@
    "baixado": "2026-12-26",
    "fonte": "Diário Oficial da União (in.gov.br)",
    "artigos": 2,
-   "blocos": 19
+   "blocos": 17
   },
   "T-031": {
    "baixado": "2026-12-29",
@@ -8635,7 +8635,7 @@
    "baixado": "2026-12-29",
    "fonte": "PDF oficial da CPRH",
    "artigos": 7,
-   "blocos": 13
+   "blocos": 592
   },
   "F-057": {
    "baixado": "2026-12-29",
