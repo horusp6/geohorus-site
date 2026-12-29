@@ -98,6 +98,7 @@
     enquadrar();
     if (st.sel) abrirFicha(st.sel, { semRender: true, enquadrar: true });
     atualizarBotaoFoco();
+    if (D.indice) { const b = $('#btnConama'); b.replaceChildren('📜 Índice ', el('span', { class: 'txt-longo' }, 'geral')); b.title = 'Índice geral: leis, decretos e resoluções do CONAMA, com ementa, situação e link oficial'; }
     if (!EST.perfil && D.perfis && !st.sel && !/[?&](id|q)=/.test(location.search)) abrirPerfil(true);
   }
   function addFilho(p, f) { (filhos[p] = filhos[p] || []).push(f); }
@@ -1852,7 +1853,7 @@
     $('#btnEstudo').addEventListener('click', abrirEstudos);
     $('#btnFoco').addEventListener('click', () => abrirPerfil(false));
     $('#btnSimulado').addEventListener('click', abrirSimulado);
-    $('#btnConama').addEventListener('click', abrirConama);
+    $('#btnConama').addEventListener('click', () => (D.indice ? abrirIndice() : abrirConama()));
     atualizarContador();
     $('#veu').addEventListener('click', fecharFicha);
     document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (!$('#pop').hidden) esconderPop(); else if (!$('#balao').hidden) { fecharBalao(); if (st.ligando && $('#ligbar').hidden) st.ligando = null; } else if (st.ligando) cancelarLigacao(); else if (!$('#leitor').hidden) fecharLeitor(); else if (!$('#ficha').hidden) fecharFicha(); });
@@ -2475,6 +2476,76 @@
       } catch (e) { alert('Não consegui ler esse arquivo. Use o arquivo baixado em “Baixar meus estudos”.'); }
     });
     inp.click();
+  }
+
+  // ---------- índice geral: muitas normas, só com ementa, situação e link oficial ----------
+  // Camada 2 do site: não tem o texto aqui, só a ficha curta. Fontes: dados abertos do Senado (leis, decretos)
+  // e a lista oficial do CONAMA. "Sem revogação registrada" NÃO quer dizer "em vigor": é só o que a fonte anota.
+  const NOME_T = { LEI: 'Lei', LCP: 'Lei Complementar', DEL: 'Decreto-Lei', DEC: 'Decreto', CONAMA: 'Resolução CONAMA' };
+  let IND = null;
+  async function carregarIndice() {
+    if (IND) return IND;
+    const F = window.__INDICE || await fetch((D.indice && D.indice.arquivo) || 'indice.json', { cache: 'no-cache' }).then((r) => r.json());
+    const C = window.__CONAMA || await fetch((D.conama && D.conama.arquivo) || 'conama.json', { cache: 'no-cache' }).then((r) => r.json());
+    const naBase = (t, n, a) => { const f = { LEI: 'lei', LCP: 'lc', DEL: 'dl', DEC: 'dec', CONAMA: 'res' }[t]; const c = (IDX_N[f + '|' + numNorm(n)] || []).filter((x) => x.esfera === 'federal' && (t !== 'CONAMA' || /CONAMA/.test(x.tipo)) && String(x.data || '').slice(0, 4) === String(a)); return c[0] ? c[0].id : null; };
+    const linhas = F.normas.map((x) => ({ t: x.t, n: x.n, a: +x.d.slice(0, 4), d: x.d, e: x.e, rev: x.sit === 'R', sit: x.sit === 'R' ? 'Revogada, segundo o Senado' : '', l: x.link || x.senado, l2: x.senado, ix: x.ix || '', id: naBase(x.t, x.n, x.d.slice(0, 4)) }))
+      .concat(C.resolucoes.filter((r) => r.e && r.l).map((r) => ({ t: 'CONAMA', n: r.n, a: +r.a, d: r.d || '', e: r.e, rev: !!r.rp, sit: r.s || '', l: r.l, ix: '', id: r.id || naBase('CONAMA', r.n, r.a) })));
+    linhas.forEach((r) => {
+      const num = String(r.n || '').replace(/\D/g, '');
+      r.nome = r.t === 'CONAMA' ? `Resolução CONAMA nº ${r.n}/${r.a}` : num ? `${NOME_T[r.t]} nº ${Number(num).toLocaleString('pt-BR')}/${r.a}` : `${NOME_T[r.t]} sem número, de ${dataBR(r.d)}`;
+      r._b = semAcento(`${r.nome} ${r.n} ${num} ${r.a} ${r.e} ${r.ix} ${r.sit}`).replace(/(\d)\.(\d)/g, '$1$2');
+    });
+    linhas.sort((x, y) => (y.d || '').localeCompare(x.d || ''));
+    IND = { meta: F, conama: C, linhas };
+    return IND;
+  }
+  async function abrirIndice() {
+    const L = $('#leitor'); L.hidden = false; document.body.style.overflow = 'hidden';
+    L.replaceChildren(el('div', { class: 'lt' }, el('div', { class: 'lt-corpo' }, 'Carregando o índice…')));
+    let I;
+    try { I = await carregarIndice(); } catch (e) { L.replaceChildren(el('div', { class: 'lt' }, el('div', { class: 'lt-corpo' }, 'Não foi possível carregar o índice.'))); return; }
+    const corpo = el('div', { class: 'lt-corpo' });
+    const caixa = el('input', { type: 'search', placeholder: 'Buscar: número, ano ou assunto (ex.: 9.605, parque nacional, agrotóxico)', 'aria-label': 'Buscar no índice' });
+    const ROT_T = { LEI: 'Leis', LCP: 'Leis complementares', DEL: 'Decretos-leis', DEC: 'Decretos', CONAMA: 'Resoluções do CONAMA' };
+    const fT = el('select', { 'aria-label': 'Tipo' }, el('option', { value: '' }, 'Tipo: todos'), Object.keys(ROT_T).map((t) => el('option', { value: t }, ROT_T[t])));
+    const fS = el('select', { 'aria-label': 'Situação' }, el('option', { value: '' }, 'Situação: todas'), el('option', { value: 'nrev' }, 'Sem revogação registrada'), el('option', { value: 'rev' }, 'Revogadas'), el('option', { value: 'base' }, 'Só as que têm ficha no mapa'));
+    const cont = el('span', { class: 'cont' });
+    let lim = 80;
+    function desenhar() {
+      const q = semAcento(caixa.value.trim()).replace(/(\d)\.(\d)/g, '$1$2'), t = fT.value, s = fS.value;
+      const lst = I.linhas.filter((r) => {
+        if (t && r.t !== t) return false; if (s === 'rev' && !r.rev) return false; if (s === 'nrev' && r.rev) return false; if (s === 'base' && !r.id) return false;
+        if (!q) return true;
+        return q.split(/\s+/).every((w) => r._b.includes(w));
+      });
+      const qn = q.match(/^(\d+)(?:\/(\d{4}))?$/);
+      if (qn) lst.sort((x, y) => { const ex = (r) => (String(r.n).replace(/\D/g, '') === qn[1] && (!qn[2] || String(r.a) === qn[2]) ? 0 : 1); return ex(x) - ex(y); });
+      cont.textContent = `${lst.length.toLocaleString('pt-BR')} de ${I.linhas.length.toLocaleString('pt-BR')}`;
+      corpo.replaceChildren(
+        el('div', { class: 'guia' }, el('b', {}, 'Índice geral. '), `Normas federais ambientais (leis, leis complementares, decretos-leis e decretos) dos dados abertos do Senado, consultados em ${dataBR(I.meta.consultado_em)}, e as resoluções do CONAMA da lista oficial do conselho, consultada em ${dataBR(I.conama.consultado_em)}. Aqui aparecem só a ementa, a situação e o link oficial; o texto artigo por artigo está nas normas do mapa (com 📖).`,
+          el('p', { class: 'conf' }, '“Sem revogação registrada” quer dizer só que a fonte não anota revogação. Não garante que a norma esteja em vigor nem que não tenha sido alterada. A seleção é feita por palavras da ementa (meio ambiente, florestas, fauna, recursos hídricos, unidades de conservação…), então pode faltar alguma norma ou sobrar alguma de outro assunto.')),
+        ...lst.slice(0, lim).map((r) => el('div', { class: 'relc', style: `--rc:${r.rev ? COR_REV : r.id ? '#0F766E' : '#94A3B8'}` + (r.rev ? ';background:#F3ECE1' : '') },
+          el('span', { class: 'alvo' }, r.nome, r.d ? el('span', { class: 'onde' }, ' · ' + dataBR(r.d)) : null),
+          el('div', { class: 'tx' }, r.e),
+          r.sit ? el('div', { class: 'onde' }, r.sit) : null,
+          r.id && porId[r.id] ? el('div', { class: 'onde' }, 'Na base do mapa: ' + rotuloSituacao(porId[r.id])) : null,
+          el('div', { class: 'tags', style: 'margin-top:6px' },
+            r.rev ? el('span', { class: 'pill rev' }, 'Revogada') : el('span', { class: 'pill' }, 'Sem revogação registrada'),
+            r.id && D.textos && D.textos[r.id] ? el('button', { onclick: () => abrirLeitor(r.id) }, '📖 Ler artigo por artigo') : null,
+            r.id ? el('button', { onclick: () => { fecharLeitor(); abrirFicha(r.id, { centrar: true }); } }, 'Ver no mapa →') : null,
+            r.l ? el('a', { class: 'pill', href: r.l, target: '_blank', rel: 'noopener', style: 'text-decoration:none' }, (r.t === 'CONAMA' ? 'Texto oficial' : 'Texto oficial (normas.leg.br)') + ' ↗') : null,
+            r.l2 && r.l2 !== r.l ? el('a', { class: 'pill', href: r.l2, target: '_blank', rel: 'noopener', style: 'text-decoration:none' }, 'Ficha no Senado ↗') : null))),
+        lst.length > lim ? el('button', { class: 'bt-est', onclick: () => { lim += 150; desenhar(); } }, `Mostrar mais (${(lst.length - lim).toLocaleString('pt-BR')} restantes)`) : null);
+    }
+    let tb; caixa.addEventListener('input', () => { clearTimeout(tb); tb = setTimeout(() => { lim = 80; desenhar(); }, 200); });
+    fT.addEventListener('change', () => { lim = 80; desenhar(); }); fS.addEventListener('change', () => { lim = 80; desenhar(); });
+    const topo = el('div', { class: 'lt-top ind', style: '--cor:#334155' },
+      el('div', { class: 'l1' }, el('h3', {}, `Índice geral (${I.linhas.length.toLocaleString('pt-BR')} normas)`), el('button', { class: 'x', 'aria-label': 'Fechar', onclick: fecharLeitor }, '✕')),
+      el('div', { class: 'sub' }, 'Fontes: dados abertos do Senado (legis.senado.leg.br) e conama.mma.gov.br'),
+      el('div', { class: 'lt-ctl' }, caixa, fT, fS, cont));
+    desenhar();
+    L.replaceChildren(el('div', { class: 'lt', style: '--cor:#334155' }, topo, corpo));
+    L.onclick = (e) => { if (e.target === L) fecharLeitor(); };
   }
 
   window.__leis = { garantirArvore, ARV, todasLigArt, REDE, montarSimulado, selosDe, EST, FOCO: () => FOCO, VOZ };

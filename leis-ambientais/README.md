@@ -2,7 +2,7 @@
 
 Página planejada: geohorus.com/leis-ambientais/ . **Ainda não está no ar** (branch `claude/leis-ambientais-mapa-mental`). Publicar só com o OK do Paulo e pelo Predator; o Worker do site precisa de uma rota nova `/leis-ambientais/*` (igual à do Radar: html/js/json da main).
 
-- `index.html` + `app-20261229.js`: a página, sem biblioteca externa (SVG próprio). O Worker guarda .js por 24h: ao mudar o código, renomeie o arquivo com a data e troque o `<script src>`.
+- `index.html` + `app-20261229b.js`: a página, sem biblioteca externa (SVG próprio). O Worker guarda .js por 24h: ao mudar o código, renomeie o arquivo com a data e troque o `<script src>`.
 - `normas.json`: os dados.
   - `temas`: galhos do mapa.
   - `assuntos`: etiquetas da busca por assunto, com sinônimos sem acento (ex.: "queimada" acha `fogo`).
@@ -58,3 +58,11 @@ Responsável técnico: Paulo Santos Neto, geógrafo · GEO HORUS · geohorus.com
 - Artigos no mapa: o botão "§ N art." na caixa da lei mostra os artigos como nós (capítulos, seções, artigos, §, incisos, alíneas, itens). "Abrir todas as subdivisões" abre tudo de uma vez.
 - Ligações entre artigos: `ligacoes_artigos` no normas.json (conferidas no texto do Planalto) + as criadas pela pessoa (localStorage, botão 🔗). Cada ponta = `{n: ID da norma, c: chave}`; a chave sai da estrutura do texto, ex. `art-4/par-1/inc-II`, `art-36/par-3`.
 - `textos/*.json` refeitos para F-, H- e T- (a Lei 6.938 usa "Art 2º" sem ponto e não separava os artigos).
+
+## Índice geral (29/12/2026, só na branch, ainda não publicado)
+
+- Botão "📜 Índice geral" (substitui a lista do CONAMA quando `normas.json` tem o bloco `indice`).
+- `indice.json`: 1.700 normas federais (leis, leis complementares, decretos-leis, decretos) dos dados abertos do Senado, consultados em 29/12/2026: ementa, situação (`sit: "R"` = o Senado registra revogação) e link oficial (normas.leg.br + ficha no Senado). Seleção por termos ambientais da ementa, tirando desapropriação, pessoal, crédito, autorização de lavra etc.; mais as normas federais do mapa que a palavra-chave não pegava.
+- Junta as 520 resoluções do `conama.json` que têm link (6 sem link ficam de fora).
+- "Sem revogação registrada" não quer dizer "em vigor". Quando a norma está no mapa, aparece também a situação da base.
+- Refazer: scripts fora do repo (`tools/indice/senado.py` → `filtrar.py` → `extra.py` → `montar.py`).
