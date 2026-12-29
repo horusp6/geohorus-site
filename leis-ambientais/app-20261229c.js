@@ -66,6 +66,7 @@
   function atualizarContador() {
     const vig = D.normas.filter((n) => !revogada(n));
     const nl = vig.filter((n) => lida(n.id)).length, av = avisos().length;
+    if (pintandoEstudo() && st.painel !== 'cores') setTimeout(redesenharCores, 0);
     $('#btnEstudo').replaceChildren(...['📚 ', el('span', { class: 'txt-longo' }, 'Meus estudos '), `${nl}/${vig.length}`, av ? el('span', { class: 'bolinha', title: 'Mudou algo' }, av) : null].filter(Boolean));
   }
 
@@ -86,7 +87,7 @@
     D.normas.forEach((n) => addFilho(n.pai, n.id));
     D.normas.forEach((n) => { let p = n; while (p && p.tipoNo !== 'tema') p = porId[p.pai]; n.tema = p ? p.tema : ''; });
     montarRelacoes();
-    indexarNormas(); calcularFoco();
+    indexarNormas(); calcularFoco(); aplicarCoresTema();
     D.normas.forEach((n) => { n._txt = textoBusca(n); });
     montarControles();
     st.vista = CEL() ? 'lista' : 'mapa';
@@ -98,6 +99,7 @@
     enquadrar();
     if (st.sel) abrirFicha(st.sel, { semRender: true, enquadrar: true });
     atualizarBotaoFoco();
+    if (D.indice) { const b = $('#btnConama'); b.replaceChildren('📜 Índice ', el('span', { class: 'txt-longo' }, 'geral')); b.title = 'Índice geral: leis, decretos e resoluções do CONAMA, com ementa, situação e link oficial'; }
     if (!EST.perfil && D.perfis && !st.sel && !/[?&](id|q)=/.test(location.search)) abrirPerfil(true);
   }
   function addFilho(p, f) { (filhos[p] = filhos[p] || []).push(f); }
@@ -215,6 +217,7 @@
   function estilo(n) {
     if (n.tipoNo === 'raiz') return { fill: '#0B3439', stroke: '#0B3439', ink: '#fff' };
     if (n.tipoNo === 'tema') return { fill: corTema(n), stroke: corTema(n), ink: '#fff' };
+    if (n.tipoNo === 'norma' && pintandoEstudo()) { const c = corEstudo(n); return { fill: clareia(c, revogada(n) ? 0.9 : 0.8), stroke: c, ink: '#10292C', dash: revogada(n) ? '6 4' : undefined, faixa: c }; }
     if (revogada(n)) return { fill: '#F3ECE1', stroke: COR_REV, ink: '#5B4636', dash: '6 4', faixa: COR_REV };
     if (n.situacao === 'vigente-alterada') return { fill: '#FFFFFF', stroke: '#9FCFC6', ink: '#10292C', faixa: corTema(n) };
     return { fill: '#EAF5EE', stroke: '#A9D3B8', ink: '#10292C', faixa: corTema(n) };
@@ -247,6 +250,7 @@
     $('#dica').hidden = !!st.sel || temFiltroDestaque();
     if (st.vista === 'lista') renderLista();
     renderResultado(achados);
+    legendaEstudo();
     aplicarVista();
     if (!st.ligando || st.vista !== 'mapa') $('#ligbar').hidden = true;
     escreverURL();
@@ -1014,7 +1018,9 @@
         const cor = (TEMA[tm] || {}).cor || '#64748B';
         const gr = g.createRadialGradient(sx, sy, r * 0.2, sx, sy, r);
         gr.addColorStop(0, cor + (REDE.tema === 'escuro' ? '30' : '1C')); gr.addColorStop(1, cor + '00');
-        g.globalAlpha = foco ? 0.45 : 1; g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, r, 0, 6.2832); g.fill();
+        g.globalAlpha = (foco ? 0.45 : 1) * (pintandoEstudo() ? 0.45 : 1); g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, r, 0, 6.2832); g.fill();
+        const pgT = progressoTema(tm);
+        if (pgT.total && pgT.pct === 100) { g.globalAlpha = foco ? 0.5 : 0.95; g.setLineDash([]); g.lineWidth = 2.5 / Math.sqrt(k); g.strokeStyle = REDE.tema === 'escuro' ? '#FFE08A' : '#C99A00'; g.beginPath(); g.arc(sx, sy, r * 0.92, 0, 6.2832); g.stroke(); }
         REDE.halos.push({ tm, x: sx, y: sy, r, cor });
       });
     }
@@ -1046,7 +1052,7 @@
     });
     // bolinhas
     REDE.nos.forEach((no) => {
-      const n = no.n, rev = revogada(n), cor = rev ? pal.rev : corNo(n), sel = no.id === st.sel, hov = no.id === REDE.hover;
+      const n = no.n, rev = revogada(n), cor = pintandoEstudo() ? corEstudo(n) : rev ? pal.rev : corNo(n), sel = no.id === st.sel, hov = no.id === REDE.hover;
       const apagAchou = achou && !achou.has(no.id);
       g.globalAlpha = Math.max(0.08, no.luz * (apagAchou ? 0.25 : 1));
       if ((sel || hov || (foco && no.luz > 0.9)) && REDE.tema === 'escuro') { g.shadowColor = cor; g.shadowBlur = (sel || hov ? 22 : 10); }
@@ -1060,13 +1066,16 @@
     g.restore(); g.globalAlpha = 1;
     // nomes dos grupos
     const fonte = 'system-ui, -apple-system, Segoe UI, sans-serif';
+    const algumEstudo = Object.keys(EST.lidas).length + Object.keys(EST.ent).length > 0;
     if (REDE.halos && !REDE.isolar) {
       g.textAlign = 'center'; g.textBaseline = 'bottom'; g.font = `700 ${CEL() ? 11 : 12}px ${fonte}`;
       REDE.halos.forEach((h) => {
         const sx = REDE.x + h.x * k, sy = REDE.y + (h.y - h.r) * k + 14;
         g.globalAlpha = foco ? 0.35 : 0.95; g.fillStyle = h.cor;
         if (REDE.tema === 'escuro') g.fillStyle = clarear(h.cor);
-        const tx = TEMA[h.tm] ? TEMA[h.tm].nome.toUpperCase() : h.tm, tw = g.measureText(tx).width;
+        const pg = algumEstudo ? progressoTema(h.tm) : null;
+        const tx = (TEMA[h.tm] ? TEMA[h.tm].nome.toUpperCase() : h.tm) + (pg && pg.pct ? ` · ${pg.pct}%` + (pg.selo ? ' ★' : '') : ''), tw = g.measureText(tx).width;
+        if (pg && pg.pct === 100) g.fillStyle = REDE.tema === 'escuro' ? '#FFE08A' : '#8A6200';
         g.fillText(tx, Math.max(tw / 2 + 6, Math.min(REDE.w - tw / 2 - 6, sx)), sy);
       });
     }
@@ -1134,6 +1143,7 @@
       el('button', { class: 'bx', 'aria-label': 'Fechar', onclick: () => { st.sel = null; REDE.isolar = null; render(); } }, '✕'),
       el('div', { class: 'rp-num', style: `--cor:${revogada(n) ? COR_REV : corTema(n)}` }, `${n.tipo} nº ${n.numero} · ${dataBR(n.data)}`),
       el('h4', {}, n.apelido),
+      el('div', { class: 'rp-est' }, rotuloEstudo(n) || 'Você ainda não marcou nada nesta lei.'),
       el('div', { class: 'bn-pills' },
         el('span', { class: 'pill ' + (revogada(n) ? 'rev' : n.situacao === 'vigente-alterada' ? 'alt' : 'vig') }, rotuloSituacao(n)),
         el('span', { class: 'pill' }, uf.length ? uf.map((u) => UFS[u] || u).join(', ') : 'Federal')),
@@ -1301,7 +1311,7 @@
         const n = porId[k];
         const fraco = destaque && !achado(n);
         return el('li', { class: revogada(n) ? 'rev' : '' },
-          el('button', { class: 'item' + (revogada(n) ? ' rev' : '') + (st.sel === k ? ' sel' : ''), style: `--cor:${corTema(n)}${fraco ? ';opacity:.55' : ''}`, onclick: () => abrirLei(k) },
+          el('button', { class: 'item' + (revogada(n) ? ' rev' : '') + (st.sel === k ? ' sel' : ''), style: `--cor:${pintandoEstudo() ? corEstudo(n) : corTema(n)}${fraco ? ';opacity:.55' : ''}`, onclick: () => abrirLei(k) },
             nivel > 0 && n.rel ? el('span', { class: 'rel' }, n.rel) : null,
             el('span', { class: 't' }, noFoco(k) ? '⭐ ' : '', nomeCurto(n), el('span', { class: 'dt' }, ' · ' + dataBR(n.data))), el('span', { class: 'a' }, n.apelido), n.resumo ? el('span', { class: 'rs' }, n.resumo) : null, el('span', { class: 'p' }, pills(n))),
           ramo(k, nivel + 1));
@@ -1490,6 +1500,10 @@
         el('button', { class: 'bt-est' + (en ? ' on' : ''), 'aria-pressed': !!en, onclick: () => { if (EST.ent[n.id]) delete EST.ent[n.id]; else EST.ent[n.id] = { em: hojeISO() }; salvar(); atualizarContador(); abrirFicha(n.id); } }, en ? '💡 Entendi' : '💡 Marcar como entendida'),
         el('button', { class: 'bt-est' + (nota ? ' on' : ''), onclick: () => { editarNota(n.id, null, `${nomeCurto(n)} · ${n.apelido}`); } }, nota ? '📝 Ver minha anotação' : '📝 Anotar'),
         el('button', { class: 'bt-est' + (sg ? ' on' : ''), 'aria-pressed': !!sg, onclick: () => seguir(n.id) }, sg ? '🔔 Acompanhando' : '🔕 Avisar se mudar')),
+      (l || en) ? el('div', { class: 'acoes' }, el('button', { class: 'bt-est' + (revisoes(n.id).includes(hojeISO()) ? ' on' : ''), 'aria-pressed': revisoes(n.id).includes(hojeISO()), onclick: () => revisarHoje(n.id) },
+        revisoes(n.id).includes(hojeISO()) ? `🔁 Revisei hoje (${revisoes(n.id).length}ª revisão)` : `🔁 Revisei hoje${revisoes(n.id).length ? ` (já são ${revisoes(n.id).length})` : ''}`)) : null,
+      seloDaLei(n.id) && !revogada(n) ? el('div', { class: 'conf' }, el('span', { class: 'selo-pg', style: `--sc:${corSelo(seloDaLei(n.id))}` }, '★ ' + nomeSelo(seloDaLei(n.id))), seloDaLei(n.id) === 'leitura' ? ' Revise para ganhar o selo “Revisado”.' : seloDaLei(n.id) === 'revisao' ? ' Faça 80% no simulado desta lei para o selo “Domínio”.' : ' Selo máximo nesta lei.') : null,
+      rotuloEstudo(n) ? el('div', { class: 'conf' }, 'Seu estudo desta lei: ' + rotuloEstudo(n) + (revisoes(n.id).length ? ` · última revisão em ${dataBR(revisoes(n.id).slice(-1)[0])}` : '')) : null,
       nota ? el('div', { class: 'minha-nota' }, el('b', {}, '📝 Minha anotação: '), nota) : null,
       nArts.length ? el('div', { class: 'conf' }, `Você marcou ${nArts.filter((k) => EST.arts[k].li).length} trechos como lidos e ${nArts.filter((k) => EST.arts[k].ent).length} como entendidos nesta lei.`) : null,
       (l || en || nArts.length) && D.textos[n.id] ? el('button', { class: 'bt-est', onclick: () => abrirSimulado({ modo: 'lei', alvo: n.id }) }, '🎯 Simulado desta lei') : null,
@@ -1516,6 +1530,17 @@
           return el('div', { class: 'prog' }, el('div', { class: 'pl' }, el('span', {}, t.nome), el('b', {}, `${k}/${ns.length}`)), el('div', { class: 'pb' }, el('i', { style: `width:${(100 * k) / ns.length}%;background:${t.cor}` }))); }),
         el('h4', {}, `💡 Leis entendidas (${Object.keys(EST.ent).filter((i) => porId[i]).length})`),
         Object.keys(EST.ent).filter((i) => porId[i]).length ? el('ul', { class: 'lst' }, Object.keys(EST.ent).filter((i) => porId[i]).map((i) => linha(porId[i]))) : el('p', { class: 'conf' }, 'Nenhuma ainda. Na ficha da lei, toque em “Marcar como entendida”.'),
+        el('h4', {}, 'Seu progresso'),
+        blocoProgresso(),
+        el('h4', {}, 'Visão geral no mapa e na rede'),
+        el('div', { class: 'vg-est' }, ['leitura', 'revisao', 'simulado'].map((m) => {
+          const cont = {}; vig.forEach((n) => { const c = classeEstudo(n, m); cont[c] = (cont[c] || 0) + 1; });
+          return el('button', { class: 'vg-lin', onclick: () => { EST.cor.modo = m; salvar(); fecharFicha(); redesenharCores(); } },
+            el('b', {}, MODOS_COR[m].nome),
+            el('span', { class: 'vg-barra' }, MODOS_COR[m].classes.map(([c, rot]) => (cont[c] ? el('i', { style: `flex:${cont[c]};background:${corClasse(m, c)}`, title: `${rot}: ${cont[c]}` }) : null))),
+            el('small', {}, MODOS_COR[m].classes.filter(([c]) => cont[c]).map(([c, rot]) => `${rot}: ${cont[c]}`).join(' · ')));
+        })),
+        el('p', { class: 'conf' }, 'Toque numa linha para pintar o mapa e a rede desse jeito. ', el('button', { class: 'lnk', onclick: abrirCores }, '🎨 Escolher as cores')),
         el('h4', {}, `Trechos marcados no texto (${arts.length})`),
         arts.length ? el('ul', { class: 'lst' }, arts.slice(-40).reverse().map(([k, v]) => { const r = refK(k); return r ? el('li', {}, el('button', { class: 'lnk', onclick: () => abrirK(k) }, r.txt), ` · ${v.li ? '✓ li' : ''}${v.li && v.ent ? ' · ' : ''}${v.ent ? '💡 entendi' : ''}`) : null; })) : el('p', { class: 'conf' }, 'Nenhum ainda. No texto da lei, cada artigo tem ✓ (li) e 💡 (entendi).'),
         el('h4', {}, `📝 Minhas anotações (${notas.length})`),
@@ -1533,7 +1558,7 @@
     mostrarFicha();
   }
   function baixarLigacoes() {
-    const dados = { site: 'Leis ambientais em mapa mental · GEO HORUS', gerado_em: hojeISO(), ligacoes: EST.ligArt.map((l) => Object.assign({}, l, { de_texto: refPonta(l.de), para_texto: refPonta(l.para) })) };
+    const dados = { site: 'Horus Lex · GEO HORUS', gerado_em: hojeISO(), ligacoes: EST.ligArt.map((l) => Object.assign({}, l, { de_texto: refPonta(l.de), para_texto: refPonta(l.para) })) };
     const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify(dados, null, 1)], { type: 'application/json' })), download: 'minhas-ligacoes-leis.json' });
     document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
@@ -1852,7 +1877,9 @@
     $('#btnEstudo').addEventListener('click', abrirEstudos);
     $('#btnFoco').addEventListener('click', () => abrirPerfil(false));
     $('#btnSimulado').addEventListener('click', abrirSimulado);
-    $('#btnConama').addEventListener('click', abrirConama);
+    $('#btnCores').addEventListener('click', abrirCores);
+    const rcm = $('#rCorModo'); if (rcm) { rcm.value = modoCor(); rcm.addEventListener('change', () => { EST.cor.modo = rcm.value; salvar(); redesenharCores(); }); }
+    $('#btnConama').addEventListener('click', () => (D.indice ? abrirIndice() : abrirConama()));
     atualizarContador();
     $('#veu').addEventListener('click', fecharFicha);
     document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (!$('#pop').hidden) esconderPop(); else if (!$('#balao').hidden) { fecharBalao(); if (st.ligando && $('#ligbar').hidden) st.ligando = null; } else if (st.ligando) cancelarLigacao(); else if (!$('#leitor').hidden) fecharLeitor(); else if (!$('#ficha').hidden) fecharFicha(); });
@@ -2400,7 +2427,7 @@
       };
       const fim = () => {
         const ac = res.filter((r) => r.ok).length;
-        EST.sims.push({ em: hojeISO(), escopo, acertos: ac, total: res.length }); EST.sims = EST.sims.slice(-30); salvar();
+        EST.sims.push({ em: hojeISO(), escopo, acertos: ac, total: res.length }); EST.sims = EST.sims.slice(-30); guardarNotaSim(res); salvar();
         const por = {}; res.forEach((r) => { const id = r.q.t ? r.q.t.id : r.q.r.de; (por[id] = por[id] || [0, 0])[1]++; if (r.ok) por[id][0]++; });
         const erros = res.filter((r) => !r.ok).map((r) => r.q);
         corpo.replaceChildren(el('h2', {}, `${ac} de ${res.length} acertos`),
@@ -2457,7 +2484,7 @@
     });
   }
   function baixarEstudos() {
-    const dados = Object.assign({ site: 'Leis ambientais em mapa mental · GEO HORUS', gerado_em: hojeISO(), formato: CHAVE }, EST);
+    const dados = Object.assign({ site: 'Horus Lex · GEO HORUS', gerado_em: hojeISO(), formato: CHAVE }, EST);
     const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify(dados, null, 1)], { type: 'application/json' })), download: 'meus-estudos-leis-ambientais.json' });
     document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
@@ -2471,10 +2498,261 @@
         Object.values(EST.notas).forEach((v) => { v.t = String(v.t || '').slice(0, 5000); });
         if (Array.isArray(x.ligArt)) { const tem = new Set(EST.ligArt.map((l) => JSON.stringify([l.de, l.para]))); x.ligArt.forEach((l) => { if (l && l.de && l.para && !tem.has(JSON.stringify([l.de, l.para]))) EST.ligArt.push(l); }); }
         if (Array.isArray(x.sims)) EST.sims = EST.sims.concat(x.sims).slice(-30);
+        const arrOk = (v) => Array.isArray(v) && v.length <= 50;
+        ['rev', 'simLei'].forEach((k) => { if (x[k] && typeof x[k] === 'object' && !Array.isArray(x[k])) Object.keys(x[k]).forEach((id) => { if (porId[id] && arrOk(x[k][id])) EST[k][id] = x[k][id].map((v) => (k === 'rev' ? String(v).slice(0, 10) : v ? 1 : 0)); }); });
+        if (x.cor && typeof x.cor === 'object') { if (MODOS_COR[x.cor.modo]) EST.cor.modo = x.cor.modo; ['tema', 'cores'].forEach((k) => { if (x.cor[k] && typeof x.cor[k] === 'object') EST.cor[k] = JSON.parse(JSON.stringify(x.cor[k], (kk, v) => (kk === '__proto__' || kk === 'constructor' || kk === 'prototype' ? undefined : typeof v === 'string' && !HEX.test(v) ? undefined : v))); }); aplicarCoresTema(); }
         salvar(); atualizarContador(); abrirEstudos();
       } catch (e) { alert('Não consegui ler esse arquivo. Use o arquivo baixado em “Baixar meus estudos”.'); }
     });
     inp.click();
+  }
+
+  // ---------- índice geral: muitas normas, só com ementa, situação e link oficial ----------
+  // Camada 2 do site: não tem o texto aqui, só a ficha curta. Fontes: dados abertos do Senado (leis, decretos)
+  // e a lista oficial do CONAMA. "Sem revogação registrada" NÃO quer dizer "em vigor": é só o que a fonte anota.
+  const NOME_T = { LEI: 'Lei', LCP: 'Lei Complementar', DEL: 'Decreto-Lei', DEC: 'Decreto', CONAMA: 'Resolução CONAMA' };
+  let IND = null;
+  async function carregarIndice() {
+    if (IND) return IND;
+    const F = window.__INDICE || await fetch((D.indice && D.indice.arquivo) || 'indice.json', { cache: 'no-cache' }).then((r) => r.json());
+    const C = window.__CONAMA || await fetch((D.conama && D.conama.arquivo) || 'conama.json', { cache: 'no-cache' }).then((r) => r.json());
+    const naBase = (t, n, a) => { const f = { LEI: 'lei', LCP: 'lc', DEL: 'dl', DEC: 'dec', CONAMA: 'res' }[t]; const c = (IDX_N[f + '|' + numNorm(n)] || []).filter((x) => x.esfera === 'federal' && (t !== 'CONAMA' || /CONAMA/.test(x.tipo)) && String(x.data || '').slice(0, 4) === String(a)); return c[0] ? c[0].id : null; };
+    const linhas = F.normas.map((x) => ({ t: x.t, n: x.n, a: +x.d.slice(0, 4), d: x.d, e: x.e, rev: x.sit === 'R', sit: x.sit === 'R' ? 'Revogada, segundo o Senado' : '', l: x.link || x.senado, l2: x.senado, ix: x.ix || '', id: naBase(x.t, x.n, x.d.slice(0, 4)) }))
+      .concat(C.resolucoes.filter((r) => r.e && r.l).map((r) => ({ t: 'CONAMA', n: r.n, a: +r.a, d: r.d || '', e: r.e, rev: !!r.rp, sit: r.s || '', l: r.l, ix: '', id: r.id || naBase('CONAMA', r.n, r.a) })));
+    linhas.forEach((r) => {
+      const num = String(r.n || '').replace(/\D/g, '');
+      r.nome = r.t === 'CONAMA' ? `Resolução CONAMA nº ${r.n}/${r.a}` : num ? `${NOME_T[r.t]} nº ${Number(num).toLocaleString('pt-BR')}/${r.a}` : `${NOME_T[r.t]} sem número, de ${dataBR(r.d)}`;
+      r._b = semAcento(`${r.nome} ${r.n} ${num} ${r.a} ${r.e} ${r.ix} ${r.sit}`).replace(/(\d)\.(\d)/g, '$1$2');
+    });
+    linhas.sort((x, y) => (y.d || '').localeCompare(x.d || ''));
+    IND = { meta: F, conama: C, linhas };
+    return IND;
+  }
+  async function abrirIndice() {
+    const L = $('#leitor'); L.hidden = false; document.body.style.overflow = 'hidden';
+    L.replaceChildren(el('div', { class: 'lt' }, el('div', { class: 'lt-corpo' }, 'Carregando o índice…')));
+    let I;
+    try { I = await carregarIndice(); } catch (e) { L.replaceChildren(el('div', { class: 'lt' }, el('div', { class: 'lt-corpo' }, 'Não foi possível carregar o índice.'))); return; }
+    const corpo = el('div', { class: 'lt-corpo' });
+    const caixa = el('input', { type: 'search', placeholder: 'Buscar: número, ano ou assunto (ex.: 9.605, parque nacional, agrotóxico)', 'aria-label': 'Buscar no índice' });
+    const ROT_T = { LEI: 'Leis', LCP: 'Leis complementares', DEL: 'Decretos-leis', DEC: 'Decretos', CONAMA: 'Resoluções do CONAMA' };
+    const fT = el('select', { 'aria-label': 'Tipo' }, el('option', { value: '' }, 'Tipo: todos'), Object.keys(ROT_T).map((t) => el('option', { value: t }, ROT_T[t])));
+    const fS = el('select', { 'aria-label': 'Situação' }, el('option', { value: '' }, 'Situação: todas'), el('option', { value: 'nrev' }, 'Sem revogação registrada'), el('option', { value: 'rev' }, 'Revogadas'), el('option', { value: 'base' }, 'Só as que têm ficha no mapa'));
+    const cont = el('span', { class: 'cont' });
+    let lim = 80;
+    function desenhar() {
+      const q = semAcento(caixa.value.trim()).replace(/(\d)\.(\d)/g, '$1$2'), t = fT.value, s = fS.value;
+      const lst = I.linhas.filter((r) => {
+        if (t && r.t !== t) return false; if (s === 'rev' && !r.rev) return false; if (s === 'nrev' && r.rev) return false; if (s === 'base' && !r.id) return false;
+        if (!q) return true;
+        return q.split(/\s+/).every((w) => r._b.includes(w));
+      });
+      const qn = q.match(/^(\d+)(?:\/(\d{4}))?$/);
+      if (qn) lst.sort((x, y) => { const ex = (r) => (String(r.n).replace(/\D/g, '') === qn[1] && (!qn[2] || String(r.a) === qn[2]) ? 0 : 1); return ex(x) - ex(y); });
+      cont.textContent = `${lst.length.toLocaleString('pt-BR')} de ${I.linhas.length.toLocaleString('pt-BR')}`;
+      corpo.replaceChildren(
+        el('div', { class: 'guia' }, el('b', {}, 'Índice geral. '), `Normas federais ambientais (leis, leis complementares, decretos-leis e decretos) dos dados abertos do Senado, consultados em ${dataBR(I.meta.consultado_em)}, e as resoluções do CONAMA da lista oficial do conselho, consultada em ${dataBR(I.conama.consultado_em)}. Aqui aparecem só a ementa, a situação e o link oficial; o texto artigo por artigo está nas normas do mapa (com 📖).`,
+          el('p', { class: 'conf' }, '“Sem revogação registrada” quer dizer só que a fonte não anota revogação. Não garante que a norma esteja em vigor nem que não tenha sido alterada. A seleção é feita por palavras da ementa (meio ambiente, florestas, fauna, recursos hídricos, unidades de conservação…), então pode faltar alguma norma ou sobrar alguma de outro assunto.')),
+        ...lst.slice(0, lim).map((r) => el('div', { class: 'relc', style: `--rc:${r.rev ? COR_REV : r.id ? '#0F766E' : '#94A3B8'}` + (r.rev ? ';background:#F3ECE1' : '') },
+          el('span', { class: 'alvo' }, r.nome, r.d ? el('span', { class: 'onde' }, ' · ' + dataBR(r.d)) : null),
+          el('div', { class: 'tx' }, r.e),
+          r.sit ? el('div', { class: 'onde' }, r.sit) : null,
+          r.id && porId[r.id] ? el('div', { class: 'onde' }, 'Na base do mapa: ' + rotuloSituacao(porId[r.id])) : null,
+          el('div', { class: 'tags', style: 'margin-top:6px' },
+            r.rev ? el('span', { class: 'pill rev' }, 'Revogada') : el('span', { class: 'pill' }, 'Sem revogação registrada'),
+            r.id && D.textos && D.textos[r.id] ? el('button', { onclick: () => abrirLeitor(r.id) }, '📖 Ler artigo por artigo') : null,
+            r.id ? el('button', { onclick: () => { fecharLeitor(); abrirFicha(r.id, { centrar: true }); } }, 'Ver no mapa →') : null,
+            r.l ? el('a', { class: 'pill', href: r.l, target: '_blank', rel: 'noopener', style: 'text-decoration:none' }, (r.t === 'CONAMA' ? 'Texto oficial' : 'Texto oficial (normas.leg.br)') + ' ↗') : null,
+            r.l2 && r.l2 !== r.l ? el('a', { class: 'pill', href: r.l2, target: '_blank', rel: 'noopener', style: 'text-decoration:none' }, 'Ficha no Senado ↗') : null))),
+        lst.length > lim ? el('button', { class: 'bt-est', onclick: () => { lim += 150; desenhar(); } }, `Mostrar mais (${(lst.length - lim).toLocaleString('pt-BR')} restantes)`) : null);
+    }
+    let tb; caixa.addEventListener('input', () => { clearTimeout(tb); tb = setTimeout(() => { lim = 80; desenhar(); }, 200); });
+    fT.addEventListener('change', () => { lim = 80; desenhar(); }); fS.addEventListener('change', () => { lim = 80; desenhar(); });
+    const topo = el('div', { class: 'lt-top ind', style: '--cor:#334155' },
+      el('div', { class: 'l1' }, el('h3', {}, `Índice geral (${I.linhas.length.toLocaleString('pt-BR')} normas)`), el('button', { class: 'x', 'aria-label': 'Fechar', onclick: fecharLeitor }, '✕')),
+      el('div', { class: 'sub' }, 'Fontes: dados abertos do Senado (legis.senado.leg.br) e conama.mma.gov.br'),
+      el('div', { class: 'lt-ctl' }, caixa, fT, fS, cont));
+    desenhar();
+    L.replaceChildren(el('div', { class: 'lt', style: '--cor:#334155' }, topo, corpo));
+    L.onclick = (e) => { if (e.target === L) fecharLeitor(); };
+  }
+
+  // ---------- cores: pintar o mapa e a rede pelo tema ou pelo meu estudo ----------
+  // Tudo fica neste aparelho (EST.cor, EST.rev, EST.simLei). Nada vai para servidor.
+  const MODOS_COR = {
+    tema: { nome: 'Tema', dica: 'Cada assunto com a sua cor (padrão).' },
+    leitura: { nome: 'O que já li', dica: 'Mostra o que você ainda não leu, o que leu e o que marcou como entendido.',
+      classes: [['nao', 'Ainda não li', '#9AA5A8'], ['parte', 'Li só alguns artigos', '#8EC5F0'], ['lida', 'Lida', '#2F6FB0'], ['ent', 'Entendida', '#1F8A4C']] },
+    revisao: { nome: 'Quantas vezes revisei', dica: 'Use o botão “🔁 Revisei hoje” na ficha da lei. Conta no máximo uma revisão por dia.',
+      classes: [['nao', 'Ainda não li', '#9AA5A8'], ['r0', 'Li, mas não revisei', '#F2C94C'], ['r1', 'Revisei 1 vez', '#9BD08A'], ['r2', 'Revisei 2 vezes', '#3FA35B'], ['r3', 'Revisei 3 vezes ou mais', '#14532D']] },
+    simulado: { nome: 'Nota no simulado', dica: 'Conta as últimas 10 perguntas de cada lei nos seus simulados.',
+      classes: [['sem', 'Sem simulado', '#9AA5A8'], ['ruim', 'Abaixo de 50%', '#D64545'], ['media', 'De 50% a 79%', '#E9A23B'], ['boa', '80% ou mais', '#1F8A4C']] },
+  };
+  const HEX = /^#[0-9a-f]{6}$/i;
+  if (!EST.cor || typeof EST.cor !== 'object') EST.cor = {};
+  if (!EST.rev || typeof EST.rev !== 'object') EST.rev = {};
+  if (!EST.simLei || typeof EST.simLei !== 'object') EST.simLei = {};
+  const TEMA_ORIG = {};
+  function aplicarCoresTema() {
+    Object.keys(TEMA).forEach((k) => { if (!TEMA_ORIG[k]) TEMA_ORIG[k] = TEMA[k].cor; const c = (EST.cor.tema || {})[k]; TEMA[k].cor = c && HEX.test(c) ? c : TEMA_ORIG[k]; });
+  }
+  const modoCor = () => (MODOS_COR[EST.cor.modo] ? EST.cor.modo : 'tema');
+  const pintandoEstudo = () => modoCor() !== 'tema';
+  const revisoes = (id) => (Array.isArray(EST.rev[id]) ? EST.rev[id] : []);
+  function notaSim(id) { const s = EST.simLei[id]; if (!Array.isArray(s) || !s.length) return null; return { a: s.filter(Boolean).length, t: s.length }; }
+  function classeEstudo(n, modo) {
+    modo = modo || modoCor(); const id = n.id;
+    if (modo === 'leitura') {
+      if (EST.ent[id]) return 'ent'; if (lida(id)) return 'lida';
+      const p = id + '::'; return Object.keys(EST.arts).some((k) => k.startsWith(p) && (EST.arts[k].li || EST.arts[k].ent)) ? 'parte' : 'nao';
+    }
+    if (modo === 'revisao') { const r = revisoes(id).length; if (!r && !lida(id) && !EST.ent[id]) return 'nao'; return r >= 3 ? 'r3' : 'r' + r; }
+    if (modo === 'simulado') { const s = notaSim(id); if (!s) return 'sem'; const p = s.a / s.t; return p >= 0.8 ? 'boa' : p >= 0.5 ? 'media' : 'ruim'; }
+    return null;
+  }
+  function corClasse(modo, cl) { const c = ((EST.cor.cores || {})[modo] || {})[cl]; if (c && HEX.test(c)) return c; const d = (MODOS_COR[modo].classes || []).find((x) => x[0] === cl); return d ? d[2] : '#9AA5A8'; }
+  const corEstudo = (n) => corClasse(modoCor(), classeEstudo(n));
+  function clareia(hex, t) { const v = parseInt(hex.slice(1), 16), f = (c) => Math.round(c + (255 - c) * t); return `rgb(${f(v >> 16)},${f((v >> 8) & 255)},${f(v & 255)})`; }
+  function rotuloEstudo(n) {
+    const out = [];
+    if (EST.ent[n.id]) out.push('💡 entendida'); else if (lida(n.id)) out.push('✓ lida');
+    const r = revisoes(n.id).length; if (r) out.push(`🔁 ${r} revis${r > 1 ? 'ões' : 'ão'}`);
+    const s = notaSim(n.id); if (s) out.push(`🎯 ${Math.round((100 * s.a) / s.t)}% no simulado (${s.a}/${s.t})`);
+    return out.join(' · ');
+  }
+  function revisarHoje(id) {
+    const r = revisoes(id).slice(), h = hojeISO();
+    if (r.includes(h)) r.splice(r.indexOf(h), 1); else r.push(h);
+    if (r.length) EST.rev[id] = r.slice(-50); else delete EST.rev[id];
+    if (!lida(id)) EST.lidas[id] = { em: h, versao: ultimaMudanca(porId[id]) };
+    salvar(); atualizarContador(); abrirFicha(id);
+  }
+  function guardarNotaSim(res) {
+    res.forEach((r) => { const id = r.q.t ? r.q.t.id : r.q.r && r.q.r.de; if (!id || !porId[id]) return; const s = Array.isArray(EST.simLei[id]) ? EST.simLei[id] : []; s.push(r.ok ? 1 : 0); EST.simLei[id] = s.slice(-10); });
+  }
+  // legenda do modo atual, com quantas leis em cada nível (só as que aparecem com os filtros de agora)
+  function legendaEstudo() {
+    const box = $('#legEstudo'); if (!box) return;
+    const m = modoCor();
+    if (m === 'tema') { box.hidden = true; box.replaceChildren(); return; }
+    const vis = D.normas.filter((n) => visivel(n) && !revogada(n)), cont = {};
+    vis.forEach((n) => { const c = classeEstudo(n, m); cont[c] = (cont[c] || 0) + 1; });
+    box.hidden = false;
+    box.replaceChildren(el('b', {}, `Pintado por: ${MODOS_COR[m].nome}`),
+      ...MODOS_COR[m].classes.map(([c, rot]) => el('span', {}, el('i', { class: 'sw-est', style: `background:${corClasse(m, c)}` }), `${rot} (${cont[c] || 0})`)),
+      el('button', { class: 'lnk', onclick: abrirCores }, '🎨 mudar'));
+  }
+  function redesenharCores() { aplicarCoresTema(); const rcm = $('#rCorModo'); if (rcm) rcm.value = modoCor(); render(); if (st.vista === 'rede' && REDE.pronta) desenharRede(); }
+  function abrirCores() {
+    st.painel = 'cores';
+    const m = modoCor();
+    const linhaCor = (rot, valor, aoMudar, extra) => {
+      const inp = el('input', { type: 'color', value: valor, 'aria-label': 'Cor de ' + rot });
+      inp.addEventListener('input', () => aoMudar(inp.value));
+      inp.addEventListener('change', () => { aoMudar(inp.value); abrirCores(); });
+      return el('label', { class: 'cor-lin' }, inp, el('span', {}, rot), extra ? el('small', { class: 'conf' }, extra) : null);
+    };
+    const vis = D.normas.filter((n) => visivel(n) && !revogada(n));
+    let cores;
+    if (m === 'tema') {
+      cores = D.temas.map((t) => linhaCor(t.nome, TEMA[t.id].cor, (v) => { EST.cor.tema = Object.assign({}, EST.cor.tema, { [t.id]: v }); salvar(); redesenharCores(); }));
+    } else {
+      cores = MODOS_COR[m].classes.map(([c, rot]) => linhaCor(rot, corClasse(m, c), (v) => { EST.cor.cores = EST.cor.cores || {}; EST.cor.cores[m] = Object.assign({}, EST.cor.cores[m], { [c]: v }); salvar(); redesenharCores(); },
+        `${vis.filter((n) => classeEstudo(n, m) === c).length} leis`));
+    }
+    const escolher = (k) => { EST.cor.modo = k; salvar(); redesenharCores(); abrirCores(); };
+    $('#ficha').replaceChildren(
+      el('div', { class: 'cab', style: '--cor:#0B3439' }, el('button', { class: 'fechar', 'aria-label': 'Fechar', onclick: fecharFicha }, '✕'),
+        el('div', { class: 'num' }, 'Mapa e rede'), el('h2', {}, '🎨 Cores e jeitos de ver')),
+      el('div', { class: 'corpo' },
+        el('p', {}, 'Escolha o que as cores mostram no mapa e na rede. Assim dá para ver de uma vez o que você já estudou, o que falta e onde foi mal no simulado.'),
+        el('div', { class: 'pf-lista' }, Object.entries(MODOS_COR).map(([k, v]) => el('button', { class: 'pf-op' + (k === m ? ' on' : ''), 'aria-pressed': k === m, onclick: () => escolher(k) },
+          el('b', {}, (k === m ? '● ' : '○ ') + v.nome), el('span', {}, v.dica)))),
+        el('h4', {}, m === 'tema' ? 'Cor de cada tema' : 'Cores de cada nível'),
+        el('p', { class: 'conf' }, 'Toque na cor para trocar.'),
+        el('div', { class: 'cor-grade' }, cores),
+        el('div', { class: 'acoes' },
+          el('button', { class: 'bt-est', onclick: () => { if (m === 'tema') delete EST.cor.tema; else if (EST.cor.cores) delete EST.cor.cores[m]; salvar(); redesenharCores(); abrirCores(); } }, '↺ Voltar às cores originais'),
+          st.vista !== 'rede' ? el('button', { class: 'bt-est', onclick: () => { fecharFicha(); $('#vRede').click(); } }, 'Ver na rede →') : el('button', { class: 'bt-est', onclick: () => { fecharFicha(); $('#vMapa').click(); } }, 'Ver no mapa →')),
+        el('div', { class: 'aviso' }, 'As cores e o seu estudo ficam só neste aparelho. Em “Meus estudos” dá para baixar tudo num arquivo e levar para outro aparelho.')));
+    mostrarFicha();
+  }
+
+  // ---------- progresso: selos por tema e por lei, rede que acende, missão da semana, dias seguidos ----------
+  // Sem níveis nem apelidos: só critérios claros. Tudo calculado das marcações que já ficam neste aparelho.
+  const SELOS = [
+    ['leitura', 'Leitura completa', 'todas as normas lidas', '#B7791F'],
+    ['revisao', 'Revisado', 'todas lidas e revisadas pelo menos 1 vez', '#64748B'],
+    ['dominio', 'Domínio', 'todas revisadas e com 80% ou mais no simulado', '#B8860B'],
+  ];
+  function seloDaLei(id) {
+    if (!(lida(id) || EST.ent[id])) return null;
+    const s = notaSim(id), r = revisoes(id).length;
+    if (r && s && s.a / s.t >= 0.8) return 'dominio';
+    if (r) return 'revisao';
+    return 'leitura';
+  }
+  const ORD_SELO = { leitura: 1, revisao: 2, dominio: 3 };
+  function progressoTema(tm) {
+    const ns = D.normas.filter((n) => n.tema === tm && !revogada(n));
+    const fe = ns.filter((n) => lida(n.id) || EST.ent[n.id]).length;
+    let selo = ns.length && fe === ns.length ? 'dominio' : null;
+    if (selo) ns.forEach((n) => { const s = seloDaLei(n.id); if (!s || ORD_SELO[s] < ORD_SELO[selo]) selo = s; });
+    return { total: ns.length, feitas: fe, pct: ns.length ? Math.round((100 * fe) / ns.length) : 0, selo };
+  }
+  const nomeSelo = (k) => (SELOS.find((s) => s[0] === k) || [])[1] || '';
+  const corSelo = (k) => (SELOS.find((s) => s[0] === k) || [])[3] || '#94A3B8';
+  // dias em que houve estudo (ler, entender, revisar, marcar artigo, anotar, simulado)
+  function diasDeEstudo() {
+    const d = new Set();
+    const add = (x) => { if (typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x.slice(0, 10))) d.add(x.slice(0, 10)); };
+    Object.values(EST.lidas).forEach((v) => add(v && v.em)); Object.values(EST.ent).forEach((v) => add(v && v.em));
+    Object.values(EST.rev).forEach((a) => (Array.isArray(a) ? a : []).forEach(add)); EST.sims.forEach((s) => add(s && s.em));
+    Object.values(EST.notas).forEach((v) => add(v && v.em)); Object.values(EST.arts).forEach((v) => { if (v) { add(v.li); add(v.ent); } });
+    return d;
+  }
+  const diaMenos = (iso, n) => { const t = new Date(iso + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() - n); return t.toISOString().slice(0, 10); };
+  function sequencia() {
+    const d = diasDeEstudo(), hoje = hojeISO();
+    let atual = 0, i = d.has(hoje) ? 0 : 1; // se ainda não estudou hoje, a sequência de ontem continua valendo
+    while (d.has(diaMenos(hoje, i))) { atual++; i++; }
+    const ord = [...d].sort(); let rec = 0, run = 0, ant = null;
+    ord.forEach((x) => { run = ant && diaMenos(x, 1) === ant ? run + 1 : 1; rec = Math.max(rec, run); ant = x; });
+    return { atual, recorde: Math.max(rec, atual), hoje: d.has(hoje), total: d.size };
+  }
+  // missão da semana (segunda a domingo)
+  function inicioSemana() { const t = new Date(hojeISO() + 'T12:00:00Z'), w = (t.getUTCDay() + 6) % 7; return diaMenos(hojeISO(), w); }
+  function missoes() {
+    const ini = inicioSemana(), naSemana = (x) => typeof x === 'string' && x >= ini;
+    const revSem = Object.keys(EST.rev).filter((id) => revisoes(id).some(naSemana));
+    const fracas = Object.keys(EST.simLei).filter((id) => porId[id] && notaSim(id) && notaSim(id).a / notaSim(id).t < 0.5);
+    const simSem = EST.sims.filter((s) => naSemana(s.em)).length;
+    const novas = Object.entries(EST.lidas).filter(([, v]) => v && naSemana(v.em)).length;
+    const m = [
+      { t: 'Revisar 3 leis', feito: revSem.length, meta: 3 },
+      { t: 'Fazer 1 simulado', feito: simSem, meta: 1 },
+      fracas.length ? { t: `Revisar ${Math.min(2, fracas.length)} lei${fracas.length > 1 ? 's' : ''} com nota abaixo de 50%`, feito: fracas.filter((id) => revisoes(id).some(naSemana)).length, meta: Math.min(2, fracas.length), ids: fracas }
+        : { t: 'Ler 3 leis novas', feito: novas, meta: 3 },
+    ];
+    m.forEach((x) => { x.feito = Math.min(x.feito, x.meta); });
+    return { ini, m };
+  }
+  function blocoProgresso() {
+    const sq = sequencia(), ms = missoes();
+    const temas = D.temas.map((t) => Object.assign({ t }, progressoTema(t.id))).filter((x) => x.total);
+    const barra = (pct, cor) => el('span', { class: 'pg-barra' }, el('i', { style: `width:${pct}%;background:${cor}` }));
+    const seloEl = (k) => (k ? el('span', { class: 'selo-pg', style: `--sc:${corSelo(k)}` }, '★ ' + nomeSelo(k)) : null);
+    return el('div', { class: 'pg' },
+      el('div', { class: 'pg-topo' },
+        el('div', { class: 'pg-num' }, el('b', {}, sq.atual), el('span', {}, sq.atual === 1 ? 'dia seguido' : 'dias seguidos'), el('small', {}, sq.hoje ? 'Hoje já conta.' : sq.atual ? 'Estude hoje para continuar.' : 'Comece hoje.')),
+        el('div', { class: 'pg-num' }, el('b', {}, sq.recorde), el('span', {}, 'seu recorde'), el('small', {}, `${sq.total} dia${sq.total === 1 ? '' : 's'} de estudo no total`))),
+      el('h4', {}, `Missão da semana (desde ${dataBR(ms.ini)})`),
+      el('ul', { class: 'pg-miss' }, ms.m.map((x) => el('li', { class: x.feito >= x.meta ? 'ok' : '' }, el('span', {}, (x.feito >= x.meta ? '✓ ' : '○ ') + x.t), el('small', {}, `${x.feito}/${x.meta}`), barra((100 * x.feito) / x.meta, x.feito >= x.meta ? '#1F8A4C' : '#2F6FB0')))),
+      el('h4', {}, 'Selos por tema'),
+      el('p', { class: 'conf' }, SELOS.map((s) => `${s[1]}: ${s[2]}`).join(' · ') + '.'),
+      el('ul', { class: 'pg-temas' }, temas.map((x) => el('li', {},
+        el('button', { class: 'lnk', onclick: () => { $('#tema').value = x.t.id; $('#tema').dispatchEvent(new Event('change')); fecharFicha(); } }, x.t.nome),
+        el('small', {}, `${x.feitas}/${x.total} · ${x.pct}%`), seloEl(x.selo), barra(x.pct, TEMA[x.t.id] ? TEMA[x.t.id].cor : '#2F6FB0')))));
   }
 
   window.__leis = { garantirArvore, ARV, todasLigArt, REDE, montarSimulado, selosDe, EST, FOCO: () => FOCO, VOZ };
