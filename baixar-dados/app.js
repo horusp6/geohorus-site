@@ -283,23 +283,15 @@ function desenharLogin() {
   };
   const eds = httpsOk(C.earthdata_search) && d.concept_id ? C.earthdata_search + '?p=' + encodeURIComponent(d.concept_id) + (area ? '&sb=' + area.bbox.map(x => x.toFixed(4)).join(',') : '') : '';
   sel.onchange = () => { box.dataset.dado = sel.value; desenharLogin(); };
-  const copiar = el('button', { type: 'button', className: 'botaoLink', textContent: T('Copiar exemplo (NDVI na minha área)') }), aviso = el('p', { className: 'dica' });
-  copiar.disabled = !G.exemplo;
-  copiar.onclick = async () => {
-    const [x0, y0, x1, y1] = area ? area.bbox : [-36.4, -10, -35.9, -9.6], hoje = new Date(), antes = new Date(hoje - 365 * 864e5), r = v => Math.round(v * 1e5) / 1e5;
-    const cod = G.exemplo.replace(/\{(x0|y0|x1|y1|d0|d1)\}/g, (_, k) => ({ x0: r(x0), y0: r(y0), x1: r(x1), y1: r(y1), d0: antes.toISOString().slice(0, 10), d1: hoje.toISOString().slice(0, 10) })[k]).replace(/\{\{/g, '{').replace(/\}\}/g, '}');
-    try { await navigator.clipboard.writeText(cod); aviso.textContent = T('Copiado. Abra o Console Python do QGIS (Ctrl+Alt+P), cole e aperte Enter. O complemento "Google Earth Engine" precisa estar instalado e com login.'); }
-    catch { aviso.replaceChildren(el('pre', { textContent: cod })); }
-  };
   const dt = C.conferido ? C.conferido.split('-').reverse().join('/') : '';
   const det = el('details', { open: box.dataset.aberto === '1' }, el('summary', { textContent: T('Dados que precisam de login (NASA e Google)') }),
     el('p', { className: 'dica', textContent: T('Alguns dados muito bons pedem uma conta grátis. Aqui está o passo a passo. A página não pede nem guarda sua senha: o login é feito no site de cada um.') }),
     ...passos('Como baixar dados da NASA', N.passos_site || N.passos), el('p', { className: 'dica', textContent: T(N.uso || '') }),
     el('p', {}, link('Criar conta grátis na NASA', N.conta), ' ', link('Token para scripts (avançado)', N.token)),
     sel, info, el('p', {}, bt, ' ', eds ? link('Ver no Earthdata Search (mapa)', eds) : ''), area ? '' : el('p', { className: 'dica', textContent: T('Escolha a área no passo 1 para procurar arquivos.') }), res,
-    ...passos('Como usar o Google Earth Engine no QGIS', G.passos),
-    el('p', {}, link('Registrar no Earth Engine', G.registrar), ' ', link('Regras do uso não comercial', G.nao_comercial), ' ', link('Uso comercial (pago)', G.comercial), ' ', link('Cotas mensais', G.cotas), ' ', link('Complemento oficial no QGIS', G.plugin), ' ', link('Ajuda do complemento', G.plugin_ajuda)),
-    el('p', {}, copiar), aviso, dt ? el('p', { className: 'dica', textContent: T`Endereços e regras conferidos em ${dt}.` }) : '');
+    ...passos('Google Earth Engine: conta e regras', G.passos_site || []), // o passo a passo dentro do QGIS fica no plugin
+    el('p', {}, link('Registrar no Earth Engine', G.registrar), ' ', link('Regras do uso não comercial', G.nao_comercial), ' ', link('Uso comercial (pago)', G.comercial), ' ', link('Cotas mensais', G.cotas)),
+    dt ? el('p', { className: 'dica', textContent: T`Endereços e regras conferidos em ${dt}.` }) : '');
   det.ontoggle = () => { box.dataset.aberto = det.open ? '1' : ''; }; box.replaceChildren(det);
 }
 const escolhidas = () => lista.fontes.filter(f => marcadas.has(f.id) && serve(f));
@@ -342,7 +334,8 @@ $('baixar').onclick = async () => {
   const fechar = () => { if (sinal.aborted) return; mostrarNumeros(); const ok = prontos.filter(x => !x.erro && !x.vazio).length; $('titAnd').textContent = ok ? T`Pronto em ${tempo(Date.now() - ini)}` : T('Nada para salvar'); $('salvar').hidden = !ok; $('voltar').textContent = T('Escolher outros dados'); };
   if (sinal.aborted) return;
   mostrarNumeros(); if (op.folha && prontos.some(x => !x.erro && !x.vazio)) await montarMapas(op.folha, sinal);
-  const auto = !sinal.aborted; fechar(); if (auto && !$('salvar').hidden) salvar();
+  const auto = !sinal.aborted; fechar(); const temMapa = urlsMapa.length > 0; $('salvar').classList.toggle('so-av', temMapa);
+  if (auto && !$('salvar').hidden && (!temMapa || document.body.classList.contains('av'))) salvar(); // no modo simples quem tem mapa salva PDF ou imagem de cada um
 };
 
 /* Mapas prontos para imprimir: um PDF por tema, refeitos quando a pessoa troca a folha ou o nome. */
@@ -359,18 +352,25 @@ function desenharPadroes() { for (const s of ['padrao', 'padrao2']) { $(s).repla
 async function montarMapas(folha, geral) {
   if (ctlMapa) ctlMapa.abort(); const meu = ctlMapa = new AbortController(), sinal = AbortSignal.any([geral, meu.signal]); // pedido novo substitui o que está sendo desenhado
   const padrao = GH.padraoDe($('padrao').value, area), l = GH.listarMapas(prontos, padrao), cx = $('cartoes'), st = $('stMapas'); if (!l.length) return;
-  $('mapas').hidden = false; folhaAtual = folha; document.querySelectorAll('#folhas button').forEach(b => { b.setAttribute('aria-pressed', b.value === folha); }); $('salvar').disabled = true;
+  $('mapas').hidden = false; $('avisoImp').hidden = true; folhaAtual = folha; document.querySelectorAll('#folhas button').forEach(b => { b.setAttribute('aria-pressed', b.value === folha); }); $('salvar').disabled = true;
   urlsMapa.forEach(URL.revokeObjectURL); urlsMapa = []; cx.replaceChildren(); zip.remove(T('mapas')); let n = 0;
   try {
-    st.textContent = T`Preparando a folha ${folha}…`; const Q = folhasProntas[folha] || await GH.prepararFolha(area, folha, sinal); GH.limparCache(); if (sinal.aborted) return; if (!Q.ctx.faltou.length) folhasProntas[folha] = Q;
+    st.textContent = T`Preparando a folha ${folha}…`; const lay = layoutAtual(), chave = [folha, lay.estilo, lay.orient].join('|'); // o quadro muda com a folha, o estilo e a posição
+    const Q = folhasProntas[chave] || await GH.prepararFolha(area, folha, sinal, lay); GH.limparCache(); if (sinal.aborted) return; if (!Q.ctx.faltou.length) folhasProntas[chave] = Q;
+    if (lay.fundo.tipo === 'satelite' || lay.fundo.tipo === 'ruas' || lay.fundo.det.ruas || lay.fundo.det.estradas) st.textContent = T('Buscando o fundo do mapa…'); await GH.prepararFundo(Q, area, lay.fundo, sinal); if (sinal.aborted) return;
     for (const m of l) {
       st.textContent = T`Desenhando mapa ${n + 1} de ${l.length}: ${T(m.est.titulo)}`; await new Promise(r => setTimeout(r));
       try {
-        const r = await GH.fazerMapa(Q, area, m, zip, { autor: $('autor').value, padrao, layout: layoutAtual(), estilos, meus }, sinal); if (sinal.aborted) return; const nome = T('Mapa') + `_${String(++n).padStart(2, 0)}_${sem(r.titulo).replace(/[^a-z0-9]+/g, '_').replace(/_$/, '')}_${folha.replace(' ', '')}.pdf`, u = URL.createObjectURL(new Blob([r.pdf], { type: 'application/pdf' })); urlsMapa.push(u); zip.file(T('mapas') + '/' + nome, r.pdf);
-        cx.append(el('a', { className: 'cartao', href: u, target: '_blank', rel: 'noopener', title: T('Abrir o PDF') }, el('img', { src: r.miniatura, alt: '' }), el('b', { textContent: r.titulo }), el('span', { textContent: `1:${num(r.escala)}, ${tam(r.pdf.length)}` })));
+        const r = await GH.fazerMapa(Q, area, m, zip, { autor: $('autor').value, padrao, layout: lay, fundo: lay.fundo, estilos, meus }, sinal); if (sinal.aborted) return; const nome = T('Mapa') + `_${String(++n).padStart(2, 0)}_${sem(r.titulo).replace(/[^a-z0-9]+/g, '_').replace(/_$/, '')}_${folha.replace(' ', '')}.pdf`, u = URL.createObjectURL(new Blob([r.pdf], { type: 'application/pdf' })); urlsMapa.push(u); zip.file(T('mapas') + '/' + nome, r.pdf);
+        // cartão: clicar abre o PDF para imprimir; embaixo, salvar como PDF ou como imagem (PNG)
+        const png = el('button', { type: 'button', className: 'bt', textContent: T('Imagem (PNG)'), title: T('Salvar como imagem, para pôr em trabalho, slide ou mensagem') }), dados = r.pdf;
+        png.onclick = async () => { png.disabled = true; png.textContent = T('Gerando…'); try { baixar(await pdfParaPng(dados), nome.replace(/\.pdf$/, '.png')); png.textContent = T('Imagem (PNG)'); } catch (e) { console.warn('png', e); png.textContent = T('Não deu, tente de novo'); } finally { png.disabled = false; } };
+        cx.append(el('div', { className: 'cartao' }, el('a', { className: 'cartao', href: u, target: '_blank', rel: 'noopener', title: T`Abrir para imprimir em ${folha}` }, el('img', { src: r.miniatura, alt: '' }), el('b', { textContent: r.titulo }), el('span', { textContent: `1:${num(r.escala)}, ${tam(r.pdf.length)}` })),
+          el('div', { className: 'salvarMapa' }, el('a', { className: 'bt', href: u, download: nome, textContent: T('Salvar PDF') }), png)));
       } catch (e) { if (sinal.aborted) return; console.warn('mapa', m.est.titulo, e); cx.append(el('p', { className: 'dica er', textContent: T`O mapa "${T(m.est.titulo)}" não saiu. Os dados dele estão no .zip.` })); }
     }
-    st.textContent = (n === 1 ? T('1 mapa pronto.') : T`${n} mapas prontos.`) + ' ' + T`Clique para abrir e imprimir em ${folha}, a 100%.` + (Q.ctx.faltou.length ? ' ' + T`Sem ${Q.ctx.faltou.join(', ')} no fundo: o servidor não respondeu.` : '');
+    st.textContent = (n === 1 ? T('1 mapa pronto.') : T`${n} mapas prontos.`) + (Q.ctx.faltou.length ? ' ' + T`Sem ${Q.ctx.faltou.join(', ')} no fundo: o servidor não respondeu.` : '');
+    const av = $('avisoImp'); av.hidden = !n; av.textContent = '🖨 ' + T`Clique no mapa para abrir e imprimir em ${folha}. Na impressora, escolha "tamanho real" (100%).`;
   } catch (e) { if (!sinal.aborted) { console.warn(e); st.textContent = T('Os mapas não saíram desta vez. Troque a folha para tentar de novo.'); } }
   finally { if (ctlMapa === meu) { ctlMapa = null; $('salvar').disabled = false; $('salvar').textContent = T('Salvar tudo (.zip)'); } }
 }
@@ -475,12 +475,31 @@ function editorEstilo(f, r) {
 }
 
 /* ---------- Estilo do layout e o que entra no mapa ---------- */
-function layoutAtual() { const inclui = {}; for (const c of $('incluir').querySelectorAll('input')) inclui[c.value] = c.checked; return { estilo: $('estiloLayout').value, inclui }; }
+function layoutAtual() {
+  const inclui = {}, det = {}; for (const c of $('incluir').querySelectorAll('input')) inclui[c.value] = c.checked; for (const c of $('detalhes').querySelectorAll('input')) det[c.value] = c.checked;
+  return { estilo: $('estiloLayout').value, inclui, orient: $('orient').value, fundo: { tipo: $('fundo').value, det } };
+}
+/* PNG: o PDF já pronto é desenhado de novo pelo pdf.js (Mozilla, Apache-2.0, carregado só quando a pessoa pede),
+   a uns 200 ppp, sem passar de 16 milhões de pixels (limite do Safari no iPhone); folha A1 sai com menos ppp. */
+let pdfjs = null;
+async function pdfParaPng(bytes) {
+  if (!pdfjs) { pdfjs = await import('./lib/pdfjs/pdf.min.js'); pdfjs.GlobalWorkerOptions.workerSrc = 'lib/pdfjs/pdf.worker.min.js'; }
+  const doc = await pdfjs.getDocument({ data: new Uint8Array(bytes), isEvalSupported: false }).promise;
+  try {
+    const pg = await doc.getPage(1), v1 = pg.getViewport({ scale: 1 }), esc = Math.min(200 / 72, Math.sqrt(1.6e7 / (v1.width * v1.height))), vp = pg.getViewport({ scale: esc });
+    const cv = document.createElement('canvas'); cv.width = Math.floor(vp.width); cv.height = Math.floor(vp.height); const c = cv.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, cv.width, cv.height);
+    await pg.render({ canvasContext: c, viewport: vp }).promise; const b = await new Promise(r => cv.toBlob(r, 'image/png')); cv.width = cv.height = 0; if (!b) throw new Error('png'); return b;
+  } finally { doc.destroy(); }
+}
+function baixar(blob, nome) { const u = URL.createObjectURL(blob), a = el('a', { href: u, download: nome }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 6e4); }
 function desenharLayout() {
   const s = $('estiloLayout'); s.replaceChildren(...Object.entries(GH.ESTILOS_LAYOUT).map(([k, e]) => el('option', { value: k, textContent: T(e.nome) })));
   $('incluir').append(...GH.ITENS_LAYOUT.map(([k, n]) => el('label', {}, el('input', { type: 'checkbox', value: k }), T(n))));
   const padrao = () => { const e = GH.ESTILOS_LAYOUT[s.value]; $('descLayout').textContent = T(e.desc); for (const c of $('incluir').querySelectorAll('input')) c.checked = !!e.inclui[c.value]; };
-  s.onchange = () => { padrao(); refazer(); }; $('incluir').onchange = refazer; padrao();
+  $('orient').replaceChildren(...GH.ORIENTACOES.map(([k, n]) => el('option', { value: k, textContent: T(n) })));
+  $('fundo').replaceChildren(...GH.FUNDOS.map(([k, n]) => el('option', { value: k, textContent: T(n) })));
+  $('detalhes').append(...GH.DETALHES.map(([k, n]) => el('label', {}, el('input', { type: 'checkbox', value: k, checked: !!GH.FUNDO_PADRAO.det[k] }), T(n))));
+  s.onchange = () => { padrao(); refazer(); }; for (const i of ['incluir', 'orient', 'fundo', 'detalhes']) $(i).onchange = refazer; padrao();
 }
 
 /* ---------- Adicionar ao mapa: camadas da pessoa (desenhadas ou abertas), em todos os mapas, com nome e cor ---------- */
