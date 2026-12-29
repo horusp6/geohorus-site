@@ -1019,6 +1019,8 @@
         const gr = g.createRadialGradient(sx, sy, r * 0.2, sx, sy, r);
         gr.addColorStop(0, cor + (REDE.tema === 'escuro' ? '30' : '1C')); gr.addColorStop(1, cor + '00');
         g.globalAlpha = (foco ? 0.45 : 1) * (pintandoEstudo() ? 0.45 : 1); g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, r, 0, 6.2832); g.fill();
+        const pgT = progressoTema(tm);
+        if (pgT.total && pgT.pct === 100) { g.globalAlpha = foco ? 0.5 : 0.95; g.setLineDash([]); g.lineWidth = 2.5 / Math.sqrt(k); g.strokeStyle = REDE.tema === 'escuro' ? '#FFE08A' : '#C99A00'; g.beginPath(); g.arc(sx, sy, r * 0.92, 0, 6.2832); g.stroke(); }
         REDE.halos.push({ tm, x: sx, y: sy, r, cor });
       });
     }
@@ -1064,13 +1066,16 @@
     g.restore(); g.globalAlpha = 1;
     // nomes dos grupos
     const fonte = 'system-ui, -apple-system, Segoe UI, sans-serif';
+    const algumEstudo = Object.keys(EST.lidas).length + Object.keys(EST.ent).length > 0;
     if (REDE.halos && !REDE.isolar) {
       g.textAlign = 'center'; g.textBaseline = 'bottom'; g.font = `700 ${CEL() ? 11 : 12}px ${fonte}`;
       REDE.halos.forEach((h) => {
         const sx = REDE.x + h.x * k, sy = REDE.y + (h.y - h.r) * k + 14;
         g.globalAlpha = foco ? 0.35 : 0.95; g.fillStyle = h.cor;
         if (REDE.tema === 'escuro') g.fillStyle = clarear(h.cor);
-        const tx = TEMA[h.tm] ? TEMA[h.tm].nome.toUpperCase() : h.tm, tw = g.measureText(tx).width;
+        const pg = algumEstudo ? progressoTema(h.tm) : null;
+        const tx = (TEMA[h.tm] ? TEMA[h.tm].nome.toUpperCase() : h.tm) + (pg && pg.pct ? ` · ${pg.pct}%` + (pg.selo ? ' ★' : '') : ''), tw = g.measureText(tx).width;
+        if (pg && pg.pct === 100) g.fillStyle = REDE.tema === 'escuro' ? '#FFE08A' : '#8A6200';
         g.fillText(tx, Math.max(tw / 2 + 6, Math.min(REDE.w - tw / 2 - 6, sx)), sy);
       });
     }
@@ -1497,6 +1502,7 @@
         el('button', { class: 'bt-est' + (sg ? ' on' : ''), 'aria-pressed': !!sg, onclick: () => seguir(n.id) }, sg ? '🔔 Acompanhando' : '🔕 Avisar se mudar')),
       (l || en) ? el('div', { class: 'acoes' }, el('button', { class: 'bt-est' + (revisoes(n.id).includes(hojeISO()) ? ' on' : ''), 'aria-pressed': revisoes(n.id).includes(hojeISO()), onclick: () => revisarHoje(n.id) },
         revisoes(n.id).includes(hojeISO()) ? `🔁 Revisei hoje (${revisoes(n.id).length}ª revisão)` : `🔁 Revisei hoje${revisoes(n.id).length ? ` (já são ${revisoes(n.id).length})` : ''}`)) : null,
+      seloDaLei(n.id) && !revogada(n) ? el('div', { class: 'conf' }, el('span', { class: 'selo-pg', style: `--sc:${corSelo(seloDaLei(n.id))}` }, '★ ' + nomeSelo(seloDaLei(n.id))), seloDaLei(n.id) === 'leitura' ? ' Revise para ganhar o selo “Revisado”.' : seloDaLei(n.id) === 'revisao' ? ' Faça 80% no simulado desta lei para o selo “Domínio”.' : ' Selo máximo nesta lei.') : null,
       rotuloEstudo(n) ? el('div', { class: 'conf' }, 'Seu estudo desta lei: ' + rotuloEstudo(n) + (revisoes(n.id).length ? ` · última revisão em ${dataBR(revisoes(n.id).slice(-1)[0])}` : '')) : null,
       nota ? el('div', { class: 'minha-nota' }, el('b', {}, '📝 Minha anotação: '), nota) : null,
       nArts.length ? el('div', { class: 'conf' }, `Você marcou ${nArts.filter((k) => EST.arts[k].li).length} trechos como lidos e ${nArts.filter((k) => EST.arts[k].ent).length} como entendidos nesta lei.`) : null,
@@ -1524,6 +1530,8 @@
           return el('div', { class: 'prog' }, el('div', { class: 'pl' }, el('span', {}, t.nome), el('b', {}, `${k}/${ns.length}`)), el('div', { class: 'pb' }, el('i', { style: `width:${(100 * k) / ns.length}%;background:${t.cor}` }))); }),
         el('h4', {}, `💡 Leis entendidas (${Object.keys(EST.ent).filter((i) => porId[i]).length})`),
         Object.keys(EST.ent).filter((i) => porId[i]).length ? el('ul', { class: 'lst' }, Object.keys(EST.ent).filter((i) => porId[i]).map((i) => linha(porId[i]))) : el('p', { class: 'conf' }, 'Nenhuma ainda. Na ficha da lei, toque em “Marcar como entendida”.'),
+        el('h4', {}, 'Seu progresso'),
+        blocoProgresso(),
         el('h4', {}, 'Visão geral no mapa e na rede'),
         el('div', { class: 'vg-est' }, ['leitura', 'revisao', 'simulado'].map((m) => {
           const cont = {}; vig.forEach((n) => { const c = classeEstudo(n, m); cont[c] = (cont[c] || 0) + 1; });
@@ -2668,6 +2676,83 @@
           st.vista !== 'rede' ? el('button', { class: 'bt-est', onclick: () => { fecharFicha(); $('#vRede').click(); } }, 'Ver na rede →') : el('button', { class: 'bt-est', onclick: () => { fecharFicha(); $('#vMapa').click(); } }, 'Ver no mapa →')),
         el('div', { class: 'aviso' }, 'As cores e o seu estudo ficam só neste aparelho. Em “Meus estudos” dá para baixar tudo num arquivo e levar para outro aparelho.')));
     mostrarFicha();
+  }
+
+  // ---------- progresso: selos por tema e por lei, rede que acende, missão da semana, dias seguidos ----------
+  // Sem níveis nem apelidos: só critérios claros. Tudo calculado das marcações que já ficam neste aparelho.
+  const SELOS = [
+    ['leitura', 'Leitura completa', 'todas as normas lidas', '#B7791F'],
+    ['revisao', 'Revisado', 'todas lidas e revisadas pelo menos 1 vez', '#64748B'],
+    ['dominio', 'Domínio', 'todas revisadas e com 80% ou mais no simulado', '#B8860B'],
+  ];
+  function seloDaLei(id) {
+    if (!(lida(id) || EST.ent[id])) return null;
+    const s = notaSim(id), r = revisoes(id).length;
+    if (r && s && s.a / s.t >= 0.8) return 'dominio';
+    if (r) return 'revisao';
+    return 'leitura';
+  }
+  const ORD_SELO = { leitura: 1, revisao: 2, dominio: 3 };
+  function progressoTema(tm) {
+    const ns = D.normas.filter((n) => n.tema === tm && !revogada(n));
+    const fe = ns.filter((n) => lida(n.id) || EST.ent[n.id]).length;
+    let selo = ns.length && fe === ns.length ? 'dominio' : null;
+    if (selo) ns.forEach((n) => { const s = seloDaLei(n.id); if (!s || ORD_SELO[s] < ORD_SELO[selo]) selo = s; });
+    return { total: ns.length, feitas: fe, pct: ns.length ? Math.round((100 * fe) / ns.length) : 0, selo };
+  }
+  const nomeSelo = (k) => (SELOS.find((s) => s[0] === k) || [])[1] || '';
+  const corSelo = (k) => (SELOS.find((s) => s[0] === k) || [])[3] || '#94A3B8';
+  // dias em que houve estudo (ler, entender, revisar, marcar artigo, anotar, simulado)
+  function diasDeEstudo() {
+    const d = new Set();
+    const add = (x) => { if (typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x.slice(0, 10))) d.add(x.slice(0, 10)); };
+    Object.values(EST.lidas).forEach((v) => add(v && v.em)); Object.values(EST.ent).forEach((v) => add(v && v.em));
+    Object.values(EST.rev).forEach((a) => (Array.isArray(a) ? a : []).forEach(add)); EST.sims.forEach((s) => add(s && s.em));
+    Object.values(EST.notas).forEach((v) => add(v && v.em)); Object.values(EST.arts).forEach((v) => { if (v) { add(v.li); add(v.ent); } });
+    return d;
+  }
+  const diaMenos = (iso, n) => { const t = new Date(iso + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() - n); return t.toISOString().slice(0, 10); };
+  function sequencia() {
+    const d = diasDeEstudo(), hoje = hojeISO();
+    let atual = 0, i = d.has(hoje) ? 0 : 1; // se ainda não estudou hoje, a sequência de ontem continua valendo
+    while (d.has(diaMenos(hoje, i))) { atual++; i++; }
+    const ord = [...d].sort(); let rec = 0, run = 0, ant = null;
+    ord.forEach((x) => { run = ant && diaMenos(x, 1) === ant ? run + 1 : 1; rec = Math.max(rec, run); ant = x; });
+    return { atual, recorde: Math.max(rec, atual), hoje: d.has(hoje), total: d.size };
+  }
+  // missão da semana (segunda a domingo)
+  function inicioSemana() { const t = new Date(hojeISO() + 'T12:00:00Z'), w = (t.getUTCDay() + 6) % 7; return diaMenos(hojeISO(), w); }
+  function missoes() {
+    const ini = inicioSemana(), naSemana = (x) => typeof x === 'string' && x >= ini;
+    const revSem = Object.keys(EST.rev).filter((id) => revisoes(id).some(naSemana));
+    const fracas = Object.keys(EST.simLei).filter((id) => porId[id] && notaSim(id) && notaSim(id).a / notaSim(id).t < 0.5);
+    const simSem = EST.sims.filter((s) => naSemana(s.em)).length;
+    const novas = Object.entries(EST.lidas).filter(([, v]) => v && naSemana(v.em)).length;
+    const m = [
+      { t: 'Revisar 3 leis', feito: revSem.length, meta: 3 },
+      { t: 'Fazer 1 simulado', feito: simSem, meta: 1 },
+      fracas.length ? { t: `Revisar ${Math.min(2, fracas.length)} lei${fracas.length > 1 ? 's' : ''} com nota abaixo de 50%`, feito: fracas.filter((id) => revisoes(id).some(naSemana)).length, meta: Math.min(2, fracas.length), ids: fracas }
+        : { t: 'Ler 3 leis novas', feito: novas, meta: 3 },
+    ];
+    m.forEach((x) => { x.feito = Math.min(x.feito, x.meta); });
+    return { ini, m };
+  }
+  function blocoProgresso() {
+    const sq = sequencia(), ms = missoes();
+    const temas = D.temas.map((t) => Object.assign({ t }, progressoTema(t.id))).filter((x) => x.total);
+    const barra = (pct, cor) => el('span', { class: 'pg-barra' }, el('i', { style: `width:${pct}%;background:${cor}` }));
+    const seloEl = (k) => (k ? el('span', { class: 'selo-pg', style: `--sc:${corSelo(k)}` }, '★ ' + nomeSelo(k)) : null);
+    return el('div', { class: 'pg' },
+      el('div', { class: 'pg-topo' },
+        el('div', { class: 'pg-num' }, el('b', {}, sq.atual), el('span', {}, sq.atual === 1 ? 'dia seguido' : 'dias seguidos'), el('small', {}, sq.hoje ? 'Hoje já conta.' : sq.atual ? 'Estude hoje para continuar.' : 'Comece hoje.')),
+        el('div', { class: 'pg-num' }, el('b', {}, sq.recorde), el('span', {}, 'seu recorde'), el('small', {}, `${sq.total} dia${sq.total === 1 ? '' : 's'} de estudo no total`))),
+      el('h4', {}, `Missão da semana (desde ${dataBR(ms.ini)})`),
+      el('ul', { class: 'pg-miss' }, ms.m.map((x) => el('li', { class: x.feito >= x.meta ? 'ok' : '' }, el('span', {}, (x.feito >= x.meta ? '✓ ' : '○ ') + x.t), el('small', {}, `${x.feito}/${x.meta}`), barra((100 * x.feito) / x.meta, x.feito >= x.meta ? '#1F8A4C' : '#2F6FB0')))),
+      el('h4', {}, 'Selos por tema'),
+      el('p', { class: 'conf' }, SELOS.map((s) => `${s[1]}: ${s[2]}`).join(' · ') + '.'),
+      el('ul', { class: 'pg-temas' }, temas.map((x) => el('li', {},
+        el('button', { class: 'lnk', onclick: () => { $('#tema').value = x.t.id; $('#tema').dispatchEvent(new Event('change')); fecharFicha(); } }, x.t.nome),
+        el('small', {}, `${x.feitas}/${x.total} · ${x.pct}%`), seloEl(x.selo), barra(x.pct, TEMA[x.t.id] ? TEMA[x.t.id].cor : '#2F6FB0')))));
   }
 
   window.__leis = { garantirArvore, ARV, todasLigArt, REDE, montarSimulado, selosDe, EST, FOCO: () => FOCO, VOZ };

@@ -5,7 +5,7 @@
 
 Página planejada: geohorus.com/leis-ambientais/ . **Ainda não está no ar** (branch `claude/leis-ambientais-mapa-mental`). Publicar só com o OK do Paulo e pelo Predator; o Worker do site precisa de uma rota nova `/leis-ambientais/*` (igual à do Radar: html/js/json da main).
 
-- `index.html` + `app-20261229b.js`: a página, sem biblioteca externa (SVG próprio). O Worker guarda .js por 24h: ao mudar o código, renomeie o arquivo com a data e troque o `<script src>`.
+- `index.html` + `app-20261229c.js`: a página, sem biblioteca externa (SVG próprio). O Worker guarda .js por 24h: ao mudar o código, renomeie o arquivo com a data e troque o `<script src>`.
 - `normas.json`: os dados.
   - `temas`: galhos do mapa.
   - `assuntos`: etiquetas da busca por assunto, com sinônimos sem acento (ex.: "queimada" acha `fogo`).
@@ -77,3 +77,7 @@ Responsável técnico: Paulo Santos Neto, geógrafo · GEO HORUS · geohorus.com
 - Legenda com quantas leis há em cada nível; "Visão geral" em Meus estudos com barras por modo.
 - Ficha da lei: botão "🔁 Revisei hoje" (uma por dia, toca de novo para desfazer). Painel da rede mostra o estudo da lei.
 - Dados novos no localStorage: `EST.rev` (datas das revisões), `EST.simLei` (acertos por lei), `EST.cor` (modo e cores). Entram no "Baixar/Restaurar meus estudos" (restauração só aceita cor #rrggbb e leis da base).
+
+## Progresso discreto (29/12/2026)
+
+Em "Meus estudos" > "Seu progresso": dias seguidos de estudo e recorde (sem castigo quando a sequência para), missão da semana (segunda a domingo: revisar 3 leis, fazer 1 simulado, revisar leis com nota < 50% ou ler 3 leis novas) e selos por tema (Leitura completa, Revisado, Domínio, com critério escrito). Na rede, o tema mostra a % estudada e ganha um anel dourado quando todas as normas dele foram lidas. A ficha da lei mostra o selo dela. Sem níveis nem apelidos (pedido do Paulo). Tudo calculado das marcações já salvas no aparelho.
