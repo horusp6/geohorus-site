@@ -38,6 +38,8 @@
   let EST = { lidas: {}, seguindo: {}, ligArt: [] };
   try { EST = Object.assign(EST, JSON.parse(localStorage.getItem(CHAVE) || '{}')); } catch (e) { /* sem armazenamento */ }
   if (!Array.isArray(EST.ligArt)) EST.ligArt = [];
+  ['ent', 'arts', 'notas'].forEach((k) => { if (!EST[k] || typeof EST[k] !== 'object') EST[k] = {}; }); // entendidas, marcas por artigo, anotações
+  if (!Array.isArray(EST.sims)) EST.sims = []; // histórico de simulados
   const salvar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(EST)); } catch (e) { } };
   const hojeISO = () => new Date().toISOString().slice(0, 10);
   // data da última mudança conhecida da norma (alteração mais recente, revogação ou a própria data)
@@ -84,6 +86,7 @@
     D.normas.forEach((n) => addFilho(n.pai, n.id));
     D.normas.forEach((n) => { let p = n; while (p && p.tipoNo !== 'tema') p = porId[p.pai]; n.tema = p ? p.tema : ''; });
     montarRelacoes();
+    indexarNormas(); calcularFoco();
     D.normas.forEach((n) => { n._txt = textoBusca(n); });
     montarControles();
     st.vista = CEL() ? 'lista' : 'mapa';
@@ -94,6 +97,8 @@
     render();
     enquadrar();
     if (st.sel) abrirFicha(st.sel, { semRender: true, enquadrar: true });
+    atualizarBotaoFoco();
+    if (!EST.perfil && D.perfis && !st.sel && !/[?&](id|q)=/.test(location.search)) abrirPerfil(true);
   }
   function addFilho(p, f) { (filhos[p] = filhos[p] || []).push(f); }
   function medirBarra() { const h = $('.barra').offsetHeight; document.documentElement.style.setProperty('--hb', h + 'px'); }
@@ -293,7 +298,7 @@
 
   function desenharNo(no, longe) {
     const n = no.n, c = estilo(n);
-    const g = sv('g', { class: 'no' + (no.apagado ? ' apagado' : '') + (longe ? ' longe' : '') + (no.achado ? ' achado' : '') + (st.sel === n.id ? ' sel' : '') + (no.piscar ? ' piscar' : '') + (st.ligando ? ' alvo-lig' : ''), transform: `translate(${no.x},${no.y - no.h / 2})`, tabindex: 0, role: 'button' });
+    const g = sv('g', { class: 'no' + (no.apagado ? ' apagado' : '') + (longe ? ' longe' : '') + (no.achado ? ' achado' : '') + (st.sel === n.id ? ' sel' : '') + (no.piscar ? ' piscar' : '') + (st.ligando ? ' alvo-lig' : '') + (n.tipoNo === 'norma' && noFoco(n.id) ? ' foco' : ''), transform: `translate(${no.x},${no.y - no.h / 2})`, tabindex: 0, role: 'button' });
     g.setAttribute('aria-label', n.tipoNo === 'norma' ? `${nomeCurto(n)}, ${n.apelido}${revogada(n) ? ', revogada' : ''}, ${dataBR(n.data)}` : sint(n) ? (n.tipoNo === 'texto' ? 'Texto da lei' : `${refDe(n) || n.r}: ${cortar(n.x, 80)}`) : n.apelido);
     if (sint(n)) desenharSint(no, g);
     else if (n.tipoNo === 'norma') {
@@ -304,7 +309,7 @@
       const selo = n.esfera === 'estadual' ? 'EST' : n.esfera === 'municipal' ? 'MUN' : 'FED';
       const etiqueta = uf.length ? `${selo}·${uf.join(',')}` : selo;
       const wS = 10 + etiqueta.length * 6.6;
-      g.append(sv('text', { x: 16, y: 25, 'font-size': 14.5, 'font-weight': 700, fill: c.ink }, cortar(nomeCurto(n), Math.floor((no.w - wS - 34) / 8.1))));
+      g.append(sv('text', { x: 16, y: 25, 'font-size': 14.5, 'font-weight': 700, fill: c.ink }, (noFoco(n.id) ? '⭐ ' : '') + cortar(nomeCurto(n), Math.floor((no.w - wS - 34) / 8.1) - (noFoco(n.id) ? 2 : 0))));
       const ap = revogada(n) ? Math.floor((no.w - 130) / 6.7) : Math.floor((no.w - 30) / 6.7);
       g.append(sv('text', { x: 16, y: 45, 'font-size': 12.5, fill: c.ink, opacity: .8 }, cortar(n.apelido, Math.floor((no.w - 30) / 6.7))));
       const dt = sv('text', { x: 16, y: 66, 'font-size': 11.5, fill: c.ink, opacity: .72 }, '📅 ' + dataBR(n.data)); dt.style.fontFamily = 'var(--f-mono)'; g.append(dt);
@@ -662,10 +667,10 @@
       um && um > n.data && !revogada(n) ? el('p', { class: 'conf' }, `Última mudança conhecida: ${dataBR(um)}`) : null,
       el('p', { class: 'conf' }, [meta ? `${meta.artigos} artigos no texto` : 'Texto completo ainda não copiado para o site', nl ? ` · ${nl} ${nl === 1 ? 'lei ligada' : 'leis ligadas'}` : '', la ? ` · ${la} ${la === 1 ? 'ligação' : 'ligações'} entre artigos` : ''].join('')),
       el('div', { class: 'bn-acoes' },
-        botao('Abrir a ficha e o texto inteiro', () => { fecharBalao(); abrirFicha(n.id, { enquadrar: 'se-precisar' }); }, 'pri'),
+        meta ? botao('📖 Ler artigo por artigo', () => { fecharBalao(); HIST_LT.length = 0; abrirLeitor(n.id); }, 'pri') : null,
+        botao(meta ? 'Ficha da lei' : 'Abrir a ficha', () => { fecharBalao(); abrirFicha(n.id, { enquadrar: 'se-precisar' }); }, meta ? '' : 'pri'),
         meta ? botao(mostrando ? '📜 Esconder os artigos do mapa' : '📜 Mostrar os artigos no mapa', () => { fecharBalao(); mostrando ? esconderArtigos(n.id) : mostrarArtigosDe(n.id, false); }) : null,
         meta ? botao('⤢ Abrir todas as subdivisões no mapa', () => { fecharBalao(); mostrarArtigosDe(n.id, true); }) : null,
-        meta ? botao('📖 Ler em tela cheia', () => { fecharBalao(); abrirLeitor(n.id); }) : null,
         el('a', { class: 'bb', href: n.link, target: '_blank', rel: 'noopener' }, 'Texto oficial ↗')),
       el('p', { class: 'nota-res' }, D.resumo_nota || '')
     ], noPor[n.id]);
@@ -1285,6 +1290,7 @@
   }
   function renderLista() {
     const box = $('#lista'); box.replaceChildren();
+    const fl = blocoFocoLista(); if (fl) box.append(fl);
     const destaque = temFiltroDestaque();
     const conta = (id) => (filhos[id] || []).reduce((s, k) => s + (visivel(porId[k]) && (!destaque || mostraNaArvore(k)) ? 1 + conta(k) : 0), 0);
     function mostraNaArvore(id) { const n = porId[id]; if (!visivel(n)) return false; if (!destaque || achado(n)) return true; return (filhos[id] || []).some(mostraNaArvore); }
@@ -1295,9 +1301,9 @@
         const n = porId[k];
         const fraco = destaque && !achado(n);
         return el('li', { class: revogada(n) ? 'rev' : '' },
-          el('button', { class: 'item' + (revogada(n) ? ' rev' : '') + (st.sel === k ? ' sel' : ''), style: `--cor:${corTema(n)}${fraco ? ';opacity:.55' : ''}`, onclick: () => abrirFicha(k) },
+          el('button', { class: 'item' + (revogada(n) ? ' rev' : '') + (st.sel === k ? ' sel' : ''), style: `--cor:${corTema(n)}${fraco ? ';opacity:.55' : ''}`, onclick: () => abrirLei(k) },
             nivel > 0 && n.rel ? el('span', { class: 'rel' }, n.rel) : null,
-            el('span', { class: 't' }, nomeCurto(n), el('span', { class: 'dt' }, ' · ' + dataBR(n.data))), el('span', { class: 'a' }, n.apelido), n.resumo ? el('span', { class: 'rs' }, n.resumo) : null, el('span', { class: 'p' }, pills(n))),
+            el('span', { class: 't' }, noFoco(k) ? '⭐ ' : '', nomeCurto(n), el('span', { class: 'dt' }, ' · ' + dataBR(n.data))), el('span', { class: 'a' }, n.apelido), n.resumo ? el('span', { class: 'rs' }, n.resumo) : null, el('span', { class: 'p' }, pills(n))),
           ramo(k, nivel + 1));
       }));
     }
@@ -1471,38 +1477,59 @@
     if (st.vista === 'mapa') requestAnimationFrame(() => { if (op.centrar || op.enquadrar === true) enquadrarIds([id, ...rs.map((r) => outro(r, id))]); else if (op.enquadrar === 'se-precisar') enquadrarIds([id, ...rs.map((r) => outro(r, id))], true); });
   }
   function blocoEstudo(n) {
-    const l = lida(n.id), sg = EST.seguindo[n.id], mudou = mudouDesdeLeitura(n);
+    const l = lida(n.id), sg = EST.seguindo[n.id], mudou = mudouDesdeLeitura(n), en = EST.ent[n.id];
     const mud = mudou ? mudancasDesde(n, l.versao) : sg && ultimaMudanca(n) > sg.versao ? mudancasDesde(n, sg.versao) : [];
+    const pref = n.id + '::';
+    const nArts = Object.keys(EST.arts).filter((k) => k.startsWith(pref));
+    const nota = notaDe(n.id);
     return el('div', { class: 'estudo' },
       mud.length ? el('div', { class: 'mudou' }, el('b', {}, '🔔 Mudou desde que você ' + (mudou ? 'leu' : 'começou a acompanhar') + ':'),
         el('ul', {}, mud.map((a) => el('li', {}, `${dataBR(a.data)} · ${a.norma}: ${a.o_que}`)))) : null,
       el('div', { class: 'acoes' },
         el('button', { class: 'bt-est' + (l && !mudou ? ' on' : ''), 'aria-pressed': !!(l && !mudou), onclick: () => marcarLida(n.id) }, l && !mudou ? `✓ Lida em ${dataBR(l.em)}` : mudou ? '✓ Li de novo' : '○ Marcar como lida'),
+        el('button', { class: 'bt-est' + (en ? ' on' : ''), 'aria-pressed': !!en, onclick: () => { if (EST.ent[n.id]) delete EST.ent[n.id]; else EST.ent[n.id] = { em: hojeISO() }; salvar(); atualizarContador(); abrirFicha(n.id); } }, en ? '💡 Entendi' : '💡 Marcar como entendida'),
+        el('button', { class: 'bt-est' + (nota ? ' on' : ''), onclick: () => { editarNota(n.id, null, `${nomeCurto(n)} · ${n.apelido}`); } }, nota ? '📝 Ver minha anotação' : '📝 Anotar'),
         el('button', { class: 'bt-est' + (sg ? ' on' : ''), 'aria-pressed': !!sg, onclick: () => seguir(n.id) }, sg ? '🔔 Acompanhando' : '🔕 Avisar se mudar')),
+      nota ? el('div', { class: 'minha-nota' }, el('b', {}, '📝 Minha anotação: '), nota) : null,
+      nArts.length ? el('div', { class: 'conf' }, `Você marcou ${nArts.filter((k) => EST.arts[k].li).length} trechos como lidos e ${nArts.filter((k) => EST.arts[k].ent).length} como entendidos nesta lei.`) : null,
+      (l || en || nArts.length) && D.textos[n.id] ? el('button', { class: 'bt-est', onclick: () => abrirSimulado({ modo: 'lei', alvo: n.id }) }, '🎯 Simulado desta lei') : null,
       sg ? el('div', { class: 'conf' }, 'O aviso aparece aqui no site, neste aparelho, quando a base for atualizada. Aviso por e-mail ou WhatsApp ainda não está disponível.') : null);
   }
   function abrirEstudos() {
     st.painel = 'estudo';
     const vig = D.normas.filter((n) => !revogada(n));
     const av = avisos();
-    const linha = (n) => el('li', {}, linkNorma(n.id, `${nomeCurto(n)} · ${n.apelido}`), lida(n.id) ? el('span', { class: 'conf' }, ` · lida em ${dataBR(lida(n.id).em)}`) : null);
+    const linha = (n) => el('li', {}, linkNorma(n.id, `${nomeCurto(n)} · ${n.apelido}`), lida(n.id) ? el('span', { class: 'conf' }, ` · lida em ${dataBR(lida(n.id).em)}`) : null, EST.ent[n.id] ? el('span', { class: 'conf' }, ' · 💡 entendida') : null);
+    const arts = Object.entries(EST.arts), notas = Object.entries(EST.notas);
+    const refK = (k) => { const [id, c] = k.split('::'); const n = porId[id]; if (!n) return null; if (!c) return { id, txt: `${nomeCurto(n)} · ${n.apelido}` }; const A = ARV[id]; const no = A && A.nos[k]; return { id, c, txt: `${nomeCurto(n)}, ${no ? refDe(no) : c.replace(/^art-/, 'art. ')}` }; };
+    const abrirK = (k) => { const r = refK(k); if (!r) return; if (!r.c) { abrirFicha(r.id); return; } garantirArvore(r.id).then((A) => { const no = A && A.nos[k]; abrirLeitor(r.id, null, no ? no.bi : null); }); };
+    const cL = contaEscopo('lido'), cE = contaEscopo('ent');
     $('#ficha').replaceChildren(
       el('div', { class: 'cab', style: '--cor:#0B3439' }, el('button', { class: 'fechar', 'aria-label': 'Fechar', onclick: fecharFicha }, '✕'),
         el('div', { class: 'num' }, 'Plano de estudo'), el('h2', {}, 'Meus estudos')),
       el('div', { class: 'corpo' },
-        el('p', {}, 'Marque cada lei como lida e acompanhe as que importam. Se a lei mudar depois da sua leitura, ela aparece aqui em “Mudou”.'),
+        el('p', {}, 'Marque cada lei (ou cada artigo, no texto) como lida e entendida, e escreva suas anotações. O simulado usa só o que você marcou.'),
+        el('div', { class: 'acoes' }, el('button', { class: 'bt-est on', onclick: () => abrirSimulado() }, `🎯 Fazer simulado (${cL.leis + cL.arts ? `${cL.leis} leis e ${cL.arts} trechos marcados` : 'escolha uma lei'})`), el('button', { class: 'bt-est', onclick: () => abrirPerfil(false) }, '⭐ Meu foco' + (rotuloPerfil() ? ': ' + rotuloPerfil() : ''))),
         av.length ? [el('h4', {}, `🔔 Mudou (${av.length})`), el('ul', { class: 'lst' }, av.map(linha))] : null,
         el('h4', {}, 'Progresso por tema'),
         D.temas.map((t) => { const ns = vig.filter((n) => n.tema === t.id); if (!ns.length) return null; const k = ns.filter((n) => lida(n.id)).length;
           return el('div', { class: 'prog' }, el('div', { class: 'pl' }, el('span', {}, t.nome), el('b', {}, `${k}/${ns.length}`)), el('div', { class: 'pb' }, el('i', { style: `width:${(100 * k) / ns.length}%;background:${t.cor}` }))); }),
+        el('h4', {}, `💡 Leis entendidas (${Object.keys(EST.ent).filter((i) => porId[i]).length})`),
+        Object.keys(EST.ent).filter((i) => porId[i]).length ? el('ul', { class: 'lst' }, Object.keys(EST.ent).filter((i) => porId[i]).map((i) => linha(porId[i]))) : el('p', { class: 'conf' }, 'Nenhuma ainda. Na ficha da lei, toque em “Marcar como entendida”.'),
+        el('h4', {}, `Trechos marcados no texto (${arts.length})`),
+        arts.length ? el('ul', { class: 'lst' }, arts.slice(-40).reverse().map(([k, v]) => { const r = refK(k); return r ? el('li', {}, el('button', { class: 'lnk', onclick: () => abrirK(k) }, r.txt), ` · ${v.li ? '✓ li' : ''}${v.li && v.ent ? ' · ' : ''}${v.ent ? '💡 entendi' : ''}`) : null; })) : el('p', { class: 'conf' }, 'Nenhum ainda. No texto da lei, cada artigo tem ✓ (li) e 💡 (entendi).'),
+        el('h4', {}, `📝 Minhas anotações (${notas.length})`),
+        notas.length ? el('ul', { class: 'lst notas' }, notas.sort((a, b) => (b[1].em || '').localeCompare(a[1].em || '')).map(([k, v]) => { const r = refK(k); return r ? el('li', {}, el('button', { class: 'lnk', onclick: () => abrirK(k) }, r.txt), el('span', { class: 'conf' }, ` · ${dataBR(v.em)}`), el('div', { class: 'minha-nota' }, v.t)) : null; })) : el('p', { class: 'conf' }, 'Nenhuma ainda. Use 📝 na ficha da lei ou em cada artigo.'),
+        EST.sims.length ? [el('h4', {}, 'Últimos simulados'), el('ul', { class: 'lst' }, EST.sims.slice(-6).reverse().map((s) => el('li', {}, `${dataBR(s.em)} · ${s.escopo} · ${s.acertos}/${s.total}`)))] : null,
         el('h4', {}, 'Acompanhando'),
         Object.keys(EST.seguindo).filter((i) => porId[i]).length ? el('ul', { class: 'lst' }, Object.keys(EST.seguindo).filter((i) => porId[i]).map((i) => linha(porId[i]))) : el('p', { class: 'conf' }, 'Nenhuma ainda. Abra uma lei e toque em “Avisar se mudar”.'),
         el('h4', {}, `Minhas ligações entre artigos (${EST.ligArt.length})`),
         EST.ligArt.length ? todasLigArt().filter((l) => l.minha).map((l) => linhaLig(l)) : el('p', { class: 'conf' }, 'Nenhuma ainda. Toque num artigo no mapa (ou no 🔗+ do texto) e escolha “Ligar a outro artigo”.'),
-        EST.ligArt.length ? el('button', { class: 'bt-est', onclick: baixarLigacoes }, '⬇ Baixar minhas ligações (.json)') : null,
+        el('h4', {}, 'Guardar e levar para outro aparelho'),
+        el('div', { class: 'acoes' }, el('button', { class: 'bt-est', onclick: baixarEstudos }, '⬇ Baixar meus estudos'), el('button', { class: 'bt-est', onclick: restaurarEstudos }, '⬆ Restaurar de um arquivo')),
+        el('div', { class: 'aviso' }, 'Tudo fica salvo só neste navegador, sem login e sem enviar nada para servidor. Para não perder (ou para usar no celular e no computador), baixe o arquivo e restaure no outro aparelho. Login e sincronização ficam para uma próxima etapa.'),
         el('h4', {}, 'Falta ler'),
-        el('ul', { class: 'lst' }, vig.filter((n) => !lida(n.id)).map(linha)),
-        el('div', { class: 'aviso' }, 'Fica salvo só neste navegador. Aviso por e-mail ou WhatsApp ainda não está disponível.')));
+        el('ul', { class: 'lst' }, vig.filter((n) => !lida(n.id)).map(linha))));
     mostrarFicha();
   }
   function baixarLigacoes() {
@@ -1586,22 +1613,30 @@
     (D.estrutura ? D.estrutura.itens : []).forEach((x) => { EXPL[x.id] = x; });
     const defs = T.definicoes || [];
     const frag = [];
+    const cont = { rev: 0, vet: 0, alt: 0, inc: 0, stf: 0, lig: 0 };
     if (leigo && !op.semGuia) {
       const ch = ['art', 'par', 'inc', 'ali', 'ite', 'tit', 'nota'].filter((k) => EXPL[k]).map((k) => { const b = el('button', {}, EXPL[k].nome); ligarDica(b, (no) => explicar(no, k)); return b; });
-      frag.push(el('div', { class: 'guia' }, el('b', {}, 'Como ler esta lei. '), 'A regra está no ', el('b', {}, 'artigo'), '; os ', el('b', {}, 'parágrafos'), ' completam ou abrem exceção; ', el('b', {}, 'incisos'), ', ', el('b', {}, 'alíneas'), ' e ', el('b', {}, 'itens'), ' são listas dentro dele. Passe o mouse ou toque nas etiquetas coloridas e nas palavras sublinhadas. O botão 🔗 liga um trecho a outro artigo.',
-        revogada(n) ? el('p', { class: 'aviso' }, 'Esta norma foi revogada. O Planalto mostra o texto histórico, às vezes com a redação antiga e a nova em sequência.') : null,
+      frag.push(el('div', { class: 'guia' }, el('b', {}, 'Como ler esta lei. '), 'A regra está no ', el('b', {}, 'artigo'), '; os ', el('b', {}, 'parágrafos'), ' completam ou abrem exceção; ', el('b', {}, 'incisos'), ', ', el('b', {}, 'alíneas'), ' e ', el('b', {}, 'itens'), ' são listas dentro dele. Passe o mouse ou toque nas etiquetas coloridas e nas palavras sublinhadas. Os selos coloridos mostram o que foi revogado, vetado, alterado ou julgado pelo STF, e a faixa “↔ / 📎” mostra com que outra lei o artigo se liga.',
+        revogada(n) ? el('p', { class: 'aviso' }, 'Esta norma foi revogada. O texto oficial mostra o texto histórico, às vezes com a redação antiga e a nova em sequência.') : null,
         el('div', { class: 'ch' }, ch)));
     }
     if (T.ementa) frag.push(el('p', { class: 'b' }, el('i', {}, T.ementa)));
-    let nivel = 0, nInc = 1, total = 0;
+    let nivel = 0, nInc = 1, total = 0, ga = -1, artRev = false;
     T.blocos.forEach((b, i) => {
       if (b.k === 'art') { nivel = 0; nInc = 1; } else if (b.k === 'par') { nivel = 1; nInc = 2; } else if (b.k === 'inc') nivel = nInc; else if (b.k === 'ali') nivel = nInc + 1; else if (b.k === 'ite') nivel = nInc + 2; else if (b.k === 'pena') nivel = Math.max(nivel, 1);
       if (b.k === 'tit' || b.k === 'sec') {
+        ga = -1;
         const tp = el('button', { class: 'tp tit' }, 'agrupamento'); ligarDica(tp, (no) => explicar(no, 'tit'));
         frag.push(el('div', { class: 'b k-' + b.k, id: pf + 'b' + i, 'data-bi': i }, tp, b.r, b.x ? ' · ' + b.x : '')); return;
       }
+      if (b.k === 'art') ga = i;
       const kids = [];
       const chave = A.chave[i];
+      const selos = b.k === 'txt' ? [] : selosDe(b, n);
+      const st0 = selos.length ? selos[0].tipo : '';
+      if (b.k === 'art') artRev = st0 === 'rev';
+      const tipos = new Set(selos.map((x) => x.tipo));
+      ['rev', 'vet', 'alt', 'inc', 'stf'].forEach((t) => { if (tipos.has(t)) cont[t]++; });
       if (b.k !== 'txt') {
         const tp = el('button', { class: 'tp ' + b.k }, EXPL[b.k] ? EXPL[b.k].curto : nomeTipo[b.k]);
         ligarDica(tp, (no) => explicar(no, b.k));
@@ -1609,73 +1644,113 @@
       }
       const rico = textoRico(b.x, defs, busca);
       if (busca) total += rico.filter((x) => x && x.tagName === 'MARK').length;
-      kids.push(...rico);
-      if (b.notas && b.notas.length) {
-        const nt = el('span', { class: 'nt' }, b.notas.join(' · '));
-        if (leigo) ligarDica(nt, (no) => explicar(no, 'nota'));
-        kids.push(nt);
-      }
+      kids.push(el('span', { class: 'tx' }, ...rico));
+      if (selos.length) kids.push(el('span', { class: 'selos' }, selos.filter((x) => x.tipo !== 'nota' || selos.length < 3).map(seloEl)));
+      else if (b.notas && b.notas.length) kids.push(el('span', { class: 'nt' }, b.notas.join(' · ')));
+      let ligs = null;
       if (b.k !== 'txt') {
-        const ls = todasLigArt().filter((l) => (l.de.n === id && l.de.c === chave) || (l.para.n === id && l.para.c === chave));
+        const ak = chaveEst(id, chave), ma = EST.arts[ak] || {};
         const ferr = el('span', { class: 'ferr' });
-        if (ls.length) {
-          const bl = el('button', { class: 'lk tem', title: 'Ver ligações deste trecho' }, '🔗 ' + ls.length);
-          bl.addEventListener('click', (ev) => { ev.stopPropagation(); abrirBalao([el('h4', {}, `${nomeCurto(n)}, ${refDe(A.nos[id + '::' + chave])}`), ls.map((l) => linhaLig(l, { n: id, c: chave })),
-            el('div', { class: 'bn-acoes' }, botao('🔗 Criar outra ligação', () => formLigacao({ n: id, c: chave }, null)), botao('Ver no mapa', () => { fecharBalao(); mostrarArtigo(id, chave, { fecharLeitor: true }); }))], null, 'form'); });
-          ferr.append(bl);
-        }
-        const bn = el('button', { class: 'lk', title: st.ligando ? 'Ligar a este trecho' : 'Ligar este trecho a outro artigo', 'aria-label': 'Ligar este trecho a outro artigo' }, '🔗+');
-        bn.addEventListener('click', (ev) => { ev.stopPropagation(); if (st.ligando) formLigacao(st.ligando, { n: id, c: chave }); else formLigacao({ n: id, c: chave }, null); });
-        const bm = el('button', { class: 'lk', title: 'Mostrar este trecho no mapa mental', 'aria-label': 'Mostrar no mapa' }, '🗺');
-        bm.addEventListener('click', (ev) => { ev.stopPropagation(); mostrarArtigo(id, chave, { fecharLeitor: true }); });
-        ferr.append(bn, bm);
+        const mk = (cls, txt, tit, fn, on) => { const x = el('button', { class: 'lk ' + cls + (on ? ' on' : ''), title: tit, 'aria-label': tit, 'aria-pressed': on == null ? null : !!on }, txt); x.addEventListener('click', (ev) => { ev.stopPropagation(); fn(x); }); return x; };
+        ferr.append(
+          mk('est-li', '✓', 'Li este trecho', () => marcarArt(id, chave, 'li'), !!ma.li),
+          mk('est-ent', '💡', 'Entendi este trecho', () => marcarArt(id, chave, 'ent'), !!ma.ent),
+          mk('est-nota', '📝', 'Minha anotação', () => editarNota(id, chave, `${nomeCurto(n)}, ${refDe(A.nos[id + '::' + chave])}`), !!notaDe(ak)),
+          mk('est-voz', '🔊', 'Ouvir a partir daqui', () => { if (op.aoOuvir) op.aoOuvir(i); }),
+          mk('', '🔗+', st.ligando ? 'Ligar a este trecho' : 'Ligar este trecho a outro artigo', () => { if (st.ligando) formLigacao(st.ligando, { n: id, c: chave }); else formLigacao({ n: id, c: chave }, null); }),
+          mk('', '🗺', 'Mostrar no mapa mental', () => mostrarArtigo(id, chave, { fecharLeitor: true })));
         kids.push(ferr);
+        ligs = chipsLigacao(id, chave, b);
+        if (ligs) cont.lig++;
       }
-      frag.push(el('div', { class: 'b k-' + b.k, id: b.k === 'art' ? pf + idArt(b.r) : pf + 'b' + i, 'data-bi': i, style: `margin-left:${nivel * (op.estreito ? 14 : 22)}px` }, kids));
+      const cls = 'b k-' + b.k + (st0 === 'rev' || (artRev && b.k !== 'art') ? ' b-rev' : st0 === 'vet' ? ' b-vet' : st0 === 'stf' ? ' b-stf' : '');
+      const attrs = { class: cls, id: b.k === 'art' ? pf + idArt(b.r) : pf + 'b' + i, 'data-bi': i, 'data-ga': ga, 'data-st': [...tipos].join(' ') + (ligs ? ' lig' : ''), style: `margin-left:${nivel * (op.estreito ? 14 : 22)}px` };
+      if (b.k !== 'txt') attrs['data-ak'] = chaveEst(id, chave);
+      const dv = el('div', attrs, kids);
+      if (b.k !== 'txt') dv.addEventListener('click', (ev) => { if (ev.target.closest('button,a,abbr,.def')) return; const at = dv.classList.contains('ativo'); dv.parentNode && dv.parentNode.querySelectorAll('.b.ativo').forEach((x) => x.classList.remove('ativo')); if (!at) dv.classList.add('ativo'); });
+      frag.push(dv);
+      if (ligs) { ligs.style.marginLeft = `${nivel * (op.estreito ? 14 : 22) + 8}px`; ligs.dataset.ga = ga; frag.push(ligs); }
+      if (b.k !== 'txt' && notaDe(chaveEst(id, chave))) frag.push(el('div', { class: 'minha-nota', 'data-ga': ga, style: `margin-left:${nivel * (op.estreito ? 14 : 22)}px` }, el('b', {}, '📝 Minha anotação: '), notaDe(chaveEst(id, chave))));
     });
     if (T.correlacoes) frag.splice(leigo && !op.semGuia ? 1 : 0, 0, el('p', { class: 'aviso' }, 'Correlações anotadas pelo CONAMA: ', T.correlacoes));
     frag.push(el('div', { class: 'fimtx' }, `Texto copiado (${D.textos[id].fonte}) em ${dataBR(D.textos[id].baixado)}. ${/CONAMA/.test(D.textos[id].fonte) ? 'Pode trazer trechos já alterados: confira antes de citar. ' : ''}${T.fim || ''} `, el('a', { href: n.link, target: '_blank', rel: 'noopener' }, 'Ver no site oficial ↗')));
-    return { frag, total };
+    return { frag, total, cont };
   }
-  async function abrirLeitor(id, artigo, bi) {
+  // de onde vêm os selos deste texto (para dizer com franqueza quando não dá para confirmar)
+  function coberturaSelos(id, T) {
+    const f = D.textos[id].fonte || '', comNotas = T.blocos.some((b) => b.notas && b.notas.length);
+    const n = porId[id];
+    if (comNotas) return { ok: true, txt: `Selos tirados das notas do próprio texto oficial (${f}), copiado em ${dataBR(D.textos[id].baixado)}. Mudança feita depois dessa data ainda não aparece.` };
+    const alt = (n.alteracoes || []).length;
+    return { ok: false, txt: `⚠️ Este texto veio da ${/original|PDF/i.test(f) ? 'publicação original' : 'fonte'} (${f}), que não marca artigo por artigo o que mudou depois. Por isso, a falta de selo aqui NÃO quer dizer que o artigo está em vigor sem mudanças.${alt ? ` Mudanças conhecidas desta norma: ${n.alteracoes.map((a) => `${a.norma} (${dataBR(a.data)})`).join('; ')}.` : ''} Confira no site oficial antes de citar.` };
+  }
+  async function abrirLeitor(id, artigo, bi, opL) {
     const n = porId[id]; if (!n) return;
+    opL = opL || {};
+    if (!opL.manterHist) HIST_LT.length = 0;
+    vozParar();
     const L = $('#leitor');
     L.hidden = false; document.body.style.overflow = 'hidden';
     L.replaceChildren(el('div', { class: 'lt' }, el('div', { class: 'lt-corpo' }, 'Carregando o texto…')));
     let T;
     try { T = await carregarTexto(id); } catch (e) { L.replaceChildren(el('div', { class: 'lt' }, el('div', { class: 'lt-corpo' }, 'Não foi possível carregar o texto. ', el('a', { href: n.link, target: '_blank', rel: 'noopener' }, 'Abrir no site oficial ↗')))); return; }
     (D.estrutura ? D.estrutura.itens : []).forEach((x) => { EXPL[x.id] = x; });
-    let busca = '';
+    const A = construirArvore(id, T);
+    let busca = '', filtro = '';
     const corpo = el('div', { class: 'lt-corpo' + (leigo ? ' leigo' : '') });
-    const sumario = el('select', { 'aria-label': 'Ir para' }, el('option', { value: '' }, 'Ir para…'));
-    T.blocos.forEach((b, i) => { if (b.k === 'tit' || b.k === 'sec') sumario.append(el('option', { value: 'b' + i }, `${b.r}${b.x ? ' · ' + cortar(b.x, 60) : ''}`)); });
-    sumario.addEventListener('change', () => { const a = corpo.querySelector('#' + sumario.value); if (a) a.scrollIntoView({ block: 'start' }); });
+    const sumario = el('select', { 'aria-label': 'Ir para o artigo' }, el('option', { value: '' }, 'Ir para…'));
+    T.blocos.forEach((b, i) => { if (b.k === 'tit' || b.k === 'sec') sumario.append(el('option', { value: 'b' + i }, `${b.r}${b.x ? ' · ' + cortar(b.x, 60) : ''}`)); else if (b.k === 'art') sumario.append(el('option', { value: idArt(b.r) }, `   ${b.r.replace(/\.$/, '')} · ${cortar(b.x, 50)}`)); });
+    sumario.addEventListener('change', () => { const a = corpo.querySelector('#' + CSS.escape(sumario.value)); if (a) a.scrollIntoView({ block: 'start' }); sumario.value = ''; });
     const cont = el('span', { class: 'cont' });
     const caixa = el('input', { type: 'search', placeholder: 'Buscar neste texto (ex.: nascente, 30 metros)', 'aria-label': 'Buscar no texto' });
     let tb; caixa.addEventListener('input', () => { clearTimeout(tb); tb = setTimeout(() => { busca = caixa.value.trim(); desenhar(); const m = corpo.querySelector('mark'); if (m) { m.classList.add('atual'); m.scrollIntoView({ block: 'center' }); } }, 220); });
     const prox = el('button', { class: 'nx', onclick: () => { const ms = [...corpo.querySelectorAll('mark')]; if (!ms.length) return; const k = ms.findIndex((m) => m.classList.contains('atual')); ms.forEach((m) => m.classList.remove('atual')); const nx = ms[(k + 1) % ms.length]; nx.classList.add('atual'); nx.scrollIntoView({ block: 'center' }); } }, 'Próximo ↓');
     const chk = el('input', { type: 'checkbox' }); chk.checked = leigo;
     chk.addEventListener('change', () => { leigo = chk.checked; try { localStorage.setItem('geohorus-leis-leigo', leigo ? '1' : '0'); } catch (e) { } corpo.classList.toggle('leigo', leigo); desenhar(); });
+    const voz = barraVoz(T, A, corpo);
+    const biVisivel = () => { const bs = [...corpo.querySelectorAll('[data-bi]')]; const b = bs.find((d) => d.getBoundingClientRect().bottom > (corpo.getBoundingClientRect().top + 10)); return b ? +b.dataset.bi : 0; };
+    LT_ATUAL = { id, biVisivel };
+    const ant = HIST_LT.length ? HIST_LT[HIST_LT.length - 1] : null;
+    const btVoltar = ant ? el('button', { class: 'lt-volta', onclick: () => { const h = HIST_LT.pop(); abrirLeitor(h.id, null, h.bi, { manterHist: true }); } }, '← Voltar para a ' + nomeCurto(porId[ant.id])) : null;
+    const btOuvir = el('button', { class: 'bt-voz', onclick: () => voz.lerDe(biVisivel()) }, '🔊 Ouvir');
+    const btBusca = el('button', { class: 'bt-voz bt-busca', 'aria-label': 'Buscar no texto', onclick: () => { topo.classList.toggle('buscando'); if (topo.classList.contains('buscando')) caixa.focus(); } }, '🔍');
+    const defs = T.definicoes || [];
+    const btConc = defs.length ? el('button', { class: 'bt-voz', onclick: () => abrirBalao([el('h4', {}, '📘 Conceitos que a própria lei define'), el('p', { class: 'conf' }, 'Leia o artigo de conceitos antes do resto: ele muda o sentido das outras regras.'), el('dl', { class: 'conceitos' }, defs.map((d) => [el('dt', {}, d.t[0]), el('dd', {}, d.d, el('span', { class: 'conf' }, ' · ' + d.onde))]))], null, 'form') }, `📘 Conceitos (${defs.length})`) : null;
+    const filtros = el('div', { class: 'lt-filtros', role: 'group', 'aria-label': 'Mostrar só' });
+    const cob = coberturaSelos(id, T);
     const topo = el('div', { class: 'lt-top', style: `--cor:${revogada(n) ? '#7A624B' : corTema(n)}` },
+      btVoltar,
       el('div', { class: 'l1' }, el('h3', {}, `${nomeCurto(n)} · ${n.apelido}`), el('button', { class: 'x', 'aria-label': 'Fechar texto', onclick: fecharLeitor }, '✕')),
       el('div', { class: 'sub' }, T.cabecalho || ''),
-      el('div', { class: 'lt-ctl' }, caixa, prox, cont, sumario, el('label', { class: 'tog' }, chk, ' Explicar para leigo')));
+      el('div', { class: 'lt-ctl' }, btOuvir, btConc, btBusca, sumario, caixa, prox, cont, el('label', { class: 'tog' }, chk, ' Explicar para leigo')),
+      filtros);
+    const avisoCob = el('div', { class: 'cob' + (cob.ok ? '' : ' nao') }, cob.txt, CEL() ? el('div', { class: 'dica-toque' }, 'Toque num artigo para marcar ✓ li, 💡 entendi, 📝 anotar ou 🔊 ouvir.') : null);
     function desenhar() {
-      const r = blocosTexto(id, T, { leigo, busca });
-      corpo.replaceChildren(...r.frag);
+      const r = blocosTexto(id, T, { leigo, busca, aoOuvir: (bi2) => voz.lerDe(bi2, true) });
+      corpo.replaceChildren(avisoCob, ...r.frag);
       cont.textContent = busca ? `${r.total} ${r.total === 1 ? 'resultado' : 'resultados'}` : '';
+      const c = r.cont, op = [['', `Tudo (${A.arts} artigos)`], ['rev', `✕ Revogados (${c.rev})`], ['vet', `⊘ Vetados (${c.vet})`], ['alt', `✎ Alterados (${c.alt})`], ['inc', `+ Incluídos (${c.inc})`], ['stf', `⚖ STF (${c.stf})`], ['lig', `↔ Ligados a outras leis (${c.lig})`]];
+      filtros.replaceChildren(...op.filter(([k], j) => !k || c[k]).map(([k, t]) => el('button', { class: 'fl' + (filtro === k ? ' on' : ''), 'aria-pressed': filtro === k, onclick: () => { filtro = k; aplicarFiltro(); filtros.querySelectorAll('.fl').forEach((b) => b.classList.toggle('on', b.textContent === t)); } }, t)));
+      aplicarFiltro();
+      voz.atualizar();
+    }
+    function aplicarFiltro() {
+      const grupos = new Set();
+      if (filtro) corpo.querySelectorAll('[data-st]').forEach((d) => { if (d.dataset.st.split(' ').includes(filtro)) grupos.add(d.dataset.ga); });
+      corpo.querySelectorAll('[data-ga]').forEach((d) => { d.classList.toggle('oculto', !!filtro && !grupos.has(d.dataset.ga)); });
+      corpo.querySelectorAll('.k-tit,.k-sec').forEach((d) => d.classList.toggle('oculto', !!filtro));
     }
     desenhar();
-    L.replaceChildren(el('div', { class: 'lt', style: `--cor:${revogada(n) ? '#7A624B' : corTema(n)}` }, topo, corpo));
+    L.replaceChildren(el('div', { class: 'lt', style: `--cor:${revogada(n) ? '#7A624B' : corTema(n)}` }, topo, corpo, voz.el));
     L.onclick = (e) => { if (e.target === L) fecharLeitor(); };
     corpo.addEventListener('scroll', esconderPop);
     if (artigo || bi != null) {
-      const a = bi != null ? corpo.querySelector(`[data-bi="${bi}"]`) : corpo.querySelector('#' + idArt(artigo));
-      if (a) { a.classList.add('alvo'); requestAnimationFrame(() => a.scrollIntoView({ block: 'center' })); }
+      const a = bi != null ? corpo.querySelector(`[data-bi="${bi}"]`) : corpo.querySelector('#' + CSS.escape(idArt(artigo)));
+      if (a) { a.classList.add('alvo'); requestAnimationFrame(() => a.scrollIntoView({ block: opL.manterHist && !artigo ? 'start' : 'center' })); }
     }
     if (!CEL()) caixa.focus({ preventScroll: true });
   }
-  function fecharLeitor() { $('#leitor').hidden = true; esconderPop(); document.body.style.overflow = ''; }
+  function fecharLeitor() { vozParar(); LT_ATUAL = null; $('#leitor').hidden = true; esconderPop(); document.body.style.overflow = ''; }
 
   // ---------- catálogo: todas as resoluções do CONAMA ----------
   async function abrirConama() {
@@ -1775,6 +1850,8 @@
     $('#btnFiltros').addEventListener('click', () => { const f = $('#filtros'); const ab = f.classList.toggle('aberto'); $('#btnFiltros').setAttribute('aria-expanded', ab); medirBarra(); });
     $('#btnHier').addEventListener('click', abrirHierarquia);
     $('#btnEstudo').addEventListener('click', abrirEstudos);
+    $('#btnFoco').addEventListener('click', () => abrirPerfil(false));
+    $('#btnSimulado').addEventListener('click', abrirSimulado);
     $('#btnConama').addEventListener('click', abrirConama);
     atualizarContador();
     $('#veu').addEventListener('click', fecharFicha);
@@ -1894,6 +1971,512 @@
     let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { medirBarra(); enquadrar(); }, 150); });
   }
 
-  window.__leis = { garantirArvore, ARV, todasLigArt, REDE };
+  // ======================================================================
+  // v8 · leitura artigo por artigo: selos (revogado, vetado, alterado, STF),
+  // ligações de cada artigo com outras leis e leitura em voz alta.
+  // Regra: o selo só aparece quando o próprio texto oficial copiado diz
+  // (nota do Planalto/Câmara/ALEPE ou "(VETADO)"/"(Revogado)" no dispositivo).
+  // ======================================================================
+  const FAM = (tipo) => { const t = semAcento(tipo || ''); return /^lei complementar/.test(t) ? 'lc' : /^decreto-lei/.test(t) ? 'dl' : /^decreto/.test(t) ? 'dec' : /^medida/.test(t) ? 'mp' : /^resolu/.test(t) ? 'res' : /^instru/.test(t) ? 'in' : /^lei/.test(t) ? 'lei' : 'x'; };
+  const numNorm = (s) => String(s || '').replace(/\./g, '').replace(/^0+(?=\d)/, '').toUpperCase();
+  const RX_REF = /\b(Lei Complementar|Decreto-Lei|Decreto Legislativo|Decreto|Lei|Medida Provis[óo]ria|Resolu[çc][ãa]o(?:\s+(?:do\s+)?CONAMA)?|Instru[çc][ãa]o Normativa(?:\s+(?:do\s+)?(?:IBAMA|MMA|ICMBio))?)\s*(?:Federal\s+|Estadual\s+)?(?:n[º°o.]{0,2}\s*|N[º°]\s*)?(\d[\d.]*(?:-\d+)?(?:\/\d{2,4})?)([^;)\]]{0,40})/gi;
+  const RX_STF = /\b(ADI|ADIN|ADC|ADPF)\s*(?:n[º°o.]{0,2}\s*)?(\d[\d.]*)/i;
+  const IDX_N = {}; // família|número -> normas
+  function indexarNormas() {
+    D.normas.forEach((n) => { const k = FAM(n.tipo) + '|' + numNorm(String(n.numero).split('/')[0]); (IDX_N[k] = IDX_N[k] || []).push(n); });
+  }
+  // acha na base a norma citada num texto (ou null). origem = norma onde a citação está.
+  function acharCitada(tipoTxt, numTxt, resto, origem) {
+    let fam = FAM(tipoTxt);
+    const [num, anoBarra] = String(numTxt).split('/');
+    const ano = anoBarra ? (anoBarra.length === 2 ? (+anoBarra > 30 ? '19' : '20') + anoBarra : anoBarra) : ((resto || '').match(/\b(19|20)\d{2}\b/) || [])[0];
+    if (fam === 'res' && !/conama/i.test(tipoTxt) && !(origem && /CONAMA/.test(origem.tipo))) return { fam, num, ano, n: null };
+    const cands = (IDX_N[fam + '|' + numNorm(num)] || []).filter((n) => !ano || String(n.data || '').slice(0, 4) === ano);
+    if (!cands.length) return { fam, num, ano, n: null };
+    const ufO = origem && origem.esfera === 'estadual' ? (origem.uf || [])[0] : null;
+    const mesma = cands.filter((n) => (n.esfera === 'estadual' ? (n.uf || [])[0] === ufO : !ufO || !/estadual/i.test(tipoTxt)));
+    const fed = cands.filter((n) => n.esfera === 'federal');
+    const esc = ufO ? (mesma.find((n) => n.esfera === 'estadual') || (!ano && mesma.length ? null : fed[0])) : fed[0];
+    return { fam, num, ano, n: esc || null };
+  }
+  const urlLexml = (q) => 'https://www.lexml.gov.br/busca/search?keyword=' + encodeURIComponent(q);
+  const urlSTF = (cls, num) => `https://portal.stf.jus.br/processos/listarProcessos.asp?classe=${cls === 'ADIN' ? 'ADI' : cls}&numeroProcesso=${String(num).replace(/\./g, '')}`;
+  const TIPO_SELO = [
+    ['stf', /inconstitucional|\bADI\b|\bADIN\b|\bADC\b|\bADPF\b|\bSTF\b/i, 'STF', '⚖'],
+    ['rev', /revogad/i, 'Revogado', '✕'],
+    ['vet', /vetad|partes vetadas/i, 'Vetado', '⊘'],
+    ['alt', /reda[çc][ãa]o (dada|alterada)|com reda[çc][ãa]o|alterad|renumerad|transformad|nova reda/i, 'Alterado', '✎'],
+    ['inc', /inclu[íi]d|acrescid|acrescentad/i, 'Incluído depois', '+'],
+    ['vig', /vig[êe]ncia|produz(ir)? efeito|entra(r)? em vigor/i, 'Vigência', '⏱'],
+    ['reg', /regulament/i, 'Regulamento', '⚙'],
+  ];
+  function lerNota(nota, origem) {
+    const t = (TIPO_SELO.find(([, rx]) => rx.test(nota)) || ['nota', null, 'Nota', 'ℹ']);
+    const s = { tipo: t[0], nome: t[2], ic: t[3], txt: nota, alvo: null, link: null };
+    const stf = nota.match(RX_STF);
+    if (stf) { s.alvo = `${stf[1] === 'ADIN' ? 'ADI' : stf[1]} ${stf[2]}`; s.link = urlSTF(stf[1].toUpperCase(), stf[2]); return s; }
+    RX_REF.lastIndex = 0; const m = RX_REF.exec(nota);
+    if (m) {
+      const c = acharCitada(m[1], m[2], m[3], origem);
+      if (c.n && c.n.id !== origem.id) { s.norma = c.n.id; s.alvo = nomeCurto(c.n); s.link = c.n.link; }
+      else { s.alvo = `${m[1]} ${m[2]}${c.ano && !/\//.test(m[2]) ? '/' + c.ano : ''}`; s.link = urlLexml(`${m[1]} ${String(m[2]).split('/')[0]} ${c.ano || ''}`.trim()); }
+    }
+    return s;
+  }
+  // situação de um bloco: lista de selos (o primeiro manda na cor)
+  function selosDe(b, origem) {
+    const out = (b.notas || []).map((nt) => lerNota(nt, origem));
+    if (/^\(?\s*vetad/i.test(b.x || '') && !out.some((s) => s.tipo === 'vet')) out.unshift({ tipo: 'vet', nome: 'Vetado', ic: '⊘', txt: 'O próprio texto oficial traz “(VETADO)”.', alvo: null, link: null });
+    if (/^\(?\s*revogad/i.test(b.x || '') && !out.some((s) => s.tipo === 'rev')) out.unshift({ tipo: 'rev', nome: 'Revogado', ic: '✕', txt: 'O próprio texto oficial traz “(Revogado)”, sem dizer por qual norma.', alvo: null, link: null });
+    const ordem = ['stf', 'rev', 'vet', 'alt', 'inc', 'vig', 'reg', 'nota'];
+    return out.sort((a, c) => ordem.indexOf(a.tipo) - ordem.indexOf(c.tipo));
+  }
+  function seloEl(s) {
+    const bt = el('button', { class: 'selo s-' + s.tipo, title: s.txt }, el('i', {}, s.ic), ' ', s.nome, s.alvo ? el('span', { class: 'sa' }, (s.tipo === 'stf' ? ' · ' : s.tipo === 'reg' ? ' por ' : ' pela ') + s.alvo) : null);
+    bt.addEventListener('click', (ev) => { ev.stopPropagation(); balaoSelo(s, bt); });
+    return bt;
+  }
+  const EXPL_SELO = {
+    rev: 'Este dispositivo não vale mais. Ele foi revogado (retirado) por outra norma. O texto continua aparecendo no texto oficial só como histórico. Quando a norma nova diz “fica revogado o art. X”, a revogação é expressa; quando só diz “revogam-se as disposições em contrário”, é tácita e depende de interpretação.',
+    vet: 'O presidente (ou o governador) vetou este trecho quando a lei foi sancionada. Ele nunca entrou em vigor, a não ser que o veto tenha sido derrubado depois pelo Congresso ou pela Assembleia.',
+    alt: 'O texto que você está lendo é a redação atual, escrita por uma norma posterior. Para fatos antigos, vale a redação da época do fato: confira o histórico no texto oficial.',
+    inc: 'Este trecho não existia na versão original. Foi acrescentado depois pela norma indicada.',
+    stf: 'O Supremo Tribunal Federal julgou (ou está julgando) se este trecho é compatível com a Constituição. Uma decisão do STF pode tirar o efeito de um artigo mesmo sem lei nova. Abra o processo para ver o resultado.',
+    vig: 'A nota trata de quando este trecho passa a valer.',
+    reg: 'Este trecho foi detalhado por um regulamento (decreto ou outra norma de baixo).',
+    nota: 'Nota do texto oficial.',
+  };
+  function balaoSelo(s, ancora) {
+    abrirBalao([el('div', { class: 'bn-num s-' + s.tipo }, s.ic + ' ' + s.nome), el('p', {}, EXPL_SELO[s.tipo]),
+      el('p', { class: 'conf' }, 'O que diz o texto oficial: ', el('i', {}, s.txt)),
+      el('div', { class: 'bn-acoes' }, s.norma && D.textos[s.norma] ? botao('📖 Ler a ' + nomeCurto(porId[s.norma]), () => { fecharBalao(); irParaLei(s.norma); }, 'pri') : null,
+        s.norma ? botao('Ficha da norma', () => { fecharBalao(); fecharLeitor(); abrirFicha(s.norma, { centrar: true }); }) : null,
+        s.link ? el('a', { class: 'bb', href: s.link, target: '_blank', rel: 'noopener' }, s.tipo === 'stf' ? 'Processo no STF ↗' : s.norma ? 'Texto oficial ↗' : 'Procurar no LexML ↗') : null)], null, 'form');
+  }
+  // citações de outras normas dentro do texto do dispositivo
+  function citacoesNoTexto(x, origem) {
+    const out = []; if (!x) return out; RX_REF.lastIndex = 0; let m;
+    while ((m = RX_REF.exec(x))) {
+      const c = acharCitada(m[1], m[2], m[3], origem);
+      if (!c.n || c.n.id === origem.id) continue;
+      const antes = x.slice(Math.max(0, m.index - 45), m.index);
+      const a = [...antes.matchAll(/\bart(?:igo)?s?\.?\s*(\d+)\s*[º°o]?(-[A-Z])?/gi)].pop();
+      out.push({ n: c.n.id, art: a ? 'Art. ' + a[1] + (a[2] || '') : null });
+    }
+    const vis = new Set(); return out.filter((o) => { const k = o.n + (o.art || ''); if (vis.has(k)) return false; vis.add(k); return true; });
+  }
+  function chipsLigacao(id, chave, b) {
+    const n = porId[id], chips = [];
+    todasLigArt().filter((l) => (l.de.n === id && l.de.c === chave) || (l.para.n === id && l.para.c === chave)).forEach((l) => {
+      const o = l.de.n === id && l.de.c === chave ? l.para : l.de; if (!porId[o.n]) return;
+      const tr = TR[l.tipo];
+      const c = el('button', { class: 'lig-chip' + (l.minha ? ' minha' : ''), title: l.texto || '' }, el('b', {}, '↔ '), `${tr ? (o === l.para ? tr.ida : tr.volta) + ' ' : 'liga com '}`, el('u', {}, refPonta(o)));
+      c.addEventListener('click', (ev) => { ev.stopPropagation(); abrirBalao([el('h4', {}, `${nomeCurto(n)} ↔ ${nomeCurto(porId[o.n])}`), linhaLig(l, { n: id, c: chave }),
+        el('div', { class: 'bn-acoes' }, D.textos[o.n] ? botao('📖 Ir para ' + refPonta(o), () => { fecharBalao(); irParaLei(o.n, { chave: o.c }); }, 'pri') : null)], null, 'form'); });
+      chips.push(c);
+    });
+    citacoesNoTexto(b.x, n).forEach((c) => {
+      if (chips.length > 7) return; const alvo = porId[c.n];
+      const ch = el('button', { class: 'lig-chip cita' }, el('b', {}, '📎 '), 'cita ', el('u', {}, `${c.art ? c.art.toLowerCase().replace('art.', 'art.') + ' da ' : ''}${nomeCurto(alvo)}`), el('span', { class: 'ap' }, ' · ' + cortar(alvo.apelido, 38)));
+      ch.addEventListener('click', (ev) => { ev.stopPropagation(); if (D.textos[c.n]) irParaLei(c.n, { artigo: c.art }); else { fecharLeitor(); abrirFicha(c.n, { centrar: true }); } });
+      chips.push(ch);
+    });
+    return chips.length ? el('div', { class: 'ligs' }, chips) : null;
+  }
+  // histórico do leitor (para voltar à lei anterior depois de seguir uma ligação)
+  const HIST_LT = [];
+  let LT_ATUAL = null;
+  function irParaLei(id, op) {
+    op = op || {};
+    if (LT_ATUAL && LT_ATUAL.id !== id) HIST_LT.push({ id: LT_ATUAL.id, bi: LT_ATUAL.biVisivel() });
+    let bi = null;
+    if (op.chave && ARV[id]) { const no = ARV[id].nos[id + '::' + op.chave]; if (no) bi = no.bi; }
+    abrirLeitor(id, op.artigo || null, bi, { manterHist: true });
+  }
+
+  // ---------- leitura em voz alta (voz do próprio aparelho, sem servidor) ----------
+  const VOZ = { fila: [], i: 0, rodando: false, token: 0, rate: 1, aoMudar: null, corpo: null };
+  const temVoz = () => 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+  function vozPT() {
+    if (!temVoz()) return null;
+    const vs = speechSynthesis.getVoices().filter((v) => /^pt/i.test(v.lang));
+    return vs.find((v) => /pt[-_]BR/i.test(v.lang) && /google|luciana|francisca|thalita|natural|online/i.test(v.name)) || vs.find((v) => /pt[-_]BR/i.test(v.lang)) || vs[0] || null;
+  }
+  if (temVoz()) { try { speechSynthesis.getVoices(); speechSynthesis.addEventListener('voiceschanged', () => { if (VOZ.aoMudar) VOZ.aoMudar(); }); } catch (e) { } }
+  const ROM = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 };
+  const romano = (s) => { let t = 0; for (let i = 0; i < s.length; i++) { const a = ROM[s[i]], b = ROM[s[i + 1]] || 0; t += a < b ? -a : a; } return t; };
+  function paraFala(b) {
+    let r = String(b.r || '').trim(), rot = '';
+    if (b.k === 'art') rot = 'Artigo ' + r.replace(/^Art\.?\s*/i, '').replace(/\.$/, '') + '. ';
+    else if (b.k === 'par') rot = /nico/i.test(r) ? 'Parágrafo único. ' : 'Parágrafo ' + r.replace(/§\s*/, '').replace(/\.$/, '') + '. ';
+    else if (b.k === 'inc') { const m = r.match(/^([IVXLCDM]+)/); rot = m ? 'Inciso ' + romano(m[1]) + '. ' : r + '. '; }
+    else if (b.k === 'ali') rot = 'Alínea ' + r.replace(/\)\s*$/, '') + '. ';
+    else if (b.k === 'ite') rot = 'Item ' + r.replace(/[.)\s]+$/, '') + '. ';
+    else if (b.k === 'pena') rot = '';
+    else if (b.k === 'tit' || b.k === 'sec') rot = r + (b.x ? '. ' : '');
+    const x = String(b.x || '').replace(/\(\s*VETADO\s*\)/gi, 'vetado').replace(/\(\s*revogad[oa]s?\s*\)/gi, 'revogado')
+      .replace(/§§/g, 'parágrafos ').replace(/§\s*/g, 'parágrafo ').replace(/\barts\.\s*/gi, 'artigos ').replace(/\bart\.\s*/gi, 'artigo ')
+      .replace(/\bn[º°]\s*/gi, 'número ').replace(/\binc\.\s*/gi, 'inciso ').replace(/\bha\b/g, 'hectares').replace(/(\d)\s?m\b/g, '$1 metros').replace(/(\d)\s?km\b/g, '$1 quilômetros').replace(/\s+/g, ' ');
+    return (rot + x).trim();
+  }
+  function pedacos(s) { const out = []; let rest = s; while (rest.length > 230) { let k = rest.lastIndexOf('; ', 230); if (k < 80) k = rest.lastIndexOf('. ', 230); if (k < 80) k = rest.lastIndexOf(', ', 230); if (k < 80) k = 230; out.push(rest.slice(0, k + 1)); rest = rest.slice(k + 1).trim(); } if (rest) out.push(rest); return out; }
+  function vozParar() { VOZ.token++; VOZ.rodando = false; if (temVoz()) speechSynthesis.cancel(); document.querySelectorAll('.falando').forEach((e) => e.classList.remove('falando')); if (VOZ.aoMudar) VOZ.aoMudar(); }
+  function vozFalar(i) {
+    if (!temVoz()) return;
+    const tk = ++VOZ.token; speechSynthesis.cancel();
+    VOZ.i = i; VOZ.rodando = true;
+    const item = VOZ.fila[i]; if (!item) { vozParar(); return; }
+    document.querySelectorAll('.falando').forEach((e) => e.classList.remove('falando'));
+    const div = VOZ.corpo && VOZ.corpo.querySelector(`[data-bi="${item.bi}"]`);
+    if (div) { div.classList.add('falando'); const r = div.getBoundingClientRect(); if (r.top < 90 || r.bottom > innerHeight - 90) div.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    if (VOZ.aoMudar) VOZ.aoMudar();
+    const ps = pedacos(item.fala); let j = 0;
+    const v = vozPT();
+    const prox = () => {
+      if (tk !== VOZ.token) return;
+      if (j >= ps.length) { if (i + 1 < VOZ.fila.length && !(VOZ.soArt && VOZ.fila[i + 1].art !== item.art)) vozFalar(i + 1); else vozParar(); return; }
+      const u = new SpeechSynthesisUtterance(ps[j++]); u.lang = v ? v.lang : 'pt-BR'; if (v) u.voice = v; u.rate = VOZ.rate;
+      u.onend = prox; u.onerror = (e) => { if (tk === VOZ.token && e.error !== 'interrupted' && e.error !== 'canceled') prox(); };
+      speechSynthesis.speak(u);
+    };
+    prox();
+  }
+  function montarFilaVoz(T, A) {
+    let art = -1; const fila = [];
+    T.blocos.forEach((b, bi) => { if (b.k === 'art') art = bi; const f = paraFala(b); if (f) fila.push({ bi, art, fala: f, k: b.k }); });
+    return fila;
+  }
+  function barraVoz(T, A, corpo) {
+    const bar = el('div', { class: 'voz', hidden: true, role: 'region', 'aria-label': 'Leitura em voz alta' });
+    const rot = el('span', { class: 'vz-rot' });
+    const btPlay = el('button', { class: 'vz-b grande', 'aria-label': 'Pausar ou continuar' }, '⏸');
+    const btAnt = el('button', { class: 'vz-b', 'aria-label': 'Artigo anterior', title: 'Artigo anterior' }, '⏮');
+    const btProx = el('button', { class: 'vz-b', 'aria-label': 'Próximo artigo', title: 'Próximo artigo' }, '⏭');
+    const btParar = el('button', { class: 'vz-b', 'aria-label': 'Parar e fechar', title: 'Parar' }, '⏹');
+    const vel = el('select', { class: 'vz-vel', 'aria-label': 'Velocidade' }, [0.8, 1, 1.2, 1.5].map((r) => el('option', { value: r, selected: r === VOZ.rate }, r === 1 ? 'normal' : r + 'x')));
+    const aviso = el('div', { class: 'vz-aviso', hidden: true });
+    bar.append(el('div', { class: 'vz-l' }, btAnt, btPlay, btProx, btParar, vel, rot), aviso);
+    VOZ.fila = montarFilaVoz(T, A); VOZ.corpo = corpo;
+    const atualizar = () => {
+      const it = VOZ.fila[VOZ.i];
+      btPlay.textContent = VOZ.rodando ? '⏸' : '▶'; btPlay.setAttribute('aria-label', VOZ.rodando ? 'Pausar' : 'Continuar');
+      rot.textContent = it ? (VOZ.rodando ? 'Lendo ' : 'Parado em ') + (it.art >= 0 ? T.blocos[it.art].r.replace(/\.$/, '') : 'início') : '';
+      const v = vozPT();
+      if (!temVoz()) { aviso.hidden = false; aviso.textContent = 'Este navegador não lê em voz alta. Tente o Chrome, o Edge ou o Safari atualizados.'; }
+      else if (speechSynthesis.getVoices().length && !v) { aviso.hidden = false; aviso.textContent = '⚠️ Este aparelho não tem voz em português instalada, então a leitura pode sair com sotaque de outra língua. No Android: Configurações › Idioma › Saída de texto para fala › Português (Brasil). No Windows: Configurações › Hora e idioma › Fala.'; }
+      else aviso.hidden = true;
+    };
+    VOZ.aoMudar = atualizar;
+    const artIdx = (dir) => { const atual = VOZ.fila[VOZ.i] ? VOZ.fila[VOZ.i].art : -1; const arts = [...new Set(VOZ.fila.map((f) => f.art))]; let k = arts.indexOf(atual) + dir; k = Math.max(0, Math.min(arts.length - 1, k)); return VOZ.fila.findIndex((f) => f.art === arts[k]); };
+    btPlay.addEventListener('click', () => { if (VOZ.rodando) { VOZ.token++; VOZ.rodando = false; speechSynthesis.cancel(); atualizar(); } else vozFalar(VOZ.i); });
+    btAnt.addEventListener('click', () => { VOZ.soArt = false; vozFalar(Math.max(0, artIdx(-1))); });
+    btProx.addEventListener('click', () => { VOZ.soArt = false; vozFalar(Math.max(0, artIdx(1))); });
+    btParar.addEventListener('click', () => { vozParar(); bar.hidden = true; });
+    vel.addEventListener('change', () => { VOZ.rate = +vel.value; if (VOZ.rodando) vozFalar(VOZ.i); });
+    return {
+      el: bar,
+      lerDe(bi, soArt) { bar.hidden = false; VOZ.soArt = !!soArt; let k = VOZ.fila.findIndex((f) => f.bi >= bi); if (k < 0) k = 0; vozFalar(k); },
+      atualizar,
+    };
+  }
+  // ---------- v8 · perfil: o que a pessoa quer fazer aqui (concurso, trabalho, pesquisa, só ler) ----------
+  // Destaca primeiro as normas do foco escolhido, sem esconder as outras.
+  // Concursos: lista de normas tirada do conteúdo programático do edital oficial (link e data no próprio item).
+  // Áreas de trabalho: sugestão da GEO HORUS (por assunto), mostrada como sugestão.
+  let FOCO = new Map(); // id -> motivo
+  function calcularFoco() {
+    FOCO = new Map(); const P = EST.perfil; if (!P || !D.perfis) return;
+    if (P.concurso) { const c = (D.perfis.concursos || []).find((x) => x.id === P.concurso); if (c) c.normas.forEach((x) => { if (x.id && porId[x.id]) FOCO.set(x.id, 'Cobrada no ' + c.edital_curto); }); }
+    if (P.area) { const a = (D.perfis.areas || []).find((x) => x.id === P.area); if (a) D.normas.forEach((n) => { if (revogada(n) || FOCO.has(n.id)) return; if ((a.ids || []).includes(n.id) || (n.assuntos || []).some((s) => (a.assuntos || []).includes(s))) FOCO.set(n.id, 'Sugerida para ' + a.nome.toLowerCase()); }); }
+  }
+  const noFoco = (id) => FOCO.has(id);
+  function rotuloPerfil() {
+    const P = EST.perfil; if (!P || !D.perfis) return null;
+    const o = (D.perfis.objetivos || []).find((x) => x.id === P.objetivo);
+    const c = P.concurso && (D.perfis.concursos || []).find((x) => x.id === P.concurso);
+    const a = P.area && (D.perfis.areas || []).find((x) => x.id === P.area);
+    return [o && o.curto, c && c.orgao, a && a.curto].filter(Boolean).join(' · ');
+  }
+  function abrirPerfil(primeiraVez) {
+    const L = $('#leitor'); L.hidden = false; document.body.style.overflow = 'hidden';
+    const P = Object.assign({}, EST.perfil || {});
+    const corpo = el('div', { class: 'lt-corpo perfil' });
+    const salvarFoco = () => { EST.perfil = Object.assign({ em: hojeISO() }, P); salvar(); calcularFoco(); fecharLeitor(); atualizarBotaoFoco(); render(); };
+    const pular = () => { if (!EST.perfil) { EST.perfil = { objetivo: 'ler', em: hojeISO(), pulou: true }; salvar(); } fecharLeitor(); atualizarBotaoFoco(); };
+    function passo() {
+      const PF = D.perfis;
+      const op = (sel, v, txt, sub, fn) => el('button', { class: 'pf-op' + (sel ? ' on' : ''), 'aria-pressed': !!sel, onclick: fn }, el('b', {}, txt), sub ? el('span', {}, sub) : null);
+      const blocos = [
+        el('p', { class: 'pf-intro' }, primeiraVez ? 'Antes de começar: o que você quer fazer aqui? As leis do seu foco aparecem primeiro e com ⭐. As outras continuam todas lá. Dá para trocar quando quiser no botão “⭐ Meu foco”.' : 'Escolha o seu foco. As leis dele aparecem primeiro e com ⭐; as outras continuam todas lá.'),
+        el('div', { class: 'pf-grade' }, PF.objetivos.map((o) => op(P.objetivo === o.id, o.id, o.nome, o.sub, () => { P.objetivo = o.id; if (o.id !== 'concurso') delete P.concurso; if (o.id === 'ler') delete P.area; passo(); }))),
+      ];
+      if (P.objetivo === 'concurso') {
+        blocos.push(el('h4', {}, 'Qual concurso?'),
+          el('p', { class: 'conf' }, `Conferido em ${dataBR(PF.concursos_conferido)}: ${PF.concursos.some((c) => c.situacao === 'inscricoes_abertas') ? 'há concurso com inscrição aberta (marcado abaixo).' : 'nenhum destes está com inscrição aberta. A lista de leis vem do último edital de cada um, que costuma se repetir no próximo.'}`),
+          el('div', { class: 'pf-lista' }, PF.concursos.map((c) => op(P.concurso === c.id, c.id, c.titulo, `${c.situacao === 'inscricoes_abertas' ? '🟢 Inscrições abertas' : 'Último edital'}: ${c.edital}, ${c.banca}, publicado em ${dataBR(c.publicado)} · ${c.normas.filter((x) => x.id).length} leis do edital já estão no site`, () => { P.concurso = c.id; passo(); }))));
+      }
+      if (P.objetivo && P.objetivo !== 'ler') {
+        blocos.push(el('h4', {}, P.objetivo === 'concurso' ? 'Quer somar uma área? (opcional)' : 'Qual a sua área?'),
+          el('p', { class: 'conf' }, 'Sugestão nossa, pelos assuntos das leis. Não é lista oficial.'),
+          el('div', { class: 'pf-grade' }, PF.areas.map((a) => op(P.area === a.id, a.id, a.nome, a.sub, () => { P.area = P.area === a.id ? undefined : a.id; passo(); }))));
+      }
+      blocos.push(el('div', { class: 'pf-acoes' }, el('button', { class: 'bt-est on', onclick: salvarFoco, disabled: !P.objetivo }, 'Pronto'), el('button', { class: 'bt-est', onclick: pular }, primeiraVez ? 'Pular, só quero ver o mapa' : 'Fechar sem mudar'),
+        EST.perfil && !primeiraVez ? el('button', { class: 'bt-est', onclick: () => { delete EST.perfil; salvar(); calcularFoco(); fecharLeitor(); atualizarBotaoFoco(); render(); } }, 'Tirar o foco') : null));
+      corpo.replaceChildren(...blocos);
+    }
+    passo();
+    L.replaceChildren(el('div', { class: 'lt lt-perfil', style: '--cor:#0B3439' }, el('div', { class: 'lt-top' }, el('div', { class: 'l1' }, el('h3', {}, '⭐ Seu foco'), el('button', { class: 'x', 'aria-label': 'Fechar', onclick: pular }, '✕')),
+      el('div', { class: 'sub' }, 'Leva 10 segundos e fica só neste aparelho')), corpo));
+    L.onclick = (e) => { if (e.target === L) pular(); };
+  }
+  function atualizarBotaoFoco() { const b = $('#btnFoco'); if (!b) return; const r = rotuloPerfil(); b.classList.toggle('on', !!(EST.perfil && FOCO.size)); b.title = r ? 'Seu foco: ' + r : 'Escolher o seu foco'; }
+  function blocoFocoLista() {
+    if (!FOCO.size) return null;
+    const ids = [...FOCO.keys()].filter((i) => porId[i] && visivel(porId[i]));
+    const P = EST.perfil, c = P.concurso && D.perfis.concursos.find((x) => x.id === P.concurso);
+    const faltam = c ? c.normas.filter((x) => !x.id) : [];
+    return el('section', { class: 'foco-lista' }, el('h3', {}, `⭐ Para o seu foco (${ids.length})`, el('button', { class: 'bb', onclick: () => abrirPerfil(false) }, 'trocar')),
+      c ? el('p', { class: 'conf' }, `${c.situacao === 'inscricoes_abertas' ? '🟢 Inscrições abertas' : 'Último edital'}: ${c.edital} (${c.banca}), publicado em ${dataBR(c.publicado)}. `, el('a', { href: c.link, target: '_blank', rel: 'noopener' }, 'Ver o edital ↗')) : null,
+      el('ul', {}, ids.map((i) => { const n = porId[i]; return el('li', {}, el('button', { class: 'item', style: `--cor:${corTema(n)}`, onclick: () => abrirLei(i) }, el('span', { class: 't' }, '⭐ ' + nomeCurto(n)), el('span', { class: 'a' }, n.apelido), el('span', { class: 'rs' }, FOCO.get(i)))); })),
+      faltam.length ? el('details', { class: 'faltam' }, el('summary', {}, `Mais ${faltam.length} normas do edital que ainda não estão no site`), el('ul', {}, faltam.map((x) => el('li', {}, x.texto, ' · ', el('a', { href: urlLexml(x.texto), target: '_blank', rel: 'noopener' }, 'procurar no LexML ↗'))))) : null);
+  }
+  // abrir uma lei pela lista: com texto, vai direto para a leitura artigo por artigo
+  function abrirLei(id) { const n = porId[id]; if (n && D.textos && D.textos[id]) { HIST_LT.length = 0; abrirLeitor(id); } else abrirFicha(id); }
+  // ---------- estudante: simulado feito só com o texto das normas ----------
+  // Regra: toda pergunta sai de um trecho real do texto (ou de uma ligação conferida da base).
+  // A resposta certa é sempre o que está escrito no dispositivo citado no gabarito. Nada é inventado:
+  // até as alternativas erradas são números, artigos ou normas que existem no próprio texto da base.
+  const SIM_UNID = [['%', /^(%|por cento)$/], ['m', /^(m|metros?)$/], ['km', /^(km|quilometros?)$/], ['ha', /^(ha|hectares?)$/], ['ano', /^anos?$/], ['mes', /^(mes|meses)$/],
+    ['dia', /^dias?$/], ['hora', /^horas?$/], ['mf', /^modulos? fisca(l|is)$/], ['grau', /^graus?$/], ['cm', /^(cm|centimetros?)$/]];
+  const RX_NUM = /\b\d{1,4}(?:[.,]\d{1,3})?(?:\s?\([^()]{2,60}\))?\s?(?:%|por cento|metros?|m(?![a-zà-ú\d])|quil[ôo]metros?|km|hectares?|ha(?![a-zà-ú])|anos?|dias?|meses|m[êe]s|horas?|m[óo]dulos? fisca(?:l|is)|graus?|cent[íi]metros?|cm)(?![a-zà-ú])/gi;
+  function unidNum(s) {
+    const u = semAcento(s).replace(/\([^)]*\)/g, ' ').replace(/^[\d.,\s]+/, '').trim();
+    const f = SIM_UNID.find(([, rx]) => rx.test(u)); return f ? f[0] : null;
+  }
+  const valorNum = (s) => semAcento(s).replace(/\([^)]*\)/g, '').match(/[\d.,]+/)[0].replace(/\./g, '').replace(',', '.');
+  const embaralhar = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const ruimSim = (x) => !x || x.length < 45 || /^\(?\s*(vetad|revogad)/i.test(x) || /entra(r[áa])? em vigor|revogam-se|revogadas as disposi|ficam revogad|^["“]/i.test(x);
+
+  // o que entra no simulado: leis marcadas (lida ou entendida) e artigos marcados
+  function escopoSim(modo, alvo) {
+    const leis = new Map(); // id -> null (lei inteira) ou Set(chaves de artigo)
+    const pega = (id, c) => { if (!D.textos[id] || !porId[id]) return; if (c == null) { leis.set(id, null); return; } if (leis.get(id) === null) return; if (!leis.has(id)) leis.set(id, new Set()); leis.get(id).add(c); };
+    if (modo === 'lei') { if (alvo) pega(alvo, null); return leis; }
+    Object.keys(EST.ent).forEach((id) => pega(id, null));
+    if (modo === 'lido') Object.keys(EST.lidas).forEach((id) => pega(id, null));
+    Object.entries(EST.arts).forEach(([k, v]) => { const [id, c] = k.split('::'); if (v.ent || (modo === 'lido' && v.li)) pega(id, c); });
+    return leis;
+  }
+  function contaEscopo(modo) { const L = escopoSim(modo); let arts = 0; L.forEach((v) => { if (v) arts += v.size; }); return { leis: [...L.values()].filter((v) => v === null).length, arts }; }
+
+  async function trechosSim(leis) {
+    const out = [];
+    for (const [id, so] of leis) {
+      const T = await carregarTexto(id); const A = construirArvore(id, T); const n = porId[id];
+      let art = null; const vistos = new Set();
+      T.blocos.forEach((b, bi) => {
+        if (b.k === 'tit' || b.k === 'sec') return;
+        if (b.k === 'art') { const c = A.chave[bi]; art = vistos.has(c.replace(/~\d+$/, '')) ? null : c; vistos.add(c.replace(/~\d+$/, '')); }
+        if (!art || b.k === 'txt' || ruimSim(b.x)) return;
+        if (so && !so.has(art)) return;
+        const no = A.nos[id + '::' + A.chave[bi]];
+        out.push({ id, bi, k: b.k, x: b.x, art, artR: limpaRot(A.nos[id + '::' + art]), ref: `${nomeCurto(n)}, ${refDe(no)}` });
+      });
+    }
+    return out;
+  }
+  function qLacuna(t, todos) {
+    const ms = [...t.x.matchAll(RX_NUM)]; if (!ms.length) return null;
+    const m = ms[Math.floor(Math.random() * ms.length)], u = unidNum(m[0]); if (!u) return null;
+    const certo = m[0].trim(), v = valorNum(certo);
+    const vistos = new Set([v]), outros = [];
+    for (const o of embaralhar(todos)) { for (const mm of o.x.matchAll(RX_NUM)) { const s = mm[0].trim(); if (unidNum(s) !== u) continue; const vv = valorNum(s); if (vistos.has(vv)) continue; vistos.add(vv); outros.push(s); } if (outros.length >= 6) break; }
+    if (outros.length < 2) return null;
+    const ops = embaralhar([certo, ...embaralhar(outros).slice(0, 3)]);
+    const lac = t.x.slice(0, m.index) + ' ______ ' + t.x.slice(m.index + m[0].length);
+    return { tipo: 'Complete', enun: `Complete conforme o texto (${t.ref}):`, trecho: cortarEm(lac, m.index), ops, certa: ops.indexOf(certo), t };
+  }
+  const cortarEm = (s, i) => { const a = Math.max(0, i - 260), b = Math.min(s.length, i + 200); return (a ? '…' : '') + s.slice(a, b) + (b < s.length ? '…' : ''); };
+  function qArtigo(t, todos) {
+    if (t.k !== 'art' || t.x.length > 520) return null;
+    const outros = [...new Set(todos.filter((o) => o.id === t.id && o.k === 'art' && o.artR !== t.artR).map((o) => o.artR))];
+    if (outros.length < 2) return null;
+    const ops = embaralhar([t.artR, ...embaralhar(outros).slice(0, 3)]);
+    return { tipo: 'Qual artigo?', enun: `Em qual artigo da ${nomeCurto(porId[t.id])} (${porId[t.id].apelido}) está esta regra?`, trecho: t.x, ops, certa: ops.indexOf(t.artR), t };
+  }
+  function qNorma(t, todos) {
+    const leis = [...new Set(todos.map((o) => o.id))]; if (leis.length < 2 || t.x.length > 520) return null;
+    const rot = (id) => `${nomeCurto(porId[id])} · ${porId[id].apelido}`;
+    const ops = embaralhar([t.id, ...embaralhar(leis.filter((i) => i !== t.id)).slice(0, 3)]);
+    return { tipo: 'De qual norma?', enun: 'De qual norma é este trecho?', trecho: t.x, ops: ops.map(rot), certa: ops.indexOf(t.id), t };
+  }
+  function qRelacao(ids) {
+    const rs = embaralhar(REL.filter((r) => (ids.has(r.de) || ids.has(r.para)) && TR[r.tipo] && porId[r.de] && porId[r.para] && r.de !== r.para));
+    const usadas = new Set(), out = [];
+    rs.forEach((r) => {
+      const k = [r.de, r.para].sort().join('|'); if (usadas.has(k)) return;
+      if (REL.some((o) => o !== r && ((o.de === r.de && o.para === r.para) || (o.de === r.para && o.para === r.de)))) return; // par com mais de um tipo: ambíguo, fica de fora
+      usadas.add(k);
+      const tipos = embaralhar(Object.keys(TR).filter((x) => x !== r.tipo)).slice(0, 3);
+      const ops = embaralhar([r.tipo, ...tipos]);
+      out.push({ tipo: 'Ligação', enun: `Segundo a base, como a ${nomeCurto(porId[r.de])} (${porId[r.de].apelido}) se liga à ${nomeCurto(porId[r.para])} (${porId[r.para].apelido})?`,
+        ops: ops.map((x) => `Ela ${TR[x].ida} a outra (${TR[x].nome.toLowerCase()})`), certa: ops.indexOf(r.tipo), r });
+    });
+    return out;
+  }
+  async function montarSimulado(modo, alvo, qtd) {
+    const leis = escopoSim(modo, alvo);
+    const todos = await trechosSim(leis);
+    const ids = new Set([...leis.keys()]);
+    if (modo !== 'lei') Object.keys(EST.lidas).concat(Object.keys(EST.ent)).forEach((i) => ids.add(i));
+    const qs = [], usados = new Set();
+    const rel = qRelacao(ids);
+    const gera = [qLacuna, qArtigo, qNorma];
+    let tentativas = 0, g = 0;
+    const cand = embaralhar(todos);
+    while (qs.length < qtd && tentativas < cand.length * 3 + 30) {
+      tentativas++;
+      if (rel.length && (g % 5 === 4 || !cand.length)) { qs.push(rel.shift()); g++; continue; }
+      const t = cand[tentativas % Math.max(1, cand.length)]; if (!t) break;
+      if (usados.has(t.id + ':' + t.bi)) continue;
+      const q = gera[g % 3](t, todos); g++;
+      if (q) { usados.add(t.id + ':' + t.bi); qs.push(q); }
+    }
+    while (qs.length < qtd && rel.length) qs.push(rel.shift());
+    return { qs: qs.slice(0, qtd), leis };
+  }
+
+  function abrirSimulado(pre) {
+    pre = pre && pre.modo ? pre : null;
+    const L = $('#leitor'); L.hidden = false; document.body.style.overflow = 'hidden';
+    const comTexto = D.normas.filter((n) => D.textos[n.id]).sort((a, b) => (lida(b.id) || EST.ent[b.id] ? 1 : 0) - (lida(a.id) || EST.ent[a.id] ? 1 : 0) || a.apelido.localeCompare(b.apelido));
+    const cL = contaEscopo('lido'), cE = contaEscopo('ent');
+    const radio = (v, txt, dis) => el('label', { class: 'sim-op' + (dis ? ' off' : '') }, el('input', { type: 'radio', name: 'simEsc', value: v, disabled: !!dis }), ' ', txt);
+    const sel = el('select', { 'aria-label': 'Escolher a lei' }, comTexto.map((n) => el('option', { value: n.id }, `${lida(n.id) || EST.ent[n.id] ? '✓ ' : ''}${nomeCurto(n)} · ${cortar(n.apelido, 60)}`)));
+    const qtd = el('select', { 'aria-label': 'Quantas perguntas' }, [5, 10, 20].map((q) => el('option', { value: q, selected: q === 10 }, q + ' perguntas')));
+    const rL = radio('lido', `Tudo o que marquei como lido (${cL.leis} leis inteiras e ${cL.arts} artigos)`, !cL.leis && !cL.arts);
+    const rE = radio('ent', `Só o que marquei como entendido (${cE.leis} leis e ${cE.arts} artigos)`, !cE.leis && !cE.arts);
+    const rU = radio('lei', 'Uma lei específica:');
+    if (pre && pre.modo === 'lei') { sel.value = pre.alvo; rU.querySelector('input').checked = true; } else [rL, rE, rU].find((r) => !r.querySelector('input').disabled).querySelector('input').checked = true;
+    sel.addEventListener('change', () => { rU.querySelector('input').checked = true; });
+    const hist = EST.sims.slice(-6).reverse();
+    const corpo = el('div', { class: 'lt-corpo' },
+      el('div', { class: 'guia' }, el('b', {}, 'Como funciona. '), 'As perguntas saem só do texto das normas que você escolher. A resposta certa é sempre o que está escrito no artigo indicado no gabarito, e até as alternativas erradas são números, artigos ou normas que existem na base. Nada é inventado.',
+        el('p', { class: 'conf' }, 'Para marcar: na ficha da lei, use “Marcar como lida” ou “Entendi”. No texto, cada artigo tem ✓ (li) e 💡 (entendi).')),
+      el('h4', {}, 'Do que vai ser o simulado?'), rL, rE, el('div', { class: 'sim-lei' }, rU, sel),
+      el('h4', {}, 'Tamanho'), qtd,
+      el('div', { class: 'bn-acoes' }, el('button', { class: 'bt-est on', onclick: comecar }, '🎯 Começar o simulado')),
+      hist.length ? [el('h4', {}, 'Meus últimos simulados'), el('ul', { class: 'lst' }, hist.map((s) => el('li', {}, `${dataBR(s.em)} · ${s.escopo} · ${s.acertos}/${s.total} acertos`)))] : null);
+    L.replaceChildren(el('div', { class: 'lt', style: '--cor:#0B3439' }, el('div', { class: 'lt-top' }, el('div', { class: 'l1' }, el('h3', {}, '🎯 Simulado'), el('button', { class: 'x', 'aria-label': 'Fechar', onclick: fecharLeitor }, '✕')),
+      el('div', { class: 'sub' }, 'Perguntas tiradas do texto oficial, com o gabarito apontando o artigo')), corpo));
+    L.onclick = (e) => { if (e.target === L) fecharLeitor(); };
+    async function comecar() {
+      const modo = (L.querySelector('input[name=simEsc]:checked') || {}).value || 'lei';
+      corpo.replaceChildren(el('p', {}, 'Montando as perguntas…'));
+      const { qs } = await montarSimulado(modo, sel.value, +qtd.value);
+      const escopo = modo === 'lei' ? nomeCurto(porId[sel.value]) : modo === 'ent' ? 'o que entendi' : 'o que li';
+      if (!qs.length) { corpo.replaceChildren(el('p', {}, 'Não deu para montar perguntas com esse conteúdo (texto curto ou sem artigos). Escolha outra lei ou marque mais artigos.'), el('button', { class: 'bt-est', onclick: abrirSimulado }, '← Voltar')); return; }
+      rodar(qs, escopo);
+    }
+    function rodar(qs, escopo) {
+      let i = 0; const res = [];
+      const passo = () => {
+        if (i >= qs.length) return fim();
+        const q = qs[i];
+        const caixa = el('div', { class: 'sim-gab', hidden: true });
+        const ops = q.ops.map((o, k) => el('button', { class: 'sim-alt', onclick: () => responder(k) }, el('b', {}, 'ABCD'[k] + ') '), o));
+        function responder(k) {
+          if (!caixa.hidden) return;
+          const ok = k === q.certa; res.push({ q, ok });
+          ops.forEach((b, j) => { b.disabled = true; if (j === q.certa) b.classList.add('certa'); else if (j === k) b.classList.add('errada'); });
+          caixa.hidden = false;
+          caixa.replaceChildren(el('b', {}, ok ? '✓ Certo!' : `✗ Não. A resposta é ${'ABCD'[q.certa]}.`), gabarito(q),
+            el('div', { class: 'bn-acoes' }, el('button', { class: 'bt-est on', onclick: () => { i++; passo(); } }, i + 1 < qs.length ? 'Próxima →' : 'Ver resultado')));
+          caixa.scrollIntoView({ block: 'nearest' });
+        }
+        corpo.replaceChildren(el('div', { class: 'sim-prog' }, el('span', {}, `Pergunta ${i + 1} de ${qs.length}`), el('span', { class: 'conf' }, q.tipo)),
+          el('p', { class: 'sim-enun' }, q.enun), q.trecho ? el('blockquote', { class: 'sim-trecho' }, q.trecho) : null, el('div', { class: 'sim-alts' }, ops), caixa);
+        corpo.scrollTop = 0;
+      };
+      const fim = () => {
+        const ac = res.filter((r) => r.ok).length;
+        EST.sims.push({ em: hojeISO(), escopo, acertos: ac, total: res.length }); EST.sims = EST.sims.slice(-30); salvar();
+        const por = {}; res.forEach((r) => { const id = r.q.t ? r.q.t.id : r.q.r.de; (por[id] = por[id] || [0, 0])[1]++; if (r.ok) por[id][0]++; });
+        const erros = res.filter((r) => !r.ok).map((r) => r.q);
+        corpo.replaceChildren(el('h2', {}, `${ac} de ${res.length} acertos`),
+          el('div', { class: 'prog' }, el('div', { class: 'pb' }, el('i', { style: `width:${(100 * ac) / res.length}%;background:#2F7D4F` }))),
+          el('h4', {}, 'Por norma'), el('ul', { class: 'lst' }, Object.entries(por).map(([id, [a, t]]) => el('li', {}, linkNorma(id, `${nomeCurto(porId[id])} · ${porId[id].apelido}`), ` · ${a}/${t}`))),
+          erros.length ? [el('h4', {}, 'Para revisar'), erros.map((q) => el('div', { class: 'sim-rev' }, el('p', { class: 'sim-enun' }, q.enun), q.trecho ? el('blockquote', { class: 'sim-trecho' }, q.trecho) : null, el('p', {}, el('b', {}, 'Resposta: '), q.ops[q.certa]), gabarito(q, true)))] : el('p', {}, 'Acertou tudo. 👏'),
+          el('div', { class: 'bn-acoes' }, erros.length ? el('button', { class: 'bt-est on', onclick: () => rodar(embaralhar(erros), escopo + ' (refazendo os erros)') }, '↻ Refazer só os que errei') : null,
+            el('button', { class: 'bt-est', onclick: abrirSimulado }, 'Novo simulado')));
+        corpo.scrollTop = 0;
+      };
+      passo();
+    }
+  }
+  function gabarito(q, final) {
+    if (q.t) return el('div', { class: 'sim-fonte' }, el('div', {}, 'Está no ', el('b', {}, q.t.ref), ':'), el('blockquote', {}, q.t.x),
+      el('div', { class: 'bn-acoes' }, final ? el('button', { class: 'bb', onclick: () => abrirLeitor(q.t.id, null, q.t.bi) }, '📖 Abrir no texto da lei') : null, el('span', { class: 'conf' }, `Fonte: ${D.textos[q.t.id].fonte}${porId[q.t.id].pendente ? ' · ⚠️ ' + cortar(porId[q.t.id].pendente.replace(/^⚠️\s*/, ''), 120) : ''}`)));
+    const r = q.r, tr = TR[r.tipo];
+    return el('div', { class: 'sim-fonte' }, el('div', {}, el('b', {}, tr.nome), r.onde ? ` · ${r.onde}` : ''), r.texto ? el('blockquote', {}, r.texto) : null,
+      el('p', { class: 'conf' }, 'Por quê: ', r.porque || tr.porque), !final ? null : el('div', { class: 'bn-acoes' }, botao('Abrir a ficha', () => { fecharLeitor(); abrirFicha(r.de, { centrar: true }); })));
+  }
+
+  // ---------- estudante: lido / entendido por artigo e anotações ----------
+  const chaveEst = (id, c) => id + '::' + c;
+  function marcarArt(id, c, campo, bt) {
+    const k = chaveEst(id, c), v = EST.arts[k] || {};
+    if (v[campo]) delete v[campo]; else v[campo] = hojeISO();
+    if (Object.keys(v).length) EST.arts[k] = v; else delete EST.arts[k];
+    salvar(); atualizarContador();
+    document.querySelectorAll(`[data-ak="${CSS.escape(k)}"] .est-${campo}`).forEach((b) => { b.classList.toggle('on', !!v[campo]); b.setAttribute('aria-pressed', !!v[campo]); });
+  }
+  function notaDe(k) { return EST.notas[k] ? EST.notas[k].t : ''; }
+  function editarNota(id, c, titulo) {
+    const k = c ? chaveEst(id, c) : id;
+    const ta = el('textarea', { rows: 5, placeholder: 'Sua anotação: resumo com suas palavras, dúvida, exemplo do trabalho, ligação com outra lei…', 'aria-label': 'Minha anotação' }); ta.value = notaDe(k);
+    const gravar = () => {
+      const t = ta.value.trim();
+      if (t) EST.notas[k] = { t, em: hojeISO() }; else delete EST.notas[k];
+      salvar(); fecharBalao(); mostrarNota(k); if (!c && !$('#ficha').hidden && st.sel === id) abrirFicha(id);
+    };
+    abrirBalao([el('h4', {}, '📝 ' + titulo), ta, el('p', { class: 'conf' }, 'Fica salva só neste aparelho. Em “Meus estudos” dá para baixar tudo num arquivo e levar para outro aparelho.'),
+      el('div', { class: 'bn-acoes' }, botao('Salvar', gravar, 'pri'), notaDe(k) ? botao('Apagar', () => { ta.value = ''; gravar(); }) : null)], null, 'form');
+    setTimeout(() => ta.focus(), 50);
+  }
+  function mostrarNota(k) {
+    document.querySelectorAll(`[data-ak="${CSS.escape(k)}"]`).forEach((div) => {
+      const ref = div.nextElementSibling && div.nextElementSibling.classList.contains('ligs') ? div.nextElementSibling : div;
+      let nd = ref.nextElementSibling;
+      if (!nd || !nd.classList.contains('minha-nota')) { nd = null; }
+      const t = notaDe(k);
+      if (!t) { if (nd) nd.remove(); div.querySelectorAll('.est-nota').forEach((b) => b.classList.remove('on')); return; }
+      const novo = el('div', { class: 'minha-nota', style: div.getAttribute('style') || '' }, el('b', {}, '📝 Minha anotação: '), t);
+      if (nd) nd.replaceWith(novo); else ref.after(novo);
+      div.querySelectorAll('.est-nota').forEach((b) => b.classList.add('on'));
+    });
+  }
+  function baixarEstudos() {
+    const dados = Object.assign({ site: 'Leis ambientais em mapa mental · GEO HORUS', gerado_em: hojeISO(), formato: CHAVE }, EST);
+    const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify(dados, null, 1)], { type: 'application/json' })), download: 'meus-estudos-leis-ambientais.json' });
+    document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function restaurarEstudos() {
+    const inp = el('input', { type: 'file', accept: '.json,application/json' });
+    inp.addEventListener('change', async () => {
+      try {
+        const x = JSON.parse(await inp.files[0].text());
+        const limpo = (o) => { const r = {}; Object.keys(o).forEach((kk) => { if (kk !== '__proto__' && kk !== 'constructor' && kk !== 'prototype' && o[kk] && typeof o[kk] === 'object') r[kk] = o[kk]; }); return r; };
+        ['lidas', 'seguindo', 'ent', 'arts', 'notas'].forEach((k) => { if (x[k] && typeof x[k] === 'object' && !Array.isArray(x[k])) EST[k] = Object.assign({}, EST[k], limpo(x[k])); });
+        Object.values(EST.notas).forEach((v) => { v.t = String(v.t || '').slice(0, 5000); });
+        if (Array.isArray(x.ligArt)) { const tem = new Set(EST.ligArt.map((l) => JSON.stringify([l.de, l.para]))); x.ligArt.forEach((l) => { if (l && l.de && l.para && !tem.has(JSON.stringify([l.de, l.para]))) EST.ligArt.push(l); }); }
+        if (Array.isArray(x.sims)) EST.sims = EST.sims.concat(x.sims).slice(-30);
+        salvar(); atualizarContador(); abrirEstudos();
+      } catch (e) { alert('Não consegui ler esse arquivo. Use o arquivo baixado em “Baixar meus estudos”.'); }
+    });
+    inp.click();
+  }
+
+  window.__leis = { garantirArvore, ARV, todasLigArt, REDE, montarSimulado, selosDe, EST, FOCO: () => FOCO, VOZ };
   iniciar().catch((e) => { console.error(e); $('#mapa').append(el('div', { class: 'vazio' }, 'Não foi possível carregar as normas. Recarregue a página.')); });
 })();

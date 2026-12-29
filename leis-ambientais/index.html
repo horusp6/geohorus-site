@@ -303,6 +303,114 @@ abbr.def{text-decoration:underline dotted 2px;text-underline-offset:3px;text-dec
 .rd-painel:not([hidden]) ~ .rd-zoom{right:356px}.rd-painel:not([hidden]) ~ .rd-temas{right:356px}
 @media (max-width:760px){.rd-painel:not([hidden]) ~ .rd-zoom,.rd-painel:not([hidden]) ~ .rd-temas{display:none}#rede{height:74vh;min-height:460px}.rd-opc{font-size:12.5px;padding:8px 10px;max-width:180px;gap:3px}.rd-temas{left:8px;right:56px;bottom:8px;gap:4px;flex-wrap:nowrap;overflow-x:auto;pointer-events:auto}.rd-tema{flex:none;font-size:11.5px;padding:4px 9px}
 .rd-painel{left:0;right:0;top:auto;bottom:0;width:auto;max-height:58%;border-radius:16px 16px 0 0;padding:14px 14px 16px}}
+
+/* ===== v8: leitura artigo por artigo, selos, ligações, voz, estudo, foco ===== */
+.b .tx{display:inline}
+.selos{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 2px}
+.selo{display:inline-flex;align-items:center;gap:3px;border:1px solid;border-radius:999px;font:600 11.5px/1.2 var(--f-mono);padding:3px 8px;cursor:pointer;min-height:26px;background:#fff;max-width:100%;text-align:left}
+.selo i{font-style:normal;font-weight:800}
+.selo .sa{font-weight:500;opacity:.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:240px}
+.s-rev{color:#9F1239;border-color:#FECDD3;background:#FFF1F2}
+.s-vet{color:#7C2D12;border-color:#FED7AA;background:#FFF7ED}
+.s-alt{color:#854D0E;border-color:#FDE68A;background:#FEFCE8}
+.s-inc{color:#166534;border-color:#BBF7D0;background:#F0FDF4}
+.s-stf{color:#fff;border-color:#4C1D95;background:#5B21B6}
+.s-vig,.s-reg,.s-nota{color:#475569;border-color:#E2E8F0;background:#F8FAFC}
+.bn-num.s-rev,.bn-num.s-vet,.bn-num.s-alt,.bn-num.s-inc,.bn-num.s-stf,.bn-num.s-vig,.bn-num.s-reg,.bn-num.s-nota{display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid}
+.b-rev>.tx,.b-rev>.rot{text-decoration:line-through;text-decoration-color:rgba(159,18,57,.55);color:#8A8F8E}
+.b-vet>.tx{color:#8A8F8E;font-style:italic}
+.b-stf{box-shadow:inset 3px 0 0 #5B21B6;padding-left:6px}
+.ligs{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 8px}
+.lig-chip{border:1px solid #C7D2FE;background:#EEF2FF;color:#3730A3;border-radius:10px;font:600 12px/1.25 var(--f-body,inherit);padding:4px 9px;cursor:pointer;text-align:left;min-height:28px}
+.lig-chip.cita{border-color:#BAE6FD;background:#F0F9FF;color:#075985}
+.lig-chip.minha{border-style:dashed}
+.lig-chip u{text-decoration-thickness:1px;text-underline-offset:2px}
+.lig-chip .ap{font-weight:400;opacity:.8}
+.cob{font-size:13px;border-radius:10px;padding:8px 12px;margin:0 0 12px;background:#F0FDF4;color:#14532D;border:1px solid #BBF7D0}
+.cob.nao{background:#FFFBEB;color:#78350F;border-color:#FDE68A}
+.lt-filtros{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px;scrollbar-width:thin}
+.lt-filtros .fl{flex:none;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;font:600 12.5px var(--f-mono);padding:5px 11px;cursor:pointer;min-height:32px}
+.lt-filtros .fl.on{background:#fff;color:#10292C}
+.oculto{display:none!important}
+.lt-volta{border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:10px;padding:6px 10px;margin-bottom:8px;cursor:pointer;font-weight:700}
+.bt-voz{border:0;background:#fff;color:#10292C;border-radius:10px;padding:0 12px;min-height:40px;font-weight:800;cursor:pointer;flex:none}
+.lk.on{background:#DCFCE7;border-color:#86EFAC;color:#14532D}
+.lk.est-nota.on{background:#FEF9C3;border-color:#FDE047;color:#713F12}
+.minha-nota{background:#FEFCE8;border:1px solid #FDE68A;border-left:4px solid #EAB308;border-radius:8px;padding:6px 10px;margin:2px 0 10px;font-size:14px;white-space:pre-wrap;color:#422006}
+.falando{background:#ECFEFF!important;outline:2px solid #06B6D4;outline-offset:2px;border-radius:6px}
+.voz{position:sticky;bottom:0;background:#0B3439;color:#fff;padding:8px 12px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.18);flex:none}
+.vz-l{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.vz-b{border:0;background:rgba(255,255,255,.16);color:#fff;width:44px;height:44px;border-radius:12px;font-size:18px;cursor:pointer}
+.vz-b.grande{background:#22D3EE;color:#083344;width:54px}
+.vz-vel{height:40px;border-radius:10px;border:0;padding:0 8px;color:#10292C;background:#fff}
+.vz-rot{font:600 13px var(--f-mono);opacity:.9}
+.vz-aviso{font-size:12.5px;margin-top:6px;color:#FDE68A}
+.conceitos dt{font-weight:800;margin-top:8px}.conceitos dd{margin:2px 0 0}
+#btnFoco.on{background:#FEF3C7;color:#78350F;border-color:#FCD34D}
+.no.foco .caixa{stroke:#D97706!important;stroke-width:3px!important}
+.foco-lista{background:#FFFBEB;border:1px solid #FDE68A;border-radius:14px;padding:12px 14px;margin:0 0 16px}
+.foco-lista h3{margin:0 0 6px;font-size:16px;display:flex;align-items:center;gap:10px}
+.foco-lista ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px}
+.foco-lista .faltam{margin-top:10px;font-size:13px}
+.lt-perfil{max-width:860px}
+.perfil .pf-intro{font-size:15.5px}
+.pf-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin:8px 0}
+.pf-lista{display:grid;gap:8px;margin:8px 0}
+.pf-op{display:flex;flex-direction:column;gap:3px;text-align:left;border:1.5px solid #D5E0DE;background:#fff;border-radius:12px;padding:12px 14px;cursor:pointer;min-height:56px;font:inherit;color:#10292C}
+.pf-op span{font-size:12.5px;color:#566563}
+.pf-op.on{border-color:#0B5560;background:#ECFDF5;box-shadow:0 0 0 2px #0B5560 inset}
+.pf-acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;position:sticky;bottom:0;background:#fff;padding:10px 0}
+.sim-op{display:block;padding:8px 0;font-size:15px}.sim-op.off{opacity:.45}
+.sim-lei{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sim-lei select{max-width:100%;min-height:40px}
+.sim-prog{display:flex;justify-content:space-between;font:600 13px var(--f-mono);color:#566563;margin-bottom:8px}
+.sim-enun{font-weight:700;font-size:16.5px;margin:6px 0}
+.sim-trecho,.sim-fonte blockquote{margin:8px 0;padding:10px 14px;background:#F4F7F6;border-left:4px solid #0B5560;border-radius:6px;font-size:15px}
+.sim-alts{display:grid;gap:8px;margin:12px 0}
+.sim-alt{text-align:left;border:1.5px solid #D5E0DE;background:#fff;border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;cursor:pointer;min-height:48px;color:#10292C}
+.sim-alt.certa{border-color:#16A34A;background:#F0FDF4}.sim-alt.errada{border-color:#DC2626;background:#FEF2F2}
+.sim-gab{border-radius:12px;padding:12px 14px;background:#F8FAFC;border:1px solid #E2E8F0}
+.sim-rev{border-top:1px solid #E2E8F0;padding-top:10px;margin-top:10px}
+.lnk{border:0;background:none;color:#0B5560;text-decoration:underline;cursor:pointer;padding:0;font:inherit;text-align:left}
+.lst.notas .minha-nota{margin:4px 0 6px}
+@media (max-width:860px){
+ .lt-top{padding:10px 12px}
+ .lt-ctl{display:flex;flex-wrap:wrap;gap:6px}
+ .lt-ctl input[type=search]{flex:1 1 100%;order:5;min-height:40px}
+ .lt-ctl select{flex:1 1 40%;min-height:40px;max-width:60%}
+ .ferr{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px;opacity:1}
+ .ferr .lk{min-height:34px;min-width:38px;font-size:14px}
+ .selo .sa{max-width:170px}
+ .lig-chip{font-size:13px;min-height:34px}
+ .vz-b{width:46px;height:46px}
+ .pf-grade{grid-template-columns:1fr 1fr}
+ .pf-op{padding:10px 12px}
+ .foco-lista ul{grid-template-columns:1fr}
+}
+@media (max-width:420px){.pf-grade{grid-template-columns:1fr}}
+
+.bt-busca{display:none}
+.dica-toque{margin-top:4px;font-weight:600}
+@media (max-width:860px){
+ .lt-top .sub{display:none}
+ .lt-top h3{font-size:15.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .lt-top button.x{width:38px;height:38px}
+ .lt-ctl{gap:6px;margin-top:8px}
+ .bt-busca{display:inline-block}
+ .lt-ctl input[type=search],.lt-ctl .nx,.lt-ctl .cont{display:none}
+ .lt-top.buscando .lt-ctl input[type=search]{display:block}
+ .lt-top.buscando .lt-ctl .nx,.lt-top.buscando .lt-ctl .cont{display:inline-block}
+ .lt-ctl select{flex:1 1 120px;min-height:40px;max-width:none}
+ .lt-ctl .tog{font-size:12.5px;padding:6px 10px;min-height:36px}
+ .bt-voz{min-height:38px;padding:0 10px}
+ .lt-filtros{margin-top:6px}
+ .lt-filtros .fl{font-size:12px;padding:4px 10px;min-height:30px}
+ .ferr{display:none}
+ .b.ativo .ferr{display:flex}
+ .b.ativo{background:#F4F7F6;border-radius:8px}
+ .ferr:has(.lk.on){display:flex}
+ .ferr:has(.lk.on) .lk:not(.on){display:none}
+ .b.ativo .ferr .lk{display:inline-block!important}
+}
 </style></head><body>
 <header class="capa"><div class="dentro">
  <div class="marca"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="19" r="2"/><path d="M6 6l4 4M18 6l-4 4M6 18l4-4M18 18l-4-4"/></svg>GEO HORUS · PROTÓTIPO</div>
@@ -315,7 +423,9 @@ abbr.def{text-decoration:underline dotted 2px;text-underline-offset:3px;text-dec
 <div class="barra"><div class="dentro">
  <div class="linha">
   <button class="bt" id="btnFiltros" aria-expanded="false" aria-controls="filtros">Filtros ▾</button>
+  <button class="bt" id="btnFoco" title="Escolher o seu foco">⭐ <span class="txt-longo">Meu </span>foco</button>
   <button class="bt" id="btnEstudo" title="Leis lidas e acompanhadas">📚 Meus estudos</button>
+  <button class="bt" id="btnSimulado" title="Simulado com o que você marcou como lido ou entendido">🎯 Simulado</button>
   <button class="bt" id="btnConama" title="Catálogo completo das resoluções do CONAMA">📜 <span class="txt-longo">Todas do </span>CONAMA</button>
   <button class="bt forte" id="btnHier" title="Como uma lei se sobrepõe à outra">⚖ <span class="txt-longo">Quem vale mais?</span><span class="txt-curto">Hierarquia</span></button>
   <div class="filtros" id="filtros">
@@ -361,5 +471,5 @@ abbr.def{text-decoration:underline dotted 2px;text-underline-offset:3px;text-dec
 <div class="pop" id="pop" hidden role="tooltip"></div>
 <div class="balao" id="balao" hidden role="dialog" aria-label="Resumo"></div>
 <footer class="rodape">Só fontes oficiais (Planalto, órgãos e diários oficiais). É um guia de consulta: leia sempre o texto oficial antes de citar ou aplicar. <span id="data"></span> · GEO HORUS · geohorus.com</footer>
-<script src="app-20261220.js"></script>
+<script src="app-20261229.js"></script>
 </body></html>

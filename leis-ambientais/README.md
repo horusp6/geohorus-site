@@ -2,7 +2,7 @@
 
 Página planejada: geohorus.com/leis-ambientais/ . **Ainda não está no ar** (branch `claude/leis-ambientais-mapa-mental`). Publicar só com o OK do Paulo e pelo Predator; o Worker do site precisa de uma rota nova `/leis-ambientais/*` (igual à do Radar: html/js/json da main).
 
-- `index.html` + `app-20261220.js`: a página, sem biblioteca externa (SVG próprio). O Worker guarda .js por 24h: ao mudar o código, renomeie o arquivo com a data e troque o `<script src>`.
+- `index.html` + `app-20261229.js`: a página, sem biblioteca externa (SVG próprio). O Worker guarda .js por 24h: ao mudar o código, renomeie o arquivo com a data e troque o `<script src>`.
 - `normas.json`: os dados.
   - `temas`: galhos do mapa.
   - `assuntos`: etiquetas da busca por assunto, com sinônimos sem acento (ex.: "queimada" acha `fogo`).
@@ -13,6 +13,17 @@ Página planejada: geohorus.com/leis-ambientais/ . **Ainda não está no ar** (b
 Link direto: `?q=palavra`, `?assunto=rios,fauna`, `?tema=florestas`, `?esfera=estadual`, `?uf=AL`, `?antigas=0`, `?norma=F-052`, `?lista=1`.
 
 Responsável técnico: Paulo Santos Neto, geógrafo · GEO HORUS · geohorus.com
+
+## Novidades v8 (29/12/2026): funções de estudo e leitura artigo por artigo
+
+- **Leitura artigo por artigo**: na árvore, na lista do foco e no balão do mapa, a lei com texto abre direto no leitor. "Ir para…" lista todos os artigos.
+- **Selos por dispositivo** (revogado, vetado, alterado, incluído depois, STF, vigência, regulamento), tirados só das notas do próprio texto oficial copiado (Planalto, Câmara, ALEPE) ou de "(VETADO)"/"(Revogado)" no dispositivo. Cada selo abre a explicação, a nota original e o link: a norma da base (ficha e texto), o processo no STF ou a busca no LexML. Filtros no topo do leitor (só revogados, só alterados, só STF, só ligados a outras leis). Texto de PDF original sem notas ganha aviso de que a falta de selo não quer dizer "sem mudança".
+- **Ligações dentro de cada artigo**: faixa "↔" (ligações entre artigos da base e as do usuário) e "📎 cita" (normas da base citadas no texto do dispositivo, abrindo no artigo citado). "← Voltar" volta para a lei anterior. +5 ligações crime × infração (Lei 9.605 × Decreto 6.514, arts. conferidos lado a lado).
+- **Ouvir em voz alta**: voz do próprio aparelho (speechSynthesis, pt-BR), por artigo, com pausar, anterior, próximo, velocidade e destaque do trecho; aviso quando não há voz em português.
+- **Estudo**: ✓ li, 💡 entendi e 📝 anotação por artigo (no celular, toque no artigo para ver os botões) e por lei; "Meus estudos" lista tudo e baixa/restaura um arquivo .json. Tudo só no localStorage (chave `geohorus-leis-estudo-v1`), sem login nem servidor.
+- **Simulado**: só com o que a pessoa marcou (lido, entendido ou uma lei). Perguntas de lacuna (número + unidade), "qual artigo?", "de qual norma?" e ligações da base. A resposta certa é sempre o texto do dispositivo citado no gabarito; as alternativas erradas também saem do texto da base.
+- **Foco na entrada** (⭐ Meu foco): concurso, trabalho (área), pesquisa ou só ler. Concursos com a lista de normas do conteúdo programático do edital oficial (`perfis.concursos` no normas.json, conferido em 29/12/2026; nenhum com inscrição aberta nessa data). Áreas = sugestão da GEO HORUS pelos assuntos. As normas do foco vão para o topo da árvore e ganham ⭐ e borda no mapa.
+- **Conceitos (📘)**: lista as definições do artigo de conceitos da própria lei.
 
 ## Novidades v7 (26/12/2026): Resolução CONAMA 521/2026
 - Norma nova T-086 (521/2026, DOU de 24/12/2026, edição 242-C, conferida no DOU), ligada à 303 e ao Código Florestal. São 156 normas.
