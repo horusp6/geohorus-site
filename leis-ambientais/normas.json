@@ -1695,10 +1695,10 @@
    ],
    "link": "https://auniao.pb.gov.br/servicos/doe/2021/setembro/diario-oficial-22-09-2021.pdf",
    "conferido": {
-    "quando": "2026-12-15",
-    "onde": "base de legislação da GEO HORUS"
+    "quando": "2026-12-29",
+    "onde": "Diário Oficial do Estado da Paraíba"
    },
-   "pendente": "Link da base é de site privado; trocar pelo DOE-PB.",
+   "pendente": "⚠️ Texto da republicação por incorreção no Diário Oficial da Paraíba de 22/09/2021 (a primeira publicação, de 28/08/2021, tinha erros). Não conferi se houve alterações depois; confira antes de citar.",
    "resumo": "Licenciamento ambiental feito pelo governo da Paraíba (Lei 4.335/1981)."
   },
   {
@@ -1921,10 +1921,11 @@
    ],
    "link": "https://www.ibama.gov.br/component/legislacao/?view=legislacao&legislacao=139412",
    "conferido": {
-    "quando": "2026-12-15",
-    "onde": "base de legislação da GEO HORUS"
+    "quando": "2026-12-29",
+    "onde": "página de legislação do Ibama"
    },
-   "resumo": "Como fazer, analisar e acompanhar o PRAD (Projeto de Recuperação de Área Degradada ou Alterada)."
+   "resumo": "Como fazer, analisar e acompanhar o PRAD (Projeto de Recuperação de Área Degradada ou Alterada).",
+   "pendente": "⚠️ Texto da página de legislação do Ibama, que avisa não substituir a versão certificada (Diário Oficial). As tabelas dos anexos aparecem em linhas, com as colunas separadas por |. Não conferi se houve alterações depois; confira antes de citar."
   },
   {
    "id": "F-064",
@@ -1969,10 +1970,11 @@
    ],
    "link": "https://car.gov.br/leis/IN_CAR.pdf",
    "conferido": {
-    "quando": "2026-12-15",
-    "onde": "base de legislação da GEO HORUS"
+    "quando": "2026-12-29",
+    "onde": "PDF do site do CAR"
    },
-   "resumo": "Procedimentos para operar o SICAR e o CAR: definições, inscrição e retificação."
+   "resumo": "Procedimentos para operar o SICAR e o CAR: definições, inscrição e retificação.",
+   "pendente": "⚠️ Texto do PDF publicado no site do CAR (car.gov.br), com data de 6 de maio de 2014. Não comparei com o Diário Oficial da União nem conferi se houve alterações depois; confira antes de citar."
   },
   {
    "id": "PE-106",
@@ -2269,10 +2271,10 @@
    ],
    "link": "https://www.ibama.gov.br/component/legislacao/?view=legislacao&legislacao=134147",
    "conferido": {
-    "quando": "2026-12-15",
-    "onde": "base de legislação da GEO HORUS"
+    "quando": "2026-12-29",
+    "onde": "página do Ibama e Diário Oficial da União"
    },
-   "pendente": "Vigência a conferir (base de legislação da GEO HORUS).",
+   "pendente": "⚠️ Artigos da página de legislação do Ibama; o anexo foi refeito pelo Diário Oficial da União (07/08/2014), porque na página do Ibama ele está embaralhado. Não conferi se houve alterações depois; confira antes de citar.",
    "resumo": "Suspende sanções por supressão de vegetação feita antes de 22/07/2008 quando o dono adere ao PRA."
   },
   {
@@ -8634,6 +8636,30 @@
    "fonte": "PDF oficial da CPRH",
    "artigos": 7,
    "blocos": 13
+  },
+  "F-057": {
+   "baixado": "2026-12-29",
+   "fonte": "PDF publicado no site do CAR (car.gov.br)",
+   "artigos": 65,
+   "blocos": 203
+  },
+  "F-073": {
+   "baixado": "2026-12-29",
+   "fonte": "Página de legislação do Ibama",
+   "artigos": 87,
+   "blocos": 839
+  },
+  "F-077": {
+   "baixado": "2026-12-29",
+   "fonte": "Página de legislação do Ibama (anexo conferido no Diário Oficial da União de 07/08/2014, seção 1, p. 201 e 202)",
+   "artigos": 11,
+   "blocos": 66
+  },
+  "PB-122": {
+   "baixado": "2026-12-29",
+   "fonte": "Diário Oficial do Estado da Paraíba de 22/09/2021 (republicação por incorreção)",
+   "artigos": 21,
+   "blocos": 151
   }
  },
  "conama": {
