@@ -1,6 +1,6 @@
 {
  "_como_editar": "Eventos de geo e ambiente, Brasil e mundo. Evento passado some sozinho no dia seguinte ao fim. resumo_ate = prazo pra mandar trabalho; desconto_ate = fim do preço menor. situacao a_confirmar = sem data, vai para o fim da página. Textos em pt e *_en. Não entra curso ou evento que vende formação em topografia, georreferenciamento ou CAR.",
- "atualizado": "2026-12-22",
+ "atualizado": "2026-12-29",
  "eventos": [
   {
    "id": "arset-insar-2027",
@@ -25,7 +25,7 @@
    "preco_en": "Free",
    "idioma": "espanhol",
    "organiza": "NASA ARSET",
-   "conferido": "2026-12-22"
+   "conferido": "2026-12-29"
   },
   {
    "id": "arset-gedi-2027",
@@ -51,7 +51,7 @@
    "preco_en": "Free",
    "idioma": "inglês",
    "organiza": "NASA ARSET",
-   "conferido": "2026-12-22"
+   "conferido": "2026-12-29"
   },
   {
    "id": "show-rural-2027",
@@ -175,7 +175,7 @@
    "resumo_ate": "2027-01-04",
    "idioma": "inglês",
    "organiza": "Geomatics (MDPI)",
-   "conferido": "2026-12-22"
+   "conferido": "2026-12-29"
   },
   {
    "id": "smartforest-2027",
@@ -198,6 +198,32 @@
    "o_que_en": "Conference on the TU Munich campus about technology applied to forests. The call for papers is open.",
    "link": "https://smartforest.ai/en/home-english",
    "conferido": "2026-12-22"
+  },
+  {
+   "id": "simpurb-2027",
+   "nome": "XIX Simpósio Nacional de Geografia Urbana (SIMPURB)",
+   "nome_en": "19th Brazilian National Symposium on Urban Geography (SIMPURB)",
+   "situacao": "confirmado",
+   "inicio": "2027-03-20",
+   "fim": "2027-03-25",
+   "regiao": "br",
+   "pais": "Brasil",
+   "pais_en": "Brazil",
+   "local": "Campinas, SP",
+   "local_en": "Campinas, Brazil",
+   "modo": "presencial",
+   "areas": [
+    "geo"
+   ],
+   "preco": "R$ 100 a R$ 450 até 28/02, conforme a categoria",
+   "preco_en": "R$100 to R$450 until 28 February, depending on category",
+   "desconto_ate": "2027-02-28",
+   "o_que": "Encontro nacional sobre cidade e urbanização, no Instituto de Geociências da Unicamp. O envio de trabalho já fechou; a inscrição segue aberta.",
+   "o_que_en": "National meeting on cities and urbanisation, held at Unicamp's Institute of Geosciences. Paper submission is closed; registration is still open.",
+   "idioma": "português",
+   "organiza": "Instituto de Geociências da Unicamp",
+   "link": "https://www.sisgeenco.com.br/eventos/simpurb/2027/",
+   "conferido": "2026-12-29"
   },
   {
    "id": "world-water-forum-2027",
@@ -245,7 +271,7 @@
    "idioma": "inglês",
    "organiza": "European Geosciences Union (EGU)",
    "link": "https://www.egu27.eu/",
-   "conferido": "2026-12-22"
+   "conferido": "2026-12-29"
   },
   {
    "id": "ocean-decade-2027",
@@ -315,7 +341,7 @@
    "o_que_en": "Brazil's remote sensing symposium, held this time in the Northeast, with plenaries and thematic sessions. Paper submission closed in November 2026 and registration fees are not out yet. Short courses will be online, in the second half of 2027.",
    "link": "https://www.sbsr.com.br/sbsr-2027/",
    "organiza": "INPE e SELPER",
-   "conferido": "2026-12-22"
+   "conferido": "2026-12-29"
   },
   {
    "id": "agrishow-2027",
@@ -360,7 +386,7 @@
    "resumo_ate": "2027-02-01",
    "desconto_ate": "2027-04-03",
    "organiza": "Sociedade Brasileira de Geofísica (SBGf)",
-   "conferido": "2026-12-22"
+   "conferido": "2026-12-29"
   },
   {
    "id": "hidrogeologia-latam-2027",
@@ -410,7 +436,7 @@
    "preco_en": "Until 12 February: R$85 undergraduate, R$250 postgraduate, R$500 professionals",
    "idioma": "português",
    "organiza": "ANPUR",
-   "conferido": "2026-12-22"
+   "conferido": "2026-12-29"
   },
   {
    "id": "agrobrasilia-2027",
@@ -546,7 +572,7 @@
    "idioma": "português",
    "organiza": "União da Geomorfologia Brasileira (UGB)",
    "link": "https://2027.sinageo.org.br/",
-   "conferido": "2026-12-22"
+   "conferido": "2026-12-29"
   },
   {
    "id": "bahia-farm-show-2027",
@@ -616,7 +642,7 @@
    "resumo_ate": "2027-02-08",
    "idioma": "inglês",
    "organiza": "University of Exeter",
-   "conferido": "2026-12-22"
+   "conferido": "2026-12-29"
   },
   {
    "id": "droneshow-2027",
@@ -755,6 +781,30 @@
    "conferido": "2026-12-22"
   },
   {
+   "id": "jurse-2027",
+   "nome": "JURSE 2027, sensoriamento remoto urbano",
+   "nome_en": "JURSE 2027, Joint Urban Remote Sensing Event",
+   "situacao": "confirmado",
+   "inicio": "2027-06-30",
+   "fim": "2027-07-02",
+   "regiao": "mundo",
+   "pais": "Países Baixos",
+   "pais_en": "Netherlands",
+   "local": "Amsterdã, Países Baixos",
+   "local_en": "Amsterdam, Netherlands",
+   "modo": "presencial",
+   "areas": [
+    "sensoriamento",
+    "geo"
+   ],
+   "o_que": "Encontro sobre o estudo das cidades com imagem de satélite e de avião. O prazo para enviar trabalho ainda não está na página.",
+   "o_que_en": "Meeting on studying cities with satellite and airborne imagery. The page does not list a submission deadline yet.",
+   "idioma": "inglês",
+   "organiza": "Vrije Universiteit Amsterdam e University of Twente (ITC)",
+   "link": "https://www.jurse2027.org/",
+   "conferido": "2026-12-29"
+  },
+  {
    "id": "sotm-2027",
    "nome": "State of the Map 2027",
    "situacao": "confirmado",
@@ -839,7 +889,7 @@
    "idioma": "inglês",
    "organiza": "IEEE GRSS",
    "link": "https://2027.ieeeigarss.org/",
-   "conferido": "2026-12-22"
+   "conferido": "2026-12-29"
   },
   {
    "id": "esri-uc-2027",
@@ -932,7 +982,7 @@
    "idioma": "português",
    "organiza": "Sociedade Brasileira de Ciência do Solo (SBCS)",
    "link": "https://40cbcs.com.br/",
-   "conferido": "2026-12-22"
+   "conferido": "2026-12-29"
   },
   {
    "id": "geomed-2027",
@@ -986,7 +1036,7 @@
    "preco_en": "First batch: R$567.48 for students and R$1,639.38 for professionals (non-members)",
    "idioma": "português",
    "organiza": "ABES",
-   "conferido": "2026-12-22"
+   "conferido": "2026-12-29"
   },
   {
    "id": "fec-2027",
@@ -1031,7 +1081,7 @@
    "idioma": "inglês",
    "organiza": "OSGeo",
    "link": "https://2027.foss4g.org/",
-   "conferido": "2026-12-22"
+   "conferido": "2026-12-29"
   },
   {
    "id": "expoforest-2027",
@@ -1102,7 +1152,7 @@
    "idioma": "inglês",
    "organiza": "Society for Ecological Restoration (SER)",
    "link": "https://ser2027.org/",
-   "conferido": "2026-12-22"
+   "conferido": "2026-12-29"
   },
   {
    "id": "isprs-gsw-2027",
@@ -1129,6 +1179,31 @@
    "organiza": "ISPRS",
    "link": "https://www.gsw2027.pl",
    "conferido": "2026-12-22"
+  },
+  {
+   "id": "ecosummit-2027",
+   "nome": "EcoSummit e ISEM 2027",
+   "nome_en": "EcoSummit and ISEM Joint Conference 2027",
+   "situacao": "confirmado",
+   "inicio": "2027-10-10",
+   "fim": "2027-10-15",
+   "regiao": "mundo",
+   "pais": "Reino Unido",
+   "pais_en": "United Kingdom",
+   "local": "Edimburgo, Reino Unido",
+   "local_en": "Edinburgh, United Kingdom",
+   "modo": "presencial",
+   "areas": [
+    "ambiental",
+    "restauracao",
+    "clima"
+   ],
+   "o_que": "Conferência de ecologia aplicada: serviços ecossistêmicos, modelagem ecológica, restauração e adaptação climática. Está aberta a proposta de simpósio.",
+   "o_que_en": "Applied ecology conference covering ecosystem services, ecological modelling, restoration and climate adaptation. Symposium proposals are open.",
+   "idioma": "inglês",
+   "organiza": "EcoSummit e International Society for Ecological Modelling (ISEM)",
+   "link": "https://ecosummit-isem.com/",
+   "conferido": "2026-12-29"
   },
   {
    "id": "intergeo-2027",
@@ -1268,7 +1343,7 @@
    "nome_en": "12th IALE World Congress on landscape ecology",
    "resumo_ate": "2027-02-15",
    "organiza": "International Association for Landscape Ecology (IALE)",
-   "conferido": "2026-12-22"
+   "conferido": "2026-12-29"
   },
   {
    "id": "sbgf-rio-2027",
@@ -1338,7 +1413,7 @@
    "idioma": "português",
    "obs": "A UFSB anunciou que vai sediar a edição de 2027. Cidade e datas ainda não foram divulgadas.",
    "obs_en": "UFSB has announced it will host the 2027 edition. City and dates have not been released.",
-   "conferido": "2026-12-22"
+   "conferido": "2026-12-29"
   },
   {
    "id": "sbrh-2027",
@@ -1362,7 +1437,7 @@
    "idioma": "português",
    "obs": "A ABRHidro confirmou Brasília e o ano de 2027. Dias, prazos e inscrição ainda não foram divulgados.",
    "obs_en": "ABRHidro has confirmed Brasília and the year 2027. Days, deadlines and registration have not been released.",
-   "conferido": "2026-12-22"
+   "conferido": "2026-12-29"
   }
  ]
 }
