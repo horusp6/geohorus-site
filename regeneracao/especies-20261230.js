@@ -76,6 +76,12 @@ function preencherPerguntas(r) {
 // ---------- regra de método por classe (Documentos 373, seção 5) ----------
 // a resposta de campo vale mais que o satélite; fora do município-base, sem resposta, a distância é desconhecida ('')
 function classeDist(r, a = {}) { return a.p_mata || (r.fora && !Number.isFinite(r.dMin)) ? a.p_mata || '' : !Number.isFinite(r.dMed) ? 'B' : r.dMed <= 200 ? 'A' : r.dMed <= 600 ? 'M' : 'B'; }   // mediana da área, não o ponto mais próximo
+// o motivo só cita o que foi contado, respondido ou medido: sem contagem de campo, diz que falta contar
+function motivoBaixo(R, D) {
+  return [R === 'B' ? 'menos de 1.000 regenerantes/ha' : R === 'M' ? 'de 1.000 a 2.000 regenerantes/ha' : 'regenerantes ainda não contados em campo',
+    D === 'B' ? 'a maior parte da área a mais de 600 m da mata' : D === 'M' ? 'mata a menos de 600 m' : D === 'A' ? 'mata a menos de 200 m' : 'distância até a mata a confirmar'].join('; ')
+    + (R ? '' : '. Se a contagem der 1.000 ou mais regenerantes/ha, reveja o método');
+}
 function regraMetodo(r, c, a, f = {}) {
   c = +c; const D = classeDist(r, a), R = a.p_reg, I = a.p_inv, rebrota = a.p_rebrota === 's';
   if (c === 1 || c === 2) return { m: 'nada', por: 'água ou construção: sem intervenção', ref: [] };
@@ -92,10 +98,12 @@ function regraMetodo(r, c, a, f = {}) {
   if (R === 'A' && I !== 'B' && (D === 'A' || !D)) return { m: 'conducao', por: 'alto potencial (regenerantes ≥ 2.000/ha, ' + (D ? 'mata a até 200 m' : 'distância até a mata a confirmar') + ', invasoras controláveis): isolar e conduzir; plantar só onde a densidade não subir em dois anos', ref: ['doc373', 'holl', 'crouzeilles'] };
   // sinais de boa regeneração: pouco tempo desde o desmate, pouco capim e uso recém-parado → esperar e medir
   if (R !== 'A' && a.p_tempo === '0' && a.p_desmate === '10' && I === 'A' && D && D !== 'B') return { m: 'conducao', por: 'área parada há menos de 1 ano, desmatada há menos de 10 anos e com pouco capim: sinais de boa regeneração. Cercar, tirar o fator de degradação e esperar 1 a 3 anos medindo os regenerantes antes de decidir pelo plantio (potencial alto: 2.000 ou mais por hectare, Documentos 373)', ref: ['doc373'] };
+  // muita regeneração contada, mas com invasoras ou mata mais longe: completar, nunca plantar tudo por cima
+  if (R === 'A') return { m: 'adensamento', por: 'há 2.000 ou mais regenerantes/ha, mas ' + [I === 'B' ? 'as invasoras passam de 70%' : '', D === 'M' || D === 'B' ? 'a mata fica a mais de 200 m da maior parte da área' : ''].filter(Boolean).join(' e ') + ': aproveitar os regenerantes, controlar as invasoras e adensar com pioneiras nas falhas', ref: ['doc373'] };
   if ((R === 'M' || rebrota) && D !== 'B') return { m: 'adensamento', por: 'potencial médio (regeneração parcial ou rebrota, ' + (D ? 'mata a até 600 m' : 'distância até a mata a confirmar') + '): adensamento com pioneiras nas falhas', ref: ['doc373', 'holl'] };
   if (a.p_rec === 'p' && D && D !== 'B') return { m: 'nucleacao', por: 'pouco recurso e fonte de sementes próxima: nucleação em cerca de 10% da área (grupos de mudas, poleiros, galharia e transposição de solo)', ref: ['reis', 'doc373'] };
-  if (a.p_trator === 's' && a.p_pedra !== 's' && a.p_agua !== 'perm' && a.p_mudas !== 'n') return { m: 'semeadura', por: 'baixo potencial em área mecanizável: semeadura direta em área total (muvuca), com preparo do solo e controle de invasoras', ref: ['durigan', 'doc373'] };
-  return { m: 'plantio33', por: 'baixo potencial (menos de 1.000 regenerantes/ha ou mata a mais de 600 m): plantio de mudas em área total', ref: ['doc373', 'holl'] };
+  if (a.p_trator === 's' && a.p_pedra !== 's' && a.p_agua !== 'perm' && a.p_mudas !== 'n') return { m: 'semeadura', por: 'área mecanizável (' + motivoBaixo(R, D) + '): semeadura direta em área total (muvuca), com preparo do solo e controle de invasoras', ref: ['durigan', 'doc373'] };
+  return { m: 'plantio33', por: 'plantio de mudas em área total (' + motivoBaixo(R, D) + ')', ref: ['doc373', 'holl'] };
 }
 
 // ---------- motor único de método (Diagnóstico, aba Projeto e PRAD usam o mesmo) ----------
