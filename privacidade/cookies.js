@@ -60,6 +60,9 @@
     '#gh-ck .b{display:flex;gap:10px;flex-wrap:wrap}' +
     '#gh-ck button{flex:1 1 140px;font:600 14px Inter,system-ui,Arial,sans-serif;padding:10px 14px;border-radius:10px;cursor:pointer;' +
     'border:1px solid #96e1cd;background:transparent;color:#e9f1ef}' +
+    /* no celular o aviso fica no alto: embaixo ele cobria o "Pedir orçamento" e o WhatsApp */
+    '@media (max-width:700px){#gh-ck{top:8px;bottom:auto;left:8px;right:8px;padding:12px 14px;font-size:13px;line-height:1.4}#gh-ck p{margin:0 0 10px}#gh-ck button{padding:9px 12px}}' +
+    '@media (min-width:1000px){#gh-ck{left:auto;right:100px;margin:0;width:560px}}' +
     '#gh-ck button:hover,#gh-ck button:focus-visible{background:#96e1cd;color:#07161a;outline:none}';
 
   function abrir() {

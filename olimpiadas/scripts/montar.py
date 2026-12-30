@@ -86,7 +86,7 @@ for f in g['features']:
             d+='M'+'L'.join(f'{x:.1f},{y:.1f}' for x,y in pts)+'Z'
     u=info[c]; ufs.append({'uf':u['sigla'],'nome':u['nome'],'reg':u['regiao']['sigla'],'pop':pop[c],'d':d,'cx':round(sum(xs)/len(xs),1),'cy':round(sum(ys)/len(ys),1)})
 usados=sorted(set(k[0] for k in reg)); novo={o:i for i,o in enumerate(usados)}
-saida={'gerado':'2026-12-20','olimpiadas':[
+saida={'gerado':'2026-12-30','olimpiadas':[
   {'id':'obmep','nome':'OBMEP','longo':'Olimpíada Brasileira de Matemática das Escolas Públicas e Privadas','area':'Matemática','grande':'Exatas','fonte':'https://www.obmep.org.br/premiados.htm','anos':sorted(set(k[2] for k in reg if k[1]==0))},
   {'id':'obi','nome':'OBI','longo':'Olimpíada Brasileira de Informática','area':'Informática','grande':'Exatas e tecnologia','fonte':'https://olimpiada.ic.unicamp.br/passadas/','anos':sorted(set(k[2] for k in reg if k[1]==1))}],
  'escolas':[[escolas[o]['nome'],escolas[o]['mun'],escolas[o]['uf'],escolas[o]['rede'],escolas[o]['inst']] for o in usados],

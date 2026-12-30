@@ -281,7 +281,7 @@ def html_dados(ln):
 
 # ---------- dados estruturados (schema.org) ----------
 # Regra do Google: JobPosting só em página de UMA vaga, nunca em página de lista. Por isso vagas e concursos entram como lista simples.
-QUEM = {"@type": "Organization", "@id": SITE + "#empresa", "name": "GEO HORUS", "url": SITE, "logo": SITE + "img/og.jpg",
+QUEM = {"@type": "Organization", "@id": SITE + "#empresa", "name": "GEO HORUS", "url": SITE, "logo": "https://cdn.jsdelivr.net/gh/horusp6/geohorus-site@main/img/og.jpg",
         "founder": {"@type": "Person", "name": "Paulo Santos Neto", "jobTitle": "Geógrafo"}}
 
 
@@ -368,7 +368,8 @@ def sitemap():
     l = [("", None), ("curso-car", None), ("mapa-editais/", ed), ("mapa-editais/en.html", ed), ("mapa-editais/europa.html", atual("internacional"))]
     l += [("mapa-editais/" + f.name, ed) for f in sorted((RAIZ / "mapa-editais").glob("??.html")) if f.name != "en.html"]
     l += [("radar/" + ("" if a == "index.html" else a), d) for a, (_, _, d, _) in PAGINAS.items()]
-    l += [("privacidade/", None)]
+    # página nova que o Google pode ler entra AQUI: o robô regrava o sitemap.xml inteiro e apaga o que for posto só nele
+    l += [("leis-ambientais/", None), ("privacidade/", None), ("termos/", None)]
     corpo = "\n".join(f"<url><loc>{SITE}{u}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>" for u, d in l)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{corpo}\n</urlset>\n'
 

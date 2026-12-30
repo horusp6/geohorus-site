@@ -90,6 +90,7 @@
     D.normas.forEach((n) => addFilho(n.pai, n.id));
     D.normas.forEach((n) => { let p = n; while (p && p.tipoNo !== 'tema') p = porId[p.pai]; n.tema = p ? p.tema : ''; });
     montarRelacoes();
+    try { if (['arts', 'notas', 'lidas', 'ent'].some((k) => Object.keys(EST[k] || {}).some((x) => /^C-\d/.test(x)))) await carregarConama(); } catch (e) { }
     indexarNormas(); calcularFoco(); aplicarCoresTema();
     D.normas.forEach((n) => { n._txt = textoBusca(n); });
     montarControles();
@@ -1433,6 +1434,7 @@
   }
   function abrirFicha(id, op) {
     op = op || {};
+    if (porId[id] && porId[id].tipoNo === 'catalogo') { abrirLeitor(id); return; }
     const n = porId[id]; if (!n || n.tipoNo !== 'norma') return;
     st.sel = id; st.painel = null;
     if (st.vista === 'mapa' && CEL()) { /* no celular a ficha cobre o mapa: mantém */ }
@@ -1533,7 +1535,7 @@
         el('div', { class: 'num' }, 'Plano de estudo'), el('h2', {}, 'Meus estudos')),
       el('div', { class: 'corpo' },
         el('p', {}, 'Marque cada lei (ou cada artigo, no texto) como lida e entendida, e escreva suas anotações. O simulado usa só o que você marcou.'),
-        el('div', { class: 'acoes' }, el('button', { class: 'bt-est on', onclick: () => abrirSimulado() }, `🎯 Fazer simulado (${cL.leis + cL.arts ? `${cL.leis} leis e ${cL.arts} trechos marcados` : 'escolha uma lei'})`), el('button', { class: 'bt-est', onclick: () => abrirPerfil(false) }, '⭐ Meu foco' + (rotuloPerfil() ? ': ' + rotuloPerfil() : ''))),
+        el('div', { class: 'acoes' }, el('button', { class: 'bt-est on', onclick: () => abrirSimulado() }, `🎯 Fazer simulado (${cL.leis + cL.arts ? `${cL.leis} leis e ${cL.arts} trechos marcados` : 'escolha uma lei'})`), el('button', { class: 'bt-est', onclick: () => abrirPerfil(false) }, '⭐ Meu foco' + (rotuloPerfil() ? ': ' + rotuloPerfil() : '')), el('button', { class: 'bt-est', onclick: () => abrirCaderno() }, `📓 Caderno de anotações${notas.length ? ` (${notas.length})` : ''}`)),
         av.length ? [el('h4', {}, `🔔 Mudou (${av.length})`), el('ul', { class: 'lst' }, av.map(linha))] : null,
         el('h4', {}, 'Progresso por tema'),
         D.temas.map((t) => { const ns = vig.filter((n) => n.tema === t.id); if (!ns.length) return null; const k = ns.filter((n) => lida(n.id)).length;
@@ -1553,7 +1555,7 @@
         el('p', { class: 'conf' }, 'Toque numa linha para pintar o mapa e a rede desse jeito. ', el('button', { class: 'lnk', onclick: abrirCores }, '🎨 Escolher as cores')),
         el('h4', {}, `Trechos marcados no texto (${arts.length})`),
         arts.length ? el('ul', { class: 'lst' }, arts.slice(-40).reverse().map(([k, v]) => { const r = refK(k); return r ? el('li', {}, el('button', { class: 'lnk', onclick: () => abrirK(k) }, r.txt), ` · ${v.li ? '✓ li' : ''}${v.li && v.ent ? ' · ' : ''}${v.ent ? '💡 entendi' : ''}`) : null; })) : el('p', { class: 'conf' }, 'Nenhum ainda. No texto da lei, cada artigo tem ✓ (li) e 💡 (entendi).'),
-        el('h4', {}, `📝 Minhas anotações (${notas.length})`),
+        el('h4', {}, `📝 Minhas anotações (${notas.length})`, notas.length ? [' ', el('button', { class: 'lnk', onclick: () => abrirCaderno() }, '📓 abrir o caderno')] : null),
         notas.length ? el('ul', { class: 'lst notas' }, notas.sort((a, b) => (b[1].em || '').localeCompare(a[1].em || '')).map(([k, v]) => { const r = refK(k); return r ? el('li', {}, el('button', { class: 'lnk', onclick: () => abrirK(k) }, r.txt), el('span', { class: 'conf' }, ` · ${dataBR(v.em)}`), el('div', { class: 'minha-nota' }, v.t)) : null; })) : el('p', { class: 'conf' }, 'Nenhuma ainda. Use 📝 na ficha da lei ou em cada artigo.'),
         EST.sims.length ? [el('h4', {}, 'Últimos simulados'), el('ul', { class: 'lst' }, EST.sims.slice(-6).reverse().map((s) => el('li', {}, `${dataBR(s.em)} · ${s.escopo} · ${s.acertos}/${s.total}`)))] : null,
         el('h4', {}, 'Acompanhando'),
@@ -1566,6 +1568,72 @@
         el('h4', {}, 'Falta ler'),
         el('ul', { class: 'lst' }, vig.filter((n) => !lida(n.id)).map(linha))));
     mostrarFicha();
+  }
+  // ---------- caderno: todas as anotações, por lei e na ordem dos artigos ----------
+  async function juntarCaderno() {
+    const porLei = {};
+    Object.entries(EST.notas).forEach(([k, v]) => { if (!v || !v.t) return; const id = k.split('::')[0]; (porLei[id] = porLei[id] || []).push([k, v]); });
+    const ids = Object.keys(porLei);
+    await Promise.all(ids.map((id) => (/::/.test(porLei[id].map((x) => x[0]).join(' ')) ? garantirArvore(id).catch(() => null) : null)));
+    const ordemLei = (id) => { const i = D.normas.findIndex((n) => n.id === id); if (i >= 0) return i; const n = porId[id]; return 100000 + (n ? parseInt(n.numero, 10) || 0 : 0); };
+    return ids.filter((id) => porId[id]).sort((a, b) => ordemLei(a) - ordemLei(b)).map((id) => {
+      const n = porId[id], A = ARV[id];
+      const itens = porLei[id].map(([k, v]) => {
+        const no = A && A.nos[k]; const c = k.split('::')[1];
+        return { k, v, no, ordem: !c ? -1 : no ? A.ordem.indexOf(k) : 1e9,
+          ref: !c ? 'Anotação sobre a lei inteira' : no ? refDe(no) : chaveBonita(c),
+          trecho: no ? `${no.r ? no.r + ' ' : ''}${no.x || ''}`.trim() : '' };
+      }).sort((a, b) => a.ordem - b.ordem || a.k.localeCompare(b.k));
+      return { id, n, nome: `${nomeCurto(n)} · ${n.apelido}`, itens };
+    });
+  }
+  function textoCaderno(G) {
+    const L = ['CADERNO DE ANOTAÇÕES · Horus Lex (GEO HORUS)', `Gerado em ${dataBR(hojeISO())}. As anotações são suas; o texto das leis é só um trecho para lembrar. Confira sempre na fonte oficial.`, ''];
+    G.forEach((g) => { L.push('='.repeat(8) + ' ' + g.nome); g.itens.forEach((it) => { L.push('', `• ${it.ref} (${dataBR(it.v.em)})`); if (it.trecho) L.push(`  Texto: "${cortar(it.trecho, 300)}"`); L.push('  ' + it.v.t.replace(/\n/g, '\n  ')); }); L.push(''); });
+    return L.join('\n');
+  }
+  function imprimirCaderno(G) {
+    const esc = (t) => String(t || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const corpo = G.map((g) => `<h2>${esc(g.nome)}</h2>` + g.itens.map((it) => `<div class="n"><h3>${esc(it.ref)} <small>${esc(dataBR(it.v.em))}</small></h3>${it.trecho ? `<blockquote>${esc(cortar(it.trecho, 400))}</blockquote>` : ''}<p>${esc(it.v.t)}</p></div>`).join('')).join('');
+    const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Caderno de anotações · Horus Lex</title><style>body{font:15px/1.5 Georgia,serif;color:#10292C;max-width:720px;margin:24px auto;padding:0 18px}h1{font:600 22px system-ui,sans-serif;margin:0 0 4px}.sub{color:#566563;font:13px system-ui,sans-serif;margin:0 0 18px}h2{font:600 17px system-ui,sans-serif;border-bottom:2px solid #0B3439;padding-bottom:4px;margin:26px 0 8px;break-after:avoid}h3{font:600 14.5px system-ui,sans-serif;margin:14px 0 4px}h3 small{color:#566563;font-weight:400}blockquote{margin:4px 0 6px;padding:6px 12px;border-left:3px solid #C9D6D3;color:#566563;font-size:13.5px}p{white-space:pre-wrap;margin:0 0 6px}.n{break-inside:avoid}@media print{body{margin:0 auto}}</style></head><body><h1>Caderno de anotações</h1><p class="sub">Horus Lex · GEO HORUS · ${esc(dataBR(hojeISO()))}. As anotações são suas; o texto das leis aparece só como lembrete. Confira sempre na fonte oficial.</p>${corpo}</body></html>`;
+    const w = window.open('', '_blank');
+    if (!w) { baixarArquivo(new Blob([html], { type: 'text/html' }), 'caderno-de-anotacoes.html'); return; }
+    w.document.open(); w.document.write(html); w.document.close(); setTimeout(() => { try { w.focus(); w.print(); } catch (e) { } }, 400);
+  }
+  function baixarArquivo(blob, nome) {
+    const a = el('a', { href: URL.createObjectURL(blob), download: nome });
+    document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  async function abrirCaderno() {
+    st.painel = 'caderno';
+    const G = await juntarCaderno();
+    const total = G.reduce((s, g) => s + g.itens.length, 0);
+    const lista = el('div', { class: 'cad' });
+    const busca = el('input', { type: 'search', placeholder: 'Procurar nas anotações', 'aria-label': 'Procurar nas anotações', class: 'cad-busca' });
+    const abrirIt = (it) => { if (!it.no) { if (it.k.includes('::')) abrirLeitor(it.k.split('::')[0]); else abrirFicha(it.k); return; } abrirLeitor(it.no.norma, null, it.no.bi); };
+    const desenhar = () => {
+      const q = semAcento(busca.value.trim());
+      const vis = G.map((g) => ({ g, its: g.itens.filter((it) => !q || semAcento(`${g.nome} ${it.ref} ${it.v.t} ${it.trecho}`).includes(q)) })).filter((x) => x.its.length);
+      lista.replaceChildren(...(vis.length ? vis.map(({ g, its }) => el('section', { class: 'cad-lei' },
+        el('h4', {}, el('button', { class: 'lnk', onclick: () => (porId[g.id].tipoNo === 'catalogo' ? abrirLeitor(g.id) : abrirFicha(g.id)) }, g.nome), el('span', { class: 'conf' }, ` · ${its.length} ${its.length === 1 ? 'anotação' : 'anotações'}`)),
+        its.map((it) => el('div', { class: 'cad-nota' },
+          el('div', { class: 'cad-ref' }, el('button', { class: 'lnk', onclick: () => abrirIt(it) }, it.ref), el('span', { class: 'conf' }, ` · ${dataBR(it.v.em)}`)),
+          it.trecho ? el('blockquote', {}, cortar(it.trecho, 260)) : null,
+          el('div', { class: 'minha-nota' }, it.v.t))))) : [el('p', { class: 'conf' }, total ? 'Nada encontrado com essa busca.' : 'Nenhuma anotação ainda. No texto de uma lei, toque em 📝 em qualquer artigo, ou use 📝 na ficha da lei.')]));
+    };
+    busca.addEventListener('input', desenhar);
+    const copiar = async (bt) => { const t = textoCaderno(G); try { await navigator.clipboard.writeText(t); bt.textContent = '✓ Copiado'; } catch (e) { baixarArquivo(new Blob([t], { type: 'text/plain;charset=utf-8' }), 'caderno-de-anotacoes.txt'); } setTimeout(() => { bt.textContent = '📋 Copiar o texto'; }, 2000); };
+    const btCop = el('button', { class: 'bt-est', onclick: () => copiar(btCop) }, '📋 Copiar o texto');
+    $('#ficha').replaceChildren(
+      el('div', { class: 'cab', style: '--cor:#0B3439' }, el('button', { class: 'fechar', 'aria-label': 'Fechar', onclick: fecharFicha }, '✕'),
+        el('div', { class: 'num' }, 'Plano de estudo'), el('h2', {}, '📓 Caderno de anotações')),
+      el('div', { class: 'corpo' },
+        el('p', {}, el('button', { class: 'lnk', onclick: abrirEstudos }, '← Meus estudos')),
+        el('p', { class: 'conf' }, `${total} ${total === 1 ? 'anotação' : 'anotações'} em ${G.length} ${G.length === 1 ? 'norma' : 'normas'}, na ordem dos artigos. Fica só neste aparelho.`),
+        total ? el('div', { class: 'acoes' }, el('button', { class: 'bt-est', onclick: () => imprimirCaderno(G) }, '🖨 Imprimir ou salvar em PDF'), btCop, el('button', { class: 'bt-est', onclick: () => baixarArquivo(new Blob([textoCaderno(G)], { type: 'text/plain;charset=utf-8' }), 'caderno-de-anotacoes.txt') }, '⬇ Baixar .txt')) : null,
+        total > 3 ? busca : null,
+        lista));
+    desenhar(); mostrarFicha();
   }
   function baixarLigacoes() {
     const dados = { site: 'Horus Lex · GEO HORUS', gerado_em: hojeISO(), ligacoes: EST.ligArt.map((l) => Object.assign({}, l, { de_texto: refPonta(l.de), para_texto: refPonta(l.para) })) };
@@ -1713,6 +1781,7 @@
   }
   // de onde vêm os selos deste texto (para dizer com franqueza quando não dá para confirmar)
   function coberturaSelos(id, T) {
+    if (porId[id] && porId[id].tipoNo === 'catalogo') return { ok: false, txt: `⚠️ Texto copiado do PDF oficial do CONAMA (conama.mma.gov.br) e conferido por programa, sem o preâmbulo (os “considerandos”). Esta resolução não está no mapa: o site não marca aqui o que foi alterado ou revogado depois.${porId[id].sit ? ' Situação na lista do CONAMA: ' + porId[id].sit : ''} Antes de citar, confira no PDF oficial.` };
     const f = D.textos[id].fonte || '', comNotas = T.blocos.some((b) => b.notas && b.notas.length);
     const n = porId[id];
     if (comNotas) return { ok: true, txt: `Selos tirados das notas do próprio texto oficial (${f}), copiado em ${dataBR(D.textos[id].baixado)}. Mudança feita depois dessa data ainda não aparece.` };
@@ -1792,7 +1861,7 @@
     const L = $('#leitor'); L.hidden = false; document.body.style.overflow = 'hidden';
     L.replaceChildren(el('div', { class: 'lt' }, el('div', { class: 'lt-corpo' }, 'Carregando o catálogo…')));
     let C;
-    try { C = window.__CONAMA || await fetch((D.conama && D.conama.arquivo) || 'conama.json', { cache: 'no-cache' }).then((r) => r.json()); } catch (e) { L.replaceChildren(el('div', { class: 'lt' }, el('div', { class: 'lt-corpo' }, 'Não foi possível carregar o catálogo.'))); return; }
+    try { C = await carregarConama(); } catch (e) { L.replaceChildren(el('div', { class: 'lt' }, el('div', { class: 'lt-corpo' }, 'Não foi possível carregar o catálogo.'))); return; }
     const corpo = el('div', { class: 'lt-corpo' });
     const caixa = el('input', { type: 'search', placeholder: 'Buscar: número, ano ou assunto (ex.: 303, APP, ruído)', 'aria-label': 'Buscar resolução' });
     const filtro = el('select', { 'aria-label': 'Situação' }, el('option', { value: '' }, 'Todas'), el('option', { value: 'nrev' }, 'Sem revogação anotada'), el('option', { value: 'rev' }, 'Revogadas'), el('option', { value: 'mapa' }, 'Só as que estão no mapa'));
@@ -1816,7 +1885,7 @@
           el('div', { class: 'tags', style: 'margin-top:6px' },
             r.rp ? el('span', { class: 'pill rev' }, 'Revogada') : null,
             r.id ? el('button', { onclick: () => { fecharLeitor(); abrirFicha(r.id, { centrar: true }); } }, 'Ver no mapa →') : null,
-            r.id && D.textos && D.textos[r.id] ? el('button', { onclick: () => abrirLeitor(r.id) }, '📖 Ler aqui') : null,
+            r.id && D.textos && D.textos[r.id] ? el('button', { onclick: () => abrirLeitor(r.id) }, '📖 Ler aqui') : !r.id && r.tx ? el('button', { onclick: () => lerConama(r) }, '📖 Ler aqui') : null,
             r.l ? el('a', { class: 'pill', href: r.l, target: '_blank', rel: 'noopener', style: 'text-decoration:none' }, 'PDF oficial ↗') : null))));
     }
     let tb; caixa.addEventListener('input', () => { clearTimeout(tb); tb = setTimeout(desenhar, 200); });
@@ -2522,13 +2591,28 @@
   // e a lista oficial do CONAMA. "Sem revogação registrada" NÃO quer dizer "em vigor": é só o que a fonte anota.
   const NOME_T = { LEI: 'Lei', LCP: 'Lei Complementar', DEL: 'Decreto-Lei', DEC: 'Decreto', CONAMA: 'Resolução CONAMA' };
   let IND = null;
+  // ---------- textos do catálogo do CONAMA (fora do mapa): só para ler e marcar ----------
+  let CAT_CONAMA = null;
+  async function carregarConama() {
+    if (CAT_CONAMA) return CAT_CONAMA;
+    CAT_CONAMA = window.__CONAMA || await fetch((D.conama && D.conama.arquivo) || 'conama.json', { cache: 'no-cache' }).then((r) => r.json());
+    (CAT_CONAMA.resolucoes || []).forEach((r) => { if (r.s) r.s = String(r.s).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); registrarConama(r); });
+    return CAT_CONAMA;
+  }
+  function registrarConama(r) {
+    if (!r || !r.tx || porId[r.tx]) return;
+    porId[r.tx] = { id: r.tx, tipoNo: 'catalogo', tipo: 'Resolução CONAMA', numero: String(r.n), data: r.d || `${r.a}-01-01`, apelido: cortar(r.e, 90), ementa: r.e,
+      situacao: r.rp ? 'revogada' : 'vigente', link: r.l, tema: '', uf: ['BR'], esfera: 'federal', sit: r.s || '' };
+    D.textos[r.tx] = { baixado: (CAT_CONAMA && CAT_CONAMA.textos_em) || '', fonte: 'PDF oficial do CONAMA', artigos: r.ta || 0, blocos: r.tb || 0 };
+  }
+  async function lerConama(r) { await carregarConama(); registrarConama(r); abrirLeitor(r.tx); }
   async function carregarIndice() {
     if (IND) return IND;
     const F = window.__INDICE || await fetch((D.indice && D.indice.arquivo) || 'indice.json', { cache: 'no-cache' }).then((r) => r.json());
-    const C = window.__CONAMA || await fetch((D.conama && D.conama.arquivo) || 'conama.json', { cache: 'no-cache' }).then((r) => r.json());
+    const C = await carregarConama();
     const naBase = (t, n, a) => { const f = { LEI: 'lei', LCP: 'lc', DEL: 'dl', DEC: 'dec', CONAMA: 'res' }[t]; const c = (IDX_N[f + '|' + numNorm(n)] || []).filter((x) => x.esfera === 'federal' && (t !== 'CONAMA' || /CONAMA/.test(x.tipo)) && String(x.data || '').slice(0, 4) === String(a)); return c[0] ? c[0].id : null; };
     const linhas = F.normas.map((x) => ({ t: x.t, n: x.n, a: +x.d.slice(0, 4), d: x.d, e: x.e, rev: x.sit === 'R', sit: x.sit === 'R' ? 'Revogada, segundo o Senado' : '', l: x.link || x.senado, l2: x.senado, ix: x.ix || '', id: naBase(x.t, x.n, x.d.slice(0, 4)) }))
-      .concat(C.resolucoes.filter((r) => r.e && r.l).map((r) => ({ t: 'CONAMA', n: r.n, a: +r.a, d: r.d || '', e: r.e, rev: !!r.rp, sit: r.s || '', l: r.l, ix: '', id: r.id || naBase('CONAMA', r.n, r.a) })));
+      .concat(C.resolucoes.filter((r) => r.e && r.l).map((r) => ({ t: 'CONAMA', n: r.n, a: +r.a, d: r.d || '', e: r.e, rev: !!r.rp, sit: r.s || '', l: r.l, ix: '', tx: r.tx, cat: r, id: r.id || naBase('CONAMA', r.n, r.a) })));
     linhas.forEach((r) => {
       const num = String(r.n || '').replace(/\D/g, '');
       r.nome = r.t === 'CONAMA' ? `Resolução CONAMA nº ${r.n}/${r.a}` : num ? `${NOME_T[r.t]} nº ${Number(num).toLocaleString('pt-BR')}/${r.a}` : `${NOME_T[r.t]} sem número, de ${dataBR(r.d)}`;
@@ -2570,7 +2654,7 @@
           r.id && porId[r.id] ? el('div', { class: 'onde' }, 'Na base do mapa: ' + rotuloSituacao(porId[r.id])) : null,
           el('div', { class: 'tags', style: 'margin-top:6px' },
             r.rev ? el('span', { class: 'pill rev' }, 'Revogada') : el('span', { class: 'pill' }, 'Sem revogação registrada'),
-            r.id && D.textos && D.textos[r.id] ? el('button', { onclick: () => abrirLeitor(r.id) }, '📖 Ler artigo por artigo') : null,
+            r.id && D.textos && D.textos[r.id] ? el('button', { onclick: () => abrirLeitor(r.id) }, '📖 Ler artigo por artigo') : !r.id && r.tx ? el('button', { onclick: () => lerConama(r.cat) }, '📖 Ler aqui') : null,
             r.id ? el('button', { onclick: () => { fecharLeitor(); abrirFicha(r.id, { centrar: true }); } }, 'Ver no mapa →') : null,
             r.l ? el('a', { class: 'pill', href: r.l, target: '_blank', rel: 'noopener', style: 'text-decoration:none' }, (r.t === 'CONAMA' ? 'Texto oficial' : 'Texto oficial (normas.leg.br)') + ' ↗') : null,
             r.l2 && r.l2 !== r.l ? el('a', { class: 'pill', href: r.l2, target: '_blank', rel: 'noopener', style: 'text-decoration:none' }, 'Ficha no Senado ↗') : null))),

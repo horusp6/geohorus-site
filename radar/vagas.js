@@ -154,6 +154,7 @@ function email() {
       form.reset();
       msg.className = 'bom';
       msg.textContent = 'Pronto! A próxima lista chega no seu e-mail.';
+      location.assign('/obrigado/');
     } catch (e) {
       msg.className = 'ruim';
       msg.textContent = 'Não deu para gravar agora. Tente de novo daqui a pouco ou escreva para paulo@geohorus.com.';
