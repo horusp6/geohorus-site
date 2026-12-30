@@ -129,6 +129,7 @@ const PORTAL = (() => {
         if (!r.ok) throw new Error(String(r.status));
         form.reset();
         diz('bom', 'Pronto! A próxima lista chega no seu e-mail.');
+        location.assign('/obrigado/');
       } catch {
         diz('ruim', 'Não deu para salvar agora. Tente de novo daqui a pouco ou escreva para paulo@geohorus.com.');
       } finally { btn.disabled = false; }
