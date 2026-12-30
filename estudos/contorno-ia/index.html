@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Contorno com IA · GEO HORUS</title>
+<meta name="description" content="Toque numa mata, palmeira ou talhão na imagem de satélite e a IA desenha o contorno. Depois, veja se a área está recuperando com a série de satélite.">
+<meta property="og:title" content="Contorno com IA · GEO HORUS">
+<meta property="og:description" content="Toque na imagem, a IA contorna. Veja se a área está recuperando.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous">
+<style>
+:root{--ink:#0B3439;--muted:#56706F;--line:#D5E0DF;--paper:#FFFFFF;--soft:#E3EEEC;--bg:#F3F6F6;--lima:#E6FF3B;--ok:#1F7A4D;--mid:#B87A00;--bad:#D8262E;--f-h:"Archivo","Helvetica Neue",Arial,sans-serif;--f-b:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#E6F0EE;--muted:#9DB4B1;--line:#2A4644;--paper:#0F2427;--soft:#173336;--bg:#0A1A1C;color-scheme:dark}}
+:root[data-theme=dark]{--ink:#E6F0EE;--muted:#9DB4B1;--line:#2A4644;--paper:#0F2427;--soft:#173336;--bg:#0A1A1C;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--f-b);overflow:hidden}
+[hidden]{display:none!important}
+#mapa{position:fixed;inset:0;background:#1d2b2b}
+.topo{position:fixed;z-index:1000;top:calc(10px + env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:10px;background:var(--paper);border-radius:12px;padding:8px 12px;box-shadow:0 2px 10px rgba(0,0,0,.25);max-width:calc(100vw - 24px)}
+.topo b{font:800 17px/1.1 var(--f-h);letter-spacing:-.01em}
+.topo span{font-size:13px;color:var(--muted)}
+.topo .sep{width:1px;height:22px;background:var(--line)}
+.ficha{position:fixed;z-index:1000;left:0;right:0;bottom:0;background:var(--paper);border-radius:18px 18px 0 0;box-shadow:0 -4px 20px rgba(0,0,0,.25);padding:8px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));max-height:52vh;overflow-y:auto}
+.ficha::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 10px}
+@media (min-width:900px){.ficha{left:auto;right:16px;top:16px;bottom:16px;width:400px;border-radius:16px;max-height:none}.ficha::before{display:none}}
+.modos{display:flex;gap:6px;background:var(--soft);padding:4px;border-radius:12px;margin-bottom:10px}
+.modos button{flex:1;border:0;background:transparent;color:var(--ink);font:600 15px var(--f-b);padding:8px 6px;border-radius:9px;min-height:40px;cursor:pointer}
+.modos button[aria-pressed=true]{background:var(--paper);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.dica{font:600 18px/1.3 var(--f-h);margin:2px 0 4px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 10px}
+.barra{height:6px;background:var(--soft);border-radius:3px;overflow:hidden;margin:8px 0}
+.barra i{display:block;height:100%;width:0;background:var(--ink);transition:width .2s}
+.num{display:flex;gap:18px;flex-wrap:wrap;margin:2px 0 6px}
+.num div{display:flex;flex-direction:column}
+.num b{font:800 28px/1.05 var(--f-h);letter-spacing:-.02em;white-space:nowrap}
+.num small{color:var(--muted);font-size:13px}
+.botoes{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.botoes button{flex:1 1 auto;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 14px var(--f-b);border-radius:10px;padding:8px 10px;min-height:42px;cursor:pointer;white-space:nowrap}
+.botoes button.forte{flex:2 1 auto}
+.botoes button.forte{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.botoes button[aria-pressed=true]{background:var(--soft);border-color:var(--ink)}
+.botoes button:disabled{opacity:.45;cursor:default}
+.semaforo{display:flex;gap:12px;align-items:flex-start;border-radius:12px;padding:12px;margin:10px 0;background:var(--soft)}
+.semaforo .luz{flex:0 0 22px;height:22px;border-radius:50%;margin-top:3px;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 25%,transparent);background:currentColor}
+.semaforo b{display:block;font:800 19px/1.2 var(--f-h)}
+.semaforo p{margin:4px 0 0;font-size:14px;color:var(--ink)}
+.tamanho{display:flex;align-items:center;gap:4px;margin:2px 0 6px;font-size:14px;color:var(--muted)}
+.tamanho span{margin-right:6px}
+.tamanho button{flex:1;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 14px var(--f-b);padding:6px 4px;min-height:38px;border-radius:8px;cursor:pointer}
+.tamanho button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.graf{position:relative;height:170px;margin:6px 0 2px}
+.graf svg{position:absolute;inset:0;width:100%;height:100%}
+.legenda{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legenda i{display:inline-block;width:16px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+details{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}
+summary{cursor:pointer;font-weight:600;font-size:15px;min-height:36px;display:flex;align-items:center}
+details p,details li{font-size:14px;color:var(--ink)}
+details ul{padding-left:18px;margin:6px 0}
+.ajuste{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;font-size:14px;margin:8px 0}
+.ajuste input,.ajuste select{font:16px var(--f-b);padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);width:7.5em}
+.sobre p{color:var(--muted)}
+.sobre a{color:inherit}
+.aviso{font-size:14px;background:#FFF4D6;color:#5A4300;border-radius:10px;padding:8px 10px;margin:8px 0}
+.leaflet-container{font:13px var(--f-b)}
+.leaflet-control-attribution{font-size:11px!important;max-width:70vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:900px){.leaflet-control-attribution{max-width:none}}
+@media (max-width:899px){.leaflet-bottom{bottom:var(--ficha-h,0px)}}
+@media (min-width:900px){.leaflet-right{right:432px}}
+.mata-ref{image-rendering:pixelated}
+.ir{display:grid;gap:8px;margin:4px 0 6px}
+.ir form{display:flex;gap:6px}
+.ir input[type=text]{flex:1;font:16px var(--f-b);padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);min-height:42px}
+.ir button,.ir .arq{border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 14px var(--f-b);border-radius:10px;padding:8px 12px;min-height:42px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center}
+.ir .arq input{position:absolute;width:1px;height:1px;opacity:0}
+.ir .arq:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+.alvo{width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px rgba(0,0,0,.5)}
+.alvo.mais{background:#1F7A4D}.alvo.menos{background:#D8262E}
+@media (prefers-reduced-motion:reduce){.barra i{transition:none}}
+</style>
+</head>
+<body>
+<div id="mapa" aria-label="Mapa de satélite"></div>
+<div class="topo"><b>Contorno com IA</b><div class="sep"></div><a href="https://geohorus.com/" style="font-size:13px;color:var(--muted)">GEO HORUS</a></div>
+
+<section class="ficha" id="ficha" aria-live="polite">
+  <div class="modos" role="group" aria-label="Modo">
+    <button id="m-um" aria-pressed="true">Contornar</button>
+    <button id="m-todos" aria-pressed="false">Achar parecidos</button>
+  </div>
+
+  <div id="painel-msg">
+    <p class="dica" id="dica">Toque numa mata, palmeira ou talhão.</p>
+    <p class="sub" id="sub">A IA desenha o contorno. Aproxime bem antes de tocar.</p>
+    <div class="barra" id="barra" hidden><i id="barra-i"></i></div>
+  </div>
+
+  <div id="painel-res" hidden>
+    <div class="num">
+      <div><b id="r-area">–</b><small id="r-area-l">área</small></div>
+      <div><b id="r-per">–</b><small id="r-per-l">perímetro</small></div>
+    </div>
+    <div class="tamanho" id="tamanho" role="group" aria-label="Tamanho do contorno"><span>Tamanho</span>
+      <button data-n="0">Menor</button><button data-n="1">Médio</button><button data-n="2">Maior</button>
+    </div>
+    <div class="botoes" id="bt-ajuste">
+      <button id="b-mais" aria-pressed="true">+ Incluir</button>
+      <button id="b-menos" aria-pressed="false">− Tirar</button>
+      <button id="b-desfaz">Desfazer</button>
+      <button id="b-novo">Novo</button>
+    </div>
+    <div class="botoes">
+      <button class="forte" id="b-traj">Está recuperando?</button>
+      <button id="b-kml">KML</button>
+      <button id="b-geo">GeoJSON</button>
+    </div>
+    <p class="sub" id="ajuda-ajuste">Pegou pedaço demais ou de menos? Troque o tamanho, ou toque em “+ Incluir” / “− Tirar” e depois na imagem.</p>
+  </div>
+
+  <div id="painel-traj" hidden>
+    <div class="semaforo" id="sem"><span class="luz"></span><div><b id="sem-t">–</b><p id="sem-p"></p></div></div>
+    <div class="graf" id="graf"></div>
+    <div class="legenda"><span><i style="background:var(--lima);outline:1px solid #8a9a00"></i>sua área (período seco)</span><span><i style="background:var(--muted)"></i>mata vizinha = 100%</span><span id="l-mata" hidden><i style="background:#00E08A;height:10px"></i>mata usada na comparação (no mapa)</span></div>
+    <details id="det">
+      <summary>Detalhes e ajustes</summary>
+      <div class="ajuste"><label for="a-ini">A recuperação começou em</label><select id="a-ini"></select></div>
+      <div class="ajuste"><label for="a-meta">Meta do plano: parecer mata em</label><select id="a-meta"><option value="0">sem meta</option><option>5</option><option>8</option><option>10</option><option>15</option></select></div>
+      <div id="det-num"></div>
+      <p><b>Como é feito.</b> Para cada ano desde 2018 pegamos até três imagens limpas do Sentinel-2 (pixel de 10 m) nos meses mais secos do lugar e medimos o verde (NDVI) dentro do contorno e numa mata vizinha que ficou verde quase todos os anos. A conta é <i>área ÷ mata</i>: assim um ano de seca não parece desmatamento. O semáforo usa os meses secos porque é quando pasto e mata mais se diferenciam.</p>
+      <ul>
+        <li><b>Verde</b>: já parece mata (≥ 90% da mata vizinha) ou está subindo no ritmo da meta.</li>
+        <li><b>Amarelo</b>: subindo devagar, ou a série não é clara.</li>
+        <li><b>Vermelho</b>: queda forte recente (corte, fogo, colheita) ou anos sem subir.</li>
+      </ul>
+      <p><b>Limites, com franqueza.</b> É triagem para decidir onde ir a campo, não laudo. NDVI vê verde, não espécie: capim alto, cana e eucalipto também ficam “verdes”. A mata vizinha é escolhida pela conta e aparece pintada no mapa: se ela for eucalipto ou pomar, o resultado não vale. Na Caatinga e em parte do Cerrado a mata perde folha na seca e a comparação falha. Áreas com menos de ~0,3 ha têm poucos pixels.</p>
+    </details>
+  </div>
+
+  <details id="d-ir">
+    <summary>Ir para outro lugar</summary>
+    <div class="ir">
+      <form id="f-ir"><input type="text" id="i-ir" aria-label="Coordenada: latitude e longitude" placeholder="-9.7811 -36.0936" autocomplete="off"><button>Ir</button></form>
+      <button id="b-aqui" type="button">Usar a minha posição</button>
+      <label class="arq">Abrir um KML ou GeoJSON<input type="file" id="i-arq" accept=".kml,.geojson,.json"></label>
+    </div>
+  </details>
+
+  <details class="sobre">
+    <summary>Sobre esta ferramenta</summary>
+    <p>A IA é o SlimSAM (versão leve do Segment Anything, da Meta, licença Apache-2.0). Ela roda no seu aparelho: o contorno e o seu arquivo não saem dele. Na primeira vez baixa uns 15 MB, depois fica guardada.</p>
+    <p>“Está recuperando?” pede imagens à Microsoft Planetary Computer: para isso, só o retângulo em volta da área é enviado. Usa uns 10 MB de internet.</p>
+    <p>Imagem de fundo: Esri World Imagery (só para ver e contornar). Série: dados Copernicus Sentinel modificados, 2018 até hoje.</p>
+    <p>Feito pela <a href="https://geohorus.com/">GEO HORUS</a> · Paulo Santos Neto, geógrafo. Contorno e semáforo são triagem: conferir em campo antes de usar em laudo, CAR ou PRA. <a href="https://geohorus.com/privacidade/">Privacidade</a>.</p>
+  </details>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js" integrity="sha384-VpKMdU+TlpggHFip46tJ/xkFUs8NFBwLqUMo3+3uiu411lU6eUQYsHVU+JFpA5ja" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-contour@4.0.2/dist/d3-contour.min.js" integrity="sha384-ULvy/kM7pqaUDdpGLhxvgwC7kwtteOvp2qVeppW5E4Uo8Jfr8t7igC4km1rNKpop" crossorigin="anonymous"></script>
+<script type="application/json" id="exemplo">{"nota":"Exemplo pré-calculado com a própria ferramenta em 30/12/2026 (SlimSAM, toque em -9.23764,-35.87448, zoom 16; série Sentinel-2 por serie.js). Capoeira em regeneração no entorno da ESEC de Murici (AL), área pública.","poligonos":[[[[-35.8765532,-9.2387665],[-35.8764191,-9.2386672],[-35.8764023,-9.238601],[-35.8762598,-9.2384604],[-35.8760587,-9.2384604],[-35.8758407,-9.2384107],[-35.8758491,-9.2383528],[-35.8757485,-9.2382535],[-35.8757318,-9.2381873],[-35.8756899,-9.238146],[-35.8755055,-9.2381294],[-35.8752875,-9.2380467],[-35.875187,-9.2379805],[-35.8750864,-9.237964],[-35.8749858,-9.2379805],[-35.8748852,-9.2380467],[-35.8748014,-9.2380632],[-35.8746589,-9.2381873],[-35.874617,-9.2382618],[-35.8744829,-9.2383445],[-35.874332,-9.2383942],[-35.8741308,-9.238328],[-35.8740554,-9.2382701],[-35.8740386,-9.2382204],[-35.8741057,-9.2381212],[-35.8741225,-9.2380219],[-35.8742901,-9.2377075],[-35.8742733,-9.2375586],[-35.8742901,-9.2374758],[-35.8743907,-9.2373931],[-35.8744493,-9.2373021],[-35.8745332,-9.2372525],[-35.8746505,-9.2372028],[-35.8747511,-9.2372028],[-35.8748349,-9.2371697],[-35.8749523,-9.2371697],[-35.8750864,-9.2371366],[-35.8754049,-9.2371366],[-35.8754636,-9.2371946],[-35.8754636,-9.2372277],[-35.8755055,-9.2372525],[-35.8756731,-9.2372525],[-35.875715,-9.2371615],[-35.8757737,-9.2371201],[-35.8760084,-9.2371201],[-35.8761257,-9.2372028],[-35.8762095,-9.2372194],[-35.8763437,-9.2373021],[-35.8765113,-9.2374676],[-35.8766454,-9.2375338],[-35.8767376,-9.2376248],[-35.8766873,-9.237873],[-35.8766119,-9.2379309],[-35.8765281,-9.2379143],[-35.8764107,-9.2379309],[-35.8763856,-9.2379557],[-35.8763688,-9.238055],[-35.8764107,-9.238146],[-35.8764945,-9.238146],[-35.8765281,-9.2380963],[-35.8766119,-9.2380798],[-35.8766789,-9.2381791],[-35.8767544,-9.2382039],[-35.8767544,-9.2383032],[-35.8766706,-9.2383528],[-35.8767041,-9.238419],[-35.876637,-9.2384852],[-35.8766706,-9.2385183],[-35.8766538,-9.2387168],[-35.8766119,-9.2387747],[-35.8765532,-9.2387665]]]],"serie":{"serie":[{"p":"2018-seca","area":0.495,"mata":0.805,"rel":0.6149},{"p":"2019-seca","area":0.475,"mata":0.855,"rel":0.5556},{"p":"2020-seca","area":0.61,"mata":0.845,"rel":0.7219},{"p":"2021-seca","area":0.555,"mata":0.8175,"rel":0.6789},{"p":"2022-seca","area":0.72,"mata":0.895,"rel":0.8045},{"p":"2023-seca","area":0.67,"mata":0.845,"rel":0.7929},{"p":"2024-seca","area":0.65,"mata":0.82,"rel":0.7927},{"p":"2025-seca","area":0.725,"mata":0.84,"rel":0.8631},{"p":"2026-seca","area":0.705,"mata":0.84,"rel":0.8393}],"pixels":240,"refPixels":1474,"sem":"set–fev","cenas":["2018-11-04","2018-12-14","2018-12-29","2019-11-24","2019-11-29","2019-12-09","2020-10-09","2021-01-02","2021-02-06","2021-11-13","2021-11-23","2022-01-17","2022-11-23","2022-12-08","2022-12-13","2023-11-08","2024-01-02","2024-01-07","2024-11-12","2024-12-12","2025-01-16","2025-11-07","2025-11-09","2025-12-12","2026-10-18","2026-11-22","2026-11-24"]}}</script>
+<script type="text/plain" id="codigo-ia">
+// Contorno com IA · GEO HORUS
+// Trabalhador (Web Worker) que roda o SlimSAM no próprio aparelho com transformers.js.
+// Recebe a imagem da tela, calcula a "leitura" da imagem (embeddings) uma vez
+// e depois responde a cada toque com uma máscara do objeto.
+import { SamModel, AutoProcessor, RawImage, Tensor, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.1';
+
+env.allowLocalModels = false;            // o modelo vem do Hugging Face e fica no cache do navegador
+const MODELO = 'Xenova/slimsam-77-uniform'; // SAM destilado e podado (~10 MB no total)
+
+let modelo = null, proc = null;          // modelo e pré-processador
+let entradas = null, emb = null;         // imagem pré-processada e embeddings da vista atual
+let W = 0, H = 0;                        // tamanho da imagem capturada (px)
+
+const avisar = (t, extra = {}) => postMessage({ t, ...extra });
+
+// 1) Carrega o modelo uma vez, mandando o progresso do download para a página
+async function carregar() {
+  if (modelo) return;
+  const arquivos = {};
+  const prog = p => {
+    if (p.status === 'progress' && p.file) {
+      arquivos[p.file] = [p.loaded || 0, p.total || 0];
+      let a = 0, b = 0; for (const k in arquivos) { a += arquivos[k][0]; b += arquivos[k][1]; }
+      avisar('baixando', { feito: a, total: b });
+    }
+  };
+  [modelo, proc] = await Promise.all([
+    // codificador quantizado (leve); decodificador em fp32 (contorno mais fiel)
+    SamModel.from_pretrained(MODELO, { dtype: { vision_encoder: 'q8', prompt_encoder_mask_decoder: 'fp32' }, device: 'wasm', progress_callback: prog }),
+    AutoProcessor.from_pretrained(MODELO),
+  ]);
+}
+
+// 2) Decodifica uma máscara a partir de pontos [x, y, rótulo] em px da imagem (1 = incluir, 0 = tirar).
+//    O SAM devolve 3 opções de tamanho (parte, objeto, conjunto). Guardamos as 3, ordenadas da menor
+//    para a maior, para o usuário trocar o tamanho sem a IA recalcular.
+let ultimo = null;                                         // { dados, n, ordem: [{k, area, nota}] }
+async function decodificar(pts, nivel = 'auto') {
+  const rs = entradas.reshaped_input_sizes[0];            // [altura, largura] redimensionadas
+  const pp = pts.map(p => [p[0] / W * rs[1], p[1] / H * rs[0]]);
+  const input_points = new Tensor('float32', Float32Array.from(pp.flat()), [1, 1, pp.length, 2]);
+  const input_labels = new Tensor('int64', BigInt64Array.from(pts.map(p => BigInt(p[2]))), [1, 1, pts.length]);
+  const saida = await modelo({ ...emb, input_points, input_labels });
+  const masks = await proc.post_process_masks(saida.pred_masks, entradas.original_sizes, entradas.reshaped_input_sizes);
+  const sc = saida.iou_scores.data, n = W * H, d = masks[0].data, ordem = [];
+  for (let k = 0; k < sc.length; k++) { let a = 0; for (let i = k * n; i < (k + 1) * n; i++) a += d[i] ? 1 : 0; ordem.push({ k, area: a, nota: sc[k] }); }
+  ordem.sort((a, b) => a.area - b.area);
+  ultimo = { dados: d, n, ordem };
+  return escolher(nivel);
+}
+// nivel: 'auto' = maior nota da IA; 0, 1, 2 = menor, médio, maior
+function escolher(nivel) {
+  const { dados, n, ordem } = ultimo;
+  let r = 0;
+  if (nivel === 'auto') { for (let i = 1; i < ordem.length; i++) if (ordem[i].nota > ordem[r].nota) r = i; } else r = Math.min(+nivel, ordem.length - 1);
+  const { k, area, nota } = ordem[r], m = new Uint8Array(n);
+  for (let i = 0; i < n; i++) m[i] = dados[k * n + i] ? 1 : 0;
+  return { mask: m, nota, area, nivel: r };
+}
+
+// 3) "Achar parecidos": compara o vetor da IA do exemplo com o resto da imagem
+async function parecidos(mExemplo, limiar, maximo) {
+  const E = emb.image_embeddings, [, C, gh, gw] = E.dims, d = E.data;
+  const rs = entradas.reshaped_input_sizes[0];
+  const lado = 1024;                                       // o SAM trabalha num quadrado de 1024 px
+  const centro = (i, j) => [((j + .5) * lado / gw) * W / rs[1], ((i + .5) * lado / gh) * H / rs[0]];
+  // vetor médio das células cujo centro cai dentro do exemplo
+  const v = new Float32Array(C); let nc = 0;
+  for (let i = 0; i < gh; i++) for (let j = 0; j < gw; j++) {
+    const [x, y] = centro(i, j); if (x >= W || y >= H) continue;
+    if (mExemplo.mask[(y | 0) * W + (x | 0)]) { for (let c = 0; c < C; c++) v[c] += d[c * gh * gw + i * gw + j]; nc++; }
+  }
+  if (!nc) return { rotulos: mExemplo.mask, n: 1 };
+  let nv = 0; for (let c = 0; c < C; c++) nv += v[c] * v[c]; nv = Math.sqrt(nv) || 1;
+  // mapa de semelhança (cosseno) por célula
+  const sim = new Float32Array(gh * gw).fill(-1);
+  for (let i = 0; i < gh; i++) for (let j = 0; j < gw; j++) {
+    const [x, y] = centro(i, j); if (x >= W || y >= H) continue;
+    let s = 0, n2 = 0;
+    for (let c = 0; c < C; c++) { const e = d[c * gh * gw + i * gw + j]; s += e * v[c]; n2 += e * e; }
+    sim[i * gw + j] = s / (nv * (Math.sqrt(n2) || 1));
+  }
+  // picos locais acima do limiar
+  const picos = [];
+  for (let i = 0; i < gh; i++) for (let j = 0; j < gw; j++) {
+    const s = sim[i * gw + j]; if (s < limiar) continue;
+    let max = true;
+    for (let a = -1; a <= 1 && max; a++) for (let b = -1; b <= 1; b++) {
+      const ii = i + a, jj = j + b; if ((a || b) && ii >= 0 && jj >= 0 && ii < gh && jj < gw && sim[ii * gw + jj] > s) { max = false; break; }
+    }
+    if (max) picos.push([s, ...centro(i, j)]);
+  }
+  picos.sort((a, b) => b[0] - a[0]);
+  const alvo = picos.slice(0, maximo);
+  // decodifica cada pico e aceita se o tamanho for parecido com o do exemplo
+  const uniao = Uint8Array.from(mExemplo.mask); let n = 1;
+  for (let k = 0; k < alvo.length; k++) {
+    const [, x, y] = alvo[k];
+    avisar('achando', { feito: k + 1, total: alvo.length });
+    if (uniao[(y | 0) * W + (x | 0)]) continue;
+    const r = await decodificar([[x, y, 1]]);
+    if (r.nota < .8 || r.area < mExemplo.area * .25 || r.area > mExemplo.area * 4) continue;
+    let sobre = 0; for (let i = 0; i < r.mask.length; i++) if (r.mask[i] && uniao[i]) sobre++;
+    if (sobre > r.area * .3) continue;
+    for (let i = 0; i < r.mask.length; i++) if (r.mask[i]) uniao[i] = 1;
+    n++;
+  }
+  return { rotulos: uniao, n };
+}
+
+onmessage = async e => {
+  const m = e.data;
+  try {
+    if (m.t === 'ler') {                                   // nova vista: calcula os embeddings
+      await carregar();
+      avisar('lendo');
+      W = m.w; H = m.h;
+      const img = new RawImage(new Uint8ClampedArray(m.px), W, H, 4).rgb();
+      entradas = await proc(img);
+      emb = await modelo.get_image_embeddings(entradas);
+      avisar('lido', { id: m.id });
+    } else if (m.t === 'contornar') {
+      const r = await decodificar(m.pts);
+      postMessage({ t: 'mascara', id: m.id, mask: r.mask, nota: r.nota, nivel: r.nivel }, [r.mask.buffer]);
+    } else if (m.t === 'tamanho') {                        // troca o tamanho sem recalcular
+      const r = escolher(m.nivel);
+      postMessage({ t: 'mascara', id: m.id, mask: r.mask, nota: r.nota, nivel: r.nivel }, [r.mask.buffer]);
+    } else if (m.t === 'parecidos') {
+      // exemplo = um objeto só: se a IA pegou um bloco grande (ex.: a mata inteira), usa a opção menor
+      let ex = await decodificar([[m.x, m.y, 1]]);
+      if (ex.area > W * H * .03) ex = escolher(0);
+      const r = await parecidos(ex, m.limiar, m.maximo);
+      postMessage({ t: 'mascara', id: m.id, mask: r.rotulos, n: r.n }, [r.rotulos.buffer]);
+    }
+  } catch (err) {
+    avisar('erro', { msg: String(err && err.message || err) });
+  }
+};
+</script>
+<script>
+// semaforo.js · regra ÚNICA do semáforo "Está recuperando?" da GEO HORUS
+// Usada pelo Monitor de Regeneração (regeneracao/) e pelo Contorno com IA (contorno-ia/, carregar /regeneracao/semaforo.js).
+// Entrada: serie = [{ p: 'AAAA-chuva' | 'AAAA-seca', rel: verde da área ÷ verde da mata vizinha }], inicio = ano, meta = anos (0 = sem meta).
+// Saída: { cor: 'ok' | 'mid' | 'bad', t: título, p: explicação, det: números usados }.
+'use strict';
+(function () {
+  const mediana = a => { const s = Float64Array.from(a).sort(); const k = s.length >> 1; return s.length % 2 ? s[k] : (s[k - 1] + s[k]) / 2; };
+  const theilSen = (xs, ys) => { const s = []; for (let i = 0; i < xs.length; i++) for (let j = i + 1; j < xs.length; j++) s.push((ys[j] - ys[i]) / (xs[j] - xs[i])); return s.length ? mediana(s) : NaN; };
+  const pct = x => Math.round(x * 100) + '%';
+  function semaforoRecuperacao(serie, inicio, meta) {
+    const sec = serie.filter(s => s.p.endsWith('seca') && Number.isFinite(s.rel)).map(s => ({ ano: +s.p.slice(0, 4), rel: s.rel }));
+    const uso = sec.filter(s => s.ano >= inicio);
+    if (uso.length < 3) return { cor: 'mid', t: 'Série curta demais', p: 'Há poucos anos com imagem limpa depois do início escolhido.', det: {} };
+    const atual = (uso.at(-1).rel + (uso.at(-2)?.rel ?? uso.at(-1).rel)) / 2, ini = uso[0].rel;
+    const ult = uso.slice(-6), inc = theilSen(ult.map(s => s.ano), ult.map(s => s.rel));
+    const pico = Math.max(...uso.slice(-4, -1).map(s => s.rel)), queda = uso.at(-1).rel - pico;
+    const base = `Hoje a área tem ${pct(atual)} do verde da mata vizinha (em ${uso[0].ano} tinha ${pct(ini)}).`;
+    const det = { atual, ini, inc, queda };
+    // Lavoura (cana, roça) cai e volta a cada colheita: 2+ quedas e 2+ subidas de >= 15 pontos nos anos secos da série toda.
+    // Sem esta regra um talhão receberia "Queda forte" ou "Está recuperando" conforme o ano da colheita (revisão de 05/12/2026).
+    let quedas = 0, subidas = 0;
+    for (let i = 1; i < sec.length; i++) { const d = sec[i].rel - sec[i - 1].rel; if (d <= -0.15) quedas++; else if (d >= 0.15) subidas++; }
+    det.quedas = quedas; det.subidas = subidas;
+    if (quedas >= 2 && subidas >= 2) return { cor: 'mid', t: 'Parece lavoura (cai e volta)', p: base + ` O verde caiu e voltou ${Math.min(quedas, subidas)} vezes: padrão de colheita (cana, roça) ou de corte repetido, não de mata se recuperando. Confira em campo ou na imagem.`, det };
+    if (queda <= -0.2) return { cor: 'bad', t: 'Queda forte no último ano', p: base + ' Caiu de repente: pode ser corte, fogo, roçada ou colheita. Vale vistoriar.', det };
+    if (meta > 0) {
+      const anos = uso.at(-1).ano - inicio, esperado = Math.min(.9, ini + (.9 - ini) * anos / meta);
+      det.esperado = esperado;
+      if (atual >= esperado - .05) return { cor: 'ok', t: 'No ritmo da meta', p: base + ` A meta pedia uns ${pct(esperado)} a esta altura.`, det };
+      if (atual >= esperado - .15) return { cor: 'mid', t: 'Um pouco atrás da meta', p: base + ` A meta pedia uns ${pct(esperado)}.`, det };
+      return { cor: 'bad', t: 'Bem atrás da meta', p: base + ` A meta pedia uns ${pct(esperado)}. Vale vistoriar.`, det };
+    }
+    if (atual >= .9) return { cor: 'ok', t: 'Já parece mata', p: base, det };
+    if (inc >= .02 && atual >= ini + .08) return { cor: 'ok', t: 'Está recuperando', p: base + ` Sobe cerca de ${Math.round(inc * 100)} pontos por ano.`, det };
+    if (atual < .75 && inc < .01 && uso.length >= 5) return { cor: 'bad', t: 'Sem sinal de recuperação', p: base + ' Faz anos que não sobe.', det };
+    return { cor: 'mid', t: 'Devagar ou inconclusivo', p: base + ' A curva oscila; olhe o gráfico e, se precisar, vá a campo.', det };
+  }
+  (typeof window !== 'undefined' ? window : globalThis).semaforoRecuperacao = semaforoRecuperacao;
+})();
+</script>
+<script>
+// serie.js · série do verde (NDVI, Sentinel-2) para qualquer lugar, direto do navegador.
+// Fonte: Microsoft Planetary Computer (API aberta, sem chave). Só o retângulo em volta da área é enviado.
+// 1) lista as cenas com pouca nuvem; 2) escolhe o semestre mais seco do lugar; 3) baixa só o recorte de até 3 cenas por ano;
+// 4) tira nuvem e sombra (banda SCL) e devolve a pilha { largura, altura, b3857, periodos, buf } em NDVI × 200.
+'use strict';
+{
+const API = 'https://planetarycomputer.microsoft.com/api', COL = 'sentinel-2-l2a';
+const POR_ANO = 3;                                       // imagens por ano: a mediana de 3 descarta uma ruim
+const LADO = 208, PX_MIN = 10, PX_MAX = 32;            // recorte de 208 × 208 pixels; pixel de 10 a 32 m
+const esperar = ms => new Promise(r => setTimeout(r, ms));
+async function pedir(url, op, tipo) {                    // até 3 tentativas, 30 s cada
+  let erro;
+  for (let k = 0; k < 3; k++) {
+    try {
+      const r = await fetch(url, { ...op, signal: AbortSignal.timeout(30000), referrerPolicy: 'no-referrer' });
+      if (r.ok) return await r[tipo]();
+      erro = new Error('resposta ' + r.status); if (r.status === 404 || r.status === 422) break;
+    } catch (e) { erro = e; }
+    await esperar(800 * (k + 1));
+  }
+  throw erro;
+}
+// lista de cenas no ponto central, sem baixar imagem (2017 fica fora: o catálogo tem poucas cenas do Brasil naquele ano)
+async function cenas(lng, lat) {
+  const hoje = new Date().toISOString().slice(0, 10);
+  const faixas = [`2018-03-01/2021-08-31`, `2021-09-01/${hoje}`];
+  const partes = await Promise.all(faixas.map(datetime => pedir(API + '/stac/v1/search', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({
+    collections: [COL], intersects: { type: 'Point', coordinates: [lng, lat] }, datetime, limit: 1000, query: { 'eo:cloud_cover': { lt: 60 } },
+    fields: { include: ['id', 'properties.datetime', 'properties.eo:cloud_cover', 'properties.s2:processing_baseline'], exclude: ['assets', 'links', 'geometry', 'bbox'] } }) }, 'json')));
+  const vistas = new Set(), lista = [];
+  for (const f of partes.flatMap(p => p.features || [])) {
+    const p = f.properties, dia = p.datetime.slice(0, 10); if (!/^\d{4}-\d\d-\d\d$/.test(dia) || vistas.has(dia)) continue; vistas.add(dia);
+    const ano = +dia.slice(0, 4), mes = +dia.slice(5, 7), verao = mes >= 9 || mes <= 2;   // set–fev (o ano é o de setembro) ou mar–ago
+    lista.push({ id: f.id, dia, nuvem: p['eo:cloud_cover'], base: parseFloat(p['s2:processing_baseline']) || 0, sem: verao ? 'set–fev' : 'mar–ago', ano: verao && mes <= 2 ? ano - 1 : ano });
+  }
+  return lista;
+}
+// .npy uint16 (bandas, linhas, colunas)
+function lerNpy(ab) {
+  const dv = new DataView(ab), n = dv.getUint16(8, true), cab = new TextDecoder().decode(new Uint8Array(ab, 10, n));
+  const forma = cab.match(/'shape': \(([^)]*)\)/)[1].split(',').map(s => parseInt(s)).filter(Number.isFinite);
+  if (!cab.includes("'<u2'") || cab.includes("'fortran_order': True")) throw new Error('formato inesperado');
+  return { forma, v: new Uint16Array(ab.slice(10 + n)) };
+}
+const meioDe = a => { a.sort((x, y) => x - y); const k = a.length >> 1; return a.length % 2 ? a[k] : (a[k - 1] + a[k]) / 2; };
+const LIMPO = new Set([4, 5, 7]);                        // SCL: vegetação, solo exposto, não classificado (nuvem, sombra e água saem)
+async function recorte(c, caixa) {
+  const u = `${API}/data/v1/item/bbox/${caixa.map(x => x.toFixed(1)).join(',')}/${LADO}x${LADO}.npy?collection=${COL}&item=${encodeURIComponent(c.id)}&assets=B04&assets=B08&assets=SCL&asset_as_band=true&coord_crs=EPSG:3857&dst_crs=EPSG:3857&nodata=0&resampling=nearest`;
+  const { forma, v } = lerNpy(await pedir(u, {}, 'arrayBuffer')), N = LADO * LADO;
+  if (forma[0] < 3 || forma[1] !== LADO || forma[2] !== LADO) throw new Error('recorte inesperado');
+  const desc = c.base >= 4 ? 1000 : 0, o = new Float32Array(N).fill(NaN);   // desde a versão 04.00 (2022) a ESA soma 1000 ao valor
+  for (let i = 0; i < N; i++) {
+    if (!LIMPO.has(v[2 * N + i]) || !v[i]) continue;
+    const r = Math.max(1, v[i] - desc), n = Math.max(1, v[N + i] - desc); o[i] = (n - r) / (n + r);
+  }
+  return o;
+}
+// caixa quadrada em Web Mercator em volta da área
+function caixaDe(aneis, proj) {
+  const ps = aneis[0].map(([x, y]) => proj(x, y)), xs = ps.map(p => p[0]), ys = ps.map(p => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  const lat = Math.atan(Math.sinh(cy / 6378137)), k = 1 / Math.cos(lat);  // exagero do Mercator nesta latitude
+  const maior = Math.max(x1 - x0, y1 - y0) / k, px = Math.max(PX_MIN, maior * 1.8 / LADO, 2400 / LADO);
+  if (px > PX_MAX) return { grande: true };
+  const m = px * k * LADO / 2;
+  return { caixa: [cx - m, cy - m, cx + m, cy + m], px };
+}
+async function serieQualquerLugar(aneis, proj, dentroFn, aviso) {
+  const cx = aneis[0].reduce((s, p) => s + p[0], 0) / aneis[0].length, cy = aneis[0].reduce((s, p) => s + p[1], 0) / aneis[0].length;
+  const cb = caixaDe(aneis, proj); if (cb.grande) return { grande: true };
+  aviso(0, 1);
+  const todas = await cenas(cx, cy);
+  // semestre mais seco = o que tem mais cenas com menos de 30% de nuvem
+  const n = s => todas.filter(c => c.sem === s && c.nuvem < 30).length, sem = n('set–fev') >= n('mar–ago') ? 'set–fev' : 'mar–ago';
+  const uso = todas.filter(c => c.sem === sem), anos = [...new Set(uso.map(c => c.ano))].filter(a => a >= 2018).sort();
+  // prefere cena limpa e sempre da mesma época do ano (perto de 1º/dez ou 20/jul): mudar de mês muda o verde do pasto
+  const meio = c => Math.abs(new Date(c.dia) - new Date(sem === 'set–fev' ? `${c.ano}-12-01` : `${c.ano}-07-20`)) / 864e5;
+  const nota = c => c.nuvem + .3 * meio(c);
+  const N = LADO * LADO, base = { largura: LADO, altura: LADO, b3857: cb.caixa }, dentro = dentroFn(base);
+  if (!dentro.size) return { pequena: true };
+  const buf = new Uint8Array(anos.length * N).fill(255), usadas = []; let feito = 0; const total = anos.length;
+  aviso(0, total);
+  const fila = anos.map((ano, k) => async () => {
+    const cand = uso.filter(c => c.ano === ano).sort((a, b) => nota(a) - nota(b)).slice(0, 9), boas = [];
+    for (const c of cand) {
+      let o; try { o = await recorte(c, cb.caixa); } catch { continue; }
+      let ok = 0; dentro.forEach(i => { if (o[i] === o[i]) ok++; });
+      if (ok < dentro.size * .6) continue;               // nuvem em cima da área: tenta a próxima cena
+      boas.push(o); usadas.push(c.dia); if (boas.length === POR_ANO) break;
+    }
+    for (let i = 0; i < N; i++) { const v = boas.map(o => o[i]).filter(x => x === x); if (v.length) buf[k * N + i] = Math.max(0, Math.min(200, Math.round(meioDe(v) * 200))); }
+    aviso(++feito, total);
+  });
+  let falhou = null;
+  await Promise.all(Array.from({ length: 5 }, async () => { while (fila.length) { try { await fila.shift()(); } catch (e) { falhou = e; } } }));
+  if (!usadas.length) throw falhou || new Error('nenhuma cena limpa');
+  // mata de referência: ficou verde (NDVI ≥ 0,75) em pelo menos 80% dos anos
+  const mata = new Uint8Array(N);
+  for (let i = 0; i < N; i++) { let ok = 0, q = 0; for (let k = 0; k < anos.length; k++) { const v = buf[k * N + i]; if (v === 255) continue; q++; if (v >= 150) ok++; } mata[i] = q >= Math.min(6, anos.length) && ok >= .8 * q ? 1 : 0; }
+  return { m: { ...base, periodos: anos.map(a => a + '-seca') }, buf, N, nP: anos.length, mata, dentro, sem, px: cb.px, cenas: usadas.sort() };
+}
+window.serieQualquerLugar = serieQualquerLugar;
+}
+</script>
+<script>
+// Contorno com IA · GEO HORUS
+// 1) O usuário toca na imagem de satélite; a IA (SlimSAM, no aparelho) devolve a máscara do objeto.
+// 2) A máscara vira polígono (curvas de nível da máscara), com área e perímetro geodésicos.
+// 3) "Está recuperando?": compara o verde da área com uma mata vizinha, ano a ano, em qualquer lugar (Sentinel-2, serie.js).
+{
+const $ = id => document.getElementById(id);
+const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+const ZMIN = 15;                       // abaixo disso o objeto fica pequeno demais para a IA
+const EXEMPLO = [-9.2511, -35.8621];   // pasto em regeneração perto da ESEC de Murici (área pública)
+
+// ---------- mapa ----------
+const mapa = L.map('mapa', { zoomControl: false, zoomSnap: 1, maxZoom: 19, attributionControl: true }).setView(EXEMPLO, 17);
+mapa.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
+L.tileLayer(ESRI, { maxZoom: 19, maxNativeZoom: 18, crossOrigin: 'anonymous', attribution: 'Imagem © Esri, Maxar, Earthstar Geographics · NDVI: Copernicus Sentinel-2' }).addTo(mapa);
+L.control.zoom({ position: 'topright' }).addTo(mapa);
+L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(mapa);
+const camada = L.layerGroup().addTo(mapa), marcas = L.layerGroup().addTo(mapa);
+// no celular a ficha cobre o pé do mapa: escala e créditos sobem junto com ela
+const roFicha = new ResizeObserver(() => document.documentElement.style.setProperty('--ficha-h', document.getElementById('ficha').offsetHeight + 'px'));
+roFicha.observe(document.getElementById('ficha'));
+
+// ---------- estado ----------
+let modo = 'um', sinal = 1, pts = [], historico = [], vista = null, lendo = null, geo = null, pedido = 0;
+const ia = new Worker(URL.createObjectURL(new Blob([document.getElementById('codigo-ia').textContent], { type: 'text/javascript' })), { type: 'module' });
+const espera = {};                     // respostas do trabalhador por id
+ia.onmessage = e => {
+  const m = e.data;
+  if (m.t === 'baixando') progresso(m.feito, m.total, 'Baixando a IA (só na primeira vez)…');
+  else if (m.t === 'lendo') mensagem('A IA está olhando a imagem…', 'Leva alguns segundos no celular.', true);
+  else if (m.t === 'achando') progresso(m.feito, m.total, `Procurando parecidos… ${m.feito} de ${m.total}`);
+  else if (m.t === 'erro') { mensagem('Não deu certo.', m.msg); Object.values(espera).forEach(f => f.rej(m.msg)); }
+  else if (espera[m.id]) { espera[m.id].res(m); delete espera[m.id]; }
+};
+const pedir = (msg, trans) => new Promise((res, rej) => { const id = ++pedido; espera[id] = { res, rej }; ia.postMessage({ ...msg, id }, trans || []); });
+
+// ---------- mensagens na ficha ----------
+function mensagem(t, s = '', barra = false) {
+  $('painel-msg').hidden = false; $('dica').textContent = t; $('sub').textContent = s;
+  $('barra').hidden = !barra; if (barra) $('barra-i').style.width = '35%';
+}
+function progresso(a, b, t) {
+  $('painel-msg').hidden = false; $('barra').hidden = false; $('dica').textContent = t;
+  $('sub').textContent = b > 1e6 ? `${(a / 1e6).toFixed(1)} de ${(b / 1e6).toFixed(1)} MB` : '';
+  if (t.startsWith('Procurando')) $('sub').textContent = '';
+  $('barra-i').style.width = b ? Math.round(100 * a / b) + '%' : '30%';
+}
+const fmt = (x, d = 0) => x.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+// ---------- captura da tela em canvas (imagem que a IA vê) ----------
+function chaveVista() { const c = mapa.getCenter(), s = mapa.getSize(); return [mapa.getZoom(), c.lat.toFixed(6), c.lng.toFixed(6), s.x, s.y].join('|'); }
+async function capturar() {
+  const z = mapa.getZoom(), zc = Math.min(z + 1, 18), f = 2 ** (zc - z), tam = mapa.getSize();
+  const tl = mapa.project(mapa.containerPointToLatLng([0, 0]), zc);
+  const gw = tam.x * f, gh = tam.y * f, s = Math.min(1, 1024 / Math.max(gw, gh));
+  const w = Math.round(gw * s), h = Math.round(gh * s);
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const cx = cv.getContext('2d', { willReadFrequently: true }); cx.scale(s, s);
+  const tarefas = [];
+  for (let tx = Math.floor(tl.x / 256); tx <= Math.floor((tl.x + gw) / 256); tx++)
+    for (let ty = Math.floor(tl.y / 256); ty <= Math.floor((tl.y + gh) / 256); ty++)
+      tarefas.push(new Promise(ok => {
+        const im = new Image(); im.crossOrigin = 'anonymous';
+        im.onload = () => { cx.drawImage(im, tx * 256 - tl.x, ty * 256 - tl.y, 256, 256); ok(); };
+        im.onerror = ok; im.src = ESRI.replace('{z}', zc).replace('{y}', ty).replace('{x}', tx);
+      }));
+  await Promise.all(tarefas);
+  return { zc, tl, s, w, h, px: cx.getImageData(0, 0, w, h).data.buffer, chave: chaveVista() };
+}
+const llParaPx = (ll, v) => { const p = mapa.project(ll, v.zc); return [(p.x - v.tl.x) * v.s, (p.y - v.tl.y) * v.s]; };
+const pxParaLl = (u, q, v) => mapa.unproject(L.point(v.tl.x + u / v.s, v.tl.y + q / v.s), v.zc);
+
+async function garantirLeitura() {
+  if (vista && vista.chave === chaveVista()) return vista;
+  if (lendo && lendo.chave === chaveVista()) return lendo.p;
+  const ch = chaveVista();
+  const p = (async () => {
+    mensagem('Preparando a imagem…', '', true);
+    const v = await capturar();
+    await pedir({ t: 'ler', px: v.px, w: v.w, h: v.h }, [v.px]);
+    delete v.px; vista = v; return v;
+  })();
+  lendo = { chave: ch, p };
+  try { return await p; } finally { lendo = null; }
+}
+
+// ---------- máscara → polígonos ----------
+function simplificar(pts, tol) {          // Douglas-Peucker
+  if (pts.length < 4) return pts;
+  const keep = new Uint8Array(pts.length); keep[0] = keep[pts.length - 1] = 1;
+  const pilha = [[0, pts.length - 1]];
+  while (pilha.length) {
+    const [a, b] = pilha.pop(); let md = 0, mi = -1;
+    const [x1, y1] = pts[a], [x2, y2] = pts[b], dx = x2 - x1, dy = y2 - y1, L2 = dx * dx + dy * dy || 1;
+    for (let i = a + 1; i < b; i++) {
+      const t = Math.max(0, Math.min(1, ((pts[i][0] - x1) * dx + (pts[i][1] - y1) * dy) / L2));
+      const ex = x1 + t * dx - pts[i][0], ey = y1 + t * dy - pts[i][1], d = ex * ex + ey * ey;
+      if (d > md) { md = d; mi = i; }
+    }
+    if (md > tol * tol) { keep[mi] = 1; pilha.push([a, mi], [mi, b]); }
+  }
+  return pts.filter((_, i) => keep[i]);
+}
+function areaPx(r) { let a = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) a += (r[j][0] + r[i][0]) * (r[j][1] - r[i][1]); return Math.abs(a / 2); }
+function mascaraParaPoligonos(mask, v, minPx) {
+  const val = Float64Array.from(mask);
+  const [mp] = d3.contours().size([v.w, v.h]).thresholds([0.5])(val);
+  const polis = [];
+  for (const poly of mp.coordinates) {
+    if (areaPx(poly[0]) < minPx) continue;
+    const aneis = poly.filter(r => areaPx(r) >= minPx / 2).map(r => simplificar(r, 0.9).map(([u, q]) => { const ll = pxParaLl(u, q, v); return [ll.lng, ll.lat]; }));
+    polis.push(aneis);
+  }
+  return polis;                           // lista de polígonos; cada um = [externo, buracos...] em [lng, lat]
+}
+
+// ---------- área e perímetro geodésicos ----------
+const rad = x => x * Math.PI / 180, R = 6378137;
+function areaAnel(c) { let a = 0; const n = c.length; for (let i = 0; i < n; i++) { const p1 = c[i], p2 = c[(i + 1) % n], p3 = c[(i + 2) % n]; a += (rad(p3[0]) - rad(p1[0])) * Math.sin(rad(p2[1])); } return Math.abs(a * R * R / 2); }
+function dist(a, b) { const dl = rad(b[1] - a[1]), dg = rad(b[0] - a[0]); const h = Math.sin(dl / 2) ** 2 + Math.cos(rad(a[1])) * Math.cos(rad(b[1])) * Math.sin(dg / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); }
+const areaPoli = p => Math.max(0, areaAnel(p[0]) - p.slice(1).reduce((s, r) => s + areaAnel(r), 0));
+const perimetro = p => p[0].reduce((s, c, i, r) => s + dist(c, r[(i + 1) % r.length]), 0);
+
+// ---------- desenho e números ----------
+const AJUDA = document.getElementById('ajuda-ajuste').textContent;
+function desenhar(polis, rotulo) {
+  camada.clearLayers();
+  if (rotulo === 'contorno') $('ajuda-ajuste').textContent = AJUDA;
+  geo = { type: 'FeatureCollection', features: polis.map((p, i) => ({ type: 'Feature', properties: { id: i + 1, area_ha: +(areaPoli(p) / 1e4).toFixed(4), origem: rotulo }, geometry: { type: 'Polygon', coordinates: p.map(r => [...r, r[0]]) } })) };
+  for (const p of polis) L.polygon(p.map(r => r.map(([x, y]) => [y, x])), { color: '#E6FF3B', weight: 2.5, fillColor: '#E6FF3B', fillOpacity: .22, interactive: false }).addTo(camada);
+  const area = polis.reduce((s, p) => s + areaPoli(p), 0), per = polis.reduce((s, p) => s + perimetro(p), 0);
+  $('painel-msg').hidden = true; $('painel-res').hidden = false;
+  if (modo === 'um') {
+    $('r-area').textContent = area >= 1e4 ? fmt(area / 1e4, 2) + ' ha' : fmt(area) + ' m²'; $('r-area-l').textContent = 'área';
+    $('r-per').textContent = per >= 1000 ? fmt(per / 1000, 2) + ' km' : fmt(per) + ' m'; $('r-per-l').textContent = 'perímetro';
+  } else {
+    $('r-area').textContent = fmt(polis.length); $('r-area-l').textContent = polis.length === 1 ? 'objeto achado' : 'objetos achados';
+    $('r-per').textContent = area >= 1e4 ? fmt(area / 1e4, 2) + ' ha' : fmt(area) + ' m²'; $('r-per-l').textContent = 'área somada';
+  }
+  $('bt-ajuste').hidden = $('ajuda-ajuste').hidden = modo !== 'um';
+  $('tamanho').hidden = modo !== 'um' || rotulo === 'exemplo';
+  $('b-traj').hidden = modo !== 'um';
+  $('b-desfaz').disabled = historico.length === 0;
+}
+function marcar() {
+  marcas.clearLayers();
+  for (const p of pts) L.marker(p.ll, { interactive: false, icon: L.divIcon({ className: '', html: `<div class="alvo ${p.l ? 'mais' : 'menos'}"></div>`, iconSize: [18, 18], iconAnchor: [9, 9] }) }).addTo(marcas);
+}
+
+// enquadra o desenho na parte do mapa que a ficha não cobre
+function enquadrar(cam) {
+  const fb = $('ficha').getBoundingClientRect(), largo = innerWidth >= 900;
+  const b = L.featureGroup(cam.getLayers()).getBounds();
+  if (b.isValid()) mapa.fitBounds(b, { paddingTopLeft: [24, 80], paddingBottomRight: largo ? [fb.width + 40, 24] : [24, fb.height + 24], maxZoom: 17 });
+}
+
+// ---------- toque no mapa ----------
+let ocupado = false;
+mapa.on('click', async e => {
+  if (ocupado) return;
+  if (mapa.getZoom() < ZMIN) { mensagem('Aproxime mais o mapa.', 'A IA precisa ver o objeto grande na tela (zoom 15 ou mais).'); return; }
+  ocupado = true; $('painel-traj').hidden = true; if (camMata) { camMata.remove(); camMata = null; }
+  try {
+    if (modo === 'um') {
+      historico.push(pts.slice());
+      if (!pts.length) sinal = 1;
+      pts.push({ ll: e.latlng, l: pts.length ? sinal : 1 });
+      marcar();
+      await contornar();
+    } else {
+      pts = [{ ll: e.latlng, l: 1 }]; marcar();
+      const v = await garantirLeitura();
+      const [x, y] = llParaPx(e.latlng, v);
+      const r = await pedir({ t: 'parecidos', x, y, limiar: +limiar, maximo: 80 });
+      const polis = mascaraParaPoligonos(r.mask, v, 12);
+      desenhar(polis, 'parecidos');
+      $('ajuda-ajuste').hidden = false; $('ajuda-ajuste').textContent = 'Toque em outro exemplo para refazer. A IA compara textura e forma, então confira os que ela marcou.';
+    }
+  } catch (err) { mensagem('Não deu certo.', String(err)); }
+  ocupado = false;
+});
+async function contornar() {
+  const v = await garantirLeitura();
+  const p2 = pts.map(p => [...llParaPx(p.ll, v), p.l]).filter(p => p[0] >= 0 && p[1] >= 0 && p[0] < v.w && p[1] < v.h);
+  if (!p2.length) return;
+  const r = await pedir({ t: 'contornar', pts: p2 });
+  mostrarContorno(r, v);
+}
+function marcarTamanho(n) { document.querySelectorAll('#tamanho button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === n)); }
+document.querySelectorAll('#tamanho button').forEach(bt => bt.onclick = async () => {
+  if (ocupado || !vista || !pts.length) return;
+  ocupado = true;
+  try { mostrarContorno(await pedir({ t: 'tamanho', nivel: +bt.dataset.n }), vista); } catch (err) { mensagem('Não deu certo.', String(err)); }
+  ocupado = false;
+});
+function mostrarContorno(r, v) {
+  marcarTamanho(r.nivel);
+  let polis = mascaraParaPoligonos(r.mask, v, 20);
+  // fica só com os pedaços que contêm um ponto de "incluir" (ou o maior)
+  const dentro = (p, pt) => { let c = false; for (const anel of p) for (let i = 0, j = anel.length - 1; i < anel.length; j = i++) { const [xi, yi] = anel[i], [xj, yj] = anel[j]; if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi) c = !c; } return c; };
+  const pos = pts.filter(p => p.l).map(p => [p.ll.lng, p.ll.lat]);
+  const sel = polis.filter(p => pos.some(pt => dentro(p, pt)));
+  if (sel.length) polis = sel; else if (polis.length) polis = [polis.sort((a, b) => areaPoli(b) - areaPoli(a))[0]];
+  if (!polis.length) { mensagem('A IA não achou um contorno aqui.', 'Tente aproximar mais ou tocar no meio do objeto.'); return; }
+  desenhar(polis, 'contorno');
+}
+
+// ---------- botões ----------
+function trocarModo(m) {
+  modo = m; $('m-um').setAttribute('aria-pressed', m === 'um'); $('m-todos').setAttribute('aria-pressed', m === 'todos');
+  novo();
+  if (m === 'todos') mensagem('Toque num exemplo: uma palmeira, uma árvore, um telhado.', 'A IA procura os parecidos na tela. Funciona melhor bem de perto (zoom 18–19).');
+}
+function novo() { if (camMata) { camMata.remove(); camMata = null; } pts = []; historico = []; camada.clearLayers(); marcas.clearLayers(); geo = null; $('painel-res').hidden = true; $('painel-traj').hidden = true; mensagem('Toque numa mata, palmeira ou talhão.', 'A IA desenha o contorno. Aproxime bem antes de tocar.'); }
+$('m-um').onclick = () => trocarModo('um');
+$('m-todos').onclick = () => trocarModo('todos');
+$('b-mais').onclick = () => { sinal = 1; $('b-mais').setAttribute('aria-pressed', true); $('b-menos').setAttribute('aria-pressed', false); };
+$('b-menos').onclick = () => { sinal = 0; $('b-mais').setAttribute('aria-pressed', false); $('b-menos').setAttribute('aria-pressed', true); };
+$('b-novo').onclick = novo;
+$('b-desfaz').onclick = async () => { if (!historico.length || ocupado) return; pts = historico.pop(); marcar(); if (!pts.length) return novo(); ocupado = true; try { await contornar(); } finally { ocupado = false; } };
+function baixar(nome, texto, tipo) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([texto], { type: tipo })); a.download = nome; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+$('b-geo').onclick = () => geo && baixar('contorno-ia-geohorus.geojson', JSON.stringify(geo), 'application/geo+json');
+$('b-kml').onclick = () => {
+  if (!geo) return;
+  const pm = geo.features.map(f => `<Placemark><name>Área ${f.properties.id}</name><description>${f.properties.area_ha} ha · Contorno com IA (GEO HORUS)</description><Style><LineStyle><color>ff3bffe6</color><width>2</width></LineStyle><PolyStyle><color>553bffe6</color></PolyStyle></Style><Polygon>${f.geometry.coordinates.map((r, i) => `<${i ? 'innerBoundaryIs' : 'outerBoundaryIs'}><LinearRing><coordinates>${r.map(c => c[0].toFixed(7) + ',' + c[1].toFixed(7)).join(' ')}</coordinates></LinearRing></${i ? 'innerBoundaryIs' : 'outerBoundaryIs'}>`).join('')}</Polygon></Placemark>`).join('');
+  baixar('contorno-ia-geohorus.kml', `<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Contorno com IA · GEO HORUS</name>${pm}</Document></kml>`, 'application/vnd.google-earth.kml+xml');
+};
+let limiar = 0.72;                       // semelhança mínima no modo "parecidos"
+
+// ---------- trajetória (série NDVI) ----------
+const mediana = a => { if (!a.length) return NaN; a.sort((x, y) => x - y); const k = a.length >> 1; return a.length % 2 ? a[k] : (a[k - 1] + a[k]) / 2; };
+// pixels do recorte que caem dentro do contorno
+function pixelsDentro(poli, m) {
+  const [x0, y0, x1, y1] = m.b3857, W = m.largura, H = m.altura;
+  const anel = poli.map(r => r.map(([lng, lat]) => { const p = L.CRS.EPSG3857.project(L.latLng(lat, lng)); return [(p.x - x0) / (x1 - x0) * W, (y1 - p.y) / (y1 - y0) * H]; }));
+  const xs = anel[0].map(p => p[0]), ys = anel[0].map(p => p[1]);
+  const c0 = Math.max(0, Math.floor(Math.min(...xs))), c1 = Math.min(W - 1, Math.ceil(Math.max(...xs))), r0 = Math.max(0, Math.floor(Math.min(...ys))), r1 = Math.min(H - 1, Math.ceil(Math.max(...ys)));
+  const dentro = new Set();
+  for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
+    const px = c + .5, py = r + .5; let ins = false;
+    for (const a of anel) for (let i = 0, j = a.length - 1; i < a.length; j = i++) { const [xi, yi] = a[i], [xj, yj] = a[j]; if ((yi > py) !== (yj > py) && px < (xj - xi) * (py - yi) / (yj - yi) + xi) ins = !ins; }
+    if (ins) dentro.add(r * W + c);
+  }
+  return dentro;
+}
+async function calcularSerie(poli) {
+  const S = await window.serieQualquerLugar(poli, (lng, lat) => { const p = L.CRS.EPSG3857.project(L.latLng(lat, lng)); return [p.x, p.y]; }, m => pixelsDentro(poli, m),
+    (a, b) => progresso(a, b, a ? `Lendo o satélite… ${a} de ${b} anos` : 'Procurando imagens sem nuvem…'));
+  if (S.grande || S.pequena) return S;
+  const { m, buf, N, nP, mata, dentro } = S, W = m.largura;
+  // mata vizinha: a mais perto do centro da área (amplia o raio se tiver pouca)
+  let cxm = 0, cym = 0; dentro.forEach(i => { cxm += i % W; cym += (i / W) | 0; }); cxm /= dentro.size; cym /= dentro.size;
+  let ref = [];
+  for (const raio of [70, 1e9]) { ref = []; for (let i = 0; i < N; i++) if (mata[i] && !dentro.has(i)) { const dx = i % W - cxm, dy = ((i / W) | 0) - cym; if (dx * dx + dy * dy <= raio * raio) ref.push(i); } if (ref.length >= 80) break; }
+  if (ref.length < 25) return { semMata: true };
+  const serie = [];
+  for (let k = 0; k < nP; k++) {
+    const a = [], b = [];
+    dentro.forEach(i => { const v = buf[k * N + i]; if (v !== 255) a.push(v / 200); });
+    for (const i of ref) { const v = buf[k * N + i]; if (v !== 255) b.push(v / 200); }
+    const va = a.length >= Math.max(1, dentro.size * .3) ? mediana(a) : NaN, vb = mediana(b);
+    serie.push({ p: m.periodos[k], area: va, mata: vb, rel: va / vb });
+  }
+  return { serie, pixels: dentro.size, refPixels: ref.length, sem: S.sem, px: S.px, cenas: S.cenas, ref, m };
+}
+
+// Semáforo: regra única da GEO HORUS, semaforo.js (a mesma do Regenera).
+// Freio só daqui: se o verde caiu e voltou 15 pontos ou mais em algum ano, a subida pode ser capim respondendo à chuva
+// (caso real: pasto em Araras/SP, 2018–2026). Nesse caso não dizemos "está recuperando".
+const avaliar = (res, inicio, meta) => {
+  const a = window.semaforoRecuperacao(res.serie, inicio, meta), d = a.det || {};
+  if (a.t.startsWith('Parece lavoura')) return { ...a, t: 'Cai e volta: lavoura ou pasto', p: a.p.replace('padrão de colheita (cana, roça) ou de corte repetido', 'padrão de colheita (cana, roça), roçada ou pasto que seca') };
+  if (a.t === 'Está recuperando' && d.quedas >= 1 && d.subidas >= 1) return { ...a, cor: 'mid', t: 'Subindo, mas oscila muito', p: a.p + ' Só que caiu e voltou forte em algum ano: pode ser capim respondendo à chuva. Confira em campo se há árvores novas.' };
+  return a;
+};
+function grafico(res) {
+  const s = $('graf');
+  const draw = () => {
+    const W = s.clientWidth, H = s.clientHeight, m = { l: 42, r: 8, t: 10, b: 22 };
+    const n = res.serie.length, X = i => m.l + i * (W - m.l - m.r) / (n - 1), lo = .3, hi = 1.15, Y = v => m.t + (hi - Math.min(hi, Math.max(lo, v))) / (hi - lo) * (H - m.t - m.b);
+    const linha = sel => { let d = '', pen = false; res.serie.forEach((p, i) => { if (!sel(p) || !Number.isFinite(p.rel)) { return; } d += (pen ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(p.rel).toFixed(1); pen = true; }); return d; };
+    const tik = [.5, .75, 1].map(v => `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" ${v === 1 ? 'stroke-width="2" stroke="var(--muted)"' : ''}/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="12" fill="var(--muted)">${Math.round(v * 100)}%</text>`).join('');
+    const anos = res.serie.map((p, i) => p.p.endsWith('seca') && (+p.p.slice(0, 4)) % (W < 420 ? 3 : 2) === 0 ? `<text x="${X(i)}" y="${H - 5}" text-anchor="middle" font-size="12" fill="var(--muted)">${p.p.slice(0, 4)}</text>` : '').join('');
+    const pts = res.serie.map((p, i) => p.p.endsWith('seca') && Number.isFinite(p.rel) ? `<circle cx="${X(i)}" cy="${Y(p.rel)}" r="4" fill="#E6FF3B" stroke="#4d5600" stroke-width="1.5"/>` : '').join('');
+    s.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Verde da área em relação à mata vizinha, ano a ano">${tik}${anos}
+      <path d="${linha(() => true)}" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3" opacity=".7"/>
+      <path d="${linha(p => p.p.endsWith('seca'))}" fill="none" stroke="#8a9a00" stroke-width="2.5"/>${pts}</svg>`;
+  };
+  draw(); if (!grafico.ro) { grafico.ro = new ResizeObserver(() => grafico.ult && grafico.ult()); grafico.ro.observe(s); } grafico.ult = draw;
+}
+let ultimoRes = null;
+// pinta no mapa a mata usada na comparação, para a pessoa conferir com os próprios olhos
+let camMata = null;
+function mostrarMata(r) {
+  if (camMata) { camMata.remove(); camMata = null; }
+  $('l-mata').hidden = !r.ref; if (!r.ref) return;
+  const { largura: W, altura: H, b3857: [x0, y0, x1, y1] } = r.m, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const cx = cv.getContext('2d'); cx.fillStyle = '#00E08A'; for (const i of r.ref) cx.fillRect(i % W, (i / W) | 0, 1, 1);
+  const ll = (x, y) => L.CRS.EPSG3857.unproject(L.point(x, y));
+  camMata = L.imageOverlay(cv.toDataURL(), [ll(x0, y0), ll(x1, y1)], { opacity: .35, interactive: false, className: 'mata-ref' }).addTo(mapa);
+}
+function mostrarAvaliacao() {
+  if (!ultimoRes) return;
+  const a = avaliar(ultimoRes, +$('a-ini').value, +$('a-meta').value);
+  const cor = { ok: 'var(--ok)', mid: 'var(--mid)', bad: 'var(--bad)' }[a.cor];
+  $('sem').style.color = cor; $('sem-t').style.color = 'var(--ink)'; $('sem-t').textContent = a.t; $('sem-p').textContent = a.p;
+  const d = a.det || {};
+  $('det-num').innerHTML = `<p style="font-size:13px;color:var(--muted)">Pixels na área: ${ultimoRes.pixels} · na mata de referência: ${ultimoRes.refPixels}` + (Number.isFinite(d.inc) ? ` · tendência (Theil–Sen, últimos 6 anos): ${(d.inc * 100).toFixed(1)} pontos/ano` : '') + (Number.isFinite(d.queda) ? ` · maior queda recente: ${(d.queda * 100).toFixed(0)} pontos` : '') + (d.quedas ? ` · quedas/subidas fortes na série: ${d.quedas}/${d.subidas}` : '') +
+    (ultimoRes.cenas ? ` · meses usados: ${ultimoRes.sem} · ${ultimoRes.cenas.length} imagens, de ${ultimoRes.cenas[0].split('-').reverse().join('/')} a ${ultimoRes.cenas.at(-1).split('-').reverse().join('/')}` : '') + '</p>' +
+    (ultimoRes.pixels < 30 ? '<p class="aviso">Área pequena: são poucos pixels de 10 m, então a borda pesa muito no resultado.</p>' : '');
+  mostrarMata(ultimoRes);
+  grafico(ultimoRes);
+}
+$('a-ini').innerHTML = Array.from({ length: 7 }, (_, i) => `<option>${2018 + i}</option>`).join('');
+$('a-ini').onchange = $('a-meta').onchange = mostrarAvaliacao;
+$('b-traj').onclick = async () => {
+  if (!geo || ocupado) return;
+  ocupado = true;
+  try {
+    const maior = geo.features.slice().sort((a, b) => b.properties.area_ha - a.properties.area_ha)[0];
+    const r = await calcularSerie(maior.geometry.coordinates);
+    $('painel-msg').hidden = true; $('painel-res').hidden = false;
+    if (r.grande) mensagem('Área grande demais.', 'A série funciona para áreas de até uns 3,5 km de lado. Contorne um pedaço menor.');
+    else if (r.pequena) mensagem('Área pequena demais.', 'O satélite vê quadrados de 10 m. A área precisa ter pelo menos alguns deles.');
+    else if (r.semMata) mensagem('Não achei mata para comparar.', 'Nenhuma vegetação por perto ficou verde todos os anos. Isso é comum na Caatinga e no Cerrado, onde a mata perde folha na seca: ali esta conta não serve.');
+    else { ultimoRes = r; $('painel-traj').hidden = false; mostrarAvaliacao(); $('painel-traj').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+  } catch (err) { console.error(err); mensagem('Não deu para ler o satélite agora.', 'O serviço de imagens pode estar ocupado. Espere um minuto e tente de novo.'); }
+  ocupado = false;
+};
+
+// estado legível (útil para testes e para integrar no site depois)
+window.contornoIA = { mapa, estado: () => ({ geo, serie: ultimoRes, pts: pts.map(p => [p.ll.lat, p.ll.lng, p.l]) }) };
+
+// ---------- ir para outro lugar e abrir um contorno pronto ----------
+$('b-aqui').onclick = () => {
+  if (!navigator.geolocation) return mensagem('Este aparelho não informou a posição.');
+  mensagem('Procurando a sua posição…', '', true);
+  navigator.geolocation.getCurrentPosition(p => { novo(); mapa.setView([p.coords.latitude, p.coords.longitude], 17); }, () => mensagem('Não consegui a sua posição.', 'Autorize a localização no navegador ou digite a coordenada.'), { enableHighAccuracy: true, timeout: 15000 });
+};
+$('f-ir').onsubmit = e => {
+  e.preventDefault();
+  const n = ($('i-ir').value.replace(/(\d),(\d)/g, '$1.$2').match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+  if (n.length !== 2 || Math.abs(n[0]) > 85 || Math.abs(n[1]) > 180) return mensagem('Não entendi a coordenada.', 'Escreva latitude e longitude em graus decimais, por exemplo: -9.7811 -36.0936');
+  novo(); mapa.setView(n, 17); $('d-ir').open = false;
+};
+$('i-arq').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  if (f.size > 5e6) return mensagem('Arquivo grande demais.', 'Use um KML ou GeoJSON de até 5 MB, só com o contorno da área.');
+  try {
+    const t = await f.text(), polis = [];
+    if (t.trimStart().startsWith('{')) {
+      const abre = g => { if (!g) return; if (g.type === 'FeatureCollection') g.features.forEach(abre); else if (g.type === 'Feature') abre(g.geometry); else if (g.type === 'GeometryCollection') g.geometries.forEach(abre); else if (g.type === 'Polygon') polis.push(g.coordinates); else if (g.type === 'MultiPolygon') polis.push(...g.coordinates); };
+      abre(JSON.parse(t));
+    } else {
+      const d = new DOMParser().parseFromString(t, 'text/xml'), anel = el => el ? el.textContent.trim().split(/\s+/).map(c => c.split(',').slice(0, 2).map(Number)) : null;
+      for (const pg of d.getElementsByTagNameNS('*', 'Polygon')) {
+        const ext = anel(pg.getElementsByTagNameNS('*', 'outerBoundaryIs')[0]?.getElementsByTagNameNS('*', 'coordinates')[0]);
+        if (ext) polis.push([ext, ...[...pg.getElementsByTagNameNS('*', 'innerBoundaryIs')].map(b => anel(b.getElementsByTagNameNS('*', 'coordinates')[0])).filter(Boolean)]);
+      }
+    }
+    const bons = polis.map(p => p.map(r => { const q = r.map(c => c.slice(0, 2)); const a = q[0], b = q.at(-1); if (q.length > 1 && a[0] === b[0] && a[1] === b[1]) q.pop(); return q; }).filter(r => r.length >= 3))
+      .filter(p => p.length && p[0].every(([x, y]) => Number.isFinite(x) && Number.isFinite(y) && Math.abs(x) <= 180 && Math.abs(y) <= 85));
+    if (!bons.length) return mensagem('Não achei nenhum polígono no arquivo.', 'O arquivo precisa ter a área desenhada, em latitude e longitude (WGS 84 ou SIRGAS 2000).');
+    if ($('m-um').getAttribute('aria-pressed') !== 'true') trocarModo('um'); else novo();
+    desenhar(bons, 'arquivo'); $('tamanho').hidden = $('bt-ajuste').hidden = true; $('ajuda-ajuste').hidden = false;
+    $('ajuda-ajuste').textContent = bons.length > 1 ? `O arquivo tem ${bons.length} áreas. “Está recuperando?” usa a maior.` : 'Área aberta do seu arquivo. Ele não sai do aparelho.';
+    enquadrar(camada); $('d-ir').open = false;
+  } catch (err) { mensagem('Não consegui abrir o arquivo.', 'Use KML (não KMZ) ou GeoJSON.'); }
+};
+
+// ---------- exemplo pronto ----------
+{
+  const ex = JSON.parse($('exemplo').textContent);
+  desenhar(ex.poligonos, 'exemplo');
+  enquadrar(camada);
+  $('b-traj').hidden = false; $('bt-ajuste').hidden = true;
+  $('ajuda-ajuste').hidden = false; $('ajuda-ajuste').textContent = 'Exemplo pronto: capoeira em regeneração perto da ESEC de Murici (AL). Toque em outra área, ou abra “Ir para outro lugar”.';
+  ultimoRes = ex.serie; $('painel-traj').hidden = false; mostrarAvaliacao();
+}
+}
+</script>
+</body>
+</html>
