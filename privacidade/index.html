@@ -31,7 +31,7 @@ a{color:var(--teal)}
 .wrap{max-width:780px;margin:0 auto;padding:0 22px}
 header{border-bottom:1px solid var(--line);padding:18px 0}
 header a{color:var(--txt);text-decoration:none;font-weight:600;letter-spacing:.3em;font-size:14px}
-main{padding:36px 0 60px}
+main.wrap{padding-top:36px;padding-bottom:60px}
 h1{font-size:clamp(28px,5vw,38px);line-height:1.15;margin:0 0 8px}
 h2{font-size:20px;margin:34px 0 8px;color:var(--teal)}
 p,li{color:var(--txt)}
@@ -41,6 +41,7 @@ li{margin:4px 0}
 table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
 th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 th{background:var(--card)}
+@media(max-width:700px){table,tbody,tr,td{display:block}tr:first-child{display:none}tr{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 10px}td{border:0;padding:3px 0}td:first-child{font-weight:600}td:nth-child(2)::before{content:"Dados: "}td:nth-child(3)::before{content:"Para quê: "}td:nth-child(4)::before{content:"Base legal: "}td::before{color:var(--teal)}}
 .caixa{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:18px 0}
 button{font:600 14px Inter,system-ui,Arial,sans-serif;padding:10px 16px;border-radius:10px;cursor:pointer;border:1px solid var(--teal);background:transparent;color:var(--txt)}
 button:hover,button:focus-visible{background:var(--teal);color:#07161a;outline:none}
@@ -52,7 +53,7 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-s
 
 <main class="wrap">
 <h1>Privacidade e cookies</h1>
-<p class="muted">Versão de 27 de dezembro de 2026.</p>
+<p class="muted">Versão de 30 de dezembro de 2026.</p>
 
 <div class="caixa">
   <p><strong>Em resumo:</strong> o site não tem login e não vende dados. Os únicos cadastros são a lista de cursos e editais e o alerta de editais por e-mail, que só recebe quem pede. Só usamos cookies do Google Ads se você aceitar. O que você digita nas ferramentas do site fica no seu navegador. Na página de dados e mapas por área, a busca de lugar usa um serviço de fora, explicado no item 5.</p>
@@ -70,6 +71,7 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-s
   <tr><td>Você pede o alerta de editais por e-mail (mapa de editais)</td><td>Seu e-mail, os filtros que escolheu (estado, tipos de edital, quem vai propor), as datas do pedido e da confirmação e a versão deste aviso que você aceitou</td><td>Mandar os editais novos e os prazos que estão acabando, no máximo uma vez por semana no plano grátis</td><td>Consentimento (art. 7º, I), que você retira com um clique em "parar de receber"</td></tr>
   <tr><td>Você aceita os cookies</td><td>Cookies e identificadores do Google Ads</td><td>Saber se um anúncio trouxe um contato (clique em WhatsApp, e-mail ou telefone)</td><td>Consentimento (art. 7º, I), que você pode retirar quando quiser</td></tr>
   <tr><td>Você navega no site</td><td>Endereço IP e dados técnicos do navegador, registrados pela hospedagem</td><td>Manter o site no ar e protegido contra ataques</td><td>Legítimo interesse (art. 7º, IX)</td></tr>
+  <tr><td>Contagem de visitas (Cloudflare Web Analytics)</td><td>Página visitada, site de origem, tipo de navegador, país e tempo de carregamento, sem cookies e sem identificar você</td><td>Saber quais páginas são úteis e se estão rápidas</td><td>Legítimo interesse (art. 7º, IX)</td></tr>
   <tr><td>Você pede para receber a lista de cursos e editais</td><td>Seu e-mail, a área que você escolheu e a data do pedido</td><td>Mandar a lista a cada 15 dias</td><td>Consentimento (art. 7º, I), que você pode retirar quando quiser</td></tr>
 </table>
 
@@ -115,6 +117,6 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-s
 <p>Quando esta página mudar, a data no topo será atualizada.</p>
 </main>
 
-<footer><div class="wrap">© 2026 GEO HORUS · <a href="/">Voltar ao site</a></div></footer>
+<footer><div class="wrap">© 2026 GEO HORUS · <a href="/">Voltar ao site</a> · <a href="/termos/">Termos de uso</a></div></footer>
 </body>
 </html>

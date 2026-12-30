@@ -253,7 +253,7 @@ def pagina(p):
 </main>
 <footer><div class="wrap">
   <p>{e(p['rodape'])}</p>
-  <p>GEO HORUS · Paulo Santos Neto, {t('geógrafo', 'geographer')} · <a href="/">geohorus.com</a> · <a href="mailto:paulo@geohorus.com">paulo@geohorus.com</a> · <a href="/privacidade/">{t('Privacidade', 'Privacy')}</a></p>
+  <p>GEO HORUS · Paulo Santos Neto, {t('geógrafo', 'geographer')} · <a href="/">geohorus.com</a> · <a href="mailto:paulo@geohorus.com">paulo@geohorus.com</a> · <a href="/privacidade/">{t('Privacidade', 'Privacy')}</a> · <a href="/termos/">{t('Termos de uso', 'Terms of use')}</a></p>
 </div></footer>
 <script src="{JS_COMUM}" defer></script>
 <script src="{JS_PORTAL}" defer></script>
