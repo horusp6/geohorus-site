@@ -23,3 +23,5 @@ Os scripts gravam em `/tmp/olimdata/`. Rodar `obmep.py` (≈5 min, 6 conexões),
 
 ## Próximos passos
 ONHB, OBF, OBQ, OBB, OBA, Olimpíada de Geografia, OBR, ONC; ligar cada escola ao código INEP (Censo Escolar) para medalha por aluno e Indicador de Regularidade do Docente (rotatividade de professores).
+
+- Ao atualizar dados ou código, trocar o `?v=` em `index.html` e em `olimpiadas.js` (o site guarda os arquivos por até 1 hora).

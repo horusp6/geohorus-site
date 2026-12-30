@@ -360,7 +360,7 @@
   $('#f-busca').addEventListener('input', logo);
 
   // ---------- carga ----------
-  fetch('dados.json').then(function (r) { return r.json(); }).then(function (d) {
+  fetch('dados.json?v=20261230').then(function (r) { return r.json(); }).then(function (d) {
     D = d;
     var s = {}; D.olimpiadas.forEach(function (o) { o.anos.forEach(function (a) { s[a] = 1; }); });
     for (var a = Math.min.apply(null, Object.keys(s)); a <= Math.max.apply(null, Object.keys(s)); a++) ANOS.push(a);
