@@ -150,7 +150,7 @@ details ul{padding-left:18px;margin:6px 0}
 
   <details class="sobre">
     <summary>Sobre esta ferramenta</summary>
-    <p>A IA é o SlimSAM (versão leve do Segment Anything, da Meta, licença Apache-2.0). Ela roda no seu aparelho: o contorno e o seu arquivo não saem dele. Na primeira vez baixa uns 15 MB, depois fica guardada.</p>
+    <p>A IA é o SlimSAM (versão leve do Segment Anything, da Meta, licença Apache-2.0). Ela roda no seu aparelho: o contorno e o seu arquivo não saem dele. Na primeira vez baixa uns 25 MB, depois fica guardada.</p>
     <p>“Está recuperando?” pede imagens à Microsoft Planetary Computer: para isso, só o retângulo em volta da área é enviado. Usa uns 10 MB de internet.</p>
     <p>Imagem de fundo: Esri World Imagery (só para ver e contornar). Série: dados Copernicus Sentinel modificados, 2018 até hoje.</p>
     <p>Feito pela <a href="https://geohorus.com/">GEO HORUS</a> · Paulo Santos Neto, geógrafo. Contorno e semáforo são triagem: conferir em campo antes de usar em laudo, CAR ou PRA. <a href="https://geohorus.com/privacidade/">Privacidade</a>.</p>
@@ -169,7 +169,7 @@ details ul{padding-left:18px;margin:6px 0}
 import { SamModel, AutoProcessor, RawImage, Tensor, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.1';
 
 env.allowLocalModels = false;            // o modelo vem do Hugging Face e fica no cache do navegador
-const MODELO = 'Xenova/slimsam-77-uniform'; // SAM destilado e podado (~10 MB no total)
+const MODELO = 'Xenova/slimsam-77-uniform'; // SAM destilado e podado (~25 MB no total)
 
 let modelo = null, proc = null;          // modelo e pré-processador
 let entradas = null, emb = null;         // imagem pré-processada e embeddings da vista atual
@@ -188,11 +188,20 @@ async function carregar() {
       avisar('baixando', { feito: a, total: b });
     }
   };
-  [modelo, proc] = await Promise.all([
-    // codificador quantizado (leve); decodificador em fp32 (contorno mais fiel)
-    SamModel.from_pretrained(MODELO, { dtype: { vision_encoder: 'q8', prompt_encoder_mask_decoder: 'fp32' }, device: 'wasm', progress_callback: prog }),
-    AutoProcessor.from_pretrained(MODELO),
-  ]);
+  // o servidor da IA às vezes responde "muitos pedidos" (429): espera e tenta de novo antes de desistir
+  for (let k = 0; ; k++) {
+    try {
+      const partes = await Promise.all([
+        // codificador quantizado (leve); decodificador em fp32 (contorno mais fiel)
+        SamModel.from_pretrained(MODELO, { dtype: { vision_encoder: 'q8', prompt_encoder_mask_decoder: 'fp32' }, device: 'wasm', progress_callback: prog }),
+        AutoProcessor.from_pretrained(MODELO),
+      ]);
+      [modelo, proc] = partes; return;
+    } catch (e) {
+      if (k === 3) { console.error(e); throw new Error('O servidor da IA está ocupado ou a internet caiu. Espere um minuto e toque de novo.'); }
+      await new Promise(r => setTimeout(r, 4000 * (k + 1)));
+    }
+  }
 }
 
 // 2) Decodifica uma máscara a partir de pontos [x, y, rótulo] em px da imagem (1 = incluir, 0 = tirar).
@@ -478,7 +487,7 @@ ia.onmessage = e => {
   if (m.t === 'baixando') progresso(m.feito, m.total, 'Baixando a IA (só na primeira vez)…');
   else if (m.t === 'lendo') mensagem('A IA está olhando a imagem…', 'Leva alguns segundos no celular.', true);
   else if (m.t === 'achando') progresso(m.feito, m.total, `Procurando parecidos… ${m.feito} de ${m.total}`);
-  else if (m.t === 'erro') { mensagem('Não deu certo.', m.msg); Object.values(espera).forEach(f => f.rej(m.msg)); }
+  else if (m.t === 'erro') { for (const k in espera) { espera[k].rej(m.msg); delete espera[k]; } }
   else if (espera[m.id]) { espera[m.id].res(m); delete espera[m.id]; }
 };
 const pedir = (msg, trans) => new Promise((res, rej) => { const id = ++pedido; espera[id] = { res, rej }; ia.postMessage({ ...msg, id }, trans || []); });
@@ -625,7 +634,7 @@ mapa.on('click', async e => {
       desenhar(polis, 'parecidos');
       $('ajuda-ajuste').hidden = false; $('ajuda-ajuste').textContent = 'Toque em outro exemplo para refazer. A IA compara textura e forma, então confira os que ela marcou.';
     }
-  } catch (err) { mensagem('Não deu certo.', String(err)); }
+  } catch (err) { if (modo === 'um') pts = historico.pop() || []; else pts = []; marcar(); mensagem('Não deu certo.', String(err.message || err)); }
   ocupado = false;
 });
 async function contornar() {
