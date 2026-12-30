@@ -40,7 +40,7 @@ function pxfLigaSprites(){if(typeof SPRITES==='undefined')return;const P=PX2.arv
  for(const cat of ['bichos','insetos','fungos','peixes']){const C=SPRITES[cat]||{},Q=PX2[cat]||{};for(const id in C){const g=Q[id];if(!g)continue;// 1.11: o quadro 'b' tem gêmea própria ('<id>-b', px2-quadro-b.py); sem ela, o 'b' usa a do 'a' (bicho parado no pixel fino)
   for(const q of ['a','b']){const gq=q==='b'&&Q[id+'-b']||g;const im=C[id][q],cur=spriteOk(im)&&PXF_G.get(im);if(spriteOk(im)&&(!cur||cur.im!==gq)){PXF_G.delete(im);pxfGemea(im,gq)}}}}
  // prédios, móveis, culturas e enfeites (px2-juntar.py): chave '<id>-<quadro>'
- for(const cat of ['predios','moveis','culturas','enfeites','fases']){const C=SPRITES[cat]||{},Q=PX2[cat];if(!Q)continue;for(const id in C)for(const q in C[id]){const g=Q[id+'-'+q];if(g&&spriteOk(C[id][q]))pxfGemea(C[id][q],g)}}}
+ for(const cat of ['predios','moveis','culturas','enfeites','fases','flores','decos','perigos']){const C=SPRITES[cat]||{},Q=PX2[cat];if(!Q)continue;for(const id in C)for(const q in C[id]){const g=Q[id+'-'+q];if(g&&spriteOk(C[id][q]))pxfGemea(C[id][q],g)}}}
 // os sprites carregam aos poucos (atlas por categoria, borda reduzida sob demanda): liga de novo por um tempo
 {let n=0;const it=setInterval(()=>{pxfLigaSprites();if(++n>90)clearInterval(it)},700)}
 {const sb0=typeof spriteBorda==='function'?spriteBorda:null;if(sb0)spriteBorda=function(sp,v,im){const r=sb0(sp,v,im);if(PXF.on&&r&&!PXF_G.has(r)){const g=(PX2.arvores||{})[sp+'-'+v];if(g){const c2=document.createElement('canvas');c2.width=r.width*2;c2.height=r.height*2;const x=c2.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(g,0,0,c2.width,c2.height);pxfGemea(r,c2)}}return r}}
@@ -121,12 +121,12 @@ function pxfFundo(bb0){const um=bgCanvas,sc=scene;if(!um||!sc||!TSF_OK)return;
  if(dois.width===um.width*2)pxfGemea(um,dois)}
 {const bb0=buildBg;buildBg=function(...a){const r=bb0(...a);if(PXF.on)pxfFundo(()=>bb0(...a));return r}}
 // na passada 2×: letras com tile novo usam o tile; 'T' sem estilo de borda próprio ganha o chão da cena com sombra
-{const dt0=drawTile;drawTile=function(c,ch,x,y){if(PXF.dentro&&scene&&!['casa','galpaoint'].includes(scene.nome)){
+{const dt0=drawTile;drawTile=function(c,ch,x,y){if(PXF.dentro&&scene&&!['casa','galpaoint','museu'].includes(scene.nome)){
   if(CHAO_NOVO[ch]&&pxfDesenhaTile(c,ch,x,y))return;
   if(ch==='T'&&PXF.base){const est=typeof ESTILO_BORDA!=='undefined'?ESTILO_BORDA[scene.nome]:null;if(!est||/primaria|amazonia|vereda/.test(est)){if(pxfDesenhaTile(c,PXF.base,x,y,'rgba(0,30,0,.32)'))return}}}
  return dt0(c,ch,x,y)}}
 // os detalhes antigos (manchas de luz e bordas de grama com as cores velhas) dão lugar às bordas novas
-{const bd0=bgDetalhes;bgDetalhes=function(c,sc){if(!PXF.dentro||['casa','galpaoint'].includes(sc.nome))return bd0(c,sc);
+{const bd0=bgDetalhes;bgDetalhes=function(c,sc){if(!PXF.dentro||['casa','galpaoint','museu'].includes(sc.nome))return bd0(c,sc);
   for(let y=0;y<sc.H;y++)for(let x=0;x<sc.W;x++)pxfBorda(c,sc,x,y);
   // luz e sombra grandes e suaves na grama (como antes, mas bem leves)
   if(typeof LEVE!=='undefined'&&LEVE.on)return;// 1.13: os quadrados de luz apareciam como remendos; a variação agora vem do próprio chão (js/leve.js)

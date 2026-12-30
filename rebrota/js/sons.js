@@ -85,7 +85,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(MUS.el)
 {const i0=ambIni;ambIni=function(){const novo=!AU.amb;i0();if(novo&&typeof SONS_DADOS!=='undefined'&&SOM.novo){const c=AU.ctx,s=c.createBufferSource(),g=c.createGain();s.buffer=somBuf('chuva',0);s.loop=true;g.gain.value=0;s.connect(g);g.connect(AU.amb);s.start();AU.camadas.chuva={fl:AU.camadas.chuva.fl,g}}}}
 {const t0=BICHO_SOM.trovao;BICHO_SOM.trovao=t=>{if(!somToca('trovao',{v:.9,vel:.85+Math.random()*.3,dest:AU.amb}))t0(t)}}
 // porta ao entrar e sair de casa e do galpão
-{const e0=entrarCena;entrarCena=function(n,...r){const de=scene&&scene.nome,v=e0(n,...r);if(G&&de&&de!==n&&['casa','galpaoint'].some(x=>x===n||x===de))somToca('porta',{v:.8});return v}}
+{const e0=entrarCena;entrarCena=function(n,...r){const de=scene&&scene.nome,v=e0(n,...r);if(G&&de&&de!==n&&['casa','galpaoint','museu'].some(x=>x===n||x===de))somToca('porta',{v:.8});return v}}
 
 /* ===== painel "Música e sons" ===== */
 function somCorpo(){const id=MUS.id,vol=(k,t,v)=>`<label class="somv"><b>${t}</b><input type="range" min="0" max="100" step="5" value="${Math.round(v*100)}" data-somv="${k}" aria-label="Volume: ${t}"><span>${Math.round(v*100)}</span></label>`;

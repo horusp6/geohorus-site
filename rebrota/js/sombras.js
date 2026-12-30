@@ -17,7 +17,7 @@
 const SOMBRA={on:true,layer:null,lc:null,pular:false,base:null,n:0,sol:null,ultimo:null,cont:0,somaDx:0};// cont/somaDx: silhuetas desenhadas no último quadro e soma do deslocamento horizontal (testes)
 const SEM_SOMBRA=new Set(['agrotile','amp','cova','diag','errada','lixo','marco','mato','planmark','regenat','tronco','canoirr','oferenda','armadilha','inseto','fungo','formig','sist','sistplaca','florsil','maeq','boiq','trancado','agropec_chao','galho']);
 const PREDIOS=new Set(['casa','galpao','exped','caixa','torneira']);
-const CENAS_DENTRO=new Set(['casa','galpaoint','_casa']);
+const CENAS_DENTRO=new Set(['casa','galpaoint','_casa','museu']);
 function sol(h){if(h==null)h=G?G.hora/60:12;if(h<5.75||h>18.25)return null;const a=Math.PI*(h-6)/12,e=Math.max(0,Math.sin(a));
  const len=Math.min(1.15,.2/(e+.12)+.02),kx=Math.cos(a);let al=.3*Math.min(1,.35+e);const cl=G&&G.clima;if(cl==='nublado'||cl==='chuva')al*=.45;else if(cl==='tempestade')al*=.25;
  return {kx,len,al,e}}

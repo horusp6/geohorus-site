@@ -484,7 +484,8 @@ function layoutAtual() {
    a uns 200 ppp, sem passar de 16 milhões de pixels (limite do Safari no iPhone); folha A1 sai com menos ppp. */
 let pdfjs = null;
 async function pdfParaPng(bytes) {
-  if (!pdfjs) { pdfjs = await import('./lib/pdfjs/pdf.min.js'); pdfjs.GlobalWorkerOptions.workerSrc = 'lib/pdfjs/pdf.worker.min.js'; }
+  // pdf.js direto em lib/: o Worker do site só serve lib/<arquivo>, sem subpasta (lib/pdfjs/ dava 404 no ar)
+  if (!pdfjs) { pdfjs = await import('./lib/pdf.min.js'); pdfjs.GlobalWorkerOptions.workerSrc = 'lib/pdf.worker.min.js'; }
   const doc = await pdfjs.getDocument({ data: new Uint8Array(bytes), isEvalSupported: false }).promise;
   try {
     const pg = await doc.getPage(1), v1 = pg.getViewport({ scale: 1 }), esc = Math.min(200 / 72, Math.sqrt(1.6e7 / (v1.width * v1.height))), vp = pg.getViewport({ scale: esc });

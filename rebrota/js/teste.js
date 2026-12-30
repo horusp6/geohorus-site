@@ -7,8 +7,11 @@ function aplicarModoTeste(){
  G.teste=1;G.din=999999;G.nivel=NVMAX;G.xp=0;G.pts=10;G.rep=60;G.tut='off';QUESTS.forEach(([k])=>G.q[k]=1);
  G.agro.comprado=true;G.zonas=G.zonas||{};for(const z of ZONA_ORDEM)G.zonas[z]=1;
  G.ampl=G.ampl||{};for(const k in AMPL)G.ampl[k]=true;for(const k in UPG)G.up[k]=true;
- for(const cat of ['ferr','movel'])for(const [id] of LOJA[cat])G.tem[id]=1;
+ for(const cat of ['ferr','movel','comodos'])for(const [id] of LOJA[cat])G.tem[id]=1;
  garantir();for(const a in G.slots)G.slots[a].forEach(s=>s.on=true);
+ // 1.16: lugares novos no mapa, terreno e viveiro grande montados, pazinha na mão e mudas prontas para plantar nas clareiras
+ G.terreno.achou=1;G.terreno.etapa=3;G.vg.achou=1;for(const k in VG.partes)G.vg.p[k]=1;G.etapas=G.etapas||{};for(const z of ['praia','mangue','riacho','lagoa'])G.etapas[z]=G.etapas[z]||1;
+ if(!G.museu.paz)G.museu.paz=1;G.tem.pazinha=1;for(const sp of ['angico','ipe','cedro','inga','jatoba','aroeira'])if(SP[sp]&&!G.lotes.some(l=>l.sp===sp&&l.fase==='pronta'))addLote({sp,fase:'pronta',qtd:60,matrizes:4});
  G.estoque.saco=999;G.estoque.vaso=999;G.energia=enMax();aplicarCasa();buildBg();hud();
  log('Modo teste ligado: dinheiro infinito e tudo aberto.','good');
 }

@@ -48,7 +48,7 @@ ACAO_OBJ.armadilha=o=>{mgTiming({titulo:`Desarmar ${TIPO_ARM[o.i].toLowerCase()}
   if(n>=N_ARMADILHAS){G.flor.estado='chamada';const q=posFlor('fz');setTimeout(()=>{toast('Um assobio vem de perto… alguém está esperando por você.',5000);sfx('magia')},400)}else toast(`Armadilha desarmada (${n} de ${N_ARMADILHAS}).`)})};
 // Perdido: toda saída da mata primária traz de volta para o mesmo lugar
 {const sd=SCN.primaria.saidas[0],ir0=sd.ir;sd.ir=()=>{if(florEstado()==='perdido'||florEstado()==='chamada'){const n=Object.keys(G.flor.arm).length;G.px=8;G.py=15.6;G.dir='right';tremer(1.5,.3);
-  toast(n<N_ARMADILHAS?`Você anda, anda… e volta para o mesmo lugar. Está perdido! (armadilhas desarmadas: ${n} de ${N_ARMADILHAS})`:'O caminho ainda não aparece. Procure quem assobiou.',4500);if(Math.random()<.5)FZ.relance=1.4;return}ir0()}}
+  toast(n<N_ARMADILHAS?`Você anda, anda… e volta para o mesmo lugar. Está perdido! (armadilhas desarmadas: ${n} de ${N_ARMADILHAS})`:'O caminho ainda não aparece. Procure quem assobiou.',4500);FZ.relance=1.4;return}ir0()}}
 {const pv0=podeViajar;podeViajar=function(z){if(scene&&scene.nome==='primaria'&&(florEstado()==='perdido'||florEstado()==='chamada'))return{ok:false,motivo:'Você está perdido na mata fechada: o mapa não ajuda aqui.'};return pv0(z)}}
 // Primeira entrada na mata primária: a Florzinha vem antes da lenda do Curupira
 {const iz0=irZona;irZona=function(z,x,y,d){if(z==='primaria'&&G&&!G.flor){iz0(z,x,y,d);setTimeout(iniciarFlorzinha,500);return}iz0(z,x,y,d)}}

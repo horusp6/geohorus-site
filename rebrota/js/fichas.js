@@ -4,7 +4,7 @@
    etiquetas numeradas apontando cada característica (copa, folha, flor, fruto, semente, casca; cabeça,
    corpo, rastro...) e curiosidades. Abre pelo botão "?" / tecla I perto do ser vivo, pela lupa equipada
    ou pelo botão "Olhar com detalhe" nas informações da espécie. */
-const PORTE={arbusto:'Arbusto ou arvoreta de 2 a 5 m',copa:'Árvore de 6 a 15 m, copa arredondada',alta:'Árvore alta, de 15 a 25 m',emergente:'Árvore emergente, de 30 a 50 m, acima das outras copas',palmeira:'Palmeira de 8 a 25 m',torta:'Árvore baixa e tortuosa do Cerrado, de 4 a 8 m',seca:'Árvore de 5 a 10 m que perde as folhas na seca',orig:'Árvore de 10 a 25 m'};
+const PORTE={arbusto:'Arbusto ou arvoreta de 2 a 5 m',copa:'Árvore de 6 a 15 m, copa arredondada',alta:'Árvore alta, de 15 a 25 m',emergente:'Árvore emergente, de 30 a 50 m, acima das outras copas',palmeira:'Palmeira de 8 a 25 m',torta:'Árvore baixa e tortuosa, de 4 a 8 m',seca:'Árvore de 5 a 10 m que perde as folhas na seca',orig:'Árvore de 10 a 25 m'};
 const FOLHA_TXT={simples:'Folha simples: uma lâmina só, com um pecíolo',pinada:'Composta pinada: folíolos em pares ao longo de um eixo, como uma pena',bipinada:'Bipinada: o eixo se divide duas vezes, com folíolos miudinhos',palmada:'Composta palmada: folíolos saindo de um ponto, como os dedos da mão',trifoliolada:'Trifoliolada: três folíolos',bifoliolada:'Bifoliolada: só dois folíolos, como um par de asas',lobada:'Grande, redonda e lobada, como um guarda-chuva',acicular:'Acicular: folhas duras e pontudas como agulhas',palmeira:'Folha de palmeira: enorme, em pena ou em leque'};
 const FLOR_TIPO={ipe:'tubo',piuva:'tubo',ipebranco:'tubo',caixeta:'tubo',jacaranda:'tubo',jenipapo:'tubo',mulungu:'legume',corticeira:'legume',paubrasil:'legume',guapuruvu:'legume',pauferro:'legume',catingueira:'legume',cumaru:'legume',sumauma:'estrela',sapucaia:'estrela',pequi:'pincel',
  pitanga:'pincel',grumixama:'pincel',araca:'pincel',cagaita:'pincel',uvaia:'pincel',cambuci:'pincel',jabuticaba:'pincel',gabiroba:'pincel',goiabaserrana:'pincel',inga:'pincel',timbauva:'pincel',angico:'pincel',barbatimao:'espiga',paujacare:'espiga',mangaba:'estrela',caju:'estrela',cedro:'estrela',araucaria:'cone',jucara:'cacho',jeriva:'cacho',buriti:'cacho',acai:'cacho',caranda:'cacho',acuri:'cacho',butia:'cacho',novateiro:'espiga',cambara:'espiga',castanha:'estrela',seringueira:'estrela'};
@@ -73,7 +73,7 @@ function fichaSp(sp){const d=SP[sp];if(!d)return;const tipo=(FOLHA[sp]||['simple
   ['Folha',d.folhaTxt||FOLHA_TXT[tipo]],
   ['Flor',FLOR[sp]?`Floresce em ${FLOR[sp].m.map(i=>MESL[i]).join(', ')}.`:(ft==='cone'?'A araucária não tem flor: tem pinhas (estróbilos) masculinas e femininas em árvores diferentes.':'Flores pequenas e discretas'+(ft==='pincel'?', brancas, cheias de estames como um pincel.':ft==='cacho'?', em cachos (inflorescência) entre as folhas.':'.'))],
   ['Fruto',`${d.fruto}. Maduro em ${d.frut.map(i=>MESL[i]).join(', ')}.`],
-  ['Semente',`${COMP[d.comp]} ${d.dorm?'Dormência: '+d.dormTxt.toLowerCase()+'.':'Sem dormência.'} ${d.kg} por quilo.`],
+  ['Semente',`${COMP[d.comp].replace(/\.?$/,'.')} ${d.dorm?'Dormência: '+d.dormTxt.toLowerCase()+'.':'Sem dormência.'} ${/^sem dado/.test(d.kg)?'':d.kg+' por quilo.'}`],
   ['Casca',casca(sp)+'.']];
  const curio=(CURIO[sp]||[d.dica]);
  abrirFP(`${d.nome} (${d.ci})`,(c,t)=>{R(c,'#F4EFD6',0,0,320,200);arvoreGrande(c,sp,t);
@@ -150,7 +150,7 @@ function fichaBicho(k,tipo){const Fb=FICHA_BICHO[k]||(typeof INSETOS!=='undefine
   if(BICHOS[k]){const a={k,x:0,y:0,dir:1,pausa:Math.floor(t*2)%4?1:0,fase:0,age:t};drawBichoRaw(c,a,t,true)}
   else if(PETS.includes(k))drawPetRaw(c,k,0,0,1,Math.floor(t*2)%2,t);
   else if(typeof INSETOS!=='undefined'&&INSETOS[k]&&INSETOS[k].draw)INSETOS[k].draw(c,0,-4,t,1);
-  else if(typeof PEIXES!=='undefined'&&PEIXES[k]){R(c,'rgba(90,168,216,.5)',-16,-16,32,20);desenhaPeixe(c,k,0,-6)}
+  else if(typeof PEIXES!=='undefined'&&PEIXES[k]){desenhaPeixe(c,k,0,-6)}
   else{const p={tipo:k,x:0,y:0};if(k==='jacare'&&typeof drawPerigoExtra==='function')drawPerigoExtra(c,p,-8,-14,t);else if(k==='jararaca'){for(let i=0;i<10;i++)R(c,i%3===0?'#3A2A1A':'#8A7048',-5+i,-4+Math.round(Math.sin(i*.9+t*2)*1.5),1,2);R(c,'#5A4028',4,-5,3,2)}else{blob(c,0,-2,6,3,'#B8683A');for(let j=0;j<5;j++)R(c,'#C8301A',-5+((t*10+j*5)%11|0),-1+(j%3),2,1)}}
   c.restore();
   R(c,'#E8D8B0',190,0,130,200);R(c,'#2A1A0C',190,0,2,200);
