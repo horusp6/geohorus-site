@@ -1,6 +1,6 @@
 # Painel das Olimpíadas do Conhecimento (protótipo, 20/12/2026)
 
-Página `geohorus.com/olimpiadas/`: medalhas da **OBMEP** (2019, 2021–2025) e da **OBI** (2019–2025) por estado, município e instituição.
+Página `geohorus.com/olimpiadas/`: medalhas da **OBMEP** (2019, 2021–2026) e da **OBI** (2019–2026) por estado, município e instituição.
 
 | Arquivo | O que é |
 |---|---|
@@ -14,6 +14,8 @@ Página `geohorus.com/olimpiadas/`: medalhas da **OBMEP** (2019, 2021–2025) e 
 - **LGPD:** a coleta descarta o nome do aluno e do professor na hora. `dados.json` só tem contagem por escola, ano, olimpíada e medalha.
 - Formato de `dados.json`: `escolas` = `[nome, município, UF, rede M/E/F/P, instituição ou null]`; `reg` = `[escola, olimpíada, ano, ouro, prata, bronze]`.
 - Com "Todas" as olimpíadas, ano em que alguma não teve prova (2020, sem OBMEP) fica fora das somas.
+- Ficha da instituição: `?ficha=I:IFAL` abre direto; botão de PDF usa a impressão do navegador (uma folha).
+- A OBI mais recente fica em `/resultados/qmerito/` até virar edição passada (ver `obi.py`).
 - Links diretos: `?uf=AL`, `?q=IFAL`, `#inst`, `#comparar`, `#metodo`.
 
 ## Para refazer os dados

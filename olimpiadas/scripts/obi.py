@@ -1,9 +1,11 @@
 # Coleta OBI (Olimpíada Brasileira de Informática, Unicamp): medalhas por escola, sem nomes
 import re, html, json, time, urllib.request, collections
 out = collections.Counter(); log=[]
-for ano in [2019,2020,2021,2022,2023,2024,2025]:
-    for mod in ["i1","i2","ij","p1","p2","pj","ps"]:
+for ano in [2019,2020,2021,2022,2023,2024,2025,2026]:
+    for mod in ["i1","i2","ij","p1","p2","pj","pm","ps"]:  # pm = Nível Mirim, novo em 2026
+        if mod=="pm" and ano<2026: continue
         u=f"https://olimpiada.ic.unicamp.br/passadas/OBI{ano}/qmerito/{mod}/"
+        if ano==2026: u=f"https://olimpiada.ic.unicamp.br/resultados/qmerito/{mod}/"   # a edição mais recente fica em /resultados/ até virar "passada"
         try: t=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=40).read().decode('utf-8','replace')
         except Exception as e: log.append(f"{ano} {mod} FALHA {e}"); continue
         n=0

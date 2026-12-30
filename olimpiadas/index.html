@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Painel das Olimpíadas do Conhecimento · protótipo GEO HORUS</title>
-<meta name="description" content="Medalhas da OBMEP e da OBI de 2019 a 2025 reunidas por estado, município e instituição, para comparar anos, redes e áreas do conhecimento. Protótipo.">
+<meta name="description" content="Medalhas da OBMEP e da OBI de 2019 a 2026 reunidas por estado, município e instituição, para comparar anos, redes e áreas do conhecimento. Protótipo.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://geohorus.com/olimpiadas/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -80,6 +80,19 @@ footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:12.5px;col
 footer p{margin:0 0 6px}
 ul.lista{margin:6px 0 0 18px;padding:0}
 ul.lista li{margin:0 0 5px}
+/* impressão: só o resumo da instituição aberta, em 1 folha */
+.so-papel{display:none}
+@media print{
+  @page{size:A4;margin:14mm}
+  html,body{background:#fff!important}
+  body:has(#ficha:not([hidden])) :is(header.top,footer,.abas,.filtros,#tiles){display:none!important}
+  body:has(#ficha:not([hidden])) main>*:not(#aba-inst){display:none!important}
+  body:has(#ficha:not([hidden])) #aba-inst>*:not(:has(#ficha)):not(#ficha){display:none!important}
+  #ficha{border:0;box-shadow:none;padding:0}
+  #ficha button,#ficha select,#ficha textarea,#ficha label{display:none!important}
+  .nao-papel{display:none!important}
+  .so-papel{display:block}
+}
 </style>
 </head>
 <body>
@@ -90,7 +103,7 @@ ul.lista li{margin:0 0 5px}
 
 <main class="wrap">
   <h1>Painel das Olimpíadas do Conhecimento</h1>
-  <p class="lead">As medalhas das olimpíadas reunidas num lugar só, por estado, município e instituição. Dá para ver quem se destaca, comparar um ano com o outro, comparar áreas do conhecimento e medir se um investimento (como um núcleo olímpico) mudou o resultado. Neste teste: <b>OBMEP</b> (matemática) e <b>OBI</b> (informática), de 2019 a 2025.</p>
+  <p class="lead">As medalhas das olimpíadas reunidas num lugar só, por estado, município e instituição. Dá para ver quem se destaca, comparar um ano com o outro, comparar áreas do conhecimento e medir se um investimento (como um núcleo olímpico) mudou o resultado. Neste teste: <b>OBMEP</b> (matemática) e <b>OBI</b> (informática), de 2019 a 2026 (resultados de 2026 incluídos em 30/12).</p>
 
   <div class="filtros" role="group" aria-label="Filtros">
     <label>Olimpíada
@@ -192,8 +205,8 @@ ul.lista li{margin:0 0 5px}
       <h2>Como funciona</h2>
       <h3>De onde vêm os dados</h3>
       <ul class="lista">
-        <li><b>OBMEP</b>: listas públicas de medalhistas (ouro, prata e bronze; escolas públicas e privadas) em <a href="https://www.obmep.org.br/premiados.htm" rel="noopener">obmep.org.br/premiados</a>. Edições 2019 e 2021 a 2025 (em 2020 não houve prova). Por isso, com "Todas" escolhido, 2020 fica fora das somas e das comparações.</li>
-        <li><b>OBI</b>: quadros de medalhas de todas as modalidades em <a href="https://olimpiada.ic.unicamp.br/passadas/" rel="noopener">olimpiada.ic.unicamp.br</a>, edições 2019 a 2025.</li>
+        <li><b>OBMEP</b>: listas públicas de medalhistas (ouro, prata e bronze; escolas públicas e privadas) em <a href="https://www.obmep.org.br/premiados.htm" rel="noopener">obmep.org.br/premiados</a>. Edições 2019 e 2021 a 2026 (em 2020 não houve prova). Por isso, com "Todas" escolhido, 2020 fica fora das somas e das comparações.</li>
+        <li><b>OBI</b>: quadros de medalhas de todas as modalidades em <a href="https://olimpiada.ic.unicamp.br/passadas/" rel="noopener">olimpiada.ic.unicamp.br</a>, edições 2019 a 2026 (a de 2026 estreou o Nível Mirim, que aumenta um pouco o total).</li>
         <li>População dos estados: Censo 2022 (IBGE). Contornos dos estados: malha do IBGE.</li>
       </ul>
       <h3>Privacidade (LGPD)</h3>
@@ -209,7 +222,6 @@ ul.lista li{margin:0 0 5px}
       <ul class="lista">
         <li>Mais olimpíadas: ONHB (história), OBF (física), OBQ (química), OBB (biologia), OBA (astronomia), Olimpíada de Geografia, OBR (robótica), ONC (ciências) e outras.</li>
         <li>Cruzar com o Censo Escolar do INEP: número de alunos (medalha por aluno) e o <b>Indicador de Regularidade do Docente</b>, que mede a rotatividade dos professores, para testar se a troca de professores acompanha a queda de medalhas.</li>
-        <li>Relatório da instituição em PDF para divulgação e para avaliar núcleos olímpicos.</li>
       </ul>
     </div>
   </section>
