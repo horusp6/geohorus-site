@@ -1,0 +1,33 @@
+# Radar GEO HORUS: quando um .json do Radar ou do mapa de editais muda, grava as listas dentro das páginas
+# (é o que o Google e os robôs de IA leem) e atualiza o sitemap.xml. A atualização diária também faz isso.
+name: Radar - gravar as listas nas páginas
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "radar/*.json"
+      - "radar/*.html"
+      - "radar/scripts/gerar_*.py"
+      - "mapa-editais/editais.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write # gravar só radar/*.html e sitemap.xml
+
+concurrency:
+  group: radar-listas
+  cancel-in-progress: false
+
+jobs:
+  gravar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main # sempre a versão mais nova, mesmo se outro commit entrou no meio
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: bash radar/scripts/gravar_listas.sh

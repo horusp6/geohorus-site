@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-27T16:19Z",
+ "atualizado": "2026-12-29T17:22Z",
  "_aviso": "Gerado pelo robô radar/scripts/atualizar_radar.py. Não editar à mão: para tirar um item, use 'ocultar' em fontes.json.",
  "temas": {
   "restauracao": "Restauração",
@@ -18,6 +18,84 @@
   "desmatamento": "Deforestation and fire"
  },
  "noticias": [
+  {
+   "titulo": "Quem perde quando uma floresta pública vira fumaça?",
+   "link": "https://oeco.org.br/analises/quem-perde-quando-uma-floresta-publica-vira-fumaca/",
+   "data": "2026-12-29",
+   "fonte": "oeco",
+   "fonte_nome": "((o))eco",
+   "temas": [
+    "desmatamento"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "OUT OF THIS WORLD: NOAA's most stunning satellite images of 2026",
+   "link": "https://www.noaa.gov/stories/noaas-most-stunning-satellite-images-of-2026-ext",
+   "data": "2026-12-29",
+   "fonte": "noaa",
+   "fonte_nome": "NOAA",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "na"
+  },
+  {
+   "titulo": "FTEs - Categoria 21 - Atividades sujeitas a controle e fiscalização ambiental não relacionadas no Anexo VIII da Lei nº 6.938/1981 - 21-82: Empreendimento agropecuário - exclusivo para licenciamento fe…",
+   "link": "https://www.gov.br/ibama/pt-br/servicos/cadastros/ctf/ctf-app/ftes/lista-de-todas-as-ftes/ftes-categoria-21-atividades-sujeitas-a-controle-e-fiscalizacao-ambiental-nao-relacionadas-no-anexo-viii-da-lei-no-6-938-1981-21-82-empreendimento-agropecuario-exclusivo-para-licenciamento-federal",
+   "data": "2026-12-29",
+   "fonte": "ibama",
+   "fonte_nome": "Ibama",
+   "temas": [
+    "terra"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "FTEs - Categoria 21 - Atividades sujeitas a controle e fiscalização ambiental não relacionadas no Anexo VIII da Lei nº 6.938/1981 - 21-81: Captura, coleta, manejo e transporte de fauna silvestre para…",
+   "link": "https://www.gov.br/ibama/pt-br/servicos/cadastros/ctf/ctf-app/ftes/lista-de-todas-as-ftes/ftes-categoria-21-atividades-sujeitas-a-controle-e-fiscalizacao-ambiental-nao-relacionadas-no-anexo-viii-da-lei-no-6-938-1981-21-81-captura-coleta-manejo-e-transporte-de-fauna-silvestre-para-fins-de-licenciamento-ambiental-exclusiva-para-licenciamento",
+   "data": "2026-12-29",
+   "fonte": "ibama",
+   "fonte_nome": "Ibama",
+   "temas": [
+    "terra"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Counting Down to 2027: Three",
+   "link": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-three/",
+   "data": "2026-12-29",
+   "fonte": "nasa-earth",
+   "fonte_nome": "NASA Earth",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "na"
+  },
+  {
+   "titulo": "From Acquisition to Applications: How the CSDA Program Evaluates Commercial Satellite Data",
+   "link": "https://science.nasa.gov/science-research/earth-science/from-acquisition-to-applications-how-the-csda-program-evaluates-commercial-satellite-data/",
+   "data": "2026-12-28",
+   "fonte": "nasa",
+   "fonte_nome": "NASA",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "na"
+  },
   {
    "titulo": "A materialização dos sonhos: escolhas, coragem e ação para restaurar o mundo",
    "link": "https://oeco.org.br/analises/a-materializacao-dos-sonhos-escolhas-coragem-e-acao-para-restaurar-o-mundo/",
@@ -936,19 +1014,6 @@
    "area": "br"
   },
   {
-   "titulo": "Pacto realiza capacitação de Regeneração Natural Assistida na região Nordeste",
-   "link": "https://pactomataatlantica.org.br/pacto-realiza-capacitacao-de-regeneracao-natural-assistida-na-regiao-nordeste/",
-   "data": "2026-11-25",
-   "fonte": "pacto",
-   "fonte_nome": "Pacto pela Restauração da Mata Atlântica",
-   "temas": [
-    "restauracao"
-   ],
-   "regiao": true,
-   "chamada": false,
-   "area": "br"
-  },
-  {
    "titulo": "Hurricane season wrap-up: El Nino fueled record number of Pacific storms but calmed Atlantic",
    "link": "https://www.noaa.gov/news-release/hurricane-season-wrap-up-el-nino-fueled-record-number-of-pacific-storms-but-calmed-atlantic",
    "data": "2026-11-24",
@@ -960,20 +1025,6 @@
    "regiao": false,
    "chamada": false,
    "area": "na"
-  },
-  {
-   "titulo": "Florestas que geram valor: painel debate CRA, certificação e serviços ecossistêmicos no III Seminário de Incentivos Econômicos para a Conservação da Natureza",
-   "link": "https://observatorioflorestal.org.br/florestas-que-geram-valor-painel-debate-cra-certificacao-e-servicos-ecossistemicos-no-iii-seminario-de-incentivos-economicos-para-a-conservacao-da-natureza/",
-   "data": "2026-11-19",
-   "fonte": "ocf",
-   "fonte_nome": "Observatório do Código Florestal",
-   "temas": [
-    "restauracao",
-    "car"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "br"
   },
   {
    "titulo": "New Copernicus Catalogue CSV interface",
@@ -1013,32 +1064,6 @@
    "regiao": false,
    "chamada": true,
    "area": "eu"
-  },
-  {
-   "titulo": "JRC makes climate risk data for Europe’s regions available through a single dashboard",
-   "link": "https://joint-research-centre.ec.europa.eu/jrc-news-and-updates/jrc-makes-climate-risk-data-europes-regions-available-through-single-dashboard-2026-10-30_en",
-   "data": "2026-10-29",
-   "fonte": "jrc",
-   "fonte_nome": "EU Joint Research Centre",
-   "temas": [
-    "desmatamento"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "eu"
-  },
-  {
-   "titulo": "Secretaria Estadual de Meio Ambiente lança edital de R$ 500 mil para fortalecer o turismo de observação de vida silvestre",
-   "link": "https://semas.pe.gov.br/secretaria-estadual-de-meio-ambiente-lanca-edital-de-r-500-mil-para-fortalecer-o-turismo-de-observacao-de-vida-silvestre-2/",
-   "data": "2026-10-28",
-   "fonte": "semas-pe",
-   "fonte_nome": "Semas Pernambuco",
-   "temas": [
-    "editais"
-   ],
-   "regiao": true,
-   "chamada": true,
-   "area": "br"
   }
  ],
  "editais_para_conferir": [
@@ -1484,10 +1509,6 @@
   },
   {
    "fonte": "ibama",
-   "itens": 0
-  },
-  {
-   "fonte": "fapeal",
    "itens": 2
   },
   {
@@ -1508,7 +1529,7 @@
   },
   {
    "fonte": "oeco",
-   "itens": 4
+   "itens": 2
   },
   {
    "fonte": "esa",
@@ -1536,11 +1557,11 @@
   },
   {
    "fonte": "nasa",
-   "itens": 0
+   "itens": 1
   },
   {
    "fonte": "noaa",
-   "itens": 1
+   "itens": 2
   },
   {
    "fonte": "nrcan",
@@ -1553,18 +1574,6 @@
   {
    "fonte": "eccc",
    "itens": 0
-  },
-  {
-   "fonte": "fapesb",
-   "itens": 0
-  },
-  {
-   "fonte": "sema-ba",
-   "itens": 0
-  },
-  {
-   "fonte": "secult-ba",
-   "itens": 1
   },
   {
    "fonte": "sudema-pb",
@@ -1611,31 +1620,11 @@
    "itens": 0
   },
   {
-   "fonte": "fundect",
-   "itens": 0
-  },
-  {
-   "fonte": "semadesc-ms",
-   "itens": 0
-  },
-  {
-   "fonte": "fcms",
-   "itens": 0
-  },
-  {
-   "fonte": "sead-ms",
-   "itens": 0
-  },
-  {
    "fonte": "fappr",
    "itens": 1
   },
   {
    "fonte": "iat-pr",
-   "itens": 0
-  },
-  {
-   "fonte": "cultura-pr",
    "itens": 0
   },
   {
@@ -1725,12 +1714,48 @@
  ],
  "fontes_erro": [
   {
+   "fonte": "fapeal",
+   "motivo": "URLError: <urlopen error timed out>"
+  },
+  {
+   "fonte": "fapesb",
+   "motivo": "URLError: <urlopen error timed out>"
+  },
+  {
+   "fonte": "sema-ba",
+   "motivo": "URLError: <urlopen error timed out>"
+  },
+  {
+   "fonte": "secult-ba",
+   "motivo": "URLError: <urlopen error timed out>"
+  },
+  {
    "fonte": "semas-pe",
-   "motivo": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+   "motivo": "URLError: <urlopen error timed out>"
   },
   {
    "fonte": "sas-pe",
-   "motivo": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+   "motivo": "URLError: <urlopen error timed out>"
+  },
+  {
+   "fonte": "fundect",
+   "motivo": "URLError: <urlopen error timed out>"
+  },
+  {
+   "fonte": "semadesc-ms",
+   "motivo": "URLError: <urlopen error timed out>"
+  },
+  {
+   "fonte": "fcms",
+   "motivo": "URLError: <urlopen error timed out>"
+  },
+  {
+   "fonte": "sead-ms",
+   "motivo": "URLError: <urlopen error timed out>"
+  },
+  {
+   "fonte": "cultura-pr",
+   "motivo": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)>"
   }
  ]
 }

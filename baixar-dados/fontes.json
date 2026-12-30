@@ -1,0 +1,5060 @@
+{
+ "versao_catalogo": "2026-12-29",
+ "nota": "Catálogo de fontes do plugin GEO HORUS – Dados do Brasil. Cada fonte é uma entrada; para incluir uma nova fonte basta acrescentar um bloco aqui. Endereços conferidos em 13/12/2026.",
+ "autores": {
+  "IBGE": "INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA (IBGE)",
+  "MMA": "BRASIL. Ministério do Meio Ambiente e Mudança do Clima (MMA)",
+  "ICMBio": "INSTITUTO CHICO MENDES DE CONSERVAÇÃO DA BIODIVERSIDADE (ICMBio)",
+  "INPE": "INSTITUTO NACIONAL DE PESQUISAS ESPACIAIS (INPE)",
+  "SGB": "SERVIÇO GEOLÓGICO DO BRASIL (SGB)",
+  "ANA": "AGÊNCIA NACIONAL DE ÁGUAS E SANEAMENTO BÁSICO (ANA)",
+  "ANM": "AGÊNCIA NACIONAL DE MINERAÇÃO (ANM)",
+  "DNIT": "DEPARTAMENTO NACIONAL DE INFRAESTRUTURA DE TRANSPORTES (DNIT)",
+  "FBDS": "FUNDAÇÃO BRASILEIRA PARA O DESENVOLVIMENTO SUSTENTÁVEL (FBDS)",
+  "Embrapa": "EMPRESA BRASILEIRA DE PESQUISA AGROPECUÁRIA (Embrapa)",
+  "GBIF": "GLOBAL BIODIVERSITY INFORMATION FACILITY (GBIF)",
+  "ESA": "EUROPEAN SPACE AGENCY (ESA)",
+  "Hansen": "HANSEN, M. C. et al.",
+  "Copernicus": "EUROPEAN SPACE AGENCY (ESA); COPERNICUS",
+  "Microsoft": "MICROSOFT",
+  "NASA": "NASA",
+  "USGS": "U.S. GEOLOGICAL SURVEY",
+  "JRC": "EUROPEAN COMMISSION. Joint Research Centre",
+  "JAXA": "JAPAN AEROSPACE EXPLORATION AGENCY",
+  "Esri": "ESRI; IMPACT OBSERVATORY",
+  "ESA/Copernicus": "EUROPEAN SPACE AGENCY",
+  "INPE/BDC": "INSTITUTO NACIONAL DE PESQUISAS ESPACIAIS (INPE). Brazil Data Cube",
+  "Chloris": "CHLORIS GEOSPATIAL",
+  "Impact Observatory": "IMPACT OBSERVATORY; VIZZUALITY",
+  "SEMAD/MG": "MINAS GERAIS. Secretaria de Estado de Meio Ambiente e Desenvolvimento Sustentável (SEMAD)",
+  "IEMA/ES": "ESPÍRITO SANTO. Instituto Estadual de Meio Ambiente e Recursos Hídricos (IEMA)",
+  "IJSN/ES": "INSTITUTO JONES DOS SANTOS NEVES (IJSN)",
+  "SEMAD/GO": "GOIÁS. Secretaria de Estado de Meio Ambiente e Desenvolvimento Sustentável (SEMAD)",
+  "IDR-Paraná": "INSTITUTO DE DESENVOLVIMENTO RURAL DO PARANÁ (IDR-Paraná)",
+  "IAT/PR": "PARANÁ. Instituto Água e Terra (IAT)",
+  "SDE/SC": "SANTA CATARINA. Secretaria de Estado do Desenvolvimento Econômico Sustentável (SDE)",
+  "FUNAI": "FUNDAÇÃO NACIONAL DOS POVOS INDÍGENAS (FUNAI)",
+  "INCRA": "INSTITUTO NACIONAL DE COLONIZAÇÃO E REFORMA AGRÁRIA (INCRA)",
+  "IBAMA": "INSTITUTO BRASILEIRO DO MEIO AMBIENTE E DOS RECURSOS NATURAIS RENOVÁVEIS (IBAMA)",
+  "SFB": "SERVIÇO FLORESTAL BRASILEIRO (SFB)",
+  "VIDA": "VIDA"
+ },
+ "temas": [
+  "Limites e localidades",
+  "Cidades, censo e edificações",
+  "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+  "Água",
+  "Solo, relevo e geologia",
+  "Vegetação e uso do solo",
+  "Conservação e biodiversidade",
+  "Patrimônio histórico e arqueológico",
+  "Desmatamento e fogo",
+  "Infraestrutura",
+  "Dados estaduais (órgãos dos estados)",
+  "Satélite recente (nuvem medida na sua área)",
+  "Radar (enxerga através da nuvem)",
+  "Imagens históricas",
+  "Mapas e relevo (Brasil e mundo)",
+  "NASA MODIS: vegetação, calor, água e fogo",
+  "Carbono e biodiversidade"
+ ],
+ "pacotes": [
+  {
+   "nome": "Arquitetura e urbanismo",
+   "grupo": "profissao",
+   "descricao": "Bairros, quadras, ruas, prédios, serviços, favelas, patrimônio tombado, risco e relevo da área.",
+   "ids": [
+    "ibge_municipios",
+    "ibge_setores_2022",
+    "ibge_faces_logradouro_2022",
+    "ibge_areas_urbanizadas_2022",
+    "ibge_favelas_2022",
+    "edificacoes_contornos",
+    "osm_ruas_nomes",
+    "osm_servicos",
+    "iphan_bens_materiais",
+    "sgb_risco",
+    "sgb_suscetibilidade",
+    "cop_dem30",
+    "esri_lulc_anual",
+    "s2_l2a_recente"
+   ],
+   "perguntas": [
+    {
+     "texto": "Quanto da área já é cidade e quantos prédios há?",
+     "ids": [
+      "ibge_areas_urbanizadas_2022",
+      "edificacoes_contornos",
+      "esri_lulc_anual"
+     ]
+    },
+    {
+     "texto": "Que serviços existem perto (escola, saúde, comércio)?",
+     "ids": [
+      "osm_servicos"
+     ]
+    },
+    {
+     "texto": "Há favelas ou comunidades urbanas e áreas de risco?",
+     "ids": [
+      "ibge_favelas_2022",
+      "sgb_risco",
+      "sgb_suscetibilidade"
+     ]
+    },
+    {
+     "texto": "Há patrimônio tombado na área?",
+     "ids": [
+      "iphan_bens_materiais"
+     ]
+    },
+    {
+     "texto": "O terreno é plano ou inclinado?",
+     "ids": [
+      "cop_dem30"
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Engenharia civil e obras",
+   "grupo": "profissao",
+   "descricao": "Relevo e declividade, rochas e comportamento para obras, solos, rios, risco, estradas, ferrovias, gasodutos e sítios arqueológicos.",
+   "ids": [
+    "cop_dem30",
+    "sgb_geodiversidade",
+    "sgb_litoestratigrafia_250k",
+    "ibge_pedologia",
+    "sgb_suscetibilidade",
+    "sgb_risco",
+    "ibge_drenagem",
+    "ibge_rodovias",
+    "dnit_snv",
+    "minfra_transportes",
+    "anp_infraestrutura",
+    "iphan_sitios_arqueologicos",
+    "spu_terrenos_marinha"
+   ],
+   "perguntas": [
+    {
+     "texto": "O terreno é plano ou inclinado?",
+     "ids": [
+      "cop_dem30"
+     ]
+    },
+    {
+     "texto": "Que rochas e solos há, e como se comportam em obras?",
+     "ids": [
+      "sgb_geodiversidade",
+      "sgb_litoestratigrafia_250k",
+      "ibge_pedologia"
+     ]
+    },
+    {
+     "texto": "Há risco de inundação, enxurrada ou deslizamento?",
+     "ids": [
+      "sgb_suscetibilidade",
+      "sgb_risco"
+     ]
+    },
+    {
+     "texto": "Que estradas, ferrovias e dutos passam pela área?",
+     "ids": [
+      "ibge_rodovias",
+      "dnit_snv",
+      "minfra_transportes",
+      "anp_infraestrutura"
+     ]
+    },
+    {
+     "texto": "Há sítio arqueológico ou terreno da União (marinha)?",
+     "ids": [
+      "iphan_sitios_arqueologicos",
+      "spu_terrenos_marinha"
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Agronomia e produção rural",
+   "grupo": "profissao",
+   "descricao": "Solos, aptidão agrícola, água no solo, erosão, zoneamento da cana, declividade, uso do solo, vigor da lavoura, CAR e embargos.",
+   "ids": [
+    "ibge_pedologia",
+    "embrapa_aptidao_agricola",
+    "embrapa_agua_disponivel",
+    "embrapa_erodibilidade",
+    "embrapa_zae_cana",
+    "cop_dem30",
+    "esri_lulc_anual",
+    "bdc_s2_ndvi",
+    "s2_indices_vegetacao",
+    "car_imoveis_ac",
+    "car_imoveis_al",
+    "car_imoveis_am",
+    "car_imoveis_ap",
+    "car_imoveis_ba",
+    "car_imoveis_ce",
+    "car_imoveis_df",
+    "car_imoveis_es",
+    "car_imoveis_go",
+    "car_imoveis_ma",
+    "car_imoveis_mg",
+    "car_imoveis_ms",
+    "car_imoveis_mt",
+    "car_imoveis_pa",
+    "car_imoveis_pb",
+    "car_imoveis_pe",
+    "car_imoveis_pi",
+    "car_imoveis_pr",
+    "car_imoveis_rj",
+    "car_imoveis_rn",
+    "car_imoveis_ro",
+    "car_imoveis_rr",
+    "car_imoveis_rs",
+    "car_imoveis_sc",
+    "car_imoveis_se",
+    "car_imoveis_sp",
+    "car_imoveis_to",
+    "ibama_embargos"
+   ],
+   "perguntas": [
+    {
+     "texto": "Que solos há e para que a terra serve melhor?",
+     "ids": [
+      "ibge_pedologia",
+      "embrapa_aptidao_agricola",
+      "embrapa_zae_cana"
+     ]
+    },
+    {
+     "texto": "O solo guarda água e é sujeito à erosão?",
+     "ids": [
+      "embrapa_agua_disponivel",
+      "embrapa_erodibilidade"
+     ]
+    },
+    {
+     "texto": "Quanto é plano para máquina (declividade)?",
+     "ids": [
+      "cop_dem30"
+     ]
+    },
+    {
+     "texto": "Como está o uso e o vigor da vegetação agora?",
+     "ids": [
+      "esri_lulc_anual",
+      "bdc_s2_ndvi",
+      "s2_indices_vegetacao"
+     ]
+    },
+    {
+     "texto": "Há imóvel no CAR ou embargo do IBAMA?",
+     "ids": [
+      "car_imoveis_ac",
+      "car_imoveis_al",
+      "car_imoveis_am",
+      "car_imoveis_ap",
+      "car_imoveis_ba",
+      "car_imoveis_ce",
+      "car_imoveis_df",
+      "car_imoveis_es",
+      "car_imoveis_go",
+      "car_imoveis_ma",
+      "car_imoveis_mg",
+      "car_imoveis_ms",
+      "car_imoveis_mt",
+      "car_imoveis_pa",
+      "car_imoveis_pb",
+      "car_imoveis_pe",
+      "car_imoveis_pi",
+      "car_imoveis_pr",
+      "car_imoveis_rj",
+      "car_imoveis_rn",
+      "car_imoveis_ro",
+      "car_imoveis_rr",
+      "car_imoveis_rs",
+      "car_imoveis_sc",
+      "car_imoveis_se",
+      "car_imoveis_sp",
+      "car_imoveis_to",
+      "ibama_embargos"
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Geologia e mineração",
+   "grupo": "profissao",
+   "descricao": "Rochas em várias escalas, geodiversidade, afloramentos, ocorrências minerais, processos da ANM, poços de petróleo e relevo.",
+   "ids": [
+    "ibge_geologia",
+    "sgb_litoestratigrafia",
+    "sgb_litoestratigrafia_250k",
+    "sgb_geodiversidade",
+    "sgb_afloramentos",
+    "sgb_recursos_minerais",
+    "anm_processos",
+    "anp_pocos",
+    "sgb_hidrogeologia",
+    "cop_dem30"
+   ],
+   "perguntas": [
+    {
+     "texto": "Que rochas há na área?",
+     "ids": [
+      "sgb_litoestratigrafia_250k",
+      "sgb_litoestratigrafia",
+      "ibge_geologia",
+      "sgb_geodiversidade"
+     ]
+    },
+    {
+     "texto": "Há minas, garimpos ou ocorrências minerais?",
+     "ids": [
+      "sgb_recursos_minerais",
+      "sgb_afloramentos"
+     ]
+    },
+    {
+     "texto": "Quem tem processo minerário na área?",
+     "ids": [
+      "anm_processos"
+     ]
+    },
+    {
+     "texto": "Há poços de petróleo ou gás?",
+     "ids": [
+      "anp_pocos"
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Recursos hídricos e saneamento",
+   "grupo": "profissao",
+   "descricao": "Rios, nascentes e lagos, bacias, outorgas, poços, aquíferos, inundação e relevo.",
+   "ids": [
+    "ibge_drenagem",
+    "fbds_hidrografia",
+    "osm_agua",
+    "ibge_massas_dagua",
+    "ibge_ottobacias",
+    "ana_outorgas",
+    "sgb_siagas",
+    "sgb_hidrogeologia",
+    "sgb_suscetibilidade",
+    "cop_dem30",
+    "jrc_agua"
+   ],
+   "perguntas": [
+    {
+     "texto": "Quantos km de rio e quanta água parada há?",
+     "ids": [
+      "ibge_drenagem",
+      "fbds_hidrografia",
+      "osm_agua",
+      "ibge_massas_dagua"
+     ]
+    },
+    {
+     "texto": "Em que bacia a área fica?",
+     "ids": [
+      "ibge_ottobacias"
+     ]
+    },
+    {
+     "texto": "Quem já usa água (outorgas e poços)?",
+     "ids": [
+      "ana_outorgas",
+      "sgb_siagas"
+     ]
+    },
+    {
+     "texto": "Que aquífero há embaixo e qual o potencial?",
+     "ids": [
+      "sgb_hidrogeologia"
+     ]
+    },
+    {
+     "texto": "Há risco de inundação?",
+     "ids": [
+      "sgb_suscetibilidade",
+      "jrc_agua"
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Defesa civil e riscos",
+   "grupo": "profissao",
+   "descricao": "Áreas de risco e suscetíveis, relevo, rios, moradias, favelas, população por setor e serviços (escolas e saúde).",
+   "ids": [
+    "sgb_risco",
+    "sgb_suscetibilidade",
+    "cop_dem30",
+    "ibge_drenagem",
+    "edificacoes_contornos",
+    "ibge_setores_2022",
+    "ibge_favelas_2022",
+    "osm_servicos",
+    "inpe_focos"
+   ],
+   "perguntas": [
+    {
+     "texto": "Há área de risco mapeada pelo SGB?",
+     "ids": [
+      "sgb_risco"
+     ]
+    },
+    {
+     "texto": "O que é suscetível a inundação, enxurrada e deslizamento?",
+     "ids": [
+      "sgb_suscetibilidade"
+     ]
+    },
+    {
+     "texto": "Quantas construções e favelas há?",
+     "ids": [
+      "edificacoes_contornos",
+      "ibge_favelas_2022"
+     ]
+    },
+    {
+     "texto": "Que escolas e postos de saúde podem servir de apoio?",
+     "ids": [
+      "osm_servicos"
+     ]
+    },
+    {
+     "texto": "Houve fogo recente?",
+     "ids": [
+      "inpe_focos"
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Biologia e conservação",
+   "grupo": "profissao",
+   "descricao": "Unidades de conservação, áreas prioritárias, cavernas, espécies registradas, vegetação, bioma, desmatamento e fogo.",
+   "ids": [
+    "mma_cnuc",
+    "icmbio_areas_prioritarias",
+    "icmbio_cavernas",
+    "gbif_ocorrencias",
+    "ibge_vegetacao",
+    "ibge_biomas",
+    "inpe_prodes",
+    "inpe_focos",
+    "esa_worldcover",
+    "hansen_gfc"
+   ],
+   "perguntas": [
+    {
+     "texto": "A área encosta em unidade de conservação ou área prioritária?",
+     "ids": [
+      "mma_cnuc",
+      "icmbio_areas_prioritarias"
+     ]
+    },
+    {
+     "texto": "Que vegetação e bioma há, e quanto é mata?",
+     "ids": [
+      "ibge_vegetacao",
+      "ibge_biomas",
+      "esa_worldcover"
+     ]
+    },
+    {
+     "texto": "Que espécies já foram registradas?",
+     "ids": [
+      "gbif_ocorrencias"
+     ]
+    },
+    {
+     "texto": "Houve desmatamento ou fogo?",
+     "ids": [
+      "inpe_prodes",
+      "hansen_gfc",
+      "inpe_focos"
+     ]
+    },
+    {
+     "texto": "Há cavernas?",
+     "ids": [
+      "icmbio_cavernas"
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Turismo, patrimônio e arqueologia",
+   "grupo": "profissao",
+   "descricao": "Sítios arqueológicos, bens tombados, cavernas, unidades de conservação, praias, hotéis e serviços.",
+   "ids": [
+    "iphan_sitios_arqueologicos",
+    "iphan_bens_materiais",
+    "icmbio_cavernas",
+    "mma_cnuc",
+    "spu_mangue_praia_federal",
+    "osm_servicos",
+    "osm_ruas_nomes",
+    "cop_dem30",
+    "s2_l2a_recente"
+   ],
+   "perguntas": [
+    {
+     "texto": "Há sítio arqueológico ou bem tombado?",
+     "ids": [
+      "iphan_sitios_arqueologicos",
+      "iphan_bens_materiais"
+     ]
+    },
+    {
+     "texto": "Há cavernas, unidades de conservação ou praias?",
+     "ids": [
+      "icmbio_cavernas",
+      "mma_cnuc",
+      "spu_mangue_praia_federal"
+     ]
+    },
+    {
+     "texto": "Que hotéis, restaurantes e serviços há?",
+     "ids": [
+      "osm_servicos"
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Imóveis: compra, avaliação e regularização",
+   "grupo": "profissao",
+   "descricao": "CAR, embargos, unidades de conservação, terras indígenas, quilombos, assentamentos, terrenos da União, APP, relevo e acesso.",
+   "ids": [
+    "car_imoveis_ac",
+    "car_imoveis_al",
+    "car_imoveis_am",
+    "car_imoveis_ap",
+    "car_imoveis_ba",
+    "car_imoveis_ce",
+    "car_imoveis_df",
+    "car_imoveis_es",
+    "car_imoveis_go",
+    "car_imoveis_ma",
+    "car_imoveis_mg",
+    "car_imoveis_ms",
+    "car_imoveis_mt",
+    "car_imoveis_pa",
+    "car_imoveis_pb",
+    "car_imoveis_pe",
+    "car_imoveis_pi",
+    "car_imoveis_pr",
+    "car_imoveis_rj",
+    "car_imoveis_rn",
+    "car_imoveis_ro",
+    "car_imoveis_rr",
+    "car_imoveis_rs",
+    "car_imoveis_sc",
+    "car_imoveis_se",
+    "car_imoveis_sp",
+    "car_imoveis_to",
+    "ibama_embargos",
+    "mma_cnuc",
+    "funai_terras_indigenas",
+    "incra_quilombolas",
+    "incra_assentamentos",
+    "spu_terrenos_marinha",
+    "fbds_app_uso",
+    "cop_dem30",
+    "ibge_rodovias",
+    "osm_ruas_nomes"
+   ],
+   "perguntas": [
+    {
+     "texto": "Há imóveis no CAR e sobreposição com outros?",
+     "ids": [
+      "car_imoveis_ac",
+      "car_imoveis_al",
+      "car_imoveis_am",
+      "car_imoveis_ap",
+      "car_imoveis_ba",
+      "car_imoveis_ce",
+      "car_imoveis_df",
+      "car_imoveis_es",
+      "car_imoveis_go",
+      "car_imoveis_ma",
+      "car_imoveis_mg",
+      "car_imoveis_ms",
+      "car_imoveis_mt",
+      "car_imoveis_pa",
+      "car_imoveis_pb",
+      "car_imoveis_pe",
+      "car_imoveis_pi",
+      "car_imoveis_pr",
+      "car_imoveis_rj",
+      "car_imoveis_rn",
+      "car_imoveis_ro",
+      "car_imoveis_rr",
+      "car_imoveis_rs",
+      "car_imoveis_sc",
+      "car_imoveis_se",
+      "car_imoveis_sp",
+      "car_imoveis_to"
+     ]
+    },
+    {
+     "texto": "Há embargo do IBAMA?",
+     "ids": [
+      "ibama_embargos"
+     ]
+    },
+    {
+     "texto": "Encosta em UC, terra indígena, quilombo, assentamento ou terreno da União?",
+     "ids": [
+      "mma_cnuc",
+      "funai_terras_indigenas",
+      "incra_quilombolas",
+      "incra_assentamentos",
+      "spu_terrenos_marinha"
+     ]
+    },
+    {
+     "texto": "Quanto é APP e como está o uso?",
+     "ids": [
+      "fbds_app_uso"
+     ]
+    },
+    {
+     "texto": "Como é o relevo e o acesso por estrada?",
+     "ids": [
+      "cop_dem30",
+      "ibge_rodovias",
+      "osm_ruas_nomes"
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Energia e infraestrutura",
+   "grupo": "profissao",
+   "descricao": "Linhas e usinas de energia, gasodutos, usinas de etanol, rodovias, ferrovias, portos e aeródromos, relevo e uso do solo.",
+   "ids": [
+    "ibge_energia",
+    "anp_infraestrutura",
+    "ibge_rodovias",
+    "dnit_snv",
+    "minfra_transportes",
+    "osm_ferrovias",
+    "cop_dem30",
+    "esri_lulc_anual",
+    "mma_cnuc"
+   ],
+   "perguntas": [
+    {
+     "texto": "Que linhas de energia, usinas e dutos há?",
+     "ids": [
+      "ibge_energia",
+      "anp_infraestrutura"
+     ]
+    },
+    {
+     "texto": "Que estradas, ferrovias, portos e aeródromos atendem a área?",
+     "ids": [
+      "ibge_rodovias",
+      "dnit_snv",
+      "minfra_transportes",
+      "osm_ferrovias"
+     ]
+    },
+    {
+     "texto": "O terreno e o uso ajudam ou atrapalham a obra?",
+     "ids": [
+      "cop_dem30",
+      "esri_lulc_anual",
+      "mma_cnuc"
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Ensino: aula de geografia",
+   "grupo": "profissao",
+   "descricao": "Limites, cidades, relevo, rios, bioma, vegetação, uso do solo, imagem recente e imagem antiga para comparar.",
+   "ids": [
+    "ibge_municipios",
+    "ibge_localidades",
+    "cop_dem30",
+    "ibge_drenagem",
+    "ibge_biomas",
+    "ibge_vegetacao",
+    "esri_lulc_anual",
+    "s2_l2a_recente",
+    "landsat_historico"
+   ],
+   "perguntas": [
+    {
+     "texto": "Como é o relevo e por onde correm os rios?",
+     "ids": [
+      "cop_dem30",
+      "ibge_drenagem"
+     ]
+    },
+    {
+     "texto": "Em que bioma a área fica e que vegetação tem?",
+     "ids": [
+      "ibge_biomas",
+      "ibge_vegetacao"
+     ]
+    },
+    {
+     "texto": "Como a terra é usada hoje?",
+     "ids": [
+      "esri_lulc_anual"
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Saúde pública e assistência",
+   "grupo": "profissao",
+   "descricao": "Setores do censo, favelas, construções, escolas e postos de saúde, rios, focos de fogo e calor da superfície.",
+   "ids": [
+    "ibge_setores_2022",
+    "ibge_favelas_2022",
+    "edificacoes_contornos",
+    "osm_servicos",
+    "ibge_drenagem",
+    "inpe_focos",
+    "modis_lst_8d"
+   ],
+   "perguntas": [
+    {
+     "texto": "Onde estão as moradias e as comunidades urbanas?",
+     "ids": [
+      "edificacoes_contornos",
+      "ibge_favelas_2022",
+      "ibge_setores_2022"
+     ]
+    },
+    {
+     "texto": "Que escolas, postos e hospitais há na área?",
+     "ids": [
+      "osm_servicos"
+     ]
+    },
+    {
+     "texto": "Há fogo ou calor forte na superfície?",
+     "ids": [
+      "inpe_focos",
+      "modis_lst_8d"
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "CAR, APP e marco de 2008",
+   "descricao": "Rios, nascentes e APP (FBDS), imagem do marco de 22/07/2008, imagem recente, declividade, UCs, bioma, imóveis vizinhos no CAR e embargos do IBAMA.",
+   "ids": [
+    "fbds_hidrografia",
+    "fbds_app_uso",
+    "ibge_drenagem",
+    "landsat_marco_2008",
+    "s2_l2a_recente",
+    "inpe_topodata",
+    "mma_cnuc",
+    "ibge_biomas",
+    "ibama_embargos",
+    "car_imoveis_ac",
+    "car_imoveis_al",
+    "car_imoveis_am",
+    "car_imoveis_ap",
+    "car_imoveis_ba",
+    "car_imoveis_ce",
+    "car_imoveis_df",
+    "car_imoveis_es",
+    "car_imoveis_go",
+    "car_imoveis_ma",
+    "car_imoveis_mg",
+    "car_imoveis_ms",
+    "car_imoveis_mt",
+    "car_imoveis_pa",
+    "car_imoveis_pb",
+    "car_imoveis_pe",
+    "car_imoveis_pi",
+    "car_imoveis_pr",
+    "car_imoveis_rj",
+    "car_imoveis_rn",
+    "car_imoveis_ro",
+    "car_imoveis_rr",
+    "car_imoveis_rs",
+    "car_imoveis_sc",
+    "car_imoveis_se",
+    "car_imoveis_sp",
+    "car_imoveis_to"
+   ],
+   "grupo": "tarefa",
+   "perguntas": [
+    {
+     "texto": "Quanto é APP e como está o uso?",
+     "ids": [
+      "fbds_app_uso"
+     ]
+    },
+    {
+     "texto": "O terreno é plano ou inclinado?",
+     "ids": [
+      "cop_dem30"
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Imagem de satélite mais nova",
+   "descricao": "Sentinel-2 e HLS sem nuvem na área, com NDVI, e o radar Sentinel-1 (enxerga através da nuvem).",
+   "ids": [
+    "s2_l2a_recente",
+    "hls_recente",
+    "landsat_recente",
+    "cbers_wfi_recente",
+    "s1_rtc_recente"
+   ],
+   "grupo": "tarefa"
+  },
+  {
+   "nome": "Licenciamento ambiental",
+   "descricao": "UCs, áreas prioritárias, cavernas, terras indígenas, quilombos, assentamentos, embargos, bioma, vegetação, risco geológico, desmatamento, mineração e outorgas.",
+   "ids": [
+    "mma_cnuc",
+    "icmbio_areas_prioritarias",
+    "icmbio_cavernas",
+    "ibge_biomas",
+    "ibge_vegetacao",
+    "sgb_suscetibilidade",
+    "inpe_prodes",
+    "anm_processos",
+    "ana_outorgas",
+    "funai_terras_indigenas",
+    "incra_quilombolas",
+    "incra_assentamentos",
+    "ibama_embargos",
+    "iphan_sitios_arqueologicos",
+    "iphan_bens_materiais",
+    "spu_terrenos_marinha",
+    "anp_infraestrutura"
+   ],
+   "grupo": "tarefa",
+   "perguntas": [
+    {
+     "texto": "A área encosta em unidade de conservação, área prioritária ou caverna?",
+     "ids": [
+      "mma_cnuc",
+      "icmbio_areas_prioritarias",
+      "icmbio_cavernas"
+     ]
+    },
+    {
+     "texto": "Encosta em terra indígena, quilombo ou assentamento?",
+     "ids": [
+      "funai_terras_indigenas",
+      "incra_quilombolas",
+      "incra_assentamentos"
+     ]
+    },
+    {
+     "texto": "Há embargo, desmatamento ou processo minerário?",
+     "ids": [
+      "ibama_embargos",
+      "inpe_prodes",
+      "anm_processos"
+     ]
+    },
+    {
+     "texto": "Há sítio arqueológico ou bem tombado?",
+     "ids": [
+      "iphan_sitios_arqueologicos",
+      "iphan_bens_materiais"
+     ]
+    },
+    {
+     "texto": "Que bioma e vegetação, e há risco geológico?",
+     "ids": [
+      "ibge_biomas",
+      "ibge_vegetacao",
+      "sgb_suscetibilidade"
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Relevo e água",
+   "descricao": "Modelos de relevo, declividade, rios, bacias e água superficial desde 1984.",
+   "ids": [
+    "cop_dem30",
+    "inpe_topodata",
+    "nasadem",
+    "ibge_drenagem",
+    "ibge_ottobacias",
+    "jrc_agua"
+   ],
+   "grupo": "tarefa"
+  },
+  {
+   "nome": "Uso do solo e floresta",
+   "descricao": "Uso do solo (Esri e ESA), floresta por radar (ALOS), perda florestal (Hansen) e desmatamento PRODES.",
+   "ids": [
+    "esri_lulc_anual",
+    "esa_worldcover",
+    "alos_fnf",
+    "hansen_gfc",
+    "inpe_prodes",
+    "esa_cci_lc",
+    "alos_palsar"
+   ],
+   "grupo": "tarefa"
+  },
+  {
+   "nome": "Seca, calor e fogo (NASA MODIS)",
+   "descricao": "NDVI e EVI de 16 dias, temperatura da superfície, área queimada, focos de fogo e evapotranspiração.",
+   "ids": [
+    "modis_ndvi_16d",
+    "modis_lst_8d",
+    "modis_queimadas_mes",
+    "modis_fogo_8d",
+    "modis_et_anual"
+   ],
+   "grupo": "tarefa"
+  },
+  {
+   "nome": "Carbono e restauração",
+   "descricao": "Biomassa, carbono acima e abaixo do solo, produtividade, integridade da biodiversidade e floresta por radar.",
+   "ids": [
+    "chloris_biomassa",
+    "hgb_carbono",
+    "modis_npp_anual",
+    "io_biodiversidade",
+    "alos_palsar",
+    "alos_fnf",
+    "hansen_gfc"
+   ],
+   "grupo": "tarefa"
+  },
+  {
+   "nome": "Antes e depois (imagens antigas)",
+   "descricao": "Landsat MSS dos anos 1970–80, Landsat em qualquer data, ASTER 2000–2006 e o marco de 2008.",
+   "ids": [
+    "landsat_mss",
+    "landsat_historico",
+    "aster_2000_2006",
+    "landsat_marco_2008",
+    "s2_l2a_recente"
+   ],
+   "grupo": "tarefa"
+  },
+  {
+   "nome": "Restauração e PRAD",
+   "descricao": "Índices de vegetação do Sentinel-2 (NDVI, EVI, SAVI...), marco de 2008, APP e uso (FBDS), relevo, solos, uso do solo, perda florestal e UCs.",
+   "ids": [
+    "s2_indices_vegetacao",
+    "landsat_marco_2008",
+    "fbds_app_uso",
+    "fbds_hidrografia",
+    "cop_dem30",
+    "ibge_pedologia",
+    "esri_lulc_anual",
+    "hansen_gfc",
+    "mma_cnuc"
+   ],
+   "grupo": "tarefa"
+  },
+  {
+   "nome": "Imagem de 2 metros (CBERS-4A)",
+   "descricao": "CBERS-4A WPM em cor natural com 2 m: a fusão do INPE (rápida) e a fusão feita no plugin, com falsa cor (só áreas pequenas, até 10 km de norte a sul).",
+   "ids": [
+    "bdc_cbers4a_wpm",
+    "cbers4a_wpm_fusao"
+   ],
+   "grupo": "tarefa"
+  },
+  {
+   "nome": "Bacia hidrográfica e nascentes",
+   "descricao": "Relevo (para achar nascentes e divisores), rios, bacias, lagos e açudes, poços, outorgas e água superficial desde 1984.",
+   "ids": [
+    "cop_dem30",
+    "inpe_topodata",
+    "ibge_drenagem",
+    "fbds_hidrografia",
+    "ibge_ottobacias",
+    "ibge_massas_dagua",
+    "ana_massa_dagua",
+    "sgb_siagas",
+    "ana_outorgas",
+    "jrc_agua",
+    "sgb_hidrogeologia",
+    "osm_agua"
+   ],
+   "grupo": "tarefa"
+  },
+  {
+   "nome": "Área urbana e plano diretor",
+   "descricao": "Limites, cidades, área edificada, rodovias, áreas de risco, suscetibilidade a desastres, relevo, uso do solo e imagem recente.",
+   "ids": [
+    "ibge_municipios",
+    "ibge_localidades",
+    "ibge_area_edificada",
+    "ibge_rodovias",
+    "sgb_risco",
+    "sgb_suscetibilidade",
+    "cop_dem30",
+    "esri_lulc_anual",
+    "s2_l2a_recente",
+    "edificacoes_contornos",
+    "ibge_setores_2022",
+    "ibge_faces_logradouro_2022",
+    "ibge_areas_urbanizadas_2022",
+    "ibge_favelas_2022",
+    "osm_ruas_nomes",
+    "osm_servicos",
+    "iphan_bens_materiais",
+    "sgb_geodiversidade"
+   ],
+   "grupo": "tarefa"
+  },
+  {
+   "nome": "Mineração e geologia",
+   "descricao": "Processos minerários (ANM), geologia, unidades de rocha, formas do relevo, solos, relevo e suscetibilidade a desastres.",
+   "ids": [
+    "anm_processos",
+    "ibge_geologia",
+    "sgb_litoestratigrafia",
+    "ibge_geomorfologia",
+    "ibge_pedologia",
+    "cop_dem30",
+    "sgb_suscetibilidade",
+    "sgb_recursos_minerais",
+    "sgb_litoestratigrafia_250k",
+    "sgb_afloramentos",
+    "sgb_geodiversidade",
+    "sgb_hidrogeologia",
+    "anp_pocos"
+   ],
+   "grupo": "tarefa"
+  },
+  {
+   "nome": "Agricultura e cana (vigor da lavoura)",
+   "descricao": "Índices de vegetação do Sentinel-2, cubo Landsat de 16 dias, NDVI e temperatura do MODIS, evapotranspiração, uso do solo e solos.",
+   "ids": [
+    "s2_indices_vegetacao",
+    "landsat_cubo_16d",
+    "modis_ndvi_16d",
+    "modis_lst_8d",
+    "modis_et_anual",
+    "esri_lulc_anual",
+    "ibge_pedologia",
+    "embrapa_aptidao_agricola",
+    "embrapa_zae_cana",
+    "embrapa_agua_disponivel",
+    "embrapa_erodibilidade"
+   ],
+   "grupo": "tarefa"
+  },
+  {
+   "nome": "Fogo e desmatamento",
+   "descricao": "PRODES, alertas DETER, focos de calor, área queimada e fogo do MODIS, perda florestal (Hansen) e índices do Sentinel-2 (o NBR mostra queimadas).",
+   "ids": [
+    "inpe_prodes",
+    "inpe_deter",
+    "inpe_focos",
+    "modis_queimadas_mes",
+    "modis_fogo_8d",
+    "hansen_gfc",
+    "s2_indices_vegetacao"
+   ],
+   "grupo": "tarefa"
+  }
+ ],
+ "mapas_fundo": [
+  {
+   "nome": "OpenStreetMap",
+   "url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+   "max": 19,
+   "aviso": "© colaboradores do OpenStreetMap (ODbL)."
+  },
+  {
+   "nome": "OpenTopoMap (curvas de nível)",
+   "url": "https://tile.opentopomap.org/{z}/{x}/{y}.png",
+   "max": 17,
+   "aviso": "© OpenStreetMap, SRTM; estilo OpenTopoMap (CC-BY-SA)."
+  },
+  {
+   "nome": "Sentinel-2 sem nuvem 2016 (EOX)",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+   "max": 15,
+   "aviso": "Sentinel-2 cloudless 2016 by EOX IT Services GmbH (CC BY 4.0)."
+  },
+  {
+   "nome": "Sentinel-2 sem nuvem 2024 (EOX, uso não comercial)",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/{z}/{y}/{x}.jpg",
+   "max": 15,
+   "aviso": "Sentinel-2 cloudless 2024 by EOX IT Services GmbH (CC BY-NC-SA 4.0): uso não comercial."
+  },
+  {
+   "nome": "Google Satélite",
+   "url": "https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}",
+   "max": 20,
+   "aviso": "Imagens © Google e parceiros. Acesso direto aos blocos, fora da API oficial do Google: use para ver na tela; antes de pôr em mapa entregue ao cliente, confira os termos do Google.",
+   "credito": "Imagens © Google"
+  },
+  {
+   "nome": "Google Híbrido (satélite + nomes e estradas)",
+   "url": "https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}",
+   "max": 20,
+   "aviso": "Imagens © Google e parceiros. Acesso direto aos blocos, fora da API oficial do Google: use para ver na tela; antes de pôr em mapa entregue ao cliente, confira os termos do Google.",
+   "credito": "Imagens © Google"
+  },
+  {
+   "nome": "Google Mapa (ruas)",
+   "url": "https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}",
+   "max": 20,
+   "aviso": "Imagens e mapas © Google. Acesso direto aos blocos, fora da API oficial do Google: use para ver na tela; antes de pôr em mapa entregue ao cliente, confira os termos do Google.",
+   "credito": "Mapa © Google"
+  },
+  {
+   "nome": "Google Relevo",
+   "url": "https://mt1.google.com/vt/lyrs=p&x={x}&y={y}&z={z}",
+   "max": 20,
+   "aviso": "Imagens e mapas © Google. Acesso direto aos blocos, fora da API oficial do Google: use para ver na tela; antes de pôr em mapa entregue ao cliente, confira os termos do Google.",
+   "credito": "Mapa © Google"
+  },
+  {
+   "nome": "Google só nomes e estradas (para pôr sobre imagem)",
+   "url": "https://mt1.google.com/vt/lyrs=h&x={x}&y={y}&z={z}",
+   "max": 20,
+   "aviso": "Imagens e mapas © Google. Acesso direto aos blocos, fora da API oficial do Google: use para ver na tela; antes de pôr em mapa entregue ao cliente, confira os termos do Google.",
+   "credito": "Mapa © Google"
+  },
+  {
+   "nome": "Luzes da noite 2016 (NASA Black Marble)",
+   "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_Black_Marble/default/2016-01-01/GoogleMapsCompatible_Level8/{z}/{y}/{x}.png",
+   "max": 8,
+   "aviso": "NASA Earth Observatory / GIBS: VIIRS Black Marble 2016 (uso livre, citar a NASA).",
+   "credito": "NASA Black Marble 2016 (GIBS)"
+  }
+ ],
+ "fontes": [
+  {
+   "id": "ibge_municipios",
+   "tema": "Limites e localidades",
+   "nome": "Municípios (limites) – BC250 2025",
+   "orgao": "IBGE",
+   "tipo": "wfs",
+   "url": "https://geoservicos.ibge.gov.br/geoserver/ows",
+   "camadas": [
+    "CCAR:BC250_2025_lml_municipio_a"
+   ],
+   "escala": "1:250.000",
+   "titulo": "Base Cartográfica Contínua do Brasil – BC250, versão 2025: municípios",
+   "ano": "2025",
+   "palavras": "limite municipal divisa município",
+   "descricao": "Limites municipais da Base Cartográfica Contínua 1:250.000.",
+   "adicionado": "2026-12-13",
+   "abrangencia": "brasil",
+   "pagina": "https://www.ibge.gov.br/geociencias/cartas-e-mapas/bases-cartograficas-continuas/15759-brasil.html"
+  },
+  {
+   "id": "ibge_localidades",
+   "tema": "Limites e localidades",
+   "nome": "Cidades, vilas e aglomerados rurais – BC250 2025",
+   "orgao": "IBGE",
+   "tipo": "wfs",
+   "url": "https://geoservicos.ibge.gov.br/geoserver/ows",
+   "camadas": [
+    "CCAR:BC250_2025_lml_cidade_p",
+    "CCAR:BC250_2025_lml_vila_p",
+    "CCAR:BC250_2025_lml_aglomerado_rural_p",
+    "CCAR:BC250_2025_lml_aglomerado_rural_isolado_p"
+   ],
+   "escala": "1:250.000",
+   "titulo": "Base Cartográfica Contínua do Brasil – BC250, versão 2025: localidades",
+   "ano": "2025",
+   "palavras": "cidade vila povoado sede comunidade",
+   "descricao": "Pontos de cidades, vilas e aglomerados rurais.",
+   "adicionado": "2026-12-13",
+   "abrangencia": "brasil",
+   "pagina": "https://www.ibge.gov.br/geociencias/cartas-e-mapas/bases-cartograficas-continuas/15759-brasil.html"
+  },
+  {
+   "id": "ibge_area_edificada",
+   "tema": "Limites e localidades",
+   "nome": "Áreas densamente edificadas – BC250 2025",
+   "orgao": "IBGE",
+   "tipo": "wfs",
+   "url": "https://geoservicos.ibge.gov.br/geoserver/ows",
+   "camadas": [
+    "CCAR:BC250_2025_lml_area_densamente_edificada_a"
+   ],
+   "escala": "1:250.000",
+   "titulo": "Base Cartográfica Contínua do Brasil – BC250, versão 2025: áreas densamente edificadas",
+   "ano": "2025",
+   "palavras": "mancha urbana cidade área urbana",
+   "descricao": "Manchas urbanas da BC250.",
+   "adicionado": "2026-12-13",
+   "abrangencia": "brasil",
+   "pagina": "https://www.ibge.gov.br/geociencias/cartas-e-mapas/bases-cartograficas-continuas/15759-brasil.html"
+  },
+  {
+   "id": "funai_terras_indigenas",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Terras indígenas – FUNAI",
+   "orgao": "FUNAI",
+   "tipo": "wfs",
+   "url": "https://cmr.funai.gov.br/geoserver/ows",
+   "camadas": [
+    "CMR-PUBLICO:lim_terra_indigena_a"
+   ],
+   "manter_inteiras": true,
+   "titulo": "Terras indígenas (todas as fases)",
+   "palavras": "terra indígena ti aldeia funai demarcação",
+   "descricao": "Terras indígenas inteiras que tocam a área, com fase da demarcação, etnia e superfície.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "brasil",
+   "pagina": "https://cmr.funai.gov.br/"
+  },
+  {
+   "id": "incra_assentamentos",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Assentamentos da reforma agrária – INCRA",
+   "orgao": "INCRA",
+   "tipo": "wfs",
+   "url": "https://cmr.funai.gov.br/geoserver/ows",
+   "camadas": [
+    "CMR-PUBLICO:lim_assentamento_rural_a"
+   ],
+   "manter_inteiras": true,
+   "titulo": "Projetos de assentamento (base do INCRA servida pelo Centro de Monitoramento Remoto da FUNAI)",
+   "palavras": "assentamento reforma agrária incra pa lote",
+   "descricao": "Projetos de assentamento inteiros que tocam a área. Cópia da base do INCRA mantida no servidor da FUNAI: confira a data no SIGEF/Acervo Fundiário.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "brasil",
+   "pagina": "https://cmr.funai.gov.br/"
+  },
+  {
+   "id": "incra_quilombolas",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Territórios quilombolas – INCRA",
+   "orgao": "INCRA",
+   "tipo": "wfs",
+   "url": "https://cmr.funai.gov.br/geoserver/ows",
+   "camadas": [
+    "CMR-PUBLICO:lim_quilombolas_a"
+   ],
+   "manter_inteiras": true,
+   "titulo": "Territórios quilombolas (base do INCRA servida pelo Centro de Monitoramento Remoto da FUNAI)",
+   "palavras": "quilombo quilombola comunidade tradicional incra",
+   "descricao": "Territórios quilombolas com processo no INCRA que tocam a área. Cópia mantida no servidor da FUNAI.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "brasil",
+   "pagina": "https://cmr.funai.gov.br/"
+  },
+  {
+   "id": "ibama_embargos",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Áreas embargadas – IBAMA",
+   "orgao": "IBAMA",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/SISCOM/publico/MapServer/3",
+   "manter_inteiras": true,
+   "campos": "objectid,num_tad,serie_tad,uf,municipio,nome_imovel,sit_desmatamento,tipo_area,num_auto_infracao,des_tipo_bioma,des_infracao,dat_embargo,qtd_area_desmatada,qtd_area_embargada",
+   "titulo": "Áreas embargadas pelo IBAMA (PAMGIA/SISCOM)",
+   "palavras": "embargo ibama infração desmatamento multa",
+   "descricao": "Polígonos embargados pelo IBAMA, com data, infração e área. Sem nome nem CPF/CNPJ do embargado.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "brasil",
+   "pagina": "https://pamgia.ibama.gov.br/"
+  },
+  {
+   "id": "car_imoveis_ac",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – AC",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/26",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Acre (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "AC",
+   "caixa": [
+    -74.08,
+    -11.25,
+    -66.53,
+    -7.01
+   ],
+   "pagina": "https://pamgia.ibama.gov.br/"
+  },
+  {
+   "id": "car_imoveis_al",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – AL",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/25",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Alagoas (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "AL",
+   "caixa": [
+    -38.34,
+    -10.6,
+    -35.05,
+    -8.72
+   ],
+   "pagina": "https://pamgia.ibama.gov.br/"
+  },
+  {
+   "id": "car_imoveis_am",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – AM",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/24",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Amazonas (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "AM",
+   "caixa": [
+    -73.9,
+    -9.92,
+    -56.0,
+    2.34
+   ],
+   "pagina": "https://pamgia.ibama.gov.br/"
+  },
+  {
+   "id": "car_imoveis_ap",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – AP",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/23",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Amapá (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "AP",
+   "caixa": [
+    -54.97,
+    -1.32,
+    -49.78,
+    4.61
+   ],
+   "pagina": "https://pamgia.ibama.gov.br/"
+  },
+  {
+   "id": "car_imoveis_ba",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – BA",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/22",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Bahia (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "BA",
+   "caixa": [
+    -46.66,
+    -18.44,
+    -37.24,
+    -8.45
+   ],
+   "pagina": "https://pamgia.ibama.gov.br/"
+  },
+  {
+   "id": "car_imoveis_ce",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – CE",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/21",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Ceará (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "CE",
+   "caixa": [
+    -41.51,
+    -7.96,
+    -37.15,
+    -2.7
+   ],
+   "pagina": "https://pamgia.ibama.gov.br/"
+  },
+  {
+   "id": "car_imoveis_df",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – DF",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/20",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Distrito Federal (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "DF",
+   "caixa": [
+    -48.38,
+    -16.15,
+    -47.21,
+    -15.4
+   ],
+   "pagina": "https://pamgia.ibama.gov.br/"
+  },
+  {
+   "id": "car_imoveis_es",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – ES",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/19",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Espírito Santo (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "ES",
+   "caixa": [
+    -41.97,
+    -21.4,
+    -39.57,
+    -17.79
+   ],
+   "pagina": "https://pamgia.ibama.gov.br/"
+  },
+  {
+   "id": "car_imoveis_go",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – GO",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/18",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Goiás (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "GO",
+   "caixa": [
+    -53.34,
+    -19.57,
+    -45.81,
+    -12.3
+   ],
+   "pagina": "https://pamgia.ibama.gov.br/"
+  },
+  {
+   "id": "car_imoveis_ma",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – MA",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/17",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Maranhão (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "MA",
+   "caixa": [
+    -48.86,
+    -10.36,
+    -41.7,
+    -0.95
+   ],
+   "pagina": "https://pamgia.ibama.gov.br/"
+  },
+  {
+   "id": "car_imoveis_mg",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – MG",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/16",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Minas Gerais (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "MG",
+   "caixa": [
+    -51.14,
+    -23.01,
+    -39.76,
+    -14.15
+   ],
+   "pagina": "https://pamgia.ibama.gov.br/"
+  },
+  {
+   "id": "car_imoveis_ms",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – MS",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/15",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Mato Grosso do Sul (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "MS",
+   "caixa": [
+    -58.27,
+    -24.17,
+    -50.83,
+    -17.07
+   ],
+   "pagina": "https://pamgia.ibama.gov.br/"
+  },
+  {
+   "id": "car_imoveis_mt",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – MT",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/14",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Mato Grosso (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "MT",
+   "caixa": [
+    -61.73,
+    -18.14,
+    -50.12,
+    -7.26
+   ],
+   "pagina": "https://pamgia.ibama.gov.br/"
+  },
+  {
+   "id": "car_imoveis_pa",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – PA",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/13",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Pará (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "PA",
+   "caixa": [
+    -59.0,
+    -9.94,
+    -45.96,
+    2.68
+   ],
+   "pagina": "https://pamgia.ibama.gov.br/"
+  },
+  {
+   "id": "car_imoveis_pb",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – PB",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/12",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Paraíba (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "PB",
+   "caixa": [
+    -38.87,
+    -8.4,
+    -34.7,
+    -5.93
+   ],
+   "pagina": "https://pamgia.ibama.gov.br/"
+  },
+  {
+   "id": "car_imoveis_pe",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – PE",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/11",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Pernambuco (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "PE",
+   "caixa": [
+    -41.46,
+    -9.58,
+    -34.73,
+    -7.17
+   ],
+   "pagina": "https://pamgia.ibama.gov.br/"
+  },
+  {
+   "id": "car_imoveis_pi",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – PI",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/10",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Piauí (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "PI",
+   "caixa": [
+    -46.11,
+    -11.02,
+    -40.27,
+    -2.66
+   ],
+   "pagina": "https://pamgia.ibama.gov.br/"
+  },
+  {
+   "id": "car_imoveis_pr",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – PR",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/9",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Paraná (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "PR",
+   "caixa": [
+    -54.72,
+    -26.82,
+    -48.0,
+    -22.43
+   ],
+   "pagina": "https://pamgia.ibama.gov.br/"
+  },
+  {
+   "id": "car_imoveis_rj",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – RJ",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/8",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Rio de Janeiro (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "RJ",
+   "caixa": [
+    -44.98,
+    -23.47,
+    -40.86,
+    -20.67
+   ],
+   "pagina": "https://pamgia.ibama.gov.br/"
+  },
+  {
+   "id": "car_imoveis_rn",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – RN",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/7",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Rio Grande do Norte (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "RN",
+   "caixa": [
+    -38.67,
+    -7.03,
+    -34.87,
+    -4.73
+   ],
+   "pagina": "https://pamgia.ibama.gov.br/"
+  },
+  {
+   "id": "car_imoveis_ro",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – RO",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/6",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Rondônia (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "RO",
+   "caixa": [
+    -66.91,
+    -13.79,
+    -59.68,
+    -7.88
+   ],
+   "pagina": "https://pamgia.ibama.gov.br/"
+  },
+  {
+   "id": "car_imoveis_rr",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – RR",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/5",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Roraima (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "RR",
+   "caixa": [
+    -64.91,
+    -1.68,
+    -58.8,
+    5.37
+   ],
+   "pagina": "https://pamgia.ibama.gov.br/"
+  },
+  {
+   "id": "car_imoveis_rs",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – RS",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/4",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Rio Grande do Sul (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "RS",
+   "caixa": [
+    -57.69,
+    -33.84,
+    -49.6,
+    -26.99
+   ],
+   "pagina": "https://pamgia.ibama.gov.br/"
+  },
+  {
+   "id": "car_imoveis_sc",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – SC",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/3",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Santa Catarina (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "SC",
+   "caixa": [
+    -53.94,
+    -29.46,
+    -48.27,
+    -25.88
+   ],
+   "pagina": "https://pamgia.ibama.gov.br/"
+  },
+  {
+   "id": "car_imoveis_se",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – SE",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/2",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Sergipe (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "SE",
+   "caixa": [
+    -38.34,
+    -11.67,
+    -36.3,
+    -9.41
+   ],
+   "pagina": "https://pamgia.ibama.gov.br/"
+  },
+  {
+   "id": "car_imoveis_sp",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – SP",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/1",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de São Paulo (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "SP",
+   "caixa": [
+    -53.21,
+    -25.41,
+    -44.07,
+    -19.69
+   ],
+   "pagina": "https://pamgia.ibama.gov.br/"
+  },
+  {
+   "id": "car_imoveis_to",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Imóveis do CAR – TO",
+   "orgao": "SFB",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/CAR_NACIONAL/Cadastro_Ambiental_Rural__%C3%81rea_Im%C3%B3vel_/FeatureServer/0",
+   "manter_inteiras": true,
+   "campos": "cod_imovel,ind_status_imovel,ind_tipo_imovel,nom_municipio,cod_uf,num_area_imovel,num_modulo_fiscal,dat_criacao,dat_atualizacao",
+   "titulo": "Cadastro Ambiental Rural: perímetro dos imóveis de Tocantins (cópia pública do SICAR no PAMGIA/IBAMA)",
+   "palavras": "car cadastro ambiental rural imóvel propriedade fazenda sicar",
+   "descricao": "Imóveis inteiros que tocam a área, com código do CAR, situação, tipo e área. Sem nome nem CPF do dono.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "TO",
+   "caixa": [
+    -50.84,
+    -13.57,
+    -45.6,
+    -5.07
+   ],
+   "pagina": "https://pamgia.ibama.gov.br/"
+  },
+  {
+   "id": "ibge_drenagem",
+   "tema": "Água",
+   "nome": "Rios e córregos (drenagem) – BC250 2025",
+   "orgao": "IBGE",
+   "tipo": "wfs",
+   "url": "https://geoservicos.ibge.gov.br/geoserver/ows",
+   "camadas": [
+    "CCAR:BC250_2025_hid_trecho_drenagem_l"
+   ],
+   "escala": "1:250.000",
+   "titulo": "Base Cartográfica Contínua do Brasil – BC250, versão 2025: trechos de drenagem",
+   "ano": "2025",
+   "palavras": "rio córrego riacho hidrografia drenagem app",
+   "descricao": "Trechos de drenagem com nome e regime (perene ou intermitente).",
+   "adicionado": "2026-12-13",
+   "abrangencia": "brasil",
+   "pagina": "https://www.ibge.gov.br/geociencias/cartas-e-mapas/bases-cartograficas-continuas/15759-brasil.html"
+  },
+  {
+   "id": "ibge_massas_dagua",
+   "tema": "Água",
+   "nome": "Massas d'água e áreas sujeitas a inundação – BC250 2025",
+   "orgao": "IBGE",
+   "tipo": "wfs",
+   "url": "https://geoservicos.ibge.gov.br/geoserver/ows",
+   "camadas": [
+    "CCAR:BC250_2025_hid_massa_dagua_a",
+    "CCAR:BC250_2025_hid_terreno_sujeito_inundacao_a"
+   ],
+   "escala": "1:250.000",
+   "titulo": "Base Cartográfica Contínua do Brasil – BC250, versão 2025: hidrografia",
+   "ano": "2025",
+   "palavras": "lagoa açude represa reservatório várzea inundação",
+   "descricao": "Lagoas, represas e terrenos sujeitos a inundação.",
+   "adicionado": "2026-12-13",
+   "abrangencia": "brasil",
+   "pagina": "https://www.ibge.gov.br/geociencias/cartas-e-mapas/bases-cartograficas-continuas/15759-brasil.html"
+  },
+  {
+   "id": "ibge_ottobacias",
+   "tema": "Água",
+   "nome": "Bacias hidrográficas (ottobacias níveis 4, 5 e 6)",
+   "orgao": "IBGE",
+   "tipo": "wfs",
+   "url": "https://geoservicos.ibge.gov.br/geoserver/ows",
+   "camadas": [
+    "CREN:bacias_nivel_4",
+    "CREN:bacias_nivel_5",
+    "CREN:bacias_nivel_6"
+   ],
+   "manter_inteiras": true,
+   "titulo": "Bacias hidrográficas do Brasil (ottobacias)",
+   "palavras": "bacia sub-bacia ottobacia microbacia divisor",
+   "descricao": "Ottobacias inteiras que tocam a área, com código Otto e nome do rio principal.",
+   "adicionado": "2026-12-13",
+   "abrangencia": "brasil"
+  },
+  {
+   "id": "ana_massa_dagua",
+   "tema": "Água",
+   "nome": "Massas d'água – ANA",
+   "orgao": "ANA",
+   "tipo": "arcgis",
+   "url": "https://www.snirh.gov.br/arcgis/rest/services/DADOSABERTOS/Massa_d%C3%A1gua/FeatureServer/0",
+   "titulo": "Massas d'água do Brasil",
+   "palavras": "açude lagoa reservatório espelho d'água",
+   "descricao": "Espelhos d'água mapeados pela ANA.",
+   "adicionado": "2026-12-13",
+   "abrangencia": "brasil",
+   "pagina": "https://metadados.snirh.gov.br/"
+  },
+  {
+   "id": "ana_outorgas",
+   "tema": "Água",
+   "nome": "Outorgas de água superficial (estaduais e federais)",
+   "orgao": "ANA",
+   "tipo": "arcgis",
+   "url": "https://www.snirh.gov.br/arcgis/rest/services/DADOSABERTOS/outorgas_estaduais_superficial/FeatureServer/0",
+   "urls_extras": [
+    "https://www.snirh.gov.br/arcgis/rest/services/DADOSABERTOS/outorgas_federais_superficial/FeatureServer/4"
+   ],
+   "titulo": "Outorgas de direito de uso de recursos hídricos superficiais",
+   "palavras": "outorga captação uso da água irrigação",
+   "descricao": "Pontos de captação outorgados (bases estaduais e federal reunidas pela ANA).",
+   "adicionado": "2026-12-13",
+   "abrangencia": "brasil",
+   "pagina": "https://metadados.snirh.gov.br/"
+  },
+  {
+   "id": "sgb_siagas",
+   "tema": "Água",
+   "nome": "Poços tubulares (SIAGAS)",
+   "orgao": "SGB",
+   "tipo": "wfs",
+   "url": "https://geoservicos.sgb.gov.br/geoserver/ows",
+   "camadas": [
+    "hidrogeologia:siagas"
+   ],
+   "titulo": "Sistema de Informações de Águas Subterrâneas – SIAGAS",
+   "palavras": "poço água subterrânea aquífero vazão",
+   "descricao": "Poços cadastrados no SIAGAS, com profundidade e vazão quando informadas.",
+   "adicionado": "2026-12-13",
+   "abrangencia": "brasil",
+   "pagina": "https://siagasweb.sgb.gov.br/"
+  },
+  {
+   "id": "fbds_hidrografia",
+   "tema": "Água",
+   "nome": "Hidrografia 1:25.000 por município – FBDS (nascentes, rios, massas d'água)",
+   "orgao": "FBDS",
+   "tipo": "fbds",
+   "pasta": "HIDROGRAFIA",
+   "url": "https://geo.fbds.org.br/",
+   "escala": "1:25.000",
+   "titulo": "Mapeamento em alta resolução dos biomas brasileiros: hidrografia",
+   "palavras": "nascente rio córrego app hidrografia detalhada",
+   "descricao": "Baixa o pacote de cada município que toca a área e recorta. Cobertura: municípios mapeados pela FBDS.",
+   "adicionado": "2026-12-13",
+   "abrangencia": "brasil",
+   "pagina": "https://geo.fbds.org.br/"
+  },
+  {
+   "id": "ibge_pedologia",
+   "tema": "Solo, relevo e geologia",
+   "nome": "Solos (pedologia) – IBGE BDiA",
+   "orgao": "IBGE",
+   "tipo": "wfs",
+   "wfs_versao": "1.0.0",
+   "pesado": true,
+   "url": "https://geoservicos.ibge.gov.br/geoserver/ows",
+   "camadas": [
+    "BDIA:pedo_area"
+   ],
+   "escala": "1:250.000",
+   "titulo": "Banco de Dados de Informações Ambientais – BDiA: pedologia",
+   "palavras": "solo pedologia classe de solo argissolo latossolo",
+   "descricao": "Unidades de mapeamento de solos. O servidor do IBGE costuma levar alguns minutos.",
+   "adicionado": "2026-12-13",
+   "abrangencia": "brasil",
+   "pagina": "https://www.ibge.gov.br/geociencias/informacoes-ambientais/pedologia/23382-banco-de-informacoes-ambientais.html"
+  },
+  {
+   "id": "ibge_geologia",
+   "tema": "Solo, relevo e geologia",
+   "nome": "Geologia – IBGE BDiA",
+   "orgao": "IBGE",
+   "tipo": "wfs",
+   "wfs_versao": "1.0.0",
+   "pesado": true,
+   "url": "https://geoservicos.ibge.gov.br/geoserver/ows",
+   "camadas": [
+    "BDIA:geol_area"
+   ],
+   "escala": "1:250.000",
+   "titulo": "Banco de Dados de Informações Ambientais – BDiA: geologia",
+   "palavras": "geologia litologia rocha formação",
+   "descricao": "Unidades geológicas da base contínua do IBGE.",
+   "adicionado": "2026-12-13",
+   "abrangencia": "brasil",
+   "pagina": "https://www.ibge.gov.br/geociencias/informacoes-ambientais/pedologia/23382-banco-de-informacoes-ambientais.html"
+  },
+  {
+   "id": "ibge_geomorfologia",
+   "tema": "Solo, relevo e geologia",
+   "nome": "Geomorfologia – IBGE BDiA",
+   "orgao": "IBGE",
+   "tipo": "wfs",
+   "wfs_versao": "1.0.0",
+   "pesado": true,
+   "url": "https://geoservicos.ibge.gov.br/geoserver/ows",
+   "camadas": [
+    "BDIA:geom_area"
+   ],
+   "escala": "1:250.000",
+   "titulo": "Banco de Dados de Informações Ambientais – BDiA: geomorfologia",
+   "palavras": "relevo geomorfologia tabuleiro planalto",
+   "descricao": "Unidades de relevo da base contínua do IBGE.",
+   "adicionado": "2026-12-13",
+   "abrangencia": "brasil",
+   "pagina": "https://www.ibge.gov.br/geociencias/informacoes-ambientais/pedologia/23382-banco-de-informacoes-ambientais.html"
+  },
+  {
+   "id": "sgb_litoestratigrafia",
+   "tema": "Solo, relevo e geologia",
+   "nome": "Unidades litoestratigráficas 1:1.000.000 – SGB",
+   "orgao": "SGB",
+   "tipo": "wfs",
+   "url": "https://geoservicos.sgb.gov.br/geoserver/ows",
+   "camadas": [
+    "geosgb:litoestratigrafia_1m"
+   ],
+   "escala": "1:1.000.000",
+   "titulo": "Unidades litoestratigráficas do Brasil, escala 1:1.000.000",
+   "palavras": "geologia litologia formação barreiras",
+   "descricao": "Mapa geológico ao milionésimo do SGB.",
+   "adicionado": "2026-12-13",
+   "abrangencia": "brasil",
+   "pagina": "https://geosgb.sgb.gov.br/"
+  },
+  {
+   "id": "sgb_suscetibilidade",
+   "tema": "Solo, relevo e geologia",
+   "nome": "Suscetibilidade a inundação, enxurrada e movimentos de massa – SGB",
+   "orgao": "SGB",
+   "tipo": "wfs",
+   "url": "https://geoservicos.sgb.gov.br/geoserver/ows",
+   "camadas": [
+    "gestao-territorial:suscet_inundacao",
+    "gestao-territorial:suscet_enxurrada",
+    "gestao-territorial:suscet_movimento_de_massa"
+   ],
+   "titulo": "Cartas de suscetibilidade a movimentos gravitacionais de massa e inundações",
+   "palavras": "risco inundação deslizamento enchente cheia",
+   "descricao": "Só existe para os municípios com carta publicada pelo SGB.",
+   "adicionado": "2026-12-13",
+   "abrangencia": "brasil",
+   "pagina": "https://geosgb.sgb.gov.br/"
+  },
+  {
+   "id": "sgb_risco",
+   "tema": "Solo, relevo e geologia",
+   "nome": "Setores de risco geológico – SGB",
+   "orgao": "SGB",
+   "tipo": "wfs",
+   "url": "https://geoservicos.sgb.gov.br/geoserver/ows",
+   "camadas": [
+    "gestao-territorial:risco_geologico"
+   ],
+   "titulo": "Setorização de áreas de risco geológico",
+   "palavras": "risco geológico deslizamento defesa civil",
+   "descricao": "Setores de risco alto e muito alto mapeados pelo SGB.",
+   "adicionado": "2026-12-13",
+   "abrangencia": "brasil",
+   "pagina": "https://geosgb.sgb.gov.br/"
+  },
+  {
+   "id": "embrapa_perfis_solo",
+   "tema": "Solo, relevo e geologia",
+   "nome": "Perfis de solo (banco de dados de solos) – PronaSolos",
+   "orgao": "Embrapa",
+   "tipo": "arcgis",
+   "url": "https://geoportal.sgb.gov.br/server/rest/services/pronasolos/banco_solos_embrapa/FeatureServer/0",
+   "titulo": "Banco de dados de solos (PronaSolos)",
+   "palavras": "perfil de solo análise química textura amostra",
+   "descricao": "Pontos de perfis de solo descritos e analisados, publicados no geoportal do PronaSolos.",
+   "adicionado": "2026-12-13",
+   "abrangencia": "brasil",
+   "pagina": "https://geoportal.sgb.gov.br/pronasolos/"
+  },
+  {
+   "id": "anm_processos",
+   "tema": "Solo, relevo e geologia",
+   "nome": "Processos minerários ativos – ANM (SIGMINE)",
+   "orgao": "ANM",
+   "tipo": "arcgis",
+   "url": "https://geo.anm.gov.br/arcgis/rest/services/SIGMINE/dados_anm/FeatureServer/0",
+   "manter_inteiras": true,
+   "titulo": "SIGMINE: processos minerários ativos",
+   "palavras": "mineração lavra areia argila jazida",
+   "descricao": "Polígonos dos processos minerários ativos.",
+   "adicionado": "2026-12-13",
+   "abrangencia": "brasil",
+   "pagina": "https://www.gov.br/anm/pt-br/assuntos/acesso-a-sistemas/sistema-de-informacoes-geograficas-da-mineracao-sigmine"
+  },
+  {
+   "id": "ibge_vegetacao",
+   "tema": "Vegetação e uso do solo",
+   "nome": "Vegetação – IBGE BDiA",
+   "orgao": "IBGE",
+   "tipo": "wfs",
+   "wfs_versao": "1.0.0",
+   "pesado": true,
+   "url": "https://geoservicos.ibge.gov.br/geoserver/ows",
+   "camadas": [
+    "BDIA:vege_area"
+   ],
+   "escala": "1:250.000",
+   "titulo": "Banco de Dados de Informações Ambientais – BDiA: vegetação",
+   "palavras": "vegetação fitofisionomia floresta ombrófila estacional savana estépica",
+   "descricao": "Regiões fitoecológicas e áreas antrópicas da base contínua do IBGE.",
+   "adicionado": "2026-12-13",
+   "abrangencia": "brasil",
+   "pagina": "https://www.ibge.gov.br/geociencias/informacoes-ambientais/pedologia/23382-banco-de-informacoes-ambientais.html"
+  },
+  {
+   "id": "ibge_biomas",
+   "tema": "Vegetação e uso do solo",
+   "nome": "Biomas 1:250.000",
+   "orgao": "IBGE",
+   "tipo": "wfs",
+   "url": "https://geoservicos.ibge.gov.br/geoserver/ows",
+   "camadas": [
+    "CREN:lm_bioma_250"
+   ],
+   "escala": "1:250.000",
+   "titulo": "Biomas e sistema costeiro-marinho do Brasil, escala 1:250.000",
+   "palavras": "bioma mata atlântica caatinga cerrado lei da mata atlântica",
+   "descricao": "Limite dos biomas, útil para saber qual legislação se aplica.",
+   "adicionado": "2026-12-13",
+   "abrangencia": "brasil",
+   "pagina": "https://www.ibge.gov.br/geociencias/informacoes-ambientais/vegetacao/15842-biomas.html"
+  },
+  {
+   "id": "fbds_app_uso",
+   "tema": "Vegetação e uso do solo",
+   "nome": "APP e uso do solo 1:25.000 por município – FBDS",
+   "orgao": "FBDS",
+   "tipo": "fbds",
+   "pasta": "APP|USO",
+   "url": "https://geo.fbds.org.br/",
+   "escala": "1:25.000",
+   "titulo": "Mapeamento em alta resolução dos biomas brasileiros: APP e uso do solo",
+   "palavras": "app área de preservação permanente uso do solo cobertura vegetação nativa",
+   "descricao": "APP de rios e nascentes e uso do solo (classes da FBDS) dos municípios que tocam a área.",
+   "adicionado": "2026-12-13",
+   "abrangencia": "brasil",
+   "pagina": "https://geo.fbds.org.br/"
+  },
+  {
+   "id": "mma_cnuc",
+   "tema": "Conservação e biodiversidade",
+   "nome": "Unidades de conservação – CNUC (federais, estaduais, municipais e RPPN)",
+   "orgao": "MMA",
+   "tipo": "wfs",
+   "url": "https://geoservicos.inde.gov.br/geoserver/ows",
+   "camadas": [
+    "MMA:cnuc_26_07_31"
+   ],
+   "manter_inteiras": true,
+   "titulo": "Cadastro Nacional de Unidades de Conservação – CNUC (atualização de 07/2026)",
+   "ano": "2026",
+   "palavras": "uc unidade de conservação rppn parque apa reserva",
+   "descricao": "UCs inteiras que tocam a área, com categoria, esfera e ato legal.",
+   "adicionado": "2026-12-13",
+   "abrangencia": "brasil",
+   "pagina": "https://www.gov.br/pt-br/servicos/obter-informacoes-sobre-as-unidades-de-conservacao-ambiental-nacionais"
+  },
+  {
+   "id": "icmbio_areas_prioritarias",
+   "tema": "Conservação e biodiversidade",
+   "nome": "Áreas prioritárias para a conservação (2ª atualização, todos os biomas)",
+   "orgao": "ICMBio",
+   "tipo": "wfs",
+   "url": "https://geoservicos.inde.gov.br/geoserver/ows",
+   "camadas": [
+    "ICMBio:mataatlantica_2a_atualiz",
+    "ICMBio:caatinga_2a_atualizacao",
+    "ICMBio:cerrado_pantanal_2a_atualizacao",
+    "ICMBio:amazonia_2a_atualizacao",
+    "ICMBio:pampa_2a_atualizacao",
+    "ICMBio:zcm_2a_atualiz"
+   ],
+   "titulo": "Áreas prioritárias para a conservação, uso sustentável e repartição de benefícios da biodiversidade brasileira: 2ª atualização",
+   "palavras": "área prioritária conservação biodiversidade corredor compensação",
+   "descricao": "Publicadas pelo MMA e servidas pela INDE (camadas do ICMBio).",
+   "adicionado": "2026-12-13",
+   "abrangencia": "brasil",
+   "pagina": "https://www.gov.br/mma/pt-br/assuntos/biodiversidade-e-biomas/biomas-e-ecossistemas/conservacao-1/areas-prioritarias"
+  },
+  {
+   "id": "icmbio_cavernas",
+   "tema": "Conservação e biodiversidade",
+   "nome": "Cavernas (CANIE) – ICMBio",
+   "orgao": "ICMBio",
+   "tipo": "wfs",
+   "url": "https://geoservicos.inde.gov.br/geoserver/ows",
+   "camadas": [
+    "ICMBio:canie_052026_p"
+   ],
+   "titulo": "Cadastro Nacional de Informações Espeleológicas – CANIE (05/2026)",
+   "ano": "2026",
+   "palavras": "caverna gruta cavidade espeleologia",
+   "descricao": "Cavidades naturais subterrâneas cadastradas.",
+   "adicionado": "2026-12-13",
+   "abrangencia": "brasil",
+   "pagina": "https://www.gov.br/icmbio/pt-br/assuntos/centros-de-pesquisa/cavernas/cadastro-nacional-de-informacoes-espeleologicas"
+  },
+  {
+   "id": "gbif_ocorrencias",
+   "tema": "Conservação e biodiversidade",
+   "nome": "Registros de espécies (GBIF)",
+   "orgao": "GBIF",
+   "tipo": "gbif",
+   "url": "https://api.gbif.org/v1/occurrence/search",
+   "limite": 3000,
+   "titulo": "GBIF Occurrence Search",
+   "palavras": "espécie fauna flora ocorrência biodiversidade herbário",
+   "descricao": "Até 3.000 registros com coordenadas. Cada registro traz a própria licença.",
+   "adicionado": "2026-12-13",
+   "abrangencia": "mundo",
+   "pagina": "https://www.gbif.org/"
+  },
+  {
+   "id": "inpe_prodes",
+   "tema": "Desmatamento e fogo",
+   "nome": "Desmatamento anual PRODES (todos os biomas)",
+   "orgao": "INPE",
+   "tipo": "wfs",
+   "url": "https://terrabrasilis.dpi.inpe.br/geoserver/ows",
+   "camadas": [
+    "prodes-mata-atlantica-nb:yearly_deforestation",
+    "prodes-caatinga-nb:yearly_deforestation",
+    "prodes-cerrado-nb:yearly_deforestation",
+    "prodes-legal-amz:yearly_deforestation",
+    "prodes-pampa-nb:yearly_deforestation",
+    "prodes-pantanal-nb:yearly_deforestation"
+   ],
+   "titulo": "PRODES: monitoramento do desmatamento por satélite (TerraBrasilis)",
+   "palavras": "desmatamento supressão prodes corte raso",
+   "descricao": "Polígonos de desmatamento por ano de detecção.",
+   "adicionado": "2026-12-13",
+   "abrangencia": "brasil",
+   "pagina": "https://terrabrasilis.dpi.inpe.br/"
+  },
+  {
+   "id": "inpe_deter",
+   "tema": "Desmatamento e fogo",
+   "nome": "Alertas DETER (Amazônia e Cerrado)",
+   "orgao": "INPE",
+   "tipo": "wfs",
+   "url": "https://terrabrasilis.dpi.inpe.br/geoserver/ows",
+   "camadas": [
+    "deter-amz:deter_amz",
+    "deter-cerrado-nb:deter_cerrado"
+   ],
+   "titulo": "DETER: detecção de desmatamento em tempo quase real (TerraBrasilis)",
+   "palavras": "alerta desmatamento deter degradação",
+   "descricao": "Só cobre Amazônia Legal e Cerrado.",
+   "adicionado": "2026-12-13",
+   "abrangencia": "brasil",
+   "pagina": "https://terrabrasilis.dpi.inpe.br/"
+  },
+  {
+   "id": "inpe_focos",
+   "tema": "Desmatamento e fogo",
+   "nome": "Focos de calor 2020 a 2025 (satélite de referência)",
+   "orgao": "INPE",
+   "tipo": "wfs",
+   "url": "https://terrabrasilis.dpi.inpe.br/queimadas/geoserver/ows",
+   "camadas": [
+    "dados_abertos:focos_2020_br_satref",
+    "dados_abertos:focos_2021_br_satref",
+    "dados_abertos:focos_2022_br_satref",
+    "dados_abertos:focos_2023_br_satref",
+    "dados_abertos:focos_2024_br_satref",
+    "dados_abertos:focos_2025_br_satref"
+   ],
+   "juntar": true,
+   "titulo": "Programa Queimadas: focos de calor do satélite de referência",
+   "palavras": "fogo queimada incêndio foco de calor",
+   "descricao": "Todos os anos juntos em uma camada, com data, risco de fogo e bioma.",
+   "adicionado": "2026-12-13",
+   "abrangencia": "brasil",
+   "pagina": "https://terrabrasilis.dpi.inpe.br/queimadas/portal/"
+  },
+  {
+   "id": "ibge_rodovias",
+   "tema": "Infraestrutura",
+   "nome": "Rodovias e ferrovias – BC250 2025",
+   "orgao": "IBGE",
+   "tipo": "wfs",
+   "url": "https://geoservicos.ibge.gov.br/geoserver/ows",
+   "camadas": [
+    "CCAR:BC250_2025_rod_trecho_rodoviario_l",
+    "CCAR:BC250_2025_fer_trecho_ferroviario_l"
+   ],
+   "escala": "1:250.000",
+   "titulo": "Base Cartográfica Contínua do Brasil – BC250, versão 2025: transportes",
+   "ano": "2025",
+   "palavras": "estrada rodovia ferrovia acesso",
+   "descricao": "Rodovias (com jurisdição e revestimento) e ferrovias.",
+   "adicionado": "2026-12-13",
+   "abrangencia": "brasil",
+   "pagina": "https://www.ibge.gov.br/geociencias/cartas-e-mapas/bases-cartograficas-continuas/15759-brasil.html"
+  },
+  {
+   "id": "dnit_snv",
+   "tema": "Infraestrutura",
+   "nome": "Sistema Nacional de Viação (SNV 07/2025) – DNIT",
+   "orgao": "DNIT",
+   "tipo": "wfs",
+   "url": "https://geoservicos.inde.gov.br/geoserver/ows",
+   "camadas": [
+    "DNIT:snv_202507a"
+   ],
+   "titulo": "Sistema Nacional de Viação – SNV (07/2025)",
+   "ano": "2025",
+   "palavras": "rodovia federal br snv",
+   "descricao": "Rodovias federais e estaduais coincidentes do SNV.",
+   "adicionado": "2026-12-13",
+   "abrangencia": "brasil",
+   "pagina": "https://www.gov.br/dnit/pt-br/assuntos/atlas-e-mapas/pnv-e-snv"
+  },
+  {
+   "id": "ibge_energia",
+   "tema": "Infraestrutura",
+   "nome": "Linhas de energia, dutos e usinas – BC250 2025",
+   "orgao": "IBGE",
+   "tipo": "wfs",
+   "url": "https://geoservicos.ibge.gov.br/geoserver/ows",
+   "camadas": [
+    "CCAR:BC250_2025_enc_trecho_energia_l",
+    "CCAR:BC250_2025_dut_trecho_duto_l",
+    "CCAR:BC250_2025_enc_hidreletrica_p",
+    "CCAR:BC250_2025_enc_termeletrica_p",
+    "CCAR:BC250_2025_enc_subest_transm_distrib_energia_eletrica_p"
+   ],
+   "escala": "1:250.000",
+   "titulo": "Base Cartográfica Contínua do Brasil – BC250, versão 2025: energia e dutos",
+   "ano": "2025",
+   "palavras": "linha de transmissão energia duto gasoduto subestação",
+   "descricao": "Infraestrutura de energia e dutos da BC250.",
+   "adicionado": "2026-12-13",
+   "abrangencia": "brasil",
+   "pagina": "https://www.ibge.gov.br/geociencias/cartas-e-mapas/bases-cartograficas-continuas/15759-brasil.html"
+  },
+  {
+   "id": "cop_dem30",
+   "tema": "Mapas e relevo (Brasil e mundo)",
+   "nome": "Modelo digital de superfície Copernicus 30 m",
+   "orgao": "Copernicus",
+   "tipo": "stac",
+   "url": "https://earth-search.aws.element84.com/v1",
+   "colecao": "cop-dem-glo-30",
+   "ativo": "data",
+   "modo": "mosaico",
+   "titulo": "Copernicus DEM GLO-30",
+   "palavras": "mde mds altitude relevo dem srtm curva de nível",
+   "descricao": "Modelo de superfície global de 30 m (inclui altura da vegetação e prédios).",
+   "adicionado": "2026-12-13",
+   "abrangencia": "mundo",
+   "pagina": "https://registry.opendata.aws/copernicus-dem/"
+  },
+  {
+   "id": "inpe_topodata",
+   "tema": "Mapas e relevo (Brasil e mundo)",
+   "nome": "TOPODATA: altitude e declividade (30 m)",
+   "orgao": "INPE",
+   "tipo": "stac",
+   "url": "https://data.inpe.br/bdc/stac/v1",
+   "colecao": "topodata-1",
+   "ativos": {
+    "ZN": "altitude",
+    "SN": "declividade"
+   },
+   "modo": "mosaico",
+   "titulo": "TOPODATA: banco de dados geomorfométricos do Brasil",
+   "palavras": "declividade altitude relevo app topo de morro",
+   "descricao": "Altitude (ZN) e declividade (SN) derivadas do SRTM e refinadas pelo INPE.",
+   "adicionado": "2026-12-13",
+   "abrangencia": "brasil",
+   "pagina": "https://data.inpe.br/bdc/stac/v1/collections/topodata-1"
+  },
+  {
+   "id": "esa_worldcover",
+   "tema": "Mapas e relevo (Brasil e mundo)",
+   "nome": "Cobertura da terra ESA WorldCover 2021 (10 m)",
+   "orgao": "ESA",
+   "tipo": "worldcover",
+   "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/",
+   "titulo": "ESA WorldCover 10 m 2021 v200",
+   "ano": "2022",
+   "palavras": "uso do solo cobertura da terra classificação",
+   "descricao": "Mapa global de cobertura da terra com 11 classes.",
+   "adicionado": "2026-12-13",
+   "abrangencia": "mundo",
+   "pagina": "https://esa-worldcover.org/en"
+  },
+  {
+   "id": "hansen_gfc",
+   "tema": "Mapas e relevo (Brasil e mundo)",
+   "nome": "Cobertura arbórea 2000 e ano de perda florestal (Hansen/GFW)",
+   "orgao": "Hansen",
+   "tipo": "hansen",
+   "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/",
+   "ativos": {
+    "treecover2000": "cobertura_arborea_2000",
+    "lossyear": "ano_da_perda"
+   },
+   "titulo": "Global Forest Change 2000–2024 (v1.12)",
+   "palavras": "perda florestal desmatamento cobertura arbórea global forest watch",
+   "descricao": "Percentual de copa em 2000 e ano da perda (1 = 2001 ... 24 = 2024), 30 m.",
+   "adicionado": "2026-12-13",
+   "abrangencia": "mundo",
+   "pagina": "https://glad.earthengine.app/view/global-forest-change"
+  },
+  {
+   "id": "s2_l2a_recente",
+   "tema": "Satélite recente (nuvem medida na sua área)",
+   "nome": "Sentinel-2 mais recente sem nuvem na área (10 m) + NDVI",
+   "orgao": "Copernicus",
+   "tipo": "stac",
+   "url": "https://earth-search.aws.element84.com/v1",
+   "colecao": "sentinel-2-c1-l2a",
+   "modo": "recente",
+   "titulo": "Sentinel-2 MSI Level-2A (Copernicus)",
+   "palavras": "imagem satélite sentinel cor verdadeira rgb",
+   "descricao": "Procura a cena mais nova com pouca nuvem DENTRO da sua área (pela máscara SCL de cada cena) e entrega a cor natural e o NDVI com as nuvens tiradas. Se nenhuma cena sozinha estiver limpa, junta até 8 cenas recentes: cada pixel vem da data mais nova sem nuvem.",
+   "adicionado": "2026-12-25",
+   "abrangencia": "mundo",
+   "mascara": {
+    "ativo": "scl",
+    "valores": [
+     3,
+     8,
+     9,
+     10
+    ],
+    "ignorar": [
+     0
+    ]
+   },
+   "saidas": [
+    {
+     "nome": "cor_natural",
+     "bandas": [
+      "visual"
+     ],
+     "rotulo": "Cor natural"
+    },
+    {
+     "nome": "ndvi",
+     "indice": [
+      "nir",
+      "red"
+     ],
+     "rotulo": "NDVI (vigor da vegetação)"
+    }
+   ],
+   "preencher": true,
+   "extras": [
+    {
+     "nome": "falsa_cor",
+     "bandas": [
+      "nir",
+      "red",
+      "green"
+     ],
+     "rotulo": "Falsa cor (infravermelho, vegetação em vermelho)"
+    },
+    {
+     "nome": "ndwi",
+     "indice": [
+      "green",
+      "nir"
+     ],
+     "rotulo": "NDWI (água)"
+    },
+    {
+     "nome": "ndmi",
+     "indice": [
+      "nir",
+      "swir16"
+     ],
+     "rotulo": "NDMI (umidade da vegetação)"
+    },
+    {
+     "nome": "nbr",
+     "indice": [
+      "nir",
+      "swir22"
+     ],
+     "rotulo": "NBR (área queimada)"
+    }
+   ],
+   "pagina": "https://registry.opendata.aws/sentinel-2-l2a-cogs/"
+  },
+  {
+   "tema": "Satélite recente (nuvem medida na sua área)",
+   "orgao": "Copernicus",
+   "tipo": "stac_0_5",
+   "url": "https://earth-search.aws.element84.com/v1",
+   "colecao": "sentinel-2-c1-l2a",
+   "modo": "recente",
+   "abrangencia": "mundo",
+   "mascara": {
+    "ativo": "scl",
+    "valores": [
+     3,
+     8,
+     9,
+     10
+    ],
+    "ignorar": [
+     0
+    ]
+   },
+   "id": "s2_indices_vegetacao",
+   "nome": "Sentinel-2: índices de vegetação prontos (NDVI, EVI, SAVI, MSAVI, GNDVI, NDRE, NDMI)",
+   "plugin_min": "0.5.0",
+   "preencher": true,
+   "adicionado": "2026-12-28",
+   "titulo": "Sentinel-2 L2A (Copernicus), índices de vegetação calculados da reflectância de superfície da cena mais recente sem nuvem na área",
+   "palavras": "índice vegetação ndvi evi savi msavi gndvi ndre ndmi clorofila vigor sentinel cana restauração",
+   "descricao": "Da mesma cena sem nuvem na área, sete índices de uma vez: NDVI (vigor), EVI (vigor em mata densa, satura menos), SAVI e MSAVI (corrigem o solo exposto: bons para plantio novo e restauração), GNDVI e NDRE (clorofila e nitrogênio, bons para cana) e NDMI (umidade da folha). Mais o CIgreen e a cor natural nas opções ⚙.",
+   "saidas": [
+    {
+     "nome": "ndvi",
+     "formula": "ndvi",
+     "bandas": [
+      "nir",
+      "red"
+     ],
+     "rotulo": "NDVI (vigor da vegetação)"
+    },
+    {
+     "nome": "evi",
+     "formula": "evi",
+     "bandas": [
+      "nir",
+      "red",
+      "blue"
+     ],
+     "rotulo": "EVI (vigor, satura menos em mata densa)"
+    },
+    {
+     "nome": "savi",
+     "formula": "savi",
+     "bandas": [
+      "nir",
+      "red"
+     ],
+     "rotulo": "SAVI (corrige o solo exposto, L = 0,5)"
+    },
+    {
+     "nome": "msavi",
+     "formula": "msavi",
+     "bandas": [
+      "nir",
+      "red"
+     ],
+     "rotulo": "MSAVI (solo exposto, plantio novo)"
+    },
+    {
+     "nome": "gndvi",
+     "formula": "gndvi",
+     "bandas": [
+      "nir",
+      "green"
+     ],
+     "rotulo": "GNDVI (clorofila)"
+    },
+    {
+     "nome": "ndre",
+     "formula": "ndre",
+     "bandas": [
+      "nir",
+      "rededge1"
+     ],
+     "rotulo": "NDRE (clorofila e nitrogênio, borda do vermelho)"
+    },
+    {
+     "nome": "ndmi",
+     "formula": "ndmi",
+     "bandas": [
+      "nir",
+      "swir16"
+     ],
+     "rotulo": "NDMI (umidade da vegetação)"
+    }
+   ],
+   "extras": [
+    {
+     "nome": "ci_green",
+     "formula": "ci_green",
+     "bandas": [
+      "nir",
+      "green"
+     ],
+     "rotulo": "CIgreen (índice de clorofila)",
+     "faixa": [
+      -1,
+      20
+     ]
+    },
+    {
+     "nome": "cor_natural",
+     "bandas": [
+      "visual"
+     ],
+     "rotulo": "Cor natural"
+    },
+    {
+     "nome": "nbr",
+     "formula": "nbr",
+     "bandas": [
+      "nir",
+      "swir22"
+     ],
+     "rotulo": "NBR (área queimada)"
+    }
+   ],
+   "pagina": "https://registry.opendata.aws/sentinel-2-l2a-cogs/"
+  },
+  {
+   "id": "bdc_s2_ndvi",
+   "tema": "Satélite recente (nuvem medida na sua área)",
+   "nome": "NDVI Sentinel-2 do cubo de 16 dias do INPE (10 m)",
+   "orgao": "INPE",
+   "tipo": "stac",
+   "url": "https://data.inpe.br/bdc/stac/v1",
+   "colecao": "S2-16D-2",
+   "ativo": "NDVI",
+   "modo": "recente",
+   "titulo": "Brazil Data Cube: Sentinel-2/MSI cubo de dados de 16 dias",
+   "palavras": "ndvi vigor vegetação índice data cube",
+   "descricao": "Composição de 16 dias já sem nuvens (melhor pixel), pronta para análise.",
+   "adicionado": "2026-12-13",
+   "abrangencia": "brasil",
+   "pagina": "https://data.inpe.br/bdc/stac/v1/collections/S2-16D-2"
+  },
+  {
+   "id": "bdc_cbers4a_wpm",
+   "tema": "Satélite recente (nuvem medida na sua área)",
+   "nome": "CBERS-4A WPM 2 m, cor natural (fusão do INPE)",
+   "orgao": "INPE",
+   "tipo": "stac",
+   "url": "https://data.inpe.br/bdc/stac/v1",
+   "colecao": "CB4A-WPM-PCA-FUSED-1",
+   "ativo": "tci",
+   "modo": "recente",
+   "titulo": "CBERS-4A/WPM: bandas multiespectrais e pancromática fusionadas",
+   "palavras": "cbers imagem alta resolução 2 metros",
+   "descricao": "Cena mais recente (até 400 dias) da câmera WPM do CBERS-4A já fundida pelo INPE (pancromática 2 m + cores 8 m, método PCA). Arquivo grande: para um município leva alguns minutos. Não tem índice de nuvem: confira a imagem.",
+   "dias_min": 400,
+   "pesado": true,
+   "adicionado": "2026-12-13",
+   "abrangencia": "brasil",
+   "pagina": "https://data.inpe.br/bdc/stac/v1/collections/CB4A-WPM-PCA-FUSED-1"
+  },
+  {
+   "id": "cbers4a_wpm_fusao",
+   "tema": "Satélite recente (nuvem medida na sua área)",
+   "nome": "CBERS-4A WPM 2 m com infravermelho (fusão feita no plugin)",
+   "orgao": "INPE",
+   "tipo": "stac_0_5",
+   "url": "https://data.inpe.br/bdc/stac/v1",
+   "colecao": "CB4A-WPM-L4-DN-1",
+   "modo": "recente",
+   "dias_min": 400,
+   "pesado": true,
+   "abrangencia": "brasil",
+   "plugin_min": "0.5.0",
+   "reamostrar": {
+    "BAND1": "cubic",
+    "BAND2": "cubic",
+    "BAND3": "cubic",
+    "BAND4": "cubic"
+   },
+   "saidas": [
+    {
+     "nome": "cor_natural_2m",
+     "rotulo": "Cor natural 2 m (fusão)",
+     "bandas": [
+      "BAND0",
+      "BAND1",
+      "BAND2",
+      "BAND3",
+      "BAND4"
+     ],
+     "fusao": {
+      "pan": "BAND0",
+      "media": [
+       "BAND1",
+       "BAND2",
+       "BAND3",
+       "BAND4"
+      ],
+      "cores": [
+       "BAND3",
+       "BAND2",
+       "BAND1"
+      ]
+     }
+    },
+    {
+     "nome": "falsa_cor_2m",
+     "rotulo": "Falsa cor 2 m (vegetação em vermelho)",
+     "bandas": [
+      "BAND0",
+      "BAND1",
+      "BAND2",
+      "BAND3",
+      "BAND4"
+     ],
+     "fusao": {
+      "pan": "BAND0",
+      "media": [
+       "BAND1",
+       "BAND2",
+       "BAND3",
+       "BAND4"
+      ],
+      "cores": [
+       "BAND4",
+       "BAND3",
+       "BAND2"
+      ]
+     }
+    }
+   ],
+   "extras": [
+    {
+     "nome": "pan_2m",
+     "rotulo": "Pancromática 2 m (preto e branco)",
+     "bandas": [
+      "BAND0"
+     ]
+    },
+    {
+     "nome": "ndvi_8m",
+     "rotulo": "NDVI 8 m (aproximado, sem correção atmosférica)",
+     "indice": [
+      "BAND4",
+      "BAND3"
+     ]
+    }
+   ],
+   "titulo": "CBERS-4A, câmera WPM: fusão pancromática 2 m + multiespectral 8 m (método Brovey) feita pelo plugin, com infravermelho próximo",
+   "palavras": "cbers cbers-4a wpm 2m alta resolução fusão pansharpening falsa cor infravermelho inpe",
+   "descricao": "O plugin junta a banda pancromática de 2 m com as 4 bandas coloridas de 8 m (azul, verde, vermelho e infravermelho) da cena mais recente. Sai em cor natural e em falsa cor (vegetação em vermelho), as duas com 2 m. Valores brutos do satélite (sem correção atmosférica): bom para ver e digitalizar, não para índices. Pesado: lê faixas inteiras da cena, então vale para áreas de até 10 km de norte a sul (uma fazenda, um trecho de rio). Para um município inteiro, use a fusão do INPE.",
+   "adicionado": "2026-12-28",
+   "altura_max_km": 10,
+   "pagina": "https://data.inpe.br/bdc/stac/v1/collections/CB4A-WPM-L4-DN-1"
+  },
+  {
+   "id": "hls_recente",
+   "tema": "Satélite recente (nuvem medida na sua área)",
+   "nome": "HLS: Landsat + Sentinel-2 harmonizados, mais recente sem nuvem (30 m) + NDVI",
+   "orgao": "NASA",
+   "tipo": "stac",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1",
+   "colecoes": [
+    "hls2-s30",
+    "hls2-l30"
+   ],
+   "assinar": "pc",
+   "modo": "recente",
+   "apelidos": {
+    "hls2-s30": {
+     "red": "B04",
+     "green": "B03",
+     "blue": "B02",
+     "nir": "B8A",
+     "fmask": "Fmask",
+     "swir16": "B11",
+     "swir22": "B12"
+    },
+    "hls2-l30": {
+     "red": "B04",
+     "green": "B03",
+     "blue": "B02",
+     "nir": "B05",
+     "fmask": "Fmask",
+     "swir16": "B06",
+     "swir22": "B07"
+    }
+   },
+   "mascara": {
+    "ativo": "fmask",
+    "bits": [
+     1,
+     2,
+     3
+    ],
+    "ignorar": [
+     255
+    ]
+   },
+   "saidas": [
+    {
+     "nome": "cor_natural",
+     "bandas": [
+      "red",
+      "green",
+      "blue"
+     ],
+     "rotulo": "Cor natural"
+    },
+    {
+     "nome": "ndvi",
+     "indice": [
+      "nir",
+      "red"
+     ],
+     "rotulo": "NDVI (vigor da vegetação)"
+    }
+   ],
+   "titulo": "Harmonized Landsat and Sentinel-2 (HLS) v2.0",
+   "palavras": "hls landsat sentinel harmonizado ndvi recente nuvem",
+   "abrangencia": "mundo",
+   "descricao": "Landsat 8/9 e Sentinel-2 no mesmo padrão: uma imagem nova a cada 2 ou 3 dias. Escolhe a mais nova com pouca nuvem na sua área. Servido pelo Microsoft Planetary Computer, sem cadastro. Se nenhuma cena sozinha estiver limpa, junta até 8 cenas recentes: cada pixel vem da data mais nova sem nuvem.",
+   "adicionado": "2026-12-25",
+   "preencher": true,
+   "extras": [
+    {
+     "nome": "falsa_cor",
+     "bandas": [
+      "nir",
+      "red",
+      "green"
+     ],
+     "rotulo": "Falsa cor (infravermelho, vegetação em vermelho)"
+    },
+    {
+     "nome": "ndwi",
+     "indice": [
+      "green",
+      "nir"
+     ],
+     "rotulo": "NDWI (água)"
+    },
+    {
+     "nome": "ndmi",
+     "indice": [
+      "nir",
+      "swir16"
+     ],
+     "rotulo": "NDMI (umidade da vegetação)"
+    },
+    {
+     "nome": "nbr",
+     "indice": [
+      "nir",
+      "swir22"
+     ],
+     "rotulo": "NBR (área queimada)"
+    }
+   ],
+   "pagina": "https://planetarycomputer.microsoft.com/dataset/hls2-s30"
+  },
+  {
+   "id": "landsat_recente",
+   "tema": "Satélite recente (nuvem medida na sua área)",
+   "nome": "Landsat 8/9 mais recente sem nuvem na área (30 m) + NDVI",
+   "orgao": "USGS",
+   "tipo": "stac",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1",
+   "colecao": "landsat-c2-l2",
+   "assinar": "pc",
+   "modo": "recente",
+   "plataformas": [
+    "landsat-8",
+    "landsat-9"
+   ],
+   "mascara": {
+    "ativo": "qa_pixel",
+    "bits": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "ignorar": [
+     1
+    ]
+   },
+   "saidas": [
+    {
+     "nome": "cor_natural",
+     "bandas": [
+      "red",
+      "green",
+      "blue"
+     ],
+     "rotulo": "Cor natural"
+    },
+    {
+     "nome": "ndvi",
+     "indice": [
+      "nir08",
+      "red"
+     ],
+     "rotulo": "NDVI (vigor da vegetação)"
+    }
+   ],
+   "titulo": "Landsat Collection 2 Level-2",
+   "palavras": "landsat recente ndvi reflectância",
+   "abrangencia": "mundo",
+   "descricao": "Reflectância de superfície (Coleção 2, nível 2). Nuvem e sombra medidas na sua área pela banda QA_PIXEL. Se nenhuma cena sozinha estiver limpa, junta até 8 cenas recentes: cada pixel vem da data mais nova sem nuvem.",
+   "adicionado": "2026-12-25",
+   "preencher": true,
+   "extras": [
+    {
+     "nome": "falsa_cor",
+     "bandas": [
+      "nir08",
+      "red",
+      "green"
+     ],
+     "rotulo": "Falsa cor (infravermelho, vegetação em vermelho)"
+    },
+    {
+     "nome": "ndwi",
+     "indice": [
+      "green",
+      "nir08"
+     ],
+     "rotulo": "NDWI (água)"
+    },
+    {
+     "nome": "ndmi",
+     "indice": [
+      "nir08",
+      "swir16"
+     ],
+     "rotulo": "NDMI (umidade da vegetação)"
+    },
+    {
+     "nome": "nbr",
+     "indice": [
+      "nir08",
+      "swir22"
+     ],
+     "rotulo": "NBR (área queimada)"
+    }
+   ],
+   "pagina": "https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2"
+  },
+  {
+   "id": "s1_rtc_recente",
+   "tema": "Radar (enxerga através da nuvem)",
+   "nome": "Sentinel-1 radar mais recente (VV e VH em dB), enxerga através da nuvem",
+   "orgao": "ESA/Copernicus",
+   "tipo": "stac",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1",
+   "colecao": "sentinel-1-rtc",
+   "assinar": "pc",
+   "modo": "recente",
+   "dias_min": 30,
+   "saidas": [
+    {
+     "nome": "vv_db",
+     "bandas": [
+      "vv"
+     ],
+     "db": true,
+     "rotulo": "VV em dB"
+    },
+    {
+     "nome": "vh_db",
+     "bandas": [
+      "vh"
+     ],
+     "db": true,
+     "rotulo": "VH em dB"
+    }
+   ],
+   "titulo": "Sentinel-1 Radiometrically Terrain Corrected (RTC)",
+   "palavras": "radar sar sentinel-1 nuvem chuva inverno umidade alagamento",
+   "abrangencia": "mundo",
+   "pesado": false,
+   "descricao": "Radar com correção de terreno: funciona com nuvem e chuva (inverno do Nordeste). VH ajuda a separar vegetação; VV mostra água e solo exposto.",
+   "adicionado": "2026-12-25",
+   "pagina": "https://planetarycomputer.microsoft.com/dataset/sentinel-1-rtc"
+  },
+  {
+   "id": "landsat_marco_2008",
+   "tema": "Imagens históricas",
+   "nome": "Imagem do marco do Código Florestal (perto de 22/07/2008) + NDVI",
+   "orgao": "USGS",
+   "tipo": "stac",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1",
+   "colecao": "landsat-c2-l2",
+   "assinar": "pc",
+   "modo": "data_alvo",
+   "data_alvo": "2008-07-22",
+   "janela": [
+    "2007-07-01",
+    "2009-07-31"
+   ],
+   "plataformas": [
+    "landsat-5",
+    "landsat-7"
+   ],
+   "plataformas_pref": [
+    "landsat-5",
+    "landsat-7"
+   ],
+   "mascara": {
+    "ativo": "qa_pixel",
+    "bits": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "ignorar": [
+     1
+    ]
+   },
+   "saidas": [
+    {
+     "nome": "cor_natural",
+     "bandas": [
+      "red",
+      "green",
+      "blue"
+     ],
+     "rotulo": "Cor natural"
+    },
+    {
+     "nome": "falsa_cor",
+     "bandas": [
+      "nir08",
+      "red",
+      "green"
+     ],
+     "rotulo": "Falsa cor"
+    },
+    {
+     "nome": "ndvi",
+     "indice": [
+      "nir08",
+      "red"
+     ],
+     "rotulo": "NDVI (vigor da vegetação)"
+    }
+   ],
+   "titulo": "Landsat Collection 2 Level-2 (Landsat 5 TM / Landsat 7 ETM+)",
+   "palavras": "car marco temporal 2008 código florestal área consolidada app reserva legal histórico landsat 5",
+   "abrangencia": "mundo",
+   "descricao": "Cena mais limpa na sua área o mais perto possível de 22/07/2008 (art. 3º, IV, da Lei 12.651/2012), dando preferência ao Landsat 5. Landsat 7 depois de 2003 tem listras sem dado (falha do SLC). Se nenhuma cena sozinha estiver limpa, junta até 8 cenas da janela: cada pixel vem da data mais perto do marco sem nuvem (as datas usadas vão no relatório).",
+   "adicionado": "2026-12-25",
+   "preencher": true,
+   "extras": [
+    {
+     "nome": "ndwi",
+     "indice": [
+      "green",
+      "nir08"
+     ],
+     "rotulo": "NDWI (água)"
+    },
+    {
+     "nome": "ndmi",
+     "indice": [
+      "nir08",
+      "swir16"
+     ],
+     "rotulo": "NDMI (umidade da vegetação)"
+    },
+    {
+     "nome": "nbr",
+     "indice": [
+      "nir08",
+      "swir22"
+     ],
+     "rotulo": "NBR (área queimada)"
+    }
+   ],
+   "pagina": "https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2"
+  },
+  {
+   "id": "esri_lulc_anual",
+   "tema": "Mapas e relevo (Brasil e mundo)",
+   "nome": "Uso e cobertura da terra anual 10 m (Esri / Impact Observatory, ano mais recente)",
+   "orgao": "Esri",
+   "tipo": "stac",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1",
+   "colecao": "io-lulc-annual-v02",
+   "assinar": "pc",
+   "modo": "ultimo",
+   "saidas": [
+    {
+     "nome": "",
+     "bandas": [
+      "data"
+     ],
+     "rotulo": "Imagem"
+    }
+   ],
+   "titulo": "10m Annual Land Use Land Cover (9-class) V2",
+   "palavras": "uso do solo cobertura mapa anual classes",
+   "abrangencia": "mundo",
+   "descricao": "Mapa de 9 classes (água, árvores, culturas, área construída...) do ano mais recente publicado.",
+   "adicionado": "2026-12-25",
+   "pagina": "https://planetarycomputer.microsoft.com/dataset/io-lulc-annual-v02"
+  },
+  {
+   "id": "jrc_agua",
+   "tema": "Mapas e relevo (Brasil e mundo)",
+   "nome": "Água superficial 1984–2021: frequência de ocorrência (JRC, 30 m)",
+   "orgao": "JRC",
+   "tipo": "stac",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1",
+   "colecao": "jrc-gsw",
+   "assinar": "pc",
+   "modo": "mosaico",
+   "saidas": [
+    {
+     "nome": "ocorrencia",
+     "bandas": [
+      "occurrence"
+     ],
+     "rotulo": "Ocorrência de água (%)"
+    },
+    {
+     "nome": "sazonalidade",
+     "bandas": [
+      "seasonality"
+     ],
+     "rotulo": "Meses com água por ano"
+    }
+   ],
+   "titulo": "Global Surface Water",
+   "palavras": "água açude rio lagoa várzea seca enchente histórico",
+   "abrangencia": "mundo",
+   "descricao": "Em quantos % das observações desde 1984 cada pixel teve água, e quantos meses por ano. Bom para várzea, açude e APP de reservatório.",
+   "adicionado": "2026-12-25",
+   "pagina": "https://planetarycomputer.microsoft.com/dataset/jrc-gsw"
+  },
+  {
+   "id": "nasadem",
+   "tema": "Mapas e relevo (Brasil e mundo)",
+   "nome": "Relevo NASADEM 30 m (SRTM reprocessado)",
+   "orgao": "NASA",
+   "tipo": "stac",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1",
+   "colecao": "nasadem",
+   "assinar": "pc",
+   "modo": "mosaico",
+   "saidas": [
+    {
+     "nome": "",
+     "bandas": [
+      "elevation"
+     ],
+     "rotulo": "Imagem"
+    }
+   ],
+   "titulo": "NASADEM HGT v001",
+   "palavras": "relevo altitude mde dem srtm",
+   "abrangencia": "mundo",
+   "descricao": "Versão reprocessada do SRTM (2000), com menos buracos. Compare com o Copernicus DEM.",
+   "adicionado": "2026-12-25",
+   "pagina": "https://planetarycomputer.microsoft.com/dataset/nasadem"
+  },
+  {
+   "id": "alos_fnf",
+   "tema": "Mapas e relevo (Brasil e mundo)",
+   "nome": "Floresta / não floresta por radar ALOS PALSAR (25 m, ano mais recente)",
+   "orgao": "JAXA",
+   "tipo": "stac",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1",
+   "colecao": "alos-fnf-mosaic",
+   "assinar": "pc",
+   "modo": "ultimo",
+   "saidas": [
+    {
+     "nome": "",
+     "bandas": [
+      "C"
+     ],
+     "rotulo": "Imagem"
+    }
+   ],
+   "titulo": "ALOS Forest/Non-Forest Annual Mosaic",
+   "palavras": "floresta radar palsar jaxa",
+   "abrangencia": "mundo",
+   "descricao": "Mapa anual de floresta feito com radar de banda L (passa pela nuvem).",
+   "adicionado": "2026-12-25",
+   "pagina": "https://planetarycomputer.microsoft.com/dataset/alos-fnf-mosaic"
+  },
+  {
+   "id": "cbers_wfi_recente",
+   "tema": "Satélite recente (nuvem medida na sua área)",
+   "nome": "CBERS-4, CBERS-4A e Amazonia-1 WFI mais recente (64 m) + NDVI",
+   "orgao": "INPE",
+   "tipo": "stac",
+   "url": "https://data.inpe.br/bdc/stac/v1",
+   "colecoes": [
+    "CB4A-WFI-L4-SR-1",
+    "CB4-WFI-L4-SR-1",
+    "AMZ1-WFI-L4-SR-1"
+   ],
+   "modo": "recente",
+   "saidas": [
+    {
+     "nome": "cor_natural",
+     "bandas": [
+      "red",
+      "green",
+      "blue"
+     ],
+     "rotulo": "Cor natural"
+    },
+    {
+     "nome": "ndvi",
+     "indice": [
+      "nir",
+      "red"
+     ],
+     "rotulo": "NDVI (vigor da vegetação)"
+    }
+   ],
+   "titulo": "Câmeras WFI dos satélites CBERS-4, CBERS-4A e Amazonia-1 (reflectância de superfície, Brazil Data Cube)",
+   "palavras": "cbers amazonia-1 wfi satélite brasileiro inpe recente ndvi",
+   "descricao": "Três satélites brasileiros juntos: uma imagem nova a cada poucos dias. Resolução de 64 m, boa para acompanhar grandes áreas. A nuvem não é medida na área: confira a prévia na janela de imagens.",
+   "abrangencia": "brasil",
+   "adicionado": "2026-12-26",
+   "apelidos": {
+    "CB4A-WFI-L4-SR-1": {
+     "blue": "BAND13",
+     "green": "BAND14",
+     "red": "BAND15",
+     "nir": "BAND16"
+    },
+    "CB4-WFI-L4-SR-1": {
+     "blue": "BAND13",
+     "green": "BAND14",
+     "red": "BAND15",
+     "nir": "BAND16"
+    },
+    "AMZ1-WFI-L4-SR-1": {
+     "blue": "BAND1",
+     "green": "BAND2",
+     "red": "BAND3",
+     "nir": "BAND4"
+    }
+   },
+   "extras": [
+    {
+     "nome": "falsa_cor",
+     "bandas": [
+      "nir",
+      "red",
+      "green"
+     ],
+     "rotulo": "Falsa cor"
+    },
+    {
+     "nome": "ndwi",
+     "indice": [
+      "green",
+      "nir"
+     ],
+     "rotulo": "NDWI (água)"
+    }
+   ],
+   "pagina": "https://data.inpe.br/bdc/stac/v1/collections/CB4A-WFI-L4-SR-1"
+  },
+  {
+   "id": "cbers_mux_recente",
+   "tema": "Satélite recente (nuvem medida na sua área)",
+   "nome": "CBERS-4A e CBERS-4 MUX mais recente (17–20 m) + NDVI",
+   "orgao": "INPE",
+   "tipo": "stac",
+   "url": "https://data.inpe.br/bdc/stac/v1",
+   "colecoes": [
+    "CB4A-MUX-L4-SR-1",
+    "CB4-MUX-L4-SR-1"
+   ],
+   "modo": "recente",
+   "saidas": [
+    {
+     "nome": "cor_natural",
+     "bandas": [
+      "red",
+      "green",
+      "blue"
+     ],
+     "rotulo": "Cor natural"
+    },
+    {
+     "nome": "ndvi",
+     "indice": [
+      "nir",
+      "red"
+     ],
+     "rotulo": "NDVI (vigor da vegetação)"
+    }
+   ],
+   "titulo": "Câmera MUX dos satélites CBERS-4A e CBERS-4 (reflectância de superfície, Brazil Data Cube)",
+   "palavras": "cbers mux satélite brasileiro inpe 20 metros ndvi",
+   "descricao": "Câmera multiespectral dos CBERS, com mais detalhe que a WFI. A nuvem não é medida na área: confira a prévia na janela de imagens.",
+   "abrangencia": "brasil",
+   "adicionado": "2026-12-26",
+   "apelidos": {
+    "CB4A-MUX-L4-SR-1": {
+     "blue": "BAND5",
+     "green": "BAND6",
+     "red": "BAND7",
+     "nir": "BAND8"
+    },
+    "CB4-MUX-L4-SR-1": {
+     "blue": "BAND5",
+     "green": "BAND6",
+     "red": "BAND7",
+     "nir": "BAND8"
+    }
+   },
+   "extras": [
+    {
+     "nome": "falsa_cor",
+     "bandas": [
+      "nir",
+      "red",
+      "green"
+     ],
+     "rotulo": "Falsa cor"
+    },
+    {
+     "nome": "ndwi",
+     "indice": [
+      "green",
+      "nir"
+     ],
+     "rotulo": "NDWI (água)"
+    }
+   ],
+   "pagina": "https://data.inpe.br/bdc/stac/v1/collections/CB4A-MUX-L4-SR-1"
+  },
+  {
+   "id": "s2_mosaico_brasil",
+   "tema": "Satélite recente (nuvem medida na sua área)",
+   "nome": "Mosaico Sentinel-2 do Brasil sem nuvem, trimestral (INPE, 10 m)",
+   "orgao": "INPE",
+   "tipo": "stac",
+   "url": "https://data.inpe.br/bdc/stac/v1",
+   "colecao": "mosaic-s2-brazil-3m-1",
+   "modo": "ultimo",
+   "saidas": [
+    {
+     "nome": "",
+     "bandas": [
+      "visual"
+     ],
+     "rotulo": "Cor natural"
+    }
+   ],
+   "titulo": "Mosaico trimestral Sentinel-2 do Brasil (Brazil Data Cube)",
+   "palavras": "mosaico sentinel trimestral sem nuvem brasil",
+   "descricao": "Mosaico pronto do INPE, sem nuvem, do trimestre mais recente publicado. Ótimo como imagem de fundo do projeto.",
+   "abrangencia": "brasil",
+   "adicionado": "2026-12-26",
+   "pagina": "https://data.inpe.br/bdc/stac/v1/collections/mosaic-s2-brazil-3m-1"
+  },
+  {
+   "id": "landsat_cubo_16d",
+   "tema": "Satélite recente (nuvem medida na sua área)",
+   "nome": "Landsat cubo de 16 dias do INPE (30 m) com NDVI e EVI prontos",
+   "orgao": "INPE",
+   "tipo": "stac",
+   "url": "https://data.inpe.br/bdc/stac/v1",
+   "colecao": "LANDSAT-16D-1",
+   "modo": "recente",
+   "saidas": [
+    {
+     "nome": "cor_natural",
+     "bandas": [
+      "red",
+      "green",
+      "blue"
+     ],
+     "rotulo": "Cor natural"
+    },
+    {
+     "nome": "ndvi",
+     "bandas": [
+      "NDVI"
+     ],
+     "escala": true,
+     "rotulo": "NDVI",
+     "faixa": [
+      -1,
+      1
+     ]
+    },
+    {
+     "nome": "evi",
+     "bandas": [
+      "EVI"
+     ],
+     "escala": true,
+     "rotulo": "EVI",
+     "faixa": [
+      -1,
+      1
+     ]
+    }
+   ],
+   "titulo": "Brazil Data Cube: Landsat cubo de dados de 16 dias",
+   "palavras": "landsat cubo ndvi evi 16 dias inpe",
+   "descricao": "Composição de 16 dias do Landsat 8/9 já sem nuvem (melhor pixel), com NDVI e EVI calculados pelo INPE.",
+   "abrangencia": "brasil",
+   "adicionado": "2026-12-26",
+   "dias_min": 60,
+   "pagina": "https://data.inpe.br/bdc/stac/v1/collections/LANDSAT-16D-1"
+  },
+  {
+   "id": "alos_palsar",
+   "tema": "Radar (enxerga através da nuvem)",
+   "nome": "Radar ALOS PALSAR banda L, HH e HV em dB (25 m, mosaico anual)",
+   "orgao": "JAXA",
+   "tipo": "stac",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1",
+   "colecao": "alos-palsar-mosaic",
+   "assinar": "pc",
+   "modo": "ultimo",
+   "saidas": [
+    {
+     "nome": "hh_db",
+     "bandas": [
+      "HH"
+     ],
+     "palsar_db": true,
+     "rotulo": "HH em dB"
+    },
+    {
+     "nome": "hv_db",
+     "bandas": [
+      "HV"
+     ],
+     "palsar_db": true,
+     "rotulo": "HV em dB (biomassa, floresta)"
+    }
+   ],
+   "titulo": "ALOS/ALOS-2 PALSAR/PALSAR-2 Annual Mosaic",
+   "palavras": "radar banda l palsar alos floresta biomassa desmatamento",
+   "descricao": "Radar de onda longa (banda L), que entra mais na copa que o Sentinel-1. HV é sensível à biomassa da floresta. Mosaico do ano mais recente publicado (escolha outro ano no ⚙).",
+   "abrangencia": "mundo",
+   "adicionado": "2026-12-26",
+   "pagina": "https://planetarycomputer.microsoft.com/dataset/alos-palsar-mosaic"
+  },
+  {
+   "id": "landsat_historico",
+   "tema": "Imagens históricas",
+   "nome": "Landsat em qualquer data desde 1982 (escolha a data no ⚙) + NDVI",
+   "orgao": "USGS",
+   "tipo": "stac",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1",
+   "colecao": "landsat-c2-l2",
+   "assinar": "pc",
+   "modo": "data_alvo",
+   "saidas": [
+    {
+     "nome": "cor_natural",
+     "bandas": [
+      "red",
+      "green",
+      "blue"
+     ],
+     "rotulo": "Cor natural"
+    },
+    {
+     "nome": "ndvi",
+     "indice": [
+      "nir08",
+      "red"
+     ],
+     "rotulo": "NDVI (vigor da vegetação)"
+    }
+   ],
+   "titulo": "Landsat Collection 2 Level-2 (Landsat 4, 5, 7, 8 e 9)",
+   "palavras": "landsat histórico antigo 1985 1990 2000 série temporal antes e depois",
+   "descricao": "Escolha a data no ⚙ (padrão: 01/07/1995). Busca a cena mais limpa na sua área perto dessa data e, se precisar, junta várias.",
+   "abrangencia": "mundo",
+   "adicionado": "2026-12-26",
+   "data_alvo": "1995-07-01",
+   "janela": [
+    "1982-08-22",
+    "2100-01-01"
+   ],
+   "mascara": {
+    "ativo": "qa_pixel",
+    "bits": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "ignorar": [
+     1
+    ]
+   },
+   "preencher": true,
+   "plataformas_pref": [
+    "landsat-5",
+    "landsat-8",
+    "landsat-9",
+    "landsat-7",
+    "landsat-4"
+   ],
+   "extras": [
+    {
+     "nome": "falsa_cor",
+     "bandas": [
+      "nir08",
+      "red",
+      "green"
+     ],
+     "rotulo": "Falsa cor (infravermelho, vegetação em vermelho)"
+    },
+    {
+     "nome": "ndwi",
+     "indice": [
+      "green",
+      "nir08"
+     ],
+     "rotulo": "NDWI (água)"
+    },
+    {
+     "nome": "ndmi",
+     "indice": [
+      "nir08",
+      "swir16"
+     ],
+     "rotulo": "NDMI (umidade da vegetação)"
+    },
+    {
+     "nome": "nbr",
+     "indice": [
+      "nir08",
+      "swir22"
+     ],
+     "rotulo": "NBR (área queimada)"
+    }
+   ],
+   "pagina": "https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2"
+  },
+  {
+   "id": "landsat_mss",
+   "tema": "Imagens históricas",
+   "nome": "Landsat MSS 1972–1992, as imagens mais antigas (60 m, falsa cor)",
+   "orgao": "USGS",
+   "tipo": "stac",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1",
+   "colecao": "landsat-c2-l1",
+   "assinar": "pc",
+   "modo": "data_alvo",
+   "saidas": [
+    {
+     "nome": "falsa_cor",
+     "bandas": [
+      "nir08",
+      "red",
+      "green"
+     ],
+     "rotulo": "Falsa cor"
+    }
+   ],
+   "titulo": "Landsat Collection 2 Level-1 MSS (Landsat 1 a 5)",
+   "palavras": "landsat mss 1972 1975 1980 antigo histórico",
+   "descricao": "Primeiras imagens de satélite da Terra (Landsat 1 a 5, sensor MSS). Escolha a data no ⚙ (padrão: 01/07/1980). Valores brutos (DN), sem correção atmosférica. Sem NDVI: em valores brutos ele não é comparável com o NDVI do Landsat 5/8 de hoje; use a falsa cor para ver a paisagem.",
+   "abrangencia": "mundo",
+   "adicionado": "2026-12-26",
+   "data_alvo": "1980-07-01",
+   "janela": [
+    "1972-07-25",
+    "2013-01-07"
+   ],
+   "mascara": {
+    "ativo": "qa_pixel",
+    "bits": [
+     3
+    ],
+    "ignorar": [
+     1
+    ]
+   },
+   "preencher": true,
+   "pagina": "https://planetarycomputer.microsoft.com/dataset/landsat-c2-l1"
+  },
+  {
+   "id": "aster_2000_2006",
+   "tema": "Imagens históricas",
+   "nome": "ASTER 2000–2006 (15 m, falsa cor)",
+   "orgao": "NASA",
+   "tipo": "stac",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1",
+   "colecao": "aster-l1t",
+   "assinar": "pc",
+   "modo": "data_alvo",
+   "saidas": [
+    {
+     "nome": "falsa_cor",
+     "bandas": [
+      "VNIR"
+     ],
+     "rotulo": "Falsa cor (VNIR)"
+    }
+   ],
+   "titulo": "ASTER L1T (Terra)",
+   "palavras": "aster terra 15 metros 2000 2003 2006",
+   "descricao": "Câmera japonesa no satélite Terra da NASA, com 15 m. Escolha a data no ⚙ (padrão: 01/07/2003). A nuvem não é medida na área.",
+   "abrangencia": "mundo",
+   "adicionado": "2026-12-26",
+   "data_alvo": "2003-07-01",
+   "janela": [
+    "2000-03-04",
+    "2006-12-31"
+   ],
+   "pagina": "https://planetarycomputer.microsoft.com/dataset/aster-l1t"
+  },
+  {
+   "id": "modis_ndvi_16d",
+   "tema": "NASA MODIS: vegetação, calor, água e fogo",
+   "nome": "MODIS NDVI e EVI de 16 dias (250 m), o mais recente",
+   "orgao": "NASA",
+   "tipo": "stac",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1",
+   "colecao": "modis-13Q1-061",
+   "assinar": "pc",
+   "modo": "ultimo",
+   "saidas": [
+    {
+     "nome": "ndvi",
+     "bandas": [
+      "250m_16_days_NDVI"
+     ],
+     "escala": true,
+     "nulos": [
+      -3000
+     ],
+     "rotulo": "NDVI"
+    },
+    {
+     "nome": "evi",
+     "bandas": [
+      "250m_16_days_EVI"
+     ],
+     "escala": true,
+     "nulos": [
+      -3000
+     ],
+     "rotulo": "EVI"
+    }
+   ],
+   "titulo": "MOD13Q1 v061 Vegetation Indices 16-Day 250m",
+   "palavras": "modis ndvi evi seca vigor série temporal nasa",
+   "descricao": "Índices de vegetação a cada 16 dias desde 2000. Bom para acompanhar seca e safra em áreas grandes. Escolha outro período no ⚙.",
+   "abrangencia": "mundo",
+   "adicionado": "2026-12-26",
+   "pagina": "https://planetarycomputer.microsoft.com/dataset/modis-13Q1-061"
+  },
+  {
+   "id": "modis_lst_8d",
+   "tema": "NASA MODIS: vegetação, calor, água e fogo",
+   "nome": "MODIS temperatura da superfície, dia e noite, em °C (1 km, 8 dias)",
+   "orgao": "NASA",
+   "tipo": "stac",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1",
+   "colecao": "modis-11A2-061",
+   "assinar": "pc",
+   "modo": "ultimo",
+   "saidas": [
+    {
+     "nome": "lst_dia_c",
+     "bandas": [
+      "LST_Day_1km"
+     ],
+     "escala": true,
+     "k_para_c": true,
+     "nulos": [
+      0
+     ],
+     "rotulo": "Temperatura de dia (°C)"
+    },
+    {
+     "nome": "lst_noite_c",
+     "bandas": [
+      "LST_Night_1km"
+     ],
+     "escala": true,
+     "k_para_c": true,
+     "nulos": [
+      0
+     ],
+     "rotulo": "Temperatura de noite (°C)"
+    }
+   ],
+   "titulo": "MOD11A2 v061 Land Surface Temperature 8-Day 1km",
+   "palavras": "temperatura superfície calor ilha de calor lst modis",
+   "descricao": "Temperatura da superfície do solo (não do ar), média de 8 dias, já convertida para °C.",
+   "abrangencia": "mundo",
+   "adicionado": "2026-12-26",
+   "pagina": "https://planetarycomputer.microsoft.com/dataset/modis-11A2-061"
+  },
+  {
+   "id": "modis_queimadas_mes",
+   "tema": "NASA MODIS: vegetação, calor, água e fogo",
+   "nome": "MODIS área queimada do mês (500 m), dia em que queimou",
+   "orgao": "NASA",
+   "tipo": "stac",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1",
+   "colecao": "modis-64A1-061",
+   "assinar": "pc",
+   "modo": "ultimo",
+   "saidas": [
+    {
+     "nome": "dia_queima",
+     "bandas": [
+      "Burn_Date"
+     ],
+     "rotulo": "Dia do ano em que queimou"
+    }
+   ],
+   "titulo": "MCD64A1 v061 Burned Area Monthly 500m",
+   "palavras": "queimada área queimada fogo cicatriz incêndio",
+   "descricao": "Cicatriz de fogo mapeada pela NASA, mês a mês desde 2000. Valor = dia do ano em que queimou (0 = não queimou). Escolha o mês no ⚙.",
+   "abrangencia": "mundo",
+   "adicionado": "2026-12-26",
+   "pagina": "https://planetarycomputer.microsoft.com/dataset/modis-64A1-061"
+  },
+  {
+   "id": "modis_fogo_8d",
+   "tema": "NASA MODIS: vegetação, calor, água e fogo",
+   "nome": "MODIS focos de fogo de 8 dias (1 km)",
+   "orgao": "NASA",
+   "tipo": "stac",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1",
+   "colecao": "modis-14A2-061",
+   "assinar": "pc",
+   "modo": "ultimo",
+   "saidas": [
+    {
+     "nome": "fogo",
+     "bandas": [
+      "FireMask"
+     ],
+     "rotulo": "Máscara de fogo (7 a 9 = fogo)"
+    }
+   ],
+   "titulo": "MOD14A2 v061 Thermal Anomalies/Fire 8-Day 1km",
+   "palavras": "fogo foco de calor incêndio queimada modis",
+   "descricao": "Pixels com fogo nos últimos 8 dias (classes 7, 8 e 9 = fogo de baixa, média e alta confiança).",
+   "abrangencia": "mundo",
+   "adicionado": "2026-12-26",
+   "pagina": "https://planetarycomputer.microsoft.com/dataset/modis-14A2-061"
+  },
+  {
+   "id": "modis_et_anual",
+   "tema": "NASA MODIS: vegetação, calor, água e fogo",
+   "nome": "MODIS evapotranspiração anual, real e potencial (500 m)",
+   "orgao": "NASA",
+   "tipo": "stac",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1",
+   "colecao": "modis-16A3GF-061",
+   "assinar": "pc",
+   "modo": "ultimo",
+   "saidas": [
+    {
+     "nome": "et",
+     "bandas": [
+      "ET_500m"
+     ],
+     "escala": true,
+     "nulos": [
+      65535,
+      65534,
+      65533,
+      65532,
+      65531,
+      65530,
+      65529
+     ],
+     "rotulo": "Evapotranspiração real (mm/ano)"
+    },
+    {
+     "nome": "pet",
+     "bandas": [
+      "PET_500m"
+     ],
+     "escala": true,
+     "nulos": [
+      65535,
+      65534,
+      65533,
+      65532,
+      65531,
+      65530,
+      65529
+     ],
+     "rotulo": "Evapotranspiração potencial (mm/ano)"
+    }
+   ],
+   "titulo": "MOD16A3GF v061 Net Evapotranspiration Yearly Gap-Filled 500m",
+   "palavras": "evapotranspiração água balanço hídrico irrigação",
+   "descricao": "Quanta água a vegetação e o solo devolvem à atmosfera no ano (kg/m² = mm).",
+   "abrangencia": "mundo",
+   "adicionado": "2026-12-26",
+   "pagina": "https://planetarycomputer.microsoft.com/dataset/modis-16A3GF-061"
+  },
+  {
+   "id": "modis_npp_anual",
+   "tema": "NASA MODIS: vegetação, calor, água e fogo",
+   "nome": "MODIS produtividade primária anual (NPP e GPP, 500 m)",
+   "orgao": "NASA",
+   "tipo": "stac",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1",
+   "colecao": "modis-17A3HGF-061",
+   "assinar": "pc",
+   "modo": "ultimo",
+   "saidas": [
+    {
+     "nome": "npp",
+     "bandas": [
+      "Npp_500m"
+     ],
+     "escala": true,
+     "nulos": [
+      32767,
+      32766,
+      32765,
+      32764,
+      32763,
+      32762,
+      32761
+     ],
+     "rotulo": "NPP (kg C/m²/ano)"
+    },
+    {
+     "nome": "gpp",
+     "bandas": [
+      "Gpp_500m"
+     ],
+     "escala": true,
+     "nulos": [
+      32767,
+      32766,
+      32765,
+      32764,
+      32763,
+      32762,
+      32761
+     ],
+     "rotulo": "GPP (kg C/m²/ano)"
+    }
+   ],
+   "titulo": "MOD17A3HGF v061 Net Primary Production Yearly 500m",
+   "palavras": "carbono produtividade npp gpp sequestro",
+   "descricao": "Carbono fixado pela vegetação no ano.",
+   "abrangencia": "mundo",
+   "adicionado": "2026-12-26",
+   "pagina": "https://planetarycomputer.microsoft.com/dataset/modis-17A3HGF-061"
+  },
+  {
+   "id": "modis_lai_8d",
+   "tema": "NASA MODIS: vegetação, calor, água e fogo",
+   "nome": "MODIS índice de área foliar (LAI) e FPAR de 8 dias (500 m)",
+   "orgao": "NASA",
+   "tipo": "stac",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1",
+   "colecao": "modis-15A2H-061",
+   "assinar": "pc",
+   "modo": "ultimo",
+   "saidas": [
+    {
+     "nome": "lai",
+     "bandas": [
+      "Lai_500m"
+     ],
+     "escala": true,
+     "nulos": [
+      255,
+      254,
+      253,
+      252,
+      251,
+      250,
+      249,
+      248
+     ],
+     "rotulo": "LAI (m²/m²)"
+    },
+    {
+     "nome": "fpar",
+     "bandas": [
+      "Fpar_500m"
+     ],
+     "escala": true,
+     "nulos": [
+      255,
+      254,
+      253,
+      252,
+      251,
+      250,
+      249,
+      248
+     ],
+     "rotulo": "FPAR"
+    }
+   ],
+   "titulo": "MCD15A2H v061 Leaf Area Index/FPAR 8-Day 500m",
+   "palavras": "lai área foliar copa dossel fpar",
+   "descricao": "Área de folhas por área de chão, a cada 8 dias.",
+   "abrangencia": "mundo",
+   "adicionado": "2026-12-26",
+   "pagina": "https://planetarycomputer.microsoft.com/dataset/modis-15A2H-061"
+  },
+  {
+   "id": "cop_dem90",
+   "tema": "Mapas e relevo (Brasil e mundo)",
+   "nome": "Modelo digital de superfície Copernicus 90 m",
+   "orgao": "Copernicus",
+   "tipo": "stac",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1",
+   "colecao": "cop-dem-glo-90",
+   "assinar": "pc",
+   "modo": "mosaico",
+   "saidas": [
+    {
+     "nome": "",
+     "bandas": [
+      "data"
+     ],
+     "rotulo": "Altitude (m)"
+    }
+   ],
+   "titulo": "Copernicus DEM GLO-90",
+   "palavras": "mde altitude relevo 90 metros bacia grande",
+   "descricao": "Versão leve (90 m) do Copernicus DEM, boa para bacias e regiões grandes.",
+   "abrangencia": "mundo",
+   "adicionado": "2026-12-26",
+   "pagina": "https://planetarycomputer.microsoft.com/dataset/cop-dem-glo-90"
+  },
+  {
+   "id": "alos_aw3d30",
+   "tema": "Mapas e relevo (Brasil e mundo)",
+   "nome": "Modelo digital de superfície ALOS AW3D30 (30 m)",
+   "orgao": "JAXA",
+   "tipo": "stac",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1",
+   "colecao": "alos-dem",
+   "assinar": "pc",
+   "modo": "mosaico",
+   "saidas": [
+    {
+     "nome": "",
+     "bandas": [
+      "data"
+     ],
+     "rotulo": "Altitude (m)"
+    }
+   ],
+   "titulo": "ALOS World 3D-30m (AW3D30)",
+   "palavras": "mde altitude relevo alos jaxa",
+   "descricao": "Modelo de superfície de 30 m feito com o estéreo do satélite ALOS. Compare com o Copernicus e o NASADEM.",
+   "abrangencia": "mundo",
+   "adicionado": "2026-12-26",
+   "pagina": "https://planetarycomputer.microsoft.com/dataset/alos-dem"
+  },
+  {
+   "id": "esa_cci_lc",
+   "tema": "Mapas e relevo (Brasil e mundo)",
+   "nome": "Cobertura da terra ESA CCI anual 1992–2020 (300 m)",
+   "orgao": "ESA",
+   "tipo": "stac",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1",
+   "colecao": "esa-cci-lc",
+   "assinar": "pc",
+   "modo": "ultimo",
+   "saidas": [
+    {
+     "nome": "",
+     "bandas": [
+      "lccs_class"
+     ],
+     "rotulo": "Classe de cobertura"
+    }
+   ],
+   "titulo": "ESA Climate Change Initiative Land Cover",
+   "palavras": "uso do solo histórico 1992 2000 2010 mudança cobertura",
+   "descricao": "Mapa anual de cobertura da terra desde 1992. Escolha o ano no ⚙ (padrão: o mais recente, 2020).",
+   "abrangencia": "mundo",
+   "adicionado": "2026-12-26",
+   "pagina": "https://planetarycomputer.microsoft.com/dataset/esa-cci-lc"
+  },
+  {
+   "id": "chloris_biomassa",
+   "tema": "Carbono e biodiversidade",
+   "nome": "Biomassa acima do solo 2003–2019 (Chloris, 4,6 km)",
+   "orgao": "Chloris",
+   "tipo": "stac",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1",
+   "colecao": "chloris-biomass",
+   "assinar": "pc",
+   "modo": "ultimo",
+   "saidas": [
+    {
+     "nome": "biomassa",
+     "bandas": [
+      "biomass"
+     ],
+     "rotulo": "Biomassa lenhosa no pixel (t)"
+    },
+    {
+     "nome": "mudanca",
+     "bandas": [
+      "biomass_change"
+     ],
+     "rotulo": "Mudança no ano (t)"
+    }
+   ],
+   "titulo": "Chloris Global Biomass 2003–2019",
+   "palavras": "biomassa carbono floresta estoque",
+   "descricao": "Biomassa lenhosa acima do solo por ano, em toneladas por pixel de cerca de 4,6 km (não é t/ha). Resolução grosseira: use para região, não para imóvel. Escolha o ano no ⚙. Licença CC BY-NC-SA 4.0: só uso não comercial.",
+   "abrangencia": "mundo",
+   "adicionado": "2026-12-26",
+   "pagina": "https://planetarycomputer.microsoft.com/dataset/chloris-biomass"
+  },
+  {
+   "id": "hgb_carbono",
+   "tema": "Carbono e biodiversidade",
+   "nome": "Carbono na biomassa, acima e abaixo do solo, 2010 (300 m)",
+   "orgao": "NASA",
+   "tipo": "stac",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1",
+   "colecao": "hgb",
+   "assinar": "pc",
+   "modo": "mosaico",
+   "saidas": [
+    {
+     "nome": "acima",
+     "bandas": [
+      "aboveground"
+     ],
+     "rotulo": "Carbono acima do solo"
+    },
+    {
+     "nome": "abaixo",
+     "bandas": [
+      "belowground"
+     ],
+     "rotulo": "Carbono abaixo do solo"
+    }
+   ],
+   "titulo": "Harmonized Global Biomass (Spawn et al., 2020)",
+   "palavras": "carbono biomassa raiz estoque crédito de carbono",
+   "descricao": "Densidade de carbono na biomassa em 2010, acima e abaixo do solo (lenhosa, campo e cultivo). ⚠️ Confira a unidade e a escala dos valores na documentação da fonte (Spawn et al., 2020) antes de calcular estoque.",
+   "abrangencia": "mundo",
+   "adicionado": "2026-12-26",
+   "pagina": "https://planetarycomputer.microsoft.com/dataset/hgb"
+  },
+  {
+   "id": "io_biodiversidade",
+   "tema": "Carbono e biodiversidade",
+   "nome": "Integridade da biodiversidade 2017–2020 (100 m)",
+   "orgao": "Impact Observatory",
+   "tipo": "stac",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1",
+   "colecao": "io-biodiversity",
+   "assinar": "pc",
+   "modo": "ultimo",
+   "saidas": [
+    {
+     "nome": "",
+     "bandas": [
+      "data"
+     ],
+     "rotulo": "Integridade (0 a 1)"
+    }
+   ],
+   "titulo": "Biodiversity Intactness (Impact Observatory / Vizzuality)",
+   "palavras": "biodiversidade integridade fragmentação conservação",
+   "descricao": "Quanto da biodiversidade original ainda resta em cada pixel (0 a 1).",
+   "abrangencia": "mundo",
+   "adicionado": "2026-12-26",
+   "pagina": "https://planetarycomputer.microsoft.com/dataset/io-biodiversity"
+  },
+  {
+   "id": "mg_ucs_estaduais",
+   "tema": "Dados estaduais (órgãos dos estados)",
+   "nome": "Unidades de conservação estaduais – MG",
+   "orgao": "SEMAD/MG",
+   "tipo": "wfs",
+   "url": "https://geoserver.meioambiente.mg.gov.br/ows",
+   "camadas": [
+    "IDE:ide_2010_mg_unidades_conservacao_estaduais_pol"
+   ],
+   "titulo": "Unidades de conservação (UCs) estaduais de Minas Gerais – IDE-Sisema",
+   "palavras": "uc unidade conservação parque estadual minas",
+   "descricao": "UCs estaduais inteiras que tocam a área (IEF).",
+   "adicionado": "2026-12-27",
+   "abrangencia": "MG",
+   "caixa": [
+    -51.05,
+    -22.93,
+    -39.85,
+    -14.23
+   ],
+   "manter_inteiras": true,
+   "pagina": "https://idesisema.meioambiente.mg.gov.br/"
+  },
+  {
+   "id": "mg_mata_atlantica_2019",
+   "tema": "Dados estaduais (órgãos dos estados)",
+   "nome": "Cobertura vegetal da Mata Atlântica 2019 – MG",
+   "orgao": "SEMAD/MG",
+   "tipo": "wfs",
+   "url": "https://geoserver.meioambiente.mg.gov.br/ows",
+   "camadas": [
+    "IDE:ide_0301_mg_cobertura_mata_atlantica_2019_lote1_pol",
+    "IDE:ide_0301_mg_cobertura_mata_atlantica_2019_lote2_pol",
+    "IDE:ide_0301_mg_cobertura_mata_atlantica_2019_lote3_pol"
+   ],
+   "titulo": "Cobertura vegetal da Mata Atlântica (2019) – IDE-Sisema",
+   "palavras": "vegetação mata atlântica cobertura remanescente minas",
+   "descricao": "Mapeamento da vegetação da Mata Atlântica mineira (3 lotes juntos).",
+   "adicionado": "2026-12-27",
+   "abrangencia": "MG",
+   "caixa": [
+    -51.05,
+    -22.93,
+    -39.85,
+    -14.23
+   ],
+   "juntar": true,
+   "pesado": true,
+   "pagina": "https://idesisema.meioambiente.mg.gov.br/"
+  },
+  {
+   "id": "mg_outorgas",
+   "tema": "Dados estaduais (órgãos dos estados)",
+   "nome": "Outorgas de uso da água (estaduais) – MG",
+   "orgao": "SEMAD/MG",
+   "tipo": "wfs",
+   "url": "https://geoserver.meioambiente.mg.gov.br/ows",
+   "camadas": [
+    "IDE:ide_2103_mg_outorgas_uso_recursos_hidricos_pto"
+   ],
+   "titulo": "Outorgas de direito de uso de recursos hídricos – IDE-Sisema",
+   "palavras": "outorga água captação poço igam minas",
+   "descricao": "Pontos de captação e lançamento outorgados pelo IGAM.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "MG",
+   "caixa": [
+    -51.05,
+    -22.93,
+    -39.85,
+    -14.23
+   ],
+   "pagina": "https://idesisema.meioambiente.mg.gov.br/"
+  },
+  {
+   "id": "mg_declividade",
+   "tema": "Dados estaduais (órgãos dos estados)",
+   "nome": "Declividade em classes (TOPODATA) – MG",
+   "orgao": "SEMAD/MG",
+   "tipo": "wcs",
+   "url": "https://geoserver.meioambiente.mg.gov.br/ows",
+   "cobertura": "IDE:ide_0201_mg_decliv_topodata",
+   "titulo": "Declividade (classes) – IDE-Sisema",
+   "palavras": "declividade relevo app topo morro minas",
+   "descricao": "Classes de declividade de Minas Gerais (imagem, 30 m).",
+   "adicionado": "2026-12-27",
+   "abrangencia": "MG",
+   "caixa": [
+    -51.05,
+    -22.93,
+    -39.85,
+    -14.23
+   ],
+   "pagina": "https://idesisema.meioambiente.mg.gov.br/"
+  },
+  {
+   "id": "es_ucs_estaduais",
+   "tema": "Dados estaduais (órgãos dos estados)",
+   "nome": "Unidades de conservação estaduais – ES",
+   "orgao": "IEMA/ES",
+   "tipo": "wfs",
+   "url": "https://ide.geobases.es.gov.br/geoserver/ows",
+   "camadas": [
+    "geonode:_2019_10_25_iema_ucs_estaduais"
+   ],
+   "titulo": "Unidades de conservação estaduais – IEMA (Geobases)",
+   "palavras": "uc unidade conservação parque estadual espírito santo",
+   "descricao": "UCs estaduais do Espírito Santo que tocam a área.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "ES",
+   "caixa": [
+    -41.88,
+    -21.31,
+    -28.84,
+    -17.89
+   ],
+   "manter_inteiras": true,
+   "pagina": "https://geobases.es.gov.br/"
+  },
+  {
+   "id": "es_uso_solo_2019",
+   "tema": "Dados estaduais (órgãos dos estados)",
+   "nome": "Uso do solo 2019–2020 (detalhado) – ES",
+   "orgao": "IJSN/ES",
+   "tipo": "wfs",
+   "url": "https://ide.geobases.es.gov.br/geoserver/ows",
+   "camadas": [
+    "geonode:ijsn_map_uso_solo_es_2019_20200"
+   ],
+   "titulo": "Mapeamento do uso do solo do Espírito Santo 2019–2020 – IJSN (Geobases)",
+   "palavras": "uso do solo cobertura pastagem café eucalipto espírito santo",
+   "descricao": "Uso e cobertura do solo em escala de detalhe, feito sobre ortofotos.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "ES",
+   "caixa": [
+    -41.88,
+    -21.31,
+    -28.84,
+    -17.89
+   ],
+   "pesado": true,
+   "pagina": "https://geobases.es.gov.br/"
+  },
+  {
+   "id": "es_fitofisionomia",
+   "tema": "Dados estaduais (órgãos dos estados)",
+   "nome": "Fitofisionomias da Mata Atlântica – ES",
+   "orgao": "IEMA/ES",
+   "tipo": "wfs",
+   "url": "https://ide.geobases.es.gov.br/geoserver/ows",
+   "camadas": [
+    "geonode:fitofisionomia_mt_atlantica"
+   ],
+   "titulo": "Fitofisionomia da Mata Atlântica – IEMA (Geobases)",
+   "palavras": "vegetação mata atlântica restinga floresta espírito santo",
+   "descricao": "Tipos de vegetação da Mata Atlântica capixaba.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "ES",
+   "caixa": [
+    -41.88,
+    -21.31,
+    -28.84,
+    -17.89
+   ],
+   "pagina": "https://geobases.es.gov.br/"
+  },
+  {
+   "id": "es_mde_5m",
+   "tema": "Dados estaduais (órgãos dos estados)",
+   "nome": "Modelo digital de elevação 5 m (2007–2008) – ES",
+   "orgao": "IEMA/ES",
+   "tipo": "wcs",
+   "url": "https://ide.geobases.es.gov.br/geoserver/ows",
+   "cobertura": "geonode:iema_aerolvmto_2007_2008_mde_5m_es_w1",
+   "titulo": "Modelo Digital de Elevação (MDE) 2007–2008, 5 m – IEMA (Geobases)",
+   "palavras": "mde relevo altitude elevação 5 m espírito santo",
+   "descricao": "Relevo do aerolevantamento do IEMA, 5 m: muito mais detalhado que os de 30 m.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "ES",
+   "caixa": [
+    -41.88,
+    -21.31,
+    -28.84,
+    -17.89
+   ],
+   "pesado": true,
+   "pagina": "https://geobases.es.gov.br/"
+  },
+  {
+   "id": "go_ucs_estaduais",
+   "tema": "Dados estaduais (órgãos dos estados)",
+   "nome": "Unidades de conservação estaduais – GO",
+   "orgao": "SEMAD/GO",
+   "tipo": "wfs",
+   "url": "https://siga.meioambiente.go.gov.br/geoserver/ows",
+   "camadas": [
+    "geonode:ceuc_estadual"
+   ],
+   "titulo": "UC – Unidades de Conservação Estaduais – SEMAD Goiás (SIGA)",
+   "palavras": "uc unidade conservação parque estadual goiás",
+   "descricao": "UCs estaduais de Goiás que tocam a área.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "GO",
+   "caixa": [
+    -53.25,
+    -19.5,
+    -45.9,
+    -12.39
+   ],
+   "manter_inteiras": true,
+   "pagina": "https://siga.meioambiente.go.gov.br/"
+  },
+  {
+   "id": "go_outorgas",
+   "tema": "Dados estaduais (órgãos dos estados)",
+   "nome": "Outorgas de uso da água – GO",
+   "orgao": "SEMAD/GO",
+   "tipo": "wfs",
+   "url": "https://siga.meioambiente.go.gov.br/geoserver/ows",
+   "camadas": [
+    "geonode:vw_usos_outorgados_publico"
+   ],
+   "titulo": "Usos outorgados do Estado de Goiás – SEMAD (SIGA)",
+   "palavras": "outorga água captação poço goiás",
+   "descricao": "Captações e usos de água outorgados pelo estado.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "GO",
+   "caixa": [
+    -53.25,
+    -19.5,
+    -45.9,
+    -12.39
+   ],
+   "pagina": "https://siga.meioambiente.go.gov.br/"
+  },
+  {
+   "id": "go_area_queimada_2025",
+   "tema": "Dados estaduais (órgãos dos estados)",
+   "nome": "Área queimada 2025 (MapBiomas) – GO",
+   "orgao": "SEMAD/GO",
+   "tipo": "wfs",
+   "url": "https://siga.meioambiente.go.gov.br/geoserver/ows",
+   "camadas": [
+    "geonode:cicatrizes_2025_mapbiomas"
+   ],
+   "titulo": "Área Queimada 2025 – MapBiomas Monitor do Fogo – SEMAD Goiás (SIGA)",
+   "palavras": "fogo queimada incêndio cicatriz 2025 goiás",
+   "descricao": "Cicatrizes de fogo de 2025 em Goiás.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "GO",
+   "caixa": [
+    -53.25,
+    -19.5,
+    -45.9,
+    -12.39
+   ],
+   "pagina": "https://siga.meioambiente.go.gov.br/"
+  },
+  {
+   "id": "pr_solos",
+   "tema": "Dados estaduais (órgãos dos estados)",
+   "nome": "Classes de solo – PR",
+   "orgao": "IDR-Paraná",
+   "tipo": "wfs",
+   "url": "https://geoserver.pr.gov.br/geoserver/ows",
+   "camadas": [
+    "emater:classes_solos_pol_p29192"
+   ],
+   "titulo": "Classes de Solo – IDR-Paraná (GeoServer PR)",
+   "palavras": "solo pedologia classe paraná",
+   "descricao": "Mapa de solos do Paraná.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "PR",
+   "caixa": [
+    -54.62,
+    -26.72,
+    -48.02,
+    -22.51
+   ],
+   "pagina": "https://www.idrparana.pr.gov.br/"
+  },
+  {
+   "id": "pr_microbacias",
+   "tema": "Dados estaduais (órgãos dos estados)",
+   "nome": "Microbacias – PR",
+   "orgao": "IDR-Paraná",
+   "tipo": "wfs",
+   "url": "https://geoserver.pr.gov.br/geoserver/ows",
+   "camadas": [
+    "emater:microbacias_pol_p4674"
+   ],
+   "titulo": "Microbacias – IDR-Paraná (GeoServer PR)",
+   "palavras": "bacia microbacia hidrografia paraná",
+   "descricao": "Microbacias hidrográficas do Paraná.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "PR",
+   "caixa": [
+    -54.62,
+    -26.72,
+    -48.02,
+    -22.51
+   ],
+   "pagina": "https://www.idrparana.pr.gov.br/"
+  },
+  {
+   "id": "pr_licenciamento",
+   "tema": "Dados estaduais (órgãos dos estados)",
+   "nome": "Licenciamentos ambientais (público) – PR",
+   "orgao": "IAT/PR",
+   "tipo": "wfs",
+   "url": "https://geoserver.pr.gov.br/geoserver/ows",
+   "camadas": [
+    "sema_iap:sqlvw_licenciamento_geo_sia_sga_publico_pto4674"
+   ],
+   "titulo": "Licenciamentos SIA e SGA – Público – IAT (GeoServer PR)",
+   "palavras": "licença licenciamento empreendimento iat paraná",
+   "descricao": "Empreendimentos com licença ambiental do IAT.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "PR",
+   "caixa": [
+    -54.62,
+    -26.72,
+    -48.02,
+    -22.51
+   ],
+   "pagina": "https://geoserver.pr.gov.br/geoserver/ows"
+  },
+  {
+   "id": "sc_nascentes_ana",
+   "tema": "Dados estaduais (órgãos dos estados)",
+   "nome": "Nascentes (ANA) – SC",
+   "orgao": "SDE/SC",
+   "tipo": "wfs",
+   "url": "https://sigsc.sc.gov.br/sigserver/SIGSC/ows",
+   "camadas": [
+    "SIGSC:ANA_nascente"
+   ],
+   "titulo": "ANA – nascentes – SIGSC Santa Catarina",
+   "palavras": "nascente água santa catarina",
+   "descricao": "Nascentes da base hidrográfica da ANA para SC.",
+   "adicionado": "2026-12-27",
+   "abrangencia": "SC",
+   "caixa": [
+    -53.84,
+    -29.36,
+    -48.32,
+    -25.95
+   ],
+   "pagina": "https://sigsc.sc.gov.br/"
+  },
+  {
+   "id": "edificacoes_contornos",
+   "tema": "Cidades, censo e edificações",
+   "nome": "Contorno de cada edificação (casa por casa) – Google, Microsoft e OpenStreetMap",
+   "orgao": "VIDA",
+   "tipo": "fgb",
+   "url": "https://data.source.coop/vida/google-microsoft-osm-open-buildings/flatgeobuf/by_country/country_iso=BRA/BRA.fgb",
+   "titulo": "Google-Microsoft-OSM Open Buildings – combined by VIDA, versão 2.0",
+   "ano": "2024",
+   "palavras": "edificação edificações casa casas construção prédio telhado footprint building imóvel urbano",
+   "descricao": "Polígono de cada construção, detectado por inteligência artificial em imagem de satélite (Google 2023 e Microsoft 2024) ou desenhado no OpenStreetMap. Campo bf_source diz de onde veio; confidence, a confiança do Google.",
+   "sobre": "Serve para contar e medir construções, ver crescimento urbano, casas em APP ou em encosta, e para planejar campo. Não é cadastro oficial: pode faltar casa sob árvore e pode haver erro de forma; confira na imagem ou em campo antes de usar em laudo. Áreas de até 3.000 km² por vez.",
+   "licenca": "ODbL 1.0: citar Google Open Buildings, Microsoft, OpenStreetMap e VIDA",
+   "area_max_km2": 3000,
+   "adicionado": "2026-12-28",
+   "abrangencia": "brasil",
+   "pagina": "https://source.coop/vida/google-microsoft-osm-open-buildings"
+  },
+  {
+   "id": "ibge_setores_2022",
+   "tema": "Cidades, censo e edificações",
+   "nome": "Setores censitários 2022 – IBGE",
+   "orgao": "IBGE",
+   "tipo": "wfs",
+   "url": "https://geoservicos.ibge.gov.br/geoserver/ows",
+   "camadas": [
+    "CGMAT:qg_2022_600_setcensitario__v02"
+   ],
+   "titulo": "Malha de setores censitários do Censo Demográfico 2022 (definitiva)",
+   "ano": "2022",
+   "palavras": "setor censitário censo 2022 população domicílios urbano rural bairro",
+   "descricao": "Limites dos setores do Censo 2022, com situação (urbana de alta ou baixa densidade, povoado, rural) e código do setor para ligar às tabelas do censo.",
+   "adicionado": "2026-12-28",
+   "abrangencia": "brasil",
+   "pagina": "https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais/26565-malhasde-setores-censitarios-divisoes-intramunicipais.html"
+  },
+  {
+   "id": "ibge_faces_logradouro_2022",
+   "tema": "Cidades, censo e edificações",
+   "nome": "Ruas e faces de quadra do Censo 2022 – IBGE",
+   "orgao": "IBGE",
+   "tipo": "wfs",
+   "url": "https://geoservicos.ibge.gov.br/geoserver/ows",
+   "camadas": [
+    "CGMAT:qg_2022_800_facelogradouro__v00prelim"
+   ],
+   "titulo": "Faces de logradouro do Censo Demográfico 2022 (preliminar)",
+   "ano": "2022",
+   "palavras": "rua logradouro face de quadra endereço quadra arruamento",
+   "descricao": "Cada lado de quadra com o nome da rua e o número de endereços residenciais (tot_res) e totais (tot_geral) contados no censo.",
+   "adicionado": "2026-12-28",
+   "abrangencia": "brasil"
+  },
+  {
+   "id": "ibge_areas_urbanizadas_2022",
+   "tema": "Cidades, censo e edificações",
+   "nome": "Áreas urbanizadas 2022 – IBGE",
+   "orgao": "IBGE",
+   "tipo": "wfs",
+   "url": "https://geoservicos.ibge.gov.br/geoserver/ows",
+   "camadas": [
+    "CGEO:AU_2026_AreasUrbanizadas2022_Brasil"
+   ],
+   "titulo": "Áreas Urbanizadas do Brasil 2022",
+   "ano": "2022",
+   "palavras": "mancha urbana área urbana expansão urbana cidade",
+   "descricao": "Manchas urbanas mapeadas em imagem de 2022, com densidade (densa ou pouco densa) e o que mudou desde 2019.",
+   "adicionado": "2026-12-28",
+   "abrangencia": "brasil",
+   "pagina": "https://www.ibge.gov.br/geociencias/organizacao-do-territorio/tipologias-do-territorio/15789-areas-urbanizadas.html"
+  },
+  {
+   "id": "ibge_favelas_2022",
+   "tema": "Cidades, censo e edificações",
+   "nome": "Favelas e comunidades urbanas 2022 – IBGE",
+   "orgao": "IBGE",
+   "tipo": "wfs",
+   "url": "https://geoservicos.ibge.gov.br/geoserver/ows",
+   "camadas": [
+    "CGMAT:qg_2022_670_fcu_agreg"
+   ],
+   "titulo": "Favelas e Comunidades Urbanas – 2022",
+   "ano": "2022",
+   "palavras": "favela comunidade urbana grota ocupação aglomerado subnormal",
+   "descricao": "Limites e nomes das favelas e comunidades urbanas do Censo 2022.",
+   "adicionado": "2026-12-28",
+   "abrangencia": "brasil",
+   "pagina": "https://metadadosgeo.ibge.gov.br/geonetwork_ibge/srv/api/records/0d92ba66-5968-4a00-b40b-f8506d4a37f7"
+  },
+  {
+   "id": "ibge_uso_terra_grade_2020",
+   "tema": "Vegetação e uso do solo",
+   "nome": "Uso da terra em quadrados de 1 km, 2020 – IBGE",
+   "orgao": "IBGE",
+   "tipo": "wfs",
+   "url": "https://geoservicos.ibge.gov.br/geoserver/ows",
+   "camadas": [
+    "CREN:Cobertura_uso_terra_2020_Brasil_serie_revisada"
+   ],
+   "titulo": "Monitoramento da Cobertura e Uso da Terra do Brasil 2020 – grade estatística (série revisada)",
+   "escala": "1:1.000.000",
+   "ano": "2020",
+   "palavras": "uso do solo cobertura da terra agricultura pastagem vegetação grade",
+   "descricao": "Classe que domina cada quadrado de 1 km (área agrícola, pastagem, vegetação florestal etc.). Bom para visão regional, não para imóvel.",
+   "adicionado": "2026-12-28",
+   "abrangencia": "brasil",
+   "pagina": "https://www.ibge.gov.br/geociencias/informacoes-ambientais/cobertura-e-uso-da-terra/15831-cobertura-e-uso-da-terra-do-brasil.html"
+  },
+  {
+   "orgao": "OpenStreetMap",
+   "tipo": "osm",
+   "url": "https://overpass-api.de/api/interpreter",
+   "urls_extras": [
+    "https://overpass.kumi.systems/api/interpreter"
+   ],
+   "ano": "2026",
+   "adicionado": "2026-12-28",
+   "abrangencia": "mundo",
+   "licenca": "ODbL 1.0: citar © colaboradores do OpenStreetMap",
+   "pagina": "https://www.openstreetmap.org/copyright",
+   "id": "osm_ruas_nomes",
+   "tema": "Infraestrutura",
+   "nome": "Ruas, estradas e caminhos com nome e tipo (OpenStreetMap)",
+   "titulo": "OpenStreetMap: vias (highway)",
+   "consulta": "way[\"highway\"]({bbox});",
+   "camadas_osm": [
+    "lines"
+   ],
+   "area_max_km2": 1500,
+   "palavras": "rua estrada caminho trilha via logradouro osm openstreetmap",
+   "descricao": "Cada rua, estrada, caminho e trilha com nome, tipo (highway) e outras marcas do OpenStreetMap, baixado na hora.",
+   "sobre": "Mapeado por voluntários e empresas: nas cidades costuma ser bem completo; na zona rural pode faltar estrada de terra. Bom para mapa de localização e acesso."
+  },
+  {
+   "orgao": "OpenStreetMap",
+   "tipo": "osm",
+   "url": "https://overpass-api.de/api/interpreter",
+   "urls_extras": [
+    "https://overpass.kumi.systems/api/interpreter"
+   ],
+   "ano": "2026",
+   "adicionado": "2026-12-28",
+   "abrangencia": "mundo",
+   "licenca": "ODbL 1.0: citar © colaboradores do OpenStreetMap",
+   "pagina": "https://www.openstreetmap.org/copyright",
+   "id": "osm_edificacoes",
+   "tema": "Cidades, censo e edificações",
+   "nome": "Prédios e casas com tipo e nome (OpenStreetMap)",
+   "titulo": "OpenStreetMap: edificações (building)",
+   "consulta": "way[\"building\"]({bbox});relation[\"building\"]({bbox});",
+   "camadas_osm": [
+    "multipolygons"
+   ],
+   "area_max_km2": 800,
+   "palavras": "edificação prédio casa construção escola igreja osm openstreetmap",
+   "descricao": "Contorno das construções desenhadas no OpenStreetMap, com tipo (casa, escola, igreja, galpão) e nome quando houver.",
+   "sobre": "Desenhado à mão; em muitas cidades do interior ainda falta muita casa. Para contar todas as construções, use o \"Contorno de cada edificação\" (Google + Microsoft + OSM)."
+  },
+  {
+   "orgao": "OpenStreetMap",
+   "tipo": "osm",
+   "url": "https://overpass-api.de/api/interpreter",
+   "urls_extras": [
+    "https://overpass.kumi.systems/api/interpreter"
+   ],
+   "ano": "2026",
+   "adicionado": "2026-12-28",
+   "abrangencia": "mundo",
+   "licenca": "ODbL 1.0: citar © colaboradores do OpenStreetMap",
+   "pagina": "https://www.openstreetmap.org/copyright",
+   "id": "osm_servicos",
+   "tema": "Cidades, censo e edificações",
+   "nome": "Escolas, saúde, comércio e serviços (OpenStreetMap)",
+   "titulo": "OpenStreetMap: pontos de interesse (amenity, shop, tourism, healthcare, office)",
+   "consulta": "node[\"amenity\"]({bbox});way[\"amenity\"]({bbox});node[\"shop\"]({bbox});node[\"tourism\"]({bbox});way[\"tourism\"]({bbox});node[\"healthcare\"]({bbox});node[\"office\"]({bbox});",
+   "camadas_osm": [
+    "points",
+    "multipolygons"
+   ],
+   "area_max_km2": 1500,
+   "palavras": "escola hospital posto de saúde farmácia mercado igreja hotel prefeitura comércio serviço osm",
+   "descricao": "Escolas, postos de saúde, hospitais, comércio, hotéis, igrejas e outros serviços marcados no OpenStreetMap (pontos e áreas).",
+   "sobre": "Útil para diagnóstico de bairro e plano diretor. Confira os oficiais (INEP, CNES) quando o número exato importar."
+  },
+  {
+   "orgao": "OpenStreetMap",
+   "tipo": "osm",
+   "url": "https://overpass-api.de/api/interpreter",
+   "urls_extras": [
+    "https://overpass.kumi.systems/api/interpreter"
+   ],
+   "ano": "2026",
+   "adicionado": "2026-12-28",
+   "abrangencia": "mundo",
+   "licenca": "ODbL 1.0: citar © colaboradores do OpenStreetMap",
+   "pagina": "https://www.openstreetmap.org/copyright",
+   "id": "osm_agua",
+   "tema": "Água",
+   "nome": "Rios, córregos, lagos e açudes (OpenStreetMap)",
+   "titulo": "OpenStreetMap: água (waterway, natural=water)",
+   "consulta": "way[\"waterway\"]({bbox});way[\"natural\"=\"water\"]({bbox});relation[\"natural\"=\"water\"]({bbox});way[\"landuse\"=\"reservoir\"]({bbox});",
+   "camadas_osm": [
+    "lines",
+    "multipolygons"
+   ],
+   "area_max_km2": 3000,
+   "palavras": "rio córrego riacho canal lago açude represa barragem osm",
+   "descricao": "Linhas de rios, córregos e canais e polígonos de lagos, açudes e represas do OpenStreetMap, com nome quando houver.",
+   "sobre": "Desenho em geral mais detalhado que a base 1:250.000, mas sem garantia de completude. Para APP, confira com imagem e campo."
+  },
+  {
+   "orgao": "OpenStreetMap",
+   "tipo": "osm",
+   "url": "https://overpass-api.de/api/interpreter",
+   "urls_extras": [
+    "https://overpass.kumi.systems/api/interpreter"
+   ],
+   "ano": "2026",
+   "adicionado": "2026-12-28",
+   "abrangencia": "mundo",
+   "licenca": "ODbL 1.0: citar © colaboradores do OpenStreetMap",
+   "pagina": "https://www.openstreetmap.org/copyright",
+   "id": "osm_uso_solo",
+   "tema": "Vegetação e uso do solo",
+   "nome": "Uso do solo e áreas verdes (OpenStreetMap)",
+   "titulo": "OpenStreetMap: uso do solo (landuse, natural, leisure)",
+   "consulta": "way[\"landuse\"]({bbox});relation[\"landuse\"]({bbox});way[\"natural\"~\"wood|scrub|wetland|grassland|sand|beach\"]({bbox});way[\"leisure\"~\"park|nature_reserve|pitch\"]({bbox});",
+   "camadas_osm": [
+    "multipolygons"
+   ],
+   "area_max_km2": 800,
+   "palavras": "uso do solo landuse residencial industrial cana fazenda mata parque praça osm",
+   "descricao": "Áreas de uso (residencial, industrial, comercial, agrícola), matas, parques e praças desenhadas no OpenStreetMap.",
+   "sobre": "Cobertura desigual: bom para áreas urbanas; não substitui MapBiomas ou levantamento de campo."
+  },
+  {
+   "orgao": "OpenStreetMap",
+   "tipo": "osm",
+   "url": "https://overpass-api.de/api/interpreter",
+   "urls_extras": [
+    "https://overpass.kumi.systems/api/interpreter"
+   ],
+   "ano": "2026",
+   "adicionado": "2026-12-28",
+   "abrangencia": "mundo",
+   "licenca": "ODbL 1.0: citar © colaboradores do OpenStreetMap",
+   "pagina": "https://www.openstreetmap.org/copyright",
+   "id": "osm_ferrovias",
+   "tema": "Infraestrutura",
+   "nome": "Ferrovias e trilhos (OpenStreetMap)",
+   "titulo": "OpenStreetMap: ferrovias (railway)",
+   "consulta": "way[\"railway\"]({bbox});",
+   "camadas_osm": [
+    "lines"
+   ],
+   "area_max_km2": 5000,
+   "palavras": "ferrovia trilho trem vlt metrô osm",
+   "descricao": "Linhas de trem, VLT, metrô e trilhos abandonados, com nome e situação."
+  },
+  {
+   "tipo": "wfs",
+   "adicionado": "2026-12-28",
+   "abrangencia": "brasil",
+   "id": "iphan_sitios_arqueologicos",
+   "tema": "Patrimônio histórico e arqueológico",
+   "orgao": "IPHAN",
+   "url": "https://geoserver.iphan.gov.br/geoserver/ows",
+   "camadas": [
+    "SICG:sitios",
+    "SICG:sitios_pol"
+   ],
+   "escala": "variada (cadastro)",
+   "ano": "2026",
+   "nome": "Sítios arqueológicos cadastrados (pontos e áreas) – IPHAN",
+   "titulo": "Sistema Integrado de Conhecimento e Gestão (SICG): sítios arqueológicos",
+   "palavras": "arqueologia sítio arqueológico patrimônio iphan licenciamento",
+   "descricao": "Sítios arqueológicos do cadastro do IPHAN, em pontos e, quando houver, em polígonos, com código, natureza e síntese.",
+   "sobre": "Útil no licenciamento: obra perto de sítio cadastrado pede consulta ao IPHAN. Ausência no mapa não prova que não há sítio: o cadastro só tem o que já foi achado.",
+   "pagina": "https://sicg.iphan.gov.br/sicg/pesquisarBem"
+  },
+  {
+   "tipo": "wfs",
+   "adicionado": "2026-12-28",
+   "abrangencia": "brasil",
+   "id": "iphan_bens_materiais",
+   "tema": "Patrimônio histórico e arqueológico",
+   "orgao": "IPHAN",
+   "url": "https://geoserver.iphan.gov.br/geoserver/ows",
+   "camadas": [
+    "SICG:tg_bem_classificacao",
+    "SICG:bem_poligono"
+   ],
+   "escala": "variada (cadastro)",
+   "ano": "2026",
+   "nome": "Bens tombados e patrimônio material (pontos e áreas) – IPHAN",
+   "titulo": "SICG: bens materiais (classificação e polígonos)",
+   "palavras": "tombamento tombado patrimônio histórico igreja casarão conjunto urbano iphan",
+   "descricao": "Prédios, conjuntos e outros bens materiais cadastrados pelo IPHAN, com tipo e classificação.",
+   "sobre": "Bem tombado pode ter área de entorno protegida que não aparece aqui: confira com o IPHAN antes de projetar perto.",
+   "pagina": "https://sicg.iphan.gov.br/sicg/pesquisarBem"
+  },
+  {
+   "tipo": "wfs",
+   "adicionado": "2026-12-28",
+   "abrangencia": "brasil",
+   "id": "sgb_geodiversidade",
+   "tema": "Solo, relevo e geologia",
+   "orgao": "SGB",
+   "url": "https://geoservicos.sgb.gov.br/geoserver/ows",
+   "camadas": [
+    "gestao-territorial:geodiversidade_1m"
+   ],
+   "escala": "1:1.000.000",
+   "nome": "Geodiversidade: rochas, relevo e aptidão para obras – SGB",
+   "titulo": "Levantamento da Geodiversidade do Brasil, escala 1:1.000.000",
+   "palavras": "geodiversidade rocha relevo erosão obra fundação aquífero sgb cprm",
+   "descricao": "Unidades de geodiversidade com tipo de rocha, relevo, declividade, alteração e comportamento para obras e água subterrânea.",
+   "sobre": "Escala 1:1.000.000: serve para visão regional e plano diretor, não para projeto de obra.",
+   "pagina": "https://geosgb.sgb.gov.br/"
+  },
+  {
+   "tipo": "wfs",
+   "adicionado": "2026-12-28",
+   "abrangencia": "brasil",
+   "id": "sgb_hidrogeologia",
+   "tema": "Água",
+   "orgao": "SGB",
+   "url": "https://geoservicos.sgb.gov.br/geoserver/ows",
+   "camadas": [
+    "hidrogeologia:dominios_hidrogeologicos_2_5m"
+   ],
+   "escala": "1:2.500.000",
+   "nome": "Domínios hidrogeológicos e potencial de água subterrânea – SGB",
+   "titulo": "Domínios e Subdomínios Hidrogeológicos do Brasil, escala 1:2.500.000",
+   "palavras": "água subterrânea aquífero poço hidrogeologia potencial sgb",
+   "descricao": "Domínios e subdomínios hidrogeológicos com o potencial de água subterrânea (baixo a alto).",
+   "sobre": "Escala muito pequena: indica o tipo de aquífero da região; para furar poço, use também os poços do SIAGAS e estudo local.",
+   "pagina": "https://geosgb.sgb.gov.br/"
+  },
+  {
+   "tipo": "wfs",
+   "adicionado": "2026-12-28",
+   "abrangencia": "brasil",
+   "id": "sgb_recursos_minerais",
+   "tema": "Solo, relevo e geologia",
+   "orgao": "SGB",
+   "url": "https://geoservicos.sgb.gov.br/geoserver/ows",
+   "camadas": [
+    "geosgb:ocorrencias_recursos_minerais"
+   ],
+   "escala": "pontos",
+   "ano": "2026",
+   "nome": "Ocorrências de recursos minerais (minas, garimpos e indícios) – SGB",
+   "titulo": "GeoSGB: ocorrências de recursos minerais",
+   "palavras": "mineral minério mina garimpo areia argila calcário jazida sgb",
+   "descricao": "Pontos de ocorrência mineral com substância, situação da mina ou garimpo e importância.",
+   "sobre": "Ocorrência não é autorização: para saber quem tem direito de lavra, use os processos da ANM.",
+   "pagina": "https://geosgb.sgb.gov.br/"
+  },
+  {
+   "tipo": "wfs",
+   "adicionado": "2026-12-28",
+   "abrangencia": "brasil",
+   "id": "sgb_litoestratigrafia_250k",
+   "tema": "Solo, relevo e geologia",
+   "orgao": "SGB",
+   "url": "https://geoservicos.sgb.gov.br/geoserver/ows",
+   "camadas": [
+    "geosgb:litoestratigrafia_250k"
+   ],
+   "escala": "1:250.000",
+   "ano": "2026",
+   "nome": "Geologia 1:250.000 (onde houver carta) – SGB",
+   "titulo": "Unidades Litoestratigráficas, escala 1:250.000",
+   "palavras": "geologia formação rocha litologia carta geológica 250 mil sgb",
+   "descricao": "Unidades geológicas das cartas 1:250.000, mais detalhadas que o mapa do Brasil 1:1.000.000. Nem todo o país tem.",
+   "sobre": "Se vier vazio, a sua área ainda não tem carta 1:250.000: use a geologia 1:1.000.000.",
+   "pagina": "https://geosgb.sgb.gov.br/"
+  },
+  {
+   "tipo": "wfs",
+   "adicionado": "2026-12-28",
+   "abrangencia": "brasil",
+   "id": "sgb_afloramentos",
+   "tema": "Solo, relevo e geologia",
+   "orgao": "SGB",
+   "url": "https://geoservicos.sgb.gov.br/geoserver/ows",
+   "camadas": [
+    "geosgb:afloramentos"
+   ],
+   "escala": "pontos",
+   "ano": "2026",
+   "nome": "Afloramentos geológicos descritos em campo – SGB",
+   "titulo": "GeoSGB: afloramentos geológicos",
+   "palavras": "afloramento rocha campo geologia ponto descrição sgb",
+   "descricao": "Pontos onde geólogos do SGB descreveram a rocha no campo, com tipo de rocha e projeto.",
+   "pagina": "https://geosgb.sgb.gov.br/"
+  },
+  {
+   "tipo": "wfs",
+   "adicionado": "2026-12-28",
+   "abrangencia": "brasil",
+   "id": "spu_terrenos_marinha",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "orgao": "SPU",
+   "url": "https://geoservicos.inde.gov.br/geoserver/ows",
+   "camadas": [
+    "SPU:vw_lpp_trecho_lpm_l_12112026",
+    "SPU:vw_app_trecho_terreno_marinha_a_12112026",
+    "SPU:linha_costa_08072026"
+   ],
+   "escala": "variada",
+   "ano": "2026",
+   "nome": "Terrenos de marinha, LPM e linha de costa – SPU",
+   "titulo": "SPU/INDE: linha de preamar média (LPM), terrenos de marinha e linha de costa",
+   "palavras": "terreno de marinha lpm preamar spu união costa praia mangue litoral",
+   "descricao": "Linha de preamar média homologada, faixa de terrenos de marinha e linha de costa, da Secretaria do Patrimônio da União.",
+   "sobre": "Só os trechos já demarcados pela SPU aparecem. A SPU troca o nome da camada quando atualiza; se parar de vir, avise que atualizamos o catálogo."
+  },
+  {
+   "tipo": "wfs",
+   "adicionado": "2026-12-28",
+   "abrangencia": "brasil",
+   "id": "spu_mangue_praia_federal",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "orgao": "SPU",
+   "url": "https://geoservicos.inde.gov.br/geoserver/ows",
+   "camadas": [
+    "SPU:vw_app_manguezal_federal_a_04112026",
+    "SPU:vw_app_praia_federal_a_04112026"
+   ],
+   "escala": "variada",
+   "ano": "2026",
+   "nome": "Manguezais e praias federais – SPU",
+   "titulo": "SPU/INDE: manguezal federal e praia federal",
+   "palavras": "mangue manguezal praia união spu litoral",
+   "descricao": "Áreas de manguezal e de praia identificadas como bens da União pela SPU.",
+   "sobre": "Cobertura parcial: só onde a SPU já identificou."
+  },
+  {
+   "tipo": "wfs",
+   "adicionado": "2026-12-28",
+   "abrangencia": "brasil",
+   "id": "minfra_transportes",
+   "tema": "Infraestrutura",
+   "orgao": "Ministério dos Transportes",
+   "url": "https://geoservicos.inde.gov.br/geoserver/ows",
+   "camadas": [
+    "MInfra:Portos",
+    "MInfra:Ferrovias",
+    "MInfra:Aeródromos civis públicos",
+    "MInfra:Aeródromos civis privados"
+   ],
+   "escala": "1:1.000.000",
+   "ano": "2026",
+   "nome": "Portos, ferrovias e aeródromos – Ministério dos Transportes",
+   "titulo": "INDE/MInfra: instalações portuárias, ferrovias e aeródromos civis",
+   "palavras": "porto ferrovia aeroporto aeródromo pista terminal transporte logística",
+   "descricao": "Instalações portuárias, ferrovias e aeródromos civis públicos e privados, com nome e situação."
+  },
+  {
+   "tipo": "wfs",
+   "adicionado": "2026-12-28",
+   "abrangencia": "brasil",
+   "id": "anp_infraestrutura",
+   "tema": "Infraestrutura",
+   "orgao": "ANP",
+   "url": "https://gishub.anp.gov.br/geoserver/ows",
+   "camadas": [
+    "BD_ANP:USINAS_DE_ETANOL",
+    "BD_ANP:GASODUTOS_TRANSPORTE"
+   ],
+   "escala": "pontos e linhas",
+   "ano": "2026",
+   "nome": "Usinas de etanol e gasodutos – ANP",
+   "titulo": "ANP GisHub: usinas de etanol autorizadas e gasodutos de transporte",
+   "palavras": "usina etanol álcool cana gasoduto gás anp energia",
+   "descricao": "Usinas de etanol autorizadas pela ANP (com matéria-prima e capacidade) e gasodutos de transporte.",
+   "sobre": "Faixa de gasoduto tem restrição de uso: confira com a operadora antes de qualquer obra perto."
+  },
+  {
+   "tipo": "wfs",
+   "adicionado": "2026-12-28",
+   "abrangencia": "brasil",
+   "id": "anp_pocos",
+   "tema": "Solo, relevo e geologia",
+   "orgao": "ANP",
+   "url": "https://gishub.anp.gov.br/geoserver/ows",
+   "camadas": [
+    "BD_ANP:Pocos_Publicos"
+   ],
+   "escala": "pontos",
+   "ano": "2026",
+   "nome": "Poços de petróleo e gás (dados públicos) – ANP",
+   "titulo": "ANP GisHub: poços públicos",
+   "palavras": "poço petróleo gás exploração bacia sedimentar anp",
+   "descricao": "Poços de exploração e produção de petróleo e gás com dados públicos: operador, situação, profundidade e bacia."
+  },
+  {
+   "tipo": "wfs",
+   "adicionado": "2026-12-28",
+   "abrangencia": "brasil",
+   "id": "embrapa_erodibilidade",
+   "tema": "Solo, relevo e geologia",
+   "orgao": "Embrapa",
+   "url": "https://geoinfo.dados.embrapa.br/geoserver/ows",
+   "camadas": [
+    "geonode:bra_erodibilidade_2024_sirgas2000"
+   ],
+   "escala": "não informada no serviço",
+   "ano": "2024",
+   "nome": "Erodibilidade dos solos (fator K) – Embrapa",
+   "titulo": "Erodibilidade dos solos do Brasil (Embrapa Solos, 2024)",
+   "palavras": "erosão erodibilidade fator k usle rusle solo conservação embrapa",
+   "descricao": "Quanto cada solo é sujeito à erosão (muito baixa a muito alta) e o fator K, para equação de perda de solo.",
+   "sobre": "Use para visão regional. Serve de entrada para a equação de perda de solo (USLE/RUSLE).",
+   "pagina": "https://geoinfo.dados.embrapa.br/"
+  },
+  {
+   "tipo": "wfs",
+   "adicionado": "2026-12-28",
+   "abrangencia": "brasil",
+   "id": "embrapa_agua_disponivel",
+   "tema": "Solo, relevo e geologia",
+   "orgao": "Embrapa",
+   "url": "https://geoinfo.dados.embrapa.br/geoserver/ows",
+   "camadas": [
+    "geonode:adbrasil"
+   ],
+   "escala": "não informada no serviço",
+   "nome": "Água disponível nos solos – Embrapa",
+   "titulo": "Estimativa de água disponível nos solos do Brasil (segunda aproximação)",
+   "palavras": "água disponível solo capacidade de campo irrigação seca embrapa",
+   "descricao": "Quanta água o solo guarda para as plantas (mm/cm), por unidade de mapeamento de solo.",
+   "sobre": "Bom para comparar regiões e planejar irrigação, não para dimensionar no lote.",
+   "pagina": "https://geoinfo.dados.embrapa.br/"
+  },
+  {
+   "tipo": "wfs",
+   "adicionado": "2026-12-28",
+   "abrangencia": "brasil",
+   "id": "embrapa_aptidao_agricola",
+   "tema": "Solo, relevo e geologia",
+   "orgao": "Embrapa",
+   "url": "https://geoinfo.dados.embrapa.br/geoserver/ows",
+   "camadas": [
+    "geonode:aptidao_agr_bra"
+   ],
+   "escala": "1:500.000",
+   "ano": "2025",
+   "nome": "Aptidão agrícola das terras 1:500.000 – Embrapa",
+   "titulo": "Mapa de aptidão agrícola das terras do Brasil, escala 1:500.000 (2ª aproximação)",
+   "palavras": "aptidão agrícola terra lavoura pastagem silvicultura embrapa",
+   "descricao": "Para que uso cada terra serve melhor (lavoura, pastagem, silvicultura) e as limitações (fertilidade, água, erosão, mecanização).",
+   "pagina": "https://geoinfo.dados.embrapa.br/"
+  },
+  {
+   "tipo": "wfs",
+   "adicionado": "2026-12-28",
+   "abrangencia": "brasil",
+   "id": "embrapa_zae_cana",
+   "tema": "Solo, relevo e geologia",
+   "orgao": "Embrapa",
+   "url": "https://geoinfo.dados.embrapa.br/geoserver/ows",
+   "camadas": [
+    "geonode:aptd_agricola_cana_2009"
+   ],
+   "escala": "não informada no serviço",
+   "ano": "2009",
+   "nome": "Zoneamento da cana: aptidão das terras (ZAE Cana 2009) – Embrapa",
+   "titulo": "Aptidão agrícola para culturas exigentes em terras altas – ZAE Cana 2009",
+   "palavras": "cana zoneamento zae aptidão usina canavial embrapa",
+   "descricao": "Aptidão edafoclimática das terras para a cana-de-açúcar no zoneamento oficial de 2009.",
+   "sobre": "Zoneamento de 2009. O decreto que o tornava regra (Decreto 6.961/2009) foi revogado pelo Decreto 10.084/2019, e essa revogação foi levada à Justiça: confira a situação atual antes de tratar como exigência. Como referência técnica de solo e clima, segue útil.",
+   "pagina": "https://geoinfo.dados.embrapa.br/"
+  }
+ ],
+ "schema": 2
+}

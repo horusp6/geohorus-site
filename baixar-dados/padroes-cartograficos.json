@@ -1,0 +1,2278 @@
+{
+ "versao": "2026-12-27",
+ "sobre": "Padrões e cores de mapa usados pela página de baixar dados e pelo plugin QGIS da GEO HORUS. Só dados, sem código. Cada cor traz a norma de origem.",
+ "origem_das_cores": {
+  "valor": "o documento publica o valor da cor",
+  "amostra": "cor lida no desenho do documento oficial, que não publica o número",
+  "familia": "a norma só diz a cor (ex.: água em azul); o tom exato é escolha da GEO HORUS"
+ },
+ "padroes": [
+  {
+   "id": "br_ibge",
+   "nome": {
+    "pt": "Brasil: IBGE",
+    "en": "Brazil: IBGE"
+   },
+   "paises": [
+    "BR"
+   ],
+   "normas": [
+    {
+     "tema": "uso_solo",
+     "orgao": "IBGE",
+     "titulo": "Manual técnico de uso da terra, 3. ed.",
+     "ano": "2013",
+     "onde": "p. 150, figura 17",
+     "url": "https://biblioteca.ibge.gov.br/visualizacao/livros/liv81615.pdf",
+     "curto": {
+      "pt": "IBGE, Manual técnico de uso da terra (2013)",
+      "en": "IBGE, Land Use Technical Manual (Brazil, 2013)"
+     }
+    },
+    {
+     "tema": "solo",
+     "orgao": "IBGE",
+     "titulo": "Manual técnico de pedologia, 3. ed.",
+     "ano": "2015",
+     "onde": "figura 52 (cores do SiBCS)",
+     "url": "https://biblioteca.ibge.gov.br/visualizacao/livros/liv95017.pdf"
+    },
+    {
+     "tema": "vegetacao",
+     "orgao": "IBGE",
+     "titulo": "Manual técnico da vegetação brasileira, 2. ed.",
+     "ano": "2012",
+     "onde": "tabela 1",
+     "url": "https://biblioteca.ibge.gov.br/visualizacao/livros/liv63011.pdf"
+    },
+    {
+     "tema": "tracos",
+     "orgao": "IBGE",
+     "titulo": "Noções cartográficas para base operacional geográfica, v. 2: A simbologia das cores",
+     "ano": "",
+     "onde": "p. 93",
+     "url": "https://biblioteca.ibge.gov.br/visualizacao/livros/liv81663_v2.pdf",
+     "curto": {
+      "pt": "convenção do IBGE (azul, água; preto, limites; vermelho, estradas; verde, vegetação)",
+      "en": "IBGE convention (blue, water; black, boundaries; red, roads; green, vegetation)"
+     }
+    },
+    {
+     "tema": "elementos",
+     "orgao": "Brasil",
+     "titulo": "Decreto nº 89.817: Instruções Reguladoras das Normas Técnicas da Cartografia Nacional",
+     "ano": "1984",
+     "onde": "arts. 10 e 12 a 15",
+     "url": "https://www.planalto.gov.br/ccivil_03/decreto/1980-1989/d89817.htm"
+    }
+   ],
+   "elementos": [
+    "titulo",
+    "legenda",
+    "escala_numerica",
+    "escala_grafica",
+    "projecao",
+    "datum",
+    "convergencia_meridiana",
+    "declinacao_magnetica",
+    "variacao_anual",
+    "coordenadas",
+    "norte",
+    "fonte",
+    "aviso_exatidao"
+   ],
+   "tracos": {
+    "agua_linha": {
+     "cor": "#2B7BB9",
+     "origem": "familia"
+    },
+    "agua_area": {
+     "cor": "#99C2E6",
+     "origem": "valor"
+    },
+    "limite": {
+     "cor": "#1A1A1A",
+     "origem": "familia",
+     "tracejado": true
+    },
+    "rodovia": {
+     "cor": "#C8102E",
+     "origem": "familia"
+    },
+    "ferrovia": {
+     "cor": "#1A1A1A",
+     "origem": "familia"
+    },
+    "urbano": {
+     "cor": "#FFA8C0",
+     "origem": "valor"
+    },
+    "vegetacao": {
+     "cor": "#73A800",
+     "origem": "valor"
+    },
+    "protegida": {
+     "cor": "#3F7F1F",
+     "origem": "familia"
+    },
+    "bacia": {
+     "cor": "#1F5F99",
+     "origem": "familia",
+     "tracejado": true
+    },
+    "curva_nivel": {
+     "cor": "#8B5A2B",
+     "origem": "familia"
+    }
+   },
+   "uso_solo": {
+    "nota": {
+     "pt": "cores e classes de nível II do IBGE",
+     "en": "IBGE level II classes and colours"
+    },
+    "classes": {
+     "urbano": {
+      "codigo": "1.1",
+      "nome": {
+       "pt": "Área urbanizada",
+       "en": "Urban area"
+      },
+      "cor": "#FFA8C0"
+     },
+     "mineracao": {
+      "codigo": "1.2",
+      "nome": {
+       "pt": "Mineração",
+       "en": "Mining"
+      },
+      "cor": "#AD89CD"
+     },
+     "lavoura": {
+      "codigo": "2.1",
+      "nome": {
+       "pt": "Lavoura temporária",
+       "en": "Temporary crops"
+      },
+      "cor": "#FFFF00"
+     },
+     "permanente": {
+      "codigo": "2.2",
+      "nome": {
+       "pt": "Lavoura permanente",
+       "en": "Permanent crops"
+      },
+      "cor": "#FFD600"
+     },
+     "pastagem": {
+      "codigo": "2.3",
+      "nome": {
+       "pt": "Pastagem",
+       "en": "Pasture"
+      },
+      "cor": "#CD8900"
+     },
+     "silvicultura": {
+      "codigo": "2.4",
+      "nome": {
+       "pt": "Silvicultura",
+       "en": "Forestry"
+      },
+      "cor": "#CDAD00"
+     },
+     "nao_identificado": {
+      "codigo": "2.5",
+      "nome": {
+       "pt": "Uso não identificado",
+       "en": "Unidentified use"
+      },
+      "cor": "#C8A0A0"
+     },
+     "floresta": {
+      "codigo": "3.1",
+      "nome": {
+       "pt": "Florestal",
+       "en": "Forest"
+      },
+      "cor": "#73A800"
+     },
+     "campo": {
+      "codigo": "3.2",
+      "nome": {
+       "pt": "Campestre",
+       "en": "Grassland and shrubland"
+      },
+      "cor": "#D6FFA8"
+     },
+     "agua": {
+      "codigo": "4.1",
+      "nome": {
+       "pt": "Corpo d'água continental",
+       "en": "Inland water"
+      },
+      "cor": "#99C2E6"
+     },
+     "mar": {
+      "codigo": "4.2",
+      "nome": {
+       "pt": "Corpo d'água costeiro",
+       "en": "Coastal water"
+      },
+      "cor": "#EBFFFF"
+     },
+     "descoberta": {
+      "codigo": "5.1",
+      "nome": {
+       "pt": "Área descoberta",
+       "en": "Bare land"
+      },
+      "cor": "#B2B2B2"
+     }
+    },
+    "usa": {
+     "arvore": "floresta",
+     "arbusto": "campo",
+     "campo": "campo",
+     "lavoura": "lavoura",
+     "urbano": "urbano",
+     "solo": "descoberta",
+     "gelo": "descoberta",
+     "agua": "agua",
+     "brejo": "campo",
+     "mangue": "floresta",
+     "musgo": "campo",
+     "conifera": "floresta",
+     "mista": "floresta",
+     "pasto": "pastagem",
+     "esparsa": "campo"
+    }
+   }
+  },
+  {
+   "id": "eu_inspire",
+   "nome": {
+    "pt": "Europa: INSPIRE e CORINE",
+    "en": "Europe: INSPIRE and CORINE"
+   },
+   "paises": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE",
+    "IS",
+    "LI",
+    "NO",
+    "CH",
+    "GB",
+    "AL",
+    "BA",
+    "ME",
+    "MK",
+    "RS",
+    "TR",
+    "XK"
+   ],
+   "normas": [
+    {
+     "tema": "uso_solo",
+     "orgao": "Comissão Europeia",
+     "titulo": "INSPIRE Data Specification on Land Cover: Technical Guidelines",
+     "ano": "2024",
+     "onde": "Annex F, CORINE Land Cover legend",
+     "url": "https://inspire-mif.github.io/technical-guidelines/data/lc/dataspecification_lc.pdf",
+     "curto": {
+      "pt": "CORINE Land Cover (INSPIRE, Annex F)",
+      "en": "CORINE Land Cover (INSPIRE, Annex F)"
+     }
+    },
+    {
+     "tema": "agua",
+     "orgao": "Comissão Europeia",
+     "titulo": "INSPIRE Data Specification on Hydrography: Technical Guidelines",
+     "ano": "2024",
+     "onde": "section 11.2",
+     "url": "https://inspire-mif.github.io/technical-guidelines/data/hy/dataspecification_hy.html"
+    },
+    {
+     "tema": "transporte",
+     "orgao": "Comissão Europeia",
+     "titulo": "INSPIRE Data Specification on Transport Networks: Technical Guidelines",
+     "ano": "2024",
+     "onde": "section 11.2",
+     "url": "https://inspire-mif.github.io/technical-guidelines/data/tn/dataspecification_tn.html"
+    },
+    {
+     "tema": "limites",
+     "orgao": "Comissão Europeia",
+     "titulo": "INSPIRE Data Specification on Administrative Units: Technical Guidelines",
+     "ano": "2024",
+     "onde": "section 11.2",
+     "url": "https://inspire-mif.github.io/technical-guidelines/data/au/dataspecification_au.html"
+    },
+    {
+     "tema": "protegidas",
+     "orgao": "Comissão Europeia",
+     "titulo": "INSPIRE Data Specification on Protected Sites: Technical Guidelines",
+     "ano": "2024",
+     "onde": "section 11.2",
+     "url": "https://inspire-mif.github.io/technical-guidelines/data/ps/dataspecification_ps.html"
+    },
+    {
+     "tema": "tracos",
+     "orgao": "Comissão Europeia",
+     "titulo": "INSPIRE Data Specifications: Hydrography, Transport Networks, Administrative Units, Protected Sites",
+     "ano": "2024",
+     "onde": "estilos padrão, section 11.2",
+     "url": "https://inspire-mif.github.io/technical-guidelines/",
+     "curto": {
+      "pt": "estilos padrão INSPIRE (Comissão Europeia, 2024)",
+      "en": "INSPIRE default styles (European Commission, 2024)"
+     }
+    }
+   ],
+   "elementos": [
+    "titulo",
+    "legenda",
+    "escala_numerica",
+    "escala_grafica",
+    "projecao",
+    "datum",
+    "coordenadas",
+    "norte",
+    "fonte"
+   ],
+   "tracos": {
+    "agua_linha": {
+     "cor": "#33CCFF",
+     "origem": "valor"
+    },
+    "agua_area": {
+     "cor": "#CCFFFF",
+     "origem": "valor",
+     "borda": "#33CCFF"
+    },
+    "limite": {
+     "cor": "#FF0033",
+     "origem": "valor"
+    },
+    "rodovia": {
+     "cor": "#008000",
+     "origem": "valor",
+     "casca": "#000000"
+    },
+    "ferrovia": {
+     "cor": "#000000",
+     "origem": "valor"
+    },
+    "urbano": {
+     "cor": "#FF0000",
+     "origem": "valor"
+    },
+    "vegetacao": {
+     "cor": "#80FF00",
+     "origem": "valor"
+    },
+    "protegida": {
+     "cor": "#808080",
+     "origem": "valor",
+     "borda": "#000000",
+     "opacidade": 0.5
+    },
+    "bacia": {
+     "cor": "#0066FF",
+     "origem": "valor"
+    },
+    "curva_nivel": {
+     "cor": "#8B5A2B",
+     "origem": "familia"
+    }
+   },
+   "uso_solo": {
+    "nota": {
+     "pt": "cores da legenda CORINE Land Cover",
+     "en": "CORINE Land Cover legend colours"
+    },
+    "classes": {
+     "urbano": {
+      "codigo": "1",
+      "nome": {
+       "pt": "Superfícies artificiais",
+       "en": "Artificial surfaces"
+      },
+      "cor": "#FF0000"
+     },
+     "lavoura": {
+      "codigo": "2.1",
+      "nome": {
+       "pt": "Terras aráveis",
+       "en": "Arable land"
+      },
+      "cor": "#FFFFA8"
+     },
+     "pastagem": {
+      "codigo": "2.3",
+      "nome": {
+       "pt": "Pastagens",
+       "en": "Pastures"
+      },
+      "cor": "#E6E64D"
+     },
+     "floresta": {
+      "codigo": "3.1",
+      "nome": {
+       "pt": "Florestas",
+       "en": "Forests"
+      },
+      "cor": "#80FF00"
+     },
+     "conifera": {
+      "codigo": "3.1.2",
+      "nome": {
+       "pt": "Florestas de coníferas",
+       "en": "Coniferous forest"
+      },
+      "cor": "#00A600"
+     },
+     "mista": {
+      "codigo": "3.1.3",
+      "nome": {
+       "pt": "Florestas mistas",
+       "en": "Mixed forest"
+      },
+      "cor": "#4DFF00"
+     },
+     "campo": {
+      "codigo": "3.2.1",
+      "nome": {
+       "pt": "Campos naturais",
+       "en": "Natural grasslands"
+      },
+      "cor": "#CCF24D"
+     },
+     "arbusto": {
+      "codigo": "3.2.2",
+      "nome": {
+       "pt": "Matos e charnecas",
+       "en": "Moors and heathland"
+      },
+      "cor": "#A6FF80"
+     },
+     "solo": {
+      "codigo": "3.3.2",
+      "nome": {
+       "pt": "Rocha ou solo nu",
+       "en": "Bare rocks and bare soil"
+      },
+      "cor": "#CCCCCC"
+     },
+     "esparsa": {
+      "codigo": "3.3.3",
+      "nome": {
+       "pt": "Vegetação esparsa",
+       "en": "Sparsely vegetated areas"
+      },
+      "cor": "#CCFFCC"
+     },
+     "gelo": {
+      "codigo": "3.3.5",
+      "nome": {
+       "pt": "Gelo e neve",
+       "en": "Glaciers and perpetual snow"
+      },
+      "cor": "#A6E6CC"
+     },
+     "brejo": {
+      "codigo": "4.1",
+      "nome": {
+       "pt": "Zonas úmidas interiores",
+       "en": "Inland wetlands"
+      },
+      "cor": "#A6A6FF"
+     },
+     "mangue": {
+      "codigo": "4.2",
+      "nome": {
+       "pt": "Zonas úmidas costeiras",
+       "en": "Coastal wetlands"
+      },
+      "cor": "#CCCCFF"
+     },
+     "agua": {
+      "codigo": "5.1",
+      "nome": {
+       "pt": "Águas interiores",
+       "en": "Inland waters"
+      },
+      "cor": "#80F2E6"
+     }
+    },
+    "usa": {
+     "arvore": "floresta",
+     "arbusto": "arbusto",
+     "campo": "campo",
+     "lavoura": "lavoura",
+     "urbano": "urbano",
+     "solo": "solo",
+     "gelo": "gelo",
+     "agua": "agua",
+     "brejo": "brejo",
+     "mangue": "mangue",
+     "musgo": "esparsa",
+     "conifera": "conifera",
+     "mista": "mista",
+     "pasto": "pastagem",
+     "esparsa": "esparsa"
+    }
+   }
+  },
+  {
+   "id": "us_usgs",
+   "nome": {
+    "pt": "Estados Unidos: USGS e NLCD",
+    "en": "United States: USGS and NLCD"
+   },
+   "paises": [
+    "US",
+    "PR"
+   ],
+   "normas": [
+    {
+     "tema": "tracos",
+     "orgao": "USGS",
+     "titulo": "US Topo Map Symbols",
+     "ano": "2023",
+     "onde": "v. 7.7",
+     "url": "https://www.usgs.gov/media/files/us-topo-map-symbols",
+     "curto": {
+      "pt": "USGS, US Topo Map Symbols (2023)",
+      "en": "USGS, US Topo Map Symbols (2023)"
+     }
+    },
+    {
+     "tema": "uso_solo",
+     "orgao": "MRLC / USGS",
+     "titulo": "National Land Cover Database (NLCD) legend",
+     "ano": "2021",
+     "onde": "estilo oficial da camada",
+     "url": "https://www.mrlc.gov/sites/default/files/NLCDclasses.pdf",
+     "curto": {
+      "pt": "NLCD (MRLC/USGS)",
+      "en": "NLCD (MRLC/USGS)"
+     }
+    }
+   ],
+   "elementos": [
+    "titulo",
+    "legenda",
+    "escala_numerica",
+    "escala_grafica",
+    "projecao",
+    "datum",
+    "coordenadas",
+    "norte",
+    "declinacao_magnetica",
+    "fonte"
+   ],
+   "tracos": {
+    "agua_linha": {
+     "cor": "#90A9DD",
+     "origem": "amostra"
+    },
+    "agua_area": {
+     "cor": "#B5CCED",
+     "origem": "amostra",
+     "borda": "#90A9DD"
+    },
+    "limite": {
+     "cor": "#231F20",
+     "origem": "amostra",
+     "tracejado": true
+    },
+    "rodovia": {
+     "cor": "#C83C4A",
+     "origem": "amostra"
+    },
+    "via_local": {
+     "cor": "#606163",
+     "origem": "amostra"
+    },
+    "ferrovia": {
+     "cor": "#231F20",
+     "origem": "amostra"
+    },
+    "urbano": {
+     "cor": "#ED0000",
+     "origem": "valor"
+    },
+    "vegetacao": {
+     "cor": "#BEE599",
+     "origem": "amostra"
+    },
+    "protegida": {
+     "cor": "#9DDA8A",
+     "origem": "amostra"
+    },
+    "bacia": {
+     "cor": "#5D93D2",
+     "origem": "amostra",
+     "tracejado": true
+    },
+    "curva_nivel": {
+     "cor": "#8C4F21",
+     "origem": "amostra"
+    }
+   },
+   "uso_solo": {
+    "nota": {
+     "pt": "cores da legenda NLCD",
+     "en": "NLCD legend colours"
+    },
+    "classes": {
+     "agua": {
+      "codigo": "11",
+      "nome": {
+       "pt": "Água",
+       "en": "Open water"
+      },
+      "cor": "#476BA0"
+     },
+     "gelo": {
+      "codigo": "12",
+      "nome": {
+       "pt": "Gelo e neve",
+       "en": "Perennial ice/snow"
+      },
+      "cor": "#D1DDF9"
+     },
+     "urbano": {
+      "codigo": "21-24",
+      "nome": {
+       "pt": "Área construída",
+       "en": "Developed"
+      },
+      "cor": "#ED0000"
+     },
+     "solo": {
+      "codigo": "31",
+      "nome": {
+       "pt": "Solo exposto",
+       "en": "Barren land"
+      },
+      "cor": "#B2ADA3"
+     },
+     "floresta": {
+      "codigo": "41-43",
+      "nome": {
+       "pt": "Floresta",
+       "en": "Forest"
+      },
+      "cor": "#68AA63"
+     },
+     "conifera": {
+      "codigo": "42",
+      "nome": {
+       "pt": "Floresta perene",
+       "en": "Evergreen forest"
+      },
+      "cor": "#1C6330"
+     },
+     "mista": {
+      "codigo": "43",
+      "nome": {
+       "pt": "Floresta mista",
+       "en": "Mixed forest"
+      },
+      "cor": "#B5C98E"
+     },
+     "arbusto": {
+      "codigo": "52",
+      "nome": {
+       "pt": "Arbustos",
+       "en": "Shrub/scrub"
+      },
+      "cor": "#CCBA7C"
+     },
+     "campo": {
+      "codigo": "71",
+      "nome": {
+       "pt": "Campos e herbáceas",
+       "en": "Grassland/herbaceous"
+      },
+      "cor": "#E2E2C1"
+     },
+     "musgo": {
+      "codigo": "74",
+      "nome": {
+       "pt": "Musgos",
+       "en": "Moss"
+      },
+      "cor": "#82BA9E"
+     },
+     "pastagem": {
+      "codigo": "81",
+      "nome": {
+       "pt": "Pastagem",
+       "en": "Pasture/hay"
+      },
+      "cor": "#DBD83D"
+     },
+     "lavoura": {
+      "codigo": "82",
+      "nome": {
+       "pt": "Agricultura",
+       "en": "Cultivated crops"
+      },
+      "cor": "#AA7028"
+     },
+     "mangue": {
+      "codigo": "90",
+      "nome": {
+       "pt": "Área úmida com árvores",
+       "en": "Woody wetlands"
+      },
+      "cor": "#BAD8EA"
+     },
+     "brejo": {
+      "codigo": "95",
+      "nome": {
+       "pt": "Área úmida herbácea",
+       "en": "Emergent herbaceous wetlands"
+      },
+      "cor": "#70A3BA"
+     }
+    },
+    "usa": {
+     "arvore": "floresta",
+     "arbusto": "arbusto",
+     "campo": "campo",
+     "lavoura": "lavoura",
+     "urbano": "urbano",
+     "solo": "solo",
+     "gelo": "gelo",
+     "agua": "agua",
+     "brejo": "brejo",
+     "mangue": "mangue",
+     "musgo": "musgo",
+     "conifera": "conifera",
+     "mista": "mista",
+     "pasto": "pastagem",
+     "esparsa": "solo"
+    }
+   }
+  },
+  {
+   "id": "produto",
+   "nome": {
+    "pt": "Legenda original de cada dado",
+    "en": "Original legend of each dataset"
+   },
+   "paises": [],
+   "normas": [
+    {
+     "tema": "uso_solo",
+     "orgao": "Produtor de cada dado",
+     "titulo": "Legenda publicada com o dado (ESA, Esri, USGS, JAXA)",
+     "ano": "",
+     "onde": "",
+     "url": "https://planetarycomputer.microsoft.com/catalog"
+    }
+   ],
+   "elementos": [
+    "titulo",
+    "legenda",
+    "escala_numerica",
+    "escala_grafica",
+    "projecao",
+    "datum",
+    "coordenadas",
+    "norte",
+    "fonte"
+   ],
+   "tracos": {
+    "agua_linha": {
+     "cor": "#2B7BB9",
+     "origem": "familia"
+    },
+    "agua_area": {
+     "cor": "#5DA5D0",
+     "origem": "familia"
+    },
+    "limite": {
+     "cor": "#5A6B6C",
+     "origem": "familia",
+     "tracejado": true
+    },
+    "rodovia": {
+     "cor": "#A33A2A",
+     "origem": "familia"
+    },
+    "ferrovia": {
+     "cor": "#3A3A3A",
+     "origem": "familia"
+    },
+    "urbano": {
+     "cor": "#D4271E",
+     "origem": "familia"
+    },
+    "vegetacao": {
+     "cor": "#6FAE5A",
+     "origem": "familia"
+    },
+    "protegida": {
+     "cor": "#7B4EA0",
+     "origem": "familia"
+    },
+    "bacia": {
+     "cor": "#1F766C",
+     "origem": "familia",
+     "tracejado": true
+    },
+    "curva_nivel": {
+     "cor": "#8B5A2B",
+     "origem": "familia"
+    }
+   }
+  }
+ ],
+ "legendas": {
+  "solo_sibcs": {
+   "fonte": {
+    "orgao": "IBGE",
+    "titulo": "Manual técnico de pedologia, 3. ed.",
+    "ano": "2015",
+    "onde": "figura 52",
+    "url": "https://biblioteca.ibge.gov.br/visualizacao/livros/liv95017.pdf"
+   },
+   "campo": "símbolo do SiBCS (maiúsculas do início do código)",
+   "ajustes": "O manual repete por engano o RGB de outra classe em C e GZ: usado o HSV da mesma figura. S e SN trazem o mesmo RGB: em S usado o HSV.",
+   "classes": {
+    "P": {
+     "nome": "Argissolos",
+     "cor": "#FFA77F"
+    },
+    "PBAC": {
+     "nome": "Argissolos Bruno-Acinzentados",
+     "cor": "#FAC8FA"
+    },
+    "PAC": {
+     "nome": "Argissolos Acinzentados",
+     "cor": "#F1CCC8"
+    },
+    "PA": {
+     "nome": "Argissolos Amarelos",
+     "cor": "#FDF1F0"
+    },
+    "PV": {
+     "nome": "Argissolos Vermelhos",
+     "cor": "#F07F7F"
+    },
+    "PVA": {
+     "nome": "Argissolos Vermelho-Amarelos",
+     "cor": "#F7C2FF"
+    },
+    "C": {
+     "nome": "Cambissolos",
+     "cor": "#D7C5A5"
+    },
+    "CI": {
+     "nome": "Cambissolos Hísticos",
+     "cor": "#AA8669"
+    },
+    "CH": {
+     "nome": "Cambissolos Húmicos",
+     "cor": "#CFB680"
+    },
+    "CY": {
+     "nome": "Cambissolos Flúvicos",
+     "cor": "#EBDBBF"
+    },
+    "CX": {
+     "nome": "Cambissolos Háplicos",
+     "cor": "#D7C5A5"
+    },
+    "M": {
+     "nome": "Chernossolos",
+     "cor": "#AA8686"
+    },
+    "MD": {
+     "nome": "Chernossolos Rêndzicos",
+     "cor": "#8E6856"
+    },
+    "ME": {
+     "nome": "Chernossolos Ebânicos",
+     "cor": "#AA8686"
+    },
+    "MT": {
+     "nome": "Chernossolos Argilúvicos",
+     "cor": "#9C4A4E"
+    },
+    "MX": {
+     "nome": "Chernossolos Háplicos",
+     "cor": "#9C5F5F"
+    },
+    "E": {
+     "nome": "Espodossolos",
+     "cor": "#CEBEC6"
+    },
+    "EK": {
+     "nome": "Espodossolos Humilúvicos",
+     "cor": "#C1BEC5"
+    },
+    "ES": {
+     "nome": "Espodossolos Ferrilúvicos",
+     "cor": "#CEBEC6"
+    },
+    "ESK": {
+     "nome": "Espodossolos Ferrihumilúvicos",
+     "cor": "#B6BEC5"
+    },
+    "G": {
+     "nome": "Gleissolos",
+     "cor": "#B6D8EE"
+    },
+    "GJ": {
+     "nome": "Gleissolos Tiomórficos",
+     "cor": "#6CA3CD"
+    },
+    "GZ": {
+     "nome": "Gleissolos Sálicos",
+     "cor": "#5EB4E6"
+    },
+    "GM": {
+     "nome": "Gleissolos Melânicos",
+     "cor": "#78FCFA"
+    },
+    "GX": {
+     "nome": "Gleissolos Háplicos",
+     "cor": "#B6D8EE"
+    },
+    "L": {
+     "nome": "Latossolos",
+     "cor": "#D49616"
+    },
+    "LB": {
+     "nome": "Latossolos Brunos",
+     "cor": "#A87000"
+    },
+    "LA": {
+     "nome": "Latossolos Amarelos",
+     "cor": "#FECC5C"
+    },
+    "LV": {
+     "nome": "Latossolos Vermelhos",
+     "cor": "#F4B980"
+    },
+    "LVA": {
+     "nome": "Latossolos Vermelho-Amarelos",
+     "cor": "#F7D1A6"
+    },
+    "T": {
+     "nome": "Luvissolos",
+     "cor": "#D49616"
+    },
+    "TC": {
+     "nome": "Luvissolos Crômicos",
+     "cor": "#D49616"
+    },
+    "TX": {
+     "nome": "Luvissolos Háplicos",
+     "cor": "#D4B300"
+    },
+    "R": {
+     "nome": "Neossolos",
+     "cor": "#FFFE73"
+    },
+    "RL": {
+     "nome": "Neossolos Litólicos",
+     "cor": "#96B395"
+    },
+    "RY": {
+     "nome": "Neossolos Flúvicos",
+     "cor": "#EEEBDC"
+    },
+    "RR": {
+     "nome": "Neossolos Regolíticos",
+     "cor": "#CFCECE"
+    },
+    "RQ": {
+     "nome": "Neossolos Quartzarênicos",
+     "cor": "#FFFE73"
+    },
+    "N": {
+     "nome": "Nitossolos",
+     "cor": "#A83800"
+    },
+    "NB": {
+     "nome": "Nitossolos Brunos",
+     "cor": "#68350A"
+    },
+    "NV": {
+     "nome": "Nitossolos Vermelhos",
+     "cor": "#A83800"
+    },
+    "NX": {
+     "nome": "Nitossolos Háplicos",
+     "cor": "#734C00"
+    },
+    "O": {
+     "nome": "Organossolos",
+     "cor": "#654E9C"
+    },
+    "OJ": {
+     "nome": "Organossolos Tiomórficos",
+     "cor": "#423096"
+    },
+    "OO": {
+     "nome": "Organossolos Fólicos",
+     "cor": "#654E9C"
+    },
+    "OX": {
+     "nome": "Organossolos Háplicos",
+     "cor": "#A7B3D5"
+    },
+    "S": {
+     "nome": "Planossolos",
+     "cor": "#B5D6AE"
+    },
+    "SN": {
+     "nome": "Planossolos Nátricos",
+     "cor": "#89CAC7"
+    },
+    "SX": {
+     "nome": "Planossolos Háplicos",
+     "cor": "#B5D6AE"
+    },
+    "F": {
+     "nome": "Plintossolos",
+     "cor": "#D6BAC9"
+    },
+    "FF": {
+     "nome": "Plintossolos Pétricos",
+     "cor": "#ECACCB"
+    },
+    "FT": {
+     "nome": "Plintossolos Argilúvicos",
+     "cor": "#EC87CB"
+    },
+    "FX": {
+     "nome": "Plintossolos Háplicos",
+     "cor": "#D6BAC9"
+    },
+    "V": {
+     "nome": "Vertissolos",
+     "cor": "#9EAA85"
+    },
+    "VG": {
+     "nome": "Vertissolos Hidromórficos",
+     "cor": "#9EAA85"
+    },
+    "VE": {
+     "nome": "Vertissolos Ebânicos",
+     "cor": "#868F72"
+    },
+    "VX": {
+     "nome": "Vertissolos Háplicos",
+     "cor": "#C0C091"
+    }
+   },
+   "outras": {
+    "Afloramentos": "#646464",
+    "Área urbana": "#E60000",
+    "Corpos d'água": "#A8D6FF",
+    "Dunas": "#FFFF00"
+   }
+  },
+  "vegetacao_ibge": {
+   "fonte": {
+    "orgao": "IBGE",
+    "titulo": "Manual técnico da vegetação brasileira, 2. ed.",
+    "ano": "2012",
+    "onde": "tabela 1 (escala 1:250.000)",
+    "url": "https://biblioteca.ibge.gov.br/visualizacao/livros/liv63011.pdf"
+   },
+   "campo": "código da vegetação (2 primeiras letras)",
+   "ajustes": "O manual omite o valor B de Dl e Ca: completado com o valor dos vizinhos da tabela. Contatos (ecótonos): #FF7300.",
+   "classes": {
+    "Da": "#A8FF00",
+    "Db": "#73FF00",
+    "Ds": "#00F500",
+    "Dm": "#00FF73",
+    "Dl": "#00CD00",
+    "Aa": "#D6FFA8",
+    "Ab": "#C0FFA8",
+    "As": "#A8FFA8",
+    "Am": "#99E699",
+    "Ma": "#99E6C2",
+    "Ms": "#99E6E6",
+    "Mm": "#99D4E6",
+    "Ml": "#99C2E6",
+    "Ha": "#9CCD89",
+    "Hb": "#51A800",
+    "Hs": "#007E00",
+    "Fa": "#E6E699",
+    "Fb": "#D4E699",
+    "Fs": "#C2E699",
+    "Fm": "#BECD89",
+    "Ca": "#CDCD89",
+    "Cb": "#CDBE89",
+    "Cs": "#A8A873",
+    "Cm": "#8FA873",
+    "Ld": "#89CDCD",
+    "La": "#A8FFC0",
+    "Lb": "#A8FFEB",
+    "Lg": "#A8EBFF",
+    "Sd": "#FFA8A8",
+    "Sa": "#FFC0A8",
+    "Sp": "#FFD6A8",
+    "Sg": "#FFEBA8",
+    "Td": "#CDCD00",
+    "Ta": "#E6C200",
+    "Tp": "#FFD600",
+    "Tg": "#F5F500",
+    "Ea": "#E6D499",
+    "Ep": "#E6C299",
+    "Eg": "#E6AE99",
+    "Pm": "#00FFD6",
+    "Pf": "#00D6FF",
+    "Pa": "#A8D6FF",
+    "rs": "#FF0073",
+    "rm": "#FFA8FF",
+    "rl": "#FFA8D6",
+    "Vs": "#0073E1",
+    "Ag": "#E9E9E9",
+    "Ac": "#E9E9E9",
+    "Ap": "#E9E9E9",
+    "R": "#8F00A8",
+    "Iu": "#B2B2B2",
+    "Ai": "#B2B2B2",
+    "Dn": "#FFFF00",
+    "Ar": "#C0A8FF"
+   },
+   "contato": "#FF7300"
+  },
+  "biomas_ibge": {
+   "fonte": {
+    "orgao": "IBGE",
+    "titulo": "Estilo oficial da camada CREN:lm_bioma_250 no servidor de mapas do IBGE",
+    "ano": "2026",
+    "onde": "GetStyles",
+    "url": "https://geoservicos.ibge.gov.br/geoserver/CREN/wms?service=WMS&version=1.1.1&request=GetStyles&layers=lm_bioma_250"
+   },
+   "classes": {
+    "Amazônia": "#A8FF00",
+    "Caatinga": "#FFFFA8",
+    "Cerrado": "#FFC0A8",
+    "Mata Atlântica": "#D6FFA8",
+    "Pampa": "#FFF0D5",
+    "Pantanal": "#FFE5FF"
+   }
+  },
+  "geologia_idade": {
+   "fonte": {
+    "orgao": "CGMW",
+    "titulo": "Código de cores RGB da escala de tempo geológico",
+    "ano": "",
+    "onde": "RGB por idade",
+    "url": "https://www.timescalefoundation.org/charts/RGB.pdf"
+   },
+   "campo": "idade mais recente citada no nome",
+   "classes": {
+    "Quaternário": "#F9F97F",
+    "Holoceno": "#FEEBD2",
+    "Pleistoceno": "#FFEFAF",
+    "Neógeno": "#FFE619",
+    "Plioceno": "#FFFF99",
+    "Mioceno": "#FFFF00",
+    "Paleógeno": "#FD9A52",
+    "Oligoceno": "#FDC07A",
+    "Eoceno": "#FDB46C",
+    "Paleoceno": "#FDA75F",
+    "Cenozoica": "#F2F91D",
+    "Cretáceo": "#7FC64E",
+    "Jurássico": "#34B2C9",
+    "Triássico": "#812B92",
+    "Mesozoica": "#67C5CA",
+    "Permiano": "#F04028",
+    "Carbonífero": "#67A599",
+    "Devoniano": "#CB8C37",
+    "Siluriano": "#B3E1B6",
+    "Ordoviciano": "#009270",
+    "Cambriano": "#7FA056",
+    "Paleozoica": "#99C08D",
+    "Fanerozoico": "#9AD9DD",
+    "Ediacarano": "#FED96A",
+    "Criogeniano": "#FECC5C",
+    "Toniano": "#FEBF4E",
+    "Neoproterozoica": "#FEB342",
+    "Esteniano": "#FED99A",
+    "Ectasiano": "#FDCC8A",
+    "Calimiano": "#FDC07A",
+    "Mesoproterozoica": "#FDB462",
+    "Estateriano": "#F875A7",
+    "Orosiriano": "#F76898",
+    "Riaciano": "#F75B89",
+    "Sideriano": "#F74F7C",
+    "Paleoproterozoica": "#F74370",
+    "Proterozoico": "#F73563",
+    "Neoarqueana": "#F99BC1",
+    "Mesoarqueana": "#F768A9",
+    "Paleoarqueana": "#F4449F",
+    "Eoarqueana": "#DA037F",
+    "Arqueano": "#F0047F"
+   }
+  },
+  "geologia_sgb": {
+   "fonte": {
+    "orgao": "SGB",
+    "titulo": "Estilo oficial da camada geosgb:litoestratigrafia_1m",
+    "ano": "2026",
+    "onde": "GetStyles",
+    "url": "https://geoservicos.sgb.gov.br/geoserver/geosgb/wms?service=WMS&version=1.1.1&request=GetStyles&layers=litoestratigrafia_1m"
+   },
+   "campo": "sigla",
+   "classes": "padroes-geologia-sgb.json"
+  },
+  "esa_worldcover": {
+   "fonte": {
+    "orgao": "ESA",
+    "titulo": "WorldCover 10 m 2021 v200, legenda",
+    "ano": "2022",
+    "onde": "",
+    "url": "https://esa-worldcover.org/en"
+   },
+   "classes": {
+    "0": "#000000",
+    "10": "#006400",
+    "20": "#FFBB22",
+    "30": "#FFFF4C",
+    "40": "#F096FF",
+    "50": "#FA0000",
+    "60": "#B4B4B4",
+    "70": "#F0F0F0",
+    "80": "#0064C8",
+    "90": "#0096A0",
+    "95": "#00CF75",
+    "100": "#FAE6A0"
+   }
+  },
+  "esri_lulc_anual": {
+   "fonte": {
+    "orgao": "Impact Observatory / Esri",
+    "titulo": "Sentinel-2 10 m Land Use/Land Cover, legenda",
+    "ano": "2025",
+    "onde": "",
+    "url": "https://ic.imagery1.arcgis.com/arcgis/rest/services/Sentinel2_10m_LandCover/ImageServer/legend"
+   },
+   "classes": {
+    "1": "#1A5BAB",
+    "2": "#358221",
+    "4": "#87D19E",
+    "5": "#FFDB5C",
+    "7": "#ED022A",
+    "8": "#EDE9E4",
+    "9": "#F2FAFF",
+    "10": "#C8C8C8",
+    "11": "#EFCFA8"
+   }
+  },
+  "esa_cci_lc": {
+   "fonte": {
+    "orgao": "ESA / Copernicus",
+    "titulo": "CCI Land Cover, legenda",
+    "ano": "2020",
+    "onde": "",
+    "url": "https://planetarycomputer.microsoft.com/dataset/esa-cci-lc"
+   },
+   "classes": {
+    "0": "#000000",
+    "10": "#FFFF64",
+    "11": "#FFFF64",
+    "12": "#FFFF00",
+    "20": "#AAF0F0",
+    "30": "#DCF064",
+    "40": "#C8C864",
+    "50": "#006400",
+    "60": "#00A000",
+    "61": "#00A000",
+    "62": "#AAC800",
+    "70": "#003C00",
+    "71": "#003C00",
+    "72": "#005000",
+    "80": "#285000",
+    "81": "#285000",
+    "82": "#286400",
+    "90": "#788200",
+    "100": "#8CA000",
+    "110": "#BE9600",
+    "120": "#966400",
+    "121": "#966400",
+    "122": "#966400",
+    "130": "#FFB432",
+    "140": "#FFDCD2",
+    "150": "#FFEBAF",
+    "151": "#FFC864",
+    "152": "#FFD278",
+    "153": "#FFEBAF",
+    "160": "#00785A",
+    "170": "#009678",
+    "180": "#00DC82",
+    "190": "#C31400",
+    "200": "#FFF5D7",
+    "201": "#DCDCDC",
+    "202": "#FFF5D7",
+    "210": "#0046C8",
+    "220": "#FFFFFF"
+   }
+  },
+  "alos_fnf": {
+   "fonte": {
+    "orgao": "JAXA",
+    "titulo": "ALOS PALSAR Forest/Non-Forest, legenda",
+    "ano": "2020",
+    "onde": "",
+    "url": "https://planetarycomputer.microsoft.com/dataset/alos-fnf-mosaic"
+   },
+   "classes": {
+    "1": "#00B200",
+    "2": "#83EF62",
+    "3": "#FFFF99",
+    "4": "#0000FF"
+   }
+  },
+  "nlcd": {
+   "fonte": {
+    "orgao": "MRLC / USGS",
+    "titulo": "National Land Cover Database, legenda",
+    "ano": "2021",
+    "onde": "",
+    "url": "https://www.mrlc.gov/sites/default/files/NLCDclasses.pdf"
+   },
+   "classes": {
+    "11": {
+     "nome": "Open Water",
+     "cor": "#476BA0"
+    },
+    "12": {
+     "nome": "Perennial Ice/Snow",
+     "cor": "#D1DDF9"
+    },
+    "21": {
+     "nome": "Developed, Open Space",
+     "cor": "#DDC9C9"
+    },
+    "22": {
+     "nome": "Developed, Low Intensity",
+     "cor": "#D89382"
+    },
+    "23": {
+     "nome": "Developed, Medium Intensity",
+     "cor": "#ED0000"
+    },
+    "24": {
+     "nome": "Developed, High Intensity",
+     "cor": "#AA0000"
+    },
+    "31": {
+     "nome": "Barren Land (Rock/Sand/Clay)",
+     "cor": "#B2ADA3"
+    },
+    "32": {
+     "nome": "Unconsolidated Shore",
+     "cor": "#F9F9F9"
+    },
+    "41": {
+     "nome": "Deciduous Forest",
+     "cor": "#68AA63"
+    },
+    "42": {
+     "nome": "Evergreen Forest",
+     "cor": "#1C6330"
+    },
+    "43": {
+     "nome": "Mixed Forest",
+     "cor": "#B5C98E"
+    },
+    "51": {
+     "nome": "Dwarf Scrub(AK only)",
+     "cor": "#B0973D"
+    },
+    "52": {
+     "nome": "Shrub/Scrub",
+     "cor": "#CCBA7C"
+    },
+    "71": {
+     "nome": "Grasslands/Herbaceous",
+     "cor": "#E2E2C1"
+    },
+    "72": {
+     "nome": "Sedge/Herbaceous(AK only)",
+     "cor": "#D1D182"
+    },
+    "73": {
+     "nome": "Lichens (Ak only)",
+     "cor": "#99C246"
+    },
+    "74": {
+     "nome": "Moss (AK only)",
+     "cor": "#82BA9E"
+    },
+    "81": {
+     "nome": "Pasture/Hay",
+     "cor": "#DBD83D"
+    },
+    "82": {
+     "nome": "Cultivated Crops",
+     "cor": "#AA7028"
+    },
+    "90": {
+     "nome": "Woody Wetlands",
+     "cor": "#BAD8EA"
+    },
+    "95": {
+     "nome": "Emergent Herbaceous Wetlands",
+     "cor": "#70A3BA"
+    }
+   }
+  },
+  "usda_cdl": {
+   "fonte": {
+    "orgao": "USDA NASS",
+    "titulo": "Cropland Data Layer, legenda",
+    "ano": "2023",
+    "onde": "",
+    "url": "https://www.nass.usda.gov/Research_and_Science/Cropland/docs/cdl_legend_colors.html"
+   },
+   "classes": {
+    "1": {
+     "nome": "Corn",
+     "cor": "#FFD200"
+    },
+    "2": {
+     "nome": "Cotton",
+     "cor": "#FF2525"
+    },
+    "3": {
+     "nome": "Rice",
+     "cor": "#00A8E3"
+    },
+    "4": {
+     "nome": "Sorghum",
+     "cor": "#FF9E0A"
+    },
+    "5": {
+     "nome": "Soybeans",
+     "cor": "#256F00"
+    },
+    "6": {
+     "nome": "Sunflower",
+     "cor": "#FFFF00"
+    },
+    "10": {
+     "nome": "Peanuts",
+     "cor": "#6FA400"
+    },
+    "11": {
+     "nome": "Tobacco",
+     "cor": "#00AE4A"
+    },
+    "12": {
+     "nome": "Sweet Corn",
+     "cor": "#DDA40A"
+    },
+    "13": {
+     "nome": "Pop or Orn Corn",
+     "cor": "#DDA40A"
+    },
+    "14": {
+     "nome": "Mint",
+     "cor": "#7DD2FF"
+    },
+    "21": {
+     "nome": "Barley",
+     "cor": "#E1007B"
+    },
+    "22": {
+     "nome": "Durum Wheat",
+     "cor": "#886153"
+    },
+    "23": {
+     "nome": "Spring Wheat",
+     "cor": "#D7B56B"
+    },
+    "24": {
+     "nome": "Winter Wheat",
+     "cor": "#A46F00"
+    },
+    "25": {
+     "nome": "Other Small Grains",
+     "cor": "#D59EBB"
+    },
+    "26": {
+     "nome": "Winter Wheat/Soybeans",
+     "cor": "#6F6F00"
+    },
+    "27": {
+     "nome": "Rye",
+     "cor": "#AC007B"
+    },
+    "28": {
+     "nome": "Oats",
+     "cor": "#9F5888"
+    },
+    "29": {
+     "nome": "Millet",
+     "cor": "#6F0048"
+    },
+    "30": {
+     "nome": "Speltz",
+     "cor": "#D59EBB"
+    },
+    "31": {
+     "nome": "Canola",
+     "cor": "#D1FF00"
+    },
+    "32": {
+     "nome": "Flaxseed",
+     "cor": "#7D99FF"
+    },
+    "33": {
+     "nome": "Safflower",
+     "cor": "#D5D500"
+    },
+    "34": {
+     "nome": "Rape Seed",
+     "cor": "#D1FF00"
+    },
+    "35": {
+     "nome": "Mustard",
+     "cor": "#00AE4A"
+    },
+    "36": {
+     "nome": "Alfalfa",
+     "cor": "#FFA4E1"
+    },
+    "37": {
+     "nome": "Other Hay/Non Alfalfa",
+     "cor": "#A4F18B"
+    },
+    "38": {
+     "nome": "Camelina",
+     "cor": "#00AE4A"
+    },
+    "39": {
+     "nome": "Buckwheat",
+     "cor": "#D59EBB"
+    },
+    "41": {
+     "nome": "Sugarbeets",
+     "cor": "#A800E3"
+    },
+    "42": {
+     "nome": "Dry Beans",
+     "cor": "#A40000"
+    },
+    "43": {
+     "nome": "Potatoes",
+     "cor": "#6F2500"
+    },
+    "44": {
+     "nome": "Other Crops",
+     "cor": "#00AE4A"
+    },
+    "45": {
+     "nome": "Sugarcane",
+     "cor": "#B07DFF"
+    },
+    "46": {
+     "nome": "Sweet Potatoes",
+     "cor": "#6F2500"
+    },
+    "47": {
+     "nome": "Misc. Vegs & Fruits",
+     "cor": "#FF6666"
+    },
+    "48": {
+     "nome": "Watermelons",
+     "cor": "#FF6666"
+    },
+    "49": {
+     "nome": "Onions",
+     "cor": "#FFCC66"
+    },
+    "50": {
+     "nome": "Cucumbers",
+     "cor": "#FF6666"
+    },
+    "51": {
+     "nome": "Chick Peas",
+     "cor": "#00AE4A"
+    },
+    "52": {
+     "nome": "Lentils",
+     "cor": "#00DDAE"
+    },
+    "53": {
+     "nome": "Peas",
+     "cor": "#53FF00"
+    },
+    "54": {
+     "nome": "Tomatoes",
+     "cor": "#F1A277"
+    },
+    "55": {
+     "nome": "Caneberries",
+     "cor": "#FF6666"
+    },
+    "56": {
+     "nome": "Hops",
+     "cor": "#00AE4A"
+    },
+    "57": {
+     "nome": "Herbs",
+     "cor": "#7DD2FF"
+    },
+    "58": {
+     "nome": "Clover/Wildflowers",
+     "cor": "#E8BEFF"
+    },
+    "59": {
+     "nome": "Sod/Grass Seed",
+     "cor": "#AEFFDD"
+    },
+    "60": {
+     "nome": "Switchgrass",
+     "cor": "#00AE4A"
+    },
+    "61": {
+     "nome": "Fallow/Idle Cropland",
+     "cor": "#BEBE77"
+    },
+    "63": {
+     "nome": "Forest",
+     "cor": "#92CC92"
+    },
+    "64": {
+     "nome": "Shrubland",
+     "cor": "#C5D59E"
+    },
+    "65": {
+     "nome": "Barren",
+     "cor": "#CCBEA2"
+    },
+    "66": {
+     "nome": "Cherries",
+     "cor": "#FF00FF"
+    },
+    "67": {
+     "nome": "Peaches",
+     "cor": "#FF8EAA"
+    },
+    "68": {
+     "nome": "Apples",
+     "cor": "#B9004F"
+    },
+    "69": {
+     "nome": "Grapes",
+     "cor": "#6F4488"
+    },
+    "70": {
+     "nome": "Christmas Trees",
+     "cor": "#007777"
+    },
+    "71": {
+     "nome": "Other Tree Crops",
+     "cor": "#B09A6F"
+    },
+    "72": {
+     "nome": "Citrus",
+     "cor": "#FFFF7D"
+    },
+    "74": {
+     "nome": "Pecans",
+     "cor": "#B56F5B"
+    },
+    "75": {
+     "nome": "Almonds",
+     "cor": "#00A482"
+    },
+    "76": {
+     "nome": "Walnuts",
+     "cor": "#E9D5AE"
+    },
+    "77": {
+     "nome": "Pears",
+     "cor": "#B09A6F"
+    },
+    "81": {
+     "nome": "Clouds/No Data",
+     "cor": "#F1F1F1"
+    },
+    "82": {
+     "nome": "Developed",
+     "cor": "#9A9A9A"
+    },
+    "83": {
+     "nome": "Water",
+     "cor": "#4A6FA2"
+    },
+    "87": {
+     "nome": "Wetlands",
+     "cor": "#7DB0B0"
+    },
+    "88": {
+     "nome": "Nonag/Undefined",
+     "cor": "#E8FFBE"
+    },
+    "92": {
+     "nome": "Aquaculture",
+     "cor": "#00FFFF"
+    },
+    "111": {
+     "nome": "Open Water",
+     "cor": "#4A6FA2"
+    },
+    "112": {
+     "nome": "Perennial Ice/Snow",
+     "cor": "#D2E1F8"
+    },
+    "121": {
+     "nome": "Developed/Open Space",
+     "cor": "#9A9A9A"
+    },
+    "122": {
+     "nome": "Developed/Low Intensity",
+     "cor": "#9A9A9A"
+    },
+    "123": {
+     "nome": "Developed/Med Intensity",
+     "cor": "#9A9A9A"
+    },
+    "124": {
+     "nome": "Developed/High Intensity",
+     "cor": "#9A9A9A"
+    },
+    "131": {
+     "nome": "Barren",
+     "cor": "#CCBEA2"
+    },
+    "141": {
+     "nome": "Deciduous Forest",
+     "cor": "#92CC92"
+    },
+    "142": {
+     "nome": "Evergreen Forest",
+     "cor": "#92CC92"
+    },
+    "143": {
+     "nome": "Mixed Forest",
+     "cor": "#92CC92"
+    },
+    "152": {
+     "nome": "Shrubland",
+     "cor": "#C5D59E"
+    },
+    "176": {
+     "nome": "Grassland/Pasture",
+     "cor": "#E8FFBE"
+    },
+    "190": {
+     "nome": "Woody Wetlands",
+     "cor": "#7DB0B0"
+    },
+    "195": {
+     "nome": "Herbaceous Wetlands",
+     "cor": "#7DB0B0"
+    },
+    "204": {
+     "nome": "Pistachios",
+     "cor": "#00FF8B"
+    },
+    "205": {
+     "nome": "Triticale",
+     "cor": "#D59EBB"
+    },
+    "206": {
+     "nome": "Carrots",
+     "cor": "#FF6666"
+    },
+    "207": {
+     "nome": "Asparagus",
+     "cor": "#FF6666"
+    },
+    "208": {
+     "nome": "Garlic",
+     "cor": "#FF6666"
+    },
+    "209": {
+     "nome": "Cantaloupes",
+     "cor": "#FF6666"
+    },
+    "210": {
+     "nome": "Prunes",
+     "cor": "#FF8EAA"
+    },
+    "211": {
+     "nome": "Olives",
+     "cor": "#334833"
+    },
+    "212": {
+     "nome": "Oranges",
+     "cor": "#E36F25"
+    },
+    "213": {
+     "nome": "Honeydew Melons",
+     "cor": "#FF6666"
+    },
+    "214": {
+     "nome": "Broccoli",
+     "cor": "#FF6666"
+    },
+    "215": {
+     "nome": "Avocados",
+     "cor": "#66994B"
+    },
+    "216": {
+     "nome": "Peppers",
+     "cor": "#FF6666"
+    },
+    "217": {
+     "nome": "Pomegranates",
+     "cor": "#B09A6F"
+    },
+    "218": {
+     "nome": "Nectarines",
+     "cor": "#FF8EAA"
+    },
+    "219": {
+     "nome": "Greens",
+     "cor": "#FF6666"
+    },
+    "220": {
+     "nome": "Plums",
+     "cor": "#FF8EAA"
+    },
+    "221": {
+     "nome": "Strawberreis",
+     "cor": "#FF6666"
+    },
+    "222": {
+     "nome": "Squash",
+     "cor": "#FF6666"
+    },
+    "223": {
+     "nome": "Apricots",
+     "cor": "#FF8EAA"
+    },
+    "224": {
+     "nome": "Vetch",
+     "cor": "#00AE4A"
+    },
+    "225": {
+     "nome": "Winter Wheat/Corn",
+     "cor": "#FFD200"
+    },
+    "226": {
+     "nome": "Oats/Corn",
+     "cor": "#FFD200"
+    },
+    "227": {
+     "nome": "Lettuce",
+     "cor": "#FF6666"
+    },
+    "228": {
+     "nome": "Triticale/Corn",
+     "cor": "#FF6666"
+    },
+    "229": {
+     "nome": "Pumpkins",
+     "cor": "#FF6666"
+    },
+    "230": {
+     "nome": "Lettuce/Durum Wheat",
+     "cor": "#886153"
+    },
+    "231": {
+     "nome": "Lettuce/Cataloupe",
+     "cor": "#FF6666"
+    },
+    "232": {
+     "nome": "Lettuce/Cotton",
+     "cor": "#FF2525"
+    },
+    "233": {
+     "nome": "Lettuce/Barley",
+     "cor": "#A1007B"
+    },
+    "234": {
+     "nome": "Durum Wheat/Sorghum",
+     "cor": "#FF9E0A"
+    },
+    "235": {
+     "nome": "Barley/Sorghum",
+     "cor": "#FF9E0A"
+    },
+    "236": {
+     "nome": "Winter Wheat/Sorghum",
+     "cor": "#A46F00"
+    },
+    "237": {
+     "nome": "Barley/Corn",
+     "cor": "#FFD200"
+    },
+    "238": {
+     "nome": "Winter Wheat/Cotton",
+     "cor": "#A46F00"
+    },
+    "239": {
+     "nome": "Soybeans/Cotton",
+     "cor": "#256F00"
+    },
+    "240": {
+     "nome": "Soybeans/Oats ",
+     "cor": "#256F00"
+    },
+    "241": {
+     "nome": "Corn/Soybeans",
+     "cor": "#FFD200"
+    },
+    "242": {
+     "nome": "Blueberries",
+     "cor": "#000099"
+    },
+    "243": {
+     "nome": "Cabbage",
+     "cor": "#FF6666"
+    },
+    "244": {
+     "nome": "Cauliflower",
+     "cor": "#FF6666"
+    },
+    "245": {
+     "nome": "Celery",
+     "cor": "#FF6666"
+    },
+    "246": {
+     "nome": "Radishes",
+     "cor": "#FF6666"
+    },
+    "247": {
+     "nome": "Turnips",
+     "cor": "#FF6666"
+    },
+    "248": {
+     "nome": "Eggplants",
+     "cor": "#FF6666"
+    },
+    "249": {
+     "nome": "Gourds",
+     "cor": "#FF6666"
+    },
+    "250": {
+     "nome": "Cranberries",
+     "cor": "#FF6666"
+    },
+    "254": {
+     "nome": "Barley/Soybeans",
+     "cor": "#256F00"
+    }
+   }
+  },
+  "corine": {
+   "fonte": {
+    "orgao": "Comissão Europeia",
+    "titulo": "INSPIRE Data Specification on Land Cover, Annex F",
+    "ano": "2024",
+    "onde": "",
+    "url": "https://inspire-mif.github.io/technical-guidelines/data/lc/dataspecification_lc.pdf"
+   },
+   "classes": {
+    "111": {
+     "nome": "Continuous urban fabric",
+     "cor": "#E6004D"
+    },
+    "112": {
+     "nome": "Discontinuous urban fabric",
+     "cor": "#FF0000"
+    },
+    "121": {
+     "nome": "Industrial or commercial units",
+     "cor": "#CC4DF2"
+    },
+    "122": {
+     "nome": "Road and rail networks and associated land",
+     "cor": "#CC0000"
+    },
+    "123": {
+     "nome": "Port areas",
+     "cor": "#E6CCCC"
+    },
+    "124": {
+     "nome": "Airports",
+     "cor": "#E6CCE6"
+    },
+    "131": {
+     "nome": "Mineral extraction sites",
+     "cor": "#A600CC"
+    },
+    "132": {
+     "nome": "Dump sites",
+     "cor": "#A64D00"
+    },
+    "133": {
+     "nome": "Construction sites",
+     "cor": "#FF4DFF"
+    },
+    "141": {
+     "nome": "Green urban areas",
+     "cor": "#FFA6FF"
+    },
+    "142": {
+     "nome": "Sport and leisure facilities",
+     "cor": "#FFE6FF"
+    },
+    "211": {
+     "nome": "Non-irrigated arable land",
+     "cor": "#FFFFA8"
+    },
+    "212": {
+     "nome": "Permanently irrigated land",
+     "cor": "#FFFF00"
+    },
+    "213": {
+     "nome": "Rice fields",
+     "cor": "#E6E600"
+    },
+    "221": {
+     "nome": "Vineyards",
+     "cor": "#E68000"
+    },
+    "222": {
+     "nome": "Fruit trees and berry plantations",
+     "cor": "#F2A64D"
+    },
+    "223": {
+     "nome": "Olive groves",
+     "cor": "#E6A600"
+    },
+    "231": {
+     "nome": "Pastures",
+     "cor": "#E6E64D"
+    },
+    "241": {
+     "nome": "Annual crops associated with permanent crops",
+     "cor": "#FFE6A6"
+    },
+    "242": {
+     "nome": "Complex cultivation patterns",
+     "cor": "#FFE64D"
+    },
+    "243": {
+     "nome": "Land principally occupied by agriculture, with significant areas of natural vegetation",
+     "cor": "#E6CC4D"
+    },
+    "244": {
+     "nome": "Agro-forestry areas",
+     "cor": "#F2CCA6"
+    },
+    "311": {
+     "nome": "Broad-leaved forest",
+     "cor": "#80FF00"
+    },
+    "312": {
+     "nome": "Coniferous forest",
+     "cor": "#00A600"
+    },
+    "313": {
+     "nome": "Mixed forest",
+     "cor": "#4DFF00"
+    },
+    "321": {
+     "nome": "Natural grasslands",
+     "cor": "#CCF24D"
+    },
+    "322": {
+     "nome": "Moors and heathland",
+     "cor": "#A6FF80"
+    },
+    "323": {
+     "nome": "Sclerophyllous vegetation",
+     "cor": "#A6E64D"
+    },
+    "324": {
+     "nome": "Transitional woodland-shrub",
+     "cor": "#A6F200"
+    },
+    "331": {
+     "nome": "Beaches, dunes, sands",
+     "cor": "#E6E6E6"
+    },
+    "332": {
+     "nome": "Bare rocks",
+     "cor": "#CCCCCC"
+    },
+    "333": {
+     "nome": "Sparsely vegetated areas",
+     "cor": "#CCFFCC"
+    },
+    "334": {
+     "nome": "Burnt areas",
+     "cor": "#000000"
+    },
+    "335": {
+     "nome": "Glaciers and perpetual snow",
+     "cor": "#A6E6CC"
+    },
+    "411": {
+     "nome": "Inland marshes",
+     "cor": "#A6A6FF"
+    },
+    "412": {
+     "nome": "Peat bogs",
+     "cor": "#4D4DFF"
+    },
+    "421": {
+     "nome": "Salt marshes",
+     "cor": "#CCCCFF"
+    },
+    "422": {
+     "nome": "Salines",
+     "cor": "#E6E6FF"
+    },
+    "423": {
+     "nome": "Intertidal flats",
+     "cor": "#A6A6E6"
+    },
+    "511": {
+     "nome": "Water courses",
+     "cor": "#00CCF2"
+    },
+    "512": {
+     "nome": "Water bodies",
+     "cor": "#80F2E6"
+    },
+    "521": {
+     "nome": "Coastal lagoons",
+     "cor": "#00FFA6"
+    },
+    "522": {
+     "nome": "Estuaries",
+     "cor": "#A6FFE6"
+    },
+    "523": {
+     "nome": "Sea and ocean",
+     "cor": "#E6F2FF"
+    }
+   }
+  }
+ },
+ "produtos": {
+  "nota": "Equivalência entre as classes de cada produto e uma chave comum. Cada padrão diz, em uso_solo.usa, em qual classe da norma a chave entra.",
+  "esa_worldcover": {
+   "10": "arvore",
+   "20": "arbusto",
+   "30": "campo",
+   "40": "lavoura",
+   "50": "urbano",
+   "60": "solo",
+   "70": "gelo",
+   "80": "agua",
+   "90": "brejo",
+   "95": "mangue",
+   "100": "musgo"
+  },
+  "esri_lulc_anual": {
+   "1": "agua",
+   "2": "arvore",
+   "4": "brejo",
+   "5": "lavoura",
+   "7": "urbano",
+   "8": "solo",
+   "9": "gelo",
+   "10": "nuvem",
+   "11": "campo"
+  },
+  "esa_cci_lc": {
+   "10": "lavoura",
+   "11": "lavoura",
+   "12": "lavoura",
+   "20": "lavoura",
+   "30": "lavoura",
+   "50": "arvore",
+   "60": "arvore",
+   "61": "arvore",
+   "62": "arvore",
+   "70": "conifera",
+   "71": "conifera",
+   "72": "conifera",
+   "80": "conifera",
+   "81": "conifera",
+   "82": "conifera",
+   "90": "mista",
+   "100": "arbusto",
+   "120": "arbusto",
+   "121": "arbusto",
+   "122": "arbusto",
+   "40": "campo",
+   "110": "campo",
+   "130": "campo",
+   "140": "esparsa",
+   "150": "esparsa",
+   "151": "esparsa",
+   "152": "esparsa",
+   "153": "esparsa",
+   "160": "mangue",
+   "170": "mangue",
+   "180": "brejo",
+   "190": "urbano",
+   "200": "solo",
+   "201": "solo",
+   "202": "solo",
+   "210": "agua",
+   "220": "gelo"
+  },
+  "nlcd_2021": {
+   "11": "agua",
+   "12": "gelo",
+   "21": "urbano",
+   "22": "urbano",
+   "23": "urbano",
+   "24": "urbano",
+   "31": "solo",
+   "41": "arvore",
+   "42": "conifera",
+   "43": "mista",
+   "51": "arbusto",
+   "52": "arbusto",
+   "71": "campo",
+   "72": "campo",
+   "73": "campo",
+   "74": "musgo",
+   "81": "pasto",
+   "82": "lavoura",
+   "90": "mangue",
+   "95": "brejo"
+  }
+ }
+}
