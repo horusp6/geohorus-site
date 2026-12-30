@@ -1,4 +1,4 @@
-// Monitor de Regeneração (prévia) · GEO HORUS
+// Regenera (prévia) · GEO HORUS
 // Tudo roda no navegador: as bases da área demo vêm pré-processadas em dados/*.bin (grade EPSG:3857, 512 x 512, ~9,4 m).
 'use strict';
 const $ = id => document.getElementById(id);
@@ -55,7 +55,11 @@ async function baixarBin(url, total, rotulo, base, soma) {
 const mediana = a => { if (!a.length) return NaN; const s = Float64Array.from(a).sort(); const k = s.length >> 1; return s.length % 2 ? s[k] : (s[k - 1] + s[k]) / 2; };
 const media = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : NaN;
 function theilSen(xs, ys) { const s = []; for (let i = 0; i < xs.length; i++) for (let j = i + 1; j < xs.length; j++) s.push((ys[j] - ys[i]) / (xs[j] - xs[i])); return mediana(s); }
-function areaAnel(c) { let a = 0; const n = c.length; for (let i = 0; i < n; i++) { const p1 = c[i], p2 = c[(i + 1) % n], p3 = c[(i + 2) % n]; a += (rad(p3[0]) - rad(p1[0])) * Math.sin(rad(p2[1])); } return Math.abs(a * R * R / 2); }
+// área no elipsoide (WGS84/SIRGAS 2000), não na esfera do mapa web, que dá 0,6% a mais nesta latitude
+const E2 = .00669438, qAut = f => { const s = Math.sin(f), e = Math.sqrt(E2); return (1 - E2) * (s / (1 - E2 * s * s) + Math.atanh(e * s) / e); };
+const fElip = lat => (1 - E2) / (1 - E2 * Math.sin(rad(lat)) ** 2) ** 2;   // área real ÷ área na esfera, para um pixel
+const haPixel = () => M.pixel_m ** 2 / 1e4 * fElip((M.b4326[1] + M.b4326[3]) / 2);
+function areaAnel(c) { let a = 0; const n = c.length; for (let i = 0; i < n; i++) { const p1 = c[i], p2 = c[(i + 1) % n], p3 = c[(i + 2) % n]; a += (rad(p3[0]) - rad(p1[0])) * qAut(rad(p2[1])) / 2; } return Math.abs(a * R * R / 2); }
 const fmtHa = ha => ha >= 100 ? Math.round(ha).toLocaleString('pt-BR') + ' ha' : ha.toLocaleString('pt-BR', { maximumFractionDigits: ha < 10 ? 2 : 1 }) + ' ha';
 const pct = x => Number.isFinite(x) ? Math.round(x * 100) + '%' : '–';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -119,9 +123,9 @@ function escolherBloco(polis) {
 }
 const VIZ = [[0, 0], [1, 0], [0, 1], [1, 1]];
 async function lerParte(k, bx, by) {
-  const [nl, t] = IDX.partes[k], W2 = 2 * t, out = new Uint8Array(nl * W2 * W2).fill(k === 'b' ? 0 : 255);
+  const [nl, t] = IDX.partes[k], W2 = 2 * t, out = new Uint8Array(nl * W2 * W2).fill(k === 'b' || k === 'h' ? 0 : 255);
   await Promise.all(VIZ.map(async ([dx, dy]) => {
-    const id = `${bx + dx}_${by + dy}`; if (!IDX.tiles.includes(id)) return;
+    const id = `${bx + dx}_${by + dy}`; if (!IDX.tiles.includes(id) || (k === 'h' && !IDX.elev_alto.includes(id))) return;
     const r = await fetch(DMUN + 't/' + id + '_' + k + '.bin.gz'); if (!r.ok) throw new Error('tile ' + id + ' ' + r.status);
     const a = new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
     for (let l = 0; l < nl; l++) for (let row = 0; row < t; row++) out.set(a.subarray(l * t * t + row * t, l * t * t + (row + 1) * t), l * W2 * W2 + (dy * t + row) * W2 + dx * t);
@@ -138,9 +142,10 @@ async function _carregarBloco(bx, by) {
   const ids = VIZ.map(([dx, dy]) => `${bx + dx}_${by + dy}`).filter(t => IDX.tiles.includes(t));
   if (!ids.length) throw new Error('fora do município');
   $('carga-h').textContent = 'Carregando esta parte do município…'; $('carga-t').textContent = 'Bases e série de satélite de ~4,8 km × 4,8 km em volta da área (cerca de 4 MB).'; $('barra-i').style.width = '30%'; painel('p-carga');
-  const [b, n] = await Promise.all([lerParte('b', bx, by), lerParte('n', bx, by)]);
+  const [b, n, h] = await Promise.all([lerParte('b', bx, by), lerParte('n', bx, by), ids.some(t => (IDX.elev_alto || []).includes(t)) ? lerParte('h', bx, by) : null]);
   $('barra-i').style.width = '100%';
   M.camadas.forEach((c, k) => camada[c] = b.subarray(k * NN, (k + 1) * NN));
+  if (h) camada.elev = Uint16Array.from(camada.elev, (v, i) => v + h[i]);   // serra acima de 510 m: o que passa dos 8 bits vem à parte (scripts/05i)
   ND = { per: IDX.periodos, buf: n };
   DISP = new Uint8Array(NN);
   VIZ.forEach(([dx, dy]) => { if (!IDX.tiles.includes(`${bx + dx}_${by + dy}`)) return; for (let r = 0; r < 256; r++) DISP.fill(1, (dy * 256 + r) * N + dx * 256, (dy * 256 + r) * N + dx * 256 + 256); });
@@ -159,7 +164,7 @@ function calcular(polis, nome, desc) {
   const A = rasterizar(polis);
   if (A.n < 3) return { fora: true };
   const areaHa = polis.reduce((s, p) => s + areaAnel(p[0]) - p.slice(1).reduce((t, h) => t + areaAnel(h), 0), 0) / 1e4;
-  const pxHa = M.pixel_m ** 2 / 1e4, idx = []; for (let i = 0; i < NN; i++) if (A.dentro[i]) idx.push(i);
+  const pxHa = haPixel(), idx = []; for (let i = 0; i < NN; i++) if (A.dentro[i]) idx.push(i);
   const cnt = f => idx.reduce((s, i) => s + (f(i) ? 1 : 0), 0);
   // APP
   const fApp = cnt(i => camada.app[i] > 0) / idx.length;
@@ -181,6 +186,8 @@ function calcular(polis, nome, desc) {
     if (dm <= 600) { anel600[1]++; if (camada.mata[g]) anel600[0]++; }
   }
   if (cnt(i => camada.mata[i]) / idx.length > .5) dMin = 0;
+  // distância de cada pedaço da área até a mata: numa área grande, só a borda pode estar perto. A nota usa a mediana
+  const dist = idx.map(i => camada.dist[i] * M.escalas.dist), dMed = mediana(dist), faixas = [d => d <= 200, d => d > 200 && d <= 600, d => d > 600].map(f => dist.filter(f).length / dist.length);
   // série NDVI: área vs mata vizinha (referência = mata fora da área, até 1,5 km; amplia se faltar)
   let cx = 0, cy = 0; idx.forEach(i => { cx += i % N; cy += (i / N) | 0; }); cx /= idx.length; cy /= idx.length;
   let ref = [];
@@ -204,14 +211,16 @@ function calcular(polis, nome, desc) {
   const tendLen = lenAno.length >= 3 ? theilSen(lenAno.map(x => x.ano), lenAno.map(x => x.f)) : NaN;   // fração por ano
   const secos = serie.filter(s => s.p.endsWith('seca') && Number.isFinite(s.rel));
   const verde = media(secos.slice(-2).map(s => s.rel));
-  return { nome, desc, polis, idx, ref, n: idx.length, areaHa, fApp, appHa: { rio: appRio * pxHa, nas: appNas * pxHa, dec: appDec * pxHa }, decl, elev: [Math.min(...elev), Math.max(...elev)], cob, tc2000, perdaAno, dMin, mata200: anel200[0] / anel200[1], mata600: anel600[0] / anel600[1], serie, lenhosa, solo, verde, lenAno, tendLen };
+  return { nome, desc, polis, idx, ref, n: idx.length, areaHa, fApp, appHa: { rio: appRio * pxHa, nas: appNas * pxHa, dec: appDec * pxHa }, decl, elev: [Math.min(...elev), Math.max(...elev)], cob, tc2000, perdaAno, dMin, dMed, faixas, mata200: anel200[0] / anel200[1], mata600: anel600[0] / anel600[1], serie, lenhosa, solo, verde, lenAno, tendLen };
 }
+// "metade da área está a até X m": mediana, ponto mais próximo e quanto da área cai em cada faixa
+const distMataTxt = r => r.dMed <= 0 ? 'a mata já ocupa a maior parte da área' : `metade da área a até ${r.dMed >= 2550 ? 'mais de 2.500' : Math.round(r.dMed).toLocaleString('pt-BR')} m (ponto mais próximo: ${Number.isFinite(r.dMin) ? Math.round(r.dMin) + ' m' : 'mais de 650 m'}). ` + ['até 200 m', 'de 200 a 600 m', 'além de 600 m'].map((t, i) => [r.faixas[i], t]).filter(([f]) => f >= .005).map(([f, t]) => `${pct(f)} ${t}`).join(', ');
 function criterios(r) {
   const campo = { reg: parseFloat($('c-reg').value), esp: parseFloat($('c-esp').value), inv: parseFloat($('c-inv').value), solo: $('c-solo').value };
   const C = [
     { n: 'Cobertura arbórea (verde de mata no seco)', lim: '≥ 60% · 30–60% · < 30%', v: pct(r.lenhosa) + ' da área', c: classe(r.lenhosa, .6, .3), o: 'satélite' },
     { n: 'Tendência da cobertura arbórea', lim: 'sobe ≥ 10%/ano · sobe < 10%/ano · parada ou caindo', v: Number.isFinite(r.tendLen) ? (r.tendLen > 0 ? '+' : '') + (r.tendLen * 100).toFixed(1).replace('.', ',') + ' pontos/ano (' + r.lenAno[0].ano + '–' + r.lenAno[r.lenAno.length - 1].ano + ')' : 'série curta', c: Number.isFinite(r.tendLen) ? (r.tendLen >= .1 ? 'A' : r.tendLen > .005 ? 'M' : 'B') : null, o: 'satélite' },
-    { n: 'Remanescente natural vizinho', lim: '≤ 200 m · 200–600 m · > 600 m', v: Number.isFinite(r.dMin) ? Math.round(r.dMin) + ' m' : '> 650 m', c: classe(Number.isFinite(r.dMin) ? r.dMin : 9999, 200, 600, false), o: 'satélite' },
+    { n: 'Remanescente natural vizinho', lim: '≤ 200 m · 200–600 m · > 600 m', v: distMataTxt(r), c: classe(r.dMed, 200, 600, false), o: 'satélite' },
     // satélite só vê solo à mostra; chão verde pode ser capim (a principal barreira), por isso "coberto" só vale com campo
     { n: 'Solo', lim: 'coberto · exposto em partes · exposto', v: campo.solo ? { A: 'coberto', M: 'exposto em partes', B: 'exposto/compactado' }[campo.solo] : pct(r.solo) + ' com solo à mostra no seco' + (r.solo < .1 ? ' (chão verde: capim ou nativa? conferir)' : ''), c: campo.solo || (r.solo < .1 ? null : classe(r.solo, .1, .5, false)), o: campo.solo ? 'campo' : 'satélite' },
     { n: 'Regenerantes nativos/ha', lim: '≈ 2 mil · 1–2 mil · < 1 mil', v: Number.isFinite(campo.reg) ? campo.reg.toLocaleString('pt-BR') : 'conferir', c: classe(campo.reg, 2000, 1000), o: 'campo' },
@@ -281,7 +290,7 @@ function svgSerie(el, linhas, { lo, hi, ticks, fmt, rot }) {
 const seco = i => ND.per[i].endsWith('seca'), todos = () => true;
 async function carregarRadar() {
   if (S1) return S1;
-  if (MUN) { S1 = await lerParte('s', ...BXY); return S1; }
+  if (MUN) { const b = BXY, v = await lerParte('s', ...b); if (b !== BXY) return carregarRadar(); return S1 = v; }   // trocou de bloco no meio: lê de novo
   const buf = await (await fetch(DIR + 's1vh.bin')).arrayBuffer();
   S1 = new Uint8Array(buf); return S1;
 }
@@ -289,13 +298,14 @@ async function carregarRadar() {
 let EVI = null;
 async function carregarEVI() {
   if (EVI) return EVI;
-  if (MUN) { EVI = { anos: IDX.evi_anos, esc: 250, buf: await lerParte('e', ...BXY) }; return EVI; }
+  if (MUN) { const b = BXY, buf = await lerParte('e', ...b); if (b !== BXY) return carregarEVI(); return EVI = { anos: IDX.evi_anos, esc: 250, buf }; }
   const [m, buf] = await Promise.all([fetch(DIR + 'evi_anual.json').then(r => r.json()), fetch(DIR + 'evi_anual.bin').then(r => r.arrayBuffer())]);
   EVI = { anos: m.anos, esc: m.escala, buf: new Uint8Array(buf) }; return EVI;
 }
 async function mostrarMapBiomas(r, inicio) {
   try {
-    const E = await carregarEVI(), k0 = E.anos.indexOf(inicio), k1 = E.anos.length - 1;
+    const E = await carregarEVI(); if (atual !== r) return;
+    const k0 = E.anos.indexOf(inicio), k1 = E.anos.length - 1;
     const med = (k, ids) => { let s = 0, n = 0; for (const i of ids) { const v = E.buf[k * NN + i]; if (v !== 255) { s += v / E.esc; n++; } } return n >= 3 ? s / n : NaN; };
     if (k0 < 0 || k0 >= k1) { $('mb').innerHTML = '<p class="fonte">Escolha um ano de início anterior ao último ano da série.</p>'; return; }
     const dA = med(k1, r.idx) - med(k0, r.idx), dM = med(k1, r.ref) - med(k0, r.ref), dRel = dA - dM;
@@ -309,7 +319,7 @@ async function mostrarMapBiomas(r, inicio) {
     $('mb').innerHTML = `<div class="cartao"><span class="luz" style="color:${final === 'Compatível' ? 'var(--ok)' : final === 'Não compatível' ? 'var(--bad)' : 'var(--mid)'}"></span><div><b class="t">${final === 'Inconclusivo' ? 'Inconclusivo' : final + ' com recuperação'}</b><p>No critério do MapBiomas, que não comprova a recuperação: diz se ela é compatível com o que o satélite vê.${cE === 'compatível' && dRel <= .1 ? ' Atenção: a mata vizinha também subiu, então boa parte do ganho pode ser do ano mais chuvoso.' : ''}</p></div></div>
       <table><tr><th>Critério</th><th>Na área</th><th>Leitura</th></tr>
       <tr><td>1. Classe atual</td><td>${esc(cls[1])}<br><span class="fonte">ESA WorldCover 2021 (moda)</span></td><td><span class="tag ${tag[cls[0]]}">${cls[0]}</span></td></tr>
-      <tr><td>2. Transição de uso desde ${inicio}</td><td>entra com a Coleção 10 do MapBiomas (roteiro do Earth Engine em scripts/04)</td><td><span class="tag N">pendente</span></td></tr>
+      <tr><td>2. Transição de uso desde ${inicio}</td><td>não avaliada nesta versão: falta cruzar com os mapas anuais do MapBiomas</td><td><span class="tag N">sem dado</span></td></tr>
       <tr><td>3. ΔEVI ${inicio}→${E.anos[k1]}</td><td>${f2(dA)} na área · ${f2(dM)} na mata vizinha<br><span class="fonte">descontando a mata (efeito do ano): ${f2(dRel)}</span></td><td><span class="tag ${tag[cE]}">${cE}</span></td></tr></table>`;
   } catch (e) { $('mb').innerHTML = '<p class="fonte">Não consegui carregar o EVI: ' + esc(e.message) + '</p>'; }
 }
@@ -332,7 +342,7 @@ async function mostrarAcomp() {
     const antes = relSeco(+ano - 1), depois = Math.min(...[relSeco(+ano), relSeco(+ano + 1)].filter(Number.isFinite)), q = antes - depois;
     if (Number.isFinite(q) && q >= .1) al.push(['', `Hansen/UMD marca ${fmtHa(ha)} de mata perdida em ${ano}, e o Sentinel-2 confirma: o verde caiu ${Math.round(q * 100)} pontos.`]);
     else al.push(['mid', `Hansen/UMD marca ${fmtHa(ha)} de mata perdida em ${ano}, mas o Sentinel-2 não vê queda do verde. As bases discordam: pode ser dano no dossel, corte seletivo ou falso alarme. Vale vistoriar.`]);
-  } else if (+ano >= 2009) al.push(['mid', `Hansen/UMD marca ${fmtHa(ha)} de mata perdida em ${ano} (antes da série Sentinel-2).`]);
+  } else if (+ano >= 2009) al.push(['mid', `Hansen/UMD marca ${fmtHa(ha)} de mata perdida em ${ano}${+ano === 2017 ? ' (primeiro ano da série Sentinel-2, sem ano anterior para comparar)' : ', antes da série Sentinel-2'}.`]);
   if (RF.fogo.anos.length) al.push(['mid', `MODIS registrou queimada no quadrado em ${RF.fogo.anos.join(', ')} (500 m: conferir se pegou esta área).`]);
   if (r.fApp > .3 && r.verde < .75) al.push(['mid', `${pct(r.fApp)} da área está em APP modelada e o verde ainda está em ${pct(r.verde)} do da mata: recomposição obrigatória a acompanhar.`]);
   if (!al.length) al.push(['ok', 'Nenhuma queda brusca, perda de mata ou fogo detectados desde 2017.']);
@@ -341,7 +351,7 @@ async function mostrarAcomp() {
   mostrarMapBiomas(r, +$('s-ini').value);
   // radar (carrega só agora)
   $('g-radar').innerHTML = '<p class="fonte" style="padding-top:60px;text-align:center">Baixando o radar (5 MB)…</p>';
-  const s1 = await carregarRadar();
+  const s1 = await carregarRadar(); if (atual !== r) return;
   const vh = (k, ids) => { const a = []; for (const i of ids) { const v = s1[k * NN + i]; if (v !== 255) a.push(v / 8 - 30); } return a.length >= 3 ? mediana(a) : NaN; };
   r.radar = ND.per.map((p, k) => ({ p, area: vh(k, r.idx), mata: vh(k, r.ref) }));
   const todosV = r.radar.flatMap(s => [s.area, s.mata]).filter(Number.isFinite), lo = Math.floor(Math.min(...todosV)) - .5, hi = Math.ceil(Math.max(...todosV)) + .5;
@@ -352,10 +362,10 @@ async function mostrarAcomp() {
 }
 
 // ---------- bases oficiais (IBGE, SGB, SICAR), ao vivo ----------
-const SELO = { 'favorável': 'f', 'atenção': 'a', 'restritivo': 'r' };
+const SELO = { 'favorável': 'f', 'atenção': 'a', 'restritivo': 'r', 'sem dado': 'n' };
 const corClasse = t => { let h = 0; for (const ch of t) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return `hsl(${h % 360} 55% 55%)`; };
 function tabelaBases(b) {
-  const linhaT = t => `<tr><td><b>${esc(t.tema)}</b><br><span class="selo ${SELO[basesOficiais.resumo(t)]}">${basesOficiais.resumo(t)}</span></td><td>${t.itens.map(i => `${esc(i.rotulo)}${i.frac != null ? ` <b>${pct(i.frac)}</b>` : ''}${i.det ? `<br><span class="fonte">${esc(i.det)}</span>` : ''}${i.notas && i.notas.length ? `<ul>${i.notas.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}`).join('<br>')}</td><td class="fonte">${esc(t.fonte)}</td></tr>`;
+  const linhaT = t => `<tr><td><b>${esc(t.tema)}</b><br><span class="selo ${SELO[basesOficiais.resumo(t)]}">${basesOficiais.resumo(t)}</span></td><td>${t.itens.map(i => `${esc(i.rotulo)}${i.frac != null ? ` <b>${pct(i.frac)}</b>` : ''}${i.det ? `<br><span class="fonte">${esc(i.det)}</span>` : ''}${i.notas && i.notas.length ? `<ul>${i.notas.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}`).join('<br>') || 'nada mapeado aqui'}</td><td class="fonte">${esc(t.fonte)}</td></tr>`;
   const linhaL = l => `<tr><td><b>${esc(l.item)}</b><br><span class="selo ${l.nivel ? 'a' : 'f'}">${l.nivel ? 'atenção' : 'ok'}</span></td><td>${esc(l.valor)}${l.det ? `<br><span class="fonte">${esc(l.det)}</span>` : ''}${l.nota ? `<ul><li>${esc(l.nota)}</li></ul>` : ''}</td><td class="fonte">${esc(l.fonte)}</td></tr>`;
   const ordem = ['bioma', 'vege', 'solo', 'geom', 'geod', 'geol', 'hidg', 'susc'], ordL = ['hidro', 'uc', 'car', 'tiq'];
   const T = [...b.temas].sort((x, y) => ordem.indexOf(x.id) - ordem.indexOf(y.id)), Lg = [...b.legal].sort((x, y) => ordL.indexOf(x.id) - ordL.indexOf(y.id));
@@ -383,7 +393,7 @@ async function carregarBases(r) {
 // ---------- escolher área ----------
 const AVISO = {
   janela: 'Esta área fica fora das janelas de satélite desta prévia. Abaixo, o diagnóstico pelas bases oficiais, que funciona em qualquer lugar do Brasil. A série de satélite e o acompanhamento entram na versão completa.',
-  fora: 'Esta área fica fora de Murici (AL), o município-base desta prévia. Abaixo, o diagnóstico pelas bases oficiais, que funciona em qualquer lugar do Brasil. O estudo por satélite foi validado só em Murici; levar para outros municípios é processar os mesmos dados para eles.',
+  fora: 'Esta área fica fora de Murici (AL), o município-base desta prévia. Abaixo, o diagnóstico pelas bases oficiais, que funciona em qualquer lugar do Brasil. O estudo por satélite está preparado só para Murici; levar para outros municípios é processar os mesmos dados para eles.',
   grande: 'A área passa de uns 4 km de lado. Nesta prévia o estudo por satélite roda em áreas até esse tamanho: divida o polígono em partes. Abaixo, o diagnóstico pelas bases oficiais.',
   erro: 'Não consegui baixar os dados de satélite desta parte agora (conexão). Abaixo, o diagnóstico pelas bases oficiais; tente abrir a área de novo em instantes.',
 };
@@ -448,6 +458,8 @@ $('b-conc').onclick = () => mapa.pm.Draw.Polygon._finishShape();
 
 // abrir KML / GeoJSON
 $('b-arq').onclick = () => $('arq').click();
+const coordOk = aneis => aneis.every(a => a.every(([x, y]) => Math.abs(x) <= 180 && Math.abs(y) <= 85));   // NaN também reprova
+const ERRO_COORD = 'As coordenadas do arquivo não estão em graus (latitude e longitude). Parece UTM: no QGIS, exporte de novo escolhendo o sistema EPSG:4326 ou EPSG:4674.';
 $('arq').onchange = async e => {
   const f = e.target.files[0]; if (!f) return; e.target.value = '';
   let polis = [], linha = null, t;
@@ -465,10 +477,13 @@ $('arq').onchange = async e => {
       const g = JSON.parse(t), feats = g.type === 'FeatureCollection' ? g.features : g.type === 'Feature' ? [g] : [{ geometry: g }];
       feats.forEach(ft => { const gm = ft.geometry; if (!gm) return; if (gm.type === 'Polygon') polis.push(gm.coordinates); if (gm.type === 'MultiPolygon') polis.push(...gm.coordinates); if (gm.type === 'LineString' && !linha) linha = gm.coordinates; });
     }
-  } catch (err) { alert('Não consegui ler o arquivo: ' + err.message); return; }
+  } catch (err) { alert('Não consegui ler o arquivo: ' + (err instanceof SyntaxError ? 'ele está vazio ou não é KML, KMZ nem GeoJSON.' : err.message)); return; }
   if (!polis.length && !linha && maEhCopia(t)) { maLista(maAbrirCopia(t)); return; }   // é uma cópia de "Minhas áreas"
-  if (!polis.length && linha && linha.length > 1) { pedirFaixa('linha', linha.map(([x, y]) => L.latLng(y, x))); return; }
+  if (!polis.length && linha && linha.length > 1) { if (!coordOk([linha])) { alert(ERRO_COORD); return; } pedirFaixa('linha', linha.map(([x, y]) => L.latLng(y, x))); return; }
   if (!polis.length) { alert('O arquivo não tem polígono nem linha.'); return; }
+  polis = polis.map(p => p.filter(a => a.length > 3)).filter(p => p.length);
+  if (!polis.length) { alert('O polígono do arquivo tem menos de 3 cantos.'); return; }
+  if (!polis.every(coordOk)) { alert(ERRO_COORD); return; }
   abrirArea(polis, f.name.replace(/\.(kml|kmz|geojson|json)$/i, ''), 'Arquivo aberto do seu computador (não sai do navegador).');
 };
 
@@ -476,7 +491,7 @@ $('arq').onchange = async e => {
 $('b-geo').onclick = () => {
   const r = atual, k = r.fora ? {} : criterios(r);
   const bases = basesProps(r);
-  const props = r.fora ? { nome: r.nome, area_ha: +r.areaHa.toFixed(3), ...bases, gerado_em: new Date().toISOString(), fonte: 'Monitor de Regeneração (prévia) · GEO HORUS' } : { nome: r.nome, area_ha: +r.areaHa.toFixed(3), app_pct: Math.round(r.fApp * 100), verde_vs_mata_pct: Math.round(r.verde * 100), potencial_regeneracao: k.geral ? CL[k.geral] : null, estrategia: k.geral ? ESTRAT[k.geral] : null, distancia_mata_m: Number.isFinite(r.dMin) ? Math.round(r.dMin) : null, mata_600m_pct: Math.round(r.mata600 * 100), perda_hansen_ha: r.perdaAno, semaforo: r.semaforo ? r.semaforo.t : null, mapbiomas_adaptado: r.mapbiomas ? r.mapbiomas.final : null, delta_evi: r.mapbiomas ? +r.mapbiomas.dEVI.toFixed(3) : null, ...bases, gerado_em: new Date().toISOString(), fonte: 'Monitor de Regeneração (prévia) · GEO HORUS' };
+  const props = r.fora ? { nome: r.nome, area_ha: +r.areaHa.toFixed(3), ...bases, gerado_em: new Date().toISOString(), fonte: 'Regenera (prévia) · GEO HORUS' } : { nome: r.nome, area_ha: +r.areaHa.toFixed(3), app_pct: Math.round(r.fApp * 100), verde_vs_mata_pct: Math.round(r.verde * 100), potencial_regeneracao: k.geral ? CL[k.geral] : null, estrategia: k.geral ? ESTRAT[k.geral] : null, distancia_mata_mediana_m: Math.round(r.dMed), distancia_mata_m: Number.isFinite(r.dMin) ? Math.round(r.dMin) : null, mata_600m_pct: Math.round(r.mata600 * 100), perda_hansen_ha: r.perdaAno, semaforo: r.semaforo ? r.semaforo.t : null, mapbiomas_adaptado: r.mapbiomas ? r.mapbiomas.final : null, delta_evi: r.mapbiomas ? +r.mapbiomas.dEVI.toFixed(3) : null, ...bases, gerado_em: new Date().toISOString(), fonte: 'Regenera (prévia) · GEO HORUS' };
   if (!r.fora) Object.assign(props, extrasExport(r));
   const g = { type: 'FeatureCollection', features: [{ type: 'Feature', properties: props, geometry: r.polis.length === 1 ? { type: 'Polygon', coordinates: r.polis[0] } : { type: 'MultiPolygon', coordinates: r.polis } }] };
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(g, null, 1)], { type: 'application/geo+json' })); a.download = 'regeneracao-geohorus.geojson'; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 500);

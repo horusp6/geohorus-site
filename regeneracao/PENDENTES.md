@@ -1,4 +1,4 @@
-# Monitor de Regeneração: ideias na retaguarda
+# Regenera: ideias na retaguarda
 
 Itens combinados que ainda não entraram, com o motivo e o que falta para entrar. Atualizado em 08/12/2026.
 
@@ -19,3 +19,9 @@ Itens combinados que ainda não entraram, com o motivo e o que falta para entrar
 
 
 Já resolvido: estradas no entorno pelo OpenStreetMap (osm.js, consulta ao vivo no navegador; o mapa pode estar incompleto no campo).
+
+## Do teste geral de 30/12/2026
+- Cruzar a "transição de uso" do critério do MapBiomas com os mapas anuais da Coleção 11 (o recorte de Alagoas já existe) e mostrar a cobertura do MapBiomas como camada.
+- Distância até a mata por classe dentro da área, e não só a mediana da área inteira, na escolha do método de cada parte.
+- Preços do orçamento são os dos PRADs de 2026: conferir com cotação (a isca formicida a R$ 3,50/kg parece baixa).
+- O GPS e a câmera ainda precisam de teste em Android e iPhone de verdade.

@@ -85,10 +85,10 @@ function cenarioAmbiental(r) {
   const cls = r.classes || {}, ha = c => (cls[c] || {}).ha || 0, tot = [3, 4, 5, 6, 7, 8].reduce((s, c) => s + ha(c), 0) || 1;
   const regen = (ha(6) + ha(7) + ha(8)) / tot, aberto = (ha(3) + ha(4) + ha(5)) / tot, solo = ha(3) / tot;
   const s = r.campo && r.campo.sintese || {}, reg = s.reg, inv = s.inv;
-  const perto = Number.isFinite(r.dMin) && r.dMin <= 200, longe = !Number.isFinite(r.dMin) || r.dMin > 600;
+  const perto = r.dMed <= 200, longe = !(r.dMed <= 600);
   const por = [];
   por.push(`${pct(regen)} da área com regeneração ou mata e ${pct(aberto)} aberta (pasto, lavoura ou solo exposto), pelas classes de satélite`);
-  por.push(Number.isFinite(r.dMin) ? `mata remanescente a ${Math.round(r.dMin)} m da área; ${pct(r.mata200)} do entorno de 200 m é mata` : 'nenhuma mata remanescente até 650 m');
+  por.push(Number.isFinite(r.dMin) ? `mata remanescente: ${distMataTxt(r)}; ${pct(r.mata200)} do entorno de 200 m é mata` : 'nenhuma mata remanescente até 650 m');
   if (Number.isFinite(reg)) por.push(`${reg.toLocaleString('pt-BR')} regenerantes nativos/ha medidos em campo`);
   if (Number.isFinite(inv)) por.push(`${inv}% de cobertura de invasoras medida em campo`);
   if (solo >= .1) por.push(`${pct(solo)} com solo exposto no período seco`);
@@ -372,6 +372,8 @@ function textoPRAD(D, pr) {
   const bioma = (prim('bioma') || {}).rotulo || '', ma = /atl[aâ]ntica/i.test(bioma);
   const bl = v => v ? esc(v) : '<span class="branco">______________________</span>';
   const s = r.campo && r.campo.sintese || {}, k = r.idx ? criterios(r) : null;
+  // só diz que houve vistoria quando há dado de campo (critérios preenchidos, coleta aplicada ou perguntas respondidas)
+  const temCampo = ['c-reg', 'c-esp', 'c-inv', 'c-solo', 'c-cob'].some(id => $(id) && $(id).value !== '') || (r.visitas || []).some(v => v.aplicada) || Object.values(a).some(Boolean), nUP = UNI.length === 1 ? '1 unidade de projeto' : UNI.length + ' unidades de projeto';
   const ameacas = [f.amea_gado && 'presença ou proximidade de animais de criação', f.amea_fogo && 'risco de incêndio (vizinhança de canavial, pasto ou estradas)', f.amea_capim && 'gramíneas exóticas agressivas (capins)', f.amea_formiga && 'formigas cortadeiras (Atta spp. e Acromyrmex spp.)', f.amea_maq && 'trânsito de máquinas e carreadores no entorno', f.amea_erosao && 'processos erosivos', f.amea_cana && 'canavial ou estrada na divisa (fogo que entra pela borda)', f.amea_montante && 'enxurrada e sedimento vindos de cana ou solo exposto morro acima', typeof osmAmeaca === 'function' && osmAmeaca(r)].filter(Boolean);
   const chuva = cl && !cl.erro ? estacaoChuvosa(cl) : null, mesesChuva = chuva ? Array.from({ length: chuva[1] }, (_, i) => MESES[(chuva[0] + i) % 12]) : [];
   // calendário: semestres civis a partir do ano do plantio
@@ -481,7 +483,7 @@ function textoPRAD(D, pr) {
 
   ${sec('Introdução')}
   <p>Este Projeto de Recuperação de Área Degradada ou Área Alterada (PRAD) trata da recuperação de ${haS} ${f.imovel ? 'no imóvel rural ' + esc(f.imovel) : 'em imóvel rural'}${f.municipio ? ', ' + esc(f.municipio) : ''}, no bioma ${esc(bioma || '[bioma]')}. A área foi alterada por ${esc(CAUSAS[f.causa] || CAUSAS.supressao)}${f.descricao ? ' (' + esc(f.descricao) + ')' : ''}${f.auto ? ', objeto do Auto de Infração nº ' + esc(f.auto) : ''}${f.embargo ? ' e do Termo de Embargo nº ' + esc(f.embargo) : ''}.</p>
-  <p>O diagnóstico combina vistoria de campo com bases públicas medidas sobre o próprio polígono: imagens Sentinel-2 desde 2017, altura do dossel, modelo digital de elevação, perda de cobertura florestal desde 2001 e as bases oficiais de solos, geologia, vegetação e hidrografia. Com isso, a área foi enquadrada no <b>cenário ambiental ${cen.c}</b> (${CEN_TXT[cen.c]}), o que leva ao <b>${tr.tr}</b> (${tr.art} e ${tr.anexo} da IN Ibama nº 14/2024), salvo indicação diversa da área técnica do Ibama (art. 9º, § 2º).</p>
+  <p>O diagnóstico ${temCampo ? 'combina vistoria de campo com' : 'usa'} bases públicas medidas sobre o próprio polígono: ${r.fora ? '' : 'imagens Sentinel-2 desde 2017, altura do dossel, modelo digital de elevação, perda de cobertura florestal desde 2001 e '}as bases oficiais de solos, geologia, vegetação e hidrografia.${temCampo ? '' : ' Ainda não há dado de campo registrado: a vistoria deve confirmar esta leitura antes do protocolo.'} Com isso, a área foi enquadrada no <b>cenário ambiental ${cen.c}</b> (${CEN_TXT[cen.c]}), o que leva ao <b>${tr.tr}</b> (${tr.art} e ${tr.anexo} da IN Ibama nº 14/2024), salvo indicação diversa da área técnica do Ibama (art. 9º, § 2º).</p>
   <p>O projeto tem nível executivo (art. 15): define unidades de projeto, métodos, quantitativos, metas, indicadores, cronogramas e relatórios, para que o executor implante sem subsídios complementares.</p>
 
   ${sec('Caracterização do imóvel rural')}
@@ -529,7 +531,7 @@ function textoPRAD(D, pr) {
   <p>O cenário ambiental orienta o Termo de Referência e a escolha dos métodos (arts. 6º a 8º). Pelos dados da área:</p>
   <ul>${cen.por.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
   <p>Enquadramento sugerido: <b>cenário ambiental ${cen.c}</b>, ${CEN_TXT[cen.c]}. Pela matriz de decisão do Anexo I, com imóvel ${f.porte === 'pequeno' ? 'pequeno' : 'médio ou grande'}, o projeto segue o <b>${tr.tr}</b>. O enquadramento final é da área técnica do Ibama, a partir do relatório de fiscalização (art. 14).</p>
-  ${respostas.length ? `${Qd('Respostas da vistoria usadas na escolha do método e das espécies')}<table><tr><th>Tema</th><th>Pergunta</th><th>Resposta</th></tr>${respostas.map(([g, t, v]) => `<tr><td>${esc(g)}</td><td>${esc(t)}</td><td>${esc(v)}</td></tr>`).join('')}</table>` : '<p class="nota-ed">As perguntas da vistoria não foram respondidas: o método saiu só das medidas de satélite e de campo. Responder no formulário do PRAD melhora a escolha.</p>'}
+  ${respostas.length ? `${Qd('Respostas da vistoria usadas na escolha do método e das espécies')}<table><tr><th>Tema</th><th>Pergunta</th><th>Resposta</th></tr>${respostas.map(([g, t, v]) => `<tr><td>${esc(g)}</td><td>${esc(t)}</td><td>${esc(v)}</td></tr>`).join('')}</table>` : `<p class="nota-ed">As perguntas da vistoria não foram respondidas: o método saiu só ${r.fora ? 'das bases oficiais, sem leitura de satélite' : 'das medidas de satélite'}${temCampo ? (r.fora ? ' e das medidas de campo' : ' e de campo') : ''}. Responder no formulário do PRAD melhora a escolha.</p>`}
   ${k ? `${Qd('Indicadores de potencial de regeneração (Skorupa et al., 2021, Embrapa Documentos 373)')}<table><tr><th>Indicador</th><th>Valor na área</th><th>Fonte</th></tr>${k.C.map(c => `<tr><td>${esc(c.n)}</td><td>${esc(String(c.v))}</td><td>${c.o}</td></tr>`).join('')}</table>` : ''}
 
   ${sec('Objetivos')}
@@ -549,7 +551,7 @@ function textoPRAD(D, pr) {
   ${Qd('Metas do projeto')}
   <table><tr><th>Meta</th><th>Prazo</th></tr>
     <tr><td>Fatores de degradação isolados (cerca, aceiro, combate prévio a formigas)</td><td>antes do plantio, 1º semestre de ${A0}</td></tr>
-    <tr><td>${haS} implantados nas ${UNI.length} unidades de projeto, com ${mudas.toLocaleString('pt-BR')} mudas</td><td>estação chuvosa de ${A0} (${mesesChuva.join(', ') || 'a definir'})</td></tr>
+    <tr><td>${haS} implantados em ${nUP}, com ${mudas.toLocaleString('pt-BR')} mudas</td><td>estação chuvosa de ${A0} (${mesesChuva.join(', ') || 'a definir'})</td></tr>
     <tr><td>Mortalidade ≤ 10% e replantio concluído</td><td>até o 2º semestre do Ano 2</td></tr>
     <tr><td>Cobertura de copa ≥ 50% e invasoras < 6%</td><td>até o fim do Ano ${anos}</td></tr>
     <tr><td>Indicadores do Quadro de monitoramento atingidos e Relatório de Conclusão protocolado</td><td>até 31/12/${A0 + anos - 1}</td></tr></table>
@@ -605,7 +607,7 @@ function textoPRAD(D, pr) {
 
   ${sec('Monitoramento')}
   <p>O monitoramento começa em até um ano do início da implantação (art. 57) e dura ${anos} anos (art. 58), com Relatórios de Monitoramento da Execução semestrais no modelo do Anexo IV, acompanhados de ART (art. 59, I). Os dados são amostrais e repetidos nos mesmos lugares:</p>
-  <ul>${(typeof parcelasPRAD === 'function' && parcelasPRAD(r, parc)) || `<li><b>${parc.length || 'Ao menos 3'} parcelas permanentes</b> de ${NIVEIS[0].w} × ${NIVEIS[0].l} m com subparcelas aninhadas (R3 ${NIVEIS[1].w} × ${NIVEIS[1].l} m, R2 ${NIVEIS[2].w} × ${NIVEIS[2].l} m, R1 ${NIVEIS[3].w} × ${NIVEIS[3].l} m), sorteadas por classe dentro da área (${mapaRef('Monitoramento')}).</li>`}
+  <ul>${(typeof parcelasPRAD === 'function' && parcelasPRAD(r, parc)) || `<li><b>${parc.length || 'Ao menos 3'} parcelas permanentes</b> de ${NIVEIS[0].w} × ${NIVEIS[0].l} m com subparcelas aninhadas (R3 ${NIVEIS[1].w} × ${NIVEIS[1].l} m, R2 ${NIVEIS[2].w} × ${NIVEIS[2].l} m, R1 ${NIVEIS[3].w} × ${NIVEIS[3].l} m), ${r.fora ? 'distribuídas' : 'sorteadas por classe'} dentro da área${mapaRef('Monitoramento') ? ` (${mapaRef('Monitoramento')})` : ''}.</li>`}
     <li>Fotografias datadas e georreferenciadas nos pontos fixos, com a mesma visada.</li>
     <li>Série anual de imagens Sentinel-2 do período seco, comparando o verde da área com o da mata vizinha, e imagens de drone quando disponíveis (TR, item 14; art. 67, § 1º).</li></ul>
   ${typeof protPRAD === 'function' ? protPRAD(r, f, ha, anos) : ''}
@@ -625,7 +627,7 @@ function textoPRAD(D, pr) {
   <p class="fonte">Memória de cálculo: ${mudas ? '' : 'sem plantio de mudas (condução da regeneração); '}${mudas.toLocaleString('pt-BR')} mudas (soma das unidades de projeto) mais 10% para replantio = ${mProd.toLocaleString('pt-BR')} mudas produzidas; substrato de 1,5 kg por muda; adubo de 0,2 kg por cova; plantio a 680 mudas por pessoa·mês; viveiro a 550 mudas por pessoa·mês; tratos culturais a 0,85 pessoa·mês por hectare por ano; pessoa·mês a R$ ${moeda(FC.PM)}${FC.PM === SALARIO_MIN_2026 ? ' (salário mínimo de 2026, Decreto nº 12.797/2025, sem encargos sociais)' : ''}. É a mesma conta da aba Projeto da plataforma. Demais custos unitários de referência dos PRADs da GEO HORUS em 2026; atualizar com cotação local. Os custos servem ao dimensionamento e não compõem a análise do projeto (TR, item 15).</p>
 
   ${sec('Considerações finais')}
-  <p>O PRAD propõe a recuperação de ${haS} em ${UNI.length} unidades de projeto, com métodos proporcionais ao potencial de regeneração de cada parte da área, ${mudas.toLocaleString('pt-BR')} mudas de espécies nativas, controle dos fatores de degradação e monitoramento semestral por ${anos} anos, com linha de base já medida em campo e por satélite. A conclusão será atestada pelo Relatório de Conclusão, previsto para 31/12/${A0 + anos - 1}, condicionada à manifestação do Ibama (art. 69).</p>
+  <p>O PRAD propõe a recuperação de ${haS} em ${nUP}, com métodos proporcionais ao potencial de regeneração de cada parte da área, ${mudas.toLocaleString('pt-BR')} mudas de espécies nativas, controle dos fatores de degradação e monitoramento semestral por ${anos} anos, com linha de base ${r.fora ? (temCampo ? 'medida em campo' : 'a medir na vistoria de campo') : temCampo ? 'já medida em campo e por satélite' : 'medida por satélite, a completar na vistoria de campo'}. A conclusão será atestada pelo Relatório de Conclusão, previsto para 31/12/${A0 + anos - 1}, condicionada à manifestação do Ibama (art. 69).</p>
 
   ${sec('Responsáveis técnicos e declaração')}
   <div class="assin"><div><span></span>${bl(f.rt1)}<br>${bl(f.rt1_form)} · ${bl(f.rt1_reg)}<br>Responsável pela elaboração</div><div><span></span>${bl(f.rt2)}<br>${bl(f.rt2_form)} · ${bl(f.rt2_reg)}<br>Responsável pela execução</div><div><span></span>${bl(f.adm)}<br>${bl(f.adm_doc)}<br>Administrado ou representante legal</div></div>

@@ -25,7 +25,7 @@
     }
     if (!pts.length) { const [x, y] = polis[0][0][0]; pts.push([x, y]); }
     const borda = []; for (const p of polis) for (const r of p) for (let i = 0; i < r.length - 1; i++) { const [x0, y0] = r[i], [x1, y1] = r[i + 1]; for (let s = 0; s < 4; s++) borda.push([x0 + (x1 - x0) * s / 4, y0 + (y1 - y0) * s / 4]); }
-    return { pts, borda, kx, lat0: (b + d) / 2 };
+    return { pts, borda, kx, lat0: (b + d) / 2, polis, bb: [a, b, c, d] };
   }
   // distância em metros de um ponto a um segmento (projeção local)
   function dSeg(p, a, b, kx) {
@@ -33,7 +33,17 @@
     const t = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / ((dx * dx + dy * dy) || 1e-18)));
     return Math.hypot(ax + t * dx, ay + t * dy) * rad(1) * R;
   }
-  function distArea(A, linhas) { let m = Infinity; for (const l of linhas) for (let i = 0; i < l.length - 1; i++) for (const p of A.borda.length > 600 ? A.borda.filter((_, k) => k % Math.ceil(A.borda.length / 600) === 0) : A.borda) m = Math.min(m, dSeg(p, l[i], l[i + 1], A.kx)); return m; }
+  // a linha passa por dentro da área? (vértice dentro do polígono ou cruzamento com a borda)
+  function atravessa(A, l) {
+    const [a, b, c, d] = A.bb, lado = (p, q, r) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+    for (let i = 0; i < l.length; i++) {
+      const p = l[i], q = l[i + 1]; if (p[0] >= a && p[0] <= c && p[1] >= b && p[1] <= d && dentroPolis(p[0], p[1], A.polis)) return true;
+      if (!q || Math.max(p[0], q[0]) < a || Math.min(p[0], q[0]) > c || Math.max(p[1], q[1]) < b || Math.min(p[1], q[1]) > d) continue;
+      for (const pl of A.polis) for (const r of pl) for (let j = 0; j < r.length - 1; j++) if (lado(p, q, r[j]) * lado(p, q, r[j + 1]) < 0 && lado(r[j], r[j + 1], p) * lado(r[j], r[j + 1], q) < 0) return true;
+    }
+    return false;
+  }
+  function distArea(A, linhas) { if (linhas.some(l => atravessa(A, l))) return 0; let m = Infinity; for (const l of linhas) for (let i = 0; i < l.length - 1; i++) for (const p of A.borda.length > 600 ? A.borda.filter((_, k) => k % Math.ceil(A.borda.length / 600) === 0) : A.borda) m = Math.min(m, dSeg(p, l[i], l[i + 1], A.kx)); return m; }
 
   // ---------- WFS ----------
   async function wfs(url, camada, bbox, extra = {}) {
@@ -78,7 +88,7 @@
   async function consultar(polis, aviso = () => {}) {
     const A = amostrar(polis), bb = bboxDe(polis), bb3 = crescer(bb, 3000), bb10 = crescer(bb, 10000);
     const out = { temas: [], legal: [], camadas: {}, erros: [], quando: new Date().toISOString() };
-    const tarefa = async (nome, fn) => { try { aviso(nome); await fn(); } catch (e) { out.erros.push(`${nome}: ${e.name === 'AbortError' ? 'o serviço não respondeu a tempo' : e.message}`); } };
+    const tarefa = async (nome, fn) => { try { aviso(nome); await fn(); } catch (e) { out.erros.push(`${nome}: ${e.name === 'AbortError' ? 'o serviço não respondeu a tempo' : e instanceof TypeError ? 'o serviço não respondeu' : e.message}`); } };
     let uf = null;
     await Promise.all([
       tarefa('UF e bioma', async () => {
@@ -119,7 +129,7 @@
         const [mm, inu] = await Promise.all([wfs(SGB, 'gestao-territorial:suscet_movimento_de_massa', bb), wfs(SGB, 'gestao-territorial:suscet_inundacao', bb)]);
         const a = porClasse(A, mm, p => 'deslizamento ' + limpa(p.classe).toLowerCase()), b = porClasse(A, inu, p => 'inundação ' + limpa(p.classe).toLowerCase());
         const itens = [...a, ...b].map(c => ({ rotulo: c.rotulo, frac: c.frac, nivel: /alta/.test(c.rotulo) ? 1 : 0, notas: /alta/.test(c.rotulo) ? ['suscetibilidade alta: proteger o solo e evitar revolvimento'] : [] }));
-        out.temas.push({ id: 'susc', tema: 'Suscetibilidade a desastres', itens: itens.length ? itens : [{ rotulo: mm.length || inu.length ? 'fora das manchas mapeadas' : 'sem carta para este local', frac: null }], fonte: 'SGB/CPRM, Cartas de suscetibilidade (municípios mapeados)' });
+        out.temas.push({ id: 'susc', tema: 'Suscetibilidade a desastres', itens: itens.length ? itens : [{ rotulo: mm.length || inu.length ? 'fora das manchas mapeadas' : 'sem carta para este local', frac: null, semDado: !(mm.length || inu.length) }], fonte: 'SGB/CPRM, Cartas de suscetibilidade (municípios mapeados)' });
       }),
     ]);
     // dependem da UF
@@ -138,11 +148,11 @@
         const f = await wfs(IBGE, 'CCAR:BC250_2019_Unidade_Protegida_A', bb10); let melhor = null;
         for (const x of f) { const P = polisDe(x.geometry), dentro = A.pts.filter(([a, b]) => dentroPolis(a, b, P)).length / A.pts.length, d = dentro > 0 ? 0 : distArea(A, P.flat()); if (!melhor || d < melhor.d) melhor = { d, dentro, p: x.properties }; }
         out.camadas.ucs = { feats: f, rotulo: p => limpa(p.nome), titulo: 'Unidades de conservação (IBGE)' };
-        out.legal.push({ id: 'uc', item: 'Unidade de conservação', valor: !melhor ? 'nenhuma até 10 km' : melhor.d === 0 ? `${Math.round(melhor.dentro * 100)}% dentro de ${limpa(melhor.p.nome)}` : `${limpa(melhor.p.nome)} a ${(melhor.d / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} km`, nivel: melhor && melhor.d <= 3000 ? 1 : 0, nota: melhor && melhor.d === 0 ? 'dentro da UC: seguir o plano de manejo e falar com o órgão gestor' : melhor && melhor.d <= 3000 ? 'até 3 km de UC: faixa usada no licenciamento quando não há zona de amortecimento definida (Res. CONAMA 428/2010); boa chance de conectar com a UC' : '', fonte: 'IBGE, BC250 2019, Unidades protegidas' });
+        out.legal.push({ id: 'uc', item: 'Unidade de conservação', valor: !melhor ? 'nenhuma até 10 km' : melhor.d === 0 && melhor.dentro < .005 ? `encosta em ${limpa(melhor.p.nome)}` : melhor.d === 0 ? `${Math.round(melhor.dentro * 100)}% dentro de ${limpa(melhor.p.nome)}` : `${limpa(melhor.p.nome)} a ${(melhor.d / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} km`, nivel: melhor && melhor.d <= 3000 ? 1 : 0, nota: melhor && melhor.d === 0 ? 'na UC: seguir o plano de manejo e falar com o órgão gestor' : melhor && melhor.d <= 3000 ? 'até 3 km de UC: faixa usada no licenciamento quando não há zona de amortecimento definida (Res. CONAMA 428/2010); boa chance de conectar com a UC' : '', fonte: 'IBGE, BC250 2019, Unidades protegidas' });
       }),
       tarefa('Terras indígenas e quilombolas', async () => {
         const [ti, tq] = await Promise.all([wfs(IBGE, 'CGMAT:qg_2022_610_terraindigena__v02', bb10), wfs(IBGE, 'CGMAT:qg_2022_620_territorioquilombola__v02', bb10)]);
-        const perto = (fs, nm) => { let m = null; for (const x of fs) { const P = polisDe(x.geometry), d = A.pts.some(([a, b]) => dentroPolis(a, b, P)) ? 0 : distArea(A, P.flat()); if (!m || d < m.d) m = { d, n: limpa(x.properties[nm]) }; } return m; };
+        const perto = (fs, nm) => { let m = null; for (const x of fs) { const P = polisDe(x.geometry), d = A.pts.some(([a, b]) => dentroPolis(a, b, P)) ? 0 : Math.max(1, distArea(A, P.flat())); if (!m || d < m.d) m = { d, n: limpa(x.properties[nm]) }; } return m; };
         const a = perto(ti, 'nm_ti'), b = perto(tq, 'nm_tq'), fmt = (m, t) => !m ? `nenhum ${t} até 10 km` : m.d === 0 ? `dentro de ${t}` : `${t} a ${(m.d / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} km`;
         out.legal.push({ id: 'tiq', item: 'Terra indígena / território quilombola', valor: fmt(a, 'TI') + ' · ' + fmt(b, 'território quilombola'), nivel: (a && a.d <= 10000) || (b && b.d <= 10000) ? 1 : 0, nota: (a && a.d === 0) || (b && b.d === 0) ? 'exige consulta à comunidade e ao órgão competente' : '', fonte: 'IBGE, quadro geográfico 2022 (Funai e Incra)' });
       }),
@@ -166,7 +176,7 @@
     return out;
   }
 
-  // nota-resumo por tema: favorável / atenção / restritivo (pior nível entre classes com ≥ 10% da área)
-  function resumo(t) { const m = Math.max(0, ...t.itens.filter(i => (i.frac ?? 1) >= 0.1).map(i => i.nivel || 0)); return NIV[m]; }
+  // nota-resumo por tema: favorável / atenção / restritivo / sem dado (pior nível entre classes com ≥ 10% da área)
+  function resumo(t) { if (!t.itens.length || t.itens.every(i => i.semDado)) return 'sem dado'; const m = Math.max(0, ...t.itens.filter(i => (i.frac ?? 1) >= 0.1).map(i => i.nivel || 0)); return NIV[m]; }
   window.basesOficiais = { consultar, resumo, NIV };
 })();

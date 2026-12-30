@@ -139,7 +139,8 @@ function mostrarLegal(r) {
         <tr><td>Módulos fiscais</td><td>${fx(imv.mf)}</td></tr><tr><td>Situação</td><td>${esc(imv.cond || imv.status || '')}</td></tr>
         <tr><td>Parte da área desenhada</td><td>${Math.round(imv.frac * 100)}%${c.outros > 1 ? ` · ${c.outros} imóveis tocam a área` : ''}</td></tr></table>
        <div class="botoes"><button id="cf-ver">${CF.camada ? 'Esconder' : 'Mostrar'} o contorno do imóvel</button></div>`
-    : '<p class="fonte">Nenhum imóvel do CAR achado sobre a área (ou o SICAR não respondeu).</p>';
+    : B.erros.some(e => /^CAR:/.test(e)) ? '<p class="fonte">O SICAR não respondeu agora, então não dá para dizer se há imóvel no CAR aqui. Tente de novo em alguns minutos ou abra o arquivo do CAR abaixo.</p>'
+    : '<p class="fonte">Nenhum imóvel do CAR sobre a área.</p>';
   const D = c.D, decl = D ? `<table class="bases-t"><tr><th>Declarado no CAR (${esc(D.arquivo)})</th><th>% da área</th></tr>${Object.entries(D.frac).filter(([t]) => t !== 'imovel').map(([t, f]) => `<tr><td><i class="sw" style="background:${COR_TEMA[t]}"></i>${NOME_TEMA[t]}</td><td>${Math.round(f * 100)}%</td></tr>`).join('')}</table>` : '';
   el.innerHTML = `${imovelH}
     <details class="cf-op"><summary>Abrir o CAR do imóvel (APP, Reserva Legal, área consolidada) · opcional</summary>

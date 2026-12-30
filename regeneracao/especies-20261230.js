@@ -75,7 +75,7 @@ function preencherPerguntas(r) {
 
 // ---------- regra de método por classe (Documentos 373, seção 5) ----------
 // a resposta de campo vale mais que o satélite; fora do município-base, sem resposta, a distância é desconhecida ('')
-function classeDist(r, a = {}) { return a.p_mata || (r.fora && !Number.isFinite(r.dMin)) ? a.p_mata || '' : !Number.isFinite(r.dMin) ? 'B' : r.dMin <= 200 ? 'A' : r.dMin <= 600 ? 'M' : 'B'; }
+function classeDist(r, a = {}) { return a.p_mata || (r.fora && !Number.isFinite(r.dMin)) ? a.p_mata || '' : !Number.isFinite(r.dMed) ? 'B' : r.dMed <= 200 ? 'A' : r.dMed <= 600 ? 'M' : 'B'; }   // mediana da área, não o ponto mais próximo
 function regraMetodo(r, c, a, f = {}) {
   c = +c; const D = classeDist(r, a), R = a.p_reg, I = a.p_inv, rebrota = a.p_rebrota === 's';
   if (c === 1 || c === 2) return { m: 'nada', por: 'água ou construção: sem intervenção', ref: [] };

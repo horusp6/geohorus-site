@@ -1,4 +1,4 @@
-// Monitor de Regeneração · exportar o diagnóstico e o projeto em KMZ (Google Earth, QGIS, celular)
+// Regenera · exportar o diagnóstico e o projeto em KMZ (Google Earth, QGIS, celular)
 // Vetores viram Placemarks; camadas de pixel viram GroundOverlay (PNG recortado na área) dentro do mesmo KMZ.
 // O arquivo é montado no próprio navegador (zip sem compressão); nada sai do aparelho.
 const kmlEsc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -44,7 +44,7 @@ function baixarKMZ(arqs, kmlTexto, nomeArq) {
   arqs.unshift(['doc.kml', new TextEncoder().encode(kmlTexto)]);
   const a = document.createElement('a'); a.href = URL.createObjectURL(zipStore(arqs)); a.download = nomeArq; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 500);
 }
-const kmlDoc = (nome, corpo) => `<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>${kmlEsc(nome)}</name><description>Gerado pelo Monitor de Regeneração (GEO HORUS). Camadas de pixel em ~9,4 m (Sentinel-2) ou ~19 m; desenho esquemático, a locação final é feita em campo.</description>${corpo}</Document></kml>`;
+const kmlDoc = (nome, corpo) => `<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>${kmlEsc(nome)}</name><description>Gerado pelo Regenera (GEO HORUS). Camadas de pixel em ~9,4 m (Sentinel-2) ou ~19 m; desenho esquemático, a locação final é feita em campo.</description>${corpo}</Document></kml>`;
 const nomeArquivo = (r, tipo) => `${tipo}-${String(r.nome || 'area').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase() || 'area'}.kmz`;
 
 // ---------- diagnóstico ----------
