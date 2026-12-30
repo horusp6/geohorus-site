@@ -1,6 +1,6 @@
 {
  "_como_editar": "Lista feita à mão, toda semana. Só entra vaga com página aberta e lida no dia (campo conferido) e empregador com nome. Vaga com prazo some sozinha no dia seguinte ao prazo; vaga sem prazo some 21 dias depois de 'conferido' se ninguém conferir de novo. Datas em AAAA-MM-DD. Campos *_en = texto em inglês. regiao: br ou mundo. continente (só quando regiao é mundo, obrigatório): eu Europa, na América do Norte, al América Latina, as Ásia, af África, oc Oceania; sem ele a vaga só aparece em Tudo. tipo: emprego, concurso, bolsa. modo: remoto, hibrido, presencial. Não inventar salário, visto nem prazo: se a página não diz, o campo fica de fora.",
- "atualizado": "2026-12-22",
+ "atualizado": "2026-12-29",
  "areas_lista": [
   {
    "id": "geo",
@@ -42,24 +42,25 @@
    "local": "Brasília, DF",
    "tipo": "concurso",
    "areas": [
+    "ambiental",
     "geo"
    ],
-   "titulo": "Analista de Planejamento Urbano: Geoprocessamento e Geografia",
-   "titulo_en": "Urban Planning Analyst: Geoprocessing and Geography",
+   "titulo": "Analista de Planejamento Urbano: engenharias, Arquitetura, Agronomia, Geografia, Geologia, Geoprocessamento e técnicos",
+   "titulo_en": "Urban Planning Analyst: engineering, Architecture, Agronomy, Geography, Geology, Geoprocessing and technicians",
    "empregador": "Governo do Distrito Federal (SEEC)",
    "empregador_en": "Federal District Government (SEEC)",
-   "paga": "R$ 11.433,75 por mês, 40 h",
-   "paga_en": "R$ 11,433.75 a month, 40 h/week",
-   "pede": "Geoprocessamento: graduação em Geografia ou tecnólogo em Geoprocessamento",
-   "pede_en": "Geoprocessing: degree in Geography or a technologist degree in Geoprocessing",
+   "paga": "R$ 11.433,75 (especialista) ou R$ 7.122,26 (técnico) por mês, 40 h",
+   "paga_en": "R$ 11,433.75 (specialist) or R$ 7,122.26 (technician) a month, 40 h/week",
+   "pede": "Especialista: graduação da área e registro no conselho. Técnico: curso técnico da área e graduação em qualquer curso",
+   "pede_en": "Specialist: degree in the field and professional registration. Technician: technical course in the field plus any degree",
    "abre": "2027-01-14",
    "prazo": "2027-02-05",
-   "obs": "Geoprocessamento: 2 vagas + 12 de reserva. Geografia: 4 + 8. Prova em 25/04/2027.",
-   "obs_en": "Geoprocessing: 2 posts + 12 on the reserve list. Geography: 4 + 8. Exam on 25 April 2027, in Portuguese.",
+   "obs": "217 vagas: 34 Arquitetura, 34 Eng. Civil, 10 Agronomia, 5 Eng. Ambiental, 4 Geografia, 3 Eng. Florestal, 3 Agrimensura, 2 Geoprocessamento, 2 Geologia, 19 técnico em topografia e outras. Prova em 25/04/2027.",
+   "obs_en": "217 posts: 34 Architecture, 34 Civil Eng., 10 Agronomy, 5 Environmental Eng., 4 Geography, 3 Forestry, 3 Surveying, 2 Geoprocessing, 2 Geology, 19 topography technicians and others. Exam on 25 April 2027, in Portuguese.",
    "link": "https://www.consulpam.com.br/",
    "fonte": "Edital (Consulpam) e Direção Concursos",
    "entrou": "2026-12-21",
-   "conferido": "2026-12-21"
+   "conferido": "2026-12-29"
   },
   {
    "id": "cetesb-2026",
@@ -73,21 +74,21 @@
     "ambiental",
     "geo"
    ],
-   "titulo": "Analista Ambiental: Geografia, Biologia, Geologia, engenharias e outras",
-   "titulo_en": "Environmental Analyst: Geography, Biology, Geology, engineering and others",
+   "titulo": "Analista Ambiental: engenharias, Biologia, Química, Geografia, Geologia, Agronomia e outras",
+   "titulo_en": "Environmental Analyst: engineering, Biology, Chemistry, Geography, Geology, Agronomy and others",
    "empregador": "CETESB",
    "empregador_en": "CETESB, São Paulo environmental agency",
-   "paga": "Geografia: R$ 8.971,98 por mês",
-   "paga_en": "Geography post: R$ 8,971.98 a month",
-   "pede": "Geografia: bacharelado, CREA ativo e CNH B",
-   "pede_en": "Geography post: bachelor's degree, active CREA registration and driving licence",
+   "paga": "R$ 8.971,98 (Biologia, Geografia, Oceanografia) ou R$ 12.023,52 (engenharias, Geologia, Química) por mês",
+   "paga_en": "R$ 8,971.98 (Biology, Geography, Oceanography) or R$ 12,023.52 (engineering, Geology, Chemistry) a month",
+   "pede": "Graduação da área, registro no conselho (menos Oceanografia) e CNH B",
+   "pede_en": "Degree in the field, professional registration (except Oceanography) and driving licence",
    "prazo": "2027-01-11",
-   "obs": "107 vagas no total, 4 para Geografia. Prova em 07/03/2027.",
-   "obs_en": "107 posts in total, 4 for Geography. Exam on 7 March 2027, in Portuguese.",
+   "obs": "107 vagas: 22 Eng. Ambiental, 13 Biologia, 8 Química, 4 Geografia, 3 Geologia, 3 Agronomia, 3 técnico em meio ambiente e outras. Prova em 07/03/2027.",
+   "obs_en": "107 posts: 22 Environmental Eng., 13 Biology, 8 Chemistry, 4 Geography, 3 Geology, 3 Agronomy, 3 environmental technicians and others. Exam on 7 March 2027, in Portuguese.",
    "link": "https://www.concursosfcc.com.br/",
    "fonte": "Edital (FCC) e Direção Concursos",
    "entrou": "2026-12-21",
-   "conferido": "2026-12-21"
+   "conferido": "2026-12-29"
   },
   {
    "id": "wri-restaura",
@@ -105,7 +106,7 @@
    "link": "https://wri.wd501.myworkdayjobs.com/pt-BR/WRI/job/So-Paulo-Brazil/Project-Analyst-II--Analista-Pleno-_2026-JR100617",
    "fonte": "Página de vagas do WRI Brasil",
    "entrou": "2026-12-21",
-   "conferido": "2026-12-21"
+   "conferido": "2026-12-27"
   },
   {
    "id": "wri-ghg",
@@ -123,7 +124,7 @@
    "link": "https://wri.wd501.myworkdayjobs.com/pt-BR/WRI/job/So-Paulo-Brazil/Analista-de-Pesquisa-II---GHG-e-Uso-da-Terra_2026-JR100573",
    "fonte": "Página de vagas do WRI Brasil",
    "entrou": "2026-12-21",
-   "conferido": "2026-12-21"
+   "conferido": "2026-12-27"
   },
   {
    "id": "padtec-es",
@@ -146,7 +147,7 @@
    "link": "https://padtec.gupy.io/jobs/12982682",
    "fonte": "Página da empresa; prazo pelo Empregos Ambientais",
    "entrou": "2026-12-21",
-   "conferido": "2026-12-21"
+   "conferido": "2026-12-28"
   },
   {
    "id": "monto-sbc",
@@ -167,7 +168,7 @@
    "link": "https://grupomonto.gupy.io/jobs/13049894",
    "fonte": "Página da empresa; prazo pelo Empregos Ambientais",
    "entrou": "2026-12-21",
-   "conferido": "2026-12-21"
+   "conferido": "2026-12-28"
   },
   {
    "id": "santacasa-ba",
@@ -188,28 +189,7 @@
    "link": "https://santacasaba.gupy.io/jobs/13032708",
    "fonte": "Página da empresa; prazo pelo Empregos Ambientais",
    "entrou": "2026-12-21",
-   "conferido": "2026-12-21"
-  },
-  {
-   "id": "engetrens-jr",
-   "regiao": "br",
-   "pais": "Brasil",
-   "pais_en": "Brazil",
-   "local": "Cidade não informada",
-   "local_en": "City not given",
-   "tipo": "emprego",
-   "areas": [
-    "ambiental"
-   ],
-   "titulo": "Analista Ambiental Júnior",
-   "titulo_en": "Junior Environmental Analyst",
-   "empregador": "Engetrens",
-   "pede": "Geografia, Biologia, Geologia ou Engenharia Ambiental ou Florestal; QGIS básico",
-   "pede_en": "Geography, biology, geology, environmental or forest engineering; basic QGIS",
-   "link": "https://engetrens.gupy.io/jobs/13011411",
-   "fonte": "Página da empresa",
-   "entrou": "2026-12-21",
-   "conferido": "2026-12-21"
+   "conferido": "2026-12-28"
   },
   {
    "id": "fapesp-10077",
@@ -256,7 +236,7 @@
    "link": "https://www.euroclimatejobs.com/job_display/300394/Climate_Application_Scientist_ECMWF_European_Centre_for_Medium_Range_Weather_Forecasts_Reading_UK_or_Bonn_Germany_Multiple_Countries",
    "fonte": "EuroClimateJobs e Impactpool",
    "entrou": "2026-12-21",
-   "conferido": "2026-12-21"
+   "conferido": "2026-12-28"
   },
   {
    "id": "mpi-jena",
@@ -284,34 +264,7 @@
    "link": "https://www.egu.eu/jobs/8888/",
    "fonte": "EGU Jobs",
    "entrou": "2026-12-21",
-   "conferido": "2026-12-21"
-  },
-  {
-   "id": "wuppertal-gis",
-   "regiao": "mundo",
-   "continente": "eu",
-   "pais": "Alemanha",
-   "pais_en": "Germany",
-   "local": "Wuppertal",
-   "modo": "hibrido",
-   "tipo": "emprego",
-   "areas": [
-    "geo"
-   ],
-   "titulo": "Especialista em SIG (cobre licença, até 15/08/2027)",
-   "titulo_en": "GIS Specialist (leave cover, to 15 August 2027)",
-   "empregador": "Stadt Wuppertal",
-   "paga": "Faixa EG 11 do serviço público alemão",
-   "paga_en": "German public pay grade EG 11",
-   "pede": "Geoinformática, cartografia ou agrimensura; ArcGIS e QGIS",
-   "pede_en": "Geoinformatics, cartography or surveying; ArcGIS and QGIS",
-   "quem": "Alemão C1 obrigatório",
-   "quem_en": "German at C1 required",
-   "prazo": "2026-12-30",
-   "link": "https://www.wuppertal.de/rathaus-buergerservice/ausbildung_stellen/stellenangebote/stellenangebot-2023.php?id=4462-gis-fachkraft-in-rahmen-der-elternzeitvertretung",
-   "fonte": "Site da prefeitura",
-   "entrou": "2026-12-21",
-   "conferido": "2026-12-21"
+   "conferido": "2026-12-28"
   },
   {
    "id": "pds-kentucky",
@@ -336,7 +289,7 @@
    "link": "https://www.pdskc.org/about/employment-opportunities/gis-applications-developer/",
    "fonte": "Site do empregador",
    "entrou": "2026-12-21",
-   "conferido": "2026-12-21"
+   "conferido": "2026-12-28"
   },
   {
    "id": "igic-indiana",
@@ -361,7 +314,7 @@
    "link": "https://igic.org/gis-administrative-coordinator-part-time-intern-indiana-geographic-information-council/",
    "fonte": "Site do empregador",
    "entrou": "2026-12-21",
-   "conferido": "2026-12-21"
+   "conferido": "2026-12-27"
   },
   {
    "id": "focal-davis",
@@ -386,13 +339,12 @@
    "pede_en": "Python, vector and raster data, GitHub",
    "quem": "Remoto só dentro dos EUA",
    "quem_en": "Remote only within the US",
-   "prazo": "2027-01-31",
-   "obs": "A seleção começa em 28/12/2026.",
-   "obs_en": "Review starts on 28 December 2026.",
+   "obs": "A seleção começou em 28/12/2026 e segue até preencher, no máximo em 31/01/2027.",
+   "obs_en": "Review started on 28 December 2026 and runs until the post is filled, by 31 January 2027 at the latest.",
    "link": "https://focal-lab.org/positions/geospatial-data-scientist/",
    "fonte": "Site do laboratório",
    "entrou": "2026-12-21",
-   "conferido": "2026-12-21"
+   "conferido": "2026-12-27"
   },
   {
    "id": "baltimore-gis",
@@ -415,7 +367,7 @@
    "link": "https://www.governmentjobs.com/careers/baltimorecounty/jobs/5572438/geographic-information-system-specialist-i",
    "fonte": "Site do condado",
    "entrou": "2026-12-21",
-   "conferido": "2026-12-21"
+   "conferido": "2026-12-28"
   },
   {
    "id": "bbcwt-ecologist",
@@ -487,7 +439,7 @@
    "link": "https://cieem.net/job/senior-ecologist-veon-ltd/",
    "fonte": "CIEEM",
    "entrou": "2026-12-21",
-   "conferido": "2026-12-21"
+   "conferido": "2026-12-28"
   },
   {
    "id": "ihw-fme",
@@ -514,7 +466,7 @@
    "link": "https://www.ihw.nl/data-engineer-waterkwaliteitsportaal-gis-fme-32-36-uur",
    "fonte": "Site do empregador",
    "entrou": "2026-12-21",
-   "conferido": "2026-12-21"
+   "conferido": "2026-12-28"
   },
   {
    "id": "monash-sea-ice",
@@ -539,7 +491,7 @@
    "link": "https://www.egu.eu/jobs/8896/",
    "fonte": "EGU Jobs",
    "entrou": "2026-12-21",
-   "conferido": "2026-12-21"
+   "conferido": "2026-12-28"
   },
   {
    "id": "ramboll-sydney",
@@ -561,7 +513,446 @@
    "link": "https://jobs.smartrecruiters.com/Ramboll3/744000165599278-gis-consultant",
    "fonte": "Site do empregador",
    "entrou": "2026-12-21",
-   "conferido": "2026-12-21"
+   "conferido": "2026-12-27"
+  },
+  {
+   "id": "ima-sc-2026",
+   "regiao": "br",
+   "pais": "Brasil",
+   "pais_en": "Brazil",
+   "local": "Santa Catarina (prova em Florianópolis)",
+   "local_en": "Santa Catarina state (exam in Florianópolis)",
+   "tipo": "concurso",
+   "areas": [
+    "ambiental",
+    "geo"
+   ],
+   "titulo": "Analista e Técnico Ambiental: Geografia, Biologia, Geologia, engenharias, agrimensura e outras",
+   "titulo_en": "Environmental Analyst and Technician: Geography, Biology, Geology, engineering, surveying and others",
+   "empregador": "IMA-SC, Instituto do Meio Ambiente de Santa Catarina",
+   "empregador_en": "IMA-SC, Santa Catarina environmental agency",
+   "paga": "R$ 12.300 (superior) ou R$ 7.810 (técnico) por mês",
+   "paga_en": "R$ 12,300 (degree) or R$ 7,810 (technical) a month",
+   "abre": "2027-01-05",
+   "prazo": "2027-01-11",
+   "pede": "Geografia: bacharelado, CREA ativo e CNH B",
+   "pede_en": "Geography post: bachelor's degree, active CREA registration and driving licence",
+   "obs": "1 vaga para Geografia; agrimensura e várias engenharias só em cadastro de reserva. As inscrições pararam em 19/12 por problema técnico e reabrem em 05/01. Prova em 14/02/2027.",
+   "obs_en": "1 post for Geography; surveying and several engineering fields are reserve list only. Registration stopped on 19 December for technical reasons and reopens on 5 January. Exam on 14 February 2027, in Portuguese.",
+   "link": "https://concursos.furb.br/informacoes/584/",
+   "fonte": "Página da banca (FURB) e PCI Concursos",
+   "entrou": "2026-12-28",
+   "conferido": "2026-12-28"
+  },
+  {
+   "id": "unesco-bsb",
+   "regiao": "br",
+   "pais": "Brasil",
+   "pais_en": "Brazil",
+   "local": "Brasília, DF",
+   "modo": "presencial",
+   "tipo": "emprego",
+   "areas": [
+    "ambiental",
+    "pesquisa"
+   ],
+   "titulo": "Oficial de Projetos, Ciências Naturais",
+   "titulo_en": "Project Officer, Natural Sciences",
+   "empregador": "UNESCO",
+   "paga": "R$ 23.289,70 por mês",
+   "paga_en": "R$ 23,289.70 a month",
+   "pede": "Mestrado e 8 anos em programas de ciência ou meio ambiente",
+   "pede_en": "Master's degree and 8 years in science or environmental programmes",
+   "quem": "Português e inglês obrigatórios",
+   "quem_en": "Portuguese and English required",
+   "prazo": "2027-01-06",
+   "link": "https://www.impactpool.org/jobs/1255066",
+   "fonte": "Impactpool",
+   "entrou": "2026-12-28",
+   "conferido": "2026-12-28"
+  },
+  {
+   "id": "ufsm-doutorado",
+   "regiao": "br",
+   "pais": "Brasil",
+   "pais_en": "Brazil",
+   "local": "Santa Maria, RS",
+   "tipo": "bolsa",
+   "areas": [
+    "geo",
+    "pesquisa"
+   ],
+   "titulo": "Doutorado com bolsa em Agricultura Digital e Sensoriamento Remoto",
+   "titulo_en": "Funded PhD in Digital Agriculture and Remote Sensing",
+   "empregador": "UFSM, Ciência do Solo",
+   "empregador_en": "Federal University of Santa Maria, Soil Science",
+   "pede": "Mestrado",
+   "pede_en": "Master's degree",
+   "prazo": "2027-01-05",
+   "obs": "1 vaga, bolsa FAPERGS. Seleção a distância.",
+   "obs_en": "1 place, FAPERGS scholarship. Remote selection, in Portuguese.",
+   "link": "https://www.ufsm.br/cursos/pos-graduacao/santa-maria/ppgcs/2026/12/15/ppgcs-abre-inscricoes-para-uma-vaga-de-doutorado-com-bolsa-fapergs-profix-para-ingresso-em-2027",
+   "fonte": "Site da universidade",
+   "entrou": "2026-12-28",
+   "conferido": "2026-12-27"
+  },
+  {
+   "id": "aqua-pe",
+   "regiao": "br",
+   "pais": "Brasil",
+   "pais_en": "Brazil",
+   "local": "Garanhuns e Surubim, PE",
+   "modo": "presencial",
+   "tipo": "emprego",
+   "areas": [
+    "ambiental",
+    "agua"
+   ],
+   "titulo": "Analista de Meio Ambiente (2 vagas, uma em cada cidade)",
+   "titulo_en": "Environmental Analyst (2 posts, one in each city)",
+   "empregador": "AQUA Pernambuco",
+   "pede": "Engenharia Ambiental ou Sanitária, Biologia ou Gestão Ambiental; CREA ou CRBio ativo, CNH B e experiência com equipe",
+   "pede_en": "Environmental or sanitary engineering, biology or environmental management; active CREA or CRBio registration, driving licence and team experience",
+   "obs": "O link é da vaga de Garanhuns.",
+   "obs_en": "The link opens the Garanhuns post.",
+   "link": "https://aquapernambuco.pandape.infojobs.com.br/Detail/3960266",
+   "fonte": "Página da empresa",
+   "entrou": "2026-12-28",
+   "conferido": "2026-12-28"
+  },
+  {
+   "id": "otiva-maceio",
+   "regiao": "br",
+   "pais": "Brasil",
+   "pais_en": "Brazil",
+   "local": "Maceió, AL",
+   "modo": "presencial",
+   "tipo": "emprego",
+   "areas": [
+    "ambiental"
+   ],
+   "titulo": "Analista de Meio Ambiente (temporário)",
+   "titulo_en": "Environmental Analyst (temporary)",
+   "empregador": "Otiva",
+   "pede": "Curso superior completo; experiência com licenciamento é desejável",
+   "pede_en": "University degree; licensing experience is a plus",
+   "link": "https://vagas.solides.com.br/vaga/964996",
+   "fonte": "Página da empresa",
+   "entrou": "2026-12-28",
+   "conferido": "2026-12-28"
+  },
+  {
+   "id": "acciona-jp",
+   "regiao": "br",
+   "pais": "Brasil",
+   "pais_en": "Brazil",
+   "local": "João Pessoa, PB",
+   "tipo": "emprego",
+   "areas": [
+    "ambiental",
+    "agua"
+   ],
+   "titulo": "Analista de Qualidade e Meio Ambiente",
+   "titulo_en": "Quality and Environment Analyst",
+   "empregador": "ACCIONA",
+   "pede": "Engenharia Ambiental, Sanitária, Civil ou área próxima; gestão ambiental e auditorias",
+   "pede_en": "Environmental, sanitary, civil engineering or related degree; environmental management and audits",
+   "link": "https://acciona.wd3.myworkdayjobs.com/pt-BR/ACCIONA_Employment_Channel/job/JOO-PESSOA/ANALISTA-QUALIDADE-E-MEIO-AMBIENTE_20105392",
+   "fonte": "Página da empresa; requisitos pelo Empregos Ambientais",
+   "entrou": "2026-12-28",
+   "conferido": "2026-12-28"
+  },
+  {
+   "id": "concremat-ba",
+   "regiao": "br",
+   "pais": "Brasil",
+   "pais_en": "Brazil",
+   "local": "Salvador, BA",
+   "tipo": "emprego",
+   "areas": [
+    "ambiental",
+    "restauracao"
+   ],
+   "titulo": "Analista Ambiental, Meio Biótico (vaga inclusiva para PcD)",
+   "titulo_en": "Environmental Analyst, Fauna and Flora (open to people with disabilities)",
+   "empregador": "Concremat",
+   "pede": "4 anos na área ambiental, com fauna e flora em obras lineares; inglês básico",
+   "pede_en": "4 years in the environmental field, fauna and flora work on linear infrastructure; basic English",
+   "link": "https://www.vagas.com.br/vagas/v2847354/analista-ambiental-meio-biotico-vaga-inclusiva-para-pcds",
+   "fonte": "Vagas.com",
+   "entrou": "2026-12-28",
+   "conferido": "2026-12-27"
+  },
+  {
+   "id": "casadosventos-sp",
+   "regiao": "br",
+   "pais": "Brasil",
+   "pais_en": "Brazil",
+   "local": "São Paulo, SP",
+   "tipo": "emprego",
+   "areas": [
+    "ambiental"
+   ],
+   "titulo": "Analista Ambiental Pleno, Licenciamento",
+   "titulo_en": "Environmental Analyst, Permitting",
+   "empregador": "Casa dos Ventos",
+   "pede": "Engenharia, Biologia ou Gestão Ambiental, 4 a 6 anos em licenciamento, inglês avançado e CNH B",
+   "pede_en": "Engineering, biology or environmental management degree, 4 to 6 years in permitting, advanced English, driving licence",
+   "prazo": "2027-02-20",
+   "link": "https://casadosventos.gupy.io/job/eyJqb2JJZCI6MTMwNjUyNzksInNvdXJjZSI6ImxpbmtlZGluX2FwcGx5In0=?jobBoardSource=linkedin_apply",
+   "fonte": "Página da empresa; prazo pelo Empregos Ambientais",
+   "entrou": "2026-12-28",
+   "conferido": "2026-12-28"
+  },
+  {
+   "id": "igua-atibaia",
+   "regiao": "br",
+   "pais": "Brasil",
+   "pais_en": "Brazil",
+   "local": "Atibaia, SP",
+   "tipo": "emprego",
+   "areas": [
+    "ambiental",
+    "agua"
+   ],
+   "titulo": "Assistente Ambiental",
+   "titulo_en": "Environmental Assistant",
+   "empregador": "Iguá Saneamento",
+   "pede": "Curso técnico em meio ambiente ou química, CNH B e noção de licenciamento",
+   "pede_en": "Technical diploma in environment or chemistry, driving licence, basic permitting knowledge",
+   "prazo": "2027-02-16",
+   "link": "https://vemserigua.gupy.io/jobs/13053069",
+   "fonte": "Página da empresa; prazo pelo Empregos Ambientais",
+   "entrou": "2026-12-28",
+   "conferido": "2026-12-28"
+  },
+  {
+   "id": "gggi-lac",
+   "regiao": "mundo",
+   "continente": "al",
+   "pais": "Colômbia, Equador ou Peru",
+   "pais_en": "Colombia, Ecuador or Peru",
+   "local": "Escritório à escolha entre os três países",
+   "local_en": "Duty station of your choice among the three",
+   "tipo": "emprego",
+   "areas": [
+    "clima"
+   ],
+   "titulo": "Associado(a) de Investimento Climático",
+   "titulo_en": "NDC Investment Associate, Latin America and the Caribbean",
+   "empregador": "GGGI, Global Green Growth Institute",
+   "pede": "Graduação e, de preferência, 3 a 4 anos em clima ou finanças sustentáveis",
+   "pede_en": "Bachelor's degree, preferably 3 to 4 years in climate policy or sustainable finance",
+   "quem": "Inglês e espanhol; português conta ponto",
+   "quem_en": "English and Spanish; Portuguese is an asset",
+   "prazo": "2027-01-03",
+   "link": "https://www.impactpool.org/jobs/1251776",
+   "fonte": "Impactpool",
+   "entrou": "2026-12-28",
+   "conferido": "2026-12-27"
+  },
+  {
+   "id": "cabei-clima",
+   "regiao": "mundo",
+   "continente": "al",
+   "pais": "América Central",
+   "pais_en": "Central America",
+   "local": "Honduras, Nicarágua ou Costa Rica",
+   "local_en": "Honduras, Nicaragua or Costa Rica",
+   "tipo": "emprego",
+   "areas": [
+    "clima"
+   ],
+   "titulo": "Especialista em Fundos de Clima e Sustentabilidade",
+   "titulo_en": "Climate and Sustainability Funds Specialist",
+   "empregador": "BCIE, Banco Centro-Americano de Integração Econômica",
+   "empregador_en": "CABEI, Central American Bank for Economic Integration",
+   "pede": "Mestrado, 7 anos de experiência e domínio de GCF e GEF",
+   "pede_en": "Master's degree, 7 years' experience and strong knowledge of the GCF and GEF",
+   "quem": "Quem mora em um dos três países e é cidadão de país-membro do banco",
+   "quem_en": "Residents of one of the three countries who are nationals of a CABEI member",
+   "prazo": "2027-01-09",
+   "link": "https://www.impactpool.org/jobs/1252382",
+   "fonte": "Impactpool",
+   "entrou": "2026-12-28",
+   "conferido": "2026-12-27"
+  },
+  {
+   "id": "trees-kenya",
+   "regiao": "mundo",
+   "continente": "af",
+   "pais": "Quênia",
+   "pais_en": "Kenya",
+   "local": "Kisumu",
+   "tipo": "emprego",
+   "areas": [
+    "geo",
+    "restauracao"
+   ],
+   "titulo": "Especialista em Dados e SIG",
+   "titulo_en": "Data & GIS Specialist",
+   "empregador": "Trees for the Future",
+   "pede": "5 anos com SIG e dados, ArcGIS Pro e Online, Power BI",
+   "pede_en": "5 years in GIS and data, ArcGIS Pro and Online, Power BI",
+   "quem": "Inglês e suaíli",
+   "quem_en": "English and Swahili",
+   "link": "https://www.myjobmag.co.ke/job/data-and-gis-specialist-kenya-trees-for-the-future",
+   "fonte": "MyJobMag; vaga confirmada na página da organização",
+   "entrou": "2026-12-28",
+   "conferido": "2026-12-28"
+  },
+  {
+   "id": "um6p-eo",
+   "regiao": "mundo",
+   "continente": "af",
+   "pais": "Marrocos",
+   "pais_en": "Morocco",
+   "local": "Benguerir",
+   "tipo": "bolsa",
+   "areas": [
+    "geo",
+    "pesquisa"
+   ],
+   "titulo": "Pós-doutorado em Observação da Terra e IA",
+   "titulo_en": "Postdoc in Earth Observation, AI and Territorial Sustainability",
+   "empregador": "Universidade Politécnica Mohammed VI",
+   "empregador_en": "Mohammed VI Polytechnic University",
+   "pede": "Doutorado em sensoriamento remoto, geociências, clima ou dados",
+   "pede_en": "PhD in remote sensing, geospatial, climate or data science",
+   "prazo": "2027-01-22",
+   "link": "https://www.timeshighereducation.com/unijobs/listing/418935/arc_air-postdoctoral-position-in-earth-observation-ai-and-territorial-sustainability",
+   "fonte": "Times Higher Education",
+   "entrou": "2026-12-28",
+   "conferido": "2026-12-28"
+  },
+  {
+   "id": "iucn-delhi",
+   "regiao": "mundo",
+   "continente": "as",
+   "pais": "Índia",
+   "pais_en": "India",
+   "local": "Nova Délhi",
+   "local_en": "New Delhi",
+   "tipo": "emprego",
+   "areas": [
+    "restauracao",
+    "geo"
+   ],
+   "titulo": "Gerente de Dados e Plataforma, Lista Vermelha de Ecossistemas",
+   "titulo_en": "Data and Platform Manager, Red List of Ecosystems",
+   "empregador": "IUCN",
+   "pede": "Gestão de plataformas de dados em nuvem; SIG é desejável",
+   "pede_en": "Managing cloud data platforms; GIS is a plus",
+   "prazo": "2027-01-08",
+   "link": "https://www.impactpool.org/jobs/1255732",
+   "fonte": "Impactpool",
+   "entrou": "2026-12-28",
+   "conferido": "2026-12-27"
+  },
+  {
+   "id": "unv-turquia",
+   "regiao": "mundo",
+   "continente": "as",
+   "pais": "Turquia",
+   "pais_en": "Türkiye",
+   "local": "Turquia (OMS)",
+   "local_en": "Türkiye (WHO)",
+   "tipo": "emprego",
+   "areas": [
+    "clima",
+    "geo"
+   ],
+   "titulo": "Voluntariado ONU: Dados e SIG em Clima e Saúde",
+   "titulo_en": "UN Volunteer: Climate and Health Data and GIS Associate Officer",
+   "empregador": "Programa de Voluntários da ONU (UNV)",
+   "empregador_en": "United Nations Volunteers (UNV)",
+   "pede": "Graduação em área ambiental, Python, R, Power BI e SIG",
+   "pede_en": "Environmental degree, Python, R, Power BI and GIS",
+   "prazo": "2027-01-06",
+   "link": "https://www.impactpool.org/jobs/1255487",
+   "fonte": "Impactpool",
+   "entrou": "2026-12-28",
+   "conferido": "2026-12-28"
+  },
+  {
+   "id": "spc-eo",
+   "regiao": "mundo",
+   "continente": "oc",
+   "pais": "Nova Caledônia ou Fiji",
+   "pais_en": "New Caledonia or Fiji",
+   "local": "Nouméa ou Suva",
+   "local_en": "Noumea or Suva",
+   "tipo": "emprego",
+   "areas": [
+    "geo",
+    "clima"
+   ],
+   "titulo": "Especialista em Observação da Terra",
+   "titulo_en": "Earth Observation Science Specialist",
+   "empregador": "SPC, Comunidade do Pacífico",
+   "empregador_en": "SPC, Pacific Community",
+   "paga": "Em Nouméa, cerca de € 5.317 a 6.530 por mês",
+   "paga_en": "In Noumea, about €5,317 to €6,530 a month",
+   "pede": "Pós-graduação, 10 anos em observação da Terra, Python e Google Earth Engine ou similar",
+   "pede_en": "Postgraduate degree, 10 years in Earth observation, Python and Google Earth Engine or similar",
+   "quem": "Inglês fluente",
+   "quem_en": "Fluent English",
+   "prazo": "2027-01-10",
+   "link": "https://www.developmentaid.org/jobs/view/1824319/earth-observation-science-specialist",
+   "fonte": "DevelopmentAid e Impactpool",
+   "entrou": "2026-12-28",
+   "conferido": "2026-12-27"
+  },
+  {
+   "id": "esa-solos",
+   "regiao": "mundo",
+   "continente": "eu",
+   "pais": "Itália",
+   "pais_en": "Italy",
+   "local": "Frascati",
+   "tipo": "emprego",
+   "areas": [
+    "geo",
+    "pesquisa"
+   ],
+   "titulo": "Cientista de Aplicações, Solos e Minerais",
+   "titulo_en": "Soils and Minerals Applications Scientist",
+   "empregador": "ESA, Agência Espacial Europeia",
+   "empregador_en": "ESA, European Space Agency",
+   "pede": "Mestrado, cerca de 5 anos e sensoriamento remoto de solos",
+   "pede_en": "Master's degree, about 5 years' experience, remote sensing of soils",
+   "quem": "Só cidadãos de países da ESA e associados",
+   "quem_en": "Nationals of ESA and associated states only",
+   "prazo": "2027-01-10",
+   "link": "https://www.impactpool.org/jobs/1251353",
+   "fonte": "Impactpool",
+   "entrou": "2026-12-28",
+   "conferido": "2026-12-27"
+  },
+  {
+   "id": "leipzig-eo",
+   "regiao": "mundo",
+   "continente": "eu",
+   "pais": "Alemanha",
+   "pais_en": "Germany",
+   "local": "Leipzig",
+   "tipo": "bolsa",
+   "areas": [
+    "geo",
+    "agua",
+    "pesquisa"
+   ],
+   "titulo": "Doutorado em Observação da Terra: água e energia em secas e ondas de calor",
+   "titulo_en": "PhD in Earth Observation of water and energy fluxes in droughts and heatwaves",
+   "empregador": "Universidade de Leipzig e UFZ",
+   "empregador_en": "Leipzig University and UFZ",
+   "pede": "Mestrado, dados de satélite e Python, Julia ou R",
+   "pede_en": "Master's degree, satellite data and Python, Julia or R",
+   "prazo": "2027-01-06",
+   "link": "https://www.egu.eu/jobs/8920/phd-position-in-earth-observation-of-water-and-energy-fluxes-during-droughts-and-heatwaves-bbce/",
+   "fonte": "EGU Jobs",
+   "entrou": "2026-12-28",
+   "conferido": "2026-12-28"
   }
  ]
 }

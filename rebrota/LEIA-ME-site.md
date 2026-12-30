@@ -1,9 +1,9 @@
 # Rebrota no site (geohorus.com/rebrota/)
 
-Jogo **Rebrota** (viveiro de mudas nativas e restauração ecológica), versão **1.15.0**.
+Jogo **Rebrota** (viveiro de mudas nativas e restauração ecológica), versão **1.17.2**.
 
-- Origem: pacote `dist/rebrota-v1.15.0-itch.zip` do repositório `horusp6/jogo-viveiro-de-mudas`,
-  branch `claude/project-thread-lw9tey` (PR #10), commit `f5e9aff` (25/12/2026). Copiado **sem nenhuma mudança** (268 arquivos).
+- Origem: pacote `dist/rebrota-v1.17.2-itch.zip` do repositório `horusp6/jogo-viveiro-de-mudas`,
+  branch `claude/project-thread-6yv5pp` (PR #11), commit `753d4ec` (30/12/2026). Copiado **sem nenhuma mudança** (330 arquivos).
 - As músicas (`musicas/*.mp3`) precisam da rota nova do Worker, com `audio/mpeg` e resposta em partes (Range).
   Sem ela o jogo funciona, mas toca a música antiga.
 - **Não edite o jogo aqui.** O jogo é feito no repositório dele. Para atualizar: gerar o zip novo lá

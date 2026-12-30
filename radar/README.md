@@ -11,7 +11,7 @@ Portal público (geohorus.com/radar/) de geo e meio ambiente. A aba **Início** 
 | `tendencias.html` | `trends.html` | `tendencias.json` | toda semana |
 
 - Para mudar o conteúdo, mexa só no JSON (cada um explica as regras em `_como_editar`). O que vence some sozinho.
-- As páginas são geradas: `python3 -I radar/scripts/gerar_portal.py`, depois `gerar_en.py` e `gerar_jobs.py`. O menu de `vagas.html` e `cursos.html` também sai do `gerar_portal.py`.
+- As páginas são geradas: `python3 -I radar/scripts/gerar_portal.py`, depois `gerar_en.py`, `gerar_jobs.py` e, por último, `gerar_listas.py`. O menu de `vagas.html` e `cursos.html` também sai do `gerar_portal.py`.
 - Código: `comum-20261226.js` (funções comuns), `inicio-20261227.js` (aba Início), `portal.js` (as páginas próprias), `radar-20261226b.js` (as abas). O site guarda `.js` por um dia: **mexeu num deles, salve com nome novo** e troque onde é chamado. O arquivo velho fica mais um ou dois dias e sai na limpeza semanal.
 - Links diretos: `concursos.html?uf=AL`, `eventos.html?extra=resumo`, `ferramentas.html?cat=plugin`, `tendencias.html?tema=ia`, `/radar/?q=qgis`, e `#id` abre um item.
 
@@ -31,6 +31,7 @@ Portal público (geohorus.com/radar/) de geo e meio ambiente. A aba **Início** 
 | `assinar-worker.md` | APOSENTADO em 27/12/2026: era a caixa quinzenal (`/api/assinar` + KV), que terminou com 0 inscritos | não usar |
 | `plugin-fontes.json` | lista de fontes que o **plugin do QGIS** GEO HORUS baixa sozinho (`geohorus.com/radar/plugin-fontes.json`). Mesmo formato do `data/fontes.json` do repo do plugin; o plugin confere antes de usar (só tipos conhecidos, só https, sem IP ou rede interna). Mudou uma fonte: suba `versao_catalogo` | varredura de sexta (fonte oficial nova e baixável) |
 | `scripts/atualizar_radar.py` | o robô: lê as fontes, filtra por tema e grava `novidades.json` | código |
+| `scripts/gerar_listas.py` | grava as listas dentro do HTML das 12 páginas, os dados estruturados e o `sitemap.xml`, para o Google e os robôs de IA lerem sem JavaScript. Roda sozinho (`.github/workflows/radar-listas.yml`) quando um `.json` muda e na atualização diária; não edite à mão o que está entre `<!--LISTA:...-->` e `<!--/LISTA-->` | código |
 | `scripts/conferir_links.py` | testa todos os links das listas e do mapa de editais; só lê, não muda nada | código |
 
 ## Idioma e região (13/12/2026)

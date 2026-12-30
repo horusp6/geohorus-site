@@ -6,10 +6,10 @@ Anote a versão anterior do Worker para poder voltar (Deployments > Rollback).
 
 ## 1. No começo do `fetch`, antes das outras rotas e antes da página inicial
 No Worker atual a URL do pedido se chama `u` (não `url`). Conferido no Predator em 24/12/2026: com `url` o site inteiro dava erro.
-O segundo argumento é o pedido (na 1.15.0 a rota passou a ler o cabeçalho Range): use o nome que o `fetch` do Worker dá a ele.
+O segundo argumento é o pedido (na 1.15.0 a rota passou a ler o cabeçalho Range): use o nome que o `fetch` do Worker dá a ele (no Worker atual é `req`).
 ```js
 if (u.pathname === '/rebrota') return Response.redirect(u.origin + '/rebrota/', 301);
-if (u.pathname.startsWith('/rebrota/')) return rebrota(u, request);
+if (u.pathname.startsWith('/rebrota/')) return rebrota(u, req);
 ```
 
 ## 2. No fim do arquivo
@@ -51,7 +51,7 @@ async function rebrota(url, req) {
 ```
 
 ## Conferência depois de publicar
-- `https://geohorus.com/rebrota/` abre o título com "versão 1.15.0" (computador e celular deitado).
+- `https://geohorus.com/rebrota/` abre o título com "versão 1.17.2" (computador e celular deitado).
 - `https://geohorus.com/rebrota/LEIA-ME-site.md` dá 404 (a rota não serve .md).
 - `https://geohorus.com/rebrota/js/jogo.js` vem com `content-type: text/javascript`.
 - `curl -s -o /dev/null -D - -H 'Range: bytes=0-99' https://geohorus.com/rebrota/musicas/tema.mp3` dá `206`, `audio/mpeg` e `content-range: bytes 0-99/...`.

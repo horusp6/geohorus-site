@@ -1,6 +1,6 @@
 {
  "_como_editar": "O que saiu de novo em geo e ambiente, com fonte primária. data = dia do fato ou da publicação. destaque true = aparece na página inicial (3 mais novos). Fato separado de promessa de empresa. Regra ou lei: tom neutro, só o que a fonte oficial diz.",
- "atualizado": "2026-12-22",
+ "atualizado": "2026-12-29",
  "temas": [
   {
    "id": "dados-brasil",
@@ -44,6 +44,24 @@
   }
  ],
  "tendencias": [
+  {
+   "id": "conama-521-nascente-olho-dagua",
+   "titulo": "Conama define nascente e olho d’água em norma nova",
+   "titulo_en": "Brazil sets a new legal definition of springs and seeps",
+   "tema": "ambiental",
+   "data": "2026-12-24",
+   "alcance": "br",
+   "o_que": "A Resolução Conama 521/2026 mudou a Resolução 303/2002. Nascente é o afloramento natural que dá início a um curso d’água; no olho d’água, esse curso não se forma. Os dois podem ser perenes ou intermitentes, e escoamento que vem só da chuva fica de fora.",
+   "o_que_en": "Resolution 521/2026 of Conama, Brazil's national environment council, amended Resolution 303/2002. A spring is a natural outflow that starts a watercourse; a seep does not start one. Both can be perennial or intermittent, and runoff that comes only from rain is excluded.",
+   "muda": "O entorno dos dois tem faixa de preservação permanente de pelo menos 50 metros. A norma também traz critério para conjuntos de morros com picos a menos de 500 metros um do outro.",
+   "muda_en": "Both carry a permanent protection strip of at least 50 metres around them. The rule also sets a criterion for groups of hills with peaks less than 500 metres apart.",
+   "teste": "Reveja no mapa os pontos de água dos seus projetos e anote em campo se dali sai um curso d’água.",
+   "teste_en": "Review the water points on your project maps and note in the field whether a watercourse starts there.",
+   "fonte": "MMA e Atlas Público",
+   "link": "https://www.gov.br/mma/pt-br/noticias/conama-encerra-2026-com-avancos-na-protecao-ambiental-e-16-resolucoes-aprovadas-no-ano",
+   "conferido": "2026-12-29",
+   "destaque": true
+  },
   {
    "id": "ibge-mapa-lei-mata-atlantica",
    "titulo": "Mapa da Lei da Mata Atlântica sai em 1:250.000, com arquivo vetorial",
@@ -97,6 +115,41 @@
    "conferido": "2026-12-22"
   },
   {
+   "id": "mapbiomas-carbono-beta",
+   "titulo": "MapBiomas lança mapas anuais do carbono da vegetação",
+   "titulo_en": "MapBiomas releases yearly maps of vegetation carbon in Brazil",
+   "tema": "dados-brasil",
+   "data": "2026-12-16",
+   "alcance": "br",
+   "o_que": "A primeira coleção, ainda em versão beta, estima o carbono da biomassa acima do solo de 2013 a 2025, em 30 metros, para todos os biomas. Raízes, madeira morta, serapilheira e carbono do solo não entram na conta. Os dados têm licença aberta CC BY 4.0.",
+   "o_que_en": "The first collection, still in beta, estimates carbon in above-ground biomass from 2013 to 2025 at 30 metres for every Brazilian biome. Roots, dead wood, litter and soil carbon are not counted. The data is open under CC BY 4.0.",
+   "muda": "Inventário de emissões e projeto de restauração ganham uma série anual aberta para comparar. Por ser beta, vale confirmar com medida de campo.",
+   "muda_en": "Emission inventories and restoration projects gain an open yearly series for comparison. As a beta, it should be checked against field measurements.",
+   "teste": "Abra o módulo de carbono em plataforma.brasil.mapbiomas.org e veja a curva de 2013 a 2025 do seu município.",
+   "teste_en": "Open the carbon module at plataforma.brasil.mapbiomas.org and look at the 2013 to 2025 curve for one municipality.",
+   "fonte": "MapBiomas",
+   "link": "https://brasil.mapbiomas.org/mapbiomas-lanca-primeira-colecao-beta-de-mapas-anuais-de-carbono-da-vegetacao/",
+   "conferido": "2026-12-29",
+   "destaque": true
+  },
+  {
+   "id": "ibge-bc25-rio-de-janeiro",
+   "titulo": "IBGE atualiza a base cartográfica do Rio de Janeiro em 1:25.000",
+   "titulo_en": "IBGE updates the 1:25,000 base map of Rio de Janeiro state",
+   "tema": "dados-brasil",
+   "data": "2026-12-16",
+   "alcance": "br",
+   "o_que": "A versão 2026 da base contínua do estado tem 157 classes de feições, 25 delas novas. São 3.650.071 feições, contra 3.485.079 em 2018. Os arquivos saem em formatos abertos.",
+   "o_que_en": "The 2026 version of the continuous state map has 157 feature classes, 25 of them new. It holds 3,650,071 features, up from 3,485,079 in 2018. Files come in open formats.",
+   "muda": "Hidrografia, vias, limites e relevo de trabalhos no estado podem partir de uma base mais nova e detalhada.",
+   "muda_en": "Projects in the state can start from newer and more detailed rivers, roads, boundaries and relief.",
+   "teste": "Troque a hidrografia de um projeto antigo pela da versão 2026 e compare.",
+   "teste_en": "Swap the river layer in an old project for the 2026 version and compare.",
+   "fonte": "IBGE",
+   "link": "https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/49069-ibge-publica-nova-versao-da-base-cartografica-continua-do-estado-do-rio-de-janeiro",
+   "conferido": "2026-12-29"
+  },
+  {
    "id": "eudr-comeca-30-dezembro",
    "titulo": "Lei europeia antidesmatamento começa a valer em 30 de dezembro de 2026",
    "titulo_en": "EU deforestation law starts to apply on 30 December 2026",
@@ -109,7 +162,7 @@
    "muda_en": "Companies placing these products on the EU market must provide the geolocation of the production plots. That creates work with polygons, imagery and traceability.",
    "fonte": "Comissão Europeia",
    "link": "https://environment.ec.europa.eu/news/groundbreaking-eu-deforestation-law-apply-end-year-2026-12-15_en",
-   "conferido": "2026-12-22"
+   "conferido": "2026-12-29"
   },
   {
    "id": "sinaveg-recuperacao-vegetacao",
@@ -126,8 +179,24 @@
    "teste_en": "Filter by state or municipality on TerraBrasilis and download the recovery data.",
    "fonte": "INPE",
    "link": "https://www.gov.br/inpe/pt-br/assuntos/ultimas-noticias/inpe-assume-nova-frente-no-monitoramento-da-recuperacao-da-vegetacao-nativa-no-brasil",
-   "conferido": "2026-12-22",
-   "destaque": true
+   "conferido": "2026-12-22"
+  },
+  {
+   "id": "gem-15-elevacao",
+   "titulo": "Google publica elevação de 15 metros quase global, com terreno e superfície",
+   "titulo_en": "Google publishes near-global 15 m elevation, with terrain and surface models",
+   "tema": "dados-mundo",
+   "data": "2026-12-10",
+   "alcance": "mundo",
+   "o_que": "O GEM-15 v1.1 entrou no catálogo do Earth Engine com modelo de superfície e modelo de terreno em 15 metros. Cobre de 60°S a 84°N, com exceção de alguns países, e tem licença CC BY 4.0. O Google classifica o produto como experimental.",
+   "o_que_en": "GEM-15 v1.1 joined the Earth Engine catalog with a surface model and a terrain model at 15 metres. It covers 60°S to 84°N, except for a few countries, under a CC BY 4.0 licence. Google labels the product experimental.",
+   "muda": "É mais detalhado que os modelos globais abertos de 30 metros. A página avisa que faltam trechos da Amazônia e que o modelo foi treinado com dados dos Estados Unidos, então o erro no Brasil precisa ser medido.",
+   "muda_en": "It is finer than the open global 30 metre models. The page warns that parts of the Amazon are missing and that the model was trained on United States data, so errors elsewhere need to be measured.",
+   "teste": "Compare o modelo de terreno com pontos de altitude conhecida ou com o Copernicus DEM. As altitudes usam o geoide EGM2008.",
+   "teste_en": "Compare the terrain model with points of known height or with Copernicus DEM. Heights use the EGM2008 geoid.",
+   "fonte": "Google Earth Engine",
+   "link": "https://developers.google.com/earth-engine/datasets/catalog/projects_climate-and-sustainability_assets_gem-15_v1_1",
+   "conferido": "2026-12-29"
   },
   {
    "id": "earth-engine-cotas",
@@ -193,8 +262,39 @@
    "teste_en": "Download one dry month and one wet month for your basin and compare them.",
    "fonte": "Copernicus Land Monitoring Service",
    "link": "https://land.copernicus.eu/en/news/from-the-surface-to-the-roots-copernicus-expands-soil-moisture-monitoring-worldwide",
-   "conferido": "2026-12-22",
-   "destaque": true
+   "conferido": "2026-12-22"
+  },
+  {
+   "id": "sicar-federal-ac-ro-ba",
+   "titulo": "Acre, Rondônia e Bahia passam para o SICAR federal",
+   "titulo_en": "Three more Brazilian states move to the federal rural registry",
+   "tema": "ambiental",
+   "data": "2026-12-03",
+   "alcance": "br",
+   "o_que": "O Ministério da Gestão informou que Acre e Rondônia entraram no sistema federal do CAR em 30 de novembro. A Bahia foi marcada para 17 de dezembro. O sistema tem cadastro pela internet já com dados preenchidos e mantém o módulo offline.",
+   "o_que_en": "Brazil's management ministry said Acre and Rondônia joined the federal CAR system, the rural environmental registry, on 30 November. Bahia was set for 17 December. The system offers online registration with pre-filled data and keeps the offline module.",
+   "muda": "Quem consulta ou acompanha cadastros nesses três estados passa a usar o endereço e as telas do sistema federal.",
+   "muda_en": "Anyone who looks up or follows records in these three states now uses the federal system.",
+   "fonte": "Ministério da Gestão e da Inovação",
+   "link": "https://www.gov.br/gestao/pt-br/assuntos/noticias/2026/dezembro/sicar-federal-amplia-abrangencia-com-a-integracao-do-acre-de-rondonia-e-da-bahia",
+   "conferido": "2026-12-29"
+  },
+  {
+   "id": "terra-fim-das-observacoes",
+   "titulo": "Satélite Terra encerra as observações depois de quase 27 anos",
+   "titulo_en": "NASA’s Terra satellite stops observing after almost 27 years",
+   "tema": "satelites",
+   "data": "2026-12-01",
+   "alcance": "mundo",
+   "o_que": "A NASA parou de coletar dados novos do Terra em 1º de dezembro de 2026. A mudança atinge os cinco instrumentos: MODIS, ASTER, CERES, MISR e MOPITT. O arquivo histórico continua aberto.",
+   "o_que_en": "NASA stopped collecting new data from Terra on 1 December 2026. This affects all five instruments: MODIS, ASTER, CERES, MISR and MOPITT. The historical archive stays open.",
+   "muda": "Séries de vegetação, fogo e temperatura que usam o MODIS da manhã precisam de outra fonte. O VIIRS dos satélites NOAA-20 e NOAA-21 é a continuação mais próxima, com horário de passagem diferente.",
+   "muda_en": "Vegetation, fire and temperature series built on morning MODIS data need another source. VIIRS on NOAA-20 and NOAA-21 is the closest follow-on, with a different overpass time.",
+   "teste": "Procure nos seus scripts os produtos que começam com MOD e marque a data do corte.",
+   "teste_en": "Search your scripts for products starting with MOD and mark the cut-off date.",
+   "fonte": "NASA Earthdata",
+   "link": "https://www.earthdata.nasa.gov/data/platforms/space-based-platforms/terra/terra-transition-resources",
+   "conferido": "2026-12-29"
   },
   {
    "id": "qgis-4-4",
@@ -211,7 +311,7 @@
    "teste_en": "Install 4.4 alongside 3.44 and open a copy of your main project.",
    "fonte": "QGIS",
    "link": "https://www.qgis.org/project/visual-changelogs/visualchangelog44/",
-   "conferido": "2026-12-22",
+   "conferido": "2026-12-29",
    "destaque": true
   },
   {
@@ -528,20 +628,20 @@
   },
   {
    "id": "anac-rbac-100-exame-drones",
-   "titulo": "Dispensa do exame teórico de drone da ANAC vai só até 31/12/2026",
-   "titulo_en": "ANAC's waiver of the drone theory exam runs out on 31 December 2026",
+   "titulo": "Exame teórico da ANAC passa a ser exigido de piloto de drone em 1º de janeiro de 2027",
+   "titulo_en": "Brazil's drone theory exam becomes mandatory on 1 January 2027",
    "tema": "campo",
    "data": "2026-06-16",
    "alcance": "br",
    "o_que": "O RBAC 100 substituiu a norma anterior de drones e pede que todo piloto remoto seja aprovado em exame teórico da ANAC. A resolução que aprovou a regra dispensa esse ponto até 31 de dezembro de 2026. A categoria aberta vai até 25 kg e 120 metros de altura, com o drone à vista do piloto ou de um observador.",
    "o_que_en": "RBAC 100 replaced Brazil's previous drone rule and requires every remote pilot to pass an ANAC theory exam. The resolution that approved it waives this requirement until 31 December 2026. The open category covers drones up to 25 kg, flown up to 120 metres high and within sight of the pilot or an observer.",
-   "muda": "Quem usa drone em mapeamento ou monitoramento precisa ter o exame em dia a partir de janeiro de 2027. A norma não se aplica a drones de até 250 g voando à vista e até 120 metros, que seguem outras regras.",
+   "muda": "Quem usa drone em mapeamento ou monitoramento precisa do exame a partir de janeiro de 2027. A norma não se aplica a drones de até 250 g voando à vista e até 120 metros, que seguem outras regras.",
    "muda_en": "Anyone flying drones for mapping or monitoring in Brazil needs the exam from January 2027. The rule does not apply to drones up to 250 g flown within sight and up to 120 metres, which follow other rules.",
-   "teste": "Entre no Portal de Capacitação da ANAC (capacitacao.anac.gov.br) e resolva o exame antes da virada do ano.",
-   "teste_en": "Go to ANAC's training portal (capacitacao.anac.gov.br) and get the exam done before the new year.",
+   "teste": "Antes do próximo voo, entre no Portal de Capacitação da ANAC (capacitacao.anac.gov.br) e resolva o exame.",
+   "teste_en": "Before your next flight, take the exam on ANAC's training portal (capacitacao.anac.gov.br).",
    "fonte": "ANAC, Resolução nº 805/2026",
    "link": "https://pergamum.anac.gov.br/arquivos/RA2026-0805.pdf",
-   "conferido": "2026-12-22"
+   "conferido": "2026-12-29"
   },
   {
    "id": "credito-rural-prodes-2027",
@@ -558,7 +658,7 @@
    "teste_en": "Download the ministry list as CSV or GeoPackage and open it in QGIS.",
    "fonte": "MMA e Ministério da Fazenda",
    "link": "https://www.gov.br/mma/pt-br/assuntos/controle-ao-desmatamento-queimadas-e-ordenamento-ambiental-territorial/controle-do-desmatamento-1/atendimento-ao-manual-de-credito-rural",
-   "conferido": "2026-12-22"
+   "conferido": "2026-12-29"
   }
  ]
 }

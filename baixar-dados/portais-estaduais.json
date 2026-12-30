@@ -1,0 +1,330 @@
+{
+ "_nota": "Onde achar mais dados de cada estado: sites oficiais conferidos em 27/12/2026 (abriram com status 200 a partir de um PC no Brasil). São só links para abrir no navegador; o plugin e a página não baixam nada deles. Endereço de governo muda: conferir de tempos em tempos.",
+ "conferido": "2026-12-27",
+ "sites": [
+  {
+   "uf": "AC",
+   "nome": "ZEE/AC, repositório (SEMA)",
+   "url": "https://sema.ac.gov.br/zee-ac-repositorio/",
+   "tipo": "ZEE"
+  },
+  {
+   "uf": "AL",
+   "nome": "Alagoas em Dados: mapas (SEPLAG)",
+   "url": "https://dados.al.gov.br/catalogo/dataset?tags=Mapa",
+   "tipo": "dados abertos"
+  },
+  {
+   "uf": "AL",
+   "nome": "Alagoas em Dados: camadas do IMA",
+   "url": "https://dados.al.gov.br/catalogo/organization/instituto-do-meio-ambiente",
+   "tipo": "dados abertos"
+  },
+  {
+   "uf": "AM",
+   "nome": "Geoportal do IPAAM",
+   "url": "https://gis.ipaam.am.gov.br/geoportal/",
+   "tipo": "geoportal"
+  },
+  {
+   "uf": "AP",
+   "nome": "Base Cartográfica do Amapá (SEMA)",
+   "url": "https://sema.portal.ap.gov.br/conteudo/servicos-e-informacoes/base-cartografica",
+   "tipo": "downloads"
+  },
+  {
+   "uf": "BA",
+   "nome": "GeoBahia (INEMA)",
+   "url": "https://mapageobahia.inema.ba.gov.br/",
+   "tipo": "geoportal"
+  },
+  {
+   "uf": "BA",
+   "nome": "Portal de geoinformação da SEI",
+   "url": "https://portal.geo.sei.ba.gov.br/portal/home/",
+   "tipo": "geoportal"
+  },
+  {
+   "uf": "BA",
+   "nome": "Mapas temáticos (INEMA)",
+   "url": "https://www.ba.gov.br/inema/servicos/mapas-tematicos",
+   "tipo": "downloads"
+  },
+  {
+   "uf": "CE",
+   "nome": "Ceará em Mapas Interativos (IPECE)",
+   "url": "https://mapas.ipece.ce.gov.br/i3geo/ogc/index.php",
+   "tipo": "geoportal"
+  },
+  {
+   "uf": "CE",
+   "nome": "Limites municipais (IPECE)",
+   "url": "https://www.ipece.ce.gov.br/limites-municipais/",
+   "tipo": "downloads"
+  },
+  {
+   "uf": "CE",
+   "nome": "Bases cartográficas e mapas (IPECE)",
+   "url": "https://www.ipece.ce.gov.br/estatistica-e-geografia/",
+   "tipo": "downloads"
+  },
+  {
+   "uf": "DF",
+   "nome": "ONDA (Brasília Ambiental)",
+   "url": "https://onda.ibram.df.gov.br/portal/home/",
+   "tipo": "geoportal"
+  },
+  {
+   "uf": "ES",
+   "nome": "Downloads do GEOBASES",
+   "url": "https://geobases.es.gov.br/downloads",
+   "tipo": "downloads"
+  },
+  {
+   "uf": "ES",
+   "nome": "IDE do GEOBASES",
+   "url": "https://ide.geobases.es.gov.br/",
+   "tipo": "geoportal"
+  },
+  {
+   "uf": "GO",
+   "nome": "SIEG Downloads",
+   "url": "http://www.sieg.go.gov.br/siegdownloads/",
+   "tipo": "downloads"
+  },
+  {
+   "uf": "GO",
+   "nome": "SIGA (SEMAD)",
+   "url": "https://siga.meioambiente.go.gov.br/",
+   "tipo": "geoportal"
+  },
+  {
+   "uf": "GO",
+   "nome": "Macrozoneamento MacroZAEE",
+   "url": "https://www.zee.go.gov.br/macro-zaee/",
+   "tipo": "ZEE"
+  },
+  {
+   "uf": "MA",
+   "nome": "Base de dados do ZEE",
+   "url": "https://zee.ma.gov.br/base-de-dados/",
+   "tipo": "ZEE"
+  },
+  {
+   "uf": "MA",
+   "nome": "WebGIS do ZEE",
+   "url": "https://geoportal.zee.ma.gov.br/",
+   "tipo": "geoportal"
+  },
+  {
+   "uf": "MG",
+   "nome": "IDE-Sisema",
+   "url": "https://geoportal.meioambiente.mg.gov.br/",
+   "tipo": "geoportal"
+  },
+  {
+   "uf": "MG",
+   "nome": "IEDE-MG (Fundação João Pinheiro)",
+   "url": "https://iede.fjp.mg.gov.br/",
+   "tipo": "geoportal"
+  },
+  {
+   "uf": "MS",
+   "nome": "SISGEO (IMASUL)",
+   "url": "https://sisgeo.imasul.ms.gov.br/",
+   "tipo": "geoportal"
+  },
+  {
+   "uf": "MS",
+   "nome": "PIN/MS",
+   "url": "https://www.pinms.ms.gov.br/portal/home/",
+   "tipo": "geoportal"
+  },
+  {
+   "uf": "MT",
+   "nome": "Geoportal da SEMA",
+   "url": "https://geoportal.sema.mt.gov.br/",
+   "tipo": "geoportal"
+  },
+  {
+   "uf": "MT",
+   "nome": "Catálogo de metadados da SEMA",
+   "url": "https://geonetwork.sema.mt.gov.br/geonetwork/srv/por/catalog.search",
+   "tipo": "geoportal"
+  },
+  {
+   "uf": "PA",
+   "nome": "SIMLAM Público (SEMAS)",
+   "url": "https://monitoramento.semas.pa.gov.br/simlam/",
+   "tipo": "geoportal"
+  },
+  {
+   "uf": "PA",
+   "nome": "Consulta de mapas (SEMAS)",
+   "url": "https://portal-servicos-sistemas.semas.pa.gov.br/consulta-mapa",
+   "tipo": "geoportal"
+  },
+  {
+   "uf": "PB",
+   "nome": "Shapefiles da AESA",
+   "url": "https://geoportal.aesa.pb.gov.br/arquivos/arquivos-shapefiles/",
+   "tipo": "downloads"
+  },
+  {
+   "uf": "PB",
+   "nome": "SIG da SUDEMA",
+   "url": "https://sig.sudema.pb.gov.br/mapas/",
+   "tipo": "geoportal"
+  },
+  {
+   "uf": "PE",
+   "nome": "PE3D: MDT, MDS e ortofotos (pode pedir cadastro)",
+   "url": "https://pe3d.pe.gov.br/mapa.php",
+   "tipo": "downloads"
+  },
+  {
+   "uf": "PE",
+   "nome": "Plataforma Ecológico-Econômica (CPRH)",
+   "url": "https://plataformaecope.cprh.pe.gov.br/",
+   "tipo": "geoportal"
+  },
+  {
+   "uf": "PI",
+   "nome": "Terras.Pi, catálogo de mapas (INTERPI)",
+   "url": "https://terras.pi.gov.br/",
+   "tipo": "geoportal"
+  },
+  {
+   "uf": "PI",
+   "nome": "Mapas geoespaciais, Territórios Piauí",
+   "url": "https://territorios.pi.gov.br/mapas-geoespaciais/",
+   "tipo": "geoportal"
+  },
+  {
+   "uf": "PR",
+   "nome": "Dados geoespaciais de referência (IAT)",
+   "url": "https://www.iat.pr.gov.br/Pagina/Dados-geoespaciais-de-referencia",
+   "tipo": "downloads"
+  },
+  {
+   "uf": "PR",
+   "nome": "Dados geoespaciais temáticos (IAT)",
+   "url": "https://www.iat.pr.gov.br/Pagina/Dados-e-Informacoes-Geoespaciais-Tematicos",
+   "tipo": "downloads"
+  },
+  {
+   "uf": "PR",
+   "nome": "GeoPR (IAT)",
+   "url": "https://geopr.iat.pr.gov.br/portal/home/",
+   "tipo": "geoportal"
+  },
+  {
+   "uf": "RJ",
+   "nome": "Informações geoespaciais (INEA)",
+   "url": "https://www.inea.rj.gov.br/biodiversidade-territorio/informacoes-geoespaciais/",
+   "tipo": "downloads"
+  },
+  {
+   "uf": "RJ",
+   "nome": "Portal GeoINEA",
+   "url": "https://geoportal.inea.rj.gov.br/portal/apps/sites/#/portalgeoinea",
+   "tipo": "geoportal"
+  },
+  {
+   "uf": "RN",
+   "nome": "GeoSIG, reservatórios e qualidade da água (IGARN)",
+   "url": "https://geosig.igarn.rn.gov.br/",
+   "tipo": "geoportal"
+  },
+  {
+   "uf": "RN",
+   "nome": "Mapas das bacias hidrográficas em PDF (IGARN)",
+   "url": "https://www.igarn.rn.gov.br/documentos/BACIAS%20HIDROGR%C3%81FICAS/",
+   "tipo": "downloads"
+  },
+  {
+   "uf": "RO",
+   "nome": "Geoportal da SEDAM",
+   "url": "https://geoportal.sedam.ro.gov.br/",
+   "tipo": "geoportal"
+  },
+  {
+   "uf": "RR",
+   "nome": "ZEE Roraima",
+   "url": "https://zee.rr.gov.br/",
+   "tipo": "ZEE"
+  },
+  {
+   "uf": "RR",
+   "nome": "SIGGARR (FEMARH)",
+   "url": "https://siggarr.femarh.rr.gov.br/",
+   "tipo": "geoportal"
+  },
+  {
+   "uf": "RS",
+   "nome": "IEDE-RS",
+   "url": "https://iede.rs.gov.br/portal/home/",
+   "tipo": "geoportal"
+  },
+  {
+   "uf": "RS",
+   "nome": "Arquivos geoespaciais da FEPAM",
+   "url": "https://www.fepam.rs.gov.br/geoprocessamento",
+   "tipo": "downloads"
+  },
+  {
+   "uf": "SC",
+   "nome": "Downloads do SIGSC",
+   "url": "https://sigsc.sc.gov.br/download/",
+   "tipo": "downloads"
+  },
+  {
+   "uf": "SC",
+   "nome": "Dados abertos do SIGEO (IMA)",
+   "url": "https://geo.ima.sc.gov.br/datasets",
+   "tipo": "dados abertos"
+  },
+  {
+   "uf": "SE",
+   "nome": "SERhidro GEO (SEMAC)",
+   "url": "https://serhidro.semac.se.gov.br/datasets/serhidro-geo",
+   "tipo": "geoportal"
+  },
+  {
+   "uf": "SE",
+   "nome": "Base cartográfica digital (Observatório)",
+   "url": "https://observatorio.se.gov.br/base-cartografica-digital-de-sergipe/",
+   "tipo": "downloads"
+  },
+  {
+   "uf": "SP",
+   "nome": "DataGeo (IDEA-SP)",
+   "url": "https://datageo.ambiente.sp.gov.br/",
+   "tipo": "geoportal"
+  },
+  {
+   "uf": "SP",
+   "nome": "Central de downloads do IGC",
+   "url": "https://www.igc.sp.gov.br/habit_igc/central%20de%20downloads",
+   "tipo": "downloads"
+  },
+  {
+   "uf": "TO",
+   "nome": "Mapas da SEPLAN",
+   "url": "https://www.to.gov.br/seplan/mapas/67spvfgqeusm",
+   "tipo": "downloads"
+  },
+  {
+   "uf": "TO",
+   "nome": "Atlas do Tocantins (SEPLAN)",
+   "url": "https://www.to.gov.br/seplan/atlas-do-tocantins/1asvwxbj530d",
+   "tipo": "atlas"
+  },
+  {
+   "uf": "TO",
+   "nome": "ZEE do Tocantins",
+   "url": "https://zee.seplan.to.gov.br/",
+   "tipo": "ZEE"
+  }
+ ]
+}

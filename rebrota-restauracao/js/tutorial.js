@@ -9,7 +9,7 @@ const M = raiz.PradMotor, R = raiz.PradRegras, X0 = 40, X1 = 60, Y0 = 2, Y1 = 22
 const dentro = (x, y) => x >= X0 && x < X1 && y >= Y0 && y < Y1;
 
 function novo() {
-  const G = R.novo({semente: 4, dinheiro: 5000, valor: 9000}), E = G.E = M.criar({semente: 4, mes: 11, leucena: false});
+  const G = R.novo({semente: 4, dinheiro: 5000, valor: 9000}), E = G.E = M.criar({semente: 4, mes: 11, leucena: false, manchas: false});
   E.t = 2; E.cerca = true; E.gado = false; E.palicada = true; E.gully = []; E.lote = [X0, Y0, X1, Y1];
   for (let c = 0; c < 2500; c++) { const x = c % 50 * 2 + 1, y = (c / 50 | 0) * 2 + 1, d = dentro(x, y); if (E.zona[c] === 'mata' && !d) E.zona[c] = 'encosta'; if (d) { E.zona[c] = 'mata'; E.fert[c] = .38; E.comp[c] = .5; E.cap[c] = .82; } E.eros[c] = 0; }
   let k = 0; E.arv = E.arv.filter(t => !dentro(t.x, t.y) || (t.h > .25 && t.h < .9 && k++ < 9)); E.ninhos = [{x: 63, y: 14, f: .75, visto: 0}];
@@ -28,8 +28,9 @@ function criar(o) {
     ['Adubo: liberação lenta', 'Alimenta aos poucos. Adubo demais dá folha grande e raiz pequena.', '[data-a=fesc][data-k=lenta]'],
     ['Sombra: só no começo', 'Protege a plantinha nova. Sombra o tempo todo estica a muda, e ela tomba.', '[data-a=fesc][data-k=inicio]'],
     ['Confira e semeie', 'Aqui aparece quanto deve nascer, quando fica pronta e o que pode dar errado.', '[data-a=semear]']];
+  const TOQUE = {solo: ['Toque no chão, no círculo', 'A Iracema vai até lá e tira a amostra de solo. Ela diz se a terra é boa.'], comp: ['Agora a trincheira: toque no círculo', 'Um buraco pequeno mostra se a raiz consegue descer.'], regen: ['Conte as plantinhas: toque no círculo', 'Se muita coisa já nascesse sozinha, nem seria preciso plantar tudo.'], agua: ['Olhe a água: toque no círculo', 'Se o chão encharca no inverno, muita espécie morre afogada.']}, falta1 = () => ['solo', 'comp', 'regen', 'agua'].find(k => !g().diag.mata[k]) || 'agua';
   const P = [
-    {t: 'Teste a terra', p: 'Antes de plantar, descubra como é o solo, se a raiz desce, se a água empoça e o que já nasce sozinho.', alvo: ['[data-a=diagtudo]', '[data-a=manejo][data-k=testes]', aba('area')], ok: () => ['solo', 'comp', 'regen', 'agua'].every(k => g().diag.mata[k])},
+    {t: () => o.mira() ? TOQUE[falta1()][0] : 'Teste a terra', p: () => o.mira() ? TOQUE[falta1()][1] : 'Antes de plantar, descubra como é o lugar. Você escolhe no chão onde cada teste vai ser feito.', alvo: () => o.mira() ? [] : [`[data-a=mirar][data-k=${falta1()}]`, '[data-a=manejo][data-k=testes]', aba('area')], ok: () => ['solo', 'comp', 'regen', 'agua'].every(k => g().diag.mata[k])},
     {t: 'Leia o resultado', p: 'A água não empoça, o solo é mediano e quase nada nasce sozinho no meio do capim. Então aqui é preciso plantar.', bt: 'Entendi', alvo: []},
     {t: 'Escolha o método', p: 'Plantio total: uma muda a cada 3 x 2 metros. Se muita coisa já nascesse sozinha, bastaria cuidar.', alvo: ['[data-a=metodo][data-k=total]', aba('projeto')], ok: () => g().plano.mata.metodo === 'total'},
     {t: 'Escolha três espécies', p: () => ({aroeira: 'Aroeira: cresce rápido e faz sombra, que mata o capim.', inga: 'Ingá: também faz sombra e melhora o solo.', visgueiro: 'Visgueiro: demora mais, mas vira gigante e fica cem anos.'})[falta3()], alvo: () => [`[data-a=mix][data-k=${falta3()}]`, aba('projeto')], ok: () => !falta3()},
@@ -71,7 +72,8 @@ function criar(o) {
   S.mes = () => { const n = naTerra(); if ([8, 11, 14, 18, 22, 27, 33].includes(n)) M.acoes.capinaTotal(E(), 'mata', .75); if ([14, 26, 38].includes(n)) { E().ninhos.forEach(f => { f.visto = 1; }); M.acoes.isca(E(), .8, 1); }
     if (S.i === P.length - 2 && !S.achou && n > 12) { const a = E().arv.find(t => t.o === 'regen' && !t.velha && dentro(t.x, t.y) && M.FAUNA[t.via] && t.h >= .5 && E().t - t.m > g().plantio0 && !M.SP[t.sp].exotica); if (a) { S.achou = 1; o.mostra('ninguem', a.id, () => { S.achou = 2; }); } }
     return !!(P[S.i] && P[S.i].tempo && P[S.i].ok()); };
-  S.diag = () => { const D = g().diag.mata; if (D.solo) D.solo.espera = 0; if (D.regen) { const l = E().arv.filter(t => dentro(t.x, t.y) && t.h >= .5); D.regen = {ha: l.length * 25, esp: new Set(l.map(t => t.sp)).size, capim: R.zE(g(), 'mata', 'cap'), ps: []}; } };
+  S.ponto = k => ({solo: {x: 46, y: 8}, comp: {x: 55, y: 9}, regen: {x: 50, y: 13}, agua: {x: 45, y: 17}})[k];
+  S.diag = () => { const D = g().diag.mata; if (D.solo && D.solo.espera) { for (const p of g().pontos || []) p.pronto = 1; R.juntaPontos(g(), 'mata', 'solo'); } if (D.regen) { const l = E().arv.filter(t => dentro(t.x, t.y) && t.h >= .5); D.regen = {ha: l.length * 25, esp: new Set(l.map(t => t.sp)).size, capim: R.zE(g(), 'mata', 'cap'), ps: []}; } };
   S.agiu = k => { if (k === 'formiga') E().ninhos.forEach(n => { n.visto = 1; }); };
   S.aprova = () => { const G = g(); G.fase = 'aprov'; G.aprov = E().t; G.planejadas = R.nCovas(G, 'mata'); G.din += 2700; G.pago += 2700; return G.planejadas; };
   S.mede = () => { const G = g(), ps = [[X0 + 10, Y0 + 5], [X0 + 10, Y0 + 14]].map(q => M.parcela(E(), q[0], q[1], true, 20)), r = R.resumo(ps); Object.assign(r, {modo: 'sorteio', t: E().t, ps, vivas: G.plantadas ? R.conta(G, 'mata', t => t.o === 'plantio') / G.plantadas : 0}); G.moni.push(r); return r; };

@@ -85,7 +85,7 @@ const COMPOSTAS={};
 function faixaDe(pool){const l=FAIXAS[pool]||FAIXAS.viveiro;let tr=l[Math.floor(Math.random()*l.length)];if(l.length>1&&AU.ultFaixa===tr.n)tr=l[(l.indexOf(tr)+1)%l.length];AU.ultFaixa=tr.n;
  return {tr,sc:COMPOSTAS[tr.n]||(COMPOSTAS[tr.n]=compor(tr)),i:0}}
 const noiteAgora=()=>G&&(G.hora>=18.5*60||G.hora<5*60);
-function musicaAlvo(){if(!G)return 'casa';if(!document.getElementById('mg').hidden)return 'mini';const n=scene.nome;if(n==='casa'||n==='galpaoint')return 'casa';
+function musicaAlvo(){if(!G)return 'casa';if(!document.getElementById('mg').hidden)return 'mini';const n=scene.nome;if(n==='casa'||n==='galpaoint'||n==='museu')return 'casa';
  if(noiteAgora())return 'noite';if(G.clima==='chuva'||G.clima==='tempestade')return 'chuva';return FAIXAS[n]?n:'viveiro'}
 function tocaEvento(e,t,sd,tr){const [,v,m,dur]=e,d=dur*sd;
  if(v==='m')nota(n2f(m),t,Math.max(.12,d*1.05),tr.w,tr.w==='square'?.04:tr.w==='sine'?.1:.085);

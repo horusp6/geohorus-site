@@ -42,7 +42,7 @@ desenhaBalancando=function(c,im,x,y,w,h,t,sem){const F=forcaVento(),g=rajada(t,s
  const t=performance.now()/1000,F=forcaVento(),off=(Math.sin(t*2+x*.21)*.6+rajada(t,x/TS)*1.6)*F;for(let s=0;s<3;s++){const y0=s*8,dx=Math.round(off*(1-s/3)*(1-s/3));c.drawImage(im,0,y0,16,8,x-8+dx,y-20+y0,16,8)}}}
 
 /* --- capim, flores do chão e chuva no chão --- */
-{const da0=drawAnimTiles;drawAnimTiles=function(c,t){da0(c,t);if(!scene||!G||scene.nome==='casa'||scene.nome==='galpaoint')return;
+{const da0=drawAnimTiles;drawAnimTiles=function(c,t){da0(c,t);if(!scene||!G||scene.nome==='casa'||scene.nome==='galpaoint'||scene.nome==='museu')return;
  const x0=Math.max(0,Math.floor(camX/TS)),x1=Math.min(scene.W-1,Math.ceil((camX+VW)/TS)),y0=Math.max(0,Math.floor(camY/TS)),y1=Math.min(scene.H-1,Math.ceil((camY+VH)/TS)),F=forcaVento(),m=mes(),chuva=G.clima==='chuva'||G.clima==='tempestade';
  const flores=m>=8&&m<=11?['#F2C230','#F06A8A','#FFFFFF','#B88AE0']:m<=2?['#F2C230','#FFFFFF']:[];
  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const ch=scene.t[y*scene.W+x],h=H(x*3+1,y*5+2),X=x*TS,Y=y*TS;
@@ -59,7 +59,7 @@ const NAT=[];let NAT_T=0;
 function copasVisiveis(){if(!scene)return[];const out=[];for(const o of scene.objs){if(o.k!=='arvore'&&!(o.k==='deco'&&o.tipo==='grande'))continue;const X=o.x*TS,Y=o.y*TS;if(X<camX-40||X>camX+VW+10||Y<camY-20||Y>camY+VH+60)continue;out.push(o)}return out}
 {const dp0=drawParticulas;drawParticulas=function(c,t){dp0(c,t);if(!G||!scene)return;const dt=Math.min(.05,NAT_T?t-NAT_T:0);NAT_T=t;if(!dt)return;
  const chuva=G.clima==='chuva'?1:G.clima==='tempestade'?2:0,F=forcaVento(),m=mes();
- if(NAT.length<90&&scene.nome!=='casa'&&scene.nome!=='galpaoint')for(const o of copasVisiveis()){const sp=o.sp,X=o.x*TS,Y=o.y*TS,est=sp?estacaoDe(sp):'normal',g=rajada(t,o.x);
+ if(NAT.length<90&&scene.nome!=='casa'&&scene.nome!=='galpaoint'&&scene.nome!=='museu')for(const o of copasVisiveis()){const sp=o.sp,X=o.x*TS,Y=o.y*TS,est=sp?estacaoDe(sp):'normal',g=rajada(t,o.x);
   const cx=X+16+(Math.random()-.5)*30,cy=Y-26+Math.random()*26;
   let taxa=.02+g*F*.25;if(est==='seca')taxa+=.5;else if(est==='amarela')taxa+=.2;
   if(Math.random()<taxa*dt){const cor=est==='seca'||est==='amarela'?pick(['#C8963C','#D6782E','#A8823C','#B86A2A']):pick(['#4E9A3C','#6AB04A','#3E7A30']);NAT.push({x:cx,y:cy,vx:F*6,vy:6,cor,tipo:'folha',v:6+Math.random()*3,chao:Y+30+Math.random()*6,fase:Math.random()*6})}

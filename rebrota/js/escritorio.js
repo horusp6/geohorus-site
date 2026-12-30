@@ -49,7 +49,7 @@ function escrTudoNaCaixa(){const ls=prontos().filter(l=>l.local!=='caixa');if(!l
 /* ===== abrir telas antigas por cima do escritório ===== */
 function escrAbre(fn){try{fn()}catch(e){console.error(e);toast('Não deu para abrir essa tela.')}}
 // voltar para o campo perto de um lote (para fazer você mesmo)
-function escrIrSlot(a,i){for(const n of ['viveiro','terreno']){const sc=SCN[n];if(!sc)continue;const o=sc.objs.find(o=>o.k==='slot'&&o.a===a&&o.i===i);if(!o)continue;
+function escrIrSlot(a,i){for(const n of ['viveiro','terreno','viveirao']){const sc=SCN[n];if(!sc)continue;const o=sc.objs.find(o=>o.k==='slot'&&o.a===a&&o.i===i);if(!o)continue;
   escrFechar();if(scene.nome!==n){if(!cansa(1))return;passaTempo(5)}entrarCena(n,o.x+o.w/2,o.y+o.h+.55);G.dir='up';toast(`Você está no ${AREA[a].toLowerCase()} ${i+1}. Aperte A para cuidar.`);return}
  toast('Não achei esse lote no mapa.')}
 
@@ -165,7 +165,7 @@ function escrClique(e){const b=e.target.closest('button');if(!b||b.disabled)retu
  if(d.ord1){const s=G.slots[d.a][+d.i],l=s&&s.lote!=null&&lote(s.lote);return escrOrdem(d.ord1,[{a:d.a,i:+d.i,s,l}])}
  if(d.caixa){porLoteNaCaixa(+d.caixa);return escrRender()}
  if(d.ir){const [a,i]=d.ir.split(':');return escrIrSlot(a,+i)}
- if(d.eq){const k=d.eq;G.equipe[k]=!G.equipe[k];log(G.equipe[k]?`Contratou: ${EQUIPE[k].n}.`:`Dispensou: ${EQUIPE[k].n}.`);return escrRender()}
+ if(d.eq){mudaEquipe(d.eq);return escrRender()}
  if(d.ent){const p=G.pedidos.find(x=>x.id===+d.ent);if(p)entregar(p);return escrRender()}
  if(d.prad){const P=G.prads[+d.prad];if(P&&typeof selecionarPrad==='function')selecionarPrad(P);escrSujo=true;return escrAbre(()=>abrirPrad())}
  if(d.abre){escrSujo=true;const k=d.abre;return escrAbre({galpao:()=>abrirGalpao(),caixa:()=>abrirCaixaVendas(),loja:()=>abrirLoja('ferr'),melhorias:()=>abrirLoja('melhorias'),prad:()=>abrirPrad(),escola:()=>escPainel(),saber:()=>abrirSaber(),gestao:()=>abrirGestao()}[k]||(()=>{}))}

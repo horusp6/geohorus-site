@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gera radar/en.html (versão em inglês do Radar, endereço geohorus.com/radar/en.html; o Worker só serve arquivo solto em /radar/, sem subpasta) a partir de radar/index.html.
 Só troca o cabeçalho (título, descrição, prévia do LinkedIn) e os textos fixos; o radar-AAAAMMDD.js traduz o resto.
-Uso: python3 -I radar/scripts/gerar_en.py   (rodar sempre que mexer em radar/index.html)"""
+Uso: python3 -I radar/scripts/gerar_en.py   (rodar sempre que mexer em radar/index.html; depois, gerar_listas.py)"""
 import json
 import re
 import subprocess
@@ -9,6 +9,8 @@ from pathlib import Path
 
 R = Path(__file__).resolve().parents[1]
 e = (R / "index.html").read_text(encoding="utf-8")
+# as listas gravadas no HTML saem daqui e voltam no idioma certo com o gerar_listas.py
+e = re.sub(r"(<!--(LISTA:\w+|DADOS)-->).*?(<!--/(?:LISTA|DADOS)-->)", r"\1\3", e, flags=re.S)
 
 
 def troca(a, b):

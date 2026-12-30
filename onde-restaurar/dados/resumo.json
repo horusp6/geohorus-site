@@ -1,0 +1,854 @@
+{
+ "gerado": "2026-12-13",
+ "grade": {
+  "oeste": -38.248,
+  "sul": -10.511,
+  "leste": -35.142,
+  "norte": -8.803,
+  "largura": 3106,
+  "altura": 1708,
+  "ha_pixel_trabalho": 0.07587,
+  "pixels_trabalho_por_saida": 16
+ },
+ "codificacao": {
+  "criterios_a.webp": "R = água, G = biodiversidade, B = solo (0 a 255 = 0 a 1; média dos pixels candidatos do bloco)",
+  "criterios_b.webp": "R = social, G = pixels candidatos × 15 (0 a 16), B = vegetação nativa no bloco (0 a 255)",
+  "municipio_bioma.webp": "R = índice do município (lista abaixo), G = bioma (1 Mata Atlântica, 2 Caatinga), B = candidatos em APP × 15"
+ },
+ "municipios": [
+  {
+   "i": 1,
+   "cod": 2700102,
+   "nome": "Água Branca",
+   "bioma": 2,
+   "cand_ha": 26396,
+   "app_ha": 1904
+  },
+  {
+   "i": 2,
+   "cod": 2700201,
+   "nome": "Anadia",
+   "bioma": 1,
+   "cand_ha": 16898,
+   "app_ha": 1035
+  },
+  {
+   "i": 3,
+   "cod": 2700300,
+   "nome": "Arapiraca",
+   "bioma": 2,
+   "cand_ha": 25963,
+   "app_ha": 1293
+  },
+  {
+   "i": 4,
+   "cod": 2700409,
+   "nome": "Atalaia",
+   "bioma": 1,
+   "cand_ha": 44746,
+   "app_ha": 2898
+  },
+  {
+   "i": 5,
+   "cod": 2700508,
+   "nome": "Barra de Santo Antônio",
+   "bioma": 1,
+   "cand_ha": 5705,
+   "app_ha": 258
+  },
+  {
+   "i": 6,
+   "cod": 2700607,
+   "nome": "Barra de São Miguel",
+   "bioma": 1,
+   "cand_ha": 4090,
+   "app_ha": 76
+  },
+  {
+   "i": 7,
+   "cod": 2700706,
+   "nome": "Batalha",
+   "bioma": 2,
+   "cand_ha": 21299,
+   "app_ha": 1507
+  },
+  {
+   "i": 8,
+   "cod": 2700805,
+   "nome": "Belém",
+   "bioma": 2,
+   "cand_ha": 5656,
+   "app_ha": 346
+  },
+  {
+   "i": 9,
+   "cod": 2700904,
+   "nome": "Belo Monte",
+   "bioma": 2,
+   "cand_ha": 17184,
+   "app_ha": 1572
+  },
+  {
+   "i": 10,
+   "cod": 2701001,
+   "nome": "Boca da Mata",
+   "bioma": 1,
+   "cand_ha": 16317,
+   "app_ha": 789
+  },
+  {
+   "i": 11,
+   "cod": 2701100,
+   "nome": "Branquinha",
+   "bioma": 1,
+   "cand_ha": 11971,
+   "app_ha": 869
+  },
+  {
+   "i": 12,
+   "cod": 2701209,
+   "nome": "Cacimbinhas",
+   "bioma": 2,
+   "cand_ha": 21669,
+   "app_ha": 1377
+  },
+  {
+   "i": 13,
+   "cod": 2701308,
+   "nome": "Cajueiro",
+   "bioma": 1,
+   "cand_ha": 7474,
+   "app_ha": 592
+  },
+  {
+   "i": 14,
+   "cod": 2701357,
+   "nome": "Campestre",
+   "bioma": 1,
+   "cand_ha": 5994,
+   "app_ha": 407
+  },
+  {
+   "i": 15,
+   "cod": 2701407,
+   "nome": "Campo Alegre",
+   "bioma": 1,
+   "cand_ha": 27192,
+   "app_ha": 358
+  },
+  {
+   "i": 16,
+   "cod": 2701506,
+   "nome": "Campo Grande",
+   "bioma": 2,
+   "cand_ha": 15371,
+   "app_ha": 1177
+  },
+  {
+   "i": 17,
+   "cod": 2701605,
+   "nome": "Canapi",
+   "bioma": 2,
+   "cand_ha": 42385,
+   "app_ha": 2628
+  },
+  {
+   "i": 18,
+   "cod": 2701704,
+   "nome": "Capela",
+   "bioma": 1,
+   "cand_ha": 22062,
+   "app_ha": 1461
+  },
+  {
+   "i": 19,
+   "cod": 2701803,
+   "nome": "Carneiros",
+   "bioma": 2,
+   "cand_ha": 9398,
+   "app_ha": 515
+  },
+  {
+   "i": 20,
+   "cod": 2701902,
+   "nome": "Chã Preta",
+   "bioma": 1,
+   "cand_ha": 12884,
+   "app_ha": 885
+  },
+  {
+   "i": 21,
+   "cod": 2702009,
+   "nome": "Coité do Nóia",
+   "bioma": 2,
+   "cand_ha": 6839,
+   "app_ha": 450
+  },
+  {
+   "i": 22,
+   "cod": 2702108,
+   "nome": "Colônia Leopoldina",
+   "bioma": 1,
+   "cand_ha": 12698,
+   "app_ha": 760
+  },
+  {
+   "i": 23,
+   "cod": 2702207,
+   "nome": "Coqueiro Seco",
+   "bioma": 1,
+   "cand_ha": 1363,
+   "app_ha": 13
+  },
+  {
+   "i": 24,
+   "cod": 2702306,
+   "nome": "Coruripe",
+   "bioma": 1,
+   "cand_ha": 66140,
+   "app_ha": 1044
+  },
+  {
+   "i": 25,
+   "cod": 2702355,
+   "nome": "Craíbas",
+   "bioma": 2,
+   "cand_ha": 23167,
+   "app_ha": 1353
+  },
+  {
+   "i": 26,
+   "cod": 2702405,
+   "nome": "Delmiro Gouveia",
+   "bioma": 2,
+   "cand_ha": 25769,
+   "app_ha": 1379
+  },
+  {
+   "i": 27,
+   "cod": 2702504,
+   "nome": "Dois Riachos",
+   "bioma": 2,
+   "cand_ha": 10707,
+   "app_ha": 819
+  },
+  {
+   "i": 28,
+   "cod": 2702553,
+   "nome": "Estrela de Alagoas",
+   "bioma": 2,
+   "cand_ha": 21796,
+   "app_ha": 1694
+  },
+  {
+   "i": 29,
+   "cod": 2702603,
+   "nome": "Feira Grande",
+   "bioma": 2,
+   "cand_ha": 15726,
+   "app_ha": 994
+  },
+  {
+   "i": 30,
+   "cod": 2702702,
+   "nome": "Feliz Deserto",
+   "bioma": 1,
+   "cand_ha": 6564,
+   "app_ha": 213
+  },
+  {
+   "i": 31,
+   "cod": 2702801,
+   "nome": "Flexeiras",
+   "bioma": 1,
+   "cand_ha": 22220,
+   "app_ha": 1768
+  },
+  {
+   "i": 32,
+   "cod": 2702900,
+   "nome": "Girau do Ponciano",
+   "bioma": 2,
+   "cand_ha": 42244,
+   "app_ha": 2848
+  },
+  {
+   "i": 33,
+   "cod": 2703007,
+   "nome": "Ibateguara",
+   "bioma": 1,
+   "cand_ha": 18509,
+   "app_ha": 1546
+  },
+  {
+   "i": 34,
+   "cod": 2703106,
+   "nome": "Igaci",
+   "bioma": 2,
+   "cand_ha": 29295,
+   "app_ha": 2022
+  },
+  {
+   "i": 35,
+   "cod": 2703205,
+   "nome": "Igreja Nova",
+   "bioma": 1,
+   "cand_ha": 33519,
+   "app_ha": 1968
+  },
+  {
+   "i": 36,
+   "cod": 2703304,
+   "nome": "Inhapi",
+   "bioma": 2,
+   "cand_ha": 31698,
+   "app_ha": 2146
+  },
+  {
+   "i": 37,
+   "cod": 2703403,
+   "nome": "Jacaré dos Homens",
+   "bioma": 2,
+   "cand_ha": 12664,
+   "app_ha": 918
+  },
+  {
+   "i": 38,
+   "cod": 2703502,
+   "nome": "Jacuípe",
+   "bioma": 1,
+   "cand_ha": 16888,
+   "app_ha": 1060
+  },
+  {
+   "i": 39,
+   "cod": 2703601,
+   "nome": "Japaratinga",
+   "bioma": 1,
+   "cand_ha": 4385,
+   "app_ha": 253
+  },
+  {
+   "i": 40,
+   "cod": 2703700,
+   "nome": "Jaramataia",
+   "bioma": 2,
+   "cand_ha": 7398,
+   "app_ha": 522
+  },
+  {
+   "i": 41,
+   "cod": 2703759,
+   "nome": "Jequiá da Praia",
+   "bioma": 1,
+   "cand_ha": 22945,
+   "app_ha": 545
+  },
+  {
+   "i": 42,
+   "cod": 2703809,
+   "nome": "Joaquim Gomes",
+   "bioma": 1,
+   "cand_ha": 18526,
+   "app_ha": 1254
+  },
+  {
+   "i": 43,
+   "cod": 2703908,
+   "nome": "Jundiá",
+   "bioma": 1,
+   "cand_ha": 7314,
+   "app_ha": 479
+  },
+  {
+   "i": 44,
+   "cod": 2704005,
+   "nome": "Junqueiro",
+   "bioma": 1,
+   "cand_ha": 21448,
+   "app_ha": 783
+  },
+  {
+   "i": 45,
+   "cod": 2704104,
+   "nome": "Lagoa da Canoa",
+   "bioma": 2,
+   "cand_ha": 7360,
+   "app_ha": 399
+  },
+  {
+   "i": 46,
+   "cod": 2704203,
+   "nome": "Limoeiro de Anadia",
+   "bioma": 1,
+   "cand_ha": 27842,
+   "app_ha": 1074
+  },
+  {
+   "i": 47,
+   "cod": 2704302,
+   "nome": "Maceió",
+   "bioma": 1,
+   "cand_ha": 13850,
+   "app_ha": 498
+  },
+  {
+   "i": 48,
+   "cod": 2704401,
+   "nome": "Major Isidoro",
+   "bioma": 2,
+   "cand_ha": 34313,
+   "app_ha": 2167
+  },
+  {
+   "i": 49,
+   "cod": 2704500,
+   "nome": "Maragogi",
+   "bioma": 1,
+   "cand_ha": 16831,
+   "app_ha": 992
+  },
+  {
+   "i": 50,
+   "cod": 2704609,
+   "nome": "Maravilha",
+   "bioma": 2,
+   "cand_ha": 23194,
+   "app_ha": 1350
+  },
+  {
+   "i": 51,
+   "cod": 2704708,
+   "nome": "Marechal Deodoro",
+   "bioma": 1,
+   "cand_ha": 17378,
+   "app_ha": 306
+  },
+  {
+   "i": 52,
+   "cod": 2704807,
+   "nome": "Maribondo",
+   "bioma": 1,
+   "cand_ha": 15395,
+   "app_ha": 1139
+  },
+  {
+   "i": 53,
+   "cod": 2704906,
+   "nome": "Mar Vermelho",
+   "bioma": 1,
+   "cand_ha": 8272,
+   "app_ha": 480
+  },
+  {
+   "i": 54,
+   "cod": 2705002,
+   "nome": "Mata Grande",
+   "bioma": 2,
+   "cand_ha": 44382,
+   "app_ha": 3303
+  },
+  {
+   "i": 55,
+   "cod": 2705101,
+   "nome": "Matriz de Camaragibe",
+   "bioma": 1,
+   "cand_ha": 17722,
+   "app_ha": 1034
+  },
+  {
+   "i": 56,
+   "cod": 2705200,
+   "nome": "Messias",
+   "bioma": 1,
+   "cand_ha": 8411,
+   "app_ha": 691
+  },
+  {
+   "i": 57,
+   "cod": 2705309,
+   "nome": "Minador do Negrão",
+   "bioma": 2,
+   "cand_ha": 13123,
+   "app_ha": 983
+  },
+  {
+   "i": 58,
+   "cod": 2705408,
+   "nome": "Monteirópolis",
+   "bioma": 2,
+   "cand_ha": 7671,
+   "app_ha": 437
+  },
+  {
+   "i": 59,
+   "cod": 2705507,
+   "nome": "Murici",
+   "bioma": 1,
+   "cand_ha": 28827,
+   "app_ha": 2030
+  },
+  {
+   "i": 60,
+   "cod": 2705606,
+   "nome": "Novo Lino",
+   "bioma": 1,
+   "cand_ha": 16756,
+   "app_ha": 1034
+  },
+  {
+   "i": 61,
+   "cod": 2705705,
+   "nome": "Olho d'Água das Flores",
+   "bioma": 2,
+   "cand_ha": 14008,
+   "app_ha": 962
+  },
+  {
+   "i": 62,
+   "cod": 2705804,
+   "nome": "Olho d'Água do Casado",
+   "bioma": 2,
+   "cand_ha": 19538,
+   "app_ha": 1281
+  },
+  {
+   "i": 63,
+   "cod": 2705903,
+   "nome": "Olho d'Água Grande",
+   "bioma": 2,
+   "cand_ha": 9968,
+   "app_ha": 650
+  },
+  {
+   "i": 64,
+   "cod": 2706000,
+   "nome": "Olivença",
+   "bioma": 2,
+   "cand_ha": 14873,
+   "app_ha": 893
+  },
+  {
+   "i": 65,
+   "cod": 2706109,
+   "nome": "Ouro Branco",
+   "bioma": 2,
+   "cand_ha": 14967,
+   "app_ha": 607
+  },
+  {
+   "i": 66,
+   "cod": 2706208,
+   "nome": "Palestina",
+   "bioma": 2,
+   "cand_ha": 3216,
+   "app_ha": 215
+  },
+  {
+   "i": 67,
+   "cod": 2706307,
+   "nome": "Palmeira dos Índios",
+   "bioma": 2,
+   "cand_ha": 36014,
+   "app_ha": 2644
+  },
+  {
+   "i": 68,
+   "cod": 2706406,
+   "nome": "Pão de Açúcar",
+   "bioma": 2,
+   "cand_ha": 35106,
+   "app_ha": 3211
+  },
+  {
+   "i": 69,
+   "cod": 2706422,
+   "nome": "Pariconha",
+   "bioma": 2,
+   "cand_ha": 13806,
+   "app_ha": 926
+  },
+  {
+   "i": 70,
+   "cod": 2706448,
+   "nome": "Paripueira",
+   "bioma": 1,
+   "cand_ha": 3656,
+   "app_ha": 82
+  },
+  {
+   "i": 71,
+   "cod": 2706505,
+   "nome": "Passo de Camaragibe",
+   "bioma": 1,
+   "cand_ha": 12809,
+   "app_ha": 817
+  },
+  {
+   "i": 72,
+   "cod": 2706604,
+   "nome": "Paulo Jacinto",
+   "bioma": 1,
+   "cand_ha": 10958,
+   "app_ha": 762
+  },
+  {
+   "i": 73,
+   "cod": 2706703,
+   "nome": "Penedo",
+   "bioma": 1,
+   "cand_ha": 39207,
+   "app_ha": 1686
+  },
+  {
+   "i": 74,
+   "cod": 2706802,
+   "nome": "Piaçabuçu",
+   "bioma": 1,
+   "cand_ha": 4817,
+   "app_ha": 190
+  },
+  {
+   "i": 75,
+   "cod": 2706901,
+   "nome": "Pilar",
+   "bioma": 1,
+   "cand_ha": 17290,
+   "app_ha": 438
+  },
+  {
+   "i": 76,
+   "cod": 2707008,
+   "nome": "Pindoba",
+   "bioma": 1,
+   "cand_ha": 10494,
+   "app_ha": 706
+  },
+  {
+   "i": 77,
+   "cod": 2707107,
+   "nome": "Piranhas",
+   "bioma": 2,
+   "cand_ha": 23701,
+   "app_ha": 1610
+  },
+  {
+   "i": 78,
+   "cod": 2707206,
+   "nome": "Poço das Trincheiras",
+   "bioma": 2,
+   "cand_ha": 18312,
+   "app_ha": 1307
+  },
+  {
+   "i": 79,
+   "cod": 2707305,
+   "nome": "Porto Calvo",
+   "bioma": 1,
+   "cand_ha": 23362,
+   "app_ha": 1501
+  },
+  {
+   "i": 80,
+   "cod": 2707404,
+   "nome": "Porto de Pedras",
+   "bioma": 1,
+   "cand_ha": 14768,
+   "app_ha": 1032
+  },
+  {
+   "i": 81,
+   "cod": 2707503,
+   "nome": "Porto Real do Colégio",
+   "bioma": 2,
+   "cand_ha": 18851,
+   "app_ha": 1811
+  },
+  {
+   "i": 82,
+   "cod": 2707602,
+   "nome": "Quebrangulo",
+   "bioma": 1,
+   "cand_ha": 24093,
+   "app_ha": 1522
+  },
+  {
+   "i": 83,
+   "cod": 2707701,
+   "nome": "Rio Largo",
+   "bioma": 1,
+   "cand_ha": 19423,
+   "app_ha": 863
+  },
+  {
+   "i": 84,
+   "cod": 2707800,
+   "nome": "Roteiro",
+   "bioma": 1,
+   "cand_ha": 9530,
+   "app_ha": 182
+  },
+  {
+   "i": 85,
+   "cod": 2707909,
+   "nome": "Santa Luzia do Norte",
+   "bioma": 1,
+   "cand_ha": 1190,
+   "app_ha": 30
+  },
+  {
+   "i": 86,
+   "cod": 2708006,
+   "nome": "Santana do Ipanema",
+   "bioma": 2,
+   "cand_ha": 26632,
+   "app_ha": 1817
+  },
+  {
+   "i": 87,
+   "cod": 2708105,
+   "nome": "Santana do Mundaú",
+   "bioma": 1,
+   "cand_ha": 16326,
+   "app_ha": 1008
+  },
+  {
+   "i": 88,
+   "cod": 2708204,
+   "nome": "São Brás",
+   "bioma": 2,
+   "cand_ha": 8805,
+   "app_ha": 1461
+  },
+  {
+   "i": 89,
+   "cod": 2708303,
+   "nome": "São José da Laje",
+   "bioma": 1,
+   "cand_ha": 18004,
+   "app_ha": 1195
+  },
+  {
+   "i": 90,
+   "cod": 2708402,
+   "nome": "São José da Tapera",
+   "bioma": 2,
+   "cand_ha": 36199,
+   "app_ha": 2460
+  },
+  {
+   "i": 91,
+   "cod": 2708501,
+   "nome": "São Luís do Quitunde",
+   "bioma": 1,
+   "cand_ha": 26785,
+   "app_ha": 1842
+  },
+  {
+   "i": 92,
+   "cod": 2708600,
+   "nome": "São Miguel dos Campos",
+   "bioma": 1,
+   "cand_ha": 27363,
+   "app_ha": 480
+  },
+  {
+   "i": 93,
+   "cod": 2708709,
+   "nome": "São Miguel dos Milagres",
+   "bioma": 1,
+   "cand_ha": 3276,
+   "app_ha": 297
+  },
+  {
+   "i": 94,
+   "cod": 2708808,
+   "nome": "São Sebastião",
+   "bioma": 1,
+   "cand_ha": 26693,
+   "app_ha": 1211
+  },
+  {
+   "i": 95,
+   "cod": 2708907,
+   "nome": "Satuba",
+   "bioma": 1,
+   "cand_ha": 2314,
+   "app_ha": 52
+  },
+  {
+   "i": 96,
+   "cod": 2708956,
+   "nome": "Senador Rui Palmeira",
+   "bioma": 2,
+   "cand_ha": 27835,
+   "app_ha": 2040
+  },
+  {
+   "i": 97,
+   "cod": 2709004,
+   "nome": "Tanque d'Arca",
+   "bioma": 1,
+   "cand_ha": 10601,
+   "app_ha": 714
+  },
+  {
+   "i": 98,
+   "cod": 2709103,
+   "nome": "Taquarana",
+   "bioma": 2,
+   "cand_ha": 14145,
+   "app_ha": 861
+  },
+  {
+   "i": 99,
+   "cod": 2709152,
+   "nome": "Teotônio Vilela",
+   "bioma": 1,
+   "cand_ha": 23918,
+   "app_ha": 738
+  },
+  {
+   "i": 100,
+   "cod": 2709202,
+   "nome": "Traipu",
+   "bioma": 2,
+   "cand_ha": 44366,
+   "app_ha": 4658
+  },
+  {
+   "i": 101,
+   "cod": 2709301,
+   "nome": "União dos Palmares",
+   "bioma": 1,
+   "cand_ha": 31699,
+   "app_ha": 2078
+  },
+  {
+   "i": 102,
+   "cod": 2709400,
+   "nome": "Viçosa",
+   "bioma": 1,
+   "cand_ha": 30389,
+   "app_ha": 2043
+  }
+ ],
+ "totais": {
+  "terra_ha": 2781993,
+  "candidata_ha": 1931111,
+  "candidata_app_ha": 117577,
+  "candidata_ma_ha": 1016269,
+  "candidata_caatinga_ha": 914843,
+  "nativa_ha": 723387,
+  "ponte_ha": 137716
+ },
+ "fontes": [
+  "ESA WorldCover 2021 v200 (10 m)",
+  "Copernicus DEM GLO-30",
+  "IBGE BC100 Alagoas 2022 (hidrografia)",
+  "IBGE Biomas 1:250.000 (2019)",
+  "IBGE malha municipal (API v3)",
+  "MMA Áreas Prioritárias para a Biodiversidade, 2ª atualização (2018)",
+  "Incra, Fundação Palmares e Funai (comunidades do mapa de editais da GEO HORUS, base de 28/11/2026)"
+ ]
+}

@@ -31,7 +31,7 @@ ACEITE_VERSAO = "2026-12-25"
 BOLETIM_URL = "https://raw.githubusercontent.com/horusp6/geohorus-site/main/boletim/"
 RESPONDER_PARA = "paulo@geohorus.com"
 LIMITE_DIA_BOLETIM = "200"  # por dia, quinta a sábado = até 600 pessoas por semana no plano grátis da Brevo
-ACEITE_VERSAO_BOLETIM = "2026-12-27"
+ACEITE_VERSAO_BOLETIM = "2026-12-30"
 
 # Segredos (NUNCA neste arquivo). O Paulo cola no painel do Cloudflare ou com:
 #   wrangler secret put BREVO_KEY

@@ -2,7 +2,7 @@
 """Gera as páginas do portal que leem listas em JSON: concursos.html, eventos.html, events.html, ferramentas.html,
 tools.html, tendencias.html, trends.html e a inscrição da newsletter (boletim.html e newsletter.html). Também atualiza o menu do Radar em vagas.html e cursos.html
 (entre as marcas <!-- menu --> e <!-- /menu -->). Não editar as páginas geradas à mão: mexer aqui.
-Uso: python3 -I radar/scripts/gerar_portal.py   e depois   python3 -I radar/scripts/gerar_jobs.py"""
+Uso: python3 -I radar/scripts/gerar_portal.py, depois gerar_jobs.py e por último gerar_listas.py (que grava as listas dentro do HTML)."""
 import html
 import json
 import re
@@ -213,11 +213,13 @@ def pagina(p):
 {alt}<meta property="og:title" content="{e(p['titulo'])}">
 <meta property="og:description" content="{e(p['desc'])}">
 <meta property="og:url" content="{SITE}{p['arq']}">
-<meta property="og:image" content="https://geohorus.com/img/og.jpg">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/horusp6/geohorus-site@main/img/og.jpg">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAYFBMVEXlFipmDxTiGyKnERycFRphEBLjHCPvHiVlERJXEBGfFRqyFxwwCAh/AH8AAABvExSPFRnrHSSrGBxYERH/AADRGyF+AAFVAACuAACUFRnwHSVuERNuEROXFBntHSSYFRmrcALdAAAAIHRSTlMUJWUYnFap96zWc9YJAgD8/fz9+wH8AwMDz5BwilHSL00wzggAAAHMSURBVHja7ZXbcqMwEER1MzdnRwLGQoDB//+XGUlgg42zm/CSqmUeoKhSHzWDpmGws9gBOAAH4AD8JsCJA6Bt/l2DiIz5nVkXAHnuEQC2aexflI6UiIBBzbqxjA7qus76U7BgHc6LI3WhZtLfGi9lQpA6LSOAE0BTZT33S5rAsFAoeBhytC+4IEzGsZxrjE3MJoLWRg2eYS04EKana9jb+jtLEpKkabkoEQANvwO0Ma26ubClMJo3tondvYn0QlWua2QRELowA4xnSDJ/NvU1fqhboaqq2iCI6RwEgl4QquqsVGW0vp74oFp69vUMSDvA+0Hi+RJggsTUC+IrIE0kuwM+gGcrQlDUekW4rAmd9AZmB9Sp/sWC/sqCAMSnWeDXTYBeASZCxwCfh6mZEA+CrrctJIJU+DqNNiIeAFNvWAhqOlub4+wRH72aCaZ+WPD6cyKiGvFtHngEHZw2ShaAVikZhkku1ZuBEs790C6boAr5Jw7kk/pNIvnZ4UUEEOHK40A5+41Io7XD1ITeE+23MxEd3EITMvg67d6HqiMP9A4c7E9T2UFR5fmeWJegdIY7AJTe7S4H9Pay5bv+TAhyADz+zgfgAByA/wXwCY6w5hAX+LGRAAAAAElFTkSuQmCC">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap">
 <style>{CSS}</style>
+<!--DADOS--><!--/DADOS-->
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -237,13 +239,13 @@ def pagina(p):
   <div class="busca"><input type="search" id="busca" placeholder="{e(p['busca'])}" aria-label="{e(p['busca'])}"></div>
 {filtros}
   <p id="total" role="status"></p>
-  <div id="lista"></div>
-  <noscript><p class="aviso">{t('Esta lista precisa do JavaScript ligado no navegador.', 'This list needs JavaScript turned on in your browser.')}</p></noscript>
+  <div id="lista"><!--LISTA:lista--><!--/LISTA--></div>
+  <noscript><p class="aviso">{t('A busca e os filtros precisam do JavaScript ligado no navegador.', 'Search and filters need JavaScript turned on in your browser.')}</p></noscript>
   <p class="aviso">{p['aviso']}</p>{email(en)}
 </main>
 <footer><div class="wrap">
   <p>{e(p['rodape'])}</p>
-  <p>GEO HORUS · Paulo Santos Neto, {t('geógrafo', 'geographer')} · <a href="/">geohorus.com</a> · <a href="mailto:paulo@geohorus.com">paulo@geohorus.com</a> · <a href="/privacidade/">{t('Privacidade', 'Privacy')}</a></p>
+  <p>GEO HORUS · Paulo Santos Neto, {t('geógrafo', 'geographer')} · <a href="/">geohorus.com</a> · <a href="mailto:paulo@geohorus.com">paulo@geohorus.com</a> · <a href="/privacidade/">{t('Privacidade', 'Privacy')}</a> · <a href="/termos/">{t('Termos de uso', 'Terms of use')}</a></p>
 </div></footer>
 <script src="{JS_COMUM}" defer></script>
 <script src="{JS_PORTAL}" defer></script>
