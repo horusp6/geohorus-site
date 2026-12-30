@@ -27,6 +27,8 @@
   const cortar = (t, max) => { t = String(t || ''); return t.length > max ? t.slice(0, Math.max(1, max - 1)) + '…' : t; };
   const ABREV = [[/^Instrução Normativa /, 'IN '], [/^Resolução CONAMA$/, 'Res. CONAMA'], [/^Medida Provisória$/, 'MP'], [/^Decreto estadual \((\w\w)\)$/, 'Decreto $1']];
   const tipoCurto = (t) => ABREV.reduce((s, [a, b]) => s.replace(a, b), String(t || ''));
+  // artigo certo para o nome da norma: o Decreto, a Lei, a Resolução...
+  const masc = (n) => /^(Decreto|Decreto-Lei)\b/i.test(n.tipo || '');
   const nomeCurto = (n) => `${tipoCurto(n.tipo)} ${n.numero}${/\/\d{4}$/.test(n.numero) ? '' : '/' + ano(n.data)}`;
   const revogada = (n) => n.situacao === 'revogada';
   const UFS = { AL: 'Alagoas', PE: 'Pernambuco', BA: 'Bahia', SE: 'Sergipe', PB: 'Paraíba', RN: 'Rio Grande do Norte' };
@@ -915,8 +917,8 @@
       let mexe = false;
       if (REDE.alpha > 0.004) { passoRede(); mexe = true; } else if (REDE.ajustar) { REDE.ajustar = false; ajustarRede(); }
       if (REDE.cam) {
-        const c = REDE.cam, u = Math.min(1, (t - c.t0) / c.dur), e = 1 - Math.pow(1 - u, 3);
-        REDE.k = c.k0 + (c.k1 - c.k0) * e; REDE.x = c.x0 + (c.x1 - c.x0) * e; REDE.y = c.y0 + (c.y1 - c.y0) * e;
+        const c = REDE.cam, u = Math.max(0, Math.min(1, (t - c.t0) / c.dur)), e = 1 - Math.pow(1 - u, 3);
+        REDE.k = Math.max(0.05, c.k0 + (c.k1 - c.k0) * e); REDE.x = c.x0 + (c.x1 - c.x0) * e; REDE.y = c.y0 + (c.y1 - c.y0) * e;
         if (u >= 1) REDE.cam = null; mexe = true;
       }
       const foco = emFoco();
@@ -1019,9 +1021,9 @@
         const cor = (TEMA[tm] || {}).cor || '#64748B';
         const gr = g.createRadialGradient(sx, sy, r * 0.2, sx, sy, r);
         gr.addColorStop(0, cor + (REDE.tema === 'escuro' ? '30' : '1C')); gr.addColorStop(1, cor + '00');
-        g.globalAlpha = (foco ? 0.45 : 1) * (pintandoEstudo() ? 0.45 : 1); g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, r, 0, 6.2832); g.fill();
+        g.globalAlpha = (foco ? 0.45 : 1) * (pintandoEstudo() ? 0.45 : 1); g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, Math.max(0, r), 0, 6.2832); g.fill();
         const pgT = progressoTema(tm);
-        if (pgT.total && pgT.pct === 100) { g.globalAlpha = foco ? 0.5 : 0.95; g.setLineDash([]); g.lineWidth = 2.5 / Math.sqrt(k); g.strokeStyle = REDE.tema === 'escuro' ? '#FFE08A' : '#C99A00'; g.beginPath(); g.arc(sx, sy, r * 0.92, 0, 6.2832); g.stroke(); }
+        if (pgT.total && pgT.pct === 100) { g.globalAlpha = foco ? 0.5 : 0.95; g.setLineDash([]); g.lineWidth = 2.5 / Math.sqrt(k); g.strokeStyle = REDE.tema === 'escuro' ? '#FFE08A' : '#C99A00'; g.beginPath(); g.arc(sx, sy, Math.max(0, r * 0.92), 0, 6.2832); g.stroke(); }
         REDE.halos.push({ tm, x: sx, y: sy, r, cor });
       });
     }
@@ -1047,7 +1049,7 @@
         g.fillStyle = corAresta(e); g.beginPath(); g.moveTo(tx, ty); g.lineTo(tx - Math.cos(ang - 0.45) * s, ty - Math.sin(ang - 0.45) * s); g.lineTo(tx - Math.cos(ang + 0.45) * s, ty - Math.sin(ang + 0.45) * s); g.fill();
         if (t - REDE.focoDesde < 9000) {
           const u = ((t / 1600) + (e.a.x * 0.013 % 1) + 1) % 1, p = pontoCurva(e, cv, u, inv);
-          g.globalAlpha = 0.9 * Math.sin(u * Math.PI); g.beginPath(); g.arc(p.x, p.y, 2.6 / Math.sqrt(k), 0, 6.2832); g.fill();
+          g.globalAlpha = 0.9 * Math.sin(u * Math.PI); g.beginPath(); g.arc(p.x, p.y, Math.max(0, 2.6 / Math.sqrt(k)), 0, 6.2832); g.fill();
         }
       }
     });
@@ -1057,12 +1059,12 @@
       const apagAchou = achou && !achou.has(no.id);
       g.globalAlpha = Math.max(0.08, no.luz * (apagAchou ? 0.25 : 1));
       if ((sel || hov || (foco && no.luz > 0.9)) && REDE.tema === 'escuro') { g.shadowColor = cor; g.shadowBlur = (sel || hov ? 22 : 10); }
-      g.beginPath(); g.arc(no.x, no.y, no.r, 0, 6.2832);
+      g.beginPath(); g.arc(no.x, no.y, Math.max(0, no.r), 0, 6.2832);
       if (rev) { g.fillStyle = pal.revFundo; g.fill(); g.setLineDash([3, 2]); g.lineWidth = 1.8; g.strokeStyle = cor; g.stroke(); g.setLineDash([]); }
       else if (n.esfera !== 'federal') { g.fillStyle = pal.anel; g.fill(); g.lineWidth = Math.max(2.4, no.r * 0.45); g.strokeStyle = cor; g.stroke(); }
       else { g.fillStyle = cor; g.fill(); }
       g.shadowBlur = 0;
-      if (sel || hov || (achou && achou.has(no.id))) { g.beginPath(); g.arc(no.x, no.y, no.r + 4.5 / k + 1.5, 0, 6.2832); g.lineWidth = 1.8 / k; g.strokeStyle = sel ? pal.sel : '#F59E0B'; g.stroke(); }
+      if (sel || hov || (achou && achou.has(no.id))) { g.beginPath(); g.arc(no.x, no.y, Math.max(0, no.r + 4.5 / k + 1.5), 0, 6.2832); g.lineWidth = 1.8 / k; g.strokeStyle = sel ? pal.sel : '#F59E0B'; g.stroke(); }
     });
     g.restore(); g.globalAlpha = 1;
     // nomes dos grupos
@@ -2337,7 +2339,7 @@
     const outros = [...new Set(todos.filter((o) => o.id === t.id && o.k === 'art' && o.artR !== t.artR).map((o) => o.artR))];
     if (outros.length < 2) return null;
     const ops = embaralhar([t.artR, ...embaralhar(outros).slice(0, 3)]);
-    return { tipo: 'Qual artigo?', enun: `Em qual artigo da ${nomeCurto(porId[t.id])} (${porId[t.id].apelido}) está esta regra?`, trecho: t.x, ops, certa: ops.indexOf(t.artR), t };
+    return { tipo: 'Qual artigo?', enun: `Em qual artigo ${masc(porId[t.id]) ? 'do' : 'da'} ${nomeCurto(porId[t.id])} (${porId[t.id].apelido}) está esta regra?`, trecho: t.x, ops, certa: ops.indexOf(t.artR), t };
   }
   function qNorma(t, todos) {
     const leis = [...new Set(todos.map((o) => o.id))]; if (leis.length < 2 || t.x.length > 520) return null;
@@ -2354,8 +2356,8 @@
       usadas.add(k);
       const tipos = embaralhar(Object.keys(TR).filter((x) => x !== r.tipo)).slice(0, 3);
       const ops = embaralhar([r.tipo, ...tipos]);
-      out.push({ tipo: 'Ligação', enun: `Segundo a base, como a ${nomeCurto(porId[r.de])} (${porId[r.de].apelido}) se liga à ${nomeCurto(porId[r.para])} (${porId[r.para].apelido})?`,
-        ops: ops.map((x) => `Ela ${TR[x].ida} a outra (${TR[x].nome.toLowerCase()})`), certa: ops.indexOf(r.tipo), r });
+      out.push({ tipo: 'Ligação', enun: `Segundo a base, como ${masc(porId[r.de]) ? 'o' : 'a'} ${nomeCurto(porId[r.de])} (${porId[r.de].apelido}) se liga ${masc(porId[r.para]) ? 'ao' : 'à'} ${nomeCurto(porId[r.para])} (${porId[r.para].apelido})?`,
+        ops: ops.map((x) => { const m1 = masc(porId[r.de]), m2 = masc(porId[r.para]), ida = TR[x].ida, cont = / a$/.test(ida); return `${m1 ? 'Ele' : 'Ela'} ${cont ? ida.replace(/ a$/, '') + (m2 ? ' ao' : ' à') : ida + (m2 ? ' o' : ' a')} ${m2 ? 'outro' : 'outra'} (${TR[x].nome.toLowerCase()})`; }), certa: ops.indexOf(r.tipo), r });
     });
     return out;
   }
