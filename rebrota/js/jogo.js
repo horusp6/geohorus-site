@@ -1585,6 +1585,9 @@ function sheetDormir(){
  const secos=G.lotes.filter(l=>{const s=slotDe(l);return s&&s.s.agua<15}).length,form=Object.values(G.slots).flat().filter(s=>s.formiga).length;
  sheet('Dormir',`<p>Passar para o próximo dia? As plantas crescem durante a noite.</p>${secos?`<p style="color:#B0301E">${secos} lote(s) estão secos e vão sofrer.</p>`:''}${form?`<p style="color:#B0301E">Há formigas em ${form} lote(s).</p>`:''}<p class="sm dim">Custos fixos do dia: ${brl(custoFixo())}.</p>`,[{t:'Dormir',cls:'y',f:()=>{fecharSheet();dormir()}}]);
 }
+// a versão 1.16 (viveirogrande.js) troca estas duas: mais de uma pessoa por função e quem cuida de qual área
+function mudaEquipe(k){G.equipe[k]=!G.equipe[k];log(G.equipe[k]?`Contratou: ${EQUIPE[k].n}.`:`Dispensou: ${EQUIPE[k].n}.`)}
+function eqCobre(){return true}
 function custoFixo(){let c=hard()?10:6;if(G.up.camara)c+=8;c+=custoAmpl();for(const k in G.equipe)if(G.equipe[k])c+=EQUIPE[k].c;return c}
 function dormir(){
  const m=mes(),young=l=>['germinando','plantulas'].includes(l.fase)||(l.fase==='crescendo'&&l.prog<.3);
@@ -1616,13 +1619,13 @@ function dormir(){
  G.clima=chuva?(Math.random()<.3?'tempestade':'chuva'):([10,11,0,1,2].includes(nm)&&Math.random()<.45?'calor':Math.random()<.3?'nublado':'sol');G.galhos=[];
  if(G.clima==='tempestade'){G.galhos=[[12,6],[16,7],[20,6],[26,7],[9,12],[8,16],[6,7]].sort(()=>Math.random()-.5).slice(0,3);msgs.unshift('Tempestade à noite! Caíram galhos no viveiro: tire do caminho.')}
  else if(G.clima==='calor')msgs.push('Dia de calor forte: as mudas secam mais e você cansa mais. Chapéu de aba larga ajuda.');
- const regaAuto=(a)=>G.slots[a].forEach(s=>{if(s.lote!=null&&s.agua<70)s.agua=75});
+ const regaAuto=(a,eq)=>G.slots[a].forEach(s=>{if(s.lote!=null&&s.agua<70&&(!eq||eqCobre('rega',s)))s.agua=75});
  if(G.up.asp_sombra)regaAuto('bancada');if(G.up.asp_sol)regaAuto('sol');if(G.up.asp_cant)regaAuto('canteiro');
- if(G.equipe.rega)for(const a in G.slots)regaAuto(a);
+ if(G.equipe.rega)for(const a in G.slots)regaAuto(a,1);
  if(G.equipe.viveirista){
-  for(const a in G.slots)G.slots[a].forEach(s=>{if(s.formiga){s.formiga=false;gastar(5)}});
-  for(const s of G.slots.canteiro){const l=s.lote!=null&&lote(s.lote);if(l&&l.fase==='plantulas')fazerRepicagem(l,.8,0)}
-  for(const s of G.slots.bancada){const l=s.lote!=null&&lote(s.lote);if(l&&l.fase==='formada'){const livre=G.slots.sol.find(x=>x.on&&x.lote==null);if(livre){s.lote=null;livre.lote=l.id;livre.agua=Math.max(70,livre.agua);l.fase='rustificando';l.rust=0}}}
+  for(const a in G.slots)G.slots[a].forEach(s=>{if(s.formiga&&eqCobre('viveirista',s)){s.formiga=false;gastar(5)}});
+  for(const s of G.slots.canteiro){const l=s.lote!=null&&eqCobre('viveirista',s)&&lote(s.lote);if(l&&l.fase==='plantulas')fazerRepicagem(l,.8,0)}
+  for(const s of G.slots.bancada){const l=s.lote!=null&&eqCobre('viveirista',s)&&lote(s.lote);if(l&&l.fase==='formada'){const livre=G.slots.sol.find(x=>x.on&&x.lote==null);if(livre){s.lote=null;livre.lote=l.id;livre.agua=Math.max(70,livre.agua);l.fase='rustificando';l.rust=0}}}
  }
  if(G.equipe.coletor&&G.dia%3===0){const ss=IDS.filter(s=>emSafra(s));if(ss.length){const s=pick(ss),q=Math.round(SP[s].porM*6*.6);addLote({sp:s,fase:'frutos',qtd:q,viab:rnd(.75,.92),matrizes:6});msgs.push(`O coletor trouxe frutos de ${SP[s].nome}.`)}}
  const cand=[];for(const a in G.slots)G.slots[a].forEach(s=>{const l=s.lote!=null&&lote(s.lote);if(l&&['crescendo','formada','rustificando','pronta','grandecresc','grande','arvcresc','arvore'].includes(l.fase))cand.push(s)});
@@ -1657,7 +1660,7 @@ function abrirGestao(){
   if(b.dataset.x)return fecharSheet();if(b.dataset.info)return info(b.dataset.info);if(b.dataset.fn)return (SHEETFN[b.dataset.fn]||(()=>{}))(b.dataset);if(b.dataset.tut){fecharSheet();return intro(true)}if(b.dataset.jogo)return acaoJogo(b.dataset.jogo);if(b.dataset.tab){gTab=b.dataset.tab;return abrirGestao()}
   if(b.dataset.up){const k=b.dataset.up,u=UPG[k];if(G.din<u.c)return;gastar(u.c);G.up[k]=true;log(`Investimento: ${u.n}.`,'good');return abrirGestao()}
   if(b.dataset.hab){const k=b.dataset.hab,hb=HAB[k],n=G.hab[k]||0;if(G.pts>0&&n<hb.max&&!(hb.nv&&G.nivel<hb.nv)){G.pts--;G.hab[k]=n+1;if(k==='folego')G.energia=Math.min(enMax(),G.energia+15);if(k==='faro')for(const s of liberadas())G.rfrut[s]=true;log(`Aprendeu: ${hb.n}.`,'good');OUT.clear()}return abrirGestao()}
-  if(b.dataset.eq){const k=b.dataset.eq;G.equipe[k]=!G.equipe[k];log(G.equipe[k]?`Contratou: ${EQUIPE[k].n}.`:`Dispensou: ${EQUIPE[k].n}.`);return abrirGestao()}
+  if(b.dataset.eq){mudaEquipe(b.dataset.eq);return abrirGestao()}
   if(b.dataset.ent){const p=G.pedidos.find(x=>x.id===+b.dataset.ent);entregar(p);return abrirGestao()}
  };
 }
