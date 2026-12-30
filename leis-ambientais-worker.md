@@ -1,6 +1,6 @@
 # Rota /leis-ambientais/ no Worker geohorus-site (Cloudflare)
 
-Mapa mental e estudo das leis ambientais (`/leis-ambientais/`). Em teste: `noindex`, fora do sitemap e do menu.
+Mapa mental e estudo das leis ambientais (`/leis-ambientais/`). Desde 30/12/2026 liberado para o Google (Paulo autorizou): sem `noindex` no HTML, no sitemap. No Worker, tirar `'x-robots-tag': 'noindex', ` da resposta.
 Colar no painel (Workers & Pages > geohorus-site > Edit code), **partindo sempre da versão "Latest"**. Anote a versão anterior (Deployments > Rollback).
 Só publicar a rota depois que a pasta estiver na `main` (o site guarda 404 por um tempo). A URL do pedido se chama `u` no Worker.
 
@@ -25,7 +25,7 @@ async function leisAmbientais(url) {
     { cf: { cacheTtlByStatus: { '200-299': ttl, '404': 0, '500-599': 0 }, cacheEverything: true } });
   if (!r.ok) return new Response('Não encontrado', { status: 404, headers: { 'cache-control': 'no-store' } });
   return new Response(r.body, { status: 200, headers: { 'content-type': tipo, 'cache-control': 'public, max-age=' + ttl,
-    'x-content-type-options': 'nosniff', 'x-robots-tag': 'noindex', 'referrer-policy': 'strict-origin-when-cross-origin',
+    'x-content-type-options': 'nosniff', 'referrer-policy': 'strict-origin-when-cross-origin',
     'strict-transport-security': 'max-age=31536000', 'permissions-policy': 'camera=(), microphone=(), geolocation=()',
     'content-security-policy': "frame-ancestors 'self'" } });
 }
