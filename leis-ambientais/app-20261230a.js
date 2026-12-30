@@ -90,6 +90,7 @@
     D.normas.forEach((n) => addFilho(n.pai, n.id));
     D.normas.forEach((n) => { let p = n; while (p && p.tipoNo !== 'tema') p = porId[p.pai]; n.tema = p ? p.tema : ''; });
     montarRelacoes();
+    try { if (['arts', 'notas', 'lidas', 'ent'].some((k) => Object.keys(EST[k] || {}).some((x) => /^C-\d/.test(x)))) await carregarConama(); } catch (e) { }
     indexarNormas(); calcularFoco(); aplicarCoresTema();
     D.normas.forEach((n) => { n._txt = textoBusca(n); });
     montarControles();
@@ -1433,6 +1434,7 @@
   }
   function abrirFicha(id, op) {
     op = op || {};
+    if (porId[id] && porId[id].tipoNo === 'catalogo') { abrirLeitor(id); return; }
     const n = porId[id]; if (!n || n.tipoNo !== 'norma') return;
     st.sel = id; st.painel = null;
     if (st.vista === 'mapa' && CEL()) { /* no celular a ficha cobre o mapa: mantém */ }
@@ -1713,6 +1715,7 @@
   }
   // de onde vêm os selos deste texto (para dizer com franqueza quando não dá para confirmar)
   function coberturaSelos(id, T) {
+    if (porId[id] && porId[id].tipoNo === 'catalogo') return { ok: false, txt: `⚠️ Texto copiado do PDF oficial do CONAMA (conama.mma.gov.br) e conferido por programa, sem o preâmbulo (os “considerandos”). Esta resolução não está no mapa: o site não marca aqui o que foi alterado ou revogado depois.${porId[id].sit ? ' Situação na lista do CONAMA: ' + porId[id].sit : ''} Antes de citar, confira no PDF oficial.` };
     const f = D.textos[id].fonte || '', comNotas = T.blocos.some((b) => b.notas && b.notas.length);
     const n = porId[id];
     if (comNotas) return { ok: true, txt: `Selos tirados das notas do próprio texto oficial (${f}), copiado em ${dataBR(D.textos[id].baixado)}. Mudança feita depois dessa data ainda não aparece.` };
@@ -1792,7 +1795,7 @@
     const L = $('#leitor'); L.hidden = false; document.body.style.overflow = 'hidden';
     L.replaceChildren(el('div', { class: 'lt' }, el('div', { class: 'lt-corpo' }, 'Carregando o catálogo…')));
     let C;
-    try { C = window.__CONAMA || await fetch((D.conama && D.conama.arquivo) || 'conama.json', { cache: 'no-cache' }).then((r) => r.json()); } catch (e) { L.replaceChildren(el('div', { class: 'lt' }, el('div', { class: 'lt-corpo' }, 'Não foi possível carregar o catálogo.'))); return; }
+    try { C = await carregarConama(); } catch (e) { L.replaceChildren(el('div', { class: 'lt' }, el('div', { class: 'lt-corpo' }, 'Não foi possível carregar o catálogo.'))); return; }
     const corpo = el('div', { class: 'lt-corpo' });
     const caixa = el('input', { type: 'search', placeholder: 'Buscar: número, ano ou assunto (ex.: 303, APP, ruído)', 'aria-label': 'Buscar resolução' });
     const filtro = el('select', { 'aria-label': 'Situação' }, el('option', { value: '' }, 'Todas'), el('option', { value: 'nrev' }, 'Sem revogação anotada'), el('option', { value: 'rev' }, 'Revogadas'), el('option', { value: 'mapa' }, 'Só as que estão no mapa'));
@@ -1816,7 +1819,7 @@
           el('div', { class: 'tags', style: 'margin-top:6px' },
             r.rp ? el('span', { class: 'pill rev' }, 'Revogada') : null,
             r.id ? el('button', { onclick: () => { fecharLeitor(); abrirFicha(r.id, { centrar: true }); } }, 'Ver no mapa →') : null,
-            r.id && D.textos && D.textos[r.id] ? el('button', { onclick: () => abrirLeitor(r.id) }, '📖 Ler aqui') : null,
+            r.id && D.textos && D.textos[r.id] ? el('button', { onclick: () => abrirLeitor(r.id) }, '📖 Ler aqui') : !r.id && r.tx ? el('button', { onclick: () => lerConama(r) }, '📖 Ler aqui') : null,
             r.l ? el('a', { class: 'pill', href: r.l, target: '_blank', rel: 'noopener', style: 'text-decoration:none' }, 'PDF oficial ↗') : null))));
     }
     let tb; caixa.addEventListener('input', () => { clearTimeout(tb); tb = setTimeout(desenhar, 200); });
@@ -2522,13 +2525,28 @@
   // e a lista oficial do CONAMA. "Sem revogação registrada" NÃO quer dizer "em vigor": é só o que a fonte anota.
   const NOME_T = { LEI: 'Lei', LCP: 'Lei Complementar', DEL: 'Decreto-Lei', DEC: 'Decreto', CONAMA: 'Resolução CONAMA' };
   let IND = null;
+  // ---------- textos do catálogo do CONAMA (fora do mapa): só para ler e marcar ----------
+  let CAT_CONAMA = null;
+  async function carregarConama() {
+    if (CAT_CONAMA) return CAT_CONAMA;
+    CAT_CONAMA = window.__CONAMA || await fetch((D.conama && D.conama.arquivo) || 'conama.json', { cache: 'no-cache' }).then((r) => r.json());
+    (CAT_CONAMA.resolucoes || []).forEach((r) => { if (r.s) r.s = String(r.s).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); registrarConama(r); });
+    return CAT_CONAMA;
+  }
+  function registrarConama(r) {
+    if (!r || !r.tx || porId[r.tx]) return;
+    porId[r.tx] = { id: r.tx, tipoNo: 'catalogo', tipo: 'Resolução CONAMA', numero: String(r.n), data: r.d || `${r.a}-01-01`, apelido: cortar(r.e, 90), ementa: r.e,
+      situacao: r.rp ? 'revogada' : 'vigente', link: r.l, tema: '', uf: ['BR'], esfera: 'federal', sit: r.s || '' };
+    D.textos[r.tx] = { baixado: (CAT_CONAMA && CAT_CONAMA.textos_em) || '', fonte: 'PDF oficial do CONAMA', artigos: r.ta || 0, blocos: r.tb || 0 };
+  }
+  async function lerConama(r) { await carregarConama(); registrarConama(r); abrirLeitor(r.tx); }
   async function carregarIndice() {
     if (IND) return IND;
     const F = window.__INDICE || await fetch((D.indice && D.indice.arquivo) || 'indice.json', { cache: 'no-cache' }).then((r) => r.json());
-    const C = window.__CONAMA || await fetch((D.conama && D.conama.arquivo) || 'conama.json', { cache: 'no-cache' }).then((r) => r.json());
+    const C = await carregarConama();
     const naBase = (t, n, a) => { const f = { LEI: 'lei', LCP: 'lc', DEL: 'dl', DEC: 'dec', CONAMA: 'res' }[t]; const c = (IDX_N[f + '|' + numNorm(n)] || []).filter((x) => x.esfera === 'federal' && (t !== 'CONAMA' || /CONAMA/.test(x.tipo)) && String(x.data || '').slice(0, 4) === String(a)); return c[0] ? c[0].id : null; };
     const linhas = F.normas.map((x) => ({ t: x.t, n: x.n, a: +x.d.slice(0, 4), d: x.d, e: x.e, rev: x.sit === 'R', sit: x.sit === 'R' ? 'Revogada, segundo o Senado' : '', l: x.link || x.senado, l2: x.senado, ix: x.ix || '', id: naBase(x.t, x.n, x.d.slice(0, 4)) }))
-      .concat(C.resolucoes.filter((r) => r.e && r.l).map((r) => ({ t: 'CONAMA', n: r.n, a: +r.a, d: r.d || '', e: r.e, rev: !!r.rp, sit: r.s || '', l: r.l, ix: '', id: r.id || naBase('CONAMA', r.n, r.a) })));
+      .concat(C.resolucoes.filter((r) => r.e && r.l).map((r) => ({ t: 'CONAMA', n: r.n, a: +r.a, d: r.d || '', e: r.e, rev: !!r.rp, sit: r.s || '', l: r.l, ix: '', tx: r.tx, cat: r, id: r.id || naBase('CONAMA', r.n, r.a) })));
     linhas.forEach((r) => {
       const num = String(r.n || '').replace(/\D/g, '');
       r.nome = r.t === 'CONAMA' ? `Resolução CONAMA nº ${r.n}/${r.a}` : num ? `${NOME_T[r.t]} nº ${Number(num).toLocaleString('pt-BR')}/${r.a}` : `${NOME_T[r.t]} sem número, de ${dataBR(r.d)}`;
@@ -2570,7 +2588,7 @@
           r.id && porId[r.id] ? el('div', { class: 'onde' }, 'Na base do mapa: ' + rotuloSituacao(porId[r.id])) : null,
           el('div', { class: 'tags', style: 'margin-top:6px' },
             r.rev ? el('span', { class: 'pill rev' }, 'Revogada') : el('span', { class: 'pill' }, 'Sem revogação registrada'),
-            r.id && D.textos && D.textos[r.id] ? el('button', { onclick: () => abrirLeitor(r.id) }, '📖 Ler artigo por artigo') : null,
+            r.id && D.textos && D.textos[r.id] ? el('button', { onclick: () => abrirLeitor(r.id) }, '📖 Ler artigo por artigo') : !r.id && r.tx ? el('button', { onclick: () => lerConama(r.cat) }, '📖 Ler aqui') : null,
             r.id ? el('button', { onclick: () => { fecharLeitor(); abrirFicha(r.id, { centrar: true }); } }, 'Ver no mapa →') : null,
             r.l ? el('a', { class: 'pill', href: r.l, target: '_blank', rel: 'noopener', style: 'text-decoration:none' }, (r.t === 'CONAMA' ? 'Texto oficial' : 'Texto oficial (normas.leg.br)') + ' ↗') : null,
             r.l2 && r.l2 !== r.l ? el('a', { class: 'pill', href: r.l2, target: '_blank', rel: 'noopener', style: 'text-decoration:none' }, 'Ficha no Senado ↗') : null))),
