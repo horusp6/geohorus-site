@@ -5,7 +5,7 @@
 
 Página planejada: geohorus.com/leis-ambientais/ . **Ainda não está no ar** (branch `claude/leis-ambientais-mapa-mental`). Publicar só com o OK do Paulo e pelo Predator; o Worker do site precisa de uma rota nova `/leis-ambientais/*` (igual à do Radar: html/js/json da main).
 
-- `index.html` + `app-20261229e.js`: a página, sem biblioteca externa (SVG próprio). O Worker guarda .js por 24h: ao mudar o código, renomeie o arquivo com a data e troque o `<script src>`.
+- `index.html` + `app-20261230a.js`: a página, sem biblioteca externa (SVG próprio). O Worker guarda .js por 24h: ao mudar o código, renomeie o arquivo com a data e troque o `<script src>`.
 - `normas.json`: os dados.
   - `temas`: galhos do mapa.
   - `assuntos`: etiquetas da busca por assunto, com sinônimos sem acento (ex.: "queimada" acha `fogo`).
@@ -44,6 +44,7 @@ Responsável técnico: Paulo Santos Neto, geógrafo · GEO HORUS · geohorus.com
 
 ## Novidades (15/12/2026, v2)
 - `textos/<ID>.json`: texto completo de cada norma (Planalto), estruturado em título/capítulo/seção/artigo/parágrafo/inciso/alínea/item, com as notas "(Redação dada...)" separadas e as definições da própria lei (para as dicas do modo leigo). Gerado de `_bruto/<ID>.txt` (baixado pelo PC do Paulo, porque o Planalto bloqueia a nuvem) com `estruturar.py` (fora do repositório). `_bruto/` é temporário.
+- `textos/C-<id>.json` (30/12/2026): texto das resoluções do CONAMA que NÃO estão no mapa, copiado do PDF oficial (`conama.json` campo `l`, o `<id>` é o id do download). No `conama.json`, `tx` = arquivo do texto, `ta` = artigos, `tb` = blocos. Só entram as que passaram em todas as conferências automáticas (palavras do PDF todas presentes, numeração sem salto, sem artigo/inciso repetido, sem tabela achatada); assinaturas, rodapés do livro do CONAMA e preâmbulo saem. As que ficaram de fora (tabelas, redação antiga riscada junto da nova, ordem de leitura trocada) esperam leitura visual. O leitor mostra ⚠️ e pede conferir no PDF oficial antes de citar.
 - `normas.json` ganhou: `relacoes` (ligações conferidas, com `porque`), `tipos_relacao` (cores e "por quê" geral), `hierarquia` (CF arts. 23, 24, 30 e perguntas comuns), `estrutura` (explicações para leigo, base LC 95/1998), `textos` (quais normas têm texto completo).
 - Meus estudos (lida / acompanhar / mudou desde a leitura) fica só no navegador (localStorage). Aviso por e-mail ou WhatsApp ainda não existe.
 
