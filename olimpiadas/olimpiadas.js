@@ -252,7 +252,7 @@
       var ord = Object.keys(tot).sort(function (a, b) { return tot[b] - tot[a]; });
       var pos = ord.indexOf(k); if (pos >= 0) rankUf = (pos + 1) + 'º lugar em ' + e0[2] + ' em ' + ultimo + ' (de ' + ord.length + ')';
     }
-    var h = '<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><h2>' + esc(nome) + '</h2><p class="sub">' + (k.indexOf('U:') === 0 ? 'Estado' : esc(Object.keys(escs).length > 1 ? Object.keys(escs).length + ' unidades' : e0[1] + '/' + e0[2]) + ' · ' + (REDE[e0[3]] || '')) + (rankUf ? ' · ' + rankUf : '') + '</p></div><div><button class="btn" id="fi-comp">+ Comparar</button> <button class="btn" id="fi-fecha">Fechar</button></div></div>';
+    var h = '<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><h2>' + esc(nome) + '</h2><p class="sub">' + (k.indexOf('U:') === 0 ? 'Estado' : esc(Object.keys(escs).length > 1 ? Object.keys(escs).length + ' unidades' : e0[1] + '/' + e0[2]) + ' · ' + (REDE[e0[3]] || '')) + (rankUf ? ' · ' + rankUf : '') + '</p></div><div><button class="btn pri" id="fi-pdf">Imprimir ou salvar em PDF</button> <button class="btn" id="fi-link">Copiar link</button> <button class="btn" id="fi-comp">+ Comparar</button> <button class="btn" id="fi-fecha">Fechar</button></div></div>';
     h += '<div class="tiles"><div class="tile"><b>' + fmt(soma) + '</b><span>no período ' + f.de + '–' + f.ate + '</span></div>';
     var v = variacao(s.ano, f);
     if (v) h += '<div class="tile"><b>' + seta(v) + '</b><span>' + v.b + ' (' + fmt(v.vb) + ') contra ' + v.a + ' (' + fmt(v.va) + ')</span></div>';
@@ -267,10 +267,13 @@
     });
     h += '</tbody></table></div>';
     // antes x depois (núcleo olímpico, troca de professor, etc.)
-    h += '<h3>Antes e depois de uma mudança</h3><p class="sub">Ex.: o ano em que o núcleo olímpico começou, ou em que um professor saiu. O painel compara a média de medalhas por ano antes e depois.</p>';
+    h += '<div id="fi-mud" class="nao-papel"><h3>Antes e depois de uma mudança</h3><p class="sub">Ex.: o ano em que o núcleo olímpico começou, ou em que um professor saiu. O painel compara a média de medalhas por ano antes e depois.</p>';
     h += '<label class="sub">A mudança começou em <select id="fi-ano">' + asp.slice(1).map(function (a) { return '<option' + (a === asp[Math.floor(asp.length / 2)] ? ' selected' : '') + '>' + a + '</option>'; }).join('') + '</select></label><div id="fi-ad"></div>';
+    h += '</div>';   // só vai para o papel depois que a pessoa escolhe o ano da mudança
     // texto para divulgação
-    h += '<h3>Texto para divulgação</h3><textarea class="texto-div" id="fi-txt" aria-label="Texto para divulgação"></textarea><p><button class="btn pri" id="fi-copia">Copiar texto</button></p>';
+    h += '<h3 class="nao-papel">Texto para divulgação</h3><textarea class="texto-div" id="fi-txt" aria-label="Texto para divulgação"></textarea><p><button class="btn pri" id="fi-copia">Copiar texto</button></p>';
+    h = '<p class="so-papel sub">Painel das Olimpíadas do Conhecimento · GEO HORUS · geohorus.com/olimpiadas</p>' + h +
+      '<p class="so-papel sub">Fonte: listas públicas de medalhistas da OBMEP e da OBI (contagem por escola, sem nome de aluno). Dados reunidos em ' + D.gerado.split('-').reverse().join('/') + '. Medalha depende também de quantos alunos a escola inscreve e das regras de cada edição.</p>';
     box.innerHTML = h; box.hidden = false;
     linhas($('#fi-graf'), D.olimpiadas.map(function (o, i) { return { nome: o.nome, cor: CORES[i], dados: s.olimp[i] || {}, anos: o.anos }; }).filter(function (x, i) { return f.olimp === 'todas' || D.olimpiadas[i].id === f.olimp; }), f, 'Medalhas por ano de ' + nome);
     function antesDepois() {
@@ -280,7 +283,7 @@
       $('#fi-ad').innerHTML = '<div class="tiles"><div class="tile"><b>' + fmt(ma, 1) + '</b><span>média por ano antes (' + an.join(', ') + ')</span></div><div class="tile"><b>' + fmt(md, 1) + '</b><span>média por ano depois (' + de.join(', ') + ')</span></div><div class="tile"><b class="' + (md > ma ? 'up' : md < ma ? 'down' : 'eq') + '">' + (d == null ? '–' : (d > 0 ? '+' : '') + fmt(d, 0) + '%') + '</b><span>diferença</span></div></div>' +
         '<div class="aviso">Leia com cuidado: poucos anos de comparação, mudança nas regras da olimpíada (a OBMEP aumentou o número de medalhas em 2023) e o número de alunos inscritos também mudam o resultado. Compare com o estado no mesmo período antes de concluir.</div>';
     }
-    $('#fi-ano') && $('#fi-ano').addEventListener('change', antesDepois); if ($('#fi-ano')) antesDepois();
+    $('#fi-ano') && $('#fi-ano').addEventListener('change', function () { $('#fi-mud').classList.remove('nao-papel'); antesDepois(); }); if ($('#fi-ano')) antesDepois();
     // texto pronto
     var partes = [];
     if (ultimo) {
@@ -294,6 +297,12 @@
     $('#fi-txt').value = partes.join(' ');
     $('#fi-copia').addEventListener('click', function () { var t = $('#fi-txt'); t.select(); (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(function () { $('#fi-copia').textContent = 'Copiado'; }, function () { document.execCommand('copy'); }); });
     $('#fi-fecha').addEventListener('click', function () { estado.ficha = null; box.hidden = true; });
+    // resumo da instituição: imprimir (a folha de impressão do CSS mostra só a ficha) e link que abre direto nela
+    $('#fi-pdf').addEventListener('click', function () { var t = document.title; document.title = nome + ' nas olimpíadas do conhecimento'; window.print(); document.title = t; });
+    $('#fi-link').addEventListener('click', function () {
+      var b = this, u = location.origin + location.pathname + '?ficha=' + encodeURIComponent(k.indexOf('E:') === 0 ? 'E:' + [e0[0], e0[1], e0[2]].join('|') : k);
+      (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { b.textContent = 'Link copiado'; }, function () { window.prompt('Copie o link:', u); });
+    });
     $('#fi-comp').addEventListener('click', function () { addComparar(k); trocaAba('comparar'); });
   }
 
@@ -364,6 +373,13 @@
     var p = new URLSearchParams(location.search);
     if (p.get('uf') && UFS[p.get('uf').toUpperCase()]) $('#f-uf').value = p.get('uf').toUpperCase();
     if (p.get('q')) $('#f-busca').value = p.get('q');
+    // ?ficha=I:IFAL abre a ficha da instituição; escola vai pelo nome (E:nome|município|UF), porque o número dela muda a cada atualização
+    var fi = p.get('ficha');
+    if (fi) {
+      if (fi.indexOf('E:') === 0) { var alvo = fi.slice(2), n = -1; D.escolas.some(function (e, i) { if ([e[0], e[1], e[2]].join('|') === alvo) { n = i; return true; } return false; }); fi = n >= 0 ? chaveInst(n, F()) : null; }
+      else if (!D.escolas.some(function (e) { return 'I:' + e[4] === fi; })) fi = null;
+      if (fi) { estado.ficha = fi; $('#f-busca').value = nomeChave(fi); trocaAba('inst'); $('#ficha').scrollIntoView(); return; }
+    }
     var h = location.hash.replace('#', '');
     trocaAba(['estados', 'inst', 'comparar', 'metodo'].indexOf(h) >= 0 ? h : (p.get('q') || p.get('uf') ? 'inst' : 'estados'));
   }).catch(function () { $('#tiles').innerHTML = '<div class="aviso">Não consegui carregar os dados. Tente recarregar a página.</div>'; });
