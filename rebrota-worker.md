@@ -51,7 +51,7 @@ async function rebrota(url, req) {
 ```
 
 ## Conferência depois de publicar
-- `https://geohorus.com/rebrota/` abre o título com "versão 1.17.1" (computador e celular deitado).
+- `https://geohorus.com/rebrota/` abre o título com "versão 1.17.2" (computador e celular deitado).
 - `https://geohorus.com/rebrota/LEIA-ME-site.md` dá 404 (a rota não serve .md).
 - `https://geohorus.com/rebrota/js/jogo.js` vem com `content-type: text/javascript`.
 - `curl -s -o /dev/null -D - -H 'Range: bytes=0-99' https://geohorus.com/rebrota/musicas/tema.mp3` dá `206`, `audio/mpeg` e `content-range: bytes 0-99/...`.
