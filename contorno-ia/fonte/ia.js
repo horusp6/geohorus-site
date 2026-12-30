@@ -5,7 +5,7 @@
 import { SamModel, AutoProcessor, RawImage, Tensor, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.1';
 
 env.allowLocalModels = false;            // o modelo vem do Hugging Face e fica no cache do navegador
-const MODELO = 'Xenova/slimsam-77-uniform'; // SAM destilado e podado (~10 MB no total)
+const MODELO = 'Xenova/slimsam-77-uniform'; // SAM destilado e podado (~25 MB no total)
 
 let modelo = null, proc = null;          // modelo e pré-processador
 let entradas = null, emb = null;         // imagem pré-processada e embeddings da vista atual
@@ -24,11 +24,20 @@ async function carregar() {
       avisar('baixando', { feito: a, total: b });
     }
   };
-  [modelo, proc] = await Promise.all([
-    // codificador quantizado (leve); decodificador em fp32 (contorno mais fiel)
-    SamModel.from_pretrained(MODELO, { dtype: { vision_encoder: 'q8', prompt_encoder_mask_decoder: 'fp32' }, device: 'wasm', progress_callback: prog }),
-    AutoProcessor.from_pretrained(MODELO),
-  ]);
+  // o servidor da IA às vezes responde "muitos pedidos" (429): espera e tenta de novo antes de desistir
+  for (let k = 0; ; k++) {
+    try {
+      const partes = await Promise.all([
+        // codificador quantizado (leve); decodificador em fp32 (contorno mais fiel)
+        SamModel.from_pretrained(MODELO, { dtype: { vision_encoder: 'q8', prompt_encoder_mask_decoder: 'fp32' }, device: 'wasm', progress_callback: prog }),
+        AutoProcessor.from_pretrained(MODELO),
+      ]);
+      [modelo, proc] = partes; return;
+    } catch (e) {
+      if (k === 3) { console.error(e); throw new Error('O servidor da IA está ocupado ou a internet caiu. Espere um minuto e toque de novo.'); }
+      await new Promise(r => setTimeout(r, 4000 * (k + 1)));
+    }
+  }
 }
 
 // 2) Decodifica uma máscara a partir de pontos [x, y, rótulo] em px da imagem (1 = incluir, 0 = tirar).

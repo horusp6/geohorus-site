@@ -23,7 +23,7 @@ No ar em `geohorus.com/estudos/contorno-ia/` (a rota `/estudos/<pasta>/` do site
 | Área aberta em Rondônia | 94% para 50%, "Sem sinal de recuperação" |
 | Caatinga (AL) e mar | "Não achei mata para comparar" |
 
-De 14 a 44 s por área, uns 10 MB. Primeiro contorno em ~11 s. **Não testado em celular de verdade.**
+De 14 a 44 s por área, uns 10 MB. Primeiro contorno em ~11 s (baixa ~25 MB). Se o servidor da IA (Hugging Face) responder 429, a página tenta 4 vezes e depois avisa. **Não testado em celular de verdade.**
 
 ## Limites
 Triagem, não laudo. NDVI não separa espécie; a mata vizinha pode ser eucalipto ou pomar; na Caatinga não serve; área abaixo de ~0,3 ha tem poucos pixels. Depende de serviço gratuito de terceiros, que pode ficar fora do ar. Esri World Imagery: conferir os termos antes de uso pago.

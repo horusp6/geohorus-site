@@ -28,7 +28,7 @@ ia.onmessage = e => {
   if (m.t === 'baixando') progresso(m.feito, m.total, 'Baixando a IA (só na primeira vez)…');
   else if (m.t === 'lendo') mensagem('A IA está olhando a imagem…', 'Leva alguns segundos no celular.', true);
   else if (m.t === 'achando') progresso(m.feito, m.total, `Procurando parecidos… ${m.feito} de ${m.total}`);
-  else if (m.t === 'erro') { mensagem('Não deu certo.', m.msg); Object.values(espera).forEach(f => f.rej(m.msg)); }
+  else if (m.t === 'erro') { for (const k in espera) { espera[k].rej(m.msg); delete espera[k]; } }
   else if (espera[m.id]) { espera[m.id].res(m); delete espera[m.id]; }
 };
 const pedir = (msg, trans) => new Promise((res, rej) => { const id = ++pedido; espera[id] = { res, rej }; ia.postMessage({ ...msg, id }, trans || []); });
@@ -175,7 +175,7 @@ mapa.on('click', async e => {
       desenhar(polis, 'parecidos');
       $('ajuda-ajuste').hidden = false; $('ajuda-ajuste').textContent = 'Toque em outro exemplo para refazer. A IA compara textura e forma, então confira os que ela marcou.';
     }
-  } catch (err) { mensagem('Não deu certo.', String(err)); }
+  } catch (err) { if (modo === 'um') pts = historico.pop() || []; else pts = []; marcar(); mensagem('Não deu certo.', String(err.message || err)); }
   ocupado = false;
 });
 async function contornar() {
