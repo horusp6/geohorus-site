@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rio Pratagy: onde restaurar a mata da beira do rio primeiro · GEO HORUS</title>
+<meta name="description" content="Mapa aberto da bacia do Rio Pratagy, que abastece parte de Maceió: quais trechos de beira de rio sem mata restaurar primeiro.">
+<link rel="stylesheet" href="leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: mesa de infografia de jornal; frio, preciso, sem enfeite.
+   IDEA: prancha técnica de bacia: um mapa grande e exato, números ao lado, método embaixo.
+   PICTURE: o próprio mapa da bacia com a APP em déficit pintada por prioridade.
+   COLOUR and TYPE: branco, tinta escura, planos concreto; a escala amarelo→vinho só nos dados. Hanken Grotesk.
+   LAYOUT: achado como título, 4 números, mapa a toda largura, ranking, depois o roteiro do projeto. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161615);--ink:light-dark(#141414,#ecebe7);--mute:light-dark(#5d5d58,#a7a6a0);--plane:light-dark(#ecece8,#232321);--line:light-dark(#d8d8d4,#3a3a37);--acc:#800026}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4.2vw,46px);line-height:1.05;font-weight:700;margin:0 0 12px;text-wrap:balance;max-width:22ch}
+h2{font-size:24px;line-height:1.15;margin:0 0 10px;text-wrap:balance}
+.sub{color:var(--mute);margin:0;max-width:70ch}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}
+.nums div{background:var(--bg);padding:14px 16px}
+.nums b{display:block;font-size:clamp(24px,3vw,34px);line-height:1.1;white-space:nowrap}
+.nums span{color:var(--mute);font-size:14px}
+.mapa{position:relative;height:min(72vh,720px);min-height:420px;background:var(--plane)}
+#m{position:absolute;inset:0}
+.painel{position:absolute;z-index:500;top:12px;right:12px;background:var(--bg);border:1px solid var(--line);padding:12px 14px;width:250px;font-size:14px;box-shadow:0 2px 10px #0002}
+.painel h3{font-size:14px;margin:0 0 6px}
+.painel label{display:flex;gap:8px;align-items:center;min-height:32px;cursor:pointer}
+.painel input{width:18px;height:18px;accent-color:var(--acc)}
+.esc{display:flex;margin:6px 0 2px}.esc i{flex:1;height:12px}
+.esc+div{display:flex;justify-content:space-between;color:var(--mute);font-size:13px}
+.leg{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute)}.leg i{width:14px;height:10px;display:inline-block}
+.leaflet-container{background:var(--plane);font:inherit}
+.leaflet-popup-content{font:14px/1.45 "Hanken Grotesk",system-ui,sans-serif}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:500;color:var(--mute);font-size:14px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}tbody tr:hover,tbody tr:focus{background:var(--plane);outline:none}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}
+.cols p,.cols ul{margin:0 0 8px}.cols ul{padding-left:20px}
+.nota{font-size:14px;color:var(--mute)}
+a{color:inherit}
+pre,.scroll{overflow-x:auto}
+@media(max-width:860px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.painel{position:static;width:auto;border-width:1px 0 0}.mapa{height:auto;min-height:0}#m{position:relative;height:62vh}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <p style="margin:0 0 18px;font-weight:700;letter-spacing:.04em"><a href="/" style="text-decoration:none">GEO HORUS</a></p>
+  <h1 id="tit">Rio Pratagy: onde restaurar a mata da beira do rio primeiro</h1>
+  <p class="sub">O Pratagy ajuda a abastecer Maceió, e cerca de um quarto da área que a lei manda proteger na beira dos seus rios, nascentes e represas (APP) está em pasto, lavoura ou solo exposto. São uns 218 hectares pela estimativa do satélite, e este mapa mostra por onde começar. Estudo por satélite com dados abertos, sem conferência em campo e sem identificar imóveis. Paulo Santos Neto, geógrafo, dezembro de 2026.</p>
+  <div class="nums" id="nums"><div><b>…</b><span>carregando os dados</span></div></div>
+</div></header>
+
+<section class="mapa" aria-label="Mapa interativo">
+  <div id="m"></div>
+  <div class="painel">
+    <h3>Camadas</h3>
+    <label><input type="checkbox" id="c-pri" checked> APP sem mata, por prioridade</label>
+    <div class="esc"><i style="background:#ffeda0"></i><i style="background:#fec44f"></i><i style="background:#fd8d3c"></i><i style="background:#e31a1c"></i><i style="background:#800026"></i></div>
+    <div><span>menor</span><span>maior (quintis)</span></div>
+    <label><input type="checkbox" id="c-est"> Prioridade estável</label>
+    <div class="leg"><i style="background:#96003c"></i>top 20 % em ≥ 90 % dos cenários <i style="background:#f0781e;margin-left:6px"></i>50–90 %</div>
+    <label><input type="checkbox" id="c-nat"> APP já com vegetação nativa</label>
+    <label><input type="checkbox" id="c-top" checked> Trechos prioritários conferidos</label>
+    <label><input type="checkbox" id="c-rio" checked> Rios e nascentes (FBDS, IBGE)</label>
+    <label><input type="checkbox" id="c-sat"> Imagem de satélite (Esri)</label>
+  </div>
+</section>
+
+<section class="band"><div class="wrap">
+  <h2>Os 10 trechos de rio que vêm primeiro</h2>
+  <p class="nota">Ordem pela área sem mata que continua entre os 20 % mais prioritários mesmo quando os pesos do cálculo mudam (prioridade robusta). Os 20 primeiros do cálculo foram comparados, um por um, com a imagem de alta resolução, e 7 saíram porque a linha do rio está deslocada ou deixa dúvida. Toque numa linha para ir ao trecho.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Rio de referência</th><th class="n">Trecho (m)</th><th class="n">APP sem mata (ha)</th><th class="n">Prioridade robusta (ha)</th><th class="n">Chance no top 20 %</th><th class="n">Perda pós-2008 (ha)</th></tr></thead><tbody id="tb"></tbody></table></div>
+</div></section>
+
+<section class="band" style="background:var(--plane)"><div class="wrap cols">
+  <div><h2>Problema</h2><p>A bacia do Pratagy abastece parte de Maceió (Sistema Pratagy) e tem cerca de 218 ha de APP em pasto, lavoura ou solo exposto. Não dá para recompor tudo de uma vez: onde cada hectare restaurado rende mais para a água e para a paisagem?</p></div>
+  <div><h2>Dados abertos</h2><ul>
+    <li>Rios, nascentes e represas da FBDS, 1:25.000</li>
+    <li>MDE Copernicus GLO-30 (limite da bacia e declividade)</li>
+    <li>ESA WorldCover 2021, 10 m (uso e cobertura)</li>
+    <li>Hansen/UMD Global Forest Change v1.11 (perda de floresta por ano)</li>
+    <li>IBGE BC100 Alagoas 2022 (rios e nomes)</li></ul></div>
+  <div><h2>Método</h2><p>Bacia delimitada pelo relevo. Rios, nascentes e massas d'água mapeados pela FBDS em 1:25.000. APP: 30 m de cada lado dos rios, 50 m das nascentes, 30 m das massas d'água. Restrição: só APP sem vegetação nativa e fora de área construída. Cinco critérios em 0–1 e soma ponderada:</p>
+    <div class="scroll"><table><thead><tr><th>Critério</th><th>Regra</th><th class="n">Peso</th></tr></thead><tbody>
+    <tr><td>Nascente</td><td>1 até 50 m da nascente, 0 a partir de 1 km</td><td class="n">0,30</td></tr>
+    <tr><td>Conectividade</td><td>1 até 30 m de mata ≥ 1 ha, 0 a partir de 500 m</td><td class="n">0,25</td></tr>
+    <tr><td>Declividade</td><td>0 abaixo de 3 %, 1 a partir de 30 %</td><td class="n">0,20</td></tr>
+    <tr><td>Perda pós-2008</td><td>floresta perdida 2008–2023 = 1</td><td class="n">0,15</td></tr>
+    <tr><td>Uso atual</td><td>solo exposto 1; pasto 0,8; lavoura 0,6</td><td class="n">0,10</td></tr></tbody></table></div>
+    <p class="nota" id="sens"></p></div>
+  <div><h2>Decisão prática</h2><p id="dec">Começar pelos trechos da tabela: são poucos hectares, ficam perto de nascentes e de mata (a regeneração ajuda) e continuam no topo em quase todos os cenários de pesos. Os trechos com perda pós-2008 pedem recomposição integral, porque não são área consolidada.</p>
+    <h2 style="margin-top:22px">Limitações</h2><ul>
+    <li>A rede da FBDS (130 km e 37 nascentes na bacia) não tem os riachos menores, então a APP real tende a ser maior. A posição da linha também erra: em 7 dos 20 trechos comparados com a imagem ela estava deslocada ou deixou dúvida, com mata ao lado. Por isso os 218 ha são ordem de grandeza. Só o campo confirma nascente e curso d'água.</li>
+    <li>A faixa sai da linha do rio, sem a largura do leito. Onde o rio passa de 10 m, a faixa legal é maior. Represa artificial tem regra própria na licença; aqui a faixa é de 30 m.</li>
+    <li>Imóveis pequenos com uso anterior a julho de 2008 podem ter faixa obrigatória menor (art. 61-A). Aqui aparece a faixa cheia.</li>
+    <li>WorldCover confunde cana, pasto e capoeira; Hansen mede dossel, não vegetação nativa.</li>
+    <li>Um lóbulo urbano de ~38 km² no tabuleiro foi cortado da bacia à mão (sem rio no IBGE).</li>
+    <li>Os pesos são uma escolha do estudo. Por isso foram testadas 500 combinações diferentes; mesmo assim, o resultado é prioridade relativa, não laudo.</li></ul></div>
+  <div><h2>Próximo passo</h2><p>Conferir os 10 primeiros trechos em campo e separar onde basta cercar e deixar a mata voltar de onde é preciso plantar.</p><p>Conhece a região ou quer um estudo assim para outro rio? <a href="https://wa.me/5582988537763?text=Ol%C3%A1!%20Vi%20o%20mapa%20do%20Rio%20Pratagy%20da%20GEO%20HORUS." rel="noopener">Fale com a GEO HORUS no WhatsApp</a>.</p></div>
+  <div><h2>Fontes</h2><p class="nota">Copernicus DEM GLO-30; ESA WorldCover 2021 v200 (CC BY 4.0); Hansen et al., Global Forest Change 2000–2023 v1.11; FBDS, mapeamento em apoio ao CAR (geo.fbds.org.br); IBGE BC100 Alagoas, versão 2022; Lei 12.651/2012, art. 4º. Sistema Pratagy: <a href="https://www.tnh1.com.br/noticia/nid/brk-avanca-na-construcao-da-nova-barragem-pratagy-e-amplia-seguranca-hidrica-de-maceio/">TNH1</a>.</p></div>
+</div></section>
+
+<script src="leaflet.min.js"></script>
+<script src="dados.js"></script>
+<script>
+{
+const D = window.DADOS, R = D.resumo;
+const f1 = v => Number(v).toLocaleString('pt-BR', {maximumFractionDigits: 1});
+const f0 = v => Number(v).toLocaleString('pt-BR', {maximumFractionDigits: 0});
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct = Math.round(100 * R.app_deficit_ha / R.app_ha);
+document.getElementById('nums').innerHTML = [
+  [f0(R.app_ha) + ' ha', `de APP em ${f1(R.bacia_km2)} km² de bacia`],
+  [f0(R.app_deficit_ha) + ' ha', `em pasto, lavoura ou solo exposto (${pct} %)`],
+  [f0(R.ha_sempre_top20) + ' ha', 'continuam prioridade em quase todas as 500 simulações'],
+  [f0(R.top10_conferidos_ha) + ' ha', 'sem mata nos 10 primeiros trechos, conferidos na imagem']
+].map(([b, s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+const oat = Object.values(R.oat_mudanca_classe_pct);
+document.getElementById('sens').textContent = `Sensibilidade: mudando um peso por vez em ±20 %, no máximo ${f1(Math.max(...oat))} % dos pixels trocam de classe; com 500 jogos de pesos sorteados, ${f1(R.pct_pixels_estaveis)} % dos pixels ficam sempre dentro ou sempre fora do top 20 %.`;
+
+const m = L.map('m', {zoomSnap: 0.25, attributionControl: true});
+const B = D.limites;
+m.fitBounds(B);
+const fundo = L.imageOverlay(D.img.fundo, B).addTo(m);
+const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxZoom: 19, attribution: 'Imagem: Esri, Vantor, Earthstar Geographics'});
+document.getElementById('c-sat').addEventListener('change', e => { if (e.target.checked) { m.removeLayer(fundo); sat.addTo(m); } else { m.removeLayer(sat); fundo.addTo(m).bringToBack(); } });
+m.attributionControl.setPrefix('').addAttribution('Fundo: relevo Copernicus DEM × ESA WorldCover 2021');
+const cam = {
+  pri: L.imageOverlay(D.img.prioridade, B, {opacity: 1}),
+  est: L.imageOverlay(D.img.estabilidade, B),
+  nat: L.imageOverlay(D.img.nativa, B, {opacity: .85}),
+  rio: L.layerGroup([
+        L.geoJSON(D.rede, {style: {color: '#1f5fa8', weight: 1.6, opacity: .95}, interactive: false}),
+        L.geoJSON(D.nasc, {pointToLayer: (f, ll) => L.circleMarker(ll, {radius: 4, color: '#fff', weight: 1.2, fillColor: '#1f5fa8', fillOpacity: 1}), onEachFeature: (f, l) => l.bindTooltip('Nascente mapeada (FBDS)')}),
+        L.geoJSON(D.rios, {style: {color: '#1f5fa8', weight: 12, opacity: 0}, onEachFeature: (f, l) => l.bindTooltip(esc(f.properties.nome), {sticky: true})})]),
+  top: L.geoJSON(D.top, {style: f => ({color: '#111', weight: f.properties.rank <= 10 ? 6 : 4, opacity: .85}),
+        onEachFeature: (f, l) => { const p = f.properties; l.bindPopup(
+          `<b>#${p.rank} · ${esc(p.nome)}</b><br>Trecho de ${f0(p.comp_m)} m<br>APP sem mata: ${f1(p.deficit_ha)} ha<br>Prioridade robusta: ${f1(p.ha_prioritario_robusto)} ha<br>Chance no top 20 %: ${f0(100 * p.prob_top20_media)} %<br>Perda pós-2008: ${f1(p.perda_pos2008_ha)} ha`); }})
+};
+L.geoJSON(D.bacia, {style: {color: '#141414', weight: 2, fill: false}, interactive: false}).addTo(m);
+for (const k of ['pri', 'est', 'nat', 'top', 'rio']) {
+  const cb = document.getElementById('c-' + k);
+  const sync = () => cb.checked ? cam[k].addTo(m) : m.removeLayer(cam[k]);
+  cb.addEventListener('change', () => { sync(); if (cam.top && m.hasLayer(cam.top)) cam.top.bringToFront(); });
+  sync();
+}
+cam.top.bringToFront();
+const linhas = {};
+cam.top.eachLayer(l => linhas[l.feature.properties.rank] = l);
+const top10 = D.top.features.map(f => f.properties).sort((a, b) => a.rank - b.rank).slice(0, 10);
+document.getElementById('tb').innerHTML = top10.map(p => `<tr tabindex="0" data-r="${Number(p.rank)}"><td>${Number(p.rank)}</td><td>${esc(p.nome)}</td><td class="n">${f0(p.comp_m)}</td><td class="n">${f1(p.deficit_ha)}</td><td class="n">${f1(p.ha_prioritario_robusto)}</td><td class="n">${f0(100 * p.prob_top20_media)} %</td><td class="n">${f1(p.perda_pos2008_ha)}</td></tr>`).join('');
+const ir = r => { const l = linhas[r]; if (!l) return; if (!m.hasLayer(cam.top)) { document.getElementById('c-top').checked = true; cam.top.addTo(m); }
+  m.fitBounds(l.getBounds(), {maxZoom: 16, padding: [60, 60]}); l.openPopup(); document.querySelector('.mapa').scrollIntoView({behavior: 'smooth'}); };
+document.getElementById('tb').addEventListener('click', e => { const tr = e.target.closest('tr'); if (tr) ir(Number(tr.dataset.r)); });
+document.getElementById('tb').addEventListener('keydown', e => { if (e.key === 'Enter') { const tr = e.target.closest('tr'); if (tr) ir(Number(tr.dataset.r)); } });
+}
+</script>
+</body>
+</html>
