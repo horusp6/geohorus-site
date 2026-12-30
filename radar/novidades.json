@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-29T17:22Z",
+ "atualizado": "2026-12-30T17:06Z",
  "_aviso": "Gerado pelo robô radar/scripts/atualizar_radar.py. Não editar à mão: para tirar um item, use 'ocultar' em fontes.json.",
  "temas": {
   "restauracao": "Restauração",
@@ -18,6 +18,19 @@
   "desmatamento": "Deforestation and fire"
  },
  "noticias": [
+  {
+   "titulo": "Secult Goiás publica erratas dos editais de Arranjos Regionais para produção e comercialização audiovisual",
+   "link": "https://goias.gov.br/cultura/secult-goias-publica-erratas-dos-editais-de-arranjos-regionais-para-producao-e-comercializacao-audiovisual/",
+   "data": "2026-12-30",
+   "fonte": "secult-go",
+   "fonte_nome": "Secult Goiás",
+   "temas": [
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
+   "area": "br"
+  },
   {
    "titulo": "Quem perde quando uma floresta pública vira fumaça?",
    "link": "https://oeco.org.br/analises/quem-perde-quando-uma-floresta-publica-vira-fumaca/",
@@ -43,6 +56,97 @@
    "regiao": false,
    "chamada": false,
    "area": "na"
+  },
+  {
+   "titulo": "FTEs - Categoria 21 - Atividades sujeitas a controle e fiscalização ambiental não relacionadas no Anexo VIII da Lei nº 6.938/1981 - 21-91: Operação de transposição de bacia - exclusiva para licenciame…",
+   "link": "https://www.gov.br/ibama/pt-br/servicos/cadastros/ctf/ctf-app/ftes/lista-de-todas-as-ftes/ftes-categoria-21-atividades-sujeitas-a-controle-e-fiscalizacao-ambiental-nao-relacionadas-no-anexo-viii-da-lei-no-6-938-1981-21-91-operacao-de-transposicao-de-bacia-exclusiva-para-licenciamento-federal",
+   "data": "2026-12-29",
+   "fonte": "ibama",
+   "fonte_nome": "Ibama",
+   "temas": [
+    "terra"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "FTEs - Categoria 21 - Atividades sujeitas a controle e fiscalização ambiental não relacionadas no Anexo VIII da Lei nº 6.938/1981 - 21-90: Operação de ferrovias - exclusiva para licenciamento federal",
+   "link": "https://www.gov.br/ibama/pt-br/servicos/cadastros/ctf/ctf-app/ftes/lista-de-todas-as-ftes/ftes-categoria-21-atividades-sujeitas-a-controle-e-fiscalizacao-ambiental-nao-relacionadas-no-anexo-viii-da-lei-no-6-938-1981-21-90-operacao-de-ferrovias-exclusiva-para-licenciamento-federal",
+   "data": "2026-12-29",
+   "fonte": "ibama",
+   "fonte_nome": "Ibama",
+   "temas": [
+    "terra"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "FTEs - Categoria 21 - Atividades sujeitas a controle e fiscalização ambiental não relacionadas no Anexo VIII da Lei nº 6.938/1981 - 21-89: Operação de base aeroespacial - exclusiva para licenciamento…",
+   "link": "https://www.gov.br/ibama/pt-br/servicos/cadastros/ctf/ctf-app/ftes/lista-de-todas-as-ftes/ftes-categoria-21-atividades-sujeitas-a-controle-e-fiscalizacao-ambiental-nao-relacionadas-no-anexo-viii-da-lei-no-6-938-1981-21-89-operacao-de-base-aeroespacial-exclusiva-para-licenciamento-federal",
+   "data": "2026-12-29",
+   "fonte": "ibama",
+   "fonte_nome": "Ibama",
+   "temas": [
+    "terra"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "FTEs - Categoria 21 - Atividades sujeitas a controle e fiscalização ambiental não relacionadas no Anexo VIII da Lei nº 6.938/1981 - 21-88: Operação de antena e de sistema de telecomunicações - exclusi…",
+   "link": "https://www.gov.br/ibama/pt-br/servicos/cadastros/ctf/ctf-app/ftes/lista-de-todas-as-ftes/ftes-categoria-21-atividades-sujeitas-a-controle-e-fiscalizacao-ambiental-nao-relacionadas-no-anexo-viii-da-lei-no-6-938-1981-21-88-operacao-de-antena-e-de-sistema-de-telecomunicacoes-exclusiva-para-licenciamento-federal",
+   "data": "2026-12-29",
+   "fonte": "ibama",
+   "fonte_nome": "Ibama",
+   "temas": [
+    "terra"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "FTEs - Categoria 21 - Atividades sujeitas a controle e fiscalização ambiental não relacionadas no Anexo VIII da Lei nº 6.938/1981 - 21-87: Instalação de recife artificial - exclusiva para licenciament…",
+   "link": "https://www.gov.br/ibama/pt-br/servicos/cadastros/ctf/ctf-app/ftes/lista-de-todas-as-ftes/ftes-categoria-21-atividades-sujeitas-a-controle-e-fiscalizacao-ambiental-nao-relacionadas-no-anexo-viii-da-lei-no-6-938-1981-21-87-instalacao-de-recife-artificial-exclusiva-para-licenciamento-federal",
+   "data": "2026-12-29",
+   "fonte": "ibama",
+   "fonte_nome": "Ibama",
+   "temas": [
+    "terra"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "FTEs - Categoria 21 - Atividades sujeitas a controle e fiscalização ambiental não relacionadas no Anexo VIII da Lei nº 6.938/1981 - 21-86: Instalação de ponto de abastecimento - exclusiva para licenci…",
+   "link": "https://www.gov.br/ibama/pt-br/servicos/cadastros/ctf/ctf-app/ftes/lista-de-todas-as-ftes/ftes-categoria-21-atividades-sujeitas-a-controle-e-fiscalizacao-ambiental-nao-relacionadas-no-anexo-viii-da-lei-no-6-938-1981-21-86-instalacao-de-ponto-de-abastecimento-exclusiva-para-licenciamento-federal",
+   "data": "2026-12-29",
+   "fonte": "ibama",
+   "fonte_nome": "Ibama",
+   "temas": [
+    "terra"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "FTEs - Categoria 21 - Atividades sujeitas a controle e fiscalização ambiental não relacionadas no Anexo VIII da Lei nº 6.938/1981 - 21-85: Instalação de empreendimento de comércio de combustíveis - ex…",
+   "link": "https://www.gov.br/ibama/pt-br/servicos/cadastros/ctf/ctf-app/ftes/lista-de-todas-as-ftes/ftes-categoria-21-atividades-sujeitas-a-controle-e-fiscalizacao-ambiental-nao-relacionadas-no-anexo-viii-da-lei-no-6-938-1981-21-85-instalacao-de-empreendimento-de-comercio-de-combustiveis-exclusiva-para-licenciamento-federal",
+   "data": "2026-12-29",
+   "fonte": "ibama",
+   "fonte_nome": "Ibama",
+   "temas": [
+    "terra"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "FTEs - Categoria 21 - Atividades sujeitas a controle e fiscalização ambiental não relacionadas no Anexo VIII da Lei nº 6.938/1981 - 21-82: Empreendimento agropecuário - exclusivo para licenciamento fe…",
@@ -834,56 +938,6 @@
    "chamada": false
   },
   {
-   "titulo": "IIS lança programa para levar a restauração ecológica à larga escala no Brasil",
-   "link": "https://oeco.org.br/reportagens/iis-lanca-programa-para-levar-a-restauracao-ecologica-a-larga-escala-no-brasil/",
-   "data": "2026-12-04",
-   "fonte": "oeco",
-   "fonte_nome": "((o))eco",
-   "temas": [
-    "restauracao"
-   ],
-   "regiao": false,
-   "chamada": false
-  },
-  {
-   "titulo": "Garantir os direitos territoriais dos povos afrodescendentes pode proteger as florestas da América Latina",
-   "link": "https://www.wribrasil.org.br/noticias/garantir-os-direitos-territoriais-dos-povos-afrodescendentes-pode-proteger-florestas-da",
-   "data": "2026-12-04",
-   "fonte": "wri",
-   "fonte_nome": "WRI Brasil",
-   "temas": [
-    "terra",
-    "geo"
-   ],
-   "regiao": false,
-   "chamada": false
-  },
-  {
-   "titulo": "Com 35% da flora sob ameaça de extinção, Cerrado precisa de novas estratégias de conservação",
-   "link": "https://oeco.org.br/reportagens/com-35-da-flora-sob-ameaca-de-extincao-cerrado-precisa-de-novas-estrategias-de-conservacao/",
-   "data": "2026-12-04",
-   "fonte": "oeco",
-   "fonte_nome": "((o))eco",
-   "temas": [
-    "desmatamento"
-   ],
-   "regiao": false,
-   "chamada": false
-  },
-  {
-   "titulo": "Coleção 4 do MapBiomas Solo traz dados atualizados sobre os solos brasileiros",
-   "link": "https://brasil.mapbiomas.org/colecao-4-do-mapbiomas-solo-traz-dados-atualizados-sobre-os-solos-brasileiros/",
-   "data": "2026-12-04",
-   "fonte": "mapbiomas",
-   "fonte_nome": "MapBiomas",
-   "temas": [
-    "geo"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "br"
-  },
-  {
    "titulo": "CDSE Interactive Christmas Workshop: From Satellite Imagery to Art Prints",
    "link": "https://dataspace.copernicus.eu/news/2026-12-4-cdse-interactive-christmas-workshop-satellite-imagery-art-prints",
    "data": "2026-12-04",
@@ -895,18 +949,6 @@
    "regiao": false,
    "chamada": false,
    "area": "eu"
-  },
-  {
-   "titulo": "Brigadistas do ICMBio viajam do Rio de Janeiro ao Pará para reforçar combate ao fogo",
-   "link": "https://oeco.org.br/salada-verde/brigadistas-do-icmbio-viajam-do-rio-de-janeiro-ao-para-para-reforcar-combate-ao-fogo/",
-   "data": "2026-12-04",
-   "fonte": "oeco",
-   "fonte_nome": "((o))eco",
-   "temas": [
-    "desmatamento"
-   ],
-   "regiao": false,
-   "chamada": false
   },
   {
    "titulo": "10 unusual sights captured by NOAA’s GOES-R satellites",
@@ -935,19 +977,6 @@
    "area": "na"
   },
   {
-   "titulo": "FAPERJ lança edital de Pós-Doutorado Sênior 2026 com bolsas para pesquisadores experientes",
-   "link": "https://www.faperj.br/?id=1167.7.4",
-   "data": "2026-12-03",
-   "fonte": "faperj",
-   "fonte_nome": "Faperj (Rio de Janeiro)",
-   "temas": [
-    "editais"
-   ],
-   "regiao": false,
-   "chamada": true,
-   "area": "br"
-  },
-  {
    "titulo": "NOAA advances the future of fire detection",
    "link": "https://www.noaa.gov/news-release/noaa-advances-future-of-fire-detection",
    "data": "2026-12-02",
@@ -960,19 +989,6 @@
    "regiao": false,
    "chamada": false,
    "area": "na"
-  },
-  {
-   "titulo": "Garimpo ocupa quase o dobro da área de mineração industrial no país",
-   "link": "https://brasil.mapbiomas.org/garimpo-ocupa-quase-o-dobro-da-area-de-mineracao-industrial-no-pais/",
-   "data": "2026-12-02",
-   "fonte": "mapbiomas",
-   "fonte_nome": "MapBiomas",
-   "temas": [
-    "geo"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "br"
   },
   {
    "titulo": "Sentinel-5P O3 and CLOUD: UPAS 3.0.1 QA Value Issue and Temporary Filtering Recommendations until UPAS 3.0.2 Deployment",
@@ -999,19 +1015,6 @@
    "regiao": false,
    "chamada": false,
    "area": "eu"
-  },
-  {
-   "titulo": "Planejamento Estratégico 2026-2029: Pacto se reúne para construir os próximos passos do movimento",
-   "link": "https://pactomataatlantica.org.br/planejamento-estrategico-2026-2029-pacto-se-reune-para-construir-os-proximos-passos-do-movimento/",
-   "data": "2026-11-25",
-   "fonte": "pacto",
-   "fonte_nome": "Pacto pela Restauração da Mata Atlântica",
-   "temas": [
-    "restauracao"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "br"
   },
   {
    "titulo": "Hurricane season wrap-up: El Nino fueled record number of Pacific storms but calmed Atlantic",
@@ -1067,6 +1070,13 @@
   }
  ],
  "editais_para_conferir": [
+  {
+   "titulo": "Secult Goiás publica erratas dos editais de Arranjos Regionais para produção e comercialização audiovisual",
+   "link": "https://goias.gov.br/cultura/secult-goias-publica-erratas-dos-editais-de-arranjos-regionais-para-producao-e-comercializacao-audiovisual/",
+   "data": "2026-12-30",
+   "fonte_nome": "Secult Goiás",
+   "visto_em": "2026-12-30"
+  },
   {
    "titulo": "Finep lança edital de R$ 50 milhões para cooperativas de reciclagem",
    "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/finep-lanca-edital-de-r-50-milhoes-para-cooperativas-de-reciclagem",
@@ -1509,7 +1519,11 @@
   },
   {
    "fonte": "ibama",
-   "itens": 2
+   "itens": 7
+  },
+  {
+   "fonte": "fapeal",
+   "itens": 1
   },
   {
    "fonte": "funbio",
@@ -1529,7 +1543,7 @@
   },
   {
    "fonte": "oeco",
-   "itens": 2
+   "itens": 1
   },
   {
    "fonte": "esa",
@@ -1576,6 +1590,26 @@
    "itens": 0
   },
   {
+   "fonte": "fapesb",
+   "itens": 0
+  },
+  {
+   "fonte": "sema-ba",
+   "itens": 0
+  },
+  {
+   "fonte": "secult-ba",
+   "itens": 1
+  },
+  {
+   "fonte": "semas-pe",
+   "itens": 0
+  },
+  {
+   "fonte": "sas-pe",
+   "itens": 0
+  },
+  {
    "fonte": "sudema-pb",
    "itens": 0
   },
@@ -1585,10 +1619,6 @@
   },
   {
    "fonte": "sasc-pi",
-   "itens": 0
-  },
-  {
-   "fonte": "fapema",
    "itens": 0
   },
   {
@@ -1613,10 +1643,26 @@
   },
   {
    "fonte": "secult-go",
-   "itens": 0
+   "itens": 1
   },
   {
    "fonte": "social-go",
+   "itens": 0
+  },
+  {
+   "fonte": "fundect",
+   "itens": 0
+  },
+  {
+   "fonte": "semadesc-ms",
+   "itens": 0
+  },
+  {
+   "fonte": "fcms",
+   "itens": 0
+  },
+  {
+   "fonte": "sead-ms",
    "itens": 0
   },
   {
@@ -1714,43 +1760,7 @@
  ],
  "fontes_erro": [
   {
-   "fonte": "fapeal",
-   "motivo": "URLError: <urlopen error timed out>"
-  },
-  {
-   "fonte": "fapesb",
-   "motivo": "URLError: <urlopen error timed out>"
-  },
-  {
-   "fonte": "sema-ba",
-   "motivo": "URLError: <urlopen error timed out>"
-  },
-  {
-   "fonte": "secult-ba",
-   "motivo": "URLError: <urlopen error timed out>"
-  },
-  {
-   "fonte": "semas-pe",
-   "motivo": "URLError: <urlopen error timed out>"
-  },
-  {
-   "fonte": "sas-pe",
-   "motivo": "URLError: <urlopen error timed out>"
-  },
-  {
-   "fonte": "fundect",
-   "motivo": "URLError: <urlopen error timed out>"
-  },
-  {
-   "fonte": "semadesc-ms",
-   "motivo": "URLError: <urlopen error timed out>"
-  },
-  {
-   "fonte": "fcms",
-   "motivo": "URLError: <urlopen error timed out>"
-  },
-  {
-   "fonte": "sead-ms",
+   "fonte": "fapema",
    "motivo": "URLError: <urlopen error timed out>"
   },
   {
