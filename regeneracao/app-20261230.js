@@ -223,17 +223,17 @@ function criterios(r) {
     { n: 'Remanescente natural vizinho', lim: '≤ 200 m · 200–600 m · > 600 m', v: distMataTxt(r), c: classe(r.dMed, 200, 600, false), o: 'satélite' },
     // satélite só vê solo à mostra; chão verde pode ser capim (a principal barreira), por isso "coberto" só vale com campo
     { n: 'Solo', lim: 'coberto · exposto em partes · exposto', v: campo.solo ? { A: 'coberto', M: 'exposto em partes', B: 'exposto/compactado' }[campo.solo] : pct(r.solo) + ' com solo à mostra no seco' + (r.solo < .1 ? ' (chão verde: capim ou nativa? conferir)' : ''), c: campo.solo || (r.solo < .1 ? null : classe(r.solo, .1, .5, false)), o: campo.solo ? 'campo' : 'satélite' },
-    { n: 'Regenerantes nativos/ha', lim: '≈ 2 mil · 1–2 mil · < 1 mil', v: Number.isFinite(campo.reg) ? campo.reg.toLocaleString('pt-BR') : 'conferir', c: classe(campo.reg, 2000, 1000), o: 'campo' },
+    { n: 'Regenerantes nativos/ha', lim: `≥ ${REGEN.ta} · ${REGEN.tm} a ${REGEN.ta} · < ${REGEN.tm}`, v: Number.isFinite(campo.reg) ? campo.reg.toLocaleString('pt-BR') : 'conferir', c: classe(campo.reg, REGEN.alto, REGEN.medio), o: 'campo' },
     { n: 'Espécies nativas', lim: '> 20 · 10–20 · < 10', v: Number.isFinite(campo.esp) ? campo.esp : 'conferir', c: Number.isFinite(campo.esp) ? (campo.esp > 20 ? 'A' : campo.esp >= 10 ? 'M' : 'B') : null, o: 'campo' },
     { n: 'Invasoras/exóticas competidoras', lim: '≤ 40% · 40–70% · > 70%', v: Number.isFinite(campo.inv) ? campo.inv + '%' : 'conferir', c: classe(campo.inv, 40, 70, false), o: 'campo' },
   ];
   const com = C.filter(c => c.c), nota = com.length ? Math.floor(mediana(com.map(c => NV[c.c]))) : NaN;
   let geral = Number.isFinite(nota) ? ['B', 'B', 'M', 'A'][nota] : null;
   // "Alto" (só conduzir) exige certeza: regenerantes contados em campo (≥ 2.000/ha, Documentos 373). Só com satélite, no máximo Médio.
-  const altoSat = geral === 'A' && classe(campo.reg, 2000, 1000) !== 'A';
+  const altoSat = geral === 'A' && classe(campo.reg, REGEN.alto, REGEN.medio) !== 'A';
   if (altoSat) geral = 'M';
   const nCampo = C.filter(c => c.o === 'campo' && c.c).length;
-  return { C, geral, nCampo, altoSat, conf: classe(campo.reg, 2000, 1000) && Number.isFinite(campo.inv) ? 'alta' : nCampo ? 'média' : 'baixa' };
+  return { C, geral, nCampo, altoSat, conf: classe(campo.reg, REGEN.alto, REGEN.medio) && Number.isFinite(campo.inv) ? 'alta' : nCampo ? 'média' : 'baixa' };
 }
 const ESTRAT = {
   A: 'Condução da regeneração natural: isolar a área e controlar o que degrada (gado, fogo, gramínea exótica). Plantar só onde falhar.',
@@ -242,7 +242,7 @@ const ESTRAT = {
 };
 function textoPotencial(k) {
   if (!k.geral) return '';
-  return esc(ESTRAT[k.geral]) + (k.altoSat ? ' O satélite aponta sinais de potencial alto, mas só a contagem de regenerantes em campo (2.000 ou mais por hectare) permite recomendar apenas conduzir.' : '')
+  return esc(ESTRAT[k.geral]) + (k.altoSat ? ' O satélite aponta sinais de potencial alto, mas só a contagem de regenerantes em campo (' + REGEN.ta + ' ou mais por hectare) permite recomendar apenas conduzir.' : '')
     + (k.conf === 'alta' ? '' : ' Esta classificação é uma estimativa por sensoriamento remoto' + (k.nCampo ? ' com parte dos dados de campo' : '') + ': confirme em campo antes de decidir.');
 }
 function mostrarDiag() {
@@ -251,7 +251,7 @@ function mostrarDiag() {
   $('prn').style.color = cor;
   $('prn-t').style.color = 'var(--ink)';
   $('prn-t').textContent = k.geral ? `Potencial de regeneração ${CL[k.geral].toLowerCase()}${k.conf === 'alta' ? '' : ' (estimativa)'}` : 'Sem dados suficientes';
-  $('prn-p').innerHTML = (k.geral ? esc(ESTRAT[k.geral]) : '') + (k.altoSat ? ' O satélite aponta sinais de potencial alto, mas só a contagem de regenerantes em campo (2.000 ou mais por hectare) permite recomendar apenas conduzir.' : '')
+  $('prn-p').innerHTML = (k.geral ? esc(ESTRAT[k.geral]) : '') + (k.altoSat ? ' O satélite aponta sinais de potencial alto, mas só a contagem de regenerantes em campo (' + REGEN.ta + ' ou mais por hectare) permite recomendar apenas conduzir.' : '')
     + `<br><span class="fonte">${k.conf === 'alta' ? `Satélite + ${k.nCampo} itens de campo: confiança alta.` : k.nCampo ? `Satélite + ${k.nCampo} item(ns) de campo: confiança média. Faltam regenerantes/ha e invasoras para fechar.` : 'Estimativa só por sensoriamento remoto (confiança baixa): o satélite não separa capim de vegetação nativa baixa. Os itens de campo (regenerantes, espécies, invasoras) fecham a classificação.'}</span>`;
   $('tab-crit').innerHTML = '<tr><th>Critério</th><th>Na área</th><th>Classe</th></tr>' + k.C.map(c => `<tr><td>${esc(c.n)}<br><span class="fonte">${esc(c.lim)} · ${c.o}</span></td><td>${esc(c.v)}</td><td>${c.c ? `<span class="tag ${c.c}">${CL[c.c]}</span>` : '<span class="tag N">campo</span>'}</td></tr>`).join('');
   const perda = Object.entries(r.perdaAno).sort(), perdaHa = perda.reduce((s, [, v]) => s + v, 0), pos2008 = perda.filter(([a]) => +a >= 2009).reduce((s, [, v]) => s + v, 0);

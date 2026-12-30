@@ -93,7 +93,7 @@ function cenarioAmbiental(r) {
   if (Number.isFinite(inv)) por.push(`${inv}% de cobertura de invasoras medida em campo`);
   if (solo >= .1) por.push(`${pct(solo)} com solo exposto no período seco`);
   let c = 'B';
-  if ((regen >= .6 && perto && !(inv > 40)) || (reg >= 2000 && perto)) c = 'A';
+  if ((regen >= .6 && perto && !(inv > 40)) || (reg >= REGEN.alto && perto)) c = 'A';
   if ((aberto >= .7 && (longe || r.mata600 < .1)) || solo >= .3 || inv > 70 || (Number.isFinite(reg) && reg < 300 && longe)) c = 'C';
   // mesmo potencial do Diagnóstico (motor único): Alto → cenário A, Médio → B, Baixo → C
   if (r.idx && typeof criterios === 'function' && $('c-reg')) { const kk = criterios(r); if (kk.geral) { c = { A: 'A', M: 'B', B: 'C' }[kk.geral]; if (kk.conf !== 'alta') por.push('potencial estimado por sensoriamento remoto' + (kk.nCampo ? ' com parte dos dados de campo' : '') + ', a confirmar em campo'); } }

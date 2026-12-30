@@ -4,6 +4,12 @@
 // (quantos tocam a área, situação, sobreposição). O imóvel principal (código, área, módulos fiscais e contorno,
 // dados públicos do SICAR) vai para o painel do Código Florestal (car.js), só na tela, nunca no repositório.
 'use strict';
+// Regenerantes nativos por hectare, contados em campo. ÚNICO lugar para trocar os números: Diagnóstico, Projeto e PRAD leem daqui.
+// Origem: roteiro da Embrapa, Documentos 373 (Skorupa et al., 2021), item 4.2: alto "por volta de 2 mil" por hectare, médio de mil a 2 mil,
+// baixo menos de mil. São exemplos do roteiro, não limite legal: o próprio texto diz que o tamanho e o vigor das plantas também contam,
+// e a seção sobre métodos cita 3 mil/ha como valor geral para talvez não precisar de intervenção.
+const REGEN = { alto: 2000, medio: 1000 }; REGEN.ta = REGEN.alto.toLocaleString('pt-BR'); REGEN.tm = REGEN.medio.toLocaleString('pt-BR');
+const classeRegen = n => n >= REGEN.alto ? 'A' : n >= REGEN.medio ? 'M' : 'B';
 (function () {
   const IBGE = 'https://geoservicos.ibge.gov.br/geoserver/ows', SGB = 'https://geoservicos.sgb.gov.br/geoserver/ows',
     CAR = 'https://geoserver.car.gov.br/geoserver/sicar/wfs';
