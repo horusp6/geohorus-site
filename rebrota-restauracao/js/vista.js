@@ -24,7 +24,7 @@ const janela = E => { REAL = E.real || null; CAMPO = M.relevo(E); alt = CAMPO.al
 function criar(tela, E, folha, op) {
   op = op || {}; janela(E);
   const A = PRAD_ARTE, V = {E, z: op.z || 1, cx: 0, cy: 0, modo: 'normal', sel: null, parcelas: [], marcas: [], anim: true, sujo: true, chaoSujo: true, dica: null, fantasmas: null, gente: null, velho: null, ocultas: null, semCerca: null, ocNinho: null, ocPol: 0, ocPal: 0, aceiro: 1, pinos: [], covas: [], ocCova: null, ocVerde: null, molhadas: null, metodo: null, zonaAcesa: null, onde: null, solta: null, adub: null, ocAdub: null};
-  const P = isometrica(), g = tela.getContext('2d'), dpr = () => Math.min(op.dpr || (raiz.devicePixelRatio || 1), 2.5);
+  const P = isometrica(), g = tela.getContext('2d'), dpr = () => Math.min(op.dpr || (raiz.devicePixelRatio || 1), teto); let teto = 2.5;
   const cena = document.createElement('canvas'), cg = cena.getContext('2d', {alpha: false}), chao = document.createElement('canvas'), hg = chao.getContext('2d'), K = REAL ? 8 : 12; // o chão é pintado visto de cima, K pontos por metro, e depois assentado no relevo
   let cf = 1, cz = 1, cX = 0, cY = 0, base = null, versao = 0, girando = 0; const fundo = document.createElement('canvas'), fg = fundo.getContext('2d');
   { const c = P.p(50, 48); V.cx = c[0]; V.cy = c[1]; }
@@ -158,13 +158,16 @@ function criar(tela, E, folha, op) {
     if (t.h > 1.8) { c.fillStyle = cor; c.beginPath(); for (let i = 0; i < (n >> 1) + 2; i++) { const u = hash(t.id + 5, i * 11) * 6.28, v = .3 + hash(i * 17, t.id) * .7, px = X + Math.cos(u) * v * W * .5, py = Y + Math.sin(u) * v * W * .22; c.moveTo(px + r * .8, py); c.ellipse(px, py, r * .8, r * .6, 0, 0, 7); } c.fill(); } }
 
   /* ---------- cena (guardada; só refaz quando algo muda) ---------- */
-  function refaz() {
+  /* reg: [x, y, raio em metros] refaz só esse pedaço da cena guardada, com a câmera como estava */
+  function refaz(reg) {
     let parte = null; if (V.chaoSujo) { desenhaChao(); V.chaoParte = null; } else if (V.chaoParte) { parte = V.chaoParte; desenhaChao(parte); V.chaoParte = null; }
-    const e = V.E, D = dpr(), w = tela.width, h = tela.height, m = girando ? 1.02 : 1.3; cf = girando && lento ? cl(1.1 / D, .5, 1) : 1; cz = V.z; { const a = Math.ceil(w * m * cf), b = Math.ceil(h * m * cf); if (cena.width !== a || cena.height !== b) { cena.width = a; cena.height = b; } } cX = V.cx; cY = V.cy;
+    const e = V.E, D = dpr(), w = tela.width, h = tela.height, m = girando ? 1.02 : 1.3; if (!reg) cf = girando && lento ? cl(.85 / D, .4, 1) : 1; if (!reg) { cz = V.z; const a = Math.ceil(w * m * cf), b = Math.ceil(h * m * cf); if (cena.width !== a || cena.height !== b) { cena.width = a; cena.height = b; } cX = V.cx; cY = V.cy; }
     const s = cz * D * cf, c = cg; c.setTransform(1, 0, 0, 1, 0, 0); const tx = cena.width / 2 - cX * s, ty = cena.height / 2 - cY * s, id = [s, cX, cY, P.ang, versao, V.ceu, cena.width, cena.height].join();
     if (pisoDe !== id) { if (piso.width !== cena.width || piso.height !== cena.height) { piso.width = cena.width; piso.height = cena.height; } pg.setTransform(1, 0, 0, 1, 0, 0); pg.fillStyle = V.ceu || '#cfe3d4'; pg.fillRect(0, 0, piso.width, piso.height); assenta(pg, s, tx, ty, piso.width, piso.height); pisoDe = id; } else if (parte) assenta(pg, s, tx, ty, piso.width, piso.height, parte);
-    c.globalAlpha = 1; c.drawImage(piso, 0, 0); c.setTransform(s, 0, 0, s, tx, ty); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = s < 1.4 ? 'medium' : 'low';
-    const vx0 = cX - cena.width / 2 / s, vx1 = cX + cena.width / 2 / s, vy0 = cY - cena.height / 2 / s, vy1 = cY + cena.height / 2 / s, ve = (p, r, a) => p[0] + r > vx0 && p[0] - r < vx1 && p[1] - a < vy1 && p[1] + 12 > vy0;
+    c.globalAlpha = 1; let rx = 0, ry = 0, rw = cena.width, rh = cena.height;
+    if (reg) { const p = P.p(reg[0], reg[1]), a = reg[2] * P.hz * 1.45, x = Math.max(0, Math.floor((p[0] - a) * s + tx)), y = Math.max(0, Math.floor((p[1] - a * .6 - 34) * s + ty)); rw = Math.min(rw, Math.ceil((p[0] + a) * s + tx)) - x; rh = Math.min(rh, Math.ceil((p[1] + a * .6 + 14) * s + ty)) - y; rx = x; ry = y; if (rw < 1 || rh < 1) return; c.save(); c.beginPath(); c.rect(rx, ry, rw, rh); c.clip(); }
+    c.drawImage(piso, rx, ry, rw, rh, rx, ry, rw, rh); c.setTransform(s, 0, 0, s, tx, ty); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = s < 1.4 && !(girando && lento) ? 'medium' : 'low';
+    const vx0 = (rx - tx) / s, vx1 = (rx + rw - tx) / s, vy0 = (ry - ty) / s, vy1 = (ry + rh - ty) / s, ve = (p, r, a) => p[0] + r > vx0 && p[0] - r < vx1 && p[1] - a < vy1 && p[1] + 12 > vy0;
     // riscos de água
     const raio = Math.ceil(Math.hypot(SW, SH) / 1.41) + 30, nb = raio * 2, d0 = raio - 100, baldes = new Array(nb); const poe = (d, f) => { const i = cl(d + d0 | 0, 0, nb - 1); (baldes[i] || (baldes[i] = [])).push(f); };
     // sombras num só caminho
@@ -192,7 +195,8 @@ function criar(tela, E, folha, op) {
     if (V.modo === 'cresc' || V.modo === 'sint') realce(c, lista);
     if (V.modo === 'bichos') { const rg = (x, y, h, cor, k) => { const p = P.p(x, y, h); c.fillStyle = cor; c.strokeStyle = '#fff'; c.lineWidth = 1; c.beginPath(); c.arc(p[0], p[1], k, 0, 7); c.fill(); c.stroke(); }; for (const t of lista) if (t.h > 1 && V.epocaDe(t, e.mes) === 'fruto' && SP[t.sp].via !== 'vento') rg(t.x, t.y, t.h * .7, '#ff5a8a', 3.4); for (const p of e.poleiros) rg(p.x, p.y, 3.6, '#ffe45c', 3); for (const n of e.ninhos) if (n.visto) rg(n.x, n.y, .5, '#ff7a2a', 5); }
     if (V.modo === 'filhas') { for (const t of lista) if (t.o !== 'plantio' && t.h > .3 && !SP[t.sp].exotica) { const p = P.p(t.x, t.y, t.h * .5); c.fillStyle = t.mae ? '#ffd23c' : '#ff8a3c'; c.beginPath(); c.arc(p[0], p[1], 2.4, 0, 7); c.fill(); } }
-    V.sujo = false; V.nCena = lista.length;
+    if (reg) { c.restore(); return; }
+    V.sujo = false; V.regs = []; V.nCena = lista.length;
   }
   /* realce das plantas: ritmo de crescimento ou lugar na sucessão, uma bola por planta do tamanho da copa */
   const GCOR = {P: '#ffb02e', S: '#35d06a', T: '#4fa3ff', X: '#ff3b30'};
@@ -221,6 +225,9 @@ function criar(tela, E, folha, op) {
   function sitio(poe) { const im = (k, x, y, w) => { const q = A[k]; if (q) poe(P.prof(x, y), ['img', x, y, k, w, w * q[3] / q[2]]); }; if (REAL) { for (const c of casas) im('p-casinha1', c[0], c[1], 74); return; } im('p-casinha1', -19, 32, 74); im('p-eq_lona', -18, 54, 78); im('t-caixadagua', -21, 41, 16); im('t-bananeira', -22, 24, 22); im('t-bananeira', -23, 27, 20); im('e-carroca', -16, 66, 24); im('oiti-folhas', -21, 72, 62); im('caja-folhas', -20, 12, 90); im('e-poco', -16, 41, 18); }
 
   V.postes = () => { V._post = []; cercas(() => {}, V.E); const l = V._post; V._post = null; return l; }; // por onde passa a cerca, na ordem
+  V.regs = []; /* lugares que mudaram: a cena é refeita só ali. Muita coisa de uma vez, refaz tudo */
+  V.sujarEm = (x, y, r) => { for (const q of V.regs) if (Math.hypot(q[0] - x, q[1] - y) + r <= q[2]) return; if (V.regs.length > 5) V.sujo = true; else V.regs.push([x, y, r]); };
+  V.celEm = (l, x, y, r) => { V.chaoParte = (V.chaoParte || []).concat(l); V.sujarEm(x, y, r); };
   V.cel = l => { V.chaoParte = (V.chaoParte || []).concat(l); V.sujo = true; };
   /* ---------- quadro ---------- */
   const paraTela = (x, y, h) => { const p = P.p(x, y, h), D = dpr(), s = V.z * D; return [(p[0] - V.cx) * s + tela.width / 2, (p[1] - V.cy) * s + tela.height / 2]; };
@@ -234,10 +241,16 @@ function criar(tela, E, folha, op) {
     for (const t of V.E.mortas) if (V.E.t - t.quando < 20 && t.o === 'plantio') { const p = P.p(t.x, t.y); if (Math.abs(X - p[0]) < 4 + fol * .4 && Math.abs(Y - p[1] + 4) < 5 + fol * .4) { const d = P.prof(t.x, t.y) + 1; if (d > bd) { bd = d; b = t; } } }
     return b; };
   let antQ = 0;
+  /* aparelho que não acompanha: desenha com menos pontos, em até dois degraus. Quem dá conta não muda */
+  let mAnt = 0, mN = 0, mL = 0, mS = 0; function mede() { const a = performance.now(), d = a - mAnt; mAnt = a; if (d > 400 || d < 1) return; mN++; mS += d; if (d > 45) mL++; if (mN < 60 && !(mS > 1500 && mN > 5)) return; if (mL > mN * .55 && teto > 1.3) { const at = dpr(); teto = Math.max(1.25, at * .72); if (teto < at) V.sujo = true; } mN = mL = mS = 0; }
+  V.nitidez = () => dpr();
   V.quadro = function (t) { const dtq = t - antQ; antQ = t; if (dtq > 0) tocaGiro(Math.min(dtq, .08));
     const D = dpr(), w = Math.round(tela.clientWidth * D), h = Math.round(tela.clientHeight * D); if (!w || !h) return; if (tela.width !== w || tela.height !== h) { tela.width = w; tela.height = h; V.sujo = true; }
     const s = V.z * D, fx = (cX - V.cx) * s, fy = (cY - V.cy) * s, r = V.z / cz; const fora = Math.abs(fx) > w * .14 || Math.abs(fy) > h * .14;
-    if (V.sujo || V.chaoSujo || (r !== 1 && !V.pin) || (fora && V.pin !== true) || r > 1.7 || r < .6) { const t0 = performance.now(); refaz(); if (girando && performance.now() - t0 > 24) lento = 1; return V.quadro(t); }
+    // com a câmera andando sozinha, a cena guardada serve enquanto cobre a tela
+    const cobre = Math.abs(fx) <= (cena.width * r / cf - w) / 2 && Math.abs(fy) <= (cena.height * r / cf - h) / 2, anda = V.anda && cobre && r < 1.7; mede();
+    if (V.sujo || V.chaoSujo || (!anda && ((r !== 1 && !V.pin) || (fora && V.pin !== true) || r > 1.7 || r < .6))) { const t0 = performance.now(); refaz(); if (girando && performance.now() - t0 > 24) lento = 1; return V.quadro(t); }
+    if (V.regs.length) { const l = V.regs; V.regs = []; for (const q of l) refaz(q); }
     g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingEnabled = true; g.fillStyle = V.ceu || '#cfe3d4'; g.fillRect(0, 0, w, h); const cw = cena.width * r / cf, ch = cena.height * r / cf; g.drawImage(cena, w / 2 - cw / 2 + fx, h / 2 - ch / 2 + fy, cw, ch);
     g.setTransform(s, 0, 0, s, w / 2 - V.cx * s, h / 2 - V.cy * s);
     agua(t); if (V.anim) vida.quadro(g, t); if (V.gente) V.gente.quadro(g, P, V, t); marcas(t); if (V.anim && V.E.chuva > 170 && V.chovendo) chuva(t, w, h, D);

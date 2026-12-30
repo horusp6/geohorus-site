@@ -2,10 +2,17 @@
 
 Jogo de gestão de um PRAD (viveiro, plantio, regeneração e monitoramento até o ano 20), irmão do **Rebrota** (`rebrota/`).
 
-- Origem: "Mata de Volta" 0.3 (23/12/2026). Aqui é a versão **0.11.0**; por enquanto esta pasta é o único lugar do código no GitHub.
+- Origem: "Mata de Volta" 0.3 (23/12/2026). Aqui é a versão **0.11.1**; por enquanto esta pasta é o único lugar do código no GitHub.
 - O jogo não usa servidor, não pede cadastro e não manda dados: o progresso fica no navegador (localStorage: `prad-gestao-1` a partida, `prad-gestao-real-1` a área real, `prad-jogador` os pontos, o nível e os equipamentos).
 - Exceção: ao trazer uma área real, o navegador pede imagens e mapas a três serviços públicos (Microsoft Planetary Computer, IBGE e NASA POWER). Vai só o retângulo em volta da área; o arquivo não sai do aparelho.
 - Quem serve a pasta é o Worker `geohorus-site`: rota em `rebrota-restauracao-worker.md`.
+
+## 0.11.1: mais leve em celular simples (levar também para o projeto de origem)
+- **A cena só é refeita onde mudou** (`V.sujarEm`, `refaz(reg)` em `js/vista.js`): cada cova, muda ou pedaço capinado redesenha o seu canto, não a tela inteira.
+- **Nitidez que se ajusta** (`mede`): aparelho que fica abaixo de uns 22 quadros por segundo desenha com menos pontos, em até dois degraus. Quem dá conta não muda.
+- Câmera andando sozinha usa a cena guardada enquanto ela cobre a tela.
+- Medido no Chromium com o processador 6 vezes mais lento e sem placa de vídeo: equipe trabalhando de 3 a 7 para 34 a 42 quadros por segundo; girar a vista segue pesado, de 4 para 6. Não é medida de celular de verdade.
+- Os seis projetos foram jogados até o fim na tela, com todas as metas cumpridas (um sorteio cada).
 
 ## 0.11.0: progressão e entendimento (levar também para o projeto de origem)
 Pedido do Paulo (27/12): o ritmo estava estranho, no sentido de progressão e de entender o que acontece. Tem de ser fácil e divertido para leigo e ter detalhe para quem é da área.
