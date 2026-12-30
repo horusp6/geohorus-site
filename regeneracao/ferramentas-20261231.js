@@ -155,7 +155,7 @@ function registrarCamadas() {
   registrar('cnfp', { g: 'legal', n: 'Florestas públicas (Serviço Florestal)', vetor: true, so: 'mun',
     criar: async () => L.geoJSON(await (await fetch(DMUN + 'florestas_publicas.geojson')).json(), { pmIgnore: true, style: { color: '#7bd389', weight: 1.5, fillOpacity: .12 }, onEachFeature: (f, l) => l.bindTooltip(esc([f.properties.nome, f.properties.tipo].filter(Boolean).join(' · ')), { sticky: true }) }),
     leg: () => legItens([['#7bd389', 'Cadastro Nacional de Florestas Públicas 2025']]) });
-  registrar('mapbiomas', { g: 'legal', n: 'MapBiomas (uso e cobertura)', indisponivel: 'Ainda não faz parte desta versão.' });
+  if (typeof registrarMB === 'function') registrarMB();
   if (typeof registrarSolo === 'function') registrarSolo();
   registrar('appcar', { g: 'legal', n: 'APP e Reserva Legal declaradas (CAR)', indisponivel: 'Não são públicas no serviço do SICAR; entram com o download do CAR do município.' });
 }
@@ -190,6 +190,7 @@ function desenharPainel() {
   el.querySelectorAll('input[name=pm-fundo]').forEach(i => i.onchange = () => trocarFundo(i.value));
   el.querySelectorAll('input[data-cam]').forEach(i => i.onchange = () => alternar(i.dataset.cam, i.checked));
   el.querySelectorAll('input[data-extra]').forEach(i => i.onchange = () => { const l = extrasArea[+i.dataset.extra][0]; i.checked ? l.addTo(mapa) : mapa.removeLayer(l); });
+  const sm = $('pm-ano-mb'); if (sm) sm.onchange = () => { anoMB = +sm.value; refazer('mapbiomas'); };
   const sa = $('pm-ano-ndvi'); if (sa) sa.onchange = () => { anoNDVI = +sa.value; refazer('ndvi'); if (ligadas.has('indice')) refazer('indice'); };
   const si = $('pm-indice'); if (si) si.onchange = () => { indiceMapa = si.value; refazer('indice'); };
 }

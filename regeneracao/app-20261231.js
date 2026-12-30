@@ -304,23 +304,31 @@ async function carregarEVI() {
 }
 async function mostrarMapBiomas(r, inicio) {
   try {
-    const E = await carregarEVI(); if (atual !== r) return;
+    const E = await carregarEVI(), mb = typeof mbDaArea === 'function' ? await mbDaArea(r, inicio).catch(() => null) : null; if (atual !== r) return;
+    r.mb11 = mb;
     const k0 = E.anos.indexOf(inicio), k1 = E.anos.length - 1;
     const med = (k, ids) => { let s = 0, n = 0; for (const i of ids) { const v = E.buf[k * NN + i]; if (v !== 255) { s += v / E.esc; n++; } } return n >= 3 ? s / n : NaN; };
     if (k0 < 0 || k0 >= k1) { $('mb').innerHTML = '<p class="fonte">Escolha um ano de início anterior ao último ano da série.</p>'; return; }
     const dA = med(k1, r.idx) - med(k0, r.idx), dM = med(k1, r.ref) - med(k0, r.ref), dRel = dA - dM;
     const moda = +Object.entries(r.cob).sort((a, b) => b[1] - a[1])[0][0];
-    const cls = [10, 20].includes(moda) ? ['compatível', 'vegetação nativa (árvore/arbusto)'] : [40, 50, 60].includes(moda) ? ['não compatível', 'uso antrópico (lavoura, construído ou solo exposto)'] : ['inconclusivo', moda === 30 ? 'campo ou pasto (o WorldCover não separa)' : 'água ou área úmida'];
+    let cls = [10, 20].includes(moda) ? ['compatível', 'vegetação nativa (árvore/arbusto)'] : [40, 50, 60].includes(moda) ? ['não compatível', 'uso antrópico (lavoura, construído ou solo exposto)'] : ['inconclusivo', moda === 30 ? 'campo ou pasto (o WorldCover não separa)' : 'água ou área úmida'];
     const cE = dA > .1 ? 'compatível' : dA < -.1 ? 'não compatível' : 'inconclusivo';
-    const final = (cE === 'não compatível' || cls[0] === 'não compatível') ? 'Não compatível' : (cE === 'compatível') ? 'Compatível' : 'Inconclusivo';
+    // com o mapa do MapBiomas, os 3 critérios e o resultado seguem a tabela do factsheet; sem ele, vale a adaptação com o WorldCover
+    const LT = { A: 'compatível', I: 'inconclusivo', N: 'não compatível' }, t2 = mb && mb.trans.length ? MB_TRANS[mb.trans[0][0]] : null;
+    if (mb) { const k = mb.cls[0][0]; cls = [LT[mbCrit1(k)], `${(MB_CLS[k] || ['não observado'])[0].toLowerCase()} (${pct(mb.cls[0][1])} da área)`]; }
+    const inicial = t => t === 'compatível' ? 'A' : t === 'não compatível' ? 'N' : 'I';
+    const final = t2 ? mbFinal(inicial(cE), t2[1], inicial(cls[0])) : (cE === 'não compatível' || cls[0] === 'não compatível') ? 'Não compatível' : (cE === 'compatível') ? 'Compatível' : 'Inconclusivo';
     const tag = { 'compatível': 'A', 'inconclusivo': 'N', 'não compatível': 'B' };
-    const f2 = v => (v >= 0 ? '+' : '') + v.toFixed(2).replace('.', ',');
-    r.mapbiomas = { final, dEVI: dA, dEVImata: dM, classe: cls[1], de: inicio, ate: E.anos[k1] };
-    $('mb').innerHTML = `<div class="cartao"><span class="luz" style="color:${final === 'Compatível' ? 'var(--ok)' : final === 'Não compatível' ? 'var(--bad)' : 'var(--mid)'}"></span><div><b class="t">${final === 'Inconclusivo' ? 'Inconclusivo' : final + ' com recuperação'}</b><p>No critério do MapBiomas, que não comprova a recuperação: diz se ela é compatível com o que o satélite vê.${cE === 'compatível' && dRel <= .1 ? ' Atenção: a mata vizinha também subiu, então boa parte do ganho pode ser do ano mais chuvoso.' : ''}</p></div></div>
+    const f2 = v => { const x = Math.round(v * 100) / 100 || 0; return (x > 0 ? '+' : '') + x.toFixed(2).replace('.', ','); };
+    r.mapbiomas = { final, dEVI: dA, dEVImata: dM, classe: cls[1], transicao: t2 ? t2[0] : null, de: inicio, ate: E.anos[k1] };
+    const ganhou = mb && mb.trans.some(([t, f]) => t === 'ganho' && f >= .1);
+    $('mb').innerHTML = `<div class="cartao"><span class="luz" style="color:${/^(Muito c|C)ompatível$/.test(final) ? 'var(--ok)' : final === 'Não compatível' ? 'var(--bad)' : 'var(--mid)'}"></span><div><b class="t">${final === 'Inconclusivo' ? 'Inconclusivo' : final + ' com recuperação'}</b><p>No critério do MapBiomas, que não comprova a recuperação: diz se ela é compatível com o que o satélite vê.${cE === 'compatível' && dRel <= .1 ? ' Atenção: a mata vizinha também subiu, então boa parte do ganho pode ser do ano mais chuvoso.' : ''}</p></div></div>
       <table><tr><th>Critério</th><th>Na área</th><th>Leitura</th></tr>
-      <tr><td>1. Classe atual</td><td>${esc(cls[1])}<br><span class="fonte">ESA WorldCover 2021 (moda)</span></td><td><span class="tag ${tag[cls[0]]}">${cls[0]}</span></td></tr>
-      <tr><td>2. Transição de uso desde ${inicio}</td><td>não avaliada nesta versão: falta cruzar com os mapas anuais do MapBiomas</td><td><span class="tag N">sem dado</span></td></tr>
-      <tr><td>3. ΔEVI ${inicio}→${E.anos[k1]}</td><td>${f2(dA)} na área · ${f2(dM)} na mata vizinha<br><span class="fonte">descontando a mata (efeito do ano): ${f2(dRel)}</span></td><td><span class="tag ${tag[cE]}">${cE}</span></td></tr></table>`;
+      <tr><td>1. Classe atual</td><td>${esc(cls[1])}<br><span class="fonte">${mb ? `MapBiomas ${mb.fim}, classe que predomina` : 'ESA WorldCover 2021 (moda)'}</span></td><td><span class="tag ${tag[cls[0]]}">${cls[0]}</span></td></tr>
+      <tr><td>2. Transição de uso desde ${inicio}</td><td>${t2 ? `${t2[0]} (${pct(mb.trans[0][1])} da área)${mb.trans.length > 1 ? `<br><span class="fonte">no resto: ${mb.trans.slice(1, 4).map(([t, f]) => `${MB_TRANS[t][0]} ${pct(f)}`).join('; ')}</span>` : ''}</td><td><span class="tag ${tag[LT[t2[1]]]}">${LT[t2[1]]}</span>` : `não avaliada: ${temMB && temMB() ? 'sem mapa do MapBiomas para esse ano ou lugar' : 'os mapas anuais do MapBiomas só foram carregados para Murici'}</td><td><span class="tag N">sem dado</span>`}</td></tr>
+      <tr><td>3. ΔEVI ${inicio}→${E.anos[k1]}</td><td>${f2(dA)} na área · ${f2(dM)} na mata vizinha<br><span class="fonte">descontando a mata (efeito do ano): ${f2(dRel)}</span></td><td><span class="tag ${tag[cE]}">${cE}</span></td></tr></table>${mb ? `
+      <p><b>Vegetação nativa na área, pelo MapBiomas:</b> ${mb.nativa.filter(([a]) => [1985, 2008, 2017, mb.fim].includes(a)).map(([a, f]) => `${pct(f)} em ${a}`).join(' · ')}.${mb.sec >= .01 ? ` Em ${mb.fim}, ${pct(mb.sec)} da área aparece como vegetação secundária.` : ''}</p>${ganhou ? '<div class="alerta mid">Mata nova no mapa pode ser árvore plantada em linha, como eucalipto. Confira na imagem ou em campo antes de contar como recuperação.</div>' : ''}${mb.px30 < 12 ? `<div class="alerta mid">Área pequena para este mapa: cabem cerca de ${mb.px30} pixels de 30 m. Leia como indício.</div>` : ''}
+      <p class="fonte">${esc(mbFonte())}.</p>` : ''}`;
   } catch (e) { $('mb').innerHTML = '<p class="fonte">Não consegui carregar o EVI: ' + esc(e.message) + '</p>'; }
 }
 async function mostrarAcomp() {
@@ -491,7 +499,7 @@ $('arq').onchange = async e => {
 $('b-geo').onclick = () => {
   const r = atual, k = r.fora ? {} : criterios(r);
   const bases = basesProps(r);
-  const props = r.fora ? { nome: r.nome, area_ha: +r.areaHa.toFixed(3), ...bases, gerado_em: new Date().toISOString(), fonte: 'Regenera (prévia) · GEO HORUS' } : { nome: r.nome, area_ha: +r.areaHa.toFixed(3), app_pct: Math.round(r.fApp * 100), verde_vs_mata_pct: Math.round(r.verde * 100), potencial_regeneracao: k.geral ? CL[k.geral] : null, estrategia: k.geral ? ESTRAT[k.geral] : null, distancia_mata_mediana_m: Math.round(r.dMed), distancia_mata_m: Number.isFinite(r.dMin) ? Math.round(r.dMin) : null, mata_600m_pct: Math.round(r.mata600 * 100), perda_hansen_ha: r.perdaAno, semaforo: r.semaforo ? r.semaforo.t : null, mapbiomas_adaptado: r.mapbiomas ? r.mapbiomas.final : null, delta_evi: r.mapbiomas ? +r.mapbiomas.dEVI.toFixed(3) : null, ...bases, gerado_em: new Date().toISOString(), fonte: 'Regenera (prévia) · GEO HORUS' };
+  const props = r.fora ? { nome: r.nome, area_ha: +r.areaHa.toFixed(3), ...bases, gerado_em: new Date().toISOString(), fonte: 'Regenera (prévia) · GEO HORUS' } : { nome: r.nome, area_ha: +r.areaHa.toFixed(3), app_pct: Math.round(r.fApp * 100), verde_vs_mata_pct: Math.round(r.verde * 100), potencial_regeneracao: k.geral ? CL[k.geral] : null, estrategia: k.geral ? ESTRAT[k.geral] : null, distancia_mata_mediana_m: Math.round(r.dMed), distancia_mata_m: Number.isFinite(r.dMin) ? Math.round(r.dMin) : null, mata_600m_pct: Math.round(r.mata600 * 100), perda_hansen_ha: r.perdaAno, semaforo: r.semaforo ? r.semaforo.t : null, mapbiomas_adaptado: r.mapbiomas ? r.mapbiomas.final : null, mapbiomas_transicao: r.mapbiomas ? r.mapbiomas.transicao : null, mapbiomas_nativa_pct: r.mb11 ? Object.fromEntries(r.mb11.nativa.map(([a, f]) => [a, Math.round(f * 100)])) : null, delta_evi: r.mapbiomas ? +r.mapbiomas.dEVI.toFixed(3) : null, ...bases, gerado_em: new Date().toISOString(), fonte: 'Regenera (prévia) · GEO HORUS' };
   if (!r.fora) Object.assign(props, extrasExport(r));
   const g = { type: 'FeatureCollection', features: [{ type: 'Feature', properties: props, geometry: r.polis.length === 1 ? { type: 'Polygon', coordinates: r.polis[0] } : { type: 'MultiPolygon', coordinates: r.polis } }] };
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(g, null, 1)], { type: 'application/geo+json' })); a.download = 'regeneracao-geohorus.geojson'; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 500);

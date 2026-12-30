@@ -385,7 +385,7 @@ label.chk{min-height:32px}label.chk input{width:24px;height:24px;flex:none;margi
       <div id="alertas"></div>
       <h2>Leitura no padrão do MapBiomas</h2>
       <div id="mb"><p class="fonte">Calculando…</p></div>
-      <p class="fonte">Adaptação dos 3 critérios do Monitor da Recuperação do MapBiomas (2025): classe atual, transição de uso e ΔEVI (±0,1). Aqui o EVI vem do Sentinel-2 (10 m) em vez do Landsat (30 m), a classe vem do ESA WorldCover 2021, e a transição entra quando a Coleção MapBiomas for carregada. A mais: o ΔEVI da mata vizinha no mesmo período, para separar o efeito da chuva.</p>
+      <p class="fonte">Adaptação dos 3 critérios do Monitor da Recuperação do MapBiomas (2025): classe atual, transição de uso e ΔEVI (±0,1). A classe e a transição vêm do mapa oficial da Coleção 11, em Murici; nos outros lugares a classe vem do ESA WorldCover 2021 e a transição fica sem dado. O EVI vem do Sentinel-2 (10 m) em vez do Landsat (30 m). A mais: o ΔEVI da mata vizinha no mesmo período, para separar o efeito da chuva.</p>
     </div>
 
     <div id="t-proj" role="tabpanel" hidden><div id="t-proj-corpo"></div></div>
@@ -449,6 +449,7 @@ label.chk{min-height:32px}label.chk input{width:24px;height:24px;flex:none;margi
       <li>Copernicus Sentinel-2 L2A (ESA), via Earth Search/Element 84: NDVI, mediana semestral 2017–2026, máscara de nuvem SCL.</li>
       <li>Copernicus Sentinel-1 RTC (ESA; Microsoft Planetary Computer): VH, mediana semestral 2017–2026.</li>
       <li>Hansen, M. C. et al. (2013), <i>Science</i> 342: 850–853; Global Forest Change v1.12 (2000–2024).</li>
+      <li>Projeto MapBiomas, Coleção 11: mapas anuais de cobertura e uso da terra e de vegetação secundária, 30 m (recorte de Murici: 1985, 2008 e 2017–2025).</li>
       <li>Zanaga, D. et al. (2022), ESA WorldCover 10 m 2021 v200.</li>
       <li>Copernicus DEM GLO-30 (ESA/UE): declividade, drenagem e APP modeladas.</li>
       <li>MODIS MCD64A1 v6.1 (NASA): área queimada mensal, 500 m.</li>
@@ -554,17 +555,18 @@ label.chk{min-height:32px}label.chk input{width:24px;height:24px;flex:none;margi
 <script src="https://cdn.jsdelivr.net/npm/@geoman-io/leaflet-geoman-free@2.17.0/dist/leaflet-geoman.js"></script>
 <script src="bases-20261230.js"></script>
 <script src="campo-comum-20261225.js"></script>
-<script src="ferramentas-20261230.js"></script>
+<script src="ferramentas-20261231.js"></script>
+<script src="mapbiomas-20261231.js"></script>
 <script src="solo-20261230.js"></script>
 <script src="minhas-20261225.js"></script>
-<script src="app-20261230.js"></script>
+<script src="app-20261231.js"></script>
 <script src="car-20261230.js"></script>
 <script src="cerca-20261223.js"></script>
 <script src="osm.js"></script>
 <script src="protocolo-20261223.js"></script>
 <script src="pdf-20261223.js"></script>
 <script src="docx-20261223.js"></script>
-<script src="prad-20261230.js"></script>
+<script src="prad-20261231.js"></script>
 <script src="financeiro-20261223.js"></script>
 <script src="entrelinhas.js"></script>
 <script src="especies-20261230.js"></script>

@@ -289,9 +289,10 @@ async function gerarPRAD(formato = 'pdf') {   // formato: pdf ou docx (Word). O 
     const viv = typeof viveirosPRAD === 'function' ? await viveirosPRAD(r).catch(() => null) : null;
     const fotosT = typeof fotosDaArea === 'function' ? await fotosDaArea(r).catch(() => []) : [], fotosA = fotosT.slice(0, 40); fotosA.total = fotosT.length;   // muitas fotos travam a geração: o texto avisa quantas ficaram de fora
     const soloA = dentro && typeof soloDaArea === 'function' ? (r.soloMB !== undefined ? r.soloMB : await soloDaArea(r).catch(() => null)) : null;
+    const mbA = dentro && typeof mbDaArea === 'function' ? await mbDaArea(r, 2008).catch(() => null) : null;   // histórico de uso pelo MapBiomas
     passo('Desenhando as pranchas…');
     const pr = await pranchasPRAD(r, f, mem, UNI, parc || [], dentro, a);
-    PRAD_DADOS = { r, f, mem, cl, bac, cen, tr, UNI, mudas, parc: parc || [], a, esp, viv, fotosA, soloA };
+    PRAD_DADOS = { r, f, mem, cl, bac, cen, tr, UNI, mudas, parc: parc || [], a, esp, viv, fotosA, soloA, mbA };
     passo('Escrevendo o PRAD…');
     if (formato !== 'docx') $('relatorio').className = 'prad';
     if (formato !== 'docx') $('relatorio').innerHTML = textoPRAD(PRAD_DADOS, pr);   // fica pronto para a impressão, se o PDF falhar
@@ -365,7 +366,7 @@ async function pranchasPRAD(r, f, mem, UNI, parc, dentro, a = {}) {
 
 // ---------- texto do PRAD ----------
 function textoPRAD(D, pr) {
-  const { r, f, mem, cl, bac, cen, tr, UNI, mudas, parc, a = {}, esp = {}, viv = null, fotosA = [], soloA = null } = D, B = r.bases || { temas: [], legal: [] };
+  const { r, f, mem, cl, bac, cen, tr, UNI, mudas, parc, a = {}, esp = {}, viv = null, fotosA = [], soloA = null, mbA = null } = D, B = r.bases || { temas: [], legal: [] };
   const ha = mem.areaT / 1e4, haS = fmtHa(ha), [lon0, lat0] = centroide(r.polis), [E0, N0] = paraUTM(lat0, lon0, mem.fuso);
   const tema = id => (B.temas.find(t => t.id === id) || { itens: [] }).itens, prim = id => tema(id)[0], legal = id => B.legal.find(l => l.id === id);
   const lista = id => tema(id).filter(i => i.frac >= .05).map(i => `${esc(i.rotulo)} (${pct(i.frac)})`).join('; ') || 'não consultado';
@@ -499,7 +500,7 @@ function textoPRAD(D, pr) {
   <table><tr><th>Aspecto</th><th>Caracterização</th></tr>
     <tr><td>Identificação da área (restrições legais)</td><td>${r.idx ? `${pct(r.fApp)} da área em APP modelada${r.appHa.rio ? ', ' + fmtHa(r.appHa.rio) + ' na faixa de 30 m de córrego' : ''}${r.appHa.nas ? ', ' + fmtHa(r.appHa.nas) + ' no raio de 50 m de nascente' : ''}. ` : ''}Situação em Reserva Legal e demais áreas protegidas: conferir no CAR. ${hidro ? 'Curso d’água oficial: ' + esc(hidro.valor) + '.' : ''}</td></tr>
     <tr><td>Causa da degradação</td><td>${esc(CAUSAS[f.causa] || CAUSAS.supressao)}${f.descricao ? '. ' + esc(f.descricao) : ''}</td></tr>
-    <tr><td>Descrição da atividade (evidência por satélite)</td><td>${r.idx ? (perdaT > .01 ? `Perda de cobertura florestal detectada em ${fmtHa(perdaT)} da área, nos anos ${perdaAnos.join(', ')} (Hansen/UMD). ` : 'Sem perda de cobertura florestal detectada de 2001 a 2024 (Hansen/UMD). ') + `Cobertura arbórea em 2000: ${pct(r.tc2000 / 100)} (média na área).` : 'conferir com o histórico de imagens.'}</td></tr>
+    <tr><td>Descrição da atividade (evidência por satélite)</td><td>${r.idx ? (perdaT > .01 ? `Perda de cobertura florestal detectada em ${fmtHa(perdaT)} da área, nos anos ${perdaAnos.join(', ')} (Hansen/UMD). ` : 'Sem perda de cobertura florestal detectada de 2001 a 2024 (Hansen/UMD). ') + `Cobertura arbórea em 2000: ${pct(r.tc2000 / 100)} (média na área).` + (mbA ? ` Vegetação nativa na área pelo MapBiomas, Coleção ${IDX.mapbiomas.colecao}: ${mbA.nativa.filter(([y]) => [1985, 2008, 2017, mbA.fim].includes(y)).map(([y, q]) => `${pct(q)} em ${y}`).join(', ')}. Classe que predomina em ${mbA.fim}: ${(MB_CLS[mbA.cls[0][0]] || ['não observado'])[0].toLowerCase()} (${pct(mbA.cls[0][1])} da área). O mapa tem 30 m e pode mostrar árvore plantada como floresta: conferir em campo.` : '') : 'conferir com o histórico de imagens.'}</td></tr>
     <tr><td>Efeitos ao ambiente</td><td>${['perda de cobertura vegetal nativa e de habitat', r.idx && r.solo >= .05 ? `solo exposto em ${pct(r.solo)} da área no período seco` : '', declMed > 8 ? 'maior risco de erosão pelo relevo ondulado' : '', r.idx && r.fApp > .05 ? 'perda de função de proteção de recursos hídricos (APP)' : ''].filter(Boolean).join('; ')}.</td></tr>
     <tr><td>Fatores de ameaça à recuperação</td><td>${ameacas.length ? esc(ameacas.join('; ')) + '.' : 'nenhum identificado até agora; confirmar em vistoria.'}</td></tr>
     <tr><td>Oportunidades socioeconômicas</td><td>contratação de mão de obra local para plantio e manutenção; compra de mudas e sementes de viveiros e coletores da região; educação ambiental com a comunidade do entorno.</td></tr></table>
@@ -646,6 +647,7 @@ function textoPRAD(D, pr) {
     
     <li>HANSEN, M. C. et al. High-resolution global maps of 21st-century forest cover change. <i>Science</i>, v. 342, p. 850-853, 2013.</li>
     <li>IBGE. <i>Manual técnico da vegetação brasileira</i>. 2. ed. Rio de Janeiro: IBGE, 2012.</li>
+    ${mbA ? `<li>PROJETO MAPBIOMAS. <i>Coleção ${IDX.mapbiomas.colecao} da Série Anual de Mapas de Cobertura e Uso da Terra do Brasil</i>. 2026. Disponível em: https://brasil.mapbiomas.org/.</li>` : ''}
     ${soloA ? `<li>MAPBIOMAS. <i>Coleção ${soloA.colecao || ''} do MapBiomas Solo</i>: estoque de carbono orgânico, granulometria, textura e pedregosidade do solo do Brasil. São Paulo: MapBiomas, ${soloA.colecao === 4 ? 2026 : 2025}. Disponível em: https://brasil.mapbiomas.org/. Licença CC BY 4.0.</li>` : ''}
     <li>POTAPOV, P. et al. Mapping global forest canopy height through integration of GEDI and Landsat data. <i>Remote Sensing of Environment</i>, v. 253, 112165, 2021.</li>
     <li>SANTOS, H. G. et al. <i>Sistema Brasileiro de Classificação de Solos</i>. 5. ed. Brasília: Embrapa, 2018.</li>
