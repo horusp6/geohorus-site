@@ -1,6 +1,6 @@
 # Rota /baixar-dados/ no Worker geohorus-site (Cloudflare)
 
-Página de dados e mapas por área, em português (`/baixar-dados/`) e inglês (`/baixar-dados/en.html`). Em teste: `noindex`, fora do sitemap e do menu.
+Página de dados e mapas por área, em português (`/baixar-dados/`) e inglês (`/baixar-dados/en.html`). Lançamento (30/12/2026): sem `noindex` no HTML e no sitemap. No Worker, tirar `'x-robots-tag': 'noindex', ` da resposta de `baixarDados` (Edit code, partindo da versão Latest; anote a anterior para Rollback). Antes disso a página estava em teste: `noindex`, fora do sitemap e do menu.
 Colar no painel (Workers & Pages > geohorus-site > Edit code), **partindo sempre da versão "Latest"**. Anote a versão anterior (Deployments > Rollback).
 Só publicar a rota depois que a pasta estiver na `main` (o site guarda 404 por um tempo). A URL do pedido se chama `u` no Worker.
 
