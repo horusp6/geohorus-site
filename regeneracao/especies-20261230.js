@@ -23,7 +23,7 @@ const PERGUNTAS = [
     ['p_desmate', 'Há quanto tempo a mata foi derrubada?', [['10', 'menos de 10 anos'], ['30', '10 a 30 anos'], ['99', 'mais de 30 anos']]],
   ]],
   ['Vegetação hoje', [
-    ['p_reg', 'Regenerantes nativos (mudinhas e arvoretas nascendo sozinhas)', [['B', 'nenhum ou poucos (menos de 1.000/ha)'], ['M', 'alguns (1.000 a 2.000/ha)'], ['A', 'muitos (2.000/ha ou mais)']], 'doc373'],
+    ['p_reg', 'Regenerantes nativos (mudinhas e arvoretas nascendo sozinhas)', [['B', `nenhum ou poucos (menos de ${REGEN.tm}/ha)`], ['M', `alguns (${REGEN.tm} a ${REGEN.ta}/ha)`], ['A', `muitos (${REGEN.ta}/ha ou mais)`]], 'doc373'],
     ['p_rebrota', 'Há rebrota de tocos ou raízes de árvores nativas?', [['s', 'sim'], ['n', 'não']], 'doc373'],
     ['p_inv', 'Cobertura de capim ou outras invasoras', [['A', 'até 40%'], ['M', '40% a 70%'], ['B', 'mais de 70%']], 'doc373'],
     ['p_inv_tipo', 'Invasora dominante', [['braq', 'braquiária'], ['colon', 'colonião ou mombaça'], ['gordura', 'capim-gordura'], ['leucena', 'leucena ou outra arbórea exótica'], ['outra', 'outra']]],
@@ -67,7 +67,7 @@ function preencherPerguntas(r) {
   const a = { ...PRAD_AREA.a };
   // o que a aba Campo e o Diagnóstico já mediram entra como resposta inicial
   const s = r && r.campo && r.campo.sintese || {};
-  if (!a.p_reg && Number.isFinite(s.reg)) a.p_reg = s.reg >= 2000 ? 'A' : s.reg >= 1000 ? 'M' : 'B';
+  if (!a.p_reg && Number.isFinite(s.reg)) a.p_reg = classeRegen(s.reg);
   if (!a.p_inv && Number.isFinite(s.inv)) a.p_inv = s.inv <= 40 ? 'A' : s.inv <= 70 ? 'M' : 'B';
   if (!a.p_solo && $('c-solo') && $('c-solo').value) a.p_solo = $('c-solo').value;
   for (const [, qs] of PERGUNTAS) for (const [id] of qs) { const sl = $(id); if (sl) sl.value = a[id] || ''; }
@@ -75,7 +75,13 @@ function preencherPerguntas(r) {
 
 // ---------- regra de método por classe (Documentos 373, seção 5) ----------
 // a resposta de campo vale mais que o satélite; fora do município-base, sem resposta, a distância é desconhecida ('')
-function classeDist(r, a = {}) { return a.p_mata || (r.fora && !Number.isFinite(r.dMin)) ? a.p_mata || '' : !Number.isFinite(r.dMin) ? 'B' : r.dMin <= 200 ? 'A' : r.dMin <= 600 ? 'M' : 'B'; }
+function classeDist(r, a = {}) { return a.p_mata || (r.fora && !Number.isFinite(r.dMin)) ? a.p_mata || '' : !Number.isFinite(r.dMed) ? 'B' : r.dMed <= 200 ? 'A' : r.dMed <= 600 ? 'M' : 'B'; }   // mediana da área, não o ponto mais próximo
+// o motivo só cita o que foi contado, respondido ou medido: sem contagem de campo, diz que falta contar
+function motivoBaixo(R, D) {
+  return [R === 'B' ? `menos de ${REGEN.tm} regenerantes/ha` : R === 'M' ? `de ${REGEN.tm} a ${REGEN.ta} regenerantes/ha` : 'regenerantes ainda não contados em campo',
+    D === 'B' ? 'a maior parte da área a mais de 600 m da mata' : D === 'M' ? 'mata a menos de 600 m' : D === 'A' ? 'mata a menos de 200 m' : 'distância até a mata a confirmar'].join('; ')
+    + (R ? '' : `. Se a contagem der ${REGEN.tm} ou mais regenerantes/ha, reveja o método`);
+}
 function regraMetodo(r, c, a, f = {}) {
   c = +c; const D = classeDist(r, a), R = a.p_reg, I = a.p_inv, rebrota = a.p_rebrota === 's';
   if (c === 1 || c === 2) return { m: 'nada', por: 'água ou construção: sem intervenção', ref: [] };
@@ -83,19 +89,23 @@ function regraMetodo(r, c, a, f = {}) {
   if ((f.uso === 'saf' || a.p_saf === 's') && c >= 3 && c <= 5) return { m: 'saf', por: 'uso futuro em sistema agroflorestal com nativas, onde a lei permitir (em APP, só em pequena propriedade ou posse rural familiar, com exóticas em até 50% da área: Lei 12.651/2012, art. 61-A, § 13, IV; em Reserva Legal, exóticas em até 50%: art. 66, § 3º)', ref: ['doc373'] };
   if (c === 7 || c === 6) {
     if (I === 'B') return { m: 'adensamento', por: 'regeneração presente, mas invasoras acima de 70%: manejo da regeneração com controle das invasoras e adensamento com pioneiras', ref: ['doc373'] };
-    if (R === 'A') return { m: 'conducao', por: 'regeneração densa medida em campo (2.000 ou mais regenerantes/ha): isolar a área, controlar as ameaças e conduzir os regenerantes', ref: ['doc373', 'chazdon', 'crouzeilles'] };
-    if (c === 7 && !R) return { m: 'enriquecimento', por: 'regeneração intermediária vista pelo satélite (estimativa): enriquecimento nas falhas; se a contagem de campo der 2.000 ou mais regenerantes/ha, passe a só conduzir', ref: ['doc373'] };
+    if (R === 'A') return { m: 'conducao', por: `regeneração densa medida em campo (${REGEN.ta} ou mais regenerantes/ha): isolar a área, controlar as ameaças e conduzir os regenerantes`, ref: ['doc373', 'chazdon', 'crouzeilles'] };
+    if (c === 7 && !R) return { m: 'enriquecimento', por: 'regeneração intermediária vista pelo satélite (estimativa): enriquecimento nas falhas; se a contagem de campo der ' + REGEN.ta + ' ou mais regenerantes/ha, passe a só conduzir', ref: ['doc373'] };
     if (R === 'B') return { m: 'adensamento', por: 'regeneração rala: adensamento com pioneiras de crescimento rápido para fechar as falhas', ref: ['doc373'] };
     return { m: 'enriquecimento', por: 'já há pioneiras: enriquecimento com espécies secundárias e tardias', ref: ['doc373'] };
   }
   // pasto, lavoura e solo exposto (classes 3 a 5)
-  if (R === 'A' && I !== 'B' && (D === 'A' || !D)) return { m: 'conducao', por: 'alto potencial (regenerantes ≥ 2.000/ha, ' + (D ? 'mata a até 200 m' : 'distância até a mata a confirmar') + ', invasoras controláveis): isolar e conduzir; plantar só onde a densidade não subir em dois anos', ref: ['doc373', 'holl', 'crouzeilles'] };
+  if (R === 'A' && I !== 'B' && (D === 'A' || !D)) return { m: 'conducao', por: 'alto potencial (regenerantes ≥ ' + REGEN.ta + '/ha, ' + (D ? 'mata a até 200 m' : 'distância até a mata a confirmar') + ', invasoras controláveis): isolar e conduzir; plantar só onde a densidade não subir em dois anos', ref: ['doc373', 'holl', 'crouzeilles'] };
   // sinais de boa regeneração: pouco tempo desde o desmate, pouco capim e uso recém-parado → esperar e medir
-  if (R !== 'A' && a.p_tempo === '0' && a.p_desmate === '10' && I === 'A' && D && D !== 'B') return { m: 'conducao', por: 'área parada há menos de 1 ano, desmatada há menos de 10 anos e com pouco capim: sinais de boa regeneração. Cercar, tirar o fator de degradação e esperar 1 a 3 anos medindo os regenerantes antes de decidir pelo plantio (potencial alto: 2.000 ou mais por hectare, Documentos 373)', ref: ['doc373'] };
+  if (R !== 'A' && a.p_tempo === '0' && a.p_desmate === '10' && I === 'A' && D && D !== 'B') return { m: 'conducao', por: 'área parada há menos de 1 ano, desmatada há menos de 10 anos e com pouco capim: sinais de boa regeneração. Cercar, tirar o fator de degradação e esperar 1 a 3 anos medindo os regenerantes antes de decidir pelo plantio (potencial alto: ' + REGEN.ta + ' ou mais por hectare, Documentos 373)', ref: ['doc373'] };
+  // muita regeneração contada, mas com invasoras ou mata mais longe: completar, nunca plantar tudo por cima.
+  // Apoio no roteiro (Doc. 373): manejo da regeneração, com adensamento nas falhas, quando já há regenerantes mas pesam invasoras ou
+  // distância da mata. Decisão da plataforma de 30/12/2026; o número vem de REGEN (bases.js).
+  if (R === 'A') return { m: 'adensamento', por: 'há ' + REGEN.ta + ' ou mais regenerantes/ha, mas ' + [I === 'B' ? 'as invasoras passam de 70%' : '', D === 'M' || D === 'B' ? 'a mata fica a mais de 200 m da maior parte da área' : ''].filter(Boolean).join(' e ') + ': aproveitar os regenerantes, controlar as invasoras e adensar com pioneiras nas falhas', ref: ['doc373'] };
   if ((R === 'M' || rebrota) && D !== 'B') return { m: 'adensamento', por: 'potencial médio (regeneração parcial ou rebrota, ' + (D ? 'mata a até 600 m' : 'distância até a mata a confirmar') + '): adensamento com pioneiras nas falhas', ref: ['doc373', 'holl'] };
   if (a.p_rec === 'p' && D && D !== 'B') return { m: 'nucleacao', por: 'pouco recurso e fonte de sementes próxima: nucleação em cerca de 10% da área (grupos de mudas, poleiros, galharia e transposição de solo)', ref: ['reis', 'doc373'] };
-  if (a.p_trator === 's' && a.p_pedra !== 's' && a.p_agua !== 'perm' && a.p_mudas !== 'n') return { m: 'semeadura', por: 'baixo potencial em área mecanizável: semeadura direta em área total (muvuca), com preparo do solo e controle de invasoras', ref: ['durigan', 'doc373'] };
-  return { m: 'plantio33', por: 'baixo potencial (menos de 1.000 regenerantes/ha ou mata a mais de 600 m): plantio de mudas em área total', ref: ['doc373', 'holl'] };
+  if (a.p_trator === 's' && a.p_pedra !== 's' && a.p_agua !== 'perm' && a.p_mudas !== 'n') return { m: 'semeadura', por: 'área mecanizável (' + motivoBaixo(R, D) + '): semeadura direta em área total (muvuca), com preparo do solo e controle de invasoras', ref: ['durigan', 'doc373'] };
+  return { m: 'plantio33', por: 'plantio de mudas em área total (' + motivoBaixo(R, D) + ')', ref: ['doc373', 'holl'] };
 }
 
 // ---------- motor único de método (Diagnóstico, aba Projeto e PRAD usam o mesmo) ----------
@@ -106,7 +116,7 @@ function respostasMetodo(r) {
   else a = { ...PRAD_AREA.a };
   const sc = r && r.campo && r.campo.sintese || {}, num = id => $(id) ? parseFloat($(id).value) : NaN;
   const reg = Number.isFinite(num('c-reg')) ? num('c-reg') : sc.reg, inv = Number.isFinite(num('c-inv')) ? num('c-inv') : sc.inv;
-  if (!a.p_reg && Number.isFinite(reg)) a.p_reg = reg >= 2000 ? 'A' : reg >= 1000 ? 'M' : 'B';
+  if (!a.p_reg && Number.isFinite(reg)) a.p_reg = classeRegen(reg);
   if (!a.p_inv && Number.isFinite(inv)) a.p_inv = inv <= 40 ? 'A' : inv <= 70 ? 'M' : 'B';
   const q = r && r.projeto && r.projeto.q;
   if (q) { if (!a.p_trator) a.p_trator = q.maq ? 's' : 'n'; if (!a.p_rec && q.rec) a.p_rec = q.rec; if (!a.p_saf && q.obj === 'saf') a.p_saf = 's'; }

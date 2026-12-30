@@ -1,4 +1,4 @@
-// Monitor de Regeneração (prévia) · GEO HORUS — ferramentas da tela
+// Regenera (prévia) · GEO HORUS — ferramentas da tela
 // 1) painel de mapas e camadas sempre visível  2) desenho (Geoman: polígono, retângulo, linha, ponto, editar, apagar)
 // 3) classes dentro do polígono (hectares, cruzadas com APP)  4) pergunta do estágio e índices de vegetação certos
 // 5) correlação dos índices com a altura do dossel  6) questionário de restauração que desenha o projeto no polígono
@@ -30,8 +30,8 @@ const INDICES = {
 };
 const ANOS = [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
 const temExtras = () => MUN && IDX && IDX.partes && IDX.partes.i;
-async function carregarIndices() { if (IND || !temExtras()) return IND; IND = await lerParte('i', ...BXY); return IND; }
-async function carregarAltura() { if (ALT || !temExtras()) return ALT; ALT = await lerParte('a', ...BXY); return ALT; }
+async function carregarIndices() { if (IND || !temExtras()) return IND; const b = BXY, v = await lerParte('i', ...b); if (b !== BXY) return carregarIndices(); return IND = v; }
+async function carregarAltura() { if (ALT || !temExtras()) return ALT; const b = BXY, v = await lerParte('a', ...b); if (b !== BXY) return carregarAltura(); return ALT = v; }
 // valor de um índice num pixel e ano (seco). NDVI: semestre seco; EVI: média anual; demais: mediana do seco
 function valorIndice(nome, ano, i) {
   if (nome === 'ndvi') { const k = ND.per.indexOf(ano + '-seca'); const v = k < 0 ? 255 : ND.buf[k * NN + i]; return v === 255 ? NaN : v / 200; }
@@ -78,7 +78,7 @@ function classificarBloco() {
   return out;
 }
 function classesNaArea(r) {
-  const pxHa = M.pixel_m ** 2 / 1e4, t = {};
+  const pxHa = haPixel(), t = {};
   for (const i of r.idx) { const c = CLS[i]; if (!c) continue; t[c] = t[c] || { ha: 0, app: 0 }; t[c].ha += pxHa; if (camada.app[i]) t[c].app += pxHa; }
   return t;
 }
@@ -155,7 +155,7 @@ function registrarCamadas() {
   registrar('cnfp', { g: 'legal', n: 'Florestas públicas (Serviço Florestal)', vetor: true, so: 'mun',
     criar: async () => L.geoJSON(await (await fetch(DMUN + 'florestas_publicas.geojson')).json(), { pmIgnore: true, style: { color: '#7bd389', weight: 1.5, fillOpacity: .12 }, onEachFeature: (f, l) => l.bindTooltip(esc([f.properties.nome, f.properties.tipo].filter(Boolean).join(' · ')), { sticky: true }) }),
     leg: () => legItens([['#7bd389', 'Cadastro Nacional de Florestas Públicas 2025']]) });
-  registrar('mapbiomas', { g: 'legal', n: 'MapBiomas (Coleção 10)', indisponivel: 'Entra quando o roteiro do Earth Engine for rodado (scripts/04).' });
+  registrar('mapbiomas', { g: 'legal', n: 'MapBiomas (uso e cobertura)', indisponivel: 'Ainda não faz parte desta versão.' });
   if (typeof registrarSolo === 'function') registrarSolo();
   registrar('appcar', { g: 'legal', n: 'APP e Reserva Legal declaradas (CAR)', indisponivel: 'Não são públicas no serviço do SICAR; entram com o download do CAR do município.' });
 }
@@ -242,19 +242,40 @@ function pedirFaixa(tipo, pts) {
   $('dlg-faixa').showModal();
 }
 function faixaPoligono(tipo, pts, m) {
-  const P = pts.map(p => L.CRS.EPSG3857.project(p)), K = Math.cos(rad(pts[0].lat)), d = m / K, anel = [];
-  if (tipo === 'ponto') { for (let k = 0; k < 64; k++) { const a = k / 64 * 2 * Math.PI; anel.push([P[0].x + d * Math.cos(a), P[0].y + d * Math.sin(a)]); } }
-  else {
-    // contorno da faixa: lado esquerdo ida + semicírculo + lado direito volta (juntas arredondadas)
-    const lado = (A, B, s) => { const dx = B.x - A.x, dy = B.y - A.y, l = Math.hypot(dx, dy) || 1; return [-dy / l * d * s, dx / l * d * s]; };
-    const esq = [], dir = [];
-    for (let k = 0; k < P.length - 1; k++) { const [ox, oy] = lado(P[k], P[k + 1], 1); esq.push([P[k].x + ox, P[k].y + oy], [P[k + 1].x + ox, P[k + 1].y + oy]); dir.push([P[k].x - ox, P[k].y - oy], [P[k + 1].x - ox, P[k + 1].y - oy]); }
-    const arco = (C, a0) => { const o = []; for (let k = 0; k <= 16; k++) { const a = a0 + k / 16 * Math.PI; o.push([C.x + d * Math.cos(a), C.y + d * Math.sin(a)]); } return o; };
-    const ang = (A, B) => Math.atan2(B.y - A.y, B.x - A.x);
-    anel.push(...esq, ...arco(P.at(-1), ang(P.at(-2), P.at(-1)) + Math.PI / 2), ...dir.reverse(), ...arco(P[0], ang(P[0], P[1]) - Math.PI / 2));
+  const P = pts.map(p => L.CRS.EPSG3857.project(p)), K = Math.cos(rad(pts.reduce((s, p) => s + p.lat, 0) / pts.length)), d = m / K;
+  const volta = a => { const l = a.map(([x, y]) => L.CRS.EPSG3857.unproject(L.point(x, y))).map(p => [p.lng, p.lat]); l.push(l[0]); return l; };
+  if (tipo === 'ponto') return [[volta(Array.from({ length: 64 }, (_, k) => { const a = k / 64 * 2 * Math.PI; return [P[0].x + d * Math.cos(a), P[0].y + d * Math.sin(a)]; }))]];
+  return [contornoFaixa(P, d).map(volta)];
+}
+// contorno de tudo que está a até d da linha: calcula a distância numa grade e traça a curva onde ela vale d.
+// Assim a faixa sai certa também em curva fechada, em vai e volta e nas pontas. Devolve [contorno, buraco, buraco...]
+function contornoFaixa(P, d) {
+  const X = P.map(p => p.x), Y = P.map(p => p.y), larg = Math.max(...X) - Math.min(...X) + 2 * d, alt = Math.max(...Y) - Math.min(...Y) + 2 * d;
+  const h = Math.max(d / 6, Math.sqrt(larg * alt / 1.5e6)), x0 = Math.min(...X) - d - 2 * h, y0 = Math.min(...Y) - d - 2 * h, w = Math.ceil(larg / h) + 5, a = Math.ceil(alt / h) + 5, Q = new Float32Array(w * a).fill(d + 2 * h);
+  for (let k = 0; k < P.length - 1; k++) {
+    const A = P[k], B = P[k + 1], dx = B.x - A.x, dy = B.y - A.y, l2 = dx * dx + dy * dy || 1e-9, r = d + 2 * h;
+    const c0 = Math.max(0, Math.floor((Math.min(A.x, B.x) - r - x0) / h)), c1 = Math.min(w - 1, Math.ceil((Math.max(A.x, B.x) + r - x0) / h)), l0 = Math.max(0, Math.floor((Math.min(A.y, B.y) - r - y0) / h)), l1 = Math.min(a - 1, Math.ceil((Math.max(A.y, B.y) + r - y0) / h));
+    for (let l = l0; l <= l1; l++) for (let c = c0; c <= c1; c++) { const px = x0 + c * h - A.x, py = y0 + l * h - A.y, t = Math.max(0, Math.min(1, (px * dx + py * dy) / l2)), q = Math.hypot(px - t * dx, py - t * dy); if (q < Q[l * w + c]) Q[l * w + c] = q; }
   }
-  const ll = anel.map(([x, y]) => L.CRS.EPSG3857.unproject(L.point(x, y))).map(p => [p.lng, p.lat]); ll.push(ll[0]);
-  return [[ll]];
+  // quadrado a quadrado: por onde a curva entra e por onde sai (dentro sempre à esquerda)
+  const seg = new Map(), pt = new Map(), den = (c, l) => Q[l * w + c] < d;
+  const corte = (c, l, c2, l2) => { const i = Math.min(l * w + c, l2 * w + c2), k = i * 2 + (l === l2 ? 0 : 1); if (!pt.has(k)) { const a1 = Q[l * w + c], b1 = Q[l2 * w + c2], t = (d - a1) / (b1 - a1); pt.set(k, [x0 + (c + t * (c2 - c)) * h, y0 + (l + t * (l2 - l)) * h]); } return k; };
+  for (let l = 0; l < a - 1; l++) for (let c = 0; c < w - 1; c++) {
+    const V = [[c, l], [c + 1, l], [c + 1, l + 1], [c, l + 1]], b = V.map(v => den(...v)), n = b[0] + b[1] + b[2] + b[3]; if (!n || n === 4) continue;
+    const sai = [], entra = []; for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; if (b[i] && !b[j]) sai.push([i, corte(...V[i], ...V[j])]); else if (!b[i] && b[j]) entra.push([i, corte(...V[i], ...V[j])]); }
+    const junto = sai.length === 2 && V.reduce((s, [p, q]) => s + Q[q * w + p], 0) / 4 < d;   // sela: os dois lados se encostam?
+    for (const [i, k] of sai) { const e = entra.length === 1 ? entra[0] : entra.find(([z]) => z === (junto ? (i + 1) % 4 : (i + 3) % 4)); seg.set(k, e[1]); }
+  }
+  const aneis = []; while (seg.size) { const ini = seg.keys().next().value, o = []; let k = ini; do { o.push(pt.get(k)); const n = seg.get(k); seg.delete(k); k = n; } while (k !== ini && seg.has(k)); if (o.length > 3) aneis.push(o); }
+  const areaA = r => r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2;
+  return aneis.sort((p, q) => Math.abs(areaA(q)) - Math.abs(areaA(p))).filter((r, i) => !i || Math.abs(areaA(r)) > h * h).map(r => enxugar(r, h * .03));
+}
+function enxugar(r, tol) {   // tira cantos que não mudam a forma (Douglas-Peucker), num anel aberto
+  let far = 0, fd = -1; r.forEach((p, i) => { const q = Math.hypot(p[0] - r[0][0], p[1] - r[0][1]); if (q > fd) { fd = q; far = i; } });
+  const dp = L_ => { const fica = new Uint8Array(L_.length); fica[0] = fica[L_.length - 1] = 1; const pilha = [[0, L_.length - 1]];
+    while (pilha.length) { const [a, b] = pilha.pop(), [ax, ay] = L_[a], dx = L_[b][0] - ax, dy = L_[b][1] - ay, l = Math.hypot(dx, dy) || 1e-9; let m = tol, k = -1; for (let i = a + 1; i < b; i++) { const q = Math.abs((L_[i][0] - ax) * dy - (L_[i][1] - ay) * dx) / l; if (q > m) { m = q; k = i; } } if (k > 0) { fica[k] = 1; pilha.push([a, k], [k, b]); } }
+    return L_.filter((_, i) => fica[i]); };
+  return [...dp(r.slice(0, far + 1)).slice(0, -1), ...dp([...r.slice(far), r[0]]).slice(0, -1)];
 }
 // área aberta fica editável: ao terminar de mexer, recalcula
 function tornarEditavel(lay) {
@@ -497,7 +518,7 @@ function desenharProjeto(r) {
   for (const [k, m] of Object.entries(METODOS)) {
     const mi = chaves.indexOf(k) + 1; let px = 0; for (const i of r.idx) if (met[i] === mi) px++;
     if (!px) continue;
-    const ha = px * M.pixel_m ** 2 / 1e4; resumo[k] = { ha, mudas: Math.round(ha * m.mudas) };
+    const ha = px * haPixel(); resumo[k] = { ha, mudas: Math.round(ha * m.mudas) };
     if (m.linhas) {   // linhas de plantio em nível
       const esp = m.linhas[0] / K, passo = 1 / K;
       for (let o = -R; o <= R; o += esp) { const segs = varrer(o, passo, mi);
@@ -744,7 +765,7 @@ function sintetizarCampo(r) {
   r.campo.sintese = v;
   [['c-reg', v.reg], ['c-esp', v.esp], ['c-inv', v.inv]].forEach(([id, x]) => { if (x != null) $(id).value = x; });
   $('det-campo').open = true; mostrarDiag(); agendarSinc();
-  $('cp-sint').innerHTML = `<p class="nota">Campo até agora: <b>${v.reg != null ? v.reg.toLocaleString('pt-BR') + ' regenerantes/ha' : '–'}</b> (média de ${reg.length} parcelas), <b>${v.esp ?? '–'} espécies</b> (${r.campo.riq != null ? 'lista única de todas as parcelas' : 'maior número numa parcela'}) e <b>${v.inv ?? '–'}%</b> de invasoras. Os critérios de campo do Diagnóstico já foram preenchidos.</p>`;
+  $('cp-sint').innerHTML = `<p class="nota">Campo até agora: <b>${v.reg != null ? v.reg.toLocaleString('pt-BR') + ' regenerantes/ha' : '–'}</b> (média de ${reg.length} parcela${reg.length === 1 ? '' : 's'}), <b>${v.esp ?? '–'} espécie${v.esp === 1 ? '' : 's'}</b> (${r.campo.riq != null ? 'lista única de todas as parcelas' : 'maior número numa parcela'}) e <b>${v.inv ?? '–'}%</b> de invasoras. Os critérios de campo do Diagnóstico já foram preenchidos.</p>`;
 }
 function kmlRet(nome, pts, cor) { const c = pts.concat([pts[0]]).map(mercLL).map(p => `${p.lng.toFixed(7)},${p.lat.toFixed(7)},0`).join(' '); return `<Placemark><name>${nome}</name><Style><LineStyle><color>ff${cor.slice(5, 7)}${cor.slice(3, 5)}${cor.slice(1, 3)}</color><width>2</width></LineStyle><PolyStyle><fill>0</fill></PolyStyle></Style><Polygon><outerBoundaryIs><LinearRing><coordinates>${c}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>`; }
 function baixarKML(r) {

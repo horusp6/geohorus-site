@@ -1,6 +1,6 @@
-# Monitor de Regeneração (prévia)
+# Regenera (prévia)
 
-Ferramenta da GEO HORUS para **diagnosticar** e **acompanhar** áreas em recuperação (APP, PRAD, PRA) a partir de satélite e bases abertas. Rota planejada: `geohorus.com/regeneracao/`. **Ainda não está no ar**: vive na branch `regeneracao` até o Paulo dizer "pode publicar".
+Ferramenta da GEO HORUS para **diagnosticar** e **acompanhar** áreas em recuperação (APP, PRAD, PRA) a partir de satélite e bases abertas. No ar em `geohorus.com/regeneracao/`, como prévia (sem entrar no Google nem no menu do site). O site serve direto da branch `regeneracao`. Nasceu com o nome “Monitor de Regeneração”.
 
 ## Por que existe
 
@@ -10,7 +10,7 @@ Os métodos usuais de diagnóstico e acompanhamento de áreas em recomposição 
 
 1. **Escolher a área**: 3 exemplos prontos, desenhar no mapa, ou abrir KML/GeoJSON (o arquivo não sai do navegador).
 2. **Diagnóstico**: pré-classificação do potencial de regeneração (alto/médio/baixo) e estratégia sugerida.
-   - Satélite: cobertura com verde de mata no seco, distância à mata nativa, solo à mostra no seco.
+   - Satélite: cobertura com verde de mata no seco, distância à mata nativa (mediana dos pedaços da área, com a parte até 200 m, de 200 a 600 m e além), solo à mostra no seco.
    - Campo (opcional, na própria tela): regenerantes/ha, nº de espécies, invasoras, solo. A classe final é a mediana das classes dos critérios preenchidos, arredondada para baixo (conservadora).
    - Contexto: APP modelada (30 m de córrego, 50 m de nascente, declive > 45°), declividade, cobertura de árvores em 2000, mata perdida 2001–2024 (e quanto depois de 22/07/2008), mata no entorno de 200 e 600 m, cobertura ESA 2021, fogo MODIS.
 3. **Acompanhamento**: verde da área ÷ mata vizinha por semestre (Sentinel-2, 2017–2026), semáforo com início e meta (regra única em `semaforo.js`, a mesma do Contorno com IA, que reconhece lavoura que cai e volta), radar Sentinel-1 (estrutura, atravessa nuvem), alertas (queda brusca, perda Hansen **cruzada com o Sentinel-2**, APP sem recomposição).
@@ -42,9 +42,9 @@ Scripts em `scripts/` (rodar com `python -I script.py <pasta>`): `00_ndvi_*` (s�
 
 ## Município-base: Murici (AL) inteiro (`dados/municipio/`)
 
-O estudo completo roda em qualquer ponto do município de Murici (418 km², malha IBGE 2025). Os dados ficam em 103 tiles z14 (256 × 256 px, ~9,4 m) em `dados/municipio/t/`, um arquivo gzip por tile e por tipo: `_b` bases (9 camadas), `_n` NDVI semestral (20), `_s` radar VH (20, a ~19 m), `_e` EVI anual (10, a ~19 m), `_i` SAVI, NDMI, NDRE e BSI do período seco de cada ano (4 × 10, a ~19 m) e `_a` altura do dossel 2019 (GLAD/UMD, a ~19 m). O navegador escolhe o bloco de 2 × 2 tiles (~4,8 km) em volta do polígono e baixa só ele (~4 MB). Área maior que isso, ou fora do município, cai no diagnóstico só pelas bases oficiais. Índice: `dados/municipio/indice.json`.
+O estudo completo roda em qualquer ponto do município de Murici (418 km², malha IBGE 2025). Os dados ficam em 103 tiles z14 (256 × 256 px, ~9,4 m) em `dados/municipio/t/`, um arquivo gzip por tile e por tipo: `_b` bases (9 camadas), `_n` NDVI semestral (20), `_s` radar VH (20, a ~19 m), `_e` EVI anual (10, a ~19 m), `_i` SAVI, NDMI, NDRE e BSI do período seco de cada ano (4 × 10, a ~19 m) `_a` altura do dossel 2019 (GLAD/UMD, a ~19 m) e, só nos 18 tiles da serra, `_h` com o que passa de 510 m de altitude. O navegador escolhe o bloco de 2 × 2 tiles (~4,8 km) em volta do polígono e baixa só ele (~4 MB). Área maior que isso, ou fora do município, cai no diagnóstico só pelas bases oficiais. Índice: `dados/municipio/indice.json`.
 
-Para gerar outro município: `scripts/05a` (grade e cenas, a partir de `municipio.geojson`), `05b` (NDVI e EVI de cada data Sentinel-2), `05c` (radar Sentinel-1 e fogo MODIS), `05e` (semestres e anos), `05d` (WorldCover, Hansen, DEM, drenagem, APP, mata de referência), `05g` (índices extras do seco), `05h` (altura do dossel) e `05f` (corta os tiles). Em Murici: 534 datas Sentinel-2 e 378 passagens Sentinel-1, cerca de 55 minutos numa máquina de 4 núcleos, ~190 MB de tiles. `florestas_publicas.geojson` é o Cadastro Nacional de Florestas Públicas 2025 (Serviço Florestal Brasileiro) recortado no retângulo do município.
+Para gerar outro município: `scripts/05a` (grade e cenas, a partir de `municipio.geojson`), `05b` (NDVI e EVI de cada data Sentinel-2), `05c` (radar Sentinel-1 e fogo MODIS), `05e` (semestres e anos), `05d` (WorldCover, Hansen, DEM, drenagem, APP, mata de referência), `05g` (índices extras do seco), `05h` (altura do dossel), `05f` (corta os tiles) e `05i` (altitude acima de 510 m, que não cabe na camada de 8 bits). Em Murici: 534 datas Sentinel-2 e 378 passagens Sentinel-1, cerca de 55 minutos numa máquina de 4 núcleos, ~190 MB de tiles. `florestas_publicas.geojson` é o Cadastro Nacional de Florestas Públicas 2025 (Serviço Florestal Brasileiro) recortado no retângulo do município.
 
 ## Ferramentas da tela (`ferramentas.js`)
 

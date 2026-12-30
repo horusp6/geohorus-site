@@ -1,4 +1,4 @@
-// Monitor de Regeneração · solo do MapBiomas Solo (30 m) no município-base
+// Regenera · solo do MapBiomas Solo (30 m) no município-base
 // Camadas da parte "o" dos tiles (scripts/09 e 09b): 0 carbono t/ha 0–30 cm, 1 argila %, 2 areia %, 3 silte %,
 // 4 subgrupamento textural 0–30 cm, 5 profundidade até 50 % de pedras (cm). 255 = sem dado.
 let SOLO = null, SOLO_BXY = null;
@@ -57,7 +57,7 @@ const fmtT = v => Number.isFinite(v) ? Math.round(v).toLocaleString('pt-BR') : '
 async function mostrarSolo(r) {
   const el = $('solo-mb'); if (!el) return;
   if (!MUN || r.fora) { el.innerHTML = ''; return; }
-  if (!temSolo()) { el.innerHTML = '<h2>Solo (MapBiomas Solo)</h2><p class="fonte">Carbono, textura e pedregosidade do MapBiomas Solo entram quando o roteiro do Earth Engine for rodado (scripts/09).</p>'; return; }
+  if (!temSolo()) { el.innerHTML = ''; return; }
   if (r.soloMB === undefined) {
     el.innerHTML = '<h2>Solo (MapBiomas Solo)</h2><p class="fonte">Calculando…</p>';
     const v = await soloDaArea(r).catch(() => null); if (atual !== r) return;
@@ -79,7 +79,7 @@ async function mostrarSolo(r) {
 
 // camadas do painel de mapas (grupo "Solo")
 function registrarSolo() {
-  const ind = { get indisponivel() { return temSolo() ? '' : 'Entra quando o roteiro do Earth Engine for rodado (scripts/09).'; } };
+  const ind = { get indisponivel() { return temSolo() ? '' : 'Ainda não disponível neste local.'; } };
   registrar('solo-carb', Object.assign(Object.create(ind), { g: 'solo', n: 'Carbono no solo, 0–30 cm', precisaBloco: true, so: 'mun',
     criar: async () => { await carregarSolo(); return overlayGrade(pintar(i => { const v = soloV(0, i); return Number.isFinite(v) ? [...rampa(v / 90, RAMPA_CARB), 200] : null; }), .85); },
     leg: () => legBarra(RAMPA_CARB, '0 t/ha', '90 t/ha ou mais') + `<p class="fonte">${esc(soloFonte())}</p>` }));
