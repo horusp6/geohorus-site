@@ -1535,7 +1535,7 @@
         el('div', { class: 'num' }, 'Plano de estudo'), el('h2', {}, 'Meus estudos')),
       el('div', { class: 'corpo' },
         el('p', {}, 'Marque cada lei (ou cada artigo, no texto) como lida e entendida, e escreva suas anotações. O simulado usa só o que você marcou.'),
-        el('div', { class: 'acoes' }, el('button', { class: 'bt-est on', onclick: () => abrirSimulado() }, `🎯 Fazer simulado (${cL.leis + cL.arts ? `${cL.leis} leis e ${cL.arts} trechos marcados` : 'escolha uma lei'})`), el('button', { class: 'bt-est', onclick: () => abrirPerfil(false) }, '⭐ Meu foco' + (rotuloPerfil() ? ': ' + rotuloPerfil() : ''))),
+        el('div', { class: 'acoes' }, el('button', { class: 'bt-est on', onclick: () => abrirSimulado() }, `🎯 Fazer simulado (${cL.leis + cL.arts ? `${cL.leis} leis e ${cL.arts} trechos marcados` : 'escolha uma lei'})`), el('button', { class: 'bt-est', onclick: () => abrirPerfil(false) }, '⭐ Meu foco' + (rotuloPerfil() ? ': ' + rotuloPerfil() : '')), el('button', { class: 'bt-est', onclick: () => abrirCaderno() }, `📓 Caderno de anotações${notas.length ? ` (${notas.length})` : ''}`)),
         av.length ? [el('h4', {}, `🔔 Mudou (${av.length})`), el('ul', { class: 'lst' }, av.map(linha))] : null,
         el('h4', {}, 'Progresso por tema'),
         D.temas.map((t) => { const ns = vig.filter((n) => n.tema === t.id); if (!ns.length) return null; const k = ns.filter((n) => lida(n.id)).length;
@@ -1555,7 +1555,7 @@
         el('p', { class: 'conf' }, 'Toque numa linha para pintar o mapa e a rede desse jeito. ', el('button', { class: 'lnk', onclick: abrirCores }, '🎨 Escolher as cores')),
         el('h4', {}, `Trechos marcados no texto (${arts.length})`),
         arts.length ? el('ul', { class: 'lst' }, arts.slice(-40).reverse().map(([k, v]) => { const r = refK(k); return r ? el('li', {}, el('button', { class: 'lnk', onclick: () => abrirK(k) }, r.txt), ` · ${v.li ? '✓ li' : ''}${v.li && v.ent ? ' · ' : ''}${v.ent ? '💡 entendi' : ''}`) : null; })) : el('p', { class: 'conf' }, 'Nenhum ainda. No texto da lei, cada artigo tem ✓ (li) e 💡 (entendi).'),
-        el('h4', {}, `📝 Minhas anotações (${notas.length})`),
+        el('h4', {}, `📝 Minhas anotações (${notas.length})`, notas.length ? [' ', el('button', { class: 'lnk', onclick: () => abrirCaderno() }, '📓 abrir o caderno')] : null),
         notas.length ? el('ul', { class: 'lst notas' }, notas.sort((a, b) => (b[1].em || '').localeCompare(a[1].em || '')).map(([k, v]) => { const r = refK(k); return r ? el('li', {}, el('button', { class: 'lnk', onclick: () => abrirK(k) }, r.txt), el('span', { class: 'conf' }, ` · ${dataBR(v.em)}`), el('div', { class: 'minha-nota' }, v.t)) : null; })) : el('p', { class: 'conf' }, 'Nenhuma ainda. Use 📝 na ficha da lei ou em cada artigo.'),
         EST.sims.length ? [el('h4', {}, 'Últimos simulados'), el('ul', { class: 'lst' }, EST.sims.slice(-6).reverse().map((s) => el('li', {}, `${dataBR(s.em)} · ${s.escopo} · ${s.acertos}/${s.total}`)))] : null,
         el('h4', {}, 'Acompanhando'),
@@ -1568,6 +1568,72 @@
         el('h4', {}, 'Falta ler'),
         el('ul', { class: 'lst' }, vig.filter((n) => !lida(n.id)).map(linha))));
     mostrarFicha();
+  }
+  // ---------- caderno: todas as anotações, por lei e na ordem dos artigos ----------
+  async function juntarCaderno() {
+    const porLei = {};
+    Object.entries(EST.notas).forEach(([k, v]) => { if (!v || !v.t) return; const id = k.split('::')[0]; (porLei[id] = porLei[id] || []).push([k, v]); });
+    const ids = Object.keys(porLei);
+    await Promise.all(ids.map((id) => (/::/.test(porLei[id].map((x) => x[0]).join(' ')) ? garantirArvore(id).catch(() => null) : null)));
+    const ordemLei = (id) => { const i = D.normas.findIndex((n) => n.id === id); if (i >= 0) return i; const n = porId[id]; return 100000 + (n ? parseInt(n.numero, 10) || 0 : 0); };
+    return ids.filter((id) => porId[id]).sort((a, b) => ordemLei(a) - ordemLei(b)).map((id) => {
+      const n = porId[id], A = ARV[id];
+      const itens = porLei[id].map(([k, v]) => {
+        const no = A && A.nos[k]; const c = k.split('::')[1];
+        return { k, v, no, ordem: !c ? -1 : no ? A.ordem.indexOf(k) : 1e9,
+          ref: !c ? 'Anotação sobre a lei inteira' : no ? refDe(no) : chaveBonita(c),
+          trecho: no ? `${no.r ? no.r + ' ' : ''}${no.x || ''}`.trim() : '' };
+      }).sort((a, b) => a.ordem - b.ordem || a.k.localeCompare(b.k));
+      return { id, n, nome: `${nomeCurto(n)} · ${n.apelido}`, itens };
+    });
+  }
+  function textoCaderno(G) {
+    const L = ['CADERNO DE ANOTAÇÕES · Horus Lex (GEO HORUS)', `Gerado em ${dataBR(hojeISO())}. As anotações são suas; o texto das leis é só um trecho para lembrar. Confira sempre na fonte oficial.`, ''];
+    G.forEach((g) => { L.push('='.repeat(8) + ' ' + g.nome); g.itens.forEach((it) => { L.push('', `• ${it.ref} (${dataBR(it.v.em)})`); if (it.trecho) L.push(`  Texto: "${cortar(it.trecho, 300)}"`); L.push('  ' + it.v.t.replace(/\n/g, '\n  ')); }); L.push(''); });
+    return L.join('\n');
+  }
+  function imprimirCaderno(G) {
+    const esc = (t) => String(t || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const corpo = G.map((g) => `<h2>${esc(g.nome)}</h2>` + g.itens.map((it) => `<div class="n"><h3>${esc(it.ref)} <small>${esc(dataBR(it.v.em))}</small></h3>${it.trecho ? `<blockquote>${esc(cortar(it.trecho, 400))}</blockquote>` : ''}<p>${esc(it.v.t)}</p></div>`).join('')).join('');
+    const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Caderno de anotações · Horus Lex</title><style>body{font:15px/1.5 Georgia,serif;color:#10292C;max-width:720px;margin:24px auto;padding:0 18px}h1{font:600 22px system-ui,sans-serif;margin:0 0 4px}.sub{color:#566563;font:13px system-ui,sans-serif;margin:0 0 18px}h2{font:600 17px system-ui,sans-serif;border-bottom:2px solid #0B3439;padding-bottom:4px;margin:26px 0 8px;break-after:avoid}h3{font:600 14.5px system-ui,sans-serif;margin:14px 0 4px}h3 small{color:#566563;font-weight:400}blockquote{margin:4px 0 6px;padding:6px 12px;border-left:3px solid #C9D6D3;color:#566563;font-size:13.5px}p{white-space:pre-wrap;margin:0 0 6px}.n{break-inside:avoid}@media print{body{margin:0 auto}}</style></head><body><h1>Caderno de anotações</h1><p class="sub">Horus Lex · GEO HORUS · ${esc(dataBR(hojeISO()))}. As anotações são suas; o texto das leis aparece só como lembrete. Confira sempre na fonte oficial.</p>${corpo}</body></html>`;
+    const w = window.open('', '_blank');
+    if (!w) { baixarArquivo(new Blob([html], { type: 'text/html' }), 'caderno-de-anotacoes.html'); return; }
+    w.document.open(); w.document.write(html); w.document.close(); setTimeout(() => { try { w.focus(); w.print(); } catch (e) { } }, 400);
+  }
+  function baixarArquivo(blob, nome) {
+    const a = el('a', { href: URL.createObjectURL(blob), download: nome });
+    document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  async function abrirCaderno() {
+    st.painel = 'caderno';
+    const G = await juntarCaderno();
+    const total = G.reduce((s, g) => s + g.itens.length, 0);
+    const lista = el('div', { class: 'cad' });
+    const busca = el('input', { type: 'search', placeholder: 'Procurar nas anotações', 'aria-label': 'Procurar nas anotações', class: 'cad-busca' });
+    const abrirIt = (it) => { if (!it.no) { if (it.k.includes('::')) abrirLeitor(it.k.split('::')[0]); else abrirFicha(it.k); return; } abrirLeitor(it.no.norma, null, it.no.bi); };
+    const desenhar = () => {
+      const q = semAcento(busca.value.trim());
+      const vis = G.map((g) => ({ g, its: g.itens.filter((it) => !q || semAcento(`${g.nome} ${it.ref} ${it.v.t} ${it.trecho}`).includes(q)) })).filter((x) => x.its.length);
+      lista.replaceChildren(...(vis.length ? vis.map(({ g, its }) => el('section', { class: 'cad-lei' },
+        el('h4', {}, el('button', { class: 'lnk', onclick: () => (porId[g.id].tipoNo === 'catalogo' ? abrirLeitor(g.id) : abrirFicha(g.id)) }, g.nome), el('span', { class: 'conf' }, ` · ${its.length} ${its.length === 1 ? 'anotação' : 'anotações'}`)),
+        its.map((it) => el('div', { class: 'cad-nota' },
+          el('div', { class: 'cad-ref' }, el('button', { class: 'lnk', onclick: () => abrirIt(it) }, it.ref), el('span', { class: 'conf' }, ` · ${dataBR(it.v.em)}`)),
+          it.trecho ? el('blockquote', {}, cortar(it.trecho, 260)) : null,
+          el('div', { class: 'minha-nota' }, it.v.t))))) : [el('p', { class: 'conf' }, total ? 'Nada encontrado com essa busca.' : 'Nenhuma anotação ainda. No texto de uma lei, toque em 📝 em qualquer artigo, ou use 📝 na ficha da lei.')]));
+    };
+    busca.addEventListener('input', desenhar);
+    const copiar = async (bt) => { const t = textoCaderno(G); try { await navigator.clipboard.writeText(t); bt.textContent = '✓ Copiado'; } catch (e) { baixarArquivo(new Blob([t], { type: 'text/plain;charset=utf-8' }), 'caderno-de-anotacoes.txt'); } setTimeout(() => { bt.textContent = '📋 Copiar o texto'; }, 2000); };
+    const btCop = el('button', { class: 'bt-est', onclick: () => copiar(btCop) }, '📋 Copiar o texto');
+    $('#ficha').replaceChildren(
+      el('div', { class: 'cab', style: '--cor:#0B3439' }, el('button', { class: 'fechar', 'aria-label': 'Fechar', onclick: fecharFicha }, '✕'),
+        el('div', { class: 'num' }, 'Plano de estudo'), el('h2', {}, '📓 Caderno de anotações')),
+      el('div', { class: 'corpo' },
+        el('p', {}, el('button', { class: 'lnk', onclick: abrirEstudos }, '← Meus estudos')),
+        el('p', { class: 'conf' }, `${total} ${total === 1 ? 'anotação' : 'anotações'} em ${G.length} ${G.length === 1 ? 'norma' : 'normas'}, na ordem dos artigos. Fica só neste aparelho.`),
+        total ? el('div', { class: 'acoes' }, el('button', { class: 'bt-est', onclick: () => imprimirCaderno(G) }, '🖨 Imprimir ou salvar em PDF'), btCop, el('button', { class: 'bt-est', onclick: () => baixarArquivo(new Blob([textoCaderno(G)], { type: 'text/plain;charset=utf-8' }), 'caderno-de-anotacoes.txt') }, '⬇ Baixar .txt')) : null,
+        total > 3 ? busca : null,
+        lista));
+    desenhar(); mostrarFicha();
   }
   function baixarLigacoes() {
     const dados = { site: 'Horus Lex · GEO HORUS', gerado_em: hojeISO(), ligacoes: EST.ligArt.map((l) => Object.assign({}, l, { de_texto: refPonta(l.de), para_texto: refPonta(l.para) })) };
