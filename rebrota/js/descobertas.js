@@ -82,7 +82,7 @@ const ACHADOS={
  fossil:{n:'Fóssil de concha',t:'Concha fossilizada na pedra. Fóssil é patrimônio da União: o certo é avisar o museu, que vem buscar.'},
  ceramica:{n:'Caco de cerâmica antiga',t:'Pedaço de cerâmica de povos antigos. Sítio arqueológico é protegido por lei (Lei 3.924/1961): não se mexe, avisa-se o IPHAN.'},
  pena:{n:'Pena colorida',t:'Uma pena caída de arara. Penas soltas no chão podem ser guardadas como lembrança; caçar ou tirar das aves, nunca.'}};
-const CENA_SELVA=n=>!['viveiro','vila','casa','terreno','agro','galpaoint','escolaprad','sitio','vivnpc','prad'].includes(n)&&!(SCN[n]&&SCN[n].covas);
+const CENA_SELVA=n=>!['viveiro','vila','casa','terreno','viveirao','agro','galpaoint','museu','escolaprad','sitio','vivnpc','prad'].includes(n)&&!(SCN[n]&&SCN[n].covas);
 function achadoChecar(){if(!scene||!G||!CENA_SELVA(scene.nome))return;const A=G.desc.achado;if(A&&A.dia===G.dia)return;if(G.desc.achTent===G.dia+':'+scene.nome)return;G.desc.achTent=G.dia+':'+scene.nome;
  if(Math.random()>.07*(1+((G.atr&&G.atr.sorte)||50)/100))return;const q=lugarLivre(scene,Math.random);const tipo=pick(['semente','semente','fossil','ceramica','pena']);G.desc.achado={dia:G.dia,cena:scene.nome,x:Math.floor(q.x),y:Math.floor(q.y),tipo}}
 OBJ_DIN.push(()=>{const A=G&&G.desc&&G.desc.achado;if(!A||A.dia!==G.dia||A.pego||!scene||A.cena!==scene.nome)return[];return [{k:'achado',x:A.x,y:A.y,w:1,h:1,act:1,solid:false}]});

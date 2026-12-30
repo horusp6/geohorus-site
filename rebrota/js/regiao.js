@@ -2,7 +2,7 @@
 /* ---------- mapa da região redesenhado (1.14.0) ----------
    Cada lugar tem um quadrinho com a cara dele, sem nomes por cima uns dos outros, e as matas que você plantou crescem na faixa de baixo.
    Tocar num lugar leva ao cartão dele na lista. */
-const RG_W=360,RG_H=262;
+const RG_W=360,RG_H=306,RG_FX=256;// RG_FX: onde começa a faixa das matas plantadas
 Object.assign(MAPA_POS,{amazonia:[14,14],caatinga:[88,14],cerrado:[162,14],pantanal:[236,14],pampa:[310,14],
  vila:[162,74],vivnpc:[236,74],primaria2:[310,74],terreno:[88,120],agro:[14,120],viveiro:[162,120],mata:[236,120],primaria:[310,120],sitio:[14,166],restinga:[88,166],mata2:[236,166],prad:[310,166]});
 const RG_NOME={mata:'MATA',primaria:'PRIMÁRIA',agro:'AGROFLOR.',vila:'VILA',vivnpc:'ESPERANÇA',mata2:'CAPOEIRA',sitio:'SÍTIO',terreno:'TERRENO',prad:'PROJETO'};
@@ -25,11 +25,12 @@ const RG_ICO={amazonia:(c,x,y)=>{R(c,'#1E5A2A',x,y,32,24);R(c,'#3A7AA8',x,y+15,3
  restinga:(c,x,y)=>{R(c,'#F0E4C0',x,y,32,24);R(c,'#3A86C8',x,y,32,9);R(c,'#F4FAFF',x,y+9,32,1);R(c,'#6AAAD8',x+4,y+4,8,1);R(c,'#6AAAD8',x+18,y+6,9,1);rgArv(c,x+8,y+19,3,'#5A9A44');rgArv(c,x+23,y+21,4,'#5A9A44');R(c,'#E070A8',x+15,y+18,2,2)},
  mata2:(c,x,y)=>{R(c,'#5A9A3E',x,y,32,24);R(c,'#4A9AC8',x+13,y,4,12);R(c,'#4A9AC8',x+15,y+11,4,13);for(const [a,b,h] of [[5,11,4],[24,10,5],[7,22,5],[26,22,4]])rgArv(c,x+a,y+b,h,'#6CB04A')},
  prad:(c,x,y)=>{R(c,'#B8A860',x,y,32,24);R(c,'#B8643A',x+20,y+2,3,20);for(let j=0;j<3;j++)for(let i=0;i<4;i++){R(c,'#6A4A2A',x+3+i*4,y+7+j*7,2,1);R(c,'#5AA83E',x+3+i*4,y+4+j*7,2,3)}}};
+const RG_TRI=[];// trilhas a mais (outros arquivos acrescentam)
 const rgFora=z=>ZONAS[z]&&ZONAS[z].onibus;
 desenhaRegiao=function(c,t){c.imageSmoothingEnabled=false;R(c,'#33582E',0,0,RG_W,RG_H);for(let i=0;i<150;i++)R(c,i%3?'#3A6234':'#2C4E28',(i*67)%RG_W,56+(i*43)%(RG_H-56),2,1);
  R(c,'#4A5A48',0,0,RG_W,58);R(c,'#5A6A54',0,56,RG_W,2);// estrada do ônibus
  const cen=z=>[MAPA_POS[z][0]+16,MAPA_POS[z][1]+12],tri=(a,b,w=4,cor='#D8B878')=>{const [x0,y0]=cen(a),[x1,y1]=cen(b);R(c,cor,Math.min(x0,x1),y0-w/2,Math.abs(x1-x0),w);R(c,cor,x1-w/2,Math.min(y0,y1),w,Math.abs(y1-y0)+w/2)};
- tri('viveiro','agro');tri('viveiro','primaria');tri('viveiro','vila');tri('vila','vivnpc');tri('mata','mata2');tri('primaria','primaria2');tri('terreno','restinga');tri('agro','sitio');if(G.prad&&G.prad.fase!=='fim')tri('mata2','prad',3,'#B89A60');
+ tri('viveiro','agro');tri('viveiro','primaria');tri('viveiro','vila');tri('vila','vivnpc');tri('mata','mata2');tri('primaria','primaria2');tri('terreno','restinga');tri('agro','sitio');for(const [a,b] of RG_TRI)tri(a,b);if(G.prad&&G.prad.fase!=='fim')tri('mata2','prad',3,'#B89A60');
  for(let y=64;y<78;y+=6)R(c,'#E8D8A0',177,y,2,3);
  c.font='8px Silkscreen, monospace';c.textAlign='center';
  for(const [z,[x,y]] of Object.entries(MAPA_POS)){if(z==='prad'&&!(G.prad&&G.prad.fase!=='fim'))continue;const ab=(!ZONAS[z]||zonaAberta(z))&&!(z==='agro'&&!G.agro.comprado),aqui=z===scene.nome||((scene.nome==='casa'||scene.nome==='galpaoint')&&z==='viveiro');
@@ -40,16 +41,16 @@ desenhaRegiao=function(c,t){c.imageSmoothingEnabled=false;R(c,'#33582E',0,0,RG_W
   if(aqui){c.strokeStyle=Math.floor(t*3)%2?'#FFFFFF':'#F2C230';c.lineWidth=2;c.strokeRect(x-3,y-3,38,30)}
   const n=(RG_NOME[z]||nomeCena(z)).toUpperCase(),w=Math.ceil(c.measureText(n).width),lx=Math.max(1,Math.min(RG_W-w-2,Math.round(x+16-w/2)));c.textAlign='left';c.fillStyle='rgba(26,42,24,.72)';c.fillRect(lx-2,y+28,w+4,9);c.fillStyle=ab?'#FFF4D6':'#A8B0A0';c.fillText(n,lx,y+35)}
  // a faixa das matas que você plantou
- const y0=RG_H-4;R(c,'#264A24',0,212,RG_W,RG_H-212);for(let x=0;x<RG_W;x+=2)R(c,'#264A24',x,210+Math.round(Math.sin(x*.05)*2),2,4);
+ const y0=RG_H-4;R(c,'#264A24',0,RG_FX,RG_W,RG_H-RG_FX);for(let x=0;x<RG_W;x+=2)R(c,'#264A24',x,RG_FX-2+Math.round(Math.sin(x*.05)*2),2,4);
  const L=(G.matas||[]).slice(-8);c.textAlign='left';
- if(!L.length){c.fillStyle='#A8C090';c.fillText('AS MATAS QUE VOCÊ PLANTAR VÃO CRESCER AQUI',58,240);return}
- c.fillStyle='#FFF4D6';c.fillText(L.length>1?'SUAS MATAS':'SUA MATA',6,222);
+ if(!L.length){c.fillStyle='#A8C090';c.fillText('AS MATAS QUE VOCÊ PLANTAR VÃO CRESCER AQUI',58,RG_FX+28);return}
+ c.fillStyle='#FFF4D6';c.fillText(L.length>1?'SUAS MATAS':'SUA MATA',6,RG_FX+10);
  L.forEach((M,i)=>{const x=6+i*44,A=mtArvs(M).sort((a,b)=>b.a-a.a),aq=scene.nome==='bosque'&&G.mataSel===M.id;for(let k=0;k<7;k++){const a=A[Math.floor(k*A.length/7)];if(!a)continue;const h=Math.max(2,Math.min(17,Math.round(a.a*.95)));rgArv(c,x+3+((k*15)%35),y0-8+(k%3)*2,h,(FOLHA[a.sp]||['','#4E9A3C'])[1])}
   if(typeof chgTem==='function'&&chgTem(M)){const b=Math.floor(t*3)%2;R(c,'#F2C230',x+32,y0-32-b,2,5);R(c,'#F2C230',x+32,y0-26-b,2,2)}
   if(aq){c.strokeStyle='#FFFFFF';c.lineWidth=1;c.strokeRect(x-1.5,y0-29.5,42,32)}})};
 {const a0=abrirMapa;abrirMapa=function(...a){a0(...a);const cv=document.getElementById('mapc');if(!cv||mapaTab!=='regiao')return;cv.height=RG_H;cv.getContext('2d').imageSmoothingEnabled=false;cv.style.cursor='pointer';
  cv.onclick=e=>{const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*RG_W,y=(e.clientY-b.top)/b.height*RG_H;let alvo=null;
-  if(y>208){const L=(G.matas||[]).slice(-8),M=L[Math.floor((x-6)/44)];if(M)alvo=document.querySelector(`#sheet [data-mt="${M.id}"]`)}
+  if(y>RG_FX-4){const L=(G.matas||[]).slice(-8),M=L[Math.floor((x-6)/44)];if(M)alvo=document.querySelector(`#sheet [data-mt="${M.id}"]`)}
   else for(const z in MAPA_POS){const [a,d]=MAPA_POS[z];if(x>a-4&&x<a+36&&y>d-4&&y<d+38)alvo=document.querySelector(`#sheet [data-fn=ir][data-z="${z}"]`)}
   alvo=alvo&&(alvo.closest('.card,.mtit2'));if(alvo){alvo.scrollIntoView({block:'center',behavior:'smooth'});alvo.classList.add('rgbrilha');setTimeout(()=>alvo.classList.remove('rgbrilha'),1600)}}}}
 {const st=document.createElement('style');st.textContent='.rgbrilha{outline:3px solid #F2C230;outline-offset:1px}';document.head.appendChild(st)}
