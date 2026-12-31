@@ -106,5 +106,5 @@ Precisa do OK do Paulo. Depois do merge na main, falta a rota `/radar/*` no Work
   em inglês (`areaPadrao`); em português continua Brasil. Link: `?lang=en&r=mundo`.
 - Editais em `mundo`: os do `../mapa-editais/editais.json` (em português) mais todas as chamadas do `internacional.json`.
 - Aba Mapa em `mundo` mostra o mapa do Brasil; em inglês ele abre na versão em inglês (`../mapa-editais/en.html`).
-- Os .js ganharam data no nome (`comum-20261226.js`, `inicio-20261226.js`, `radar-20261226b.js`). Apague `comum.js`,
-  `inicio.js` e `radar-20261223b.js` um dia depois de publicar.
+- Os .js ganharam data no nome (`comum-20261226.js`, `inicio-20261226.js`, `radar-20261226b.js`). Os antigos
+  (`comum.js`, `inicio.js`, `radar-20261223b.js`, `radar-20261226.js`) foram apagados na limpeza de 31/12/2026.

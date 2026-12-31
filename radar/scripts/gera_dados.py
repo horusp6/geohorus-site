@@ -3,6 +3,7 @@
 # Base: lista de fontes da GEO HORUS, guia de dados oficiais do curso e fontes testadas no plugin.
 import json, sys
 H = "2026-12-15"
+C31 = "2026-12-31"
 N = None  # não conferido (aparece com ⚠️)
 def it(id, tipo, tema, areas, nome, quem, texto, como, link, conf, nome_en=None, quem_en=None, texto_en=None, como_en=None, pais=None, status=None, aviso=None, aviso_en=None):
     d = dict(id=id, tipo=tipo, tema=tema, areas=areas, nome=nome, quem=quem, texto=texto, como=como, link=link, conferido=conf)
@@ -80,10 +81,11 @@ L += [
     "Limites de países, regiões NUTS, municípios (LAU) e grade estatística da Europa, prontos para o SIG.",
     "Página Geodata: escolha o tema, a escala e o formato.","https://ec.europa.eu/eurostat/web/gisco/geodata",H,
     quem_en="European Commission (Eurostat)",texto_en="Country, NUTS region and municipality (LAU) boundaries and statistical grids for Europe.", como_en="Geodata page: choose theme, scale and format.", pais="ue"),
- it("inspire","dados","base",EU,"Geoportal INSPIRE","Comissão Europeia",
-    "Catálogo dos dados espaciais oficiais de todos os países da UE, no padrão comum INSPIRE.",
-    "Busque por país e tema.","https://inspire-geoportal.ec.europa.eu/",N,
-    quem_en="European Commission",texto_en="Catalogue of official spatial data from every EU country, in the common INSPIRE standard.", como_en="Search by country and theme.", pais="ue"),
+ it("inspire","dados","base",EU,"Portal Europeu de Dados (antigo Geoportal INSPIRE)","Comissão Europeia",
+    "Catálogo dos dados abertos oficiais dos países da UE. Desde julho de 2026 é também a entrada dos dados espaciais que ficavam no Geoportal INSPIRE, já desligado.",
+    "Busque pelo tema e filtre por país e formato.","https://data.europa.eu/en",C31,
+    nome_en="European Data Portal (former INSPIRE Geoportal)",
+    quem_en="European Commission",texto_en="Catalogue of official open data from EU countries. Since July 2026 it is also the entry point for the spatial data of the INSPIRE Geoportal, now switched off.", como_en="Search by theme, then filter by country and format.", pais="ue"),
  it("dgt-dados","dados","base",EU,"DGT: dados abertos","Direção-Geral do Território (Portugal)",
     "Limites administrativos oficiais (CAOP), Carta de Uso e Ocupação do Solo (COS) e cartografia de Portugal.",
     "Página de dados abertos da DGT.","https://www.dgterritorio.gov.pt/dados-abertos",H,
@@ -94,7 +96,7 @@ L += [
     quem_en="Directorate-General for Territory (Portugal)",texto_en="Portugal's national register of geographic data and services.", como_en="Search by theme or agency.", pais="pt"),
  it("cnig","dados","base",EU,"CNIG: Centro de Descargas","Instituto Geográfico Nacional (Espanha)",
     "Mapas topográficos, ortofotos, modelos de elevação e LiDAR de toda a Espanha, grátis.",
-    "Escolha o produto e a folha.","https://centrodedescargas.cnig.es/CentroDescargas/",N,
+    "Escolha o produto e a folha.","https://centrodedescargas.cnig.es/CentroDescargas/",C31,
     quem_en="National Geographic Institute (Spain)",texto_en="Topographic maps, orthophotos, elevation models and LiDAR for all of Spain.", como_en="Choose product and map sheet.", pais="es"),
  it("idee","dados","base",EU,"IDEE","Infraestrutura de Dados Espaciais de Espanha",
     "Portal que reúne os serviços de mapa oficiais da Espanha (nacionais e regionais).",
@@ -137,7 +139,7 @@ L += [
     texto_en="Global 30 m elevation model (GLO-30), usually better than SRTM. Europe also has a 10 m version (EEA-10).", como_en="Download via Copernicus Data Space (GLO-30 is open).", pais="ue"),
  it("anadem","dados","relevo",BR,"ANADEM","ANA e UFRGS",
     "Modelo digital de terreno de 30 m para a América do Sul, tirando o efeito da vegetação. Bom para drenagem e APP.",
-    "Página do projeto na UFRGS.","https://www.ufrgs.br/hge/anadem-modelo-digital-de-terreno-mdt/",N,
+    "Página do projeto na UFRGS.","https://www.ufrgs.br/hge/anadem-modelo-digital-de-terreno-mdt/",C31,
     quem_en="ANA and UFRGS",texto_en="30 m digital terrain model for South America with vegetation removed.", como_en="Project page at UFRGS."),
  it("opentopo","dados","relevo",AM,"OpenTopography","Universidade da Califórnia em San Diego e parceiros (EUA)",
     "Recorte de SRTM, Copernicus DEM e outros modelos pela área desenhada, e nuvens de LiDAR públicas.",
@@ -172,9 +174,8 @@ L += [
     quem_en="European Space Agency (ESA)",texto_en="Global 10 m land cover map (2020 and 2021), 11 classes.", como_en="Viewer and tile download.", pais="mundo"),
  it("clms","dados","cobertura",EU,"Copernicus Land Monitoring Service","Agência Europeia do Ambiente (EEA)",
     "CORINE Land Cover, camadas de alta resolução (árvores, pastagem, água), Urban Atlas e zonas ripárias.",
-    "Cadastro grátis para baixar.","https://land.copernicus.eu/",N,
-    quem_en="European Environment Agency (EEA)",texto_en="CORINE Land Cover, high-resolution layers (tree cover, grassland, water), Urban Atlas and riparian zones.", como_en="Free account to download.", pais="ue",
-    aviso="Site fora do ar na nossa verificação de 15/12.", aviso_en="Site was down at our check on 15/12."),
+    "Cadastro grátis para baixar.","https://land.copernicus.eu/",C31,
+    quem_en="European Environment Agency (EEA)",texto_en="CORINE Land Cover, high-resolution layers (tree cover, grassland, water), Urban Atlas and riparian zones.", como_en="Free account to download.", pais="ue"),
 ]
 # ---------------- FOGO E DESASTRES ----------------
 L += [
@@ -270,19 +271,21 @@ L += [
 L += [
  it("sicar","dados","fundiario",BR,"SICAR: consulta pública e downloads","Serviço Florestal Brasileiro",
     "Imóveis do CAR por município (área do imóvel, APP, Reserva Legal, vegetação) e demonstrativo de cada recibo.",
-    "Escolha estado e município; o link chega por e-mail.","https://consultapublica.car.gov.br/publico/imoveis/index",N,
-    quem_en="Brazilian Forest Service",texto_en="Rural registry (CAR) properties per municipality, with riparian areas and legal reserves.", como_en="Pick state and municipality; the link is e-mailed."),
+    "Filtre por estado e município no mapa e baixe os dados. É a plataforma nova do governo, de maio de 2026.","https://consulta.car.gov.br/",N,
+    quem_en="Brazilian Forest Service",texto_en="Rural registry (CAR) properties per municipality, with riparian areas and legal reserves.", como_en="Filter by state and municipality on the map, then download. New government platform since May 2026."),
  it("sigef","dados","fundiario",BR,"SIGEF: consulta de parcelas","Incra",
     "Parcelas certificadas, com perímetro e vértices oficiais. Base para conferir vizinho e sobreposição.",
     "Use \"Consultar parcelas\".","https://sigef.incra.gov.br/",H,
     texto_en="Certified land parcels with official boundaries.", como_en="Use \"Consultar parcelas\"."),
- it("acervo-incra","dados","fundiario",BR,"Acervo Fundiário do Incra","Incra",
-    "Shapefiles por estado de imóveis certificados (SIGEF e SNCI), assentamentos e quilombos.",
-    "Escolha o estado e a camada.","https://acervofundiario.incra.gov.br/",N,
-    texto_en="State shapefiles of certified properties, settlements and quilombola territories.", como_en="Pick state and layer."),
+ it("acervo-incra","dados","fundiario",BR,"Geoportal do Incra (antigo Acervo Fundiário)","Incra",
+    "Mapa e download das parcelas certificadas no SIGEF em todo o Brasil. O endereço antigo, do Acervo Fundiário, saiu do ar.",
+    "Abra \"Conjunto de Dados\" e escolha a camada do SIGEF.","https://geoportal.incra.gov.br/",C31,
+    nome_en="Incra Geoportal (former Acervo Fundiário)",
+    texto_en="Map and download of all certified land parcels (SIGEF) in Brazil. The old Acervo Fundiário address is offline.", como_en="Open \"Conjunto de Dados\" (datasets) and pick the SIGEF layer.",
+    aviso="Em 31/12/2026 só a camada do SIGEF estava publicada. SNCI, assentamentos e quilombos ainda não.", aviso_en="On 31 Dec 2026 only the SIGEF layer was published. SNCI, settlements and quilombola territories were not there yet."),
  it("ibama-embargos","dados","fundiario",BR,"Ibama: áreas embargadas","Ibama",
     "Áreas embargadas e autos de infração em dados abertos. Embargo trava crédito rural.",
-    "Portal de dados abertos do Ibama.","https://dadosabertos.ibama.gov.br/",N,
+    "Portal de dados abertos do Ibama.","https://dadosabertos.ibama.gov.br/",C31,
     texto_en="Embargoed areas and environmental fines as open data.", como_en="Ibama open data portal."),
 ]
 # ---------------- CIDADES E CENSO (entrou em 16/12/2026, post do IBGE) ----------------
@@ -322,7 +325,7 @@ L += [
 L += [
  it("inmet","dados","clima",BR,"INMET: BDMEP","Instituto Nacional de Meteorologia",
     "Dados históricos diários e horários das estações do INMET e normais climatológicas 1991-2020.",
-    "Escolha a estação e o período.","https://bdmep.inmet.gov.br/",N,
+    "Escolha a estação e o período.","https://bdmep.inmet.gov.br/",C31,
     quem_en="National Institute of Meteorology",texto_en="Historical daily and hourly station data and 1991-2020 climate normals.", como_en="Pick station and period."),
  it("nasa-power","dados","clima",AM,"NASA POWER","NASA",
     "Chuva, temperatura, radiação e vento diários para qualquer ponto do mundo desde 1981, sem cadastro.",
@@ -361,6 +364,6 @@ TEMAS = {
 PAISES = {"ue":["União Europeia","European Union"], "mundo":["Mundo todo","Worldwide"], "pt":["Portugal","Portugal"], "es":["Espanha","Spain"]}
 saida = {
  "_como_editar": "Ferramentas GIS gratuitas e onde baixar dados abertos (aba 'Dados e ferramentas' do Radar). Lista-mãe = base GEO HORUS de fontes; aqui fica só o recorte 'onde baixar'. Só link oficial (governo, universidade, organismo internacional, agência espacial ou projeto aberto reconhecido). 'conferido' = data em que o link abriu; null = não conferido (a página mostra ⚠️). 'areas' = br/eu; 'pais' (Europa) = ue/pt/es. status 'em_breve' = sem link ainda. Gerado por scripts/gera_dados.py.",
- "atualizado": "2026-12-25", "temas": TEMAS, "paises": PAISES, "itens": L}
+ "atualizado": "2026-12-31", "temas": TEMAS, "paises": PAISES, "itens": L}
 json.dump(saida, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(len(L), "itens;", sum(1 for x in L if "br" in x["areas"]), "BR;", sum(1 for x in L if "eu" in x["areas"]), "EU;", sum(1 for x in L if x["conferido"] is None and x.get("status")!="em_breve"), "sem conferir")

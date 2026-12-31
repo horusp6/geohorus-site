@@ -35,7 +35,7 @@ O Paulo cria as contas e cola as chaves; elas nunca entram no repositório nem n
    o DMARC vem do `_dmarc.geohorus.com`). Remetente verificado: `editais@alertas.geohorus.com`. O domínio principal fica com o
    Zoho (MX/SPF), por isso o envio usa o subdomínio. Falta só criar a chave de API (SMTP & API → API keys) na hora do passo 3.
 2. **Turnstile** (FEITO 25/12/2026): widget "Alerta de editais", domínio `geohorus.com`, modo "Managed". A *site key*
-   (pública) já está no `app-20261225.js`; a *secret key* fica no painel da Cloudflare e o Paulo cola no passo 3.
+   (pública) já está no `app-20261226b.js`; a *secret key* fica no painel da Cloudflare e o Paulo cola no passo 3.
 3. No Predator, nesta pasta:
    ```
    npx wrangler login
