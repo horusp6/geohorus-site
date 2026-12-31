@@ -340,9 +340,8 @@
    "nome": "Edital IEF nº 05/2026 · Projeto Rio Doce Mais Vida, Polo Mariana (MG)",
    "curto": "Rio Doce Mais Vida (IEF-MG)",
    "financiador": "IEF-MG (Governo de Minas), com recursos do Acordo de Reparação do Rio Doce",
-   "status": "aberto",
-   "prazo": "2026-12-23",
-   "prazo_txt": "propostas de 10/12 a 23/12/2026, pelo SEI (peticionamento \"Edital IEF 05/2026 – RESTAMB\")",
+   "status": "acompanhar",
+   "prazo_txt": "encerrado em 23/12/2026 (era: propostas de 10/12 a 23/12/2026, pelo SEI, peticionamento \"Edital IEF 05/2026 – RESTAMB\")",
    "valor": "até R$ 64,6 milhões em contrato de gestão de 5 anos",
    "quem": "Entidade privada sem fins lucrativos (precisa se qualificar como Organização Social em MG antes de assinar o contrato)",
    "publico": [
@@ -354,7 +353,7 @@
    },
    "link": "https://www.ief.mg.gov.br/edital-ief-05/2026-polo-mariana-projeto-rio-doce-mais-vida",
    "fonte": "IEF-MG (página do edital e Anexo I, Termo de Referência)",
-   "conferido": "2026-12-15"
+   "conferido": "2026-12-31"
   },
   {
    "id": "riodocepart",
@@ -1642,9 +1641,8 @@
    "financiador": "Secretaria de Estado da Cultura do Maranhão (Secma), recursos da PNAB",
    "fonte": "Portal de editais do Governo do Maranhão (ma.gov.br), página do edital",
    "link": "https://www.ma.gov.br/todos-os-editais/331d5fa2-fbbb-45de-9803-bac03a87d6a1",
-   "status": "aberto",
-   "prazo": "2026-12-28",
-   "prazo_txt": "inscrições de 04/12 a 28/12/2026, 18h, pela plataforma Prosas da Secma",
+   "status": "acompanhar",
+   "prazo_txt": "prazo venceu em 28/12/2026 (era: inscrições de 04/12 a 28/12/2026, 18h, pela plataforma Prosas da Secma)",
    "onde": {
     "ufs": [
      "MA"

@@ -50,7 +50,9 @@ GH.listarMapas = function (prontos, padrao) {
     else gerais.push(p);
   }
   if (gerais.length) l.unshift({ tipo: 'geral', fontes: gerais, est: { titulo: gerais.length === 1 ? (GH.tracoVetor(gerais[0].f.id, padrao) || gerais[0].f).nome : 'Mapa da área', norma: GH.normaTracos(padrao) } });
-  // dois mapas com o mesmo título (ex.: NDVI de dois satélites) ganham o satélite no subtítulo, que já vem da fonte
+  // dois mapas com o mesmo título (ex.: NDVI de dois satélites, ou Copernicus e TOPODATA) ganham o nome curto da fonte no nome do cartão e do arquivo
+  const vezes = {}; l.forEach(m => { vezes[m.est.titulo] = (vezes[m.est.titulo] || 0) + 1; });
+  l.forEach(m => { if (vezes[m.est.titulo] > 1 && m.f) m.sufixo = T(m.f.nome).split(/[:(]/)[0].trim(); });
   return l;
 };
 
@@ -669,6 +671,8 @@ GH.prepararFolha = async function (area, folha, sinal, lay) { // quadro e entorn
   Q.mascara = g => GH.mascaraArea(g, area, proj4(GH.defCrs(4326), g.def)); return Q;
 };
 GH.fazerMapa = async function (Q, area, m, zip, op, sinal) {
+  // Preto e branco: a rampa colorida de altitude vira cinza com o mesmo tom nas pontas (verde escuro e marrom); usa uma rampa de cinza do claro (baixo) ao escuro (alto)
+  if (layoutDe(op.layout).S.cinza && m.est && m.est.cores && (m.est.tipo === 'relevo' || m.est.tipo === 'auto')) m = { ...m, est: { ...m.est, cores: GH.PALETAS.cinzas.cores } };
   const cv = document.createElement('canvas'); cv.width = Q.w; cv.height = Q.h; const cx = cv.getContext('2d'), extras = [], pd = op.padrao, E = op.estilos || {}; let legenda = [];
   // fundo escolhido pela pessoa; se faltar (servidor fora), cai no relevo cinza ou no branco
   const F = op.fundo || GH.FUNDO_PADRAO, det = { ...GH.FUNDO_PADRAO.det, ...(F.det || {}) }, cita = []; Q.det = det; cx.imageSmoothingQuality = 'high';
@@ -698,6 +702,6 @@ GH.fazerMapa = async function (Q, area, m, zip, op, sinal) {
     A.minis.forEach((x, i) => { const w = 480 / c - 6, h = 360 / r - 6, s = Math.min(w / x.width, h / x.height); gx.drawImage(x, (i % c) * 480 / c + 3, Math.floor(i / c) * 360 / r + 3, x.width * s, x.height * s); });
     return { pdf, miniatura: g.toDataURL('image/jpeg', .85), titulo: T`${n} mapas da área numa folha`, escala: Q.esc, folha: Q.folha, legenda };
   }
-  return { pdf, miniatura, titulo: T(m.est.titulo), escala: Q.esc, folha: Q.folha, legenda };
+  return { pdf, miniatura, titulo: T(m.est.titulo) + (m.sufixo ? ' – ' + m.sufixo : ''), escala: Q.esc, folha: Q.folha, legenda };
 };
 }

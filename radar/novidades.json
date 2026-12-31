@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-29T17:22Z",
+ "atualizado": "2026-12-31T12:00Z",
  "_aviso": "Gerado pelo robô radar/scripts/atualizar_radar.py. Não editar à mão: para tirar um item, use 'ocultar' em fontes.json.",
  "temas": {
   "restauracao": "Restauração",
@@ -18,6 +18,45 @@
   "desmatamento": "Deforestation and fire"
  },
  "noticias": [
+  {
+   "titulo": "Counting Down to 2027: One",
+   "link": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-one/",
+   "data": "2026-12-31",
+   "fonte": "nasa-earth",
+   "fonte_nome": "NASA Earth",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "na"
+  },
+  {
+   "titulo": "Secult Goiás publica erratas dos editais de Arranjos Regionais para produção e comercialização audiovisual",
+   "link": "https://goias.gov.br/cultura/secult-goias-publica-erratas-dos-editais-de-arranjos-regionais-para-producao-e-comercializacao-audiovisual/",
+   "data": "2026-12-30",
+   "fonte": "secult-go",
+   "fonte_nome": "Secult Goiás",
+   "temas": [
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
+   "area": "br"
+  },
+  {
+   "titulo": "FAPERJ lança 4ª edição de edital de apoio à mobilidade de pesquisadores de regiões em conflito",
+   "link": "https://www.faperj.br/?id=1182.7.0",
+   "data": "2026-12-30",
+   "fonte": "faperj",
+   "fonte_nome": "Faperj (Rio de Janeiro)",
+   "temas": [
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
+   "area": "br"
+  },
   {
    "titulo": "Quem perde quando uma floresta pública vira fumaça?",
    "link": "https://oeco.org.br/analises/quem-perde-quando-uma-floresta-publica-vira-fumaca/",
@@ -43,32 +82,6 @@
    "regiao": false,
    "chamada": false,
    "area": "na"
-  },
-  {
-   "titulo": "FTEs - Categoria 21 - Atividades sujeitas a controle e fiscalização ambiental não relacionadas no Anexo VIII da Lei nº 6.938/1981 - 21-82: Empreendimento agropecuário - exclusivo para licenciamento fe…",
-   "link": "https://www.gov.br/ibama/pt-br/servicos/cadastros/ctf/ctf-app/ftes/lista-de-todas-as-ftes/ftes-categoria-21-atividades-sujeitas-a-controle-e-fiscalizacao-ambiental-nao-relacionadas-no-anexo-viii-da-lei-no-6-938-1981-21-82-empreendimento-agropecuario-exclusivo-para-licenciamento-federal",
-   "data": "2026-12-29",
-   "fonte": "ibama",
-   "fonte_nome": "Ibama",
-   "temas": [
-    "terra"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "br"
-  },
-  {
-   "titulo": "FTEs - Categoria 21 - Atividades sujeitas a controle e fiscalização ambiental não relacionadas no Anexo VIII da Lei nº 6.938/1981 - 21-81: Captura, coleta, manejo e transporte de fauna silvestre para…",
-   "link": "https://www.gov.br/ibama/pt-br/servicos/cadastros/ctf/ctf-app/ftes/lista-de-todas-as-ftes/ftes-categoria-21-atividades-sujeitas-a-controle-e-fiscalizacao-ambiental-nao-relacionadas-no-anexo-viii-da-lei-no-6-938-1981-21-81-captura-coleta-manejo-e-transporte-de-fauna-silvestre-para-fins-de-licenciamento-ambiental-exclusiva-para-licenciamento",
-   "data": "2026-12-29",
-   "fonte": "ibama",
-   "fonte_nome": "Ibama",
-   "temas": [
-    "terra"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "br"
   },
   {
    "titulo": "Counting Down to 2027: Three",
@@ -834,43 +847,6 @@
    "chamada": false
   },
   {
-   "titulo": "IIS lança programa para levar a restauração ecológica à larga escala no Brasil",
-   "link": "https://oeco.org.br/reportagens/iis-lanca-programa-para-levar-a-restauracao-ecologica-a-larga-escala-no-brasil/",
-   "data": "2026-12-04",
-   "fonte": "oeco",
-   "fonte_nome": "((o))eco",
-   "temas": [
-    "restauracao"
-   ],
-   "regiao": false,
-   "chamada": false
-  },
-  {
-   "titulo": "Garantir os direitos territoriais dos povos afrodescendentes pode proteger as florestas da América Latina",
-   "link": "https://www.wribrasil.org.br/noticias/garantir-os-direitos-territoriais-dos-povos-afrodescendentes-pode-proteger-florestas-da",
-   "data": "2026-12-04",
-   "fonte": "wri",
-   "fonte_nome": "WRI Brasil",
-   "temas": [
-    "terra",
-    "geo"
-   ],
-   "regiao": false,
-   "chamada": false
-  },
-  {
-   "titulo": "Com 35% da flora sob ameaça de extinção, Cerrado precisa de novas estratégias de conservação",
-   "link": "https://oeco.org.br/reportagens/com-35-da-flora-sob-ameaca-de-extincao-cerrado-precisa-de-novas-estrategias-de-conservacao/",
-   "data": "2026-12-04",
-   "fonte": "oeco",
-   "fonte_nome": "((o))eco",
-   "temas": [
-    "desmatamento"
-   ],
-   "regiao": false,
-   "chamada": false
-  },
-  {
    "titulo": "Coleção 4 do MapBiomas Solo traz dados atualizados sobre os solos brasileiros",
    "link": "https://brasil.mapbiomas.org/colecao-4-do-mapbiomas-solo-traz-dados-atualizados-sobre-os-solos-brasileiros/",
    "data": "2026-12-04",
@@ -897,18 +873,6 @@
    "area": "eu"
   },
   {
-   "titulo": "Brigadistas do ICMBio viajam do Rio de Janeiro ao Pará para reforçar combate ao fogo",
-   "link": "https://oeco.org.br/salada-verde/brigadistas-do-icmbio-viajam-do-rio-de-janeiro-ao-para-para-reforcar-combate-ao-fogo/",
-   "data": "2026-12-04",
-   "fonte": "oeco",
-   "fonte_nome": "((o))eco",
-   "temas": [
-    "desmatamento"
-   ],
-   "regiao": false,
-   "chamada": false
-  },
-  {
    "titulo": "10 unusual sights captured by NOAA’s GOES-R satellites",
    "link": "https://www.noaa.gov/news/10-unusual-sights-captured-by-noaas-goes-r-series-satellites-ext",
    "data": "2026-12-04",
@@ -933,19 +897,6 @@
    "regiao": false,
    "chamada": false,
    "area": "na"
-  },
-  {
-   "titulo": "FAPERJ lança edital de Pós-Doutorado Sênior 2026 com bolsas para pesquisadores experientes",
-   "link": "https://www.faperj.br/?id=1167.7.4",
-   "data": "2026-12-03",
-   "fonte": "faperj",
-   "fonte_nome": "Faperj (Rio de Janeiro)",
-   "temas": [
-    "editais"
-   ],
-   "regiao": false,
-   "chamada": true,
-   "area": "br"
   },
   {
    "titulo": "NOAA advances the future of fire detection",
@@ -1014,6 +965,19 @@
    "area": "br"
   },
   {
+   "titulo": "Pacto realiza capacitação de Regeneração Natural Assistida na região Nordeste",
+   "link": "https://pactomataatlantica.org.br/pacto-realiza-capacitacao-de-regeneracao-natural-assistida-na-regiao-nordeste/",
+   "data": "2026-11-25",
+   "fonte": "pacto",
+   "fonte_nome": "Pacto pela Restauração da Mata Atlântica",
+   "temas": [
+    "restauracao"
+   ],
+   "regiao": true,
+   "chamada": false,
+   "area": "br"
+  },
+  {
    "titulo": "Hurricane season wrap-up: El Nino fueled record number of Pacific storms but calmed Atlantic",
    "link": "https://www.noaa.gov/news-release/hurricane-season-wrap-up-el-nino-fueled-record-number-of-pacific-storms-but-calmed-atlantic",
    "data": "2026-11-24",
@@ -1025,6 +989,20 @@
    "regiao": false,
    "chamada": false,
    "area": "na"
+  },
+  {
+   "titulo": "Florestas que geram valor: painel debate CRA, certificação e serviços ecossistêmicos no III Seminário de Incentivos Econômicos para a Conservação da Natureza",
+   "link": "https://observatorioflorestal.org.br/florestas-que-geram-valor-painel-debate-cra-certificacao-e-servicos-ecossistemicos-no-iii-seminario-de-incentivos-economicos-para-a-conservacao-da-natureza/",
+   "data": "2026-11-19",
+   "fonte": "ocf",
+   "fonte_nome": "Observatório do Código Florestal",
+   "temas": [
+    "restauracao",
+    "car"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "New Copernicus Catalogue CSV interface",
@@ -1067,6 +1045,20 @@
   }
  ],
  "editais_para_conferir": [
+  {
+   "titulo": "FAPERJ lança 4ª edição de edital de apoio à mobilidade de pesquisadores de regiões em conflito",
+   "link": "https://www.faperj.br/?id=1182.7.0",
+   "data": "2026-12-30",
+   "fonte_nome": "Faperj (Rio de Janeiro)",
+   "visto_em": "2026-12-31"
+  },
+  {
+   "titulo": "Secult Goiás publica erratas dos editais de Arranjos Regionais para produção e comercialização audiovisual",
+   "link": "https://goias.gov.br/cultura/secult-goias-publica-erratas-dos-editais-de-arranjos-regionais-para-producao-e-comercializacao-audiovisual/",
+   "data": "2026-12-30",
+   "fonte_nome": "Secult Goiás",
+   "visto_em": "2026-12-30"
+  },
   {
    "titulo": "Finep lança edital de R$ 50 milhões para cooperativas de reciclagem",
    "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/finep-lanca-edital-de-r-50-milhoes-para-cooperativas-de-reciclagem",
@@ -1167,20 +1159,6 @@
   }
  ],
  "videos": [
-  {
-   "titulo": "NASA: Best of 2026",
-   "link": "https://www.youtube.com/watch?v=blvm-NcYuoA",
-   "data": "2026-12-22",
-   "fonte": "yt-nasa",
-   "fonte_nome": "NASA",
-   "temas": [
-    "restauracao"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "na",
-   "video_id": "blvm-NcYuoA"
-  },
   {
    "titulo": "Podcast Prosa Rural - Imagens aéreas para redesenho de agroecossistemas",
    "link": "https://www.youtube.com/watch?v=tCW5pT7yzUU",
@@ -1509,7 +1487,11 @@
   },
   {
    "fonte": "ibama",
-   "itens": 2
+   "itens": 0
+  },
+  {
+   "fonte": "fapeal",
+   "itens": 1
   },
   {
    "fonte": "funbio",
@@ -1529,7 +1511,7 @@
   },
   {
    "fonte": "oeco",
-   "itens": 2
+   "itens": 1
   },
   {
    "fonte": "esa",
@@ -1553,11 +1535,11 @@
   },
   {
    "fonte": "nasa-earth",
-   "itens": 2
+   "itens": 3
   },
   {
    "fonte": "nasa",
-   "itens": 1
+   "itens": 0
   },
   {
    "fonte": "noaa",
@@ -1576,6 +1558,26 @@
    "itens": 0
   },
   {
+   "fonte": "fapesb",
+   "itens": 0
+  },
+  {
+   "fonte": "sema-ba",
+   "itens": 0
+  },
+  {
+   "fonte": "secult-ba",
+   "itens": 0
+  },
+  {
+   "fonte": "semas-pe",
+   "itens": 0
+  },
+  {
+   "fonte": "sas-pe",
+   "itens": 0
+  },
+  {
    "fonte": "sudema-pb",
    "itens": 0
   },
@@ -1585,10 +1587,6 @@
   },
   {
    "fonte": "sasc-pi",
-   "itens": 0
-  },
-  {
-   "fonte": "fapema",
    "itens": 0
   },
   {
@@ -1613,7 +1611,7 @@
   },
   {
    "fonte": "secult-go",
-   "itens": 0
+   "itens": 1
   },
   {
    "fonte": "social-go",
@@ -1645,7 +1643,7 @@
   },
   {
    "fonte": "faperj",
-   "itens": 0
+   "itens": 1
   },
   {
    "fonte": "cultura-rj",
@@ -1680,10 +1678,6 @@
    "itens": 0
   },
   {
-   "fonte": "fas",
-   "itens": 0
-  },
-  {
    "fonte": "yt-mapbiomas",
    "itens": 8
   },
@@ -1709,32 +1703,12 @@
   },
   {
    "fonte": "yt-nasa",
-   "itens": 1
+   "itens": 0
   }
  ],
  "fontes_erro": [
   {
-   "fonte": "fapeal",
-   "motivo": "URLError: <urlopen error timed out>"
-  },
-  {
-   "fonte": "fapesb",
-   "motivo": "URLError: <urlopen error timed out>"
-  },
-  {
-   "fonte": "sema-ba",
-   "motivo": "URLError: <urlopen error timed out>"
-  },
-  {
-   "fonte": "secult-ba",
-   "motivo": "URLError: <urlopen error timed out>"
-  },
-  {
-   "fonte": "semas-pe",
-   "motivo": "URLError: <urlopen error timed out>"
-  },
-  {
-   "fonte": "sas-pe",
+   "fonte": "fapema",
    "motivo": "URLError: <urlopen error timed out>"
   },
   {
@@ -1756,6 +1730,10 @@
   {
    "fonte": "cultura-pr",
    "motivo": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)>"
+  },
+  {
+   "fonte": "fas",
+   "motivo": "HTTPError: HTTP Error 403: Forbidden"
   }
  ]
 }
