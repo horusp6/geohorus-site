@@ -4,9 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- Segurança: a página só roda o próprio olimpiadas.js e só lê o próprio dados.json. Nenhum rastreador. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Painel das Olimpíadas do Conhecimento · protótipo GEO HORUS</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAYFBMVEXlFipmDxTiGyKnERycFRphEBLjHCPvHiVlERJXEBGfFRqyFxwwCAh/AH8AAABvExSPFRnrHSSrGBxYERH/AADRGyF+AAFVAACuAACUFRnwHSVuERNuEROXFBntHSSYFRmrcALdAAAAIHRSTlMUJWUYnFap96zWc9YJAgD8/fz9+wH8AwMDz5BwilHSL00wzggAAAHMSURBVHja7ZXbcqMwEER1MzdnRwLGQoDB//+XGUlgg42zm/CSqmUeoKhSHzWDpmGws9gBOAAH4AD8JsCJA6Bt/l2DiIz5nVkXAHnuEQC2aexflI6UiIBBzbqxjA7qus76U7BgHc6LI3WhZtLfGi9lQpA6LSOAE0BTZT33S5rAsFAoeBhytC+4IEzGsZxrjE3MJoLWRg2eYS04EKana9jb+jtLEpKkabkoEQANvwO0Ma26ubClMJo3tondvYn0QlWua2QRELowA4xnSDJ/NvU1fqhboaqq2iCI6RwEgl4QquqsVGW0vp74oFp69vUMSDvA+0Hi+RJggsTUC+IrIE0kuwM+gGcrQlDUekW4rAmd9AZmB9Sp/sWC/sqCAMSnWeDXTYBeASZCxwCfh6mZEA+CrrctJIJU+DqNNiIeAFNvWAhqOlub4+wRH72aCaZ+WPD6cyKiGvFtHngEHZw2ShaAVikZhkku1ZuBEs790C6boAr5Jw7kk/pNIvnZ4UUEEOHK40A5+41Io7XD1ITeE+23MxEd3EITMvg67d6HqiMP9A4c7E9T2UFR5fmeWJegdIY7AJTe7S4H9Pay5bv+TAhyADz+zgfgAByA/wXwCY6w5hAX+LGRAAAAAElFTkSuQmCC">
+<meta property="og:title" content="Painel das Olimpíadas do Conhecimento · protótipo GEO HORUS">
+<meta property="og:description" content="Medalhas da OBMEP e da OBI de 2019 a 2026 reunidas por estado, município e instituição, para comparar anos, redes e áreas do conhecimento. Protótipo.">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/horusp6/geohorus-site@main/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Medalhas da OBMEP e da OBI de 2019 a 2026 reunidas por estado, município e instituição, para comparar anos, redes e áreas do conhecimento. Protótipo.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://geohorus.com/olimpiadas/">
@@ -46,7 +53,7 @@ select,input[type=search],input[type=number]{font:14px var(--f-body);padding:7px
 .card h3{font:700 15px var(--f-head);margin:14px 0 6px}
 .sub{color:var(--muted);font-size:13px;margin:0 0 10px}
 .grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px}
-@media (max-width:860px){.grid2{grid-template-columns:1fr}}
+@media (max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
 .tiles{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
 .tile{flex:1 1 150px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .tile b{display:block;font:800 26px var(--f-head)}
@@ -233,6 +240,6 @@ ul.lista li{margin:0 0 5px}
   <p>Protótipo da GEO HORUS para teste. Os dados são das páginas públicas de cada olimpíada; confira sempre na fonte oficial.</p>
   <p>GEO HORUS · Paulo Santos Neto, geógrafo · <a href="/">geohorus.com</a> · <a href="/privacidade/">Privacidade</a></p>
 </div></footer>
-<script src="olimpiadas.js?v=20261230" defer></script>
+<script src="olimpiadas.js?v=20261231" defer></script>
 </body>
 </html>
