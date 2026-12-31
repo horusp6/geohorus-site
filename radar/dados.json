@@ -1,6 +1,6 @@
 {
  "_como_editar": "Ferramentas GIS gratuitas e onde baixar dados abertos (aba 'Dados e ferramentas' do Radar). Lista-mãe = base GEO HORUS de fontes; aqui fica só o recorte 'onde baixar'. Só link oficial (governo, universidade, organismo internacional, agência espacial ou projeto aberto reconhecido). 'conferido' = data em que o link abriu; null = não conferido (a página mostra ⚠️). 'areas' = br/eu; 'pais' (Europa) = ue/pt/es. status 'em_breve' = sem link ainda. Gerado por scripts/gera_dados.py.",
- "atualizado": "2026-12-25",
+ "atualizado": "2026-12-31",
  "temas": {
   "programas": [
    "Programas grátis",
@@ -308,16 +308,17 @@
    "areas": [
     "eu"
    ],
-   "nome": "Geoportal INSPIRE",
+   "nome": "Portal Europeu de Dados (antigo Geoportal INSPIRE)",
    "quem": "Comissão Europeia",
-   "texto": "Catálogo dos dados espaciais oficiais de todos os países da UE, no padrão comum INSPIRE.",
-   "como": "Busque por país e tema.",
-   "link": "https://inspire-geoportal.ec.europa.eu/",
-   "conferido": null,
+   "texto": "Catálogo dos dados abertos oficiais dos países da UE. Desde julho de 2026 é também a entrada dos dados espaciais que ficavam no Geoportal INSPIRE, já desligado.",
+   "como": "Busque pelo tema e filtre por país e formato.",
+   "link": "https://data.europa.eu/en",
+   "conferido": "2026-12-31",
    "pais": "ue",
+   "nome_en": "European Data Portal (former INSPIRE Geoportal)",
    "quem_en": "European Commission",
-   "texto_en": "Catalogue of official spatial data from every EU country, in the common INSPIRE standard.",
-   "como_en": "Search by country and theme."
+   "texto_en": "Catalogue of official open data from EU countries. Since July 2026 it is also the entry point for the spatial data of the INSPIRE Geoportal, now switched off.",
+   "como_en": "Search by theme, then filter by country and format."
   },
   {
    "id": "dgt-dados",
@@ -367,7 +368,7 @@
    "texto": "Mapas topográficos, ortofotos, modelos de elevação e LiDAR de toda a Espanha, grátis.",
    "como": "Escolha o produto e a folha.",
    "link": "https://centrodedescargas.cnig.es/CentroDescargas/",
-   "conferido": null,
+   "conferido": "2026-12-31",
    "pais": "es",
    "quem_en": "National Geographic Institute (Spain)",
    "texto_en": "Topographic maps, orthophotos, elevation models and LiDAR for all of Spain.",
@@ -509,7 +510,7 @@
    "texto": "Modelo digital de terreno de 30 m para a América do Sul, tirando o efeito da vegetação. Bom para drenagem e APP.",
    "como": "Página do projeto na UFRGS.",
    "link": "https://www.ufrgs.br/hge/anadem-modelo-digital-de-terreno-mdt/",
-   "conferido": null,
+   "conferido": "2026-12-31",
    "quem_en": "ANA and UFRGS",
    "texto_en": "30 m digital terrain model for South America with vegetation removed.",
    "como_en": "Project page at UFRGS."
@@ -648,13 +649,11 @@
    "texto": "CORINE Land Cover, camadas de alta resolução (árvores, pastagem, água), Urban Atlas e zonas ripárias.",
    "como": "Cadastro grátis para baixar.",
    "link": "https://land.copernicus.eu/",
-   "conferido": null,
+   "conferido": "2026-12-31",
    "pais": "ue",
-   "aviso": "Site fora do ar na nossa verificação de 15/12.",
    "quem_en": "European Environment Agency (EEA)",
    "texto_en": "CORINE Land Cover, high-resolution layers (tree cover, grassland, water), Urban Atlas and riparian zones.",
-   "como_en": "Free account to download.",
-   "aviso_en": "Site was down at our check on 15/12."
+   "como_en": "Free account to download."
   },
   {
    "id": "queimadas",
@@ -979,12 +978,12 @@
    "nome": "SICAR: consulta pública e downloads",
    "quem": "Serviço Florestal Brasileiro",
    "texto": "Imóveis do CAR por município (área do imóvel, APP, Reserva Legal, vegetação) e demonstrativo de cada recibo.",
-   "como": "Escolha estado e município; o link chega por e-mail.",
-   "link": "https://consultapublica.car.gov.br/publico/imoveis/index",
+   "como": "Filtre por estado e município no mapa e baixe os dados. É a plataforma nova do governo, de maio de 2026.",
+   "link": "https://consulta.car.gov.br/",
    "conferido": null,
    "quem_en": "Brazilian Forest Service",
    "texto_en": "Rural registry (CAR) properties per municipality, with riparian areas and legal reserves.",
-   "como_en": "Pick state and municipality; the link is e-mailed."
+   "como_en": "Filter by state and municipality on the map, then download. New government platform since May 2026."
   },
   {
    "id": "sigef",
@@ -1009,14 +1008,17 @@
    "areas": [
     "br"
    ],
-   "nome": "Acervo Fundiário do Incra",
+   "nome": "Geoportal do Incra (antigo Acervo Fundiário)",
    "quem": "Incra",
-   "texto": "Shapefiles por estado de imóveis certificados (SIGEF e SNCI), assentamentos e quilombos.",
-   "como": "Escolha o estado e a camada.",
-   "link": "https://acervofundiario.incra.gov.br/",
-   "conferido": null,
-   "texto_en": "State shapefiles of certified properties, settlements and quilombola territories.",
-   "como_en": "Pick state and layer."
+   "texto": "Mapa e download das parcelas certificadas no SIGEF em todo o Brasil. O endereço antigo, do Acervo Fundiário, saiu do ar.",
+   "como": "Abra \"Conjunto de Dados\" e escolha a camada do SIGEF.",
+   "link": "https://geoportal.incra.gov.br/",
+   "conferido": "2026-12-31",
+   "aviso": "Em 31/12/2026 só a camada do SIGEF estava publicada. SNCI, assentamentos e quilombos ainda não.",
+   "nome_en": "Incra Geoportal (former Acervo Fundiário)",
+   "texto_en": "Map and download of all certified land parcels (SIGEF) in Brazil. The old Acervo Fundiário address is offline.",
+   "como_en": "Open \"Conjunto de Dados\" (datasets) and pick the SIGEF layer.",
+   "aviso_en": "On 31 Dec 2026 only the SIGEF layer was published. SNCI, settlements and quilombola territories were not there yet."
   },
   {
    "id": "ibama-embargos",
@@ -1030,7 +1032,7 @@
    "texto": "Áreas embargadas e autos de infração em dados abertos. Embargo trava crédito rural.",
    "como": "Portal de dados abertos do Ibama.",
    "link": "https://dadosabertos.ibama.gov.br/",
-   "conferido": null,
+   "conferido": "2026-12-31",
    "texto_en": "Embargoed areas and environmental fines as open data.",
    "como_en": "Ibama open data portal."
   },
@@ -1134,7 +1136,7 @@
    "texto": "Dados históricos diários e horários das estações do INMET e normais climatológicas 1991-2020.",
    "como": "Escolha a estação e o período.",
    "link": "https://bdmep.inmet.gov.br/",
-   "conferido": null,
+   "conferido": "2026-12-31",
    "quem_en": "National Institute of Meteorology",
    "texto_en": "Historical daily and hourly station data and 1991-2020 climate normals.",
    "como_en": "Pick station and period."
