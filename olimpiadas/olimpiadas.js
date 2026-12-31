@@ -128,7 +128,7 @@
     D.reg.forEach(function (r) {
       if (!passa(r, f, true)) return;
       var uf = D.escolas[r[0]][2]; if (!por[uf]) return;
-      por[uf].push(r); var v = valor(r, f.conta); tot += v; nEsc[r[0]] = 1;
+      por[uf].push(r); var v = valor(r, f.conta); if (!f.uf || uf === f.uf) { tot += v; nEsc[r[0]] = 1; } // com estado escolhido, os números do alto são só dele
       porOl[uf][r[1]] = (porOl[uf][r[1]] || 0) + v;
     });
     var pc = $('#f-percap').checked, linhasUf = D.ufs.map(function (u) {
@@ -142,7 +142,7 @@
     var top = linhasUf[0];
     t.innerHTML = '<div class="tile"><b>' + fmt(tot) + '</b><span>' + conta + ' no período (' + f.de + '–' + f.ate + ')</span></div>' +
       '<div class="tile"><b>' + fmt(Object.keys(nEsc).length) + '</b><span>escolas com pelo menos uma medalha</span></div>' +
-      '<div class="tile"><b>' + esc(top.u.uf) + '</b><span>estado na frente ' + (pc ? 'por habitante' : 'em número') + '</span></div>';
+      (f.uf ? '<div class="tile"><b>' + (linhasUf.findIndex(function (l) { return l.u.uf === f.uf; }) + 1) + 'º</b><span>lugar de ' + esc(UFS[f.uf].nome) + ' entre os estados, ' : '<div class="tile"><b>' + esc(top.u.uf) + '</b><span>estado na frente ') + (pc ? 'por habitante' : 'em número') + '</span></div>';
     // mapa coroplético (uma cor, claro → escuro, em 5 classes por quantil)
     var vals = linhasUf.map(function (l) { return l[chave]; }).sort(function (a, b) { return a - b; });
     var q = [0.2, 0.4, 0.6, 0.8].map(function (p) { return vals[Math.floor(p * (vals.length - 1))]; });
