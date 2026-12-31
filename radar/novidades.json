@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-30T17:06Z",
+ "atualizado": "2026-12-31T12:00Z",
  "_aviso": "Gerado pelo robô radar/scripts/atualizar_radar.py. Não editar à mão: para tirar um item, use 'ocultar' em fontes.json.",
  "temas": {
   "restauracao": "Restauração",
@@ -19,11 +19,37 @@
  },
  "noticias": [
   {
+   "titulo": "Counting Down to 2027: One",
+   "link": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-one/",
+   "data": "2026-12-31",
+   "fonte": "nasa-earth",
+   "fonte_nome": "NASA Earth",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "na"
+  },
+  {
    "titulo": "Secult Goiás publica erratas dos editais de Arranjos Regionais para produção e comercialização audiovisual",
    "link": "https://goias.gov.br/cultura/secult-goias-publica-erratas-dos-editais-de-arranjos-regionais-para-producao-e-comercializacao-audiovisual/",
    "data": "2026-12-30",
    "fonte": "secult-go",
    "fonte_nome": "Secult Goiás",
+   "temas": [
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
+   "area": "br"
+  },
+  {
+   "titulo": "FAPERJ lança 4ª edição de edital de apoio à mobilidade de pesquisadores de regiões em conflito",
+   "link": "https://www.faperj.br/?id=1182.7.0",
+   "data": "2026-12-30",
+   "fonte": "faperj",
+   "fonte_nome": "Faperj (Rio de Janeiro)",
    "temas": [
     "editais"
    ],
@@ -56,123 +82,6 @@
    "regiao": false,
    "chamada": false,
    "area": "na"
-  },
-  {
-   "titulo": "FTEs - Categoria 21 - Atividades sujeitas a controle e fiscalização ambiental não relacionadas no Anexo VIII da Lei nº 6.938/1981 - 21-91: Operação de transposição de bacia - exclusiva para licenciame…",
-   "link": "https://www.gov.br/ibama/pt-br/servicos/cadastros/ctf/ctf-app/ftes/lista-de-todas-as-ftes/ftes-categoria-21-atividades-sujeitas-a-controle-e-fiscalizacao-ambiental-nao-relacionadas-no-anexo-viii-da-lei-no-6-938-1981-21-91-operacao-de-transposicao-de-bacia-exclusiva-para-licenciamento-federal",
-   "data": "2026-12-29",
-   "fonte": "ibama",
-   "fonte_nome": "Ibama",
-   "temas": [
-    "terra"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "br"
-  },
-  {
-   "titulo": "FTEs - Categoria 21 - Atividades sujeitas a controle e fiscalização ambiental não relacionadas no Anexo VIII da Lei nº 6.938/1981 - 21-90: Operação de ferrovias - exclusiva para licenciamento federal",
-   "link": "https://www.gov.br/ibama/pt-br/servicos/cadastros/ctf/ctf-app/ftes/lista-de-todas-as-ftes/ftes-categoria-21-atividades-sujeitas-a-controle-e-fiscalizacao-ambiental-nao-relacionadas-no-anexo-viii-da-lei-no-6-938-1981-21-90-operacao-de-ferrovias-exclusiva-para-licenciamento-federal",
-   "data": "2026-12-29",
-   "fonte": "ibama",
-   "fonte_nome": "Ibama",
-   "temas": [
-    "terra"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "br"
-  },
-  {
-   "titulo": "FTEs - Categoria 21 - Atividades sujeitas a controle e fiscalização ambiental não relacionadas no Anexo VIII da Lei nº 6.938/1981 - 21-89: Operação de base aeroespacial - exclusiva para licenciamento…",
-   "link": "https://www.gov.br/ibama/pt-br/servicos/cadastros/ctf/ctf-app/ftes/lista-de-todas-as-ftes/ftes-categoria-21-atividades-sujeitas-a-controle-e-fiscalizacao-ambiental-nao-relacionadas-no-anexo-viii-da-lei-no-6-938-1981-21-89-operacao-de-base-aeroespacial-exclusiva-para-licenciamento-federal",
-   "data": "2026-12-29",
-   "fonte": "ibama",
-   "fonte_nome": "Ibama",
-   "temas": [
-    "terra"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "br"
-  },
-  {
-   "titulo": "FTEs - Categoria 21 - Atividades sujeitas a controle e fiscalização ambiental não relacionadas no Anexo VIII da Lei nº 6.938/1981 - 21-88: Operação de antena e de sistema de telecomunicações - exclusi…",
-   "link": "https://www.gov.br/ibama/pt-br/servicos/cadastros/ctf/ctf-app/ftes/lista-de-todas-as-ftes/ftes-categoria-21-atividades-sujeitas-a-controle-e-fiscalizacao-ambiental-nao-relacionadas-no-anexo-viii-da-lei-no-6-938-1981-21-88-operacao-de-antena-e-de-sistema-de-telecomunicacoes-exclusiva-para-licenciamento-federal",
-   "data": "2026-12-29",
-   "fonte": "ibama",
-   "fonte_nome": "Ibama",
-   "temas": [
-    "terra"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "br"
-  },
-  {
-   "titulo": "FTEs - Categoria 21 - Atividades sujeitas a controle e fiscalização ambiental não relacionadas no Anexo VIII da Lei nº 6.938/1981 - 21-87: Instalação de recife artificial - exclusiva para licenciament…",
-   "link": "https://www.gov.br/ibama/pt-br/servicos/cadastros/ctf/ctf-app/ftes/lista-de-todas-as-ftes/ftes-categoria-21-atividades-sujeitas-a-controle-e-fiscalizacao-ambiental-nao-relacionadas-no-anexo-viii-da-lei-no-6-938-1981-21-87-instalacao-de-recife-artificial-exclusiva-para-licenciamento-federal",
-   "data": "2026-12-29",
-   "fonte": "ibama",
-   "fonte_nome": "Ibama",
-   "temas": [
-    "terra"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "br"
-  },
-  {
-   "titulo": "FTEs - Categoria 21 - Atividades sujeitas a controle e fiscalização ambiental não relacionadas no Anexo VIII da Lei nº 6.938/1981 - 21-86: Instalação de ponto de abastecimento - exclusiva para licenci…",
-   "link": "https://www.gov.br/ibama/pt-br/servicos/cadastros/ctf/ctf-app/ftes/lista-de-todas-as-ftes/ftes-categoria-21-atividades-sujeitas-a-controle-e-fiscalizacao-ambiental-nao-relacionadas-no-anexo-viii-da-lei-no-6-938-1981-21-86-instalacao-de-ponto-de-abastecimento-exclusiva-para-licenciamento-federal",
-   "data": "2026-12-29",
-   "fonte": "ibama",
-   "fonte_nome": "Ibama",
-   "temas": [
-    "terra"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "br"
-  },
-  {
-   "titulo": "FTEs - Categoria 21 - Atividades sujeitas a controle e fiscalização ambiental não relacionadas no Anexo VIII da Lei nº 6.938/1981 - 21-85: Instalação de empreendimento de comércio de combustíveis - ex…",
-   "link": "https://www.gov.br/ibama/pt-br/servicos/cadastros/ctf/ctf-app/ftes/lista-de-todas-as-ftes/ftes-categoria-21-atividades-sujeitas-a-controle-e-fiscalizacao-ambiental-nao-relacionadas-no-anexo-viii-da-lei-no-6-938-1981-21-85-instalacao-de-empreendimento-de-comercio-de-combustiveis-exclusiva-para-licenciamento-federal",
-   "data": "2026-12-29",
-   "fonte": "ibama",
-   "fonte_nome": "Ibama",
-   "temas": [
-    "terra"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "br"
-  },
-  {
-   "titulo": "FTEs - Categoria 21 - Atividades sujeitas a controle e fiscalização ambiental não relacionadas no Anexo VIII da Lei nº 6.938/1981 - 21-82: Empreendimento agropecuário - exclusivo para licenciamento fe…",
-   "link": "https://www.gov.br/ibama/pt-br/servicos/cadastros/ctf/ctf-app/ftes/lista-de-todas-as-ftes/ftes-categoria-21-atividades-sujeitas-a-controle-e-fiscalizacao-ambiental-nao-relacionadas-no-anexo-viii-da-lei-no-6-938-1981-21-82-empreendimento-agropecuario-exclusivo-para-licenciamento-federal",
-   "data": "2026-12-29",
-   "fonte": "ibama",
-   "fonte_nome": "Ibama",
-   "temas": [
-    "terra"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "br"
-  },
-  {
-   "titulo": "FTEs - Categoria 21 - Atividades sujeitas a controle e fiscalização ambiental não relacionadas no Anexo VIII da Lei nº 6.938/1981 - 21-81: Captura, coleta, manejo e transporte de fauna silvestre para…",
-   "link": "https://www.gov.br/ibama/pt-br/servicos/cadastros/ctf/ctf-app/ftes/lista-de-todas-as-ftes/ftes-categoria-21-atividades-sujeitas-a-controle-e-fiscalizacao-ambiental-nao-relacionadas-no-anexo-viii-da-lei-no-6-938-1981-21-81-captura-coleta-manejo-e-transporte-de-fauna-silvestre-para-fins-de-licenciamento-ambiental-exclusiva-para-licenciamento",
-   "data": "2026-12-29",
-   "fonte": "ibama",
-   "fonte_nome": "Ibama",
-   "temas": [
-    "terra"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "br"
   },
   {
    "titulo": "Counting Down to 2027: Three",
@@ -938,6 +847,19 @@
    "chamada": false
   },
   {
+   "titulo": "Coleção 4 do MapBiomas Solo traz dados atualizados sobre os solos brasileiros",
+   "link": "https://brasil.mapbiomas.org/colecao-4-do-mapbiomas-solo-traz-dados-atualizados-sobre-os-solos-brasileiros/",
+   "data": "2026-12-04",
+   "fonte": "mapbiomas",
+   "fonte_nome": "MapBiomas",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
    "titulo": "CDSE Interactive Christmas Workshop: From Satellite Imagery to Art Prints",
    "link": "https://dataspace.copernicus.eu/news/2026-12-4-cdse-interactive-christmas-workshop-satellite-imagery-art-prints",
    "data": "2026-12-04",
@@ -991,6 +913,19 @@
    "area": "na"
   },
   {
+   "titulo": "Garimpo ocupa quase o dobro da área de mineração industrial no país",
+   "link": "https://brasil.mapbiomas.org/garimpo-ocupa-quase-o-dobro-da-area-de-mineracao-industrial-no-pais/",
+   "data": "2026-12-02",
+   "fonte": "mapbiomas",
+   "fonte_nome": "MapBiomas",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
    "titulo": "Sentinel-5P O3 and CLOUD: UPAS 3.0.1 QA Value Issue and Temporary Filtering Recommendations until UPAS 3.0.2 Deployment",
    "link": "https://dataspace.copernicus.eu/news/2026-11-30-sentinel-5p-o3-and-cloud-upas-301-qa-value-issue-and-temporary-filtering",
    "data": "2026-11-30",
@@ -1017,6 +952,32 @@
    "area": "eu"
   },
   {
+   "titulo": "Planejamento Estratégico 2026-2029: Pacto se reúne para construir os próximos passos do movimento",
+   "link": "https://pactomataatlantica.org.br/planejamento-estrategico-2026-2029-pacto-se-reune-para-construir-os-proximos-passos-do-movimento/",
+   "data": "2026-11-25",
+   "fonte": "pacto",
+   "fonte_nome": "Pacto pela Restauração da Mata Atlântica",
+   "temas": [
+    "restauracao"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
+  },
+  {
+   "titulo": "Pacto realiza capacitação de Regeneração Natural Assistida na região Nordeste",
+   "link": "https://pactomataatlantica.org.br/pacto-realiza-capacitacao-de-regeneracao-natural-assistida-na-regiao-nordeste/",
+   "data": "2026-11-25",
+   "fonte": "pacto",
+   "fonte_nome": "Pacto pela Restauração da Mata Atlântica",
+   "temas": [
+    "restauracao"
+   ],
+   "regiao": true,
+   "chamada": false,
+   "area": "br"
+  },
+  {
    "titulo": "Hurricane season wrap-up: El Nino fueled record number of Pacific storms but calmed Atlantic",
    "link": "https://www.noaa.gov/news-release/hurricane-season-wrap-up-el-nino-fueled-record-number-of-pacific-storms-but-calmed-atlantic",
    "data": "2026-11-24",
@@ -1028,6 +989,20 @@
    "regiao": false,
    "chamada": false,
    "area": "na"
+  },
+  {
+   "titulo": "Florestas que geram valor: painel debate CRA, certificação e serviços ecossistêmicos no III Seminário de Incentivos Econômicos para a Conservação da Natureza",
+   "link": "https://observatorioflorestal.org.br/florestas-que-geram-valor-painel-debate-cra-certificacao-e-servicos-ecossistemicos-no-iii-seminario-de-incentivos-economicos-para-a-conservacao-da-natureza/",
+   "data": "2026-11-19",
+   "fonte": "ocf",
+   "fonte_nome": "Observatório do Código Florestal",
+   "temas": [
+    "restauracao",
+    "car"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "br"
   },
   {
    "titulo": "New Copernicus Catalogue CSV interface",
@@ -1070,6 +1045,13 @@
   }
  ],
  "editais_para_conferir": [
+  {
+   "titulo": "FAPERJ lança 4ª edição de edital de apoio à mobilidade de pesquisadores de regiões em conflito",
+   "link": "https://www.faperj.br/?id=1182.7.0",
+   "data": "2026-12-30",
+   "fonte_nome": "Faperj (Rio de Janeiro)",
+   "visto_em": "2026-12-31"
+  },
   {
    "titulo": "Secult Goiás publica erratas dos editais de Arranjos Regionais para produção e comercialização audiovisual",
    "link": "https://goias.gov.br/cultura/secult-goias-publica-erratas-dos-editais-de-arranjos-regionais-para-producao-e-comercializacao-audiovisual/",
@@ -1177,20 +1159,6 @@
   }
  ],
  "videos": [
-  {
-   "titulo": "NASA: Best of 2026",
-   "link": "https://www.youtube.com/watch?v=blvm-NcYuoA",
-   "data": "2026-12-22",
-   "fonte": "yt-nasa",
-   "fonte_nome": "NASA",
-   "temas": [
-    "restauracao"
-   ],
-   "regiao": false,
-   "chamada": false,
-   "area": "na",
-   "video_id": "blvm-NcYuoA"
-  },
   {
    "titulo": "Podcast Prosa Rural - Imagens aéreas para redesenho de agroecossistemas",
    "link": "https://www.youtube.com/watch?v=tCW5pT7yzUU",
@@ -1519,7 +1487,7 @@
   },
   {
    "fonte": "ibama",
-   "itens": 7
+   "itens": 0
   },
   {
    "fonte": "fapeal",
@@ -1567,11 +1535,11 @@
   },
   {
    "fonte": "nasa-earth",
-   "itens": 2
+   "itens": 3
   },
   {
    "fonte": "nasa",
-   "itens": 1
+   "itens": 0
   },
   {
    "fonte": "noaa",
@@ -1599,7 +1567,7 @@
   },
   {
    "fonte": "secult-ba",
-   "itens": 1
+   "itens": 0
   },
   {
    "fonte": "semas-pe",
@@ -1650,22 +1618,6 @@
    "itens": 0
   },
   {
-   "fonte": "fundect",
-   "itens": 0
-  },
-  {
-   "fonte": "semadesc-ms",
-   "itens": 0
-  },
-  {
-   "fonte": "fcms",
-   "itens": 0
-  },
-  {
-   "fonte": "sead-ms",
-   "itens": 0
-  },
-  {
    "fonte": "fappr",
    "itens": 1
   },
@@ -1691,7 +1643,7 @@
   },
   {
    "fonte": "faperj",
-   "itens": 0
+   "itens": 1
   },
   {
    "fonte": "cultura-rj",
@@ -1726,10 +1678,6 @@
    "itens": 0
   },
   {
-   "fonte": "fas",
-   "itens": 0
-  },
-  {
    "fonte": "yt-mapbiomas",
    "itens": 8
   },
@@ -1755,7 +1703,7 @@
   },
   {
    "fonte": "yt-nasa",
-   "itens": 1
+   "itens": 0
   }
  ],
  "fontes_erro": [
@@ -1764,8 +1712,28 @@
    "motivo": "URLError: <urlopen error timed out>"
   },
   {
+   "fonte": "fundect",
+   "motivo": "URLError: <urlopen error timed out>"
+  },
+  {
+   "fonte": "semadesc-ms",
+   "motivo": "URLError: <urlopen error timed out>"
+  },
+  {
+   "fonte": "fcms",
+   "motivo": "URLError: <urlopen error timed out>"
+  },
+  {
+   "fonte": "sead-ms",
+   "motivo": "URLError: <urlopen error timed out>"
+  },
+  {
    "fonte": "cultura-pr",
    "motivo": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)>"
+  },
+  {
+   "fonte": "fas",
+   "motivo": "HTTPError: HTTP Error 403: Forbidden"
   }
  ]
 }
