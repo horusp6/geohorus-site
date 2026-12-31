@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-31T12:00Z",
+ "atualizado": "2026-12-31T17:18Z",
  "_aviso": "Gerado pelo robô radar/scripts/atualizar_radar.py. Não editar à mão: para tirar um item, use 'ocultar' em fontes.json.",
  "temas": {
   "restauracao": "Restauração",
@@ -1590,6 +1590,10 @@
    "itens": 0
   },
   {
+   "fonte": "fapema",
+   "itens": 0
+  },
+  {
    "fonte": "sema-am",
    "itens": 0
   },
@@ -1615,6 +1619,22 @@
   },
   {
    "fonte": "social-go",
+   "itens": 0
+  },
+  {
+   "fonte": "fundect",
+   "itens": 0
+  },
+  {
+   "fonte": "semadesc-ms",
+   "itens": 0
+  },
+  {
+   "fonte": "fcms",
+   "itens": 0
+  },
+  {
+   "fonte": "sead-ms",
    "itens": 0
   },
   {
@@ -1678,6 +1698,10 @@
    "itens": 0
   },
   {
+   "fonte": "fas",
+   "itens": 0
+  },
+  {
    "fonte": "yt-mapbiomas",
    "itens": 8
   },
@@ -1708,32 +1732,8 @@
  ],
  "fontes_erro": [
   {
-   "fonte": "fapema",
-   "motivo": "URLError: <urlopen error timed out>"
-  },
-  {
-   "fonte": "fundect",
-   "motivo": "URLError: <urlopen error timed out>"
-  },
-  {
-   "fonte": "semadesc-ms",
-   "motivo": "URLError: <urlopen error timed out>"
-  },
-  {
-   "fonte": "fcms",
-   "motivo": "URLError: <urlopen error timed out>"
-  },
-  {
-   "fonte": "sead-ms",
-   "motivo": "URLError: <urlopen error timed out>"
-  },
-  {
    "fonte": "cultura-pr",
    "motivo": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)>"
-  },
-  {
-   "fonte": "fas",
-   "motivo": "HTTPError: HTTP Error 403: Forbidden"
   }
  ]
 }
