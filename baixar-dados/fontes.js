@@ -160,8 +160,9 @@ const numSidra = v => { v = String(v).trim(); if (v === '-') return 0; const n =
 const REBANHOS = { 2670: 'bovinos', 2681: 'caprinos', 2677: 'ovinos', 32794: 'suinos', 32796: 'galinaceos' };
 // Códigos conferidos no apisidra.ibge.gov.br em 01/01/2027: Censo 2022 (4709), estimativa (6579), PPM (3939), PAM (5457)
 const TAB_SIDRA = [['população 2022', '/t/4709/n6/{m}/v/93/p/all'], ['população estimada', '/t/6579/n6/{m}/v/9324/p/last%201'],
-  ['rebanhos', '/t/3939/n6/{m}/v/105/p/last%201/c79/2670,2681,2677,32794,32796'], ['lavouras', '/t/5457/n6/{m}/v/8331/p/last%201/c782/all']];
-const CAMPOS_SIDRA = ['geocodigo', 'municipio', 'pop_2022', 'pop_est', 'ano_pop', 'bovinos', 'caprinos', 'ovinos', 'suinos', 'galinaceos', 'ano_reb', 'lav_ha', 'ano_lav', ...[1, 2, 3, 4, 5].flatMap(i => ['lav' + i + '_nome', 'lav' + i + '_ha']), 'fonte'];
+  ['rebanhos', '/t/3939/n6/{m}/v/105/p/last%201/c79/2670,2681,2677,32794,32796'], ['lavouras', '/t/5457/n6/{m}/v/8331/p/last%201/c782/all'],
+  ['Censo Agropecuário', '/t/6754/n6/{m}/v/183,184/p/all']]; // Censo Agro 2017: 183 = estabelecimentos, 184 = área (ha), igual ao plugin 0.9.0
+const CAMPOS_SIDRA = ['geocodigo', 'municipio', 'pop_2022', 'pop_est', 'ano_pop', 'bovinos', 'caprinos', 'ovinos', 'suinos', 'galinaceos', 'ano_reb', 'lav_ha', 'ano_lav', ...[1, 2, 3, 4, 5].flatMap(i => ['lav' + i + '_nome', 'lav' + i + '_ha']), 'estab_agro', 'area_agro', 'ano_agro', 'fonte'];
 async function sidra(f, area, sinal, passo) {
   const ibge = { id: 'ctx', tipo: 'wfs', url: 'https://geoservicos.ibge.gov.br/geoserver/ows', camadas: ['CCAR:BC250_2025_lml_municipio_a'] };
   const mun = (await camadaWfs(ibge, ibge.camadas[0], area.bbox, sinal, passo)).filter(x => GH.recortar(area, x, true)); // o retângulo pega vizinhos que não tocam a área
@@ -176,6 +177,7 @@ async function sidra(f, area, sinal, passo) {
         const p = num[r.D1C]; if (!p) continue; const v = numSidra(r.V);
         if (rot === 'população 2022') p.pop_2022 = v;
         else if (rot === 'população estimada') { p.pop_est = v; p.ano_pop = r.D3N; }
+        else if (rot === 'Censo Agropecuário') { const k = { 183: 'estab_agro', 184: 'area_agro' }[r.D2C]; if (k) { p[k] = v; p.ano_agro = r.D3N; } }
         else if (rot === 'rebanhos') { if (REBANHOS[r.D4C]) { p[REBANHOS[r.D4C]] = v; p.ano_reb = r.D3N; } }
         else if (r.D4C === '0') { p.lav_ha = v; p.ano_lav = r.D3N; } else if (v) lav[r.D1C].push([v, String(r.D4N || '').replace(/\*/g, '').trim()]);
       }
@@ -183,7 +185,7 @@ async function sidra(f, area, sinal, passo) {
   }
   if (falhas.length === TAB_SIDRA.length) throw new Error(T`o SIDRA não respondeu: ${falhas.join('; ')}`);
   const tudo = mun.map((x, k) => {
-    const c = cods[k], p = { geocodigo: c, municipio: x.properties.nome, ...num[c], fonte: 'IBGE SIDRA (Censo 2022, estimativa, PPM e PAM)' };
+    const c = cods[k], p = { geocodigo: c, municipio: x.properties.nome, ...num[c], fonte: 'IBGE SIDRA (Censo 2022, estimativa, PPM, PAM e Censo Agro 2017)' };
     lav[c].sort((a, b) => b[0] - a[0]).slice(0, 5).forEach(([v, n], i) => { p['lav' + (i + 1) + '_nome'] = n; p['lav' + (i + 1) + '_ha'] = v; });
     return { type: 'Feature', geometry: x.geometry, properties: Object.fromEntries(CAMPOS_SIDRA.map(k => [k, p[k] ?? null])) };
   });
@@ -204,16 +206,24 @@ GH.baixarVetor = async function (f, area, sinal, passo) {
   if (f.max_km2 && area.ha > f.max_km2 * 100) throw new Error(T`este dado aceita áreas de até ${GH.areaTxt(f.max_km2 * 100)}, a sua tem ${GH.areaTxt(area.ha)}`);
   if (f.tipo === 'wfs') {
     const falhas = [];
-    for (const c of f.camadas) {
-      try { const fs = await camadaWfs(f, c, area.bbox, sinal, passo); brutas.push([curto(c), fs]); }
+    // caixas (igual ao plugin 0.9.0, solos da Embrapa): só pede as camadas cuja caixa [x0, y0, x1, y1] toca a área;
+    // rotulos dá o nome de cada parte. Nenhum estudo cobre a área = "nada nesta área", não é erro.
+    const [a0, b0, a1, b1] = area.bbox, toca = c => { const k = (f.caixas || {})[c]; return !k || !(k[2] < a0 || k[0] > a1 || k[3] < b0 || k[1] > b1); };
+    const lista = f.camadas.filter(toca);
+    if (!lista.length) return { camadas: [], avisos };
+    for (const c of lista) {
+      try { const fs = await camadaWfs(f, c, area.bbox, sinal, passo); brutas.push([(f.rotulos || {})[c] || curto(c), fs]); }
       catch (e) { if (sinal.aborted) throw e; falhas.push(curto(c) + ': ' + e.message); }
     }
     if (!brutas.length) throw new Error(falhas[0]);
     if (falhas.length) avisos.push(T`não veio: ${falhas.join('; ')}`);
     if (f.juntar) { const lim = brutas.some(b => b[1].limite), t = brutas.flatMap(b => b[1]); t.limite = lim; brutas.splice(0, brutas.length, ['', t]); }
   } else if (f.tipo === 'arcgis') {
-    const t = []; for (const r of await Promise.all([f.url, ...(f.urls_extras || [])].map(u => camadaArcgis(u, caixa, sinal, passo, f.campos)))) { if (r.limite) t.limite = true; for (const x of r) t.push(x); }
-    brutas.push(['', t]);
+    const urls = [f.url, ...(f.urls_extras || [])], partes = await Promise.all(urls.map(u => camadaArcgis(u, caixa, sinal, passo, f.campos)));
+    // datas (igual ao plugin 0.9.0): o ArcGIS manda data em milissegundos desde 1970; vira AAAA-MM-DD
+    for (const r of partes) for (const x of r) for (const k of f.datas || []) { const v = x.properties && x.properties[k]; if (typeof v === 'number' && isFinite(v)) x.properties[k] = new Date(v).toISOString().slice(0, 10); }
+    if (Array.isArray(f.separar) && f.separar.length === urls.length) partes.forEach((r, i) => brutas.push([f.separar[i], r])); // pontos, linhas e áreas separados (licenciamento IBAMA)
+    else { const t = []; for (const r of partes) { if (r.limite) t.limite = true; for (const x of r) t.push(x); } brutas.push(['', t]); }
   } else if (f.tipo === 'blocos') brutas.push(['', await GH.baixarOsm(f, area, sinal, passo)]);
   else if (f.tipo === 'gbif') brutas.push(['', await gbif(f, area.bbox, sinal, passo)]);
   else if (f.tipo === 'power') brutas.push(['', await power(f, area, sinal, passo)]);

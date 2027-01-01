@@ -437,3 +437,16 @@ ana_estacoes:["Rain and river gauges, Brazil (ANA HidroWeb)", "Rain and river st
 nasa_power_clima:["Climate of the area: monthly rain and temperature (NASA POWER)", "Monthly means (rain, temperature, humidity, sun and wind) for 2001–2025 at a point in the area. Satellite and model estimate on a grid of about 50 km: for a project, compare with an ANA or INMET station."],
 ibge_sidra_municipios:["Municipal figures: population, herds and crops (IBGE SIDRA)", "Each municipality that touches the area comes whole, with population (2022 Census and estimate), herds and planted area of the 5 largest crops. The figures are for the whole municipality, not just the area."]
 });
+
+// 0.9.0 (01/01/2027): 7 dados novos por profissão e Censo Agro no SIDRA
+Object.assign(GH.DIC_EN, {"Censo Agropecuário":"farm census"});
+Object.assign(GH.FONTES_EN, {
+embrapa_solos_detalhados:["Detailed soil surveys by state and region (Embrapa, PronaSolos)", "Every Embrapa soil map that touches the area, one layer per study (in Alagoas: the ZAAL map and the exploratory map). More detailed than the IBGE map. The scale changes from study to study."],
+embrapa_zaal_al:["ZAAL Alagoas: soil potential for sugarcane, maize, cassava and other crops (Embrapa)", "How suitable the soil is for each crop with medium (B) and high (C) technology, and the available water of each soil unit. Alagoas only."],
+ana_barragens:["Registered dams (SNISB, ANA)", "Dams inside the area and up to 15 km around it, with use, height, capacity, risk category and potential damage. Without the owner's name."],
+ana_qualidade_agua:["Water quality stations (ANA)", "Water quality stations inside the area and up to 15 km around it, with the code and a link to the station's series."],
+ibama_autos_infracao:["Infraction notices – IBAMA", "Points of IBAMA infraction notices, with date, type of infraction, amount and status. Without the name or tax ID of the person or company, and without the free text of the notice."],
+ibama_licenciamento_federal:["Projects under federal environmental licensing – IBAMA", "Works and projects licensed by IBAMA (points, lines and areas), with sector, type, process and a link to the licenses. Without the names of the developer or of the technical lead."],
+ibama_emergencias:["Environmental emergencies: spills and accidents (Siema) – IBAMA", "Accidents with oil and hazardous products registered in Siema, with date, type of event, substance and damage. Without address."],
+ibge_sidra_municipios:["Municipal figures: population, herds and crops (IBGE SIDRA)", "Each municipality that touches the area comes whole, with population (2022 Census and estimate), herds, planted area of the 5 largest crops and farms of the 2017 farm census. The figures are for the whole municipality, not just the area."]
+});
