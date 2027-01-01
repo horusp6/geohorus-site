@@ -241,7 +241,8 @@ const FORMULAS = {
   ci_green: ([n, g]) => n / g - 1
 };
 const saidasDe = f => f.saidas || Object.entries(f.ativos || { [f.ativo]: '' }).map(([a, nome]) => ({ nome, bandas: [a] }));
-const escala = (f, it, a) => { const x = ativo(f, it, a), b = (x['raster:bands'] || x['eo:bands'] || [{}])[0] || {}; return [b.scale || 1, b.offset ?? b.scale_add ?? 0]; }; // o INPE publica a escala em eo:bands
+// fator do catálogo vence o STAC (igual ao plugin): escala que a fonte não publica (HGB: valor do arquivo x 0,1 = t C/ha, guia ORNL DAAC)
+const escala = (f, it, a) => { if (f.fator) return [+f.fator, 0]; const x = ativo(f, it, a), b = (x['raster:bands'] || x['eo:bands'] || [{}])[0] || {}; return [b.scale || 1, b.offset ?? b.scale_add ?? 0]; }; // o INPE publica a escala em eo:bands
 
 /* Uma cena (ou várias, no mosaico sem nuvem): cada pixel vem da data mais nova limpa. */
 async function construir(f, lista, area, sinal, passo) {
