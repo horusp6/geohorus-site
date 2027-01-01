@@ -45,7 +45,7 @@ GH.avisoEscala = function (f, ha) {
 /* ---------- Vetores ---------- */
 GH.numerosVetor = function (f, camadas, area) {
   const t = GH.temaVetor(f.id), campos = [...new Set([...(CLASSE[chave(f.id)] || []), ...((t && t.campos) || [])])];
-  const inteiras = !!f.manter_inteiras, partes = { ha: new Map(), km: new Map(), pontos: new Map() }, total = { ha: 0, km: 0, pontos: 0 }, n = { ha: 0, km: 0, pontos: 0 }, pecas = [];
+  const inteiras = !!f.manter_inteiras, partes = { ha: new Map(), km: new Map(), pontos: new Map() }, total = { ha: 0, km: 0, pontos: 0 }, n = { ha: 0, km: 0, pontos: 0 }, pecas = [], pecasClasse = new Map(); // pecasClasse: polígonos de cada classe (0.9.1)
   const classe = p => { for (const c of campos) if (!vazio(p[c])) { const s = String(p[c]).trim(); return s[0].toUpperCase() + s.slice(1); } return campos.length ? T('Sem classe') : ''; };
   const soma = (k, c, v) => { total[k] += v; n[k]++; if (c) partes[k].set(c, (partes[k].get(c) || 0) + v); };
   let lidas = 0;
@@ -55,13 +55,15 @@ GH.numerosVetor = function (f, camadas, area) {
       let ps = poligonos(g);
       // inteiro (bacias, UCs) ou sem recorte (defeito na origem): mede só o pedaço dentro da área
       if (inteiras || x.semRecorte || !dentroCaixa(ps, area.bbox)) { try { ps = polygonClipping.intersection(ps, area.multi); } catch { ps = []; } }
-      const v = ps.reduce((s, p) => s + haPol(p), 0); if (v <= 0) continue; soma('ha', c, v); if (pecas.length < MAX_UNIAO) pecas.push(...ps.map(p => [p]));
+      const v = ps.reduce((s, p) => s + haPol(p), 0); if (v <= 0) continue; soma('ha', c, v); if (pecas.length < MAX_UNIAO) pecas.push(...ps.map(p => [p])); if (c) { const l = pecasClasse.get(c) || []; if (l.length < MAX_UNIAO) l.push(...ps.map(p => [p])); pecasClasse.set(c, l); }
     } else if (/LineString/.test(g.type)) {
       const ls = inteiras && GH.cortarLinha ? linhas(g).flatMap(l => GH.cortarLinha(area, l)) : linhas(g), v = ls.reduce((s, l) => s + kmLinha(l), 0); if (v > 0) soma('km', c, v);
     } else if (/Point/.test(g.type)) { for (const p of pontos(g)) if (!inteiras || GH.dentro(area, p[0], p[1])) soma('pontos', c, 1); }
   }
   // área coberta de verdade (sobreposições contadas uma vez só): o CAR e outros dados declarados se sobrepõem
   let coberta = total.ha; if (n.ha > 1 && n.ha <= MAX_UNIAO && pecas.length > 1) { try { coberta = polygonClipping.union(...pecas).reduce((s, p) => s + haPol(p), 0); } catch { coberta = total.ha; } }
+  // 0.9.1 (igual ao plugin): com sobreposição, cada classe também é medida pela união (no CAR, "AT" passava do tamanho da área)
+  if (total.ha > coberta * 1.001) for (const [c, l] of pecasClasse) if (l.length > 1 && l.length <= MAX_UNIAO) { try { partes.ha.set(c, Math.min(partes.ha.get(c), polygonClipping.union(...l).reduce((s, p) => s + haPol(p), 0))); } catch { /* fica a soma */ } }
   const r = []; for (const k of ['ha', 'km', 'pontos']) if (n[k]) r.push({ tipo: k, total: total[k], n: n[k], coberta: k === 'ha' ? Math.min(coberta, total[k]) : null, pct: k === 'ha' ? 100 * Math.min(coberta, area.ha) / area.ha : null, classes: [...partes[k]].sort((a, b) => b[1] - a[1]) });
   return r;
 };
