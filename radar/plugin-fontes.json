@@ -135,7 +135,9 @@
     "minfra_transportes",
     "anp_infraestrutura",
     "iphan_sitios_arqueologicos",
-    "spu_terrenos_marinha"
+    "spu_terrenos_marinha",
+    "embrapa_solos_detalhados",
+    "ibama_licenciamento_federal"
    ],
    "perguntas": [
     {
@@ -220,7 +222,9 @@
     "car_imoveis_to",
     "ibama_embargos",
     "nasa_power_clima",
-    "ibge_sidra_municipios"
+    "ibge_sidra_municipios",
+    "embrapa_solos_detalhados",
+    "embrapa_zaal_al"
    ],
    "perguntas": [
     {
@@ -358,7 +362,9 @@
     "cop_dem30",
     "jrc_agua",
     "ana_estacoes",
-    "nasa_power_clima"
+    "nasa_power_clima",
+    "ana_barragens",
+    "ana_qualidade_agua"
    ],
    "perguntas": [
     {
@@ -419,7 +425,9 @@
     "ibge_favelas_2022",
     "osm_servicos",
     "inpe_focos",
-    "ana_estacoes"
+    "ana_estacoes",
+    "ana_barragens",
+    "ibama_emergencias"
    ],
    "perguntas": [
     {
@@ -589,7 +597,8 @@
     "fbds_app_uso",
     "cop_dem30",
     "ibge_rodovias",
-    "osm_ruas_nomes"
+    "osm_ruas_nomes",
+    "ibama_autos_infracao"
    ],
    "perguntas": [
     {
@@ -669,7 +678,8 @@
     "osm_ferrovias",
     "cop_dem30",
     "esri_lulc_anual",
-    "mma_cnuc"
+    "mma_cnuc",
+    "ibama_licenciamento_federal"
    ],
    "perguntas": [
     {
@@ -815,7 +825,8 @@
     "car_imoveis_sc",
     "car_imoveis_se",
     "car_imoveis_sp",
-    "car_imoveis_to"
+    "car_imoveis_to",
+    "ibama_autos_infracao"
    ],
    "grupo": "tarefa",
    "perguntas": [
@@ -866,7 +877,11 @@
     "iphan_bens_materiais",
     "spu_terrenos_marinha",
     "anp_infraestrutura",
-    "ibge_sidra_municipios"
+    "ibge_sidra_municipios",
+    "ibama_autos_infracao",
+    "ibama_licenciamento_federal",
+    "ibama_emergencias",
+    "ana_barragens"
    ],
    "grupo": "tarefa",
    "perguntas": [
@@ -989,7 +1004,8 @@
     "esri_lulc_anual",
     "hansen_gfc",
     "mma_cnuc",
-    "nasa_power_clima"
+    "nasa_power_clima",
+    "embrapa_solos_detalhados"
    ],
    "grupo": "tarefa"
   },
@@ -1019,7 +1035,9 @@
     "sgb_hidrogeologia",
     "osm_agua",
     "ana_estacoes",
-    "nasa_power_clima"
+    "nasa_power_clima",
+    "ana_barragens",
+    "ana_qualidade_agua"
    ],
    "grupo": "tarefa"
   },
@@ -1065,7 +1083,8 @@
     "sgb_afloramentos",
     "sgb_geodiversidade",
     "sgb_hidrogeologia",
-    "anp_pocos"
+    "anp_pocos",
+    "ibama_licenciamento_federal"
    ],
    "grupo": "tarefa"
   },
@@ -1085,7 +1104,9 @@
     "embrapa_agua_disponivel",
     "embrapa_erodibilidade",
     "nasa_power_clima",
-    "ibge_sidra_municipios"
+    "ibge_sidra_municipios",
+    "embrapa_solos_detalhados",
+    "embrapa_zaal_al"
    ],
    "grupo": "tarefa"
   },
@@ -1300,6 +1321,26 @@
    "palavras": "embargo ibama infração desmatamento multa",
    "descricao": "Polígonos embargados pelo IBAMA, com data, infração e área. Sem nome nem CPF/CNPJ do embargado.",
    "adicionado": "2026-12-27",
+   "abrangencia": "brasil",
+   "pagina": "https://pamgia.ibama.gov.br/"
+  },
+  {
+   "id": "ibama_autos_infracao",
+   "tema": "Fundiário: CAR, assentamentos, terras indígenas e embargos",
+   "nome": "Autos de infração – IBAMA",
+   "orgao": "IBAMA",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/SISCOM/publico/MapServer/0",
+   "campos": "objectid,num_auto_infracao,ser_auto_infracao,ds_sit_auto_aie,tipo_auto,tipo_multa,val_auto_infracao,gravidade_infracao,dat_hora_auto_infracao,dt_fato_infracional,municipio,uf,nu_processo_formatado,cod_infracao,des_infracao,tipo_infracao,qt_area,infracao_area,classificacao_area,unidade_conservacao,ds_biomas_atingidos,ds_enquadramento_administrativo,cd_termos_embargos,ultima_atualizacao_relatorio",
+   "datas": [
+    "dat_hora_auto_infracao",
+    "dt_fato_infracional",
+    "ultima_atualizacao_relatorio"
+   ],
+   "titulo": "Autos de infração do IBAMA (PAMGIA/SISCOM)",
+   "palavras": "auto de infração multa ibama fiscalização infração ambiental",
+   "descricao": "Pontos dos autos de infração do IBAMA, com data, tipo de infração, valor e situação. Sem nome, CPF ou CNPJ do autuado e sem o texto livre da autuação.",
+   "adicionado": "2027-01-01",
    "abrangencia": "brasil",
    "pagina": "https://pamgia.ibama.gov.br/"
   },
@@ -2004,6 +2045,42 @@
    "pagina": "https://www.snirh.gov.br/hidroweb/"
   },
   {
+   "id": "ana_barragens",
+   "tema": "Água",
+   "nome": "Barragens cadastradas (SNISB)",
+   "orgao": "ANA",
+   "tipo": "arcgis",
+   "url": "https://www.snirh.gov.br/arcgis/rest/services/IG/SNISB/MapServer/0",
+   "campos": "BAR_CD_SNISB,BAR_NM_NOME,BAR_NU_ALT_MAX_NIVEL_TERRENO,TIPO_MATERIAL,USO_PRINCIPAL,USO_COMPLEMENTAR,BAR_DS_CLASSE,NIVEL_PERIGO,REGULADA_PELO_PNSB,ING_SG_UFMUNICIPIO,ING_NM_MUNICIPIO,FASE_DE_VIDA,ORG_NM_ORGANIZACAO,AUT_NU_AUTORIZACAO,ING_NM_TRECHO,DOMINIO_CURSO_DAGUA,BAR_NU_CAP_TOTAL_RESERV,POSSUI_PAE,POSSUI_PLANO_SEGURANCA,INS_DT_INSPECAO,CATEGORIA_RISCO,DANO_POTENCIAL,BARRAGEM_AUTUADA",
+   "datas": [
+    "INS_DT_INSPECAO"
+   ],
+   "entorno_km": 15,
+   "manter_inteiras": true,
+   "titulo": "Sistema Nacional de Informações sobre Segurança de Barragens (SNISB)",
+   "palavras": "barragem açude represa reservatório snisb segurança de barragens risco dano potencial",
+   "descricao": "Barragens dentro da área e até 15 km em volta, com uso, altura, capacidade, categoria de risco e dano potencial. Sem o nome do dono.",
+   "adicionado": "2027-01-01",
+   "abrangencia": "brasil",
+   "pagina": "https://www.snisb.gov.br/"
+  },
+  {
+   "id": "ana_qualidade_agua",
+   "tema": "Água",
+   "nome": "Estações de qualidade da água (ANA)",
+   "orgao": "ANA",
+   "tipo": "arcgis",
+   "url": "https://www.snirh.gov.br/arcgis/rest/services/SIP/EST_QUALI/MapServer/0",
+   "entorno_km": 15,
+   "manter_inteiras": true,
+   "titulo": "Estações de monitoramento da qualidade da água (Rede Nacional de Monitoramento da Qualidade das Águas)",
+   "palavras": "qualidade da água monitoramento iqa estação pnqa rio poluição",
+   "descricao": "Estações de qualidade da água dentro da área e até 15 km em volta, com código e link para a série do posto.",
+   "adicionado": "2027-01-01",
+   "abrangencia": "brasil",
+   "pagina": "https://portalpnqa.ana.gov.br/"
+  },
+  {
    "id": "nasa_power_clima",
    "tema": "Clima e chuva",
    "nome": "Clima da área: chuva e temperatura mês a mês (NASA POWER)",
@@ -2179,6 +2256,704 @@
    "adicionado": "2026-12-13",
    "abrangencia": "brasil",
    "pagina": "https://geoportal.sgb.gov.br/pronasolos/"
+  },
+  {
+   "id": "embrapa_solos_detalhados",
+   "tema": "Solo, relevo e geologia",
+   "nome": "Solos detalhados por estado e região (Embrapa, PronaSolos)",
+   "orgao": "Embrapa",
+   "tipo": "wfs",
+   "url": "https://geoinfo.dados.embrapa.br/geoserver/ows",
+   "camadas": [
+    "geonode:solos_amazonia",
+    "geonode:class_solo_semiarido_2022",
+    "geonode:ce_fazendinha_km47_solos_rj_v9",
+    "geonode:solos_fronteira_oeste_rs_7f34d2ac423592630d464758cf096e94",
+    "geonode:solos_bacia_rios_guapi_macacu_caceribu_latlongwgs84",
+    "geonode:campo_grande_ms_solos_v2",
+    "geonode:lev_sc_estado_solos_lat_long_wgs84",
+    "geonode:lev_es_solos_lat_long_wgs84",
+    "geonode:faz_pesagro_campos_rj_solos",
+    "geonode:solos_jaguariuna_spwgs84",
+    "geonode:solos_ce_lat_long_wgs84",
+    "geonode:sensorprox_seropedia_rj_solos_2025",
+    "geonode:solos_acegua_wgs_84_rs",
+    "geonode:solos_sm_wgs_84",
+    "geonode:ce_canchim_sp_espg4326",
+    "geonode:potiguarasolo",
+    "geonode:lev__rj_reg_lagos_solos_wgs84",
+    "geonode:solos_campos_vertentes_lat_long_wgs84",
+    "geonode:ce_gado_corte_cg_ms_solos_sibcs_20201123",
+    "geonode:ce_gado_corte_cg_ms_solos_20201118",
+    "geonode:regiao_geoeconomica_brasilia_mg_solos",
+    "geonode:parintins_am_pedo_100k_v3",
+    "geonode:mapa_solos_df_lat_long_wgs84",
+    "geonode:solos_triangulo_mineiro_atributos",
+    "geonode:lev_mg_alto_paranaiba_solos_wgs84_1277af0769189",
+    "geonode:solos_reca_2020_80000_embrapaacre_geoinfo_v1_1",
+    "geonode:costa_descobrimento_solos_lat_long_wgs84",
+    "geonode:solos_buritirana_to_lat_long_wgs84",
+    "geonode:lev_mg_estado_solos_lat_long_wgs84_vt",
+    "geonode:parana_solos_20201105",
+    "geonode:solos_lat_long_wgs84_5e1a2d0214f746c4b9156c5ddc03fccd",
+    "geonode:parintins_am_pedo_250k_v7",
+    "geonode:solos_suavizado_lat_long_wgs84",
+    "geonode:solos_campo_experimental_milho_sorgo_mg_latlongwgs84",
+    "geonode:rn_solos_vf_14_04_2016_lat_long_wgs84",
+    "geonode:solos_paraiba_wgs84_1",
+    "geonode:solos_al_geogr_wgs84",
+    "geonode:solos__sergipe_wgs84",
+    "geonode:piaui_mapa_exploratorio_solos_wgs8",
+    "geonode:mapa_exploratorio_solos_pernambuco_wgs84",
+    "geonode:solos_ma_lat_long_wgs84",
+    "geonode:pb100solos",
+    "geonode:pe100solos",
+    "geonode:pe50solos",
+    "geonode:solos_cor_cachoeira_paty_rj_v4",
+    "geonode:solos_corrego_da_tabua_rj_lat_long_wgs84",
+    "geonode:solos_microbacia_sao_domingos_mg_lat_long_wgs84",
+    "geonode:barro_branco_solos_lam_lat_long_wgs84",
+    "geonode:solos_parte_baixada_campista_rj_v2",
+    "geonode:solos_pems_latlong_wgs84_2",
+    "geonode:mapa_paty_solos_lat_long_wgs84",
+    "geonode:solos_municipio_rj_75000_2004_lat_long_wgs84_1",
+    "geonode:tracunhaem_pe_solos_2016_lat_long_wgs84",
+    "geonode:ilha_vila_nova_parintins_am_pedo_70k_v28076e57ea4b7",
+    "geonode:ze_acu_parintins_am_pedo_25k_v3a77ca85bfbc2",
+    "geonode:solosareaiii_lat_wgs84",
+    "geonode:coredeserra_mapeamentodesolos50mil_4326",
+    "geonode:levantamento_solos_50k_gravatai",
+    "geonode:solos_corede",
+    "geonode:tapajos_solos",
+    "geonode:baixo_amazonas_solos",
+    "geonode:carajas_solos",
+    "geonode:lago_de_tucurui_solos",
+    "geonode:rio_caete_solos",
+    "geonode:guama_solos",
+    "geonode:xingu_solos",
+    "geonode:amapa_solos",
+    "geonode:solos_regiao_sul_rs",
+    "geonode:rondonia_solos",
+    "geonode:rpraima_solos",
+    "geonode:matogrosso_solos",
+    "geonode:acre_aptidao_agric",
+    "geonode:solos_5b04811688c2f8598d256a7a50904c51",
+    "geonode:solos_564079a49fbcc378d67a12e976c053b7",
+    "geonode:solo_pernambuco_wgs84_cc2d1ae680928ab867e7cc866a56dc70",
+    "geonode:solos_zonpb",
+    "geonode:baciax"
+   ],
+   "caixas": {
+    "geonode:solos_amazonia": [
+     -73.98,
+     -16.31,
+     -43.61,
+     5.25
+    ],
+    "geonode:class_solo_semiarido_2022": [
+     -46.58,
+     -20.21,
+     -34.99,
+     -2.69
+    ],
+    "geonode:ce_fazendinha_km47_solos_rj_v9": [
+     -43.68,
+     -22.76,
+     -43.67,
+     -22.74
+    ],
+    "geonode:solos_fronteira_oeste_rs_7f34d2ac423592630d464758cf096e94": [
+     -55.5,
+     -29.58,
+     -55.03,
+     -29.02
+    ],
+    "geonode:solos_bacia_rios_guapi_macacu_caceribu_latlongwgs84": [
+     -43.06,
+     -22.93,
+     -42.55,
+     -22.36
+    ],
+    "geonode:campo_grande_ms_solos_v2": [
+     -54.92,
+     -21.59,
+     -53.6,
+     -20.17
+    ],
+    "geonode:lev_sc_estado_solos_lat_long_wgs84": [
+     -53.88,
+     -29.35,
+     -48.33,
+     -25.96
+    ],
+    "geonode:lev_es_solos_lat_long_wgs84": [
+     -41.88,
+     -21.3,
+     -39.67,
+     -17.88
+    ],
+    "geonode:faz_pesagro_campos_rj_solos": [
+     -41.3,
+     -21.75,
+     -41.29,
+     -21.74
+    ],
+    "geonode:solos_jaguariuna_spwgs84": [
+     -47.03,
+     -22.73,
+     -47.01,
+     -22.71
+    ],
+    "geonode:solos_ce_lat_long_wgs84": [
+     -41.46,
+     -7.85,
+     -37.25,
+     -2.79
+    ],
+    "geonode:sensorprox_seropedia_rj_solos_2025": [
+     -43.66,
+     -22.76,
+     -43.66,
+     -22.76
+    ],
+    "geonode:solos_acegua_wgs_84_rs": [
+     -54.45,
+     -31.96,
+     -53.91,
+     -31.43
+    ],
+    "geonode:solos_sm_wgs_84": [
+     -54.13,
+     -30.01,
+     -53.52,
+     -29.55
+    ],
+    "geonode:ce_canchim_sp_espg4326": [
+     -47.86,
+     -21.99,
+     -47.81,
+     -21.91
+    ],
+    "geonode:potiguarasolo": [
+     -35.1,
+     -6.79,
+     -34.93,
+     -6.6
+    ],
+    "geonode:lev__rj_reg_lagos_solos_wgs84": [
+     -42.5,
+     -23.01,
+     -41.78,
+     -22.5
+    ],
+    "geonode:solos_campos_vertentes_lat_long_wgs84": [
+     -45.86,
+     -21.59,
+     -43.43,
+     -20.14
+    ],
+    "geonode:ce_gado_corte_cg_ms_solos_sibcs_20201123": [
+     -54.75,
+     -20.48,
+     -54.66,
+     -20.41
+    ],
+    "geonode:ce_gado_corte_cg_ms_solos_20201118": [
+     -54.75,
+     -20.48,
+     -54.66,
+     -20.41
+    ],
+    "geonode:regiao_geoeconomica_brasilia_mg_solos": [
+     -47.53,
+     -18.62,
+     -45.37,
+     -14.71
+    ],
+    "geonode:parintins_am_pedo_100k_v3": [
+     -56.98,
+     -3.02,
+     -56.32,
+     -2.32
+    ],
+    "geonode:mapa_solos_df_lat_long_wgs84": [
+     -48.29,
+     -16.05,
+     -47.31,
+     -15.5
+    ],
+    "geonode:solos_triangulo_mineiro_atributos": [
+     -51.08,
+     -20.48,
+     -47.42,
+     -18.26
+    ],
+    "geonode:lev_mg_alto_paranaiba_solos_wgs84_1277af0769189": [
+     -48.11,
+     -20.29,
+     -45.18,
+     -17.81
+    ],
+    "geonode:solos_reca_2020_80000_embrapaacre_geoinfo_v1_1": [
+     -66.92,
+     -10.04,
+     -66.26,
+     -9.23
+    ],
+    "geonode:costa_descobrimento_solos_lat_long_wgs84": [
+     -39.3,
+     -16.45,
+     -39.0,
+     -16.26
+    ],
+    "geonode:solos_buritirana_to_lat_long_wgs84": [
+     -47.99,
+     -10.23,
+     -47.97,
+     -10.19
+    ],
+    "geonode:lev_mg_estado_solos_lat_long_wgs84_vt": [
+     -51.1,
+     -22.92,
+     -39.86,
+     -14.24
+    ],
+    "geonode:parana_solos_20201105": [
+     -54.64,
+     -26.71,
+     -48.02,
+     -22.51
+    ],
+    "geonode:solos_lat_long_wgs84_5e1a2d0214f746c4b9156c5ddc03fccd": [
+     -44.89,
+     -23.37,
+     -40.96,
+     -20.76
+    ],
+    "geonode:parintins_am_pedo_250k_v7": [
+     -57.43,
+     -3.33,
+     -56.39,
+     -2.24
+    ],
+    "geonode:solos_suavizado_lat_long_wgs84": [
+     -42.54,
+     -22.31,
+     -42.22,
+     -22.1
+    ],
+    "geonode:solos_campo_experimental_milho_sorgo_mg_latlongwgs84": [
+     -44.2,
+     -19.5,
+     -44.14,
+     -19.41
+    ],
+    "geonode:rn_solos_vf_14_04_2016_lat_long_wgs84": [
+     -38.61,
+     -6.98,
+     -34.96,
+     -4.83
+    ],
+    "geonode:solos_paraiba_wgs84_1": [
+     -38.76,
+     -8.3,
+     -34.79,
+     -6.02
+    ],
+    "geonode:solos_al_geogr_wgs84": [
+     -38.24,
+     -10.5,
+     -35.01,
+     -8.57
+    ],
+    "geonode:solos__sergipe_wgs84": [
+     -38.25,
+     -11.57,
+     -36.41,
+     -9.53
+    ],
+    "geonode:piaui_mapa_exploratorio_solos_wgs8": [
+     -45.98,
+     -10.94,
+     -38.74,
+     -1.32
+    ],
+    "geonode:mapa_exploratorio_solos_pernambuco_wgs84": [
+     -41.37,
+     -9.5,
+     -34.77,
+     -7.0
+    ],
+    "geonode:solos_ma_lat_long_wgs84": [
+     -48.82,
+     -10.26,
+     -41.37,
+     -0.53
+    ],
+    "geonode:pb100solos": [
+     -38.79,
+     -8.37,
+     -34.74,
+     -5.95
+    ],
+    "geonode:pe100solos": [
+     -41.4,
+     -9.56,
+     -34.72,
+     -7.11
+    ],
+    "geonode:pe50solos": [
+     -41.4,
+     -9.56,
+     -34.72,
+     -7.11
+    ],
+    "geonode:solos_cor_cachoeira_paty_rj_v4": [
+     -43.47,
+     -22.42,
+     -43.44,
+     -22.38
+    ],
+    "geonode:solos_corrego_da_tabua_rj_lat_long_wgs84": [
+     -41.79,
+     -21.52,
+     -41.75,
+     -21.5
+    ],
+    "geonode:solos_microbacia_sao_domingos_mg_lat_long_wgs84": [
+     -42.3,
+     -20.51,
+     -42.27,
+     -20.46
+    ],
+    "geonode:barro_branco_solos_lam_lat_long_wgs84": [
+     -41.99,
+     -21.38,
+     -41.96,
+     -21.35
+    ],
+    "geonode:solos_parte_baixada_campista_rj_v2": [
+     -41.38,
+     -22.0,
+     -41.12,
+     -21.75
+    ],
+    "geonode:solos_pems_latlong_wgs84_2": [
+     -44.06,
+     -14.94,
+     -43.92,
+     -14.81
+    ],
+    "geonode:mapa_paty_solos_lat_long_wgs84": [
+     -43.51,
+     -22.49,
+     -43.28,
+     -22.27
+    ],
+    "geonode:solos_municipio_rj_75000_2004_lat_long_wgs84_1": [
+     -43.8,
+     -23.08,
+     -43.1,
+     -22.75
+    ],
+    "geonode:tracunhaem_pe_solos_2016_lat_long_wgs84": [
+     -35.25,
+     -7.83,
+     -35.09,
+     -7.67
+    ],
+    "geonode:ilha_vila_nova_parintins_am_pedo_70k_v28076e57ea4b7": [
+     -56.53,
+     -2.59,
+     -56.4,
+     -2.44
+    ],
+    "geonode:ze_acu_parintins_am_pedo_25k_v3a77ca85bfbc2": [
+     -56.63,
+     -2.74,
+     -56.57,
+     -2.67
+    ],
+    "geonode:solosareaiii_lat_wgs84": [
+     -43.92,
+     -15.21,
+     -43.71,
+     -15.11
+    ],
+    "geonode:coredeserra_mapeamentodesolos50mil_4326": [
+     -52.0,
+     -29.5,
+     -50.75,
+     -28.5
+    ],
+    "geonode:levantamento_solos_50k_gravatai": [
+     -51.1,
+     -30.02,
+     -50.81,
+     -29.77
+    ],
+    "geonode:solos_corede": [
+     -54.1,
+     -33.77,
+     -50.86,
+     -30.44
+    ],
+    "geonode:tapajos_solos": [
+     -58.25,
+     -9.53,
+     -54.61,
+     -3.23
+    ],
+    "geonode:baixo_amazonas_solos": [
+     -57.04,
+     -3.56,
+     -51.78,
+     -0.51
+    ],
+    "geonode:carajas_solos": [
+     -51.4,
+     -6.84,
+     -48.14,
+     -4.71
+    ],
+    "geonode:lago_de_tucurui_solos": [
+     -50.97,
+     -5.47,
+     -48.37,
+     -3.41
+    ],
+    "geonode:rio_caete_solos": [
+     -47.5,
+     -2.41,
+     -46.11,
+     -0.6
+    ],
+    "geonode:guama_solos": [
+     -48.32,
+     -2.23,
+     -47.29,
+     -0.54
+    ],
+    "geonode:xingu_solos": [
+     -55.26,
+     -9.56,
+     -49.8,
+     -1.59
+    ],
+    "geonode:amapa_solos": [
+     -52.55,
+     -1.13,
+     -49.9,
+     3.71
+    ],
+    "geonode:solos_regiao_sul_rs": [
+     -54.01,
+     -33.75,
+     -50.86,
+     -30.45
+    ],
+    "geonode:rondonia_solos": [
+     -66.81,
+     -13.69,
+     -59.77,
+     -7.97
+    ],
+    "geonode:rpraima_solos": [
+     -62.54,
+     -1.58,
+     -59.15,
+     4.36
+    ],
+    "geonode:matogrosso_solos": [
+     -61.63,
+     -17.02,
+     -50.27,
+     -8.8
+    ],
+    "geonode:acre_aptidao_agric": [
+     -73.46,
+     -11.14,
+     -66.63,
+     -7.28
+    ],
+    "geonode:solos_5b04811688c2f8598d256a7a50904c51": [
+     -56.32,
+     -15.77,
+     -56.31,
+     -15.76
+    ],
+    "geonode:solos_564079a49fbcc378d67a12e976c053b7": [
+     -38.24,
+     -10.5,
+     -35.15,
+     -8.81
+    ],
+    "geonode:solo_pernambuco_wgs84_cc2d1ae680928ab867e7cc866a56dc70": [
+     -41.36,
+     -9.5,
+     -34.81,
+     -7.27
+    ],
+    "geonode:solos_zonpb": [
+     -35.75,
+     -7.5,
+     -34.97,
+     -6.49
+    ],
+    "geonode:baciax": [
+     -59.68,
+     -22.3,
+     -53.13,
+     -14.14
+    ]
+   },
+   "rotulos": {
+    "geonode:solos_amazonia": "classificacao_bioma_amazonia",
+    "geonode:class_solo_semiarido_2022": "classificacao_semiarido_brasileiro",
+    "geonode:ce_fazendinha_km47_solos_rj_v9": "semidetalhado_sistema_integrado_producao_agroecologica_sipa",
+    "geonode:solos_fronteira_oeste_rs_7f34d2ac423592630d464758cf096e94": "semidetalhado_arenizadas_fronteira_oeste_rio_grande",
+    "geonode:solos_bacia_rios_guapi_macacu_caceribu_latlongwgs84": "alta_bacias_hidrograficas_rios_guapi_macacu",
+    "geonode:campo_grande_ms_solos_v2": "baixa_campo_grande_ms",
+    "geonode:lev_sc_estado_solos_lat_long_wgs84": "santa_catarina",
+    "geonode:lev_es_solos_lat_long_wgs84": "espirito_santo",
+    "geonode:faz_pesagro_campos_rj_solos": "detalhado_fazenda_angra_pesagro_rio_estacao",
+    "geonode:solos_jaguariuna_spwgs84": "detalhado_campo_experimental_meio_ambiente_jaguariuna",
+    "geonode:solos_ce_lat_long_wgs84": "exploratorio_ceara",
+    "geonode:sensorprox_seropedia_rj_solos_2025": "pedologico_ultradetalhado_escala_1_2_000",
+    "geonode:solos_acegua_wgs_84_rs": "semidetalhado_acegua_rs",
+    "geonode:solos_sm_wgs_84": "semidetalhado_santa_maria_rs",
+    "geonode:ce_canchim_sp_espg4326": "semidetalhado_fazenda_canchim_centro_pesquisa_pecuaria",
+    "geonode:potiguarasolo": "alta_terra_indigena_potiguara_pb_escala",
+    "geonode:lev__rj_reg_lagos_solos_wgs84": "alta_quadriculas_silva_jardim_rio_ostras",
+    "geonode:solos_campos_vertentes_lat_long_wgs84": "media_zona_campos_vertentes_mg",
+    "geonode:ce_gado_corte_cg_ms_solos_sibcs_20201123": "detalhado_cnpgc_ms_classificacao_atualizada",
+    "geonode:ce_gado_corte_cg_ms_solos_20201118": "detalhado_cnpgc_ms",
+    "geonode:regiao_geoeconomica_brasilia_mg_solos": "geoeconomica_brasilia_minas_gerais",
+    "geonode:parintins_am_pedo_100k_v3": "parte_parintins_am",
+    "geonode:mapa_solos_df_lat_long_wgs84": "distrito_federal",
+    "geonode:solos_triangulo_mineiro_atributos": "triangulo_mineiro",
+    "geonode:lev_mg_alto_paranaiba_solos_wgs84_1277af0769189": "alto_paranaiba_mg",
+    "geonode:solos_reca_2020_80000_embrapaacre_geoinfo_v1_1": "insercao_reca",
+    "geonode:costa_descobrimento_solos_lat_long_wgs84": "microbacias_hidrograficas_entorno_banco_genetico_pau",
+    "geonode:solos_buritirana_to_lat_long_wgs84": "campo_experimental_buritirana_palmas_to",
+    "geonode:lev_mg_estado_solos_lat_long_wgs84_vt": "minas_gerais",
+    "geonode:parana_solos_20201105": "parana",
+    "geonode:solos_lat_long_wgs84_5e1a2d0214f746c4b9156c5ddc03fccd": "rio_janeiro",
+    "geonode:parintins_am_pedo_250k_v7": "parintins_am",
+    "geonode:solos_suavizado_lat_long_wgs84": "medio_alto_curso_rio_grande_serrana",
+    "geonode:solos_campo_experimental_milho_sorgo_mg_latlongwgs84": "detalhado_centro_nacional_pesquisa_milho_sorgo",
+    "geonode:rn_solos_vf_14_04_2016_lat_long_wgs84": "exploratorio_rio_grande_norte",
+    "geonode:solos_paraiba_wgs84_1": "exploratorio_paraiba",
+    "geonode:solos_al_geogr_wgs84": "exploratorio_alagoas",
+    "geonode:solos__sergipe_wgs84": "exploratorio_sergipe",
+    "geonode:piaui_mapa_exploratorio_solos_wgs8": "exploratorio_piaui",
+    "geonode:mapa_exploratorio_solos_pernambuco_wgs84": "exploratorio_pernambuco",
+    "geonode:solos_ma_lat_long_wgs84": "exploratorio_maranhao",
+    "geonode:pb100solos": "preliminar_paraiba_escala_1_100_000",
+    "geonode:pe100solos": "preliminar_pernambuco_escala_1_100_000",
+    "geonode:pe50solos": "preliminar_pernambuco_escala_1_50_000",
+    "geonode:solos_cor_cachoeira_paty_rj_v4": "semidetalhado_microbacia_corrego_cachoeira_paty_alferes",
+    "geonode:solos_corrego_da_tabua_rj_lat_long_wgs84": "semidetalhado_microbacia_corrego_tabua_sao_fidelis",
+    "geonode:solos_microbacia_sao_domingos_mg_lat_long_wgs84": "semidetalhado_microbacia_ribeirao_sao_domingos_minas",
+    "geonode:barro_branco_solos_lam_lat_long_wgs84": "semidetalhado_microbacia_ribeirao_barro_branco_sao",
+    "geonode:solos_parte_baixada_campista_rj_v2": "semidetalhado_parte_baixada_campista",
+    "geonode:solos_pems_latlong_wgs84_2": "semidetalhado_parque_estadual_mata_seca_manga",
+    "geonode:mapa_paty_solos_lat_long_wgs84": "semidetalhado_paty_alferes_rj",
+    "geonode:solos_municipio_rj_75000_2004_lat_long_wgs84_1": "semidetalhado_rio_janeiro",
+    "geonode:tracunhaem_pe_solos_2016_lat_long_wgs84": "semidetalhado_1_25_000_tracunhaem_pe",
+    "geonode:ilha_vila_nova_parintins_am_pedo_70k_v28076e57ea4b7": "semidetalhado_ilha_vila_nova_parintins_am",
+    "geonode:ze_acu_parintins_am_pedo_25k_v3a77ca85bfbc2": "semidetalhado_distrito_ze_acu_parintins_am",
+    "geonode:solosareaiii_lat_wgs84": "semidetalhado_jaiba_mg_etapa_iii",
+    "geonode:coredeserra_mapeamentodesolos50mil_4326": "mapeamento_semidetalhado_corede_serra",
+    "geonode:levantamento_solos_50k_gravatai": "mapeamento_gravatai_rs",
+    "geonode:solos_corede": "zona_sul_rs",
+    "geonode:tapajos_solos": "alteradas_integracao_xingu",
+    "geonode:baixo_amazonas_solos": "alteradas_integracao_baixo_amazonas",
+    "geonode:carajas_solos": "alteradas_integracao_carajas",
+    "geonode:lago_de_tucurui_solos": "alteradas_integracao_lago_tucurui",
+    "geonode:rio_caete_solos": "alteradas_integracao_rio_caete",
+    "geonode:guama_solos": "alteradas_integracao_guama",
+    "geonode:xingu_solos": "alteradas_integracao_xingu_2",
+    "geonode:amapa_solos": "amapa",
+    "geonode:solos_regiao_sul_rs": "terras_planalto_sul_rio_grandense_planicies",
+    "geonode:rondonia_solos": "uzee_rondonia",
+    "geonode:rpraima_solos": "uzee_roraima",
+    "geonode:matogrosso_solos": "uzee_mato_grosso",
+    "geonode:acre_aptidao_agric": "consolidacao_validacao_estudos_uzee_acre_2017",
+    "geonode:solos_5b04811688c2f8598d256a7a50904c51": "unidades_mapeamento_unidade_mista_pesquisa_inovacao",
+    "geonode:solos_564079a49fbcc378d67a12e976c053b7": "zaal_alagoas",
+    "geonode:solo_pernambuco_wgs84_cc2d1ae680928ab867e7cc866a56dc70": "zape_baixa_media_pernambuco",
+    "geonode:solos_zonpb": "zonpb_alta_influencia_canal_vertentes_litoraneas",
+    "geonode:baciax": "bacia_alto_paraguai_1997_pcbap"
+   },
+   "plugin_min": "0.9.0",
+   "titulo": "Levantamentos de solos estaduais, regionais e municipais da Embrapa Solos (GeoInfo)",
+   "escala": "varia de 1:2.000 a 1:1.000.000, conforme o estudo",
+   "palavras": "solo pedologia pronasolos levantamento zaal zape classe de solo argissolo latossolo textura relevo fase embrapa detalhado",
+   "descricao": "Todos os mapas de solo da Embrapa que tocam a área, cada estudo numa camada (em Alagoas: o mapa do ZAAL e o exploratório). Mais detalhados que o mapa do IBGE. A escala muda de um estudo para outro.",
+   "adicionado": "2027-01-01",
+   "abrangencia": "brasil",
+   "pagina": "https://geoinfo.dados.embrapa.br/"
+  },
+  {
+   "id": "embrapa_zaal_al",
+   "tema": "Solo, relevo e geologia",
+   "nome": "ZAAL Alagoas: potencial do solo para cana, milho, mandioca e outras (Embrapa)",
+   "orgao": "Embrapa",
+   "tipo": "wfs",
+   "url": "https://geoinfo.dados.embrapa.br/geoserver/ows",
+   "camadas": [
+    "geonode:pot_pedo_cana_c_zaal_2023_19ee2370779c032fc480b09a847aa3b3",
+    "geonode:pot_pedo_cana_b_zaal_2023_2afb81ad80bfa1ac058e0e1327e178db",
+    "geonode:pot_pedo_milho_c_zaal",
+    "geonode:pot_pedo_milho_b_zaal_2023_a0d73f325b12fc86fe076d684af02c12",
+    "geonode:pot_pedo_mandioca_c_zaal_2023_33b843a6e9ed9236d2fdb939f9296e36",
+    "geonode:pot_pedo_mandioca_b_zaal_2023_a12584ad27a76285b3af876937a16c41",
+    "geonode:pot_pedo_caupi_c_zaal_2023_8c36e7426041d60dac3c5c29f51999d4",
+    "geonode:pot_pedo_caupi_b_zaal_2023_23c1da2dde8cd886632382b6419cda3c",
+    "geonode:pot_pedo_phaseolus_c_zaal",
+    "geonode:pot_pedo_phaseolus_b_zaal",
+    "geonode:pot_pedo_sorgo_c_zaal_2023_23617d9e816f0ac262334b0826dcde65",
+    "geonode:pot_pedo_sorgo_b_zaal_2023_d3c5150b378527d14035627da8ac2ec4",
+    "geonode:pot_pedo_algodao_c_zaal_2023_0534694b420dac3b9bec67ddc3125ae3",
+    "geonode:pot_pedo_algodao_b_zaal_2023_08c6f62215e90c47c5d74b7307efba0e",
+    "geonode:pot_pedo_mamona_c_zaal_2023_ee7ab30f02a850ee5f53b1b6e46c9730",
+    "geonode:pot_pedo_mamona_b_zaal_2023_815fb1c4a9cc52cc3e56408a9794dad6",
+    "geonode:alagoas_ad"
+   ],
+   "rotulos": {
+    "geonode:pot_pedo_cana_c_zaal_2023_19ee2370779c032fc480b09a847aa3b3": "cana_alta_tecnologia",
+    "geonode:pot_pedo_cana_b_zaal_2023_2afb81ad80bfa1ac058e0e1327e178db": "cana_media_tecnologia",
+    "geonode:pot_pedo_milho_c_zaal": "milho_c",
+    "geonode:pot_pedo_milho_b_zaal_2023_a0d73f325b12fc86fe076d684af02c12": "milho_media_tecnologia",
+    "geonode:pot_pedo_mandioca_c_zaal_2023_33b843a6e9ed9236d2fdb939f9296e36": "mandioca_alta_tecnologia",
+    "geonode:pot_pedo_mandioca_b_zaal_2023_a12584ad27a76285b3af876937a16c41": "mandioca_media_tecnologia",
+    "geonode:pot_pedo_caupi_c_zaal_2023_8c36e7426041d60dac3c5c29f51999d4": "feijao_caupi_alta_tecnologia",
+    "geonode:pot_pedo_caupi_b_zaal_2023_23c1da2dde8cd886632382b6419cda3c": "feijao_caupi_media_tecnologia",
+    "geonode:pot_pedo_phaseolus_c_zaal": "feijao_phaseolus_alta_tecnologia",
+    "geonode:pot_pedo_phaseolus_b_zaal": "feijao_phaseolus_media_tecnologia",
+    "geonode:pot_pedo_sorgo_c_zaal_2023_23617d9e816f0ac262334b0826dcde65": "sorgo_alta_tecnologia",
+    "geonode:pot_pedo_sorgo_b_zaal_2023_d3c5150b378527d14035627da8ac2ec4": "sorgo_media_tecnologia",
+    "geonode:pot_pedo_algodao_c_zaal_2023_0534694b420dac3b9bec67ddc3125ae3": "algodao_alta_tecnologia",
+    "geonode:pot_pedo_algodao_b_zaal_2023_08c6f62215e90c47c5d74b7307efba0e": "algodao_media_tecnologia",
+    "geonode:pot_pedo_mamona_c_zaal_2023_ee7ab30f02a850ee5f53b1b6e46c9730": "mamona_alta_tecnologia",
+    "geonode:pot_pedo_mamona_b_zaal_2023_815fb1c4a9cc52cc3e56408a9794dad6": "mamona_media_tecnologia",
+    "geonode:alagoas_ad": "agua_disponivel_solo"
+   },
+   "plugin_min": "0.9.0",
+   "titulo": "Zoneamento Agroambiental do Estado de Alagoas (ZAAL): potencial pedológico por cultura e água disponível nos solos",
+   "ano": "2023",
+   "palavras": "zaal zoneamento agroambiental alagoas potencial pedológico cana milho mandioca feijão sorgo algodão mamona água disponível aptidão",
+   "descricao": "Quanto o solo serve para cada cultura em média tecnologia (B) e alta tecnologia (C), e a água disponível por unidade de solo. Só Alagoas.",
+   "adicionado": "2027-01-01",
+   "abrangencia": "AL",
+   "caixa": [
+    -38.34,
+    -10.6,
+    -35.05,
+    -8.72
+   ],
+   "pagina": "https://geoinfo.dados.embrapa.br/"
   },
   {
    "id": "anm_processos",
@@ -4738,9 +5513,9 @@
    "tipo": "sidra",
    "url": "https://apisidra.ibge.gov.br/values",
    "manter_inteiras": true,
-   "titulo": "Censo 2022, estimativa da população, Pesquisa da Pecuária Municipal e Produção Agrícola Municipal",
-   "palavras": "sidra população habitantes censo rebanho gado bovino cabra ovelha porco galinha lavoura plantio cana milho feijão mandioca produção agrícola pam ppm",
-   "descricao": "Cada município que toca a área vem inteiro, com população (Censo 2022 e estimativa), rebanhos e área plantada das 5 maiores lavouras. Os números são do município todo, não só da área.",
+   "titulo": "Censo 2022, estimativa da população, Pesquisa da Pecuária Municipal, Produção Agrícola Municipal e Censo Agropecuário 2017",
+   "palavras": "sidra população habitantes censo rebanho gado bovino cabra ovelha porco galinha lavoura plantio cana milho feijão mandioca produção agrícola pam ppm censo agropecuário estabelecimentos",
+   "descricao": "Cada município que toca a área vem inteiro, com população (Censo 2022 e estimativa), rebanhos, área plantada das 5 maiores lavouras e estabelecimentos rurais do Censo Agro 2017. Os números são do município todo, não só da área.",
    "adicionado": "2027-01-01",
    "abrangencia": "brasil",
    "pagina": "https://sidra.ibge.gov.br/"
@@ -5040,6 +5815,52 @@
    "palavras": "usina etanol álcool cana gasoduto gás anp energia",
    "descricao": "Usinas de etanol autorizadas pela ANP (com matéria-prima e capacidade) e gasodutos de transporte.",
    "sobre": "Faixa de gasoduto tem restrição de uso: confira com a operadora antes de qualquer obra perto."
+  },
+  {
+   "id": "ibama_licenciamento_federal",
+   "tema": "Infraestrutura",
+   "nome": "Empreendimentos com licenciamento federal – IBAMA",
+   "orgao": "IBAMA",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/21_SIGA_Geo/empreendimentos_p/FeatureServer/0",
+   "urls_extras": [
+    "https://pamgia.ibama.gov.br/server/rest/services/21_SIGA_Geo/empreendimentos_l/FeatureServer/0",
+    "https://pamgia.ibama.gov.br/server/rest/services/21_SIGA_Geo/empreendimentos_a/FeatureServer/0"
+   ],
+   "separar": [
+    "pontos",
+    "linhas",
+    "areas"
+   ],
+   "plugin_min": "0.9.0",
+   "campos": "objectid,idprojeto,numeroprocessosei,nomeempreendimento,setor,tipologia,municipiosempreendimento,unidadadesconservacao,terrasindigenas,terrasquilombolas,comunidadestradicionais,codseiformatado,url_licencas_emitidas,shp_upload_date",
+   "datas": [
+    "shp_upload_date"
+   ],
+   "titulo": "Empreendimentos do licenciamento ambiental federal (IBAMA, SIGA)",
+   "palavras": "licenciamento federal ibama licença empreendimento rodovia linha de transmissão porto mineração petróleo",
+   "descricao": "Obras e empreendimentos licenciados pelo IBAMA (pontos, linhas e áreas), com setor, tipologia, processo e link das licenças. Sem nome do empreendedor nem do responsável técnico.",
+   "adicionado": "2027-01-01",
+   "abrangencia": "brasil",
+   "pagina": "https://www.gov.br/ibama/pt-br/assuntos/laf"
+  },
+  {
+   "id": "ibama_emergencias",
+   "tema": "Infraestrutura",
+   "nome": "Emergências ambientais: vazamentos e acidentes (Siema) – IBAMA",
+   "orgao": "IBAMA",
+   "tipo": "arcgis",
+   "url": "https://pamgia.ibama.gov.br/server/rest/services/01_Publicacoes/emergencias_ambientais/FeatureServer/0",
+   "campos": "objectid,id_ocorrencia,des_ocorrencia,dt_ocorrencia,ocorrencia_oleo,tipo_substancia,validado,municipio,uf,origem,tipo_evento,tipos_danos_identificados,produtos_onu,produtos_outro",
+   "datas": [
+    "dt_ocorrencia"
+   ],
+   "titulo": "Sistema Nacional de Emergências Ambientais (Siema)",
+   "palavras": "emergência ambiental acidente vazamento óleo produto perigoso siema",
+   "descricao": "Acidentes com óleo e produtos perigosos registrados no Siema, com data, tipo de evento, substância e danos. Sem endereço.",
+   "adicionado": "2027-01-01",
+   "abrangencia": "brasil",
+   "pagina": "https://www.gov.br/ibama/pt-br/assuntos/emergencias-ambientais"
   },
   {
    "tipo": "wfs",
