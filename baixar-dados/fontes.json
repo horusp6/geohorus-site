@@ -1,5 +1,5 @@
 {
- "versao_catalogo": "2026-12-29",
+ "versao_catalogo": "2027-01-01",
  "nota": "Catálogo de fontes do plugin GEO HORUS – Dados do Brasil. Cada fonte é uma entrada; para incluir uma nova fonte basta acrescentar um bloco aqui. Endereços conferidos em 13/12/2026.",
  "autores": {
   "IBGE": "INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA (IBGE)",
@@ -44,6 +44,7 @@
   "Cidades, censo e edificações",
   "Fundiário: CAR, assentamentos, terras indígenas e embargos",
   "Água",
+  "Clima e chuva",
   "Solo, relevo e geologia",
   "Vegetação e uso do solo",
   "Conservação e biodiversidade",
@@ -77,7 +78,8 @@
     "sgb_suscetibilidade",
     "cop_dem30",
     "esri_lulc_anual",
-    "s2_l2a_recente"
+    "s2_l2a_recente",
+    "ibge_sidra_municipios"
    ],
    "perguntas": [
     {
@@ -216,7 +218,9 @@
     "car_imoveis_se",
     "car_imoveis_sp",
     "car_imoveis_to",
-    "ibama_embargos"
+    "ibama_embargos",
+    "nasa_power_clima",
+    "ibge_sidra_municipios"
    ],
    "perguntas": [
     {
@@ -279,6 +283,13 @@
       "car_imoveis_sp",
       "car_imoveis_to",
       "ibama_embargos"
+     ]
+    },
+    {
+     "texto": "Quando chove e o que o município já planta e cria?",
+     "ids": [
+      "nasa_power_clima",
+      "ibge_sidra_municipios"
      ]
     }
    ]
@@ -345,7 +356,9 @@
     "sgb_hidrogeologia",
     "sgb_suscetibilidade",
     "cop_dem30",
-    "jrc_agua"
+    "jrc_agua",
+    "ana_estacoes",
+    "nasa_power_clima"
    ],
    "perguntas": [
     {
@@ -382,6 +395,13 @@
       "sgb_suscetibilidade",
       "jrc_agua"
      ]
+    },
+    {
+     "texto": "Quanto chove em cada mês e onde há posto com série histórica?",
+     "ids": [
+      "nasa_power_clima",
+      "ana_estacoes"
+     ]
     }
    ]
   },
@@ -398,7 +418,8 @@
     "ibge_setores_2022",
     "ibge_favelas_2022",
     "osm_servicos",
-    "inpe_focos"
+    "inpe_focos",
+    "ana_estacoes"
    ],
    "perguntas": [
     {
@@ -690,7 +711,9 @@
     "ibge_vegetacao",
     "esri_lulc_anual",
     "s2_l2a_recente",
-    "landsat_historico"
+    "landsat_historico",
+    "nasa_power_clima",
+    "ibge_sidra_municipios"
    ],
    "perguntas": [
     {
@@ -726,7 +749,8 @@
     "osm_servicos",
     "ibge_drenagem",
     "inpe_focos",
-    "modis_lst_8d"
+    "modis_lst_8d",
+    "ibge_sidra_municipios"
    ],
    "perguntas": [
     {
@@ -841,7 +865,8 @@
     "iphan_sitios_arqueologicos",
     "iphan_bens_materiais",
     "spu_terrenos_marinha",
-    "anp_infraestrutura"
+    "anp_infraestrutura",
+    "ibge_sidra_municipios"
    ],
    "grupo": "tarefa",
    "perguntas": [
@@ -963,7 +988,8 @@
     "ibge_pedologia",
     "esri_lulc_anual",
     "hansen_gfc",
-    "mma_cnuc"
+    "mma_cnuc",
+    "nasa_power_clima"
    ],
    "grupo": "tarefa"
   },
@@ -991,7 +1017,9 @@
     "ana_outorgas",
     "jrc_agua",
     "sgb_hidrogeologia",
-    "osm_agua"
+    "osm_agua",
+    "ana_estacoes",
+    "nasa_power_clima"
    ],
    "grupo": "tarefa"
   },
@@ -1016,7 +1044,8 @@
     "osm_ruas_nomes",
     "osm_servicos",
     "iphan_bens_materiais",
-    "sgb_geodiversidade"
+    "sgb_geodiversidade",
+    "ibge_sidra_municipios"
    ],
    "grupo": "tarefa"
   },
@@ -1054,7 +1083,9 @@
     "embrapa_aptidao_agricola",
     "embrapa_zae_cana",
     "embrapa_agua_disponivel",
-    "embrapa_erodibilidade"
+    "embrapa_erodibilidade",
+    "nasa_power_clima",
+    "ibge_sidra_municipios"
    ],
    "grupo": "tarefa"
   },
@@ -1954,6 +1985,39 @@
    "adicionado": "2026-12-13",
    "abrangencia": "brasil",
    "pagina": "https://metadados.snirh.gov.br/"
+  },
+  {
+   "id": "ana_estacoes",
+   "tema": "Água",
+   "nome": "Estações de chuva e de rios (HidroWeb)",
+   "orgao": "ANA",
+   "tipo": "arcgis",
+   "url": "https://www.snirh.gov.br/arcgis/rest/services/Hidroweb_BH/INVENTARIOS_ESTACOES/MapServer/0",
+   "campos": "EST_CD_PLU,EST_CD_FLU,EST_NM,EST_TP,TP_ESTACAO,ORG_SG_RESPONSAVEL,ORG_SG_OPERADOR,UFD_SG,MUN_NM,RIO_NM,DNS_NM,ARD_VR,OPERANDO,POSSUI_DADOS,TP_ESTACAOTELEMETRICA,ULTIMAATUALIZACAO",
+   "titulo": "Inventário das estações hidrometeorológicas (Rede Hidrometeorológica Nacional)",
+   "palavras": "estação pluviométrica fluviométrica chuva vazão nível hidroweb série histórica posto telemétrica",
+   "descricao": "Postos de chuva e de rios dentro da área e até 15 km em volta, com o código para baixar a série histórica no HidroWeb e se ainda operam.",
+   "entorno_km": 15,
+   "manter_inteiras": true,
+   "adicionado": "2027-01-01",
+   "abrangencia": "brasil",
+   "pagina": "https://www.snirh.gov.br/hidroweb/"
+  },
+  {
+   "id": "nasa_power_clima",
+   "tema": "Clima e chuva",
+   "nome": "Clima da área: chuva e temperatura mês a mês (NASA POWER)",
+   "orgao": "NASA",
+   "tipo": "power",
+   "url": "https://power.larc.nasa.gov/api/temporal/climatology/point",
+   "titulo": "NASA POWER: climatologia mensal (MERRA-2 e CERES)",
+   "escala": "célula de 0,5° × 0,625° (cerca de 50 km)",
+   "ano": "2001–2025",
+   "palavras": "clima chuva precipitação temperatura umidade radiação solar vento climatologia balanço hídrico época de plantio",
+   "descricao": "Médias de cada mês (chuva, temperatura, umidade, sol e vento) de 2001 a 2025, num ponto da área. É estimativa de satélite e modelo numa grade de cerca de 50 km: para projeto, compare com uma estação da ANA ou do INMET.",
+   "adicionado": "2027-01-01",
+   "abrangencia": "mundo",
+   "pagina": "https://power.larc.nasa.gov/"
   },
   {
    "id": "sgb_siagas",
@@ -4086,22 +4150,25 @@
      "bandas": [
       "aboveground"
      ],
-     "rotulo": "Carbono acima do solo"
+     "rotulo": "Carbono acima do solo (t C/ha)",
+     "escala": true
     },
     {
      "nome": "abaixo",
      "bandas": [
       "belowground"
      ],
-     "rotulo": "Carbono abaixo do solo"
+     "rotulo": "Carbono abaixo do solo (t C/ha)",
+     "escala": true
     }
    ],
    "titulo": "Harmonized Global Biomass (Spawn et al., 2020)",
    "palavras": "carbono biomassa raiz estoque crédito de carbono",
-   "descricao": "Densidade de carbono na biomassa em 2010, acima e abaixo do solo (lenhosa, campo e cultivo). ⚠️ Confira a unidade e a escala dos valores na documentação da fonte (Spawn et al., 2020) antes de calcular estoque.",
+   "descricao": "Carbono guardado nas plantas vivas em 2010, acima e abaixo do solo (lenhosa, campo e cultivo), em toneladas de carbono por hectare (t C/ha). O arquivo vem multiplicado por 10 e o plugin já divide (guia do ORNL DAAC, Spawn et al., 2020).",
    "abrangencia": "mundo",
    "adicionado": "2026-12-26",
-   "pagina": "https://planetarycomputer.microsoft.com/dataset/hgb"
+   "pagina": "https://planetarycomputer.microsoft.com/dataset/hgb",
+   "fator": 0.1
   },
   {
    "id": "io_biodiversidade",
@@ -4662,6 +4729,21 @@
    "palavras": "escola hospital posto de saúde farmácia mercado igreja hotel prefeitura comércio serviço osm",
    "descricao": "Escolas, postos de saúde, hospitais, comércio, hotéis, igrejas e outros serviços marcados no OpenStreetMap (pontos e áreas).",
    "sobre": "Útil para diagnóstico de bairro e plano diretor. Confira os oficiais (INEP, CNES) quando o número exato importar."
+  },
+  {
+   "id": "ibge_sidra_municipios",
+   "tema": "Cidades, censo e edificações",
+   "nome": "Números do município: população, rebanhos e lavouras (IBGE SIDRA)",
+   "orgao": "IBGE",
+   "tipo": "sidra",
+   "url": "https://apisidra.ibge.gov.br/values",
+   "manter_inteiras": true,
+   "titulo": "Censo 2022, estimativa da população, Pesquisa da Pecuária Municipal e Produção Agrícola Municipal",
+   "palavras": "sidra população habitantes censo rebanho gado bovino cabra ovelha porco galinha lavoura plantio cana milho feijão mandioca produção agrícola pam ppm",
+   "descricao": "Cada município que toca a área vem inteiro, com população (Censo 2022 e estimativa), rebanhos e área plantada das 5 maiores lavouras. Os números são do município todo, não só da área.",
+   "adicionado": "2027-01-01",
+   "abrangencia": "brasil",
+   "pagina": "https://sidra.ibge.gov.br/"
   },
   {
    "orgao": "OpenStreetMap",

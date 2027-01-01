@@ -34,7 +34,7 @@ const TROCAS = {
   cop_dem30: { url: PC, colecao: 'cop-dem-glo-30', ativo: 'data', assinar: 'pc', declive: true },
   esa_worldcover: { tipo: 'stac', url: PC, colecao: 'esa-worldcover', ativo: 'map', assinar: 'pc', modo: 'mosaico', filtroAno: '2021' }
 };
-const TIPOS = new Set(['wfs', 'arcgis', 'gbif', 'fbds', 'stac', 'worldcover', 'hansen', 'blocos', 'wcs', 'fgb']);
+const TIPOS = new Set(['wfs', 'arcgis', 'gbif', 'fbds', 'stac', 'worldcover', 'hansen', 'blocos', 'wcs', 'fgb', 'power', 'sidra']); // power e sidra: tabelas (01/01/2027)
 
 /* O catálogo cita o botão ⚙ do plugin; aqui a data das imagens antigas fica nos ajustes da página. */
 const semBotao = (f, t) => !t ? t : f.modo === 'data_alvo' ? t.replace(/no ⚙/g, 'nos ajustes') : t.replace(/\s*\([^()]*⚙[^()]*\)/g, '').replace(/[^.]*⚙[^.]*\.?/g, '').trim();
@@ -119,11 +119,88 @@ async function gbif(f, [x0, y0, x1, y1], sinal, passo) {
   tudo.limite = true; return tudo;
 }
 
+/* Tabelas que viram camada (01/01/2027, igual ao tabelas.py do plugin 0.8.0).
+   NASA POWER: médias de cada mês num ponto por célula da grade MERRA-2 (0,5° x 0,625°, cerca de 50 km) dentro da área;
+   área pequena ganha 1 ponto. IBGE SIDRA: números de cada município que toca a área, no contorno inteiro do município. */
+const MESES = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'], MESES_PT = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const DIAS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]; // ano comum: mm/dia x dias = mm no mês
+function pontosGrade(area) {
+  const [x0, y0, x1, y1] = area.bbox, r4 = v => Math.round(v * 1e4) / 1e4; let pts = [];
+  for (let la = Math.round(y0 / .5) * .5; la <= y1; la += .5) for (let lo = Math.round(x0 / .625) * .625; lo <= x1; lo += .625) if (GH.dentro(area, lo, la)) pts.push([r4(lo), r4(la)]);
+  if (pts.length > 16) { const p = pts.length / 16; pts = Array.from({ length: 16 }, (_, i) => pts[Math.floor(i * p)]); } // amostra espalhada
+  if (!pts.length) { // área pequena: o ponto da área mais perto do meio do retângulo
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, a = GH.amostra(area, 100);
+    const m = a.length ? a.reduce((b, q) => Math.hypot(q[0] - cx, q[1] - cy) < Math.hypot(b[0] - cx, b[1] - cy) ? q : b) : [cx, cy]; pts = [[r4(m[0]), r4(m[1])]];
+  }
+  return pts;
+}
+const valPower = v => v == null || v <= -998 ? null : v; // a NASA POWER marca falta com -999
+function pontoPower(lo, la, j) {
+  const p = j.properties.parameter, h = j.header || {}, chuva = MESES.map(m => valPower(p.PRECTOTCORR[m])), temp = MESES.map(m => valPower(p.T2M[m]));
+  const mm = chuva.map((c, i) => c == null ? null : Math.round(c * DIAS[i])), ok = mm.every(x => x != null), rad = valPower(p.ALLSKY_SFC_SW_DWN.ANN);
+  const pr = { chuva_ano: ok ? mm.reduce((a, b) => a + b, 0) : null, temp_med: valPower(p.T2M.ANN), umid_med: valPower(p.RH2M.ANN), rad_kwh: rad == null ? null : Math.round(rad / 3.6 * 100) / 100, vento_ms: valPower(p.WS2M.ANN) };
+  if (ok) { pr.mes_chuva = MESES_PT[mm.indexOf(Math.max(...mm))]; pr.mes_seco = MESES_PT[mm.indexOf(Math.min(...mm))]; }
+  MESES_PT.forEach((m, i) => { pr['chuva_' + m] = mm[i]; }); MESES_PT.forEach((m, i) => { pr['temp_' + m] = temp[i]; });
+  const rg = String(h.range || ''); pr.periodo = rg.includes('(') ? rg.slice(rg.indexOf('(') + 1, rg.indexOf(')')) : rg;
+  pr.celula = '0,5 x 0,625 graus (cerca de 50 km)'; pr.fonte = 'NASA POWER ' + ((h.api || {}).version || '');
+  return { type: 'Feature', properties: pr, geometry: { type: 'Point', coordinates: [lo, la] } };
+}
+async function power(f, area, sinal, passo) {
+  const tudo = [], falhas = [];
+  for (const [lo, la] of pontosGrade(area)) {
+    try { tudo.push(pontoPower(lo, la, await GH.pedirJson(f.url, { parameters: 'PRECTOTCORR,T2M,RH2M,ALLSKY_SFC_SW_DWN,WS2M', community: 'AG', format: 'JSON', longitude: lo, latitude: la }, sinal, 120))); passo(T`${GH.num(tudo.length)} pontos`); }
+    catch (e) { if (sinal.aborted) throw e; falhas.push(e.message); }
+  }
+  if (!tudo.length) throw new Error(falhas[0] || T('a NASA POWER não respondeu'));
+  if (falhas.length) tudo.aviso = T`faltaram ${falhas.length} pontos (a NASA POWER não respondeu)`;
+  return tudo;
+}
+// SIDRA: '-' é zero; 'X' (sigilo), '..' e '...' (sem dado) ficam vazios, nunca zero
+const numSidra = v => { v = String(v).trim(); if (v === '-') return 0; const n = Number(v); return v !== '' && isFinite(n) ? n : null; };
+const REBANHOS = { 2670: 'bovinos', 2681: 'caprinos', 2677: 'ovinos', 32794: 'suinos', 32796: 'galinaceos' };
+// Códigos conferidos no apisidra.ibge.gov.br em 01/01/2027: Censo 2022 (4709), estimativa (6579), PPM (3939), PAM (5457)
+const TAB_SIDRA = [['população 2022', '/t/4709/n6/{m}/v/93/p/all'], ['população estimada', '/t/6579/n6/{m}/v/9324/p/last%201'],
+  ['rebanhos', '/t/3939/n6/{m}/v/105/p/last%201/c79/2670,2681,2677,32794,32796'], ['lavouras', '/t/5457/n6/{m}/v/8331/p/last%201/c782/all']];
+const CAMPOS_SIDRA = ['geocodigo', 'municipio', 'pop_2022', 'pop_est', 'ano_pop', 'bovinos', 'caprinos', 'ovinos', 'suinos', 'galinaceos', 'ano_reb', 'lav_ha', 'ano_lav', ...[1, 2, 3, 4, 5].flatMap(i => ['lav' + i + '_nome', 'lav' + i + '_ha']), 'fonte'];
+async function sidra(f, area, sinal, passo) {
+  const ibge = { id: 'ctx', tipo: 'wfs', url: 'https://geoservicos.ibge.gov.br/geoserver/ows', camadas: ['CCAR:BC250_2025_lml_municipio_a'] };
+  const mun = (await camadaWfs(ibge, ibge.camadas[0], area.bbox, sinal, passo)).filter(x => GH.recortar(area, x, true)); // o retângulo pega vizinhos que não tocam a área
+  if (!mun.length) return [];
+  if (mun.length > 80) throw new Error(T`a área toca ${mun.length} municípios; o limite é 80 (use uma área menor)`);
+  const cods = mun.map(x => String(x.properties.geocodigo)), num = Object.fromEntries(cods.map(c => [c, {}])), lav = Object.fromEntries(cods.map(c => [c, []])), falhas = [];
+  for (const [rot, t] of TAB_SIDRA) {
+    passo(T`SIDRA: ${T(rot)}`);
+    try {
+      const linhas = (await GH.pedirJson(f.url.replace(/\/$/, '') + t.replace('{m}', cods.join(',')), null, sinal, 120)).slice(1);
+      for (const r of linhas) {
+        const p = num[r.D1C]; if (!p) continue; const v = numSidra(r.V);
+        if (rot === 'população 2022') p.pop_2022 = v;
+        else if (rot === 'população estimada') { p.pop_est = v; p.ano_pop = r.D3N; }
+        else if (rot === 'rebanhos') { if (REBANHOS[r.D4C]) { p[REBANHOS[r.D4C]] = v; p.ano_reb = r.D3N; } }
+        else if (r.D4C === '0') { p.lav_ha = v; p.ano_lav = r.D3N; } else if (v) lav[r.D1C].push([v, String(r.D4N || '').replace(/\*/g, '').trim()]);
+      }
+    } catch (e) { if (sinal.aborted) throw e; falhas.push(T(rot) + ' (' + e.message.slice(0, 80) + ')'); }
+  }
+  if (falhas.length === TAB_SIDRA.length) throw new Error(T`o SIDRA não respondeu: ${falhas.join('; ')}`);
+  const tudo = mun.map((x, k) => {
+    const c = cods[k], p = { geocodigo: c, municipio: x.properties.nome, ...num[c], fonte: 'IBGE SIDRA (Censo 2022, estimativa, PPM e PAM)' };
+    lav[c].sort((a, b) => b[0] - a[0]).slice(0, 5).forEach(([v, n], i) => { p['lav' + (i + 1) + '_nome'] = n; p['lav' + (i + 1) + '_ha'] = v; });
+    return { type: 'Feature', geometry: x.geometry, properties: Object.fromEntries(CAMPOS_SIDRA.map(k => [k, p[k] ?? null])) };
+  });
+  if (falhas.length) tudo.aviso = T`faltou no SIDRA: ${falhas.join('; ')}`;
+  return tudo;
+}
+
 const curto = c => c.split(':').pop().replace(/^BC250_\d{4}_/, '').replace(/[^A-Za-z0-9_]+/g, '_').toLowerCase();
 
 /* Devolve {camadas: [{nome, feats}], avisos: []}. */
 GH.baixarVetor = async function (f, area, sinal, passo) {
   const brutas = [], avisos = [];
+  // entorno_km (igual ao plugin 0.8.0, postos da ANA): vale também o que está até N km em volta da área,
+  // porque um sítio pequeno quase nunca tem posto dentro. O retângulo cresce N km de cada lado e nada é recortado.
+  let caixa = area.bbox; const ent = +f.entorno_km || 0;
+  if (ent > 0) { const [x0, y0, x1, y1] = area.bbox, dy = ent / 111.32, dx = dy / Math.max(.2, Math.cos((y0 + y1) / 2 * Math.PI / 180)); caixa = [x0 - dx, y0 - dy, x1 + dx, y1 + dy]; }
+  const naCaixa = x => { let p = x.geometry && x.geometry.coordinates; if (!p) return null; while (Array.isArray(p[0])) p = p[0]; return p[0] >= caixa[0] && p[0] <= caixa[2] && p[1] >= caixa[1] && p[1] <= caixa[3] ? x : null; };
   if (f.max_km2 && area.ha > f.max_km2 * 100) throw new Error(T`este dado aceita áreas de até ${GH.areaTxt(f.max_km2 * 100)}, a sua tem ${GH.areaTxt(area.ha)}`);
   if (f.tipo === 'wfs') {
     const falhas = [];
@@ -135,10 +212,12 @@ GH.baixarVetor = async function (f, area, sinal, passo) {
     if (falhas.length) avisos.push(T`não veio: ${falhas.join('; ')}`);
     if (f.juntar) { const lim = brutas.some(b => b[1].limite), t = brutas.flatMap(b => b[1]); t.limite = lim; brutas.splice(0, brutas.length, ['', t]); }
   } else if (f.tipo === 'arcgis') {
-    const t = []; for (const r of await Promise.all([f.url, ...(f.urls_extras || [])].map(u => camadaArcgis(u, area.bbox, sinal, passo, f.campos)))) { if (r.limite) t.limite = true; for (const x of r) t.push(x); }
+    const t = []; for (const r of await Promise.all([f.url, ...(f.urls_extras || [])].map(u => camadaArcgis(u, caixa, sinal, passo, f.campos)))) { if (r.limite) t.limite = true; for (const x of r) t.push(x); }
     brutas.push(['', t]);
   } else if (f.tipo === 'blocos') brutas.push(['', await GH.baixarOsm(f, area, sinal, passo)]);
   else if (f.tipo === 'gbif') brutas.push(['', await gbif(f, area.bbox, sinal, passo)]);
+  else if (f.tipo === 'power') brutas.push(['', await power(f, area, sinal, passo)]);
+  else if (f.tipo === 'sidra') brutas.push(['', await sidra(f, area, sinal, passo)]);
   else if (f.tipo === 'fgb') { // arquivo FlatGeobuf na nuvem (edificações): lê só o pedaço da área (fgb.js)
     const [x0, y0, x1, y1] = area.bbox, km2 = (x1 - x0) * 111.32 * Math.cos((y0 + y1) / 2 * Math.PI / 180) * (y1 - y0) * 110.57, lim = f.area_max_km2 || 3000;
     if (km2 > lim) throw new Error(T`área grande demais para este dado (retângulo de ${GH.num(Math.round(km2))} km², limite ${GH.num(lim)} km²): escolha um município ou desenhe uma área menor`);
@@ -148,10 +227,11 @@ GH.baixarVetor = async function (f, area, sinal, passo) {
   const camadas = []; let defeito = 0;
   for (const [rot, fs] of brutas) {
     if (fs.simplificado) avisos.push(T('área grande: as linhas e contornos vieram simplificados'));
+    if (fs.aviso) avisos.push(fs.aviso); // tabelas: ponto ou tabela que não veio
     if (fs.limite) avisos.push(T`o limite de ${GH.num(fs.length)} feições foi atingido: pode faltar dado, use uma área menor`);
     const feats = []; let t0 = performance.now();
     for (const x of fs) {
-      const r = GH.recortar(area, x, f.manter_inteiras); if (r) feats.push(r); if (x.semRecorte) defeito++;
+      const r = ent > 0 ? naCaixa(x) : GH.recortar(area, x, f.manter_inteiras); if (r) feats.push(r); if (x.semRecorte) defeito++;
       if (performance.now() - t0 > 40) { await new Promise(s => setTimeout(s)); if (sinal.aborted) throw new DOMException('cancelado', 'AbortError'); t0 = performance.now(); }
     }
     if (feats.length) camadas.push({ nome: f.id + (rot && brutas.length > 1 ? '_' + rot : ''), feats });
