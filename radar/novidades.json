@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-31T17:18Z",
+ "atualizado": "2027-01-01T17:33Z",
  "_aviso": "Gerado pelo robô radar/scripts/atualizar_radar.py. Não editar à mão: para tirar um item, use 'ocultar' em fontes.json.",
  "temas": {
   "restauracao": "Restauração",
@@ -18,6 +18,32 @@
   "desmatamento": "Deforestation and fire"
  },
  "noticias": [
+  {
+   "titulo": "Mega-Sena da Virada sorteia hoje prêmio de R$ 1 bilhão",
+   "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/mega-sena-da-virada-sorteia-hoje-premio-de-r-1-bilhao",
+   "data": "2027-01-01",
+   "fonte": "agbrasil",
+   "fonte_nome": "Agência Brasil (EBC)",
+   "temas": [
+    "editais"
+   ],
+   "regiao": false,
+   "chamada": true,
+   "area": "br"
+  },
+  {
+   "titulo": "2027 and Still Counting",
+   "link": "https://science.nasa.gov/earth/earth-observatory/2027-and-still-counting/",
+   "data": "2027-01-01",
+   "fonte": "nasa-earth",
+   "fonte_nome": "NASA Earth",
+   "temas": [
+    "geo"
+   ],
+   "regiao": false,
+   "chamada": false,
+   "area": "na"
+  },
   {
    "titulo": "Counting Down to 2027: One",
    "link": "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-one/",
@@ -1046,6 +1072,13 @@
  ],
  "editais_para_conferir": [
   {
+   "titulo": "Mega-Sena da Virada sorteia hoje prêmio de R$ 1 bilhão",
+   "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/mega-sena-da-virada-sorteia-hoje-premio-de-r-1-bilhao",
+   "data": "2027-01-01",
+   "fonte_nome": "Agência Brasil (EBC)",
+   "visto_em": "2027-01-01"
+  },
+  {
    "titulo": "FAPERJ lança 4ª edição de edital de apoio à mobilidade de pesquisadores de regiões em conflito",
    "link": "https://www.faperj.br/?id=1182.7.0",
    "data": "2026-12-30",
@@ -1683,7 +1716,7 @@
   },
   {
    "fonte": "agbrasil",
-   "itens": 0
+   "itens": 1
   },
   {
    "fonte": "fundocasa",
