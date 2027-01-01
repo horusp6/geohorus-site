@@ -240,7 +240,7 @@ const ESCALA_DADO = { ibge_vegetacao: 250000, ibge_pedologia: 250000, ibge_geolo
 const escalaDoDado = f => { if (!f) return 0; if (ESCALA_DADO[f.id]) return ESCALA_DADO[f.id]; const e = /1:\s?(\d{1,3}(?:\.\d{3})+|\d+)/.exec((f.nome || '') + ' ' + (f.descricao || '')); return e ? +e[1].replace(/\./g, '') : 0; };
 GH.escalaDoDado = escalaDoDado; // também para o aviso de escala antes de baixar (numeros.js)
 const quaseBranca = h => { const v = /^#?([0-9a-f]{6})$/i.exec(h || ''); if (!v) return false; const n = parseInt(v[1], 16); return .2126 * (n >> 16) + .7152 * (n >> 8 & 255) + .0722 * (n & 255) > 215; };
-function pintarTema(cx, Q, m, s = {}, rot = []) {
+function pintarTema(cx, Q, m, s = {}, rot = [], area = null) {
   const t = m.est, feats = m.vetores.flatMap(c => c.feats).filter(x => /Polygon/.test(x.geometry.type)), ha = new Map(), de = new Map(), certa = new Map(), OUTRAS = T('Outras classes'); // certa: cor oficial de cada classe
   for (const x of feats) { const of = t.oficial && t.oficial(x.properties), n = of ? of[0] : nomeClasse(t, x.properties); if (of) certa.set(n, of[1]); const ps = x.geometry.type === 'Polygon' ? [x.geometry.coordinates] : x.geometry.coordinates; de.set(x, n); ha.set(n, (ha.get(n) || 0) + ps.reduce((s, p) => s + p.reduce((q, a, i) => q + (i ? -1 : 1) * GH.areaAnelHa(a), 0), 0)); }
   let ordem = [...ha].sort((a, b) => b[1] - a[1]).map(a => a[0]); const cor = new Map(), grupo = new Map();
@@ -256,6 +256,12 @@ function pintarTema(cx, Q, m, s = {}, rot = []) {
   cx.strokeStyle = 'rgba(11,52,57,.55)'; cx.lineWidth = mmPx(Q, s.espessura ?? .12); if (!t.anos || s.espessura) for (const x of feats) { traco(cx, Q, x.geometry); cx.stroke(); }
   if (s.vertices) vertices(cx, Q, feats, TINTA); rotularPor(rot, feats, s.rotulo, TINTA);
   const soma = new Map(); for (const [n, a] of ha) soma.set(grupo.get(n), (soma.get(grupo.get(n)) || 0) + a);
+  // 0.9.1 (igual ao plugin): se as classes somadas passam do tamanho da área, há polígonos sobrepostos;
+  // cada classe passa a valer a área da união (a terra coberta de verdade), até 1.500 polígonos por classe
+  if (area && [...soma.values()].reduce((q, v) => q + v, 0) > area.ha * 1.001) {
+    const pols = new Map(); for (const x of feats) { const g = grupo.get(de.get(x)), l = pols.get(g) || []; for (const p of x.geometry.type === 'Polygon' ? [x.geometry.coordinates] : x.geometry.coordinates) l.push([p]); pols.set(g, l); }
+    for (const [g, l] of pols) if (l.length > 1 && l.length <= 1500) { try { soma.set(g, Math.min(soma.get(g), polygonClipping.union(...l).reduce((q, p) => q + p.reduce((t, a, i) => t + (i ? -1 : 1) * GH.areaAnelHa(a), 0), 0))); } catch { /* fica a soma */ } }
+  }
   const its = [...soma].sort((a, b) => (a[0] === OUTRAS) - (b[0] === OUTRAS) || b[1] - a[1]).map(([n, a]) => ({ forma: 'area', cor: cor.get(n), nome: n, ha: a, hachura: quaseBranca(cor.get(n)) })); return t.anos ? its.sort((a, b) => a.nome < b.nome ? -1 : 1) : its;
 }
 function pintarGeral(cx, Q, fontes, rot, padrao, E = {}) {
@@ -680,7 +686,7 @@ GH.fazerMapa = async function (Q, area, m, zip, op, sinal) {
   cx.fillStyle = F.tipo === 'branco' ? '#FFFFFF' : F.tipo === 'ruas' ? '#F5F4F0' : '#ECEFEE'; cx.fillRect(0, 0, Q.w, Q.h); if (base) cx.drawImage(base, 0, 0, Q.w, Q.h);
   if (base === Q.sat) cita.push(T(CITA_EOX)); else if (base) cita.push(T(CITA_DEM)); if (F.tipo === 'ruas' && Q.osm) cita.push(T('Ruas e água de fundo: © colaboradores do OpenStreetMap, OpenMapTiles.'));
   const satFundo = base === Q.sat;
-  if (m.tipo === 'imagem') legenda = await pintarImagem(cx, Q, area, await abrirTif(m.im, zip), m.est = estCom(m.est, E[m.f.id]), sinal, E[m.f.id]); else if (m.tipo === 'tema') legenda = pintarTema(cx, Q, m, E[m.f.id], extras);
+  if (m.tipo === 'imagem') legenda = await pintarImagem(cx, Q, area, await abrirTif(m.im, zip), m.est = estCom(m.est, E[m.f.id]), sinal, E[m.f.id]); else if (m.tipo === 'tema') legenda = pintarTema(cx, Q, m, E[m.f.id], extras, area);
   const foto = m.est.tipo === 'foto', azul = GH.tracoBase(pd, 'agua_linha'); Q.corLimite = pd.id === 'produto' ? '#6F8283' : GH.tracoBase(pd, 'limite');
   const claro = foto || satFundo, linhaComHalo = (g, cor, larg, halo) => { traco(cx, Q, g); cx.strokeStyle = halo; cx.lineWidth = mmPx(Q, larg + .38); cx.stroke(); cx.strokeStyle = cor; cx.lineWidth = mmPx(Q, larg); cx.stroke(); };
   const agua = (Q.osm && Q.osm.agua.length ? Q.osm.agua : Q.ctx.agua), vias = Q.osm && Q.osm.vias.length ? Q.osm.vias : Q.ctx.vias, ruas = Q.osm ? Q.osm.ruas : [];
